@@ -5,7 +5,7 @@ const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
 	"galinheiro": [Vector2i(90,69),Vector2(23,68),58.0,0.60,1],
-	"casa_teo": [Vector2i(103,93),Vector2(35,90),68.0,0.72,2],
+	"casa_teo": [Vector2i(103,98),Vector2(32,95),68.0,0.72,2],
 	"mercearia": [Vector2i(126,113),Vector2(93,111),80.0,0.72,3],
 }
 const VIDRO := """
@@ -33,7 +33,7 @@ void fragment(){
 		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
 		alto=(59.-p.y)/9.;
 	}else if(casa==2){
-		janela=(dentro(p,vec4(13.,59.,23.,72.))||dentro(p,vec4(48.,59.,59.,72.))) && base.b>0.51 && base.b>base.r;
+		janela=(dentro(p,vec4(14.,58.,21.,67.))||dentro(p,vec4(70.,59.,78.,68.))) && base.r<0.3 && base.b<0.28;
 		alto=(72.-p.y)/13.;
 	}else{
 		janela=(dentro(p,vec4(17.,78.,54.,92.))||dentro(p,vec4(88.,82.,99.,94.))) && base.b>0.51 && base.b>base.r;

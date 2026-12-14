@@ -14,10 +14,12 @@ func check(c: bool, m: String) -> void:
 		push_error("FALHA: " + m)
 
 ## Construcoes e arte: tipo -> arquivo
-const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_g8", "mercearia": "mercearia_f5", "casa_teo": "casa_teo_v2", "oficina": "oficina_f1", "ruina": "ruina_f2"}
+const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_g8", "mercearia": "mercearia_f5", "casa_teo": "oficio_rua_varanda", "oficina": "oficio_rua_encaixes", "ruina": "ruina_f2"}
 const LOTES_POVO := ["mercearia", "casa_teo", "oficina", "ruina"]
 
 func _img(t: String) -> Image:
+	if t=="oficina":
+		return preload("res://scripts/world/oficios_art.gd").telheiro(load("res://art/sprites/%s.png"%ARTE[t]))
 	return (load("res://art/sprites/%s.png" % ARTE[t]) as Texture2D).get_image()
 
 ## Matiz medio (graus) do TERCO SUPERIOR opaco = telhado.

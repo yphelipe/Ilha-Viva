@@ -3,9 +3,6 @@ extends RefCounted
 const Art=preload("res://scripts/art.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 const Oficios=preload("res://scripts/world/oficios_art.gd")
-const REDES="abrigo_pescadores"
-const PAO="icone32_bolinho_bagre"
-var fontes:Dictionary={}
 var boca:Sprite2D
 var fases:Array[Texture2D]=[]
 var saco:Sprite2D
@@ -41,39 +38,19 @@ func iluminar(loc:String,fundo:Sprite2D):
 	fundo.material=material
 	materiais[loc]=material
 
-func colar(dst:Image,nome:String,x:int,y:int,w:int,h:int,u:int,v:int):
-	if not fontes.has(nome):
-		var img:=Art.tex("sprites/"+nome).get_image()
-		if img.is_compressed(): img.decompress()
-		img.convert(Image.FORMAT_RGBA8)
-		fontes[nome]=img
-	dst.blend_rect(fontes[nome],Rect2i(x,y,w,h),Vector2i(u,v))
-
-func fachada(id:String)->Texture2D:
-	if id=="padaria":
-		var a:=Image.create(122,108,false,Image.FORMAT_RGBA8)
-		colar(a,"mercearia_f1",0,0,122,95,0,13)
-		colar(a,"casa_d",12,17,104,34,9,14)
-		colar(a,"casa_d",12,17,8,34,1,14)
-		colar(a,"casa_d",108,17,8,34,113,14)
-		colar(a,"casa_d",25,5,14,21,30,1)
-		# A saia de lambris retoma o azul da cobertura da vitrine.
-		for x in [16,39]:
-			colar(a,REDES,64,35,23,6,x,95)
-		colar(a,PAO,11,0,16,11,83,56)
-		return ImageTexture.create_from_image(a)
-	var b:=Image.create(96,84,false,Image.FORMAT_RGBA8)
-	# Alvenaria de pedra, travessa escura e porta dupla. Roda no bordo do rio.
-	for x in [1,31,61,65]:
-		colar(b,"interior_casa_d",206,129,30,21,x,63)
-	for x in [1,31,61,65]:
-		colar(b,REDES,68,24,30,24,x,39)
-	colar(b,"celeiro_f3",73,46,40,35,36,48)
-	colar(b,"oficina_f1",26,0,96,42,0,0)
-	colar(b,REDES,181,21,30,22,5,42)
-	colar(b,REDES,181,21,9,22,76,42)
-	colar(b,REDES,202,21,9,22,85,42)
-	return ImageTexture.create_from_image(b)
+# Os canais de barro vêm da água esquerda da peça cerâmica. Só
+# preencher as fiadas lisas atrás da chaminé e da empena originais.
+func telhas(base:Texture2D)->Texture2D:
+	var a:=base.get_image()
+	var telha:=Art.tex("sprites/oficio_rua_ceramica").get_image()
+	a.convert(Image.FORMAT_RGBA8)
+	telha.convert(Image.FORMAT_RGBA8)
+	for y in range(16,41):
+		for x in range(1,117):
+			if (x>=8 and x<=19 and y<26) or abs(x-85)<=(y+2)*0.63: continue
+			if a.get_pixel(x,y).to_rgba32()!=0x702e2bff: continue
+			a.set_pixel(x,y,telha.get_pixel(12+(x+3*(y/6))%10,6+y%6))
+	return ImageTexture.create_from_image(a)
 
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 	var arte=Oficios.new()
@@ -143,33 +120,22 @@ func atualizar(s:Object,dt:float):
 		saco.visible=lote==2
 		grao.visible=lote==1
 	if is_instance_valid(roda) and s.loc=="fazenda":
-		roda.rotation=fposmod(roda.rotation+dt*0.48,TAU)
+		# O eixo gira em vazio, acelera ao moer e desacelera quando o lote termina.
+		var carga:=Broa.estado(s,Broa.MOAGEM)==1
+		velocidade=move_toward(velocidade,1.16 if carga else 0.48,dt*1.2)
+		roda.rotation=fposmod(roda.rotation+dt*velocidade,TAU)
 
-var roda:Node2D
-
-func recorte(origem:String,r:Rect2i)->Texture2D:
-	var parte:=Image.create(r.size.x,r.size.y,false,Image.FORMAT_RGBA8)
-	colar(parte,origem,r.position.x,r.position.y,r.size.x,r.size.y,0,0)
-	return ImageTexture.create_from_image(parte)
-
-func eixo(pai:Node,tx:Texture2D,raio:float,angulo:float):
-	var p:=Sprite2D.new()
-	p.texture=tx
-	p.rotation=angulo
-	p.position=Vector2.UP.rotated(angulo)*raio
-	pai.add_child(p)
+var velocidade:=0.48
+var roda:Sprite2D
 
 func instalar_roda(fachada:Sprite2D):
-	roda=Node2D.new()
-	roda.position=Vector2(-2,fachada.texture.get_height()-22)
+	var centro:=Vector2(-17,fachada.texture.get_height()-23)
+	var veio:=Sprite2D.new()
+	veio.texture=Art.tex("sprites/oficio_rua_veio")
+	veio.position=centro+Vector2(22,0)
+	fachada.add_child(veio)
+	roda=Sprite2D.new()
+	roda.name="Roda"
+	roda.texture=Art.tex("sprites/oficio_rua_palhetas")
+	roda.position=centro
 	fachada.add_child(roda)
-	var viga:=recorte("interior_celeiro_f1",Rect2i(51,15,5,23))
-	var aro:=recorte("interior_oficina_f1",Rect2i(80,88,13,5))
-	var pa:=recorte("interior_mercearia_f1",Rect2i(44,93,11,6))
-	for i in 8:
-		eixo(roda,viga,10,TAU*i/8.0)
-	for i in 12:
-		eixo(roda,aro,20,TAU*(i+0.5)/12.0)
-		eixo(roda,pa,23,TAU*i/12.0)
-	eixo(roda,recorte("interior_mercearia_f1",Rect2i(129,92,13,11)),0,0)
-

@@ -9,6 +9,14 @@ var meada: Sprite2D
 var sacaria: Sprite2D
 var recado: Sprite2D
 var cofo: Sprite2D
+var rede: Sprite2D
+var postigo: Sprite2D
+var fornada: Sprite2D
+var fuba: Sprite2D
+var ferramentas: Sprite2D
+var bancadas:Array[Sprite2D]=[]
+const Pesca=preload("res://scripts/sim/pescadores.gd")
+const Broa=preload("res://scripts/sim/broa.gd")
 var anteparos: Array[Sprite2D]=[]
 var jardim: Array[Sprite2D]=[]
 
@@ -66,6 +74,17 @@ static func carga(w:Object):
 	w._servico._piso(w.terreno,w._acabamentos().praca,
 		ACESSO_LOJA,w.sim.lay)
 
+	# Os mesmos vértices das trilhas existentes recortam os patamares.
+	# O assentamento ignora água, cultivo, árvore ou célula de colisão.
+	for acesso in [
+		["praca", [Vector2i(56,27),Vector2i(57,27),Vector2i(58,27),Vector2i(58,28),Vector2i(59,27)]],
+		["servico", [Vector2i(73,7),Vector2i(74,7),Vector2i(75,7),Vector2i(75,8),Vector2i(76,7)]],
+		["servico", [Vector2i(59,12),Vector2i(60,12),Vector2i(60,13),Vector2i(61,13)]],
+		["praca", [Vector2i(68,19),Vector2i(69,19),Vector2i(70,19),Vector2i(69,20)]],
+	]:
+		w._servico._piso(w.terreno,terra,acesso[1],w.sim.lay).self_modulate.a=0.81
+		w._servico._piso(w.terreno,w._acabamentos()[acesso[0]],acesso[1],w.sim.lay).self_modulate.a=0.72
+
 func montar(w:Object):
 	carga(w)
 	# A janela de despacho fecha fora do expediente. A vitrine lateral
@@ -83,22 +102,30 @@ func montar(w:Object):
 	estrado(w.terreno,Vector2i(54*16,9*16-6),3,"naval")
 	estrado(w.terreno,Vector2i(58*16+4,11*16-2),6,"naval")
 	var teo:=corpo(w,"casa_teo")
-	anexar(teo,"casa_teo_v2",20,-1,Rect2(20,88,30,5))
-	anexar(teo,"malha_pendente_mm48",64,-34)
-	cofo=anexar(teo,"teo_int_cesto",57,-17)
+	rede=anexar(teo,"oficio_rua_arrasto",61,-39)
+	cofo=anexar(teo,"teo_int_cesto",53,-20)
 	anexar(corpo(w,"vbarco"),"moirao_amarra_mm48",30,-32)
 	# Bento tem dois fluxos. Balcão junto à porta e pátio de carga a leste.
 	var oficina:=corpo(w,"oficina")
 	estrado(w.terreno,Vector2i(64*16+2,18*16-2),7,"oficina",11)
-	anexar(oficina,"oficina_f1",80,-1,Rect2(80,84,28,5))
-	anexar(oficina,"mov_oficina_painel_serra",7,-47)
-	anexar(oficina,"mov_oficina_janela",54,-47,Rect2(0,0,29,37)).self_modulate=Color(0.82,0.72,0.61)
-	anexar(oficina,"mov_oficina_bancada",8,-25)
-	reserva=anexar(oficina,"lenha_f1",53,-24)
+	ferramentas=anexar(oficina,"oficio_rua_ferragens",8,-44)
+	anexar(oficina,"oficio_rua_tornos",7,-23)
+	reserva=anexar(oficina,"lenha_f1",34,-21)
+	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
+	var padaria:=corpo(w,"padaria")
+	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
+	fornada=anexar(padaria,"oficio_rua_fornada",37,-20)
+	anexar(padaria,"oficio_rua_manjerona",0,-24)
+	anexar(teo,"oficio_rua_cordame",1,-28)
+	var moinho:=corpo(w,"moinho")
+	anexar(moinho,"oficio_rua_tina",75,-32)
+	anexar(moinho,"oficio_rua_despejo",10,-28)
+	fuba=anexar(moinho,"oficio_rua_saca",13,-18)
 	for fila in [12,14,16,18]:
 		estrado(w.terreno,Vector2i(73*16,(fila+1)*16-7),2,"oficina",10)
 	var paiol:=corpo(w,"vlenha2")
 	telheiro(paiol,28,-38)
+	anexar(paiol,"oficio_rua_folhas",0,-13)
 	corpo(w,"vlenha1").flip_h=true
 	anexar(corpo(w,"vbarril3"),"mov_rural_balde",14,-29)
 	anexar(corpo(w,"vbanco2"),"mov_oficina_escrivaninha",17,-16,Rect2(7,0,10,9))
@@ -124,6 +151,17 @@ func atualizar(s:Object):
 	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
 	reserva.visible=int(s.entregas.get("ampliacao",0))==0
 	cofo.visible=not s.vizinhos.em_casal and not s.vizinhos.presente("teo")
+	postigo.visible=not s.lay.sala_aberta("padaria",s.minute)
+	fornada.visible=Broa.estado(s,Broa.FORNO)==2
+	fuba.visible=Broa.estado(s,Broa.MOAGEM)==2
+	ferramentas.visible=s.lay.sala_aberta("oficina",s.minute)
+	# A peça do pai só volta ao varal depois da entrega. As redes da
+	# casa seguem no varal até a leitura da carta de Teo.
+	rede.visible=Pesca.fase(s) in [Pesca.CONVITE,Pesca.FEITO] and s.clima!="chuva"
+	for base in bancadas:
+		var d:Vector2=s.pos-base.position-base.get_parent().position
+		var atras:=d.y>6 and d.y<base.texture.get_height()
+		base.modulate.a=0.32 if atras and d.x>=-6 and d.x<=base.texture.get_width()+6 else 1.0
 	recado.visible=not s.pedido_ativo().is_empty()
 	# A cabeça passa atrás do telheiro antes de os pés saírem da fileira.
 	for sp in anteparos:

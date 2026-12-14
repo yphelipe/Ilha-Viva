@@ -116,11 +116,11 @@ const SPRITES := {
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
-	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
-	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
+	"casa_teo": {"arte":"sprites/oficio_rua_varanda", "ancora":"canto", "ox":5},
+	"oficina": {"arte":"sprites/oficio_rua_encaixes", "ancora":"canto", "ox":8},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
-	"padaria":{"arte":"sprites/mercearia_f1","ancora":"canto","ox":0},
-	"moinho":{"arte":"sprites/oficina_f1","ancora":"canto","ox":0},
+	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
+	"moinho": {"arte":"sprites/oficio_rua_pedra", "ancora":"canto", "ox":-1},
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
@@ -350,7 +350,8 @@ func iniciar(s: Object) -> void:
 			tx=Art.tex("sprites/oficio_mercearia_feirinha")
 		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
-		if o.tipo in ["padaria","moinho"]: tx=fornada.fachada(o.tipo)
+		if o.id=="padaria": tx=fornada.telhas(tx)
+		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
@@ -406,7 +407,7 @@ func iniciar(s: Object) -> void:
 			preload("res://scripts/world/oficios_art.gd").new().entrada_externa(no,o)
 		# A janela de despacho e a projeção do toque procuram a fachada
 		# no último filho. A soleira não deve virar suporte das mercadorias.
-		if o.id=="mercearia": no.move_child(sp,-1)
+		if o.id in ["mercearia","padaria","moinho","casa_teo","oficina"]: no.move_child(sp,-1)
 		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no

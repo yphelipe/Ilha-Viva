@@ -26455,19 +26455,6 @@
    "note": "One round wooden waterwheel in exact flat front view. Centered circular oak rim with eight equal radial spokes and disti",
    "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
   },
-  "candidatos/oficios_exclusivos/oficio_rua_pao_quente": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_rua_pao_quente.png",
-   "w": 118,
-   "h": 98,
-   "sha256": "0107c36bfa6d7040f266bb6cc6ad21477fda5ad12d86a27aeb503d3223fdbd24",
-   "pixellab_job": "H2_oficio_rua_pao_quente:sync",
-   "ledger_id": "H2_oficio_rua_pao_quente",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Detailed ornate rural bakery shop building. Weathered overlapping terracotta shingle courses, prominent masonry chimney ",
-   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
-  },
   "candidatos/oficios_exclusivos/oficio_rua_marcenaria": {
    "file": "art_candidatos/oficios_exclusivos/oficio_rua_marcenaria.png",
    "w": 125,
@@ -26479,19 +26466,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Highly detailed Malagasy carpenter workshop building. Asymmetric tall right timber loft raised over wide closed double b",
-   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
-  },
-  "candidatos/oficios_exclusivos/oficio_rua_varanda": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_rua_varanda.png",
-   "w": 103,
-   "h": 98,
-   "sha256": "b357174c9da02b2095c3b62c7fe4f0352565b99bc42f44e13fd3a0a18dbcb8ec",
-   "pixellab_job": "H2_oficio_rua_varanda:sync",
-   "ledger_id": "H2_oficio_rua_varanda",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Intricate fisherman cottage elevation. Tall steep gable on LEFT, layered ocean blue slate fish scale shingles, little ro",
    "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
   },
   "candidatos/oficios_exclusivos/oficio_rua_ribeirao": {
@@ -26537,6 +26511,406 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
    "note": "Single tiny antique kerosene hurricane lamp, burning golden flame in a bright yellow glass chimney, dark little brass ca",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_rotor": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_rotor.png",
+   "w": 46,
+   "h": 46,
+   "sha256": "40671ead6e80d05ecaa634e1b976a460863ad24ec89e0a7e13edafe442b57b7a",
+   "pixellab_job": "H2_oficio_rua_rotor:sync",
+   "ledger_id": "H2_oficio_rua_rotor",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Single detached round wooden paddle water wheel part. Perfectly circular vertical face, open spokes. Exact concentric wo",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_alpendre": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_alpendre.png",
+   "w": 130,
+   "h": 65,
+   "sha256": "ca53ecb7ceabe0f55181ef8d3de473976d36115e31e2283d5a5f29c9f28a82e6",
+   "pixellab_job": "H2_oficio_rua_alpendre:sync",
+   "ledger_id": "H2_oficio_rua_alpendre",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "South facing highly detailed traditional craft workshop facade, horizontal roofline parallel to ground. Two distinct win",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_bica": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_bica.png",
+   "w": 30,
+   "h": 28,
+   "sha256": "4d299ff3bde48a1e70729ffa4e743e01a99fc85d7f50895b12c2bfabd7ac16ad",
+   "pixellab_job": "H2_oficio_rua_bica:sync",
+   "ledger_id": "H2_oficio_rua_bica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Flour mill discharge chute emerging from dark wooden square hatch into a shallow wooden trough with iron corner bands. G",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "sprites/oficio_rua_arrasto": {
+   "file": "godot/art/sprites/oficio_rua_arrasto.png",
+   "w": 41,
+   "h": 26,
+   "sha256": "0602cce26e71841942cd5444a791516d0b1026d67ad3f20e8ee89fe93ba3b12a",
+   "pixellab_job": "H2_oficio_rua_arrasto:sync",
+   "ledger_id": "H2_oficio_rua_arrasto",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single broad hanging blue green twisted fishing net, draped between two level corners. Fine diamond mesh with see-thro",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_carpintaria": {
+   "file": "godot/art/sprites/oficio_rua_carpintaria.png",
+   "w": 120,
+   "h": 61,
+   "sha256": "fc3028870d5f5e6a5cd3005e7a46e7bf148e47cfc78c8d8d93da105e171df3bb",
+   "pixellab_job": "H2_oficio_rua_carpintaria:sync",
+   "ledger_id": "H2_oficio_rua_carpintaria",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Highly detailed asymmetrical island woodworking shop. Tall right half with a steep thatched gable above a jade green shu",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_ceramica": {
+   "file": "godot/art/sprites/oficio_rua_ceramica.png",
+   "w": 74,
+   "h": 33,
+   "sha256": "6ccd723d43059cd8739c12319565166699ebdd72d14a37608840892ae84ce6a9",
+   "pixellab_job": "H2_oficio_rua_ceramica:sync",
+   "ledger_id": "H2_oficio_rua_ceramica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single wide rectangular section of antique red clay tile roof. Level horizontal rows of numerous small individually outl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_cordame": {
+   "file": "godot/art/sprites/oficio_rua_cordame.png",
+   "w": 19,
+   "h": 24,
+   "sha256": "e5a1b8bd57299c9b7786036d8ce3e70f3627a36aae9cc3ebe9eba8880ab46eef",
+   "pixellab_job": "H2_oficio_rua_cordame:sync",
+   "ledger_id": "H2_oficio_rua_cordame",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small wide braided planter holding a coastal Madagascar periwinkle. A few bright pink flowers over dark oval green leave",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_despejo": {
+   "file": "godot/art/sprites/oficio_rua_despejo.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "9d6100baa4710eba1ddca71f3875a697c78c830f69f29d732c0d714deb7793bc",
+   "pixellab_job": "H2_oficio_rua_despejo:sync",
+   "ledger_id": "H2_oficio_rua_despejo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short square wall mounted wooden grain chute. One rectangular black opening in a dark timber frame with a projecting U s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_encaixes": {
+   "file": "godot/art/sprites/oficio_rua_encaixes.png",
+   "w": 122,
+   "h": 85,
+   "sha256": "de43afbd289ef6e51939214775bb30551b9e96c5b47c0f4a5734e6b67e10340b",
+   "pixellab_job": "H2_oficio_rua_encaixes:sync",
+   "ledger_id": "H2_oficio_rua_encaixes",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "An elaborate woodcraft workshop street facade with a low open work bay on the left, attached tall gable on right. Horizo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_ferragens": {
+   "file": "godot/art/sprites/oficio_rua_ferragens.png",
+   "w": 44,
+   "h": 26,
+   "sha256": "4c87d5ceb9b6e3f1ea4e81cda71ff6753efde2f7930f5580142393dbb44d3233",
+   "pixellab_job": "H2_oficio_rua_ferragens:sync",
+   "ledger_id": "H2_oficio_rua_ferragens",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single joinery tool board on wooden pegs. Horizontal wall mounted dark walnut rack with a steel hand saw with blond hand",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_folhas": {
+   "file": "godot/art/sprites/oficio_rua_folhas.png",
+   "w": 36,
+   "h": 24,
+   "sha256": "60f6edc3aa81d4137618e5c54778b87c9754dd612a125b64345daa5529361961",
+   "pixellab_job": "H2_oficio_rua_folhas:sync",
+   "ledger_id": "H2_oficio_rua_folhas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low rustic long reclaimed timber planter with irregular sprays of thick spiky spotted aloe vera leaves, sea green pointe",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_fornada": {
+   "file": "godot/art/sprites/oficio_rua_fornada.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "47b489faec954c0ed2e07594fa35ef48699a62ca79fc5a031b7837ed5f883661",
+   "pixellab_job": "H2_oficio_rua_fornada:sync",
+   "ledger_id": "H2_oficio_rua_fornada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A handwoven shallow basket holding three warm golden round cornbread loaves with cross scores, one sliced with bright cu",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_manjerona": {
+   "file": "godot/art/sprites/oficio_rua_manjerona.png",
+   "w": 30,
+   "h": 26,
+   "sha256": "de78faa7320deba2bcaff779effa9c56be98c7fc54144ebc9554d2e7647d02f0",
+   "pixellab_job": "H2_oficio_rua_manjerona:sync",
+   "ledger_id": "H2_oficio_rua_manjerona",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "An artisan low herb trough with vibrant sage and marjoram growing over a brick clay trough, two tiny violet blooms. One ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_palhetas": {
+   "file": "godot/art/sprites/oficio_rua_palhetas.png",
+   "w": 49,
+   "h": 50,
+   "sha256": "307529091297e72d780ebbc36b6ed35735c544aa8e7cd4b55c2760d3bf0356b7",
+   "pixellab_job": "H2_oficio_rua_palhetas:sync",
+   "ledger_id": "H2_oficio_rua_palhetas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One perfectly round paddle wheel. Dark iron outer rim studded with short square wood paddle teeth, 8 wooden beams radiat",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_pao_quente": {
+   "file": "godot/art/sprites/oficio_rua_pao_quente.png",
+   "w": 118,
+   "h": 98,
+   "sha256": "0107c36bfa6d7040f266bb6cc6ad21477fda5ad12d86a27aeb503d3223fdbd24",
+   "pixellab_job": "H2_oficio_rua_pao_quente:sync",
+   "ledger_id": "H2_oficio_rua_pao_quente",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Detailed ornate rural bakery shop building. Weathered overlapping terracotta shingle courses, prominent masonry chimney ",
+   "selecao_oficios": "Jogo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   }
+  },
+  "sprites/oficio_rua_pedra": {
+   "file": "godot/art/sprites/oficio_rua_pedra.png",
+   "w": 96,
+   "h": 88,
+   "sha256": "f1e8425fddccce1e91b970ba21b477d1ff4a1e5d5c33fd9ab9bb59dd995d603c",
+   "pixellab_job": "H2_oficio_rua_pedra:sync",
+   "ledger_id": "H2_oficio_rua_pedra",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single flat south elevation of traditional water mill building. Horizontal ridge, individual deep slate grey shingle t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_postigo": {
+   "file": "godot/art/sprites/oficio_rua_postigo.png",
+   "w": 48,
+   "h": 23,
+   "sha256": "1f2bdde177a88898fe2f556dbd2002bbba7466bbf30a383d851f39d7b27297c8",
+   "pixellab_job": "H2_oficio_rua_postigo:sync",
+   "ledger_id": "H2_oficio_rua_postigo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Pair of CLOSED forest green wooden shutters, one wide horizontal rectangle. Two symmetrical panels with many narrow hori",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_saca": {
+   "file": "godot/art/sprites/oficio_rua_saca.png",
+   "w": 22,
+   "h": 24,
+   "sha256": "2df8f6427c6b6800b78a0f09de6ff21f297178b433a0e3e703771545b73f6333",
+   "pixellab_job": "H2_oficio_rua_saca:sync",
+   "ledger_id": "H2_oficio_rua_saca",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One squat open stitched rough wheat coloured burlap sack filled with a small mound of golden yellow cornmeal. Folded och",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_tina": {
+   "file": "godot/art/sprites/oficio_rua_tina.png",
+   "w": 24,
+   "h": 32,
+   "sha256": "1929934f306a8da867d2494191c7c82cd7356546aaf5a2200b33f291e277f2ef",
+   "pixellab_job": "H2_oficio_rua_tina:sync",
+   "ledger_id": "H2_oficio_rua_tina",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A squat weathered grey wood reclaimed half barrel of damp reed cuttings. Green river sedge clumps, narrow irregular blad",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_tornos": {
+   "file": "godot/art/sprites/oficio_rua_tornos.png",
+   "w": 42,
+   "h": 26,
+   "sha256": "4c1ff317ebeaa8d0e68f7a61f5d2a429235bfc89be85f0e1295ca7298227e379",
+   "pixellab_job": "H2_oficio_rua_tornos:sync",
+   "ledger_id": "H2_oficio_rua_tornos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One sturdy low carpenter workbench seen straight from front. Fresh honey plank in vise across a waist high dark oak tabl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_varanda": {
+   "file": "godot/art/sprites/oficio_rua_varanda.png",
+   "w": 103,
+   "h": 98,
+   "sha256": "b357174c9da02b2095c3b62c7fe4f0352565b99bc42f44e13fd3a0a18dbcb8ec",
+   "pixellab_job": "H2_oficio_rua_varanda:sync",
+   "ledger_id": "H2_oficio_rua_varanda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Intricate fisherman cottage elevation. Tall steep gable on LEFT, layered ocean blue slate fish scale shingles, little ro",
+   "selecao_oficios": "Jogo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   }
+  },
+  "sprites/oficio_rua_veio": {
+   "file": "godot/art/sprites/oficio_rua_veio.png",
+   "w": 44,
+   "h": 12,
+   "sha256": "221996dd80bbfbe69ec93173b57308b50603fc7e0aec3b65db46c0854997acfd",
+   "pixellab_job": "H2_oficio_rua_veio:sync",
+   "ledger_id": "H2_oficio_rua_veio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single long horizontal mechanical timber shaft, chunky oak axle log with cast iron dark bands and chunky square bearin",
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",

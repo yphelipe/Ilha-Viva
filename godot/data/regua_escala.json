@@ -2057,6 +2057,215 @@
     12
    ],
    "exemplo": "rua · luzeiro no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_arrasto": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    41,
+    41
+   ],
+   "exemplo": "rua · arrasto no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_carpintaria": {
+   "h": [
+    61,
+    61
+   ],
+   "w": [
+    120,
+    120
+   ],
+   "exemplo": "rua · carpintaria no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_ceramica": {
+   "h": [
+    33,
+    33
+   ],
+   "w": [
+    74,
+    74
+   ],
+   "exemplo": "rua · ceramica no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_cordame": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    19,
+    19
+   ],
+   "exemplo": "rua · cordame no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_despejo": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    26,
+    26
+   ],
+   "exemplo": "rua · despejo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_encaixes": {
+   "h": [
+    85,
+    85
+   ],
+   "w": [
+    122,
+    122
+   ],
+   "exemplo": "rua · encaixes no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_ferragens": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    44,
+    44
+   ],
+   "exemplo": "rua · ferragens no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_folhas": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "rua · folhas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_fornada": {
+   "h": [
+    20,
+    20
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "rua · fornada no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_manjerona": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "rua · manjerona no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_palhetas": {
+   "h": [
+    50,
+    50
+   ],
+   "w": [
+    49,
+    49
+   ],
+   "exemplo": "rua · palhetas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_pao_quente": {
+   "h": [
+    98,
+    98
+   ],
+   "w": [
+    118,
+    118
+   ],
+   "exemplo": "rua · pao_quente no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_pedra": {
+   "h": [
+    88,
+    88
+   ],
+   "w": [
+    96,
+    96
+   ],
+   "exemplo": "rua · pedra no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_postigo": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "rua · postigo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_saca": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "rua · saca no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_tina": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "rua · tina no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_tornos": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "rua · tornos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_varanda": {
+   "h": [
+    98,
+    98
+   ],
+   "w": [
+    103,
+    103
+   ],
+   "exemplo": "rua · varanda no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_veio": {
+   "h": [
+    12,
+    12
+   ],
+   "w": [
+    44,
+    44
+   ],
+   "exemplo": "rua · veio no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2473,7 +2682,26 @@
   "sprites/oficio_mercearia_catalogo": "oficio_mercearia_catalogo",
   "sprites/oficio_mercearia_feirinha": "oficio_mercearia_feirinha",
   "sprites/oficio_rua_safra": "oficio_rua_safra",
-  "sprites/oficio_rua_luzeiro": "oficio_rua_luzeiro"
+  "sprites/oficio_rua_luzeiro": "oficio_rua_luzeiro",
+  "sprites/oficio_rua_arrasto": "oficio_rua_arrasto",
+  "sprites/oficio_rua_carpintaria": "oficio_rua_carpintaria",
+  "sprites/oficio_rua_ceramica": "oficio_rua_ceramica",
+  "sprites/oficio_rua_cordame": "oficio_rua_cordame",
+  "sprites/oficio_rua_despejo": "oficio_rua_despejo",
+  "sprites/oficio_rua_encaixes": "oficio_rua_encaixes",
+  "sprites/oficio_rua_ferragens": "oficio_rua_ferragens",
+  "sprites/oficio_rua_folhas": "oficio_rua_folhas",
+  "sprites/oficio_rua_fornada": "oficio_rua_fornada",
+  "sprites/oficio_rua_manjerona": "oficio_rua_manjerona",
+  "sprites/oficio_rua_palhetas": "oficio_rua_palhetas",
+  "sprites/oficio_rua_pao_quente": "oficio_rua_pao_quente",
+  "sprites/oficio_rua_pedra": "oficio_rua_pedra",
+  "sprites/oficio_rua_postigo": "oficio_rua_postigo",
+  "sprites/oficio_rua_saca": "oficio_rua_saca",
+  "sprites/oficio_rua_tina": "oficio_rua_tina",
+  "sprites/oficio_rua_tornos": "oficio_rua_tornos",
+  "sprites/oficio_rua_varanda": "oficio_rua_varanda",
+  "sprites/oficio_rua_veio": "oficio_rua_veio"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -334,3 +334,15 @@ func maquina()->ImageTexture:
 	var rec:=Image.create(47,56,false,Image.FORMAT_RGBA8)
 	rec.blit_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(0,56-im.get_height()))
 	return ImageTexture.create_from_image(rec)
+
+# A abertura de ventilação do depósito fica sobre a água baixa do telheiro.
+# Recorte da primeira empena da folha, sem os outros dois estudos de vão.
+static func telheiro(base:Texture2D)->Image:
+	var telhado:=base.get_image()
+	var mansarda:=Art.tex("sprites/oficio_rua_carpintaria").get_image()
+	var placa:=Image.create(telhado.get_width(),telhado.get_height()+8,false,Image.FORMAT_RGBA8)
+	telhado.convert(Image.FORMAT_RGBA8)
+	mansarda.convert(Image.FORMAT_RGBA8)
+	placa.blit_rect(telhado,Rect2i(Vector2i.ZERO,telhado.get_size()),Vector2i(0,8))
+	placa.blend_rect(mansarda,Rect2i(0,0,38,37),Vector2i(6,0))
+	return placa

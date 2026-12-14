@@ -905,3 +905,7 @@ Preservar o vão da mercearia inteiro, com o rótulo da ferramenta no alto dentr
 ### Rua da feira e alcova do pescador
 
 O toldo terracota, a porta escura e a balança identificam Lúcia na chuva. O livro do catálogo e a seta da feira têm funções distintas. O segundo suporte pertence ao estandarte quando há oferta de laranjas. A veneziana responde ao expediente. Dentro da casa de Teo, o leme e a lamparina são detalhes pessoais de parede. Nenhuma alteração de rota, interação ou save. [Vitrine e alcova](VITRINE_E_ALCOVA.md).
+
+## Rua dos ofícios • 14/12/2026
+
+[Plantas, vistas e extrato](FACHADAS_OFICIOS.md). Às 22h a padaria baixa a veneziana. Uma broa na janela e o saco de fubá sob a calha indicam lotes prontos. A corrente ainda gira a roda vazia, que acelera ao moer. O painel de Bento acompanha o turno das 7h às 18h. Na casa de Teo o varal acompanha a chuva, a retirada e a entrega da rede. Na alcova a candeia ilumina apenas a cabeceira ao anoitecer. São sinais dos estados salvos de produção, tempo e encomenda. Não criam estoque ou interação duplicada.
