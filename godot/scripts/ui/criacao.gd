@@ -113,6 +113,7 @@ func selecionar_modo(id: String) -> void:
 	if Perfis.MODOS.has(id):
 		perfil.modo = id
 		_atualizar_perfil()
+		_confirmar_perfil()
 
 func selecionar_dificuldade(id: String) -> void:
 	if Perfis.DIFICULDADES.has(id):
@@ -122,6 +123,16 @@ func selecionar_dificuldade(id: String) -> void:
 func alternar_intro() -> void:
 	perfil.pular_intro = not bool(perfil.pular_intro)
 	_atualizar_perfil()
+	_confirmar_perfil()
+
+func _confirmar_perfil() -> void:
+	if OS.is_debug_build() and (OS.has_feature("android") or "--prova-perfil" in OS.get_cmdline_user_args()):
+		RenderingServer.frame_post_draw.connect(_registrar_perfil, CONNECT_ONE_SHOT)
+
+func _registrar_perfil() -> void:
+	if is_inside_tree() and visible and _botao_intro.is_visible_in_tree():
+		var intro := "pular" if perfil.pular_intro else "assistir"
+		print("ILHA_VIVA_PERFIL t=%d valor=%s_%s_%s" % [Time.get_ticks_usec(), avatar, perfil.modo, intro])
 
 func _mostrar_origem() -> void:
 	if is_instance_valid(_origem):
@@ -159,6 +170,7 @@ func escolher_avatar(id: String) -> void:
 	if campo_nome.text in ["Fazendeira", "Fazendeiro"]:
 		campo_nome.text = "Fazendeiro" if avatar == "masculino" else "Fazendeira"
 	_atualizar_avatar()
+	_confirmar_perfil()
 
 func _atualizar_avatar() -> void:
 	_mostrar_origem()

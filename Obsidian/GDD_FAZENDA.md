@@ -808,5 +808,9 @@ Teo guarda a rede no alpendre e usa a lateral para o barco. Bento recebe materia
 
 [Percurso, custos, horários e exceções](OFICIO_DAS_FLORES.md). A vitrine da mercearia recebe a primeira encomenda. Na segunda, o jogador combina fio de pandano e meada de hibisco. A peneira transforma uma escolha territorial permanente em uma fonte limitada de insumos para a horta ou para as aves. Uma noite por carga e três dias de descanso após a retirada. Não há prazo nem recompensa em moedas. Não altera a etapa vigente.
 
-### Tinturaria do Cabo · ensaio isolado
+### Tinturaria do Cabo · ensaio histórico da PR #29
 A oeste do Cabo, das 6 às 22h, a estufa de Kanto recebe uma flor no canteiro esquerdo. No dia seguinte colha as pétalas, use a cuba central e teça no tear direito. A faixa de amarra vale duas sementes de nabo na vitrine. Após a troca, espere outra manhã para recomeçar. Os intermediários ficam na sala. A falta de espaço preserva a faixa. Sem dependência da peneira de Lúcia. Kanto deixa recados conforme a hora. Presença física e arte própria pendentes.
+
+### Tinturaria do Cabo · revisão jogável sobre a13931d
+
+Pela trilha do Cabo, entre pela porta em arco de 6h até antes das 22h. A ala de secagem se abre à direita da vitrine. A mão lê a receita no varal e conversa com Kanto, que percorre a bancada sem bloquear a saída. O lote pertence à oficina. Uma flor semeada rende pétalas na manhã seguinte, passa pela cuba e pelo tear e vira uma faixa. Troque na vitrine por duas sementes de nabo. No dia seguinte pode iniciar outro lote. A sala tem 19 × 10 células e preserva as coordenadas do salão anterior. Ver [provas da integração](TINTURARIA_CABO.md).

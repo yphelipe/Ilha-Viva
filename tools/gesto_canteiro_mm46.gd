@@ -8,20 +8,20 @@ const T=preload("res://scripts/ui/touch.gd")
 func _init():
 	call_deferred("rodar")
 
-func deslizar(painel, avatar, duracao, dt, atraso, partida=null):
+func deslizar(painel, avatar, duracao, dt, atraso, partida=null,origem=180.0):
 	var s=partida if partida!=null else F.nova_carreira_configurada(P.criar("vida_livre","classico",true))
 	s.avatar=avatar
 	var inicio=InputEventScreenTouch.new()
 	inicio.index=0
 	inicio.pressed=true
-	inicio.position=Vector2(52,180)
+	inicio.position=Vector2(52,origem)
 	painel._input(inicio)
 	var tempo=0.0
 	while tempo+dt<duracao-atraso:
 		tempo+=dt
 		var drag=InputEventScreenDrag.new()
 		drag.index=0
-		drag.position=Vector2(52,180+72*tempo/duracao)
+		drag.position=Vector2(52,origem+(252-origem)*tempo/duracao)
 		painel._input(drag)
 		s.mover(painel.vetor,dt)
 		s.tick_mundo(dt)
@@ -77,6 +77,28 @@ func rodar():
 				corrigidos+=1
 	assert(corrigidos==36)
 	print("PARADAS_MM47_OK ",corrigidos)
+	# Confirmar as paradas de e8ad690 sem disparar a mira de solo.
+	# No headless a janela padrão é 16:9. Reproduzir o canvas de 1170×540 do aparelho.
+	p.ctl.size=Vector2(585,270)
+	p._layout()
+	assert(p.ctl.size==Vector2(585,270))
+	var miras:=[0]
+	p.toque_solo=func(_p):
+		miras[0]+=1
+		return Callable()
+	var ensaios:=0
+	for avatar in ["masculino","feminino"]:
+		for dt in [.016,.05,.0833,.125,.20,.24]:
+			for atraso in [.0,.12,.24,.40,.55]:
+				for y in [158.0,171.718,174.075]:
+					var sim=F.nova_carreira_configurada(P.criar("vida_livre","classico",true))
+					sim.pos.y=y
+					var duracao:=1.45 if y==158.0 else 1.25
+					var r=deslizar(p,avatar,duracao,dt,atraso,sim,192.0)
+					assert(r[1] and sim.alvo().x==7,str([avatar,y,dt,atraso,r]))
+					ensaios+=1
+	assert(ensaios==180 and miras[0]==0)
+	print("TINTURA_PARADAS_OK ",ensaios)
 	print("GESTO_MM46_OK")
 	p.queue_free()
 	await process_frame

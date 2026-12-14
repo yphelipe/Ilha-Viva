@@ -37,6 +37,10 @@ func conferir(id: String, tipo: String, arte: String = "") -> void:
 	if not linhas.has(tx):
 		linhas[tx] = tx.get_image().get_used_rect().end.y
 	var eixo := tx.get_width()*0.5
+	if id=="tinturaria":
+		exigir(tx is AtlasTexture and tx.region == Rect2(0,47,122,40) and not sp.region_enabled, "Recorte nativo da tinturaria")
+		exigir(tx.get_size() == Vector2(122,40) and linhas[tx] == 40, "Contato no último pixel da base do Cabo")
+		exigir(sp.position == Vector2(1587,-40) and sombra.position == Vector2(1648,0), "Apoio da fachada junto à via")
 	if id=="pomar1":
 		# Medido nos dois derivados da inspeção de Jarbas. Verificar a
 		# raiz e a posição de mundo independentemente do metadado do nó.

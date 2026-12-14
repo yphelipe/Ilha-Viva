@@ -44,9 +44,9 @@ if [[ -n "${OFICIO_SLOT:-}" ]]; then
     exit 0
 fi
 tinturaria() {
-    export ROTA_AVATAR=$1 COSTA_OUT="$out/tinturaria_$1"
+    export ROTA_AVATAR=$1 COSTA_OUT="$out/tinturaria_$1${TINTA_MODO:+_$TINTA_MODO}"
     mkdir -p "$COSTA_OUT"
-    prova "tinturaria_$1" "TINTURA_OK $1" "${args[@]}" -s "$PWD/tools/rota_tinturaria.gd"
+    prova "tinturaria_$1${TINTA_MODO:+_$TINTA_MODO}" "TINTURA_OK $1" "${args[@]}" -s "$PWD/tools/rota_tinturaria.gd"
 }
 if [[ -n "${TINTURA_SLOT:-}" ]]; then
     tinturaria feminino
@@ -68,8 +68,10 @@ cabo feminino
 cabo masculino
 oficio feminino
 oficio masculino
-tinturaria feminino
+TINTURA_SLOT="$(realpath "$out")/faixa.json" tinturaria feminino
 tinturaria masculino
+TINTA_MODO=historia tinturaria masculino
+SLOT_FAIXA="$(realpath "$out")/faixa.json" prova marcha_tinta MARCHA_KANTO_OK "${args[@]}" -s "$PWD/tools/marcha_tinturaria.gd"
 for avatar in feminino masculino; do
     ROTA_AVATAR="$avatar" COSTA_OUT="$out/$avatar" prova "tramas_$avatar" "TRAMAS_OK $avatar" "${args[@]}" -s "$PWD/tools/rota_tramas.gd"
 done

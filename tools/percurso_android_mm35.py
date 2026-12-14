@@ -64,9 +64,11 @@ def caminhar_ate_roca(k):
         log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
         return re.findall(r"ILHA_VIVA_PARADA t=(\d+) y=([0-9.]+) alvo=(\d+),(\d+)", log)
 
-    for duracao in (1450, 900, 900):
+    # Centro y214, raio 26. Iniciar dentro da área exclusiva do analógico,
+    # sem habilitar a mira do solo. A terceira correção tolera frames perdidos.
+    for duracao in (1450, 900, 1250):
         antes = paradas()[-1:]
-        adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), duracao)
+        adb("shell", "input", "swipe", round(52*k), round(192*k), round(52*k), round(252*k), duracao)
         for _ in range(12):
             time.sleep(0.5)
             fim = paradas()[-1:]
@@ -99,6 +101,13 @@ def toque_confirmado(tocar, evento, valor):
             return
         time.sleep(0.5)
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
+
+
+def escolher_perfil(centro, toque):
+    # Provar cada escolha renderizada antes de tocar no botão seguinte.
+    toque_confirmado(lambda: toque(centro - 52, 195), "PERFIL", "masculino_historia_assistir")
+    toque_confirmado(lambda: toque(centro + 160, 62), "PERFIL", "masculino_vida_livre_assistir")
+    toque_confirmado(lambda: toque(centro + 118, 199), "PERFIL", "masculino_vida_livre_pular")
 
 
 def abrir_vigia(centro, toque, tela):
@@ -167,11 +176,14 @@ def ensaiar(pasta):
         time.sleep(0.65)
 
     # Painéis centralizados, área útil expandida horizontalmente.
-    toque(centro - 52, 195)    # avatar masculino
-    toque(centro + 160, 62)    # vida livre
-    toque(centro + 118, 199)   # pular introdução
-    tela("perfil")
     vigia = os.getenv("MM60_VIGIA") == "1"
+    if vigia:
+        escolher_perfil(centro, toque)
+    else:
+        toque(centro - 52, 195)
+        toque(centro + 160, 62)
+        toque(centro + 118, 199)
+    tela("perfil")
     if vigia:
         toque_confirmado(lambda: toque(centro + 157, 224), "PAINEL", "fazenda")
     else:

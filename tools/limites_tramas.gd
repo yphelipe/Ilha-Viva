@@ -84,3 +84,23 @@ func limites_tinta():
 	s.minute=1320
 	assert(not s.usar().ok and D.fase(s)==5)
 	assert(not D.validar({D.INICIO:2,D.PASSO:1,D.ENTREGA:2},2))
+	# Um slot no varal nunca deve voltar com Kanto sobre os pés.
+	s.minute=720
+	s.inv.semente_nabo=12
+	for x in range(14,18):
+		s.pos=F._centro(Vector2i(x,6))
+		var copia:=F.new()
+		assert(copia.de_dict(s.para_dict())=="")
+		assert(copia.pos==s.pos and copia.loc=="tinturaria" and D.fase(copia)==5)
+		for i in 240:
+			var antes:Vector2=copia.kanto.pos
+			copia.tick_mundo(0.05)
+			assert(copia._pe_livre(copia.pos) and not copia._pe_livre(copia.kanto.pos))
+			assert(antes.distance_to(copia.kanto.pos)<=1.001)
+		s.pos=F._centro(Vector2i(x,5))
+		assert(s.contexto().tipo=="bilhete_kanto" and s.usar().ok and D.fase(s)==5)
+	for c in [Vector2i(2,7),Vector2i(5,5),Vector2i(10,7),Vector2i(12,7),Vector2i(13,7),Vector2i(15,4)]:
+		assert(not s._pe_livre(F._centro(c)))
+	for x in range(1,18):
+		assert(s._pe_livre(F._centro(Vector2i(x,8))))
+	print("SECAGEM_OK 4 retomadas 960 passos")

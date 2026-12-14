@@ -1598,10 +1598,10 @@
    }
   },
   "tinturaria": {
-   "funcao": "Tingir e tecer faixas de amarra na estufa de Kanto.",
+   "funcao": "Tingir e tecer faixas de amarra com Kanto.",
    "implantacao": "Enseada a oeste do Cabo das Flores. Trilha sul com retorno pela mesma porta.",
-   "relacao_fachada": "Vitrine de panos à direita da porta, sobre a bancada de retirada. O envidraçado dá para os fundos.",
-   "expansao": "Protótipo. Rever antecâmara e secagem com a fachada e o interior próprios.",
+   "relacao_fachada": "Porta à esquerda, vitrine do lado do tear e secagem na ala direita.",
+   "expansao": "Abertura sul entre o salão de trabalho e a secagem. Preserva a circulação anterior.",
    "evidencia_projeto": "tools/rota_tinturaria.gd",
    "zonas": [
     {
@@ -1643,24 +1643,65 @@
        8
       ]
      ]
+    },
+    {
+     "id": "fios",
+     "uso": "Conferir a secagem",
+     "acessos": [
+      [
+       15,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "kanto",
+     "uso": "Conversar",
+     "acessos": [
+      [
+       15,
+       7
+      ]
+     ]
     }
    ],
    "decoracao_sem_acesso": {
-    "bancada_vasos": "estante de vasos encostada na parede de vidro, atras do canteiro esquerdo; sem funcao"
+    "prateleira": "Reserva de vasos no fundo do canteiro, acima do alcance."
    },
    "estrutura": {
     "comodos": [
      {
       "id": "atelier",
-      "uso": "cultivo e tingimento",
+      "uso": "Cultivo, banho e tear",
       "seed": [
        6,
        8
       ]
+     },
+     {
+      "id": "secagem",
+      "uso": "Fios e atendimento de Kanto",
+      "seed": [
+       15,
+       8
+      ]
      }
     ],
-    "justificativa_integrada": "A luz e a água da estufa servem tanto ao cultivo como ao banho. O corredor liga as duas bancadas sem degraus.",
-    "portas_internas": []
+    "portas_internas": [
+     {
+      "liga": [
+       "atelier",
+       "secagem"
+      ],
+      "cells": [
+       [
+        13,
+        8
+       ]
+      ],
+      "acesso": "livre"
+     }
+    ]
    }
   }
  },

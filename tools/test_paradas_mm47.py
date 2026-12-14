@@ -18,7 +18,7 @@ class Parada(TestCase):
         def comando(*args):
             if args[0] == "logcat":
                 return "\n".join(logs).encode()
-            self.assertEqual(args[:7], ("shell", "input", "swipe", 104, 360, 104, 504))
+            self.assertEqual(args[:7], ("shell", "input", "swipe", 104, 384, 104, 504))
             movimentos.append(args[-1])
             y, linha = posicoes[len(movimentos)-1]
             if linha:
@@ -127,6 +127,22 @@ class Parada(TestCase):
             with self.assertRaisesRegex(AssertionError, "Caminhos"):
                 rota.conferir_antes_da_pausa([7, 13])
 
+    def test_perfil_tres_quadros_distintos(self):
+        toques, respostas = [], []
+        for i, estado in enumerate(["historia_assistir", "vida_livre_assistir", "vida_livre_pular"]):
+            anterior = respostas[-1] if respostas else b""
+            respostas.extend([anterior]*4 + [f"ILHA_VIVA_PERFIL t={i} valor=masculino_{estado}".encode()])
+        with patch.object(rota, "adb", side_effect=respostas), patch.object(rota.time, "sleep"):
+            rota.escolher_perfil(292.5, lambda x,y: toques.append((x,y)))
+        self.assertEqual(toques, [(240.5,195),(452.5,62),(410.5,199)])
+
+    def test_perfil_nao_repete_toque_sem_quadro_novo(self):
+        toques = []
+        with patch.object(rota, "adb", return_value=b"ILHA_VIVA_PERFIL t=1 valor=masculino_historia_assistir"), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "PERFIL"):
+                rota.escolher_perfil(292.5, lambda x,y: toques.append((x,y)))
+        self.assertEqual(toques, [(240.5,195)])
+
     def test_vigia_quadros_atrasados(self):
         toques, fotos, respostas = [], [], []
         for i, valor in enumerate(["mochila","diario","colecoes","memorias_lugar","diario","rota"]):
@@ -168,6 +184,13 @@ class Parada(TestCase):
     def test_paradas_reais(self):
         for y in (174.58, 168.18, 175.123):
             self.assertEqual(self.simular([(y, 11), (215, 14)]), [1450, 900])
+
+    def test_paradas_tinturaria(self):
+        self.assertEqual(self.simular([(171.718, 11), (174.075, 11), (233, 15)]), [1450, 900, 1250])
+
+    def test_terceira_parada_ausente_na_pr31(self):
+        with self.assertRaisesRegex(AssertionError, "Sem confirmação de parada pelo Godot"):
+            self.simular([(171.718, 11), (174.075, 11), (174.075, None)])
 
     def test_amostra_antiga_nao_autoriza_cultivo(self):
         with self.assertRaisesRegex(AssertionError, "confirmação"):
