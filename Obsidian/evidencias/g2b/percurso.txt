@@ -1,0 +1,67 @@
+TERRA_FIRME acessiveis=5077 ilhotas=[(100, 33), (101, 32)]
+CIRCULACAO_VILA checks=205 travessias=46 portas=7 falhas=0
+CIRCULACAO_VILA_OK
+CONTINUAR_G2B [P: (242.5, 105.0), S: (100.0, 22.0)][P: (0.0, 0.0), S: (585.0, 270.0)]
+ALVO fazenda(52, 14){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Lúcia", "rota_quadra": "mercearia", "texto": "Balcão ao sul do varal · Aberto · 08h–20h" } 08:10
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 09:00
+ALVO mercearia(7, 8){ "tipo": "catalogo", "rotulo": "Catálogo", "ok": true } 09:00
+ALVO fazenda(56, 9){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Teo", "rota_quadra": "teo", "texto": "Casa no caminho do lago · Teo pesca junto ao barco" } 09:50
+BARCO (65, 9)
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 10:10
+ALVO teo(4, 7){ "tipo": "ler", "rotulo": "Observar", "ok": true, "texto": "Mesa de limpar peixe. As espinhas vao para o adubo." } 10:30
+ALVO fazenda(74, 13){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Bento", "rota_quadra": "oficina", "texto": "Encomendas na porta ao sul · Aberto · 07h–18h" } 11:50
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 12:20
+ALVO oficina(12, 5){ "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true } 12:40
+ALVO fazenda(54, 23){ "tipo": "encontro", "rotulo": "Banco de Teo", "ok": true } 13:20
+ALVO fazenda(52, 18){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Praça", "rota_quadra": "praca", "texto": "Quadro a leste do poço · Consulte a agenda" } 13:30
+ALVO fazenda(60, 19){ "tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true } 13:50
+QUADRA_G2B_OK feminino passos 1009 toques 3 filme 0
+CONTINUAR_G2B [P: (242.5, 105.0), S: (100.0, 22.0)][P: (0.0, 0.0), S: (585.0, 270.0)]
+ALVO fazenda(52, 14){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Lúcia", "rota_quadra": "mercearia", "texto": "Balcão ao sul do varal · Aberto · 08h–20h" } 08:10
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 09:00
+ALVO mercearia(7, 8){ "tipo": "catalogo", "rotulo": "Catálogo", "ok": true } 09:00
+ALVO fazenda(56, 9){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Teo", "rota_quadra": "teo", "texto": "Casa no caminho do lago · Teo pesca junto ao barco" } 09:50
+BARCO (65, 9)
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 10:10
+ALVO teo(4, 7){ "tipo": "ler", "rotulo": "Observar", "ok": true, "texto": "Mesa de limpar peixe. As espinhas vao para o adubo." } 10:30
+ALVO fazenda(74, 13){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Bento", "rota_quadra": "oficina", "texto": "Encomendas na porta ao sul · Aberto · 07h–18h" } 11:50
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 12:20
+ALVO oficina(12, 5){ "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true } 12:40
+ALVO fazenda(54, 23){ "tipo": "encontro", "rotulo": "Banco de Teo", "ok": true } 13:20
+ALVO fazenda(52, 18){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Praça", "rota_quadra": "praca", "texto": "Quadro a leste do poço · Consulte a agenda" } 13:30
+ALVO fazenda(60, 19){ "tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true } 13:50
+QUADRA_G2B_OK masculino passos 1009 toques 3 filme 0
+TEO (60, 12) 48 12:50
+PASSOU (58, 12) 13:10
+PASSOU (59, 12) 13:10
+PASSOU (63, 12) 13:20
+PASSOU (59, 12) 13:30
+PASSOU (58, 12) 13:40
+PASSOU (58, 17) 13:40
+PASSOU (62, 19) 13:50
+PASSOU (65, 18) 14:00
+PASSOU (67, 19) 14:10
+PASSOU (69, 19) 14:10
+PASSOU (72, 18) 14:20
+PASSOU (72, 20) 14:20
+PASSOU (65, 19) 14:30
+PASSOU (60, 19) 14:40
+FIM_PORTOES true 0
+PORTOES_OK
+TEO (60, 12) 48 12:50
+PASSOU (58, 12) 13:10
+PASSOU (59, 12) 13:10
+PASSOU (63, 12) 13:20
+PASSOU (59, 12) 13:30
+PASSOU (58, 12) 13:40
+PASSOU (58, 17) 13:40
+PASSOU (62, 19) 13:50
+PASSOU (65, 18) 14:00
+PASSOU (67, 19) 14:10
+PASSOU (69, 19) 14:10
+PASSOU (72, 18) 14:20
+PASSOU (72, 20) 14:20
+PASSOU (65, 19) 14:30
+PASSOU (60, 19) 14:40
+FIM_PORTOES true 0
+PORTOES_OK

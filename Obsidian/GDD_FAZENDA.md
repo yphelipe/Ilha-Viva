@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## G2-B | Rua de trabalho e praça · piloto isolado
+
+A mercearia abre às 8 h e recolhe a sacaria às 20 h. O varal indica o balcão, o banco com bilhete indica a agenda. O secador de peixe orienta até a residência de Teo e informa se o pescador está em casa ou junto ao barco. O telheiro da pilha norte indica onde encomendar com Bento, das 7 às 18 h. Use a mão e A nas pontas de serviço. A placa de pedidos responde à fila ativa e a madeira da bancada à encomenda da ampliação. O portão de carga da loja deixa a entrada pública livre. Nenhum serviço exige atravessar uma casa particular.
+
+[Mapa, interações e prova comparativa](G2B_QUADRA_VILA.md). Sem residência nova para Lúcia. Revisão visual e integração dependem de G1 e G2-A.
+
 ## G1 | Ponta da Costa, piloto A em revisão
 
 A entrada pelo oeste liga a placa do coqueiro à bifurcação da restinga. A trilha estreita acompanha a duna e se dissolve na praia. A placa com dois mourões indica o caminho da Vigia ao norte. A ravenala marca o bosque ao sul. Samambaias e flores baixas deixam passagens livres. As rochas ocupam água já bloqueada e os novos pés de copa ficam em apoios já sólidos. As copas cedem visualmente quando a pessoa passa atrás.
