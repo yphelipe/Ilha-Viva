@@ -418,3 +418,7 @@ A disponibilidade da ação seguinte muda no mesmo quadro da coleta. Proteger o 
 ## Oficina | Controle virtual em teste isolado
 
 A área de toque precisa acompanhar o viewport. Sem dimensão explícita no projeto mínimo a entrada não foi capturada. Com a área conferida, qa_touch_bento.gd percorreu a lateral da bancada e voltou. Doze combinações de largura (480 e 585 por 270), passos simulados (30, 60 e 120 Hz) e Bento parado (8,4 ou 10,4), sem erros. Soltura normal na primeira posição e cancelamento na segunda. Sem caminhadas simultâneas do NPC, partida completa, teste físico ou medição de desempenho. Procedimento em .agents/skills/ilha-viva-playtest/SKILL.md.
+
+## Primeiro dia | Horta antes da casa
+
+Em QA isolado, usar movimento e ferramentas antes de visitar a casa, voltar e recarregar. O progresso anterior conta. No Clássico, as quatro missões deixam 300 moedas e a galinha consome tudo. Ração x6 custa mais 24. O diário agora antecipa essa escolha e reconhece uma encomenda pendente. Sem mudar preços. Teste com godot --headless --path godot --script res://tests/qa_horta_primeiro_ovo.gd passou para os dois avatares e três dificuldades. Compra direta pela simulação. Falta verificar descoberta da loja, leitura na tela e percurso até o primeiro ovo em jogo completo. Em novas missões, testar também a ordem inversa, custo do cuidado e retorno após salvar.
