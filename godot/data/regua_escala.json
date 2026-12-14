@@ -990,6 +990,50 @@
     42
    ],
    "nota": "Fibras, escala nativa da peça."
+  },
+  "beiral_galpao": {
+   "w": [
+    118,
+    118
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "beiral_fibras": {
+   "w": [
+    120,
+    120
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "varanda_fibras": {
+   "w": [
+    118,
+    118
+   ],
+   "h": [
+    42,
+    42
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "junco_cortado": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Fibras, escala nativa da peça."
   }
  },
  "ativos": {
@@ -1295,11 +1339,17 @@
   "sprites/galpao_enseada_fibras": "galpao_fibras",
   "sprites/junco_enseada_fibras": "junco_maduro",
   "sprites/molho_enseada_fibras": "feixe_verde",
-  "sprites/rosto_enseada_fibras": "retrato",
+  "sprites/retrato_bako_enseada_fibras": "retrato",
   "sprites/saleta_enseada_fibras": "sala_fibras",
   "sprites/ventilado_enseada_fibras": "sala_fibras",
   "sprites/trancaria_enseada_fibras": "oficina",
-  "sprites/tendal_enseada_fibras": "tendal_fibras"
+  "sprites/tendal_enseada_fibras": "tendal_fibras",
+  "sprites/cobertura_enseada_fibras": "beiral_galpao",
+  "sprites/palhoca_enseada_fibras": "beiral_fibras",
+  "sprites/faixa_enseada_fibras": "interior_movel",
+  "sprites/alpendre_enseada_fibras": "varanda_fibras",
+  "sprites/broto_enseada_fibras": "junco_cortado",
+  "sprites/veneziana_enseada_fibras": "interior_movel"
  },
  "regras": {
   "crescimento_monotonico": [

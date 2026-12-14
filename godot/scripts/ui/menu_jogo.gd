@@ -309,6 +309,8 @@ func _comer(item: String) -> void:
 
 ## Diario: missoes ativas com progresso, total cumprido e o estado das melhorias de ferramenta.
 func _diario() -> void:
+	if sim.prog.stats.has("fibra_pedido") or sim.prog.stats.has("fibra_ultima"):
+		status.text="Faixa de Kanto · "+sim.Fibras.pista(sim)
 	var y: float = 0.0
 	var ativas: Array = sim.prog.ativas(sim)
 	var feitas: int = sim.prog.missoes_ok.size()

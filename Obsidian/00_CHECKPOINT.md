@@ -1,5 +1,15 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Enseada das Fibras · bairro experimental além do Cabo
+
+Na Tinturaria, entre 6 e 22 horas, procure Kanto à direita e escolha **Aceitar pedido de faixa**. O Diário registra a próxima tarefa no rodapé. Pelo mapa, marque a Ponte das Fibras a oeste. A passagem tem dois tiles livres com água dos lados. A trilha reta leva ao galpão de venezianas e o desvio ao sul chega à varanda dos cestos e ao Juncal.
+
+1. Colha com a mão no juncal. Leve o feixe verde ao tendal à direita do galpão. Ele usa a mesma regra de uma noite do Secador do Cais. Não ocupa a bandeja de comida.
+2. Quando os feixes ficarem dourados, retire a fibra. Entregue-a a Bako na Casa de trançado. Ele ensina a cruzar as pontas e deixa a primeira trama sob o peso até amanhã.
+3. Termine a faixa na bancada da janela e troque-a com Kanto por três adubos. Com a pilha cheia, a faixa fica reservada. Outro barco chega no dia seguinte. A encomenda não consome a flor nem a faixa de tingimento.
+
+[Capturas, limites e validação](ENSEADA_FIBRAS.md). Integração experimental, sem aprovação artística final.
+
 ## Integração experimental do Cabo · 14/12/2026
 
 A execução 49328099029 conferiu as 25 texturas mas falhou antes da roça, sem confirmar a abertura da fazenda. Agora a prova exige um quadro novo do avatar, do modo e da introdução antes de começar. São 19 testes do roteiro. A prova local por eventos de tela a 6 FPS chegou à rota do Vigia.

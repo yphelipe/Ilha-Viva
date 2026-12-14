@@ -5,6 +5,8 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const Fibras=preload("res://scripts/sim/fibras.gd")
+var bako:=preload("res://scripts/sim/kanto.gd").new(152.0,200.0)
 var kanto:=preload("res://scripts/sim/kanto.gd").new()
 const Oficio = preload("res://scripts/sim/oficio_flores.gd")
 const Florada = preload("res://scripts/sim/florada.gd")
@@ -276,6 +278,7 @@ func _corpos_exteriores() -> Array:
 	return corpos
 
 func _corpos_locais() -> Array:
+	if loc=="trancado": return [Pegada.humano(bako.pos)]
 	if loc=="tinturaria": return [Pegada.humano(kanto.pos)]
 	if loc == "fazenda":
 		return _corpos_exteriores()
@@ -562,6 +565,11 @@ func tick_mundo(dt: float) -> void:
 	if not is_finite(dt) or dt <= 0.0:
 		return
 	dt = minf(dt, 0.25)
+	if loc=="trancado":
+		# Seleciona cestos de manhã. Concentra-se na aula ao meio-dia.
+		bako.pausa_dir=4.0 if minute<660 or minute>=1020 else 0.9
+		bako.pausa_esq=4.0 if minute>=660 and minute<1020 else 1.2
+		bako.andar(pos,dt)
 	if loc=="tinturaria": kanto.andar(pos,dt)
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
 	vizinhos.visita_oficio=prog.stats.has(Oficio.BANHO) and not prog.stats.has(Oficio.TELA)
@@ -919,6 +927,9 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc in ["trancado","secagem"] or (loc=="fazenda" and c==Fibras.JUNCO):
+		var fibra:=Fibras.contexto(self,c)
+		if not fibra.is_empty(): return fibra
 	if loc == "fazenda" and c == lay.PORTEIRA and tool_name() == "mao":
 		var livre: bool = not lay.porteira_aberta or not vao_ocupado()
 		return {"tipo":"porteira","ok":livre,"rotulo":("Fechar porteira" if livre else "Passagem ocupada") if lay.porteira_aberta else "Abrir porteira"}
@@ -1418,7 +1429,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
-	if tipo in ["placa_istmo","bilhete_kanto","falar_kanto"]: return ctx
+	if tipo=="fibras": return Fibras.usar(self,ctx)
+	if tipo in ["placa_istmo","bilhete_kanto","falar_kanto","falar_bako"]: return ctx
 	if tipo=="tinturaria": return Tinturaria.usar(self,ctx)
 	if tipo=="oficio_flores": return Oficio.usar(self,ctx)
 	if tipo=="florada":
@@ -3128,6 +3140,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Fibras.validar(dados,int(d.dia)): return "encomenda de fibras inválida"
 	if not Tinturaria.validar(dados,int(d.dia)): return "lote da tinturaria inválido"
 	if not Oficio.validar(dados,int(d.dia)): return "sequência da peneira inválida"
 	if not Florada.validar(dados,int(d.dia)):
@@ -3418,6 +3431,7 @@ func de_dict(d: Variant) -> String:
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
 	pos = Vector2(ajuste.pos)
 	kanto.iniciar(pos)
+	bako.iniciar(pos)
 	soil = {}
 	for s in d.solo:
 		var cultura: String = String(s[4])

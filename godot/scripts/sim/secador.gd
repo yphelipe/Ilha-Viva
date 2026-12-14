@@ -26,6 +26,9 @@ static func receita(s:Object) -> String:
 		2: return "laranja"
 	return ""
 
+static func pronto(dia:int,inicio:int)->bool:
+	return dia>inicio
+
 static func estado(s:Object) -> String:
 	var st:Dictionary=s.prog.stats
 	if not st.has(BASE):
@@ -34,7 +37,7 @@ static func estado(s:Object) -> String:
 		return "base"
 	if not st.has(LOTE):
 		return "livre"
-	return "pronto" if s.day>st[DATA] else "secando"
+	return "pronto" if pronto(s.day,st[DATA]) else "secando"
 
 static func _acao(s:Object,tipo:String,rotulo:String,dica:String) -> Dictionary:
 	# Vincular a ação ao dia e à colheita para recusar inclusive comandos

@@ -62,9 +62,15 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	opcoes.position = Vector2(12 + dx, ALT - 26)
 	Estilo.entrada(caixa)
 	caixa.add_child(opcoes)
-	if id=="kanto":
-		nome.text="Kanto · Tinturaria"
-		texto.text=sim.Tinturaria.fala(sim)
+	if id in ["kanto","bako"]:
+		nome.text="Kanto · Tinturaria" if id=="kanto" else "Bako · Trançado"
+		texto.text=sim.Tinturaria.fala(sim) if id=="kanto" else sim.Fibras.fala(sim)
+		var proposta:String=sim.Fibras.convite(sim,id)
+		if proposta!="":
+			var fase:int=sim.Fibras.fase(sim)
+			var dia:int=sim.day
+			var btn:=Estilo.botao(opcoes,fonte,Vector2(94,0),Vector2(194,18),proposta,_fibras.bind(fase,dia),false)
+			btn.name="trocar_fibras"
 		_digita()
 		Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(86,18),"Despedir",fechar_menu,false).name="despedir"
 		return
@@ -76,6 +82,14 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
 	texto.text = String(r.texto) + ("   +%d amizade" % int(r.pontos) if int(r.pontos) > 0 else "")
 	_menu_principal()
+
+func _fibras(fase:int,dia:int):
+	var botao:=opcoes.get_node("trocar_fibras") as Button
+	if botao.disabled: return
+	botao.disabled=true
+	texto.text=sim.Fibras.conversar(sim,id,fase,dia)
+	_digita()
+	partilhou.emit()
 
 func _expressao(e: String) -> void:
 	if is_instance_valid(retrato):

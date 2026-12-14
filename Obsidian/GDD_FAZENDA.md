@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Enseada das Fibras · bairro experimental além do Cabo
+
+Na Tinturaria, entre 6 e 22 horas, procure Kanto à direita e escolha **Aceitar pedido de faixa**. O Diário registra a próxima tarefa no rodapé. Pelo mapa, marque a Ponte das Fibras a oeste. A passagem tem dois tiles livres com água dos lados. A trilha reta leva ao galpão de venezianas e o desvio ao sul chega à varanda dos cestos e ao Juncal.
+
+1. Colha com a mão no juncal. Leve o feixe verde ao tendal à direita do galpão. Ele usa a mesma regra de uma noite do Secador do Cais. Não ocupa a bandeja de comida.
+2. Quando os feixes ficarem dourados, retire a fibra. Entregue-a a Bako na Casa de trançado. Ele ensina a cruzar as pontas e deixa a primeira trama sob o peso até amanhã.
+3. Termine a faixa na bancada da janela e troque-a com Kanto por três adubos. Com a pilha cheia, a faixa fica reservada. Outro barco chega no dia seguinte. A encomenda não consome a flor nem a faixa de tingimento.
+
+[Capturas, limites e validação](ENSEADA_FIBRAS.md). Integração experimental, sem aprovação artística final.
+
 ## Cabo das Flores · piloto
 
 A leste do mirante, o istmo leva a um capão de hibiscos, frangipanis e flamboyants. Escolha Cabo das Flores no mapa. Use a mão em um hibisco e siga o guia até o outro para levar pólen. O lado escolhido muda o lugar da colheita. Durma e volte à planta polinizada para retirar uma flor silvestre. O ciclo reabre três dias depois da colheita. A flor serve nas receitas existentes.

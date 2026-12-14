@@ -45,13 +45,17 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False):
+def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if tinta:
+    if fibras:
+        st = dados["progresso"]["stats"]
+        condicao(dados["loc"]=="secagem" and dados["dia"]==2 and dados["facing"]=="cima"
+                 and st["fibra_tendal"]==1 and "fibra_seca" not in st, "Tendal fora da etapa de retirada")
+    elif tinta:
         condicao(dados["loc"]=="tinturaria" and dados["dia"]==2 and dados["facing"]=="cima"
                  and dados["progresso"]["stats"]["tinta_passo"]==5, "Faixa ausente")
     elif oficio:
@@ -92,6 +96,23 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False):
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if fibras:
+            from PIL import Image
+            antes = foto(pasta,"tendal_pronto")
+            ref = Image.open("boot_out/fibras/feminino/pronto_2x.png").convert("RGB")
+            regiao = (374,136,776,330)
+            erro = min(diferenca(ref.crop(regiao), antes.crop((374+x,136+y,776+x,330+y)))
+                       for x in range(6,13) for y in range(-2,3))
+            condicao(erro < 22, f"Galpão divergente no emulador, {erro:.2f}")
+            adb("shell", "input", "tap", 1090, 460)
+            esperar("ILHA_VIVA_FIBRAS secagem retirada")
+            time.sleep(2)
+            depois = foto(pasta,"tendal_vazio")
+            area = (620,260,742,296)
+            difer = diferenca(antes.crop(area),depois.crop(area))
+            condicao(difer > 4, f"Tendal sem mudança após A, {difer:.2f}")
+            print(f"::notice title=Tendal Android::Dia 2, modo avião, galpão RGB {erro:.2f}, retirada por A, mudança {difer:.2f}")
+            return
         if tinta:
             quadro = foto(pasta, "faixa")
             # Mesmo centro no aparelho e na captura 2× do percurso. O HUD
@@ -140,4 +161,4 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False):
 
 
 if __name__ == "__main__":
-    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv)
+    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv)

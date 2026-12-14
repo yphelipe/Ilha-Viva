@@ -339,6 +339,8 @@ func _atualizar() -> void:
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
 			if previa.destino=="tinturaria":
 				menu.status.text="6 às 22h · "+s.Tinturaria.pista(s)
+			elif previa.destino in ["ponte_fibras","secagem","trancado","juncal"]:
+				menu.status.text="Faixa de Kanto · "+s.Fibras.pista(s)
 			elif previa.destino=="cabo":
 				menu.status.text=s.Florada.pista(s)
 			elif previa.destino=="secador":

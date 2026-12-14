@@ -374,6 +374,7 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.id in ["secagem","trancado"]: fibras.fachada(sp,o.id)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:

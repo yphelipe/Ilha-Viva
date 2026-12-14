@@ -23718,30 +23718,6 @@
    "status": "candidato",
    "note": "One straight long wooden footbridge spanning from left to right. Seen from above looking south. Walkway of vertical plan"
   },
-  "candidatos/enseada_fibras/broto_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/broto_enseada_fibras.png",
-   "w": 26,
-   "h": 26,
-   "sha256": "2df4ff7d8571a54a9595ac8a8e83996186369bfa49ea97e1e8c3a60ad2a5acda",
-   "pixellab_job": "H3_broto_enseada_fibras:sync",
-   "ledger_id": "H3_broto_enseada_fibras",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A very low wide cut clump of wetland sedge. Short yellow cut reed stubble in the middle, several fresh green leaf shoots"
-  },
-  "candidatos/enseada_fibras/veneziana_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/veneziana_enseada_fibras.png",
-   "w": 32,
-   "h": 32,
-   "sha256": "3a02b27f404d0fe44c95e0fd7415577047c3abcd39054f09518a7100af967379",
-   "pixellab_job": "H3_veneziana_enseada_fibras:sync",
-   "ledger_id": "H3_veneziana_enseada_fibras",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One rectangular teak louvered shutter. Straight horizontal slats with dark gaps. Chunky square wooden frame, bright wood"
-  },
   "sprites/bako_enseada_fibras": {
    "file": "godot/art/sprites/bako_enseada_fibras.png",
    "w": 22,
@@ -23814,8 +23790,8 @@
    "status": "candidato",
    "note": "Four compact green bundles of freshly cut wet long narrow reeds tied with brown string at the top hanging straight down "
   },
-  "sprites/rosto_enseada_fibras": {
-   "file": "godot/art/sprites/rosto_enseada_fibras.png",
+  "sprites/retrato_bako_enseada_fibras": {
+   "file": "godot/art/sprites/retrato_bako_enseada_fibras.png",
    "w": 55,
    "h": 63,
    "sha256": "f2a04e6f307e514e10e7a58591df2dd23b0876d3ecd21ae8980cb443c0fe90f3",
@@ -23873,6 +23849,78 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Broad wooden drying rack. Four hanging bunches of drying golden raffia leaves with long thin fibrous ends tied by rust c"
+  },
+  "sprites/cobertura_enseada_fibras": {
+   "file": "godot/art/sprites/cobertura_enseada_fibras.png",
+   "w": 118,
+   "h": 48,
+   "sha256": "39a649e6906c7ed67553291a40f917c9abc87c7d95831467fbaba9154635c4cb",
+   "pixellab_job": "H3_cobertura_enseada_fibras:sync",
+   "ledger_id": "H3_cobertura_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Isolated broad roof of tropical coastal drying shed with central triangular louvered dormer. Weathered muted turquoise m"
+  },
+  "sprites/palhoca_enseada_fibras": {
+   "file": "godot/art/sprites/palhoca_enseada_fibras.png",
+   "w": 120,
+   "h": 51,
+   "sha256": "4a93299d0d35ebeb1cf704c2a1c524c466db491ed298fc3d7f7457dec5ec274c",
+   "pixellab_job": "H3_palhoca_enseada_fibras:sync",
+   "ledger_id": "H3_palhoca_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Just one thick woven golden thatched roof of a tropical artisan cottage. Five layered overlapping rows of short textured"
+  },
+  "sprites/faixa_enseada_fibras": {
+   "file": "godot/art/sprites/faixa_enseada_fibras.png",
+   "w": 35,
+   "h": 26,
+   "sha256": "301421cd5476f2e9c59bda578ccd83bde3419de3e17d3aaec6e0c82b2a5725a6",
+   "pixellab_job": "H3_faixa_enseada_fibras:sync",
+   "ledger_id": "H3_faixa_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Handcrafted woven raffia sash rolled into a spiral on the left and draped down on the right. Ivory and burnt red chevron"
+  },
+  "sprites/alpendre_enseada_fibras": {
+   "file": "godot/art/sprites/alpendre_enseada_fibras.png",
+   "w": 118,
+   "h": 42,
+   "sha256": "f557cfdc738754e492356fbded18b7cc9ca5655956bffb0d30aa92c951727285",
+   "pixellab_job": "H3_alpendre_enseada_fibras:sync",
+   "ledger_id": "H3_alpendre_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "An open carved veranda frame. Three slim timber posts holding up a very shallow brown shingled awning at the top. Dark s"
+  },
+  "sprites/broto_enseada_fibras": {
+   "file": "godot/art/sprites/broto_enseada_fibras.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "2df4ff7d8571a54a9595ac8a8e83996186369bfa49ea97e1e8c3a60ad2a5acda",
+   "pixellab_job": "H3_broto_enseada_fibras:sync",
+   "ledger_id": "H3_broto_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A very low wide cut clump of wetland sedge. Short yellow cut reed stubble in the middle, several fresh green leaf shoots"
+  },
+  "sprites/veneziana_enseada_fibras": {
+   "file": "godot/art/sprites/veneziana_enseada_fibras.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "3a02b27f404d0fe44c95e0fd7415577047c3abcd39054f09518a7100af967379",
+   "pixellab_job": "H3_veneziana_enseada_fibras:sync",
+   "ledger_id": "H3_veneziana_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One rectangular teak louvered shutter. Straight horizontal slats with dark gaps. Chunky square wooden frame, bright wood"
   }
  },
  "verificacao_mm27": {

@@ -10,6 +10,7 @@ on:
       - novo-rpg/experimento-tinturaria
       - novo-rpg/qa-tinturaria-29
       - novo-rpg/tmp-integracao-cabo-30
+      - novo-rpg/enseada-das-fibras
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +31,10 @@ jobs:
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
           "$GODOT" --headless --path godot --import
           xvfb-run -a -s "-screen 0 1440x1024x24 -nolisten tcp -extension MIT-SHM" bash -ec 'bash tools/qa_quadra_g2b.sh && bash tools/qa_costa_mm60.sh'
+          if [[ "$GITHUB_REF_NAME" == novo-rpg/enseada-das-fibras ]]; then
+            xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp" bash tools/qa_fibras.sh feminino masculino
+            for a in feminino masculino; do python3 -B tools/auditar_fibras.py qa_out/fibras "$a"; done
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,3 +42,4 @@ jobs:
           path: |
             qa_out/mm60/
             qa_out/g2b/
+            qa_out/fibras/

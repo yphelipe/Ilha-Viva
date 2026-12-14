@@ -1,15 +1,13 @@
 """Uma peça por execução, prévia local por padrão. Não altera a configuração de autenticação."""
 import argparse
-import hashlib
-import json
-import math
 import os
 from pathlib import Path
 from PIL import Image, ImageDraw
 import pl
 import pl_fluxo as fluxo
-import pl_metodo as metodo
 from pixellab_saldo import consultar
+
+
 def guia(nome, tamanho, formas):
     # Apenas gabarito de massa para init_image, nunca textura do jogo.
     im = Image.new("RGBA", tamanho)
@@ -116,6 +114,28 @@ def gerar(nome):
         f=[("#4c2f2e",(1,1,32,32)),("#30242a",(3,4,29,29))]
         for y in range(5,29,5): f.extend([("#ad683c",(4,y,29,y+2)),("#edb570",(5,y,28,y))])
         return madeira(34,34,f,"One rectangular teak louvered shutter. Straight horizontal slats with dark gaps. Chunky square wooden frame, bright wood grain and corner bolts. Front elevation.",6576,80)
+    if nome=="cobertura":
+        f=[("#382734",(1,41,118,47)),("#385359",(0,38,16,5,102,5,119,38,119,42,0,42))]
+        for x in range(3,119,7):
+            f.append(("#69867d",(16+(x-3)*86//116,6,x,40,x+2,40,18+(x-3)*86//116,6)))
+        f.extend([("#927153",(13,3,105,7)),("#cb9861",(1,39,118,40)),
+            ("#483133",(43,28,60,9,77,28,77,39,43,39)),("#a47045",(48,24,71,36))])
+        for y in (25,29,33): f.append(("#493335",(49,y,70,y+2)))
+        return madeira(120,48,f,"Isolated broad roof of tropical coastal drying shed with central triangular louvered dormer. Weathered muted turquoise metal standing seams, individually highlighted ridges vertical down slope, rusty spots. Deep carved wooden fascia, pegged rafters. Sunlit ridgepoles. Roof only.",3564,61)
+    if nome=="palhoca":
+        f=[("#45262b",(0,43,119,50)),("#99603c",(0,44,13,5,105,5,119,44))]
+        for y in (9,17,26,35,43):
+            w=int(y*.31)
+            f.extend([("#c48543",(15-w,y,104+w,y+2)),("#f4b86a",(17-w,y,99+w,y))])
+        f.extend([("#78422d",(13,4,104,7)),("#ddad6d",(12,4,102,5))])
+        return madeira(120,52,f,"Just one thick woven golden thatched roof of a tropical artisan cottage. Five layered overlapping rows of short textured raffia straw bundles, frayed ends shading each row. Ridge capped with a bamboo log tied with rope. Deeply shaded timber rafters under eaves, angled hips, rich warm texture, no walls.",7114,56)
+    if nome=="faixa":
+        return fluxo.sprite(rid,36,32,"objeto","arquitetura","Handcrafted woven raffia sash rolled into a spiral on the left and draped down on the right. Ivory and burnt red chevron weave, saffron fringe on one end.",lot="H3",seed=7993,destino=DESTINO,paleta=PALETA)
+    if nome=="alpendre":
+        f=[("#784131",(1,9,115,14)),("#a96840",(4,2,110,3,117,10,1,10))]
+        for x in (3,54,111):
+            f.extend([("#582f29",(x,8,x+4,44)),("#bb7341",(x,12,x+2,41))])
+        return madeira(118,46,f,"An open carved veranda frame. Three slim timber posts holding up a very shallow brown shingled awning at the top. Dark shade beneath awning. Two large fully transparent openings to see through it. No floor, doors, walls or handrails.",8934,85)
     raise ValueError(nome)
 
 

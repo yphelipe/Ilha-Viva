@@ -60,6 +60,11 @@ def conferir(d):
     desfazer(historico)
     base = json.loads(json.dumps(historico))
     assert len(base["mundo"]["destinos"])==34
+    assert hashlib.sha256(json.dumps(base,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()=="262681cfda394d61afab23237651bf8c36573aea4236a884eea1b989bc8da3f6"
+    antes=set(alcance(base,{},False,True))
+    depois=set(alcance(atual,{},False,True))
+    assert antes <= depois and len(depois-antes)==252
+    print("FIBRAS_CELULAS",len(antes),len(depois))
     assert all(tuple(c) in alcance(atual,{},False,True) for c in fibras.values())
     assert (85,42) not in alcance(atual,{},False,True,[(95,41),(95,42)])
     from cabo_flores import FAIXAS, ampliar

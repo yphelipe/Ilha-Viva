@@ -337,6 +337,14 @@ func mundo() -> void:
 			check(s.lay.terreno(ponto) in ["g","p"] and s.lay.corpo_agua(ponto).is_empty(),"Enseada seca "+str(ponto))
 			enseada += 1
 	check(enseada==83,"Enseada dos Panos")
+	var fibras:=0
+	var limites:=[[74,89],[72,89],[71,89],[70,91],[69,91],[69,97],[68,98],[68,91],[68,91],[68,90],[69,88],[70,88],[70,89],[71,89],[72,87],[74,84],[79,83]]
+	for linha in limites.size():
+		for x in range(limites[linha][0],limites[linha][1]+1):
+			var c:=Vector2i(x,linha+36)
+			check(s.lay.terreno(c) in ["g","p"] and s.lay.corpo_agua(c).is_empty(),"Enseada das Fibras "+str(c))
+			fibras+=1
+	check(fibras==339,"Fibras sem consumir chão legado")
 	for faixa in PONTA_MM56_FAIXAS:
 		var fy: int = int(faixa[0])
 		for fx in range(int(faixa[1]), int(faixa[2]) + 1):
@@ -370,19 +378,19 @@ func mundo() -> void:
 	# Reconstituir os numeros de MM45-48 descontando apenas a conversao
 	# conhecida de agua em terra. Pontes e habitats antigos sao mantidos.
 	# Cabo das Flores converte mais 183 casas ao norte e 6 ao sul.
-	anterior.mar_sul += pontes + retiradas_antigas + 183 + enseada
+	anterior.mar_sul += pontes + retiradas_antigas + 183 + enseada + fibras
 	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},
 		"hidrografia original com as seis aguas anteriores as pontes")
 	var costa := contagem.duplicate()
-	costa.mar_sul += secos_feira + retiradas_antigas + 183 + enseada
+	costa.mar_sul += secos_feira + retiradas_antigas + 183 + enseada + fibras
 	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},
 		"mascaras da hidrografia do viveiro, descontada a Ponta")
 	var feira := contagem.duplicate()
-	feira.mar_sul += secos_redes + retiradas_antigas + 183 + enseada
+	feira.mar_sul += secos_redes + retiradas_antigas + 183 + enseada + fibras
 	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},
 		"mascaras da hidrografia da feira, descontada a Ponta")
 	var agua_anterior := contagem.duplicate()
-	agua_anterior.mar_sul += retiradas_antigas + retiradas_sul + 189 + enseada
+	agua_anterior.mar_sul += retiradas_antigas + retiradas_sul + 189 + enseada + fibras
 	check(secos_redes == 117 + retiradas_sul + 6 and secos_feira == 348 + retiradas_sul + 6
 		and agua_anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},
 		"ramal da Casa das Redes e mar original preservados; MM56 converte 322 celulas")
