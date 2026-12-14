@@ -23,6 +23,47 @@ func _nova() -> RefCounted:
 		assert(cenario!="feira" or s.feira_aberta())
 	return s
 
+## Retirar em ordem inversa só a camada da broa, sem tocar no mapa da partida.
+func _pescadores() -> RefCounted:
+	var s:=_nova()
+	assert(s.lay.objects.size()==1030 and s.lay.mundo.destinos.size()==40)
+	for id in ["moinho","padaria"]:
+		var objeto:Dictionary=s.lay.objects.pop_back()
+		assert(objeto.id==id)
+		assert(s.lay.salas.has(id) and s.lay.mundo.destinos.has(id))
+		s.lay.salas.erase(id)
+		s.lay.mundo.destinos.erase(id)
+	var mudas:Dictionary={"jacaranda_v1": [[75, 11], [78, 10]],
+		"rafia_v1": [[76, 9], [79, 9]],
+		"coco_v0": [[73, 6], [78, 4]],
+		"bambu_v1": [[73, 5], [78, 7]],
+		"bambu_v2": [[73, 7], [71, 8]],
+		"rafia_v0": [[75, 6], [77, 2]],
+		"pandano_v0": [[77, 5], [79, 8]],
+		"varv24": [[54, 25], [50, 26]],
+		"varv25": [[58, 26], [63, 24]],
+		"varv26": [[60, 23], [66, 26]],
+		"costa_g28": [[57, 27], [55, 28]],
+		"costa_3": [[57, 29], [61, 29]]}
+	for obj in s.lay.objects:
+		if not mudas.has(obj.id): continue
+		var par:Array=mudas[obj.id]
+		assert(obj.x==par[1][0] and obj.y==par[1][1],str([obj.id,obj.x,obj.y]))
+		obj.x=par[0][0]
+		obj.y=par[0][1]
+		mudas.erase(obj.id)
+	assert(mudas.is_empty())
+	var vias:Dictionary={7: [75], 8: [74, 75], 9: [73, 74, 75], 10: [74, 75, 76], 11: [76], 12: [76], 22: [60], 23: [60, 61], 24: [61], 25: [61], 26: [61, 62], 27: [57, 58, 59, 60, 61], 28: [58, 59, 60]}
+	for y in vias:
+		var linha:String=s.lay.rows[y]
+		for x in vias[y]:
+			assert(linha[x]=="p")
+			linha=linha.left(x)+"g"+linha.substr(x+1)
+		s.lay.rows[y]=linha
+		s.lay._rows_base[y]=linha
+	s.lay._indexar()
+	return s
+
 func _retirar_fibras(s:RefCounted):
 	for id in ["junco_fibras","secagem","trancado"]:
 		var obj:Dictionary=s.lay.objects.pop_back()
@@ -58,7 +99,7 @@ func _retirar_fibras(s:RefCounted):
 ## Reconstrucao somente em memoria da MM55: conserva a malha historica
 ## para a prova MM49 sem apagar a expansao MM56 do jogo real.
 func _antes_da_ponta() -> RefCounted:
-	var s := _nova()
+	var s := _pescadores()
 	_retirar_fibras(s)
 	# Remover só o lote conhecido. Uma divergência encerra a medição na origem.
 	for id in ["panos_102","panos_104","panos_106","panos_105","panos_107","tinturaria"]:
@@ -141,7 +182,8 @@ func _caminhar(fim: Vector2i) -> int:
 	return -1
 
 func _init() -> void:
-	var s := _nova()
+	var atual:=_nova()
+	var s:=_pescadores()
 	var g := G.new()
 	var inicio: Vector2i = s.celula()
 	g.marcar(s, inicio)
@@ -170,7 +212,7 @@ func _init() -> void:
 						portas += 1
 				else:
 					print("livre_fora ", c, " piso=", s.lay.terreno(c), " gatilho=", acao)
-	print("BASE_COSTA ", s.lay.w, "x", s.lay.h, " inicio=", inicio, " dia=", s.day,
+	print("BASE_PESCADORES ", s.lay.w, "x", s.lay.h, " inicio=", inicio, " dia=", s.day,
 		" clima=", s.clima, " conectadas=", g.distancias.size(), " agua=", agua,
 		" solidos_secos=", solidos, " livres_fora_da_busca=", fora, " portas=", portas + soleira_tinta + soleiras_fibras)
 	var falhas := 0
@@ -261,7 +303,7 @@ func _init() -> void:
 		# Dos 46 elos, 15 já entram na conta de mar convertido da Ponta e do Cabo.
 		if diferencas!=322+189+83+339 or elos_antigos!=31 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34+6+27:
 			falhas += 1
-		var cabo:=_nova()
+		var cabo:=_pescadores()
 		_retirar_fibras(cabo)
 		var rede:=G.new()
 		rede.marcar(cabo,inicio)
@@ -278,9 +320,35 @@ func _init() -> void:
 		print("MALHA_PONTA_E_CABO elos=",elos_antigos," celulas=",diferencas," objetos=",s.lay.objects.size()-mm55.lay.objects.size(),
 			" destinos=",s.lay.mundo.destinos.size()," caminho=",g.distancias.size())
 
+	var antiga:=s
+	var anterior_broa:=g
+	s=atual
+	g=G.new()
+	g.marcar(s,inicio)
+	var menos:=0
+	var mais:=0
+	for y in s.lay.h:
+		for x in s.lay.w:
+			var c:=Vector2i(x,y)
+			var antes:bool=anterior_broa.distancias.has(c)
+			var agora:bool=g.distancias.has(c)
+			if antes==agora: continue
+			if antes: menos+=1
+			else: mais+=1
+			var lado=s if antes else antiga
+			if not lado.lay.bloqueada(c) and not lado.lay.gatilho(c).get("tipo","").begins_with("sala:"):
+				print("SEM_CAUSA ",c)
+				falhas+=1
+	print("MALHA_BROA antes=",anterior_broa.distancias.size()," menos=",menos," mais=",mais," agora=",g.distancias.size())
+	if OS.get_environment("COSTA_MM40").is_empty():
+		if menos!=49 or mais!=5 or g.distancias.size()!=5422: falhas+=1
+		if s.lay.mundo.destinos.size()!=40: falhas+=1
+		for id in s.lay.mundo.destinos:
+			var ponto:Array=s.lay.mundo.destinos[id]
+			if not g.distancias.has(Vector2i(ponto[0],ponto[1])): falhas+=1
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
-	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal"]:
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal","moinho","padaria"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:
