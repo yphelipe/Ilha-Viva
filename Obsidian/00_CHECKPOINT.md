@@ -1,5 +1,23 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## ATUALIZAÇÃO DE RETOMADA | Direção 13/12/2026 | MM60 em revisão
+
+### MISSÃO DE REFERÊNCIAS E PRÓXIMO CODEX | 13/12/2026, noite
+
+- **Curadoria concluída nesta rodada:** [G1_REFERENCIAS_E_MISSAO_VISUAL_CODEX.md](G1_REFERENCIAS_E_MISSAO_VISUAL_CODEX.md), com seleção dos IDs da coleção de 83 imagens por objetivo visual: costa, vila, mata, construções, interiores e personagens. As imagens foram estudadas como composição/uso, sem incluir material de Stardew em assets.
+- **Missão preparada para Codex:** [issue #18, G1 piloto visual costa](https://github.com/yphelipe/Ilha-Viva/issues/18). A issue não executa o Codex automaticamente. Escopo é primeiro piloto real da costa com arte existente, comparativo 1×/2×, maré, Vigia, colisão, save e Android; vila e interiores só depois de aceite.
+- **Lembrar em novo chat:** PR #16 guarda documentação de direção + checkpoint + este briefing; PR #17 guarda QA estática da composição; issue #12 continua gate de MM60. Não gerar outra auditoria, duplicar referências ou iniciar uma nova implementação paralela sobre a MM60.
+- **Sem alterações no jogo nesta rodada de referências.** Nenhum crédito PixelLab consumido, nenhuma imagem paga gerada. Antes de iniciar #18, conferir HEAD real e o status de desenvolvimento da MM60.
+
+
+**Leia primeiro:** [Checkpoint de direção MM60](CHECKPOINT_DIRECAO_MM60_2026-12-13.md) e [Direção criativa](DIRECAO_CRIATIVA_ILHA_VIVA_2026.md). [Roadmap de execução #15](https://github.com/yphelipe/Ilha-Viva/issues/15), [QA MM60 #12](https://github.com/yphelipe/Ilha-Viva/issues/12), [qualidade global #13](https://github.com/yphelipe/Ilha-Viva/issues/13) e [teste de jogador #14](https://github.com/yphelipe/Ilha-Viva/issues/14).
+
+- **Jogo em produção:** branch `novo-rpg/mm60-missao-costa-viva`, base verificada `c6c5d9224a225baae9b17290f97d21ab56c58b58`. MM60, boot Android e CI geral verdes, APK gerado. **Aceite visual e playtest de jogador real seguem pendentes.** Conferir o HEAD atual em toda retomada.
+- **Trabalho documental desta rodada:** branch isolada `novo-rpg/direcao-criativa-e-checkpoint-mm60`. Os arquivos de direção e checkpoint **não fazem parte da branch de implementação até uma integração posterior**, para não sobrescrever a sessão do Codex.
+- **Decisão de produto:** liberdade de condução criativa delegada pelo usuário; priorizar primeiro coerência de cenários, interiores, entrada natural de novos jogadores e prazer da primeira semana, depois expandir edifícios, moradores, biomas, eventos e um ano inteiro. Preservar escopo aprovado, orçamento e arte final PixelLab; **nenhum gasto nesta rodada**.
+- **Próxima ação:** primeiro revisar a MM60 em jogo real e fechar a issue #12 com provas visuais, depois aplicar os gates de #15. Não reiniciar engenharia nem marcar missões como aprovadas porque os testes passaram.
+
+
 ## MM58 | Produção da costa • 13/12/2026
 
 Branch `novo-rpg/mm58-pixellab-arte-costa` desde `38cfe7e`. [Código testado](https://github.com/yphelipe/Ilha-Viva/commit/138e20150f8347e178e4877b7909cfc1a384b804) e [painel de arte e jogabilidade](MM58_REVISAO_COSTA.md). Os commits posteriores ao código testado são documentais.
