@@ -162,6 +162,16 @@ func _ir(id: String) -> void:
 		"pastagem": _pastagem()
 		"gado": _gado()
 		"opcoes": _opcoes()
+	# O emulador só deve tocar na próxima aba depois de um quadro desta.
+	if OS.has_feature("android") and OS.is_debug_build() and id in ["mochila","diario","colecoes","memorias_lugar","vigia"]:
+		RenderingServer.frame_post_draw.connect(_confirmar_aba.bind(id), CONNECT_ONE_SHOT)
+
+func _confirmar_aba(id: String) -> void:
+	if aba == id and is_inside_tree() and corpo.is_visible_in_tree():
+		if id=="vigia":
+			print("ILHA_VIVA_VIGIA t=%d valor=diario"%Time.get_ticks_usec())
+		else:
+			print("ILHA_VIVA_PAINEL t=%d valor=%s"%[Time.get_ticks_usec(),id])
 
 ## Mochila: barra de ferramentas (a mesma do HUD) + grade paginada 12x2 de slots + painel de informacao do item selecionado (Stardew melhorado).
 func _mochila() -> void:
@@ -552,8 +562,6 @@ func _ir_vigia() -> void:
 		print("ILHA_VIVA_VIGIA t=%d valor=rota"%Time.get_ticks_usec())
 
 func _vigia() -> void:
-	if OS.has_feature("android") and OS.is_debug_build():
-		print("ILHA_VIVA_VIGIA t=%d valor=diario"%Time.get_ticks_usec())
 	var st:Dictionary=sim.prog.stats
 	var v=sim.Vigia
 	var cor:=Color(1,0.86,0.45)

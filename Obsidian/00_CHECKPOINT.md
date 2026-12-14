@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Regressões da tinturaria · 14/12/2026
+
+Branch novo-rpg/qa-tinturaria-29 sobre a13931d. Sem merge, promoção ou alteração de arte. A #28 passou no acesso, na hidrografia e na reconstrução MM49. A #29 interrompia a via, deixava as 83 células da enseada fora da restituição de água e tentava remover o Cabo antes dos seis objetos anexados. Corrigidos 47 elos de piso, incluindo a frente da porta. O hash do mapa reconstituído da #28 e os anteriores são exigidos. MM17 passou em 444 cenários com 6.576 verificações, MM21 em 268, MM49 recuperou 4.693 → 4.691 e terminou sem falhas. Controle Android aguarda confirmação de cada painel desenhado antes do toque seguinte. O log anterior não identifica qual painel atrasou. Ver PR de correção para a CI da revisão e APK.
+
 ## Tinturaria · piloto isolado sobre #28 · 14/12/2026
 
 Base 766ead2a. Sem promoção. Ver ledger/tinturaria_piloto.json e evidencias/tinturaria. Cliente pl.py, GET /v2/balance e HTTPBearer conforme OpenAPI. Nesta sessão não há servidor PixelLab listado, falta PIXELLAB_HTTP_TOKEN1 e a outra variável disponível recebeu 401. Exemplo MCP corrigido, sem ativar credenciais ou fallback. Saldo desconhecido, zero gerações. Manter trava de interiores.

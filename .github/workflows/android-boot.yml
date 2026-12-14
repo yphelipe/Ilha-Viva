@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29']
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,7 +69,7 @@ jobs:
           export OFICIO_SLOT="$RUNNER_TEMP/oficio.json" OUT_G2B="$RUNNER_TEMP/oficio"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
       - name: Percorrer a tinturaria e guardar o slot da faixa
-        if: github.ref_name == 'novo-rpg/experimento-tinturaria'
+        if: github.ref_name == 'novo-rpg/experimento-tinturaria' || github.ref_name == 'novo-rpg/qa-tinturaria-29'
         run: |
           export TINTURA_SLOT="$RUNNER_TEMP/tinturaria.json" OUT_G2B="$RUNNER_TEMP/tinturaria"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
@@ -144,12 +144,12 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-tinturaria" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-tinturaria" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/qa-tinturaria-29" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |
           if test -f boot_out/android/percurso.log; then
-            awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO|VIGIA) [a-z0-9]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
+            awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO|VIGIA|PAINEL) [a-z0-9_]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
             awk '/^ANDROID_PARADA [0-9]+ [0-9.]+ [0-9]+ [0-9]+$/ {print "::notice title=Roça::" $0}' boot_out/android/percurso.log
           fi
       - name: Localizar a última prova Android concluída

@@ -2,10 +2,32 @@
 FAIXAS = [
         (35,99,"gggggggg"), (36,99,"gggggggg"), (37,99,"gggggggg"),
         (38,98,"ggggggggg"), (39,98,"gggggggggg"), (40,98,"ggggggggggg"),
-        (41,98,"gggppppppp"), (42,99,"gggggppgg"),
+        (41,98,"gggppppppp"), (42,99,"ggpggppgg"),
         (43,100,"ggggggg"), (44,102,"ggg")
     ]
+
+# Elos de grama entre as vias já existentes, inclusive a saída da fazenda.
+# Tripla (y, x inicial, x final inclusivo). Não deslocar objetos ou água.
+ELOS = [
+    (36,24,24), (37,24,24), (53,24,24),
+    (63,36,46), (64,46,47), (65,47,48), (66,48,49),
+    (62,75,75), (63,79,82), (63,91,91), (62,91,91), (61,91,91),
+    (60,91,93), (56,111,118), (46,120,120), (44,116,116),
+    (42,110,111), (41,108,110),
+]
+
+
+def ligar(rows, desfazer=False):
+    antes, depois = ("p","g") if desfazer else ("g","p")
+    for y,x,fim in ELOS:
+        r = rows[y]
+        n = fim-x+1
+        assert r[x:fim+1] == antes*n, (x,y)
+        rows[y] = r[:x]+depois*n+r[fim+1:]
+
+
 def montar(d):
+    ligar(d["rows"])
     for y,x,trecho in FAIXAS:
         r=d["rows"][y]
         assert r[x:x+len(trecho)]=="w"*len(trecho)

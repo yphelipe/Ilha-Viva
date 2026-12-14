@@ -58,10 +58,18 @@ def conferir(d):
     historico = json.loads(json.dumps(d))
     from cabo_flores import FAIXAS, ampliar
     assert len(historico["objects"]) == 961 + 34 + 6
-    from tinturaria import FAIXAS as panos
+    from tinturaria import FAIXAS as panos, ligar
+    ligar(historico['rows'], desfazer=True)
     del historico["salas"]["tinturaria"]
+    historico["objects"] = historico["objects"][:995]
+    for y,x,faixa in panos:
+        linha = historico["rows"][y]
+        assert linha[x:x+len(faixa)] == faixa
+        historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
+    historico["mundo"] = json.loads(json.dumps(compilar(historico)))
+    assert sha(historico) == "6fda6081cfb0bf16bbaf03afec3ae6ca9c52fcaaea7c0c782ba3619f8dad3e77", "layout original da #28"
     historico["objects"] = historico["objects"][:961]
-    for y,x,faixa in FAIXAS + panos:
+    for y,x,faixa in FAIXAS:
         linha = historico["rows"][y]
         assert linha[x:x+len(faixa)] == faixa
         historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
