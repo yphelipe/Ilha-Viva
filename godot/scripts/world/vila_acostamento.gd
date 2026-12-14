@@ -36,7 +36,7 @@ static func beiradas(lay:Object,c:Vector2i)->int:
 static func margem(m:int,xx:int,yy:int,g:int)->bool:
 	# Maximo 3 px da borda, sem fechar o centro transitavel do tile.
 	var t:=1+(g%3)
-	return (m&1!=0 and yy<t) or (m&2!=0 and xx>=T-t) or (m&4!=0 and yy>=T-t) or (m&8!=0 and xx<t)
+	return ((m&1)!=0 and yy<t) or ((m&2)!=0 and xx>=T-t) or ((m&4)!=0 and yy>=T-t) or ((m&8)!=0 and xx<t)
 
 static func _grao(x:int,y:int)->int:
 	var h:int=(x*374761393+y*668265263+31*1013904223)&0x7fffffff
