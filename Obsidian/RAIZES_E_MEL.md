@@ -149,3 +149,38 @@ A trilha usa uma clareira da Mata dos Baobás. A subida tem retenções de terra
 |[H3_oficio_serra_roselha:sync](../ledger/oficios_exclusivos/H3_oficio_serra_roselha.json)|18×24|1.0|541.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_roselha.png) · `b575bde822ebfecc8c066e069514408ad2e85c7aeaf79ad98a4b2fd4966100a2`|
 |[H3_oficio_serra_escada:sync](../ledger/oficios_exclusivos/H3_oficio_serra_escada.json)|34×34|1.0|540.6|[candidato](../art_candidatos/oficios_exclusivos/oficio_serra_escada.png) · `2e0d384461ac2dd959a12589cd7a69484c0db23b04b1a821ee431f84ec830742`|
 |[H3_oficio_serra_paliques:sync](../ledger/oficios_exclusivos/H3_oficio_serra_paliques.json)|30×24|1.0|539.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_paliques.png) · `d0132878737a814ea10552eff539228779ca17cc39da6e558e6c6af163484e22`|
+
+## Vídeos e regressão de 918c057f
+
+* [Roda depois da abertura da margem, 6 s](padaria_moinho/revisao_final/roda9.mp4). A câmera do Godot está em 1×. O codificador adiciona uma única coluna preta à direita para fechar o par de pixels. São 120 quadros de giro, com o relógio fixo e moagem ativa.
+* [Canais e apiário, 42 s](padaria_moinho/revisao_final/circuito.mp4). São quatro trechos de desktop com o HUD em 1170 × 540. Aos 0 s, coleta de dois ramos. Aos 9,75 s, volta pela passarela na cheia. Aos 15 s, subida e instalação dos quadros. Aos 24,3 s, colheita, entrada na chuva e envase. Os cortes deixam fora a espera pela maré, o sono e as aproximações longas. Os vídeos ficam no Obsidian e não são exportados no APK.
+
+As rotas usam o simulador do jogo, em Godot 4.6.3 no Linux com saves independentes. Em cada execução a verificação exige a marca de conclusão e ausência de erros no log. No roteiro dos Pescadores, o 45 final identifica o resultado do ensaio de reparo, não a contagem de destinos.
+
+|Registro|Resultado|
+|---|---|
+|[roda9](padaria_moinho/revisao_final/roda9.txt)|`FACHADAS_OK masculino`|
+|[circuitofeminino](padaria_moinho/revisao_final/circuitofeminino.txt)|`CIRCUITO_OK feminino`|
+|[circuitomasculino](padaria_moinho/revisao_final/circuitomasculino.txt)|`CIRCUITO_OK masculino`|
+|[n9mel](padaria_moinho/revisao_final/n9mel.txt)|`SERRA_OK feminino passos=1506 broas=2 16:20`|
+|[n9mangue](padaria_moinho/revisao_final/n9mangue.txt)|`MANGUE_OK feminino passos=1128 ouro=346 15:40`|
+|[final9-mangue-masculino](padaria_moinho/revisao_final/final9-mangue-masculino.txt)|`MANGUE_OK masculino passos=1128 ouro=346 15:40`|
+|[final9-broa-feminino](padaria_moinho/revisao_final/final9-broa-feminino.txt)|`BROA_OK feminino vida_livre ouro=610 passos=679`|
+|[final9-broa-masculino](padaria_moinho/revisao_final/final9-broa-masculino.txt)|`BROA_OK masculino historia ouro=610 passos=679`|
+|[final9-pescadores-feminino](padaria_moinho/revisao_final/final9-pescadores-feminino.txt)|`PESCADORES_OK feminino 45`|
+|[final9-pescadores-masculino](padaria_moinho/revisao_final/final9-pescadores-masculino.txt)|`PESCADORES_OK masculino 45`|
+|[final9-quadra_g2b-feminino](padaria_moinho/revisao_final/final9-quadra_g2b-feminino.txt)|`QUADRA_G2B_OK feminino passos 1008 toques 13 filme 0`|
+|[final9-quadra_g2b-masculino](padaria_moinho/revisao_final/final9-quadra_g2b-masculino.txt)|`QUADRA_G2B_OK masculino passos 1008 toques 13 filme 0`|
+
+### Revisão do inventário após 918c057f
+
+A CI encontrou cinco falhas na suíte de interface. A lista de ícones ainda terminava no 37º item, faltavam três siglas e “Sal” já designava salada. A salicórnia usa Slc, o favo usa Fav e o mel usa Mel. A mochila inclui uma dica de uso específica para cada um. Nos espaços de 32 px as texturas entram nas dimensões nativas de 20 × 20, 20 × 26 e 24 × 24. Na grade compacta o teste exige a sigla sem cortes. A lista anterior permanece completa e cada um dos 40 itens precisa aparecer exatamente uma vez.
+
+Godot 4.6.3 local com as três dicas novas e os 12 controles adicionais de interface, sem erros nos registros.
+
+|Conjunto|Verificações|
+|---|---:|
+|[Interface](padaria_moinho/revisao_final/ui.txt)|427|
+|[Economia e paginação](padaria_moinho/revisao_final/economy.txt)|221|
+|[Despensa](padaria_moinho/revisao_final/storage.txt)|38|
+|[Caderno](padaria_moinho/revisao_final/caderno.txt)|55|

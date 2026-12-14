@@ -1,0 +1,18 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (20, 52) alvo=(20, 52) sol
+26 (17, 54) rumo (17, 54)
+52 (14, 56) rumo (14, 56)
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 } 07:50
+123 (8, 57) rumo (8, 57)
+154 (6, 61) rumo (6, 61)
+ALVO fazenda(6, 61){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (6, 60), "dia": 1 } 08:20
+TRECHO circuitofeminino/1foz 195
+43 (8, 57) rumo (8, 57)
+94 (17, 56) rumo (17, 56)
+105 (17, 54) rumo (17, 54)
+TRECHO circuitofeminino/2volta 105
+CIRCUITO_OK feminino

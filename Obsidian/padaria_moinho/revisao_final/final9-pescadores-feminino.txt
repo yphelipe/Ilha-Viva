@@ -1,0 +1,44 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+PESCADORES_VISTA fachada []
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 08:00
+PESCADORES_VISTA fala_0 []
+ALVO teo(4, 7){ "tipo": "reparo", "ok": true, "rotulo": "Seguir a carta", "etapa": 1, "alvo": (4, 6), "local": "teo" } 08:20
+PISO_EM_CENA teo piso (272, 144)
+PESCADORES_VISTA sala ["res://art/sprites/oficio_teo_piso.png","res://art/sprites/oficio_teo_parede.png","res://art/sprites/oficio_teo_esteio.png","res://art/sprites/oficio_teo_janela.png","res://art/sprites/oficio_teo_chapa.png","res://art/sprites/oficio_teo_nassa.png","res://art/sprites/oficio_teo_cartas.png","res://art/sprites/oficio_teo_leito.png","res://art/sprites/oficio_teo_leme.png","res://art/sprites/oficio_teo_candeia.png"]
+COSTA_TRECHO (65, 11) alvo=(65, 11) sol
+PESCADORES_VISTA via_65 []
+COSTA_TRECHO (68, 11) alvo=(68, 11) sol
+PESCADORES_VISTA via_68 []
+COSTA_TRECHO (73, 10) alvo=(73, 10) sol
+PESCADORES_VISTA via_73 []
+COSTA_TRECHO (75, 14) alvo=(75, 14) sol
+PESCADORES_VISTA via_75 []
+COSTA_TRECHO (82, 19) alvo=(82, 19) sol
+PESCADORES_VISTA via_82 []
+COSTA_TRECHO (90, 23) alvo=(90, 23) sol
+PESCADORES_VISTA via_90 []
+COSTA_TRECHO (93, 27) alvo=(93, 27) sol
+PESCADORES_VISTA via_93 []
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+EIXO teo(1, 7)(23.0, 126.0){  }
+EIXO remendos(2, 8)(39.5, 142.0){  }
+EIXO remendos(2, 5)(39.5, 86.0){  }
+ALVO remendos(2, 5){ "tipo": "reparo", "ok": true, "rotulo": "Separar corda", "etapa": 3, "alvo": (2, 4), "local": "remendos" } 12:50
+EIXO remendos(2, 7)(39.5, 121.0){  }
+EIXO remendos(7, 7)(120.0, 121.0){  }
+ALVO remendos(7, 7){ "tipo": "reparo", "ok": true, "rotulo": "Remendar a rede", "etapa": 4, "alvo": (7, 6), "local": "remendos" } 13:10
+PISO_EM_CENA remendos conves (304, 192)
+PESCADORES_VISTA galpao ["res://art/sprites/oficio_remendos_conves.png","res://art/sprites/oficio_remendos_parede.png","res://art/sprites/oficio_remendos_esteio.png","res://art/sprites/oficio_remendos_janela.png","res://art/sprites/oficio_remendos_bandeira.png","res://art/sprites/oficio_remendos_remendo.png","res://art/sprites/oficio_remendos_cortica.png","res://art/sprites/oficio_remendos_malha.png"]
+EIXO teo(1, 7)(24.0, 120.0){  }
+EIXO teo(4, 7)(73.0, 120.0){  }
+TEO_VOLTA (61, 12)13:30
+COSTA_TRECHO (61, 13) alvo=(61, 13) sol
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+PESCADORES_VISTA fala_5 []
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+PESCADORES_OK feminino 45

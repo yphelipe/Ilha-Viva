@@ -1,0 +1,30 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SALDO_INICIAL 250
+CONTINUAR_G2B [P: (242.5, 105.0), S: (100.0, 22.0)][P: (0.0, 0.0), S: (585.0, 270.0)]
+COSTA_TRECHO (49, 19) alvo=(49, 19) sol
+ALVO fazenda(52, 14){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Lúcia", "rota_quadra": "mercearia", "texto": "Balcão ao sul do varal · Aberto · 08h–20h" } 08:10
+EIXO mercearia(4, 8)(73.0, 142.5){  }
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 09:00
+EIXO mercearia(7, 8)(122.0, 142.5){  }
+ALVO mercearia(7, 8){ "tipo": "catalogo", "rotulo": "Catálogo", "ok": true } 09:00
+ALVO fazenda(56, 9){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Teo", "rota_quadra": "teo", "texto": "Casa no caminho do lago · Teo pesca junto ao barco" } 09:50
+BARCO (65, 9)
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 10:10
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:30
+ALVO fazenda(74, 13){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Bento", "rota_quadra": "oficina", "texto": "Encomendas na porta ao sul · Aberto · 07h–18h" } 11:50
+EIXO oficina(8, 7)(135.0, 128.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 12:20
+EIXO oficina(11, 7)(184.0, 128.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+EIXO oficina(11, 5)(184.0, 86.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+EIXO oficina(12, 5)(201.5, 86.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+ALVO oficina(12, 5){ "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true } 12:40
+EIXO oficina(11, 5)(184.0, 86.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+ALVO fazenda(54, 23){ "tipo": "encontro", "rotulo": "Banco de Teo", "ok": true } 13:20
+ALVO fazenda(52, 18){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Praça", "rota_quadra": "praca", "texto": "Quadro a leste do poço · Consulte a agenda" } 13:30
+ALVO fazenda(60, 19){ "tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true } 13:50
+SALDO_PRACA 160 sementes 17 encomenda false
+QUADRA_G2B_OK masculino passos 1008 toques 13 filme 0

@@ -660,7 +660,14 @@ func _itens_e_slots() -> void:
 	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
-	var com_icone: Array = ["broa", "milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce", "leite", "aloe", "semente_nabo", "queijo_fresco"]
+	var com_icone: Array = ["salicornia","favo_serra","mel_serra","broa", "milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce", "leite", "aloe", "semente_nabo", "queijo_fresco"]
+	var natureza:={"salicornia":Vector2(20,20),"favo_serra":Vector2(20,26),"mel_serra":Vector2(24,24)}
+	for iid in natureza:
+		var recurso:Dictionary=ItensUi.dados_slot(iid,2,true)
+		check(recurso.qtd==2 and recurso.icone!=null and recurso.icone.get_size()==natureza[iid],"dimensão nativa de "+iid)
+		var pequeno:Dictionary=ItensUi.dados_slot(iid,2,false,Estilo.SLOT_COMPACTO)
+		check(pequeno.icone==null and pequeno.sigla==ItensUi.sigla(iid),"sigla compacta de "+iid)
+		check(ItensUi.descricao(iid)!=ItensUi.AJUDA[Defs.ITENS[iid].tipo],"pista própria de "+iid)
 	for iid in ["semente_nabo","queijo_fresco"]:
 		var pilha:Dictionary=ItensUi.dados_slot(iid,12,true)
 		check(pilha.qtd==12 and pilha.icone!=null and pilha.icone.get_size()==(Vector2(24,24) if iid=="semente_nabo" else Vector2(22,20)), "ícone e quantidade de "+iid)

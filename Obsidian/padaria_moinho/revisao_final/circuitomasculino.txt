@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (89, 17) alvo=(89, 17) sol
+11 (89, 15) rumo (89, 15)
+ALVO fazenda(89, 15){ "tipo": "natureza", "op": "vista", "rotulo": "Observar a florada", "ok": true, "alvo": (89, 14), "dia": 1 } 08:40
+SERRA (89, 15) { "tipo": "natureza", "op": "vista", "rotulo": "Observar a florada", "ok": true, "alvo": (89, 14), "dia": 1 }
+69 (89, 12) rumo (89, 12)
+ALVO fazenda(89, 12){ "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (89, 11), "dia": 1 } 08:50
+SERRA (89, 12) { "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (89, 11), "dia": 1 }
+117 (92, 12) rumo (92, 12)
+ALVO fazenda(92, 12){ "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (92, 11), "dia": 1 } 09:00
+SERRA (92, 12) { "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (92, 11), "dia": 1 }
+TRECHO circuitomasculino/3serra 186
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=2
+COSTA_TRECHO (89, 12) alvo=(89, 12) chuva
+ALVO fazenda(89, 12){ "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (89, 11), "dia": 2 } 08:50
+SERRA (89, 12) { "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (89, 11), "dia": 2 }
+48 (92, 12) rumo (92, 12)
+ALVO fazenda(92, 12){ "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (92, 11), "dia": 2 } 09:00
+SERRA (92, 12) { "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (92, 11), "dia": 2 }
+131 (98, 10) rumo (98, 10)
+EIXO apiario(4, 6)(72.0, 102.0){  }
+ALVO apiario(4, 6){ "tipo": "natureza", "op": "extrair", "rotulo": "Extrair · 2 favos", "ok": true, "alvo": (4, 5), "dia": 2 } 09:30
+SERRA (4, 6) { "tipo": "natureza", "op": "extrair", "rotulo": "Extrair · 2 favos", "ok": true, "alvo": (4, 5), "dia": 2 }
+EIXO apiario(4, 7)(72.0, 122.0){  }
+EIXO apiario(12, 7)(201.5, 122.0){  }
+EIXO apiario(12, 6)(201.5, 104.5){  }
+ALVO apiario(12, 6){ "tipo": "natureza", "op": "envasar", "rotulo": "Envasar mel", "ok": true, "alvo": (12, 5), "dia": 2 } 10:00
+SERRA (12, 6) { "tipo": "natureza", "op": "envasar", "rotulo": "Envasar mel", "ok": true, "alvo": (12, 5), "dia": 2 }
+TRECHO circuitomasculino/4apiario 354
+CIRCUITO_OK masculino
