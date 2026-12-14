@@ -82,7 +82,14 @@ func _tramas():
 		for i in alvos.size():
 			var c:Vector2i=alvos[i]
 			Estilo.botao(painel,fonte,Vector2(14+152*i,183),Vector2(146,20),"Guiar · "+Tramas.NOMES[c],_guiar_trama.bind(c),false).name="guia_"+str(i)
+	Estilo.botao(painel,fonte,Vector2(14,207),Vector2(200,18),"Outro caminho · guiar à restinga",_restinga,false).name="restinga"
 	Estilo.botao(painel,fonte,Vector2(245,207),Vector2(70,18),"Voltar",_voltar_agenda,false)
+
+func _restinga():
+	sim.Restinga.guiar(sim)
+	if OS.has_feature("android") and OS.is_debug_build() and sim.guia.distancias.has(sim.celula()):
+		print("ILHA_VIVA_RESTINGA ",sim.guia.nome())
+	fechar_menu()
 
 func _guiar_trama(c:Vector2i):
 	Tramas.guiar(sim,c)

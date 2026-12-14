@@ -1836,6 +1836,11 @@ func _invade_zona(area: Rect2, zonas: Array[Rect2]) -> bool:
 
 func _sub_bosque(l: Object) -> void:
 	var zonas := _projecoes_uso(l)
+	# Reservar o corpo na parada do guia. A moita salina da margem
+	# projetava as folhas sobre os pés de quem plantava junto à ráfia.
+	for c in sim.Restinga.PLANTAS:
+		var lado:=Vector2i.UP if c==sim.Restinga.CASCA else Vector2i.DOWN
+		zonas.append(Rect2(sim._centro(c+lado)-Vector2(7,27),Vector2(14,28)))
 	var ocupado := {}
 	for o in l.objects:
 		ocupado[Vector2i(o.x,o.y)] = true

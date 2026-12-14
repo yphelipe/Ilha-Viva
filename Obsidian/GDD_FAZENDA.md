@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Restinga · experimento na costa oeste
+
+Quadro → Tramas → Outro caminho. Separe a muda, aproveite as cascas de café e plante junto à ráfia. Recolha um resíduo para compostagem na manhã seguinte e depois de três em três dias. O canteiro não acumula safras. A capacidade da composteira continua valendo.
+
 ## Tramas da maré · experimento
 
 Quadro da praça → Tramas. Com a mão, recolha pétalas no hibisco do pomar e tinja a faixa no vaso da mercearia. O pandano a oeste da mesa da maré dá folhas secas na baixa. Na alta, estenda no varal da vila e volte depois de dormir. Trance junto ao vaso. Entregue o único cesto no pomar para as mudas ou na costa para a pesca. O guia é opcional e pode ser reaberto no quadro.

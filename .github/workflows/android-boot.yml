@@ -81,6 +81,7 @@ jobs:
           print("::notice title=MM49 sobre MM48::" + resumo)
           PY
           python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk "${anterior[@]}" --sem-recibos --codigo HEAD --aviso > boot_out/conteudo.md
+          python -B tools/medir_tramas.py dist/Fazenda.apk "$base"
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
       - name: Detectar aceleracao e registrar hash do APK exato

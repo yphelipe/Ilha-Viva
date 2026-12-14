@@ -417,3 +417,7 @@ A disponibilidade da ação seguinte muda no mesmo quadro da coleta. Proteger o 
 ## 14/12/2026 · Tramas, experimento
 
 A maré muda o custo de tempo sem excluir o jogador que chega tarde. Duas partidas chegaram às 13h20. Esperar a baixa permitiu concluir no dia 1 às 21h50. Recolher na alta e secar transferiu a entrega para o dia 2. O bônus da primeira entrada em casa contamina uma comparação só pelo saldo final. Conferir cada transação e o inventário. Ainda falta observar descoberta espontânea e preferência humana entre esperar e dormir. Ver [provas](TRAMAS.md).
+
+## 14/12/2026 · Retorno pela restinga
+
+No caminho à banca, três pontos reduziram a caminhada sem ação próxima. A prova de cinco dias distinguiu a primeira noite do intervalo posterior de três dias. A captura revelou uma moita decorativa sobre os pés que a colisão livre não detectava. Reservar a projeção do corpo na parada do guia. Ainda não sabemos se o resíduo sozinho motiva retornos sem instrução. [Dados](RESTINGA.md).

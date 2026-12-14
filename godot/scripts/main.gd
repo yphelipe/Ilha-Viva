@@ -374,6 +374,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
+		if c in sim.Restinga.PLANTAS and Defs.DIRS.values().has(c-pe):
+			return _manejar_perto.bind(c,pe,sim.day)
 		if c in sim.Tramas.PLANTAS and Defs.DIRS.values().has(c-pe) and sim.Tramas.fase(sim)!="fim":
 			return _manejar_perto.bind(c,pe,sim.day,int(sim.Mares.alta(sim)))
 		if frente==sim.Vigia.POSTO and abs(c.x-frente.x)<=1 and c.y in [frente.y,frente.y-1]:
@@ -446,7 +448,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (ctx.tipo in ["trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (ctx.tipo in ["restinga", "trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -506,7 +508,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -540,7 +542,7 @@ func _contato(anim: String) -> void:
 		return
 	_aplicar(ctx)
 
-const RETORNO_CAMPO := ["trama", "bombear", "viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
+const RETORNO_CAMPO := ["restinga", "trama", "bombear", "viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
 
 func _aplicar(ctx: Dictionary) -> void:
 	# Múltiplas bancadas prontas podem ser gerenciadas; um lote mantém coleta rápida.
@@ -554,7 +556,7 @@ func _aplicar(ctx: Dictionary) -> void:
 	var r: Dictionary = sim.usar()
 	if OS.has_feature("android") and OS.is_debug_build() and r.ok and r.tipo in ["lavrar","plantar","regar"]:
 		_ultimo_cultivo_android=r.tipo
-	if r.ok and (r.tipo in ["trama", "bombear", "ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("vigia_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
+	if r.ok and (r.tipo in ["restinga", "trama", "bombear", "ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("vigia_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo=="bombear":
