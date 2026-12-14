@@ -34,6 +34,9 @@ for teste in circulacao_vila vigia; do
 done
 rota feminino
 rota masculino
+for avatar in feminino masculino; do
+    ROTA_AVATAR="$avatar" COSTA_OUT="$out/$avatar" prova "tramas_$avatar" "TRAMAS_OK $avatar" "${args[@]}" -s "$PWD/tools/rota_tramas.gd"
+done
 G2B_ENCOMENDA=1 ROTA_AVATAR=feminino COSTA_OUT="" prova encomenda "QUADRA_G2B_OK feminino" "${args[@]}" -s "$PWD/tools/rota_quadra_g2b.gd"
 export VISTA49="$out/vistas"
 mkdir -p "$VISTA49"

@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Agenda, cooperativa e desafios usam as regras da simulação.
+const Tramas = preload("res://scripts/sim/tramas.gd")
 const Retratos = preload("res://scripts/ui/retratos.gd")
 const Semana = preload("res://scripts/sim/semana_vila.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
@@ -58,8 +59,34 @@ func _agenda(s: Object,f: Font) -> void:
 	_linha(f,153,"Oficina 7h-18h: " + ("aberta" if a.oficina_aberta else "fechada"))
 	_linha(f,171,"Mutirão da mata",destaque)
 	_linha(f,184,Mutirao.objetivo(s)).name = "objetivo_mutirao"
-	_linha(f,210,"Cozinha na barraca a oeste · 8h–18h",destaque)
+	_linha(f,210,"Cozinha na barraca a oeste · 8h–18h",destaque).size.x=180
+	Estilo.botao(painel,f,Vector2(198,ALT-22),Vector2(64,16),"Tramas",_tramas,false).name="tramas"
 	Estilo.botao(painel,f,Vector2(LARG-60,ALT-22),Vector2(48,16),"Fechar",fechar_menu,false).name = "fechar"
+
+func _tramas():
+	_limpar()
+	var ouro:=Color(1,0.86,0.45)
+	_linha(fonte,10,"Tramas da maré · encomendas sem prazo",ouro)
+	_linha(fonte,30,"1 · Uma faixa cor de hibisco",ouro)
+	_linha(fonte,44,"Junte pétalas no pomar e tinja a faixa junto à")
+	_linha(fonte,57,"mercearia. A vila oferece 1 semente de milho.")
+	_linha(fonte,77,"2 · Um cesto para a ilha",ouro)
+	_linha(fonte,91,"Na costa, o pandano dá fibra seca das 6 às 12h e")
+	_linha(fonte,104,"das 18 às 24h. Fibra úmida passa a noite na vila.")
+	_linha(fonte,117,"Trance no vaso e escolha uma entrega só.")
+	_linha(fonte,130,"Pomar · 1 adubo     Costa · 1 semente de mandioca")
+	_linha(fonte,151,"Mão + A   ·   "+Tramas.pista(sim),ouro).size.y=32
+	var fase:=Tramas.fase(sim)
+	if fase not in ["fim","espera"]:
+		var alvos:=[Tramas.POMAR,Tramas.COSTA] if fase=="entrega" else [Tramas.proximo(sim)]
+		for i in alvos.size():
+			var c:Vector2i=alvos[i]
+			Estilo.botao(painel,fonte,Vector2(14+152*i,183),Vector2(146,20),"Guiar · "+Tramas.NOMES[c],_guiar_trama.bind(c),false).name="guia_"+str(i)
+	Estilo.botao(painel,fonte,Vector2(245,207),Vector2(70,18),"Voltar",_voltar_agenda,false)
+
+func _guiar_trama(c:Vector2i):
+	Tramas.guiar(sim,c)
+	fechar_menu()
 
 func _limpar() -> void:
 	for c in painel.get_children():

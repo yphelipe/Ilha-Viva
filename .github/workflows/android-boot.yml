@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare']
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,7 +54,7 @@ jobs:
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
       - name: Gerar partida da quadra por caminhada com Godot
-        if: github.ref_name == 'novo-rpg/g2b-quadra-vila' || github.ref_name == 'novo-rpg/g2-integracao-vila'
+        if: github.ref_name == 'novo-rpg/g2b-quadra-vila' || github.ref_name == 'novo-rpg/g2-integracao-vila' || github.ref_name == 'novo-rpg/experimento-cestos-da-mare'
         run: |
           export G2B_SLOT="$RUNNER_TEMP/praca.json" OUT_G2B="$RUNNER_TEMP/quadra"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
@@ -117,7 +117,7 @@ jobs:
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
             MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |

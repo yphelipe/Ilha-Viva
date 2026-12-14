@@ -4,6 +4,7 @@ on:
     branches:
       - novo-rpg/g2b-quadra-vila
       - novo-rpg/g2-integracao-vila
+      - novo-rpg/experimento-cestos-da-mare
   workflow_dispatch:
 permissions:
   contents: read

@@ -413,3 +413,7 @@ A faixa visível da porta fica acima da célula de uso. Confirmar o pé antes de
 ## MM44 | Confirmar antes de oferecer outra ação
 
 A disponibilidade da ação seguinte muda no mesmo quadro da coleta. Proteger o resultado por alvo, dia, local e instância evita que um segundo toque esconda a quantidade ou gaste o ovo. Em tools/toques_mm42.gd o teste aguarda a janela e pede outra informação na mesma copa, além de confirmar a incubação intencional. No [ensaio](MM44_POMAR.md), o corpo da personagem escondia parte do cocho servido. Uma segunda tomada depois de recuar deixa o grão visível com a mesma câmera.
+
+## 14/12/2026 · Tramas, experimento
+
+A maré muda o custo de tempo sem excluir o jogador que chega tarde. Duas partidas chegaram às 13h20. Esperar a baixa permitiu concluir no dia 1 às 21h50. Recolher na alta e secar transferiu a entrega para o dia 2. O bônus da primeira entrada em casa contamina uma comparação só pelo saldo final. Conferir cada transação e o inventário. Ainda falta observar descoberta espontânea e preferência humana entre esperar e dormir. Ver [provas](TRAMAS.md).

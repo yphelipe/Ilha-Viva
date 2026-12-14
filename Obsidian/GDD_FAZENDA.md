@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Tramas da maré · experimento
+
+Quadro da praça → Tramas. Com a mão, recolha pétalas no hibisco do pomar e tinja a faixa no vaso da mercearia. O pandano a oeste da mesa da maré dá folhas secas na baixa. Na alta, estenda no varal da vila e volte depois de dormir. Trance junto ao vaso. Entregue o único cesto no pomar para as mudas ou na costa para a pesca. O guia é opcional e pode ser reaberto no quadro.
+
 ## G2-B | Rua de trabalho e praça · piloto isolado
 
 A mercearia abre às 8 h e recolhe a sacaria às 20 h. O varal indica o balcão, o banco com bilhete indica a agenda. O secador de peixe orienta até a residência de Teo e informa se o pescador está em casa ou junto ao barco. O telheiro da pilha norte indica onde encomendar com Bento, das 7 às 18 h. Use a mão e A nas pontas de serviço. A placa de pedidos responde à fila ativa e a madeira da bancada à encomenda da ampliação. O portão de carga da loja deixa a entrada pública livre. Nenhum serviço exige atravessar uma casa particular.
