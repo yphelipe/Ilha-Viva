@@ -422,3 +422,7 @@ A área de toque precisa acompanhar o viewport. Sem dimensão explícita no proj
 ## Primeiro dia | Horta antes da casa
 
 Em QA isolado, usar movimento e ferramentas antes de visitar a casa, voltar e recarregar. O progresso anterior conta. No Clássico, as quatro missões deixam 300 moedas e a galinha consome tudo. Ração x6 custa mais 24. O diário agora antecipa essa escolha e reconhece uma encomenda pendente. Sem mudar preços. Teste com godot --headless --path godot --script res://tests/qa_horta_primeiro_ovo.gd passou para os dois avatares e três dificuldades. Compra direta pela simulação. Falta verificar descoberta da loja, leitura na tela e percurso até o primeiro ovo em jogo completo. Em novas missões, testar também a ordem inversa, custo do cuidado e retorno após salvar.
+
+## Recuperação sem saldo | Dia 1 ao 7
+
+Teste qa_primeiro_ovo_sem_saldo.gd em História Clássico. Sem injetar recursos ou posição. O dia 2 chuvoso dispensa rega. Colher três nabos no dia 5 rende 30 moedas de missão, sem vender a produção. Encomendar ração custa 24. Alimentar no dia 6, colher na porta no dia 7. Restam 6 moedas, três nabos, um ovo e nove rações com o prêmio. A dica acompanha falta de recursos, encomenda, cocho e coleta. Ao testar cadeias futuras, esgotar o saldo na primeira compra e verificar a recuperação até o benefício final. Rota calculada, compras e sono por chamadas diretas. Falta confirmar legibilidade e descoberta sem roteiro no Android.
