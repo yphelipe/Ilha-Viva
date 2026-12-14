@@ -697,7 +697,13 @@ func _abrir_criacao() -> void:
 		_sessao_pronta = true
 		touch.definir_ativo(true)
 		_salvar_sessao()
-		_contar_historia("intro"))
+		_contar_historia("intro")
+		if OS.has_feature("android") and OS.is_debug_build():
+			RenderingServer.frame_post_draw.connect(_confirmar_criacao, CONNECT_ONE_SHOT))
+
+func _confirmar_criacao() -> void:
+	if _sessao_pronta and not pausado and not tela_aberta and cena == null:
+		print("ILHA_VIVA_PAINEL t=%d valor=fazenda"%Time.get_ticks_usec())
 
 func _abrir_tela(tela: CanvasLayer) -> void:
 	hud.fechar_leitura()

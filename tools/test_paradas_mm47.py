@@ -127,6 +127,26 @@ class Parada(TestCase):
             with self.assertRaisesRegex(AssertionError, "Caminhos"):
                 rota.conferir_antes_da_pausa([7, 13])
 
+    def test_vigia_quadros_atrasados(self):
+        toques, fotos, respostas = [], [], []
+        for i, valor in enumerate(["mochila","diario","colecoes","memorias_lugar","diario","rota"]):
+            evento = "PAINEL" if i < 4 else "VIGIA"
+            velho = f"ILHA_VIVA_{evento} t=3 valor={valor}".encode()
+            novo = f"ILHA_VIVA_{evento} t={10+i} valor={valor}".encode()
+            respostas.extend([velho]*5+[novo])
+        with patch.object(rota, "adb", side_effect=respostas), patch.object(rota.time, "sleep"):
+            rota.abrir_vigia(292.5, lambda x,y: toques.append((x,y)), fotos.append)
+        self.assertEqual(len(toques), 6)
+        self.assertEqual(len(set(toques)), 6)
+        self.assertEqual(fotos, ["memorias","vigia","vigia_rota"])
+
+    def test_vigia_nao_avanca_com_aba_errada(self):
+        toques = []
+        with patch.object(rota, "adb", side_effect=[b"", b"ILHA_VIVA_PAINEL t=321 valor=mapa"]), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "mochila"):
+                rota.abrir_vigia(292.5, lambda x,y: toques.append((x,y)), self.fail)
+        self.assertEqual(len(toques), 1)
+
     def test_contato_depois_de_quadro_lento(self):
         velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"
         novo = b"ILHA_VIVA_CULTIVO t=820 valor=plantar"

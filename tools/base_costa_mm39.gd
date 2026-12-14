@@ -27,12 +27,32 @@ func _nova() -> RefCounted:
 ## para a prova MM49 sem apagar a expansao MM56 do jogo real.
 func _antes_da_ponta() -> RefCounted:
 	var s := _nova()
+	# Remover só o lote conhecido. Uma divergência encerra a medição na origem.
+	for id in ["panos_102","panos_104","panos_106","panos_105","panos_107","tinturaria"]:
+		if s.lay.objects.is_empty() or s.lay.objects[-1].id!=id:
+			push_error("Objeto inesperado ao reconstruir a #28, esperado "+id)
+			return null
+		s.lay.objects.pop_back()
+	s.lay.salas.erase("tinturaria")
+	s.lay.mundo.destinos.erase("tinturaria")
+	# Restaurar o piso da #28 antes de aferir diferenças contra MM55.
+	for elo in [[36,24,24],[37,24,24],[53,24,24],[63,36,46],[64,46,47],
+			[65,47,48],[66,48,49],[62,75,75],[63,79,82],[63,91,91],[62,91,91],
+			[61,91,91],[60,91,93],[56,111,118],[46,120,120],[44,116,116],
+			[42,110,111],[41,108,110]]:
+		var linha:String=s.lay.rows[elo[0]]
+		var largura:int=elo[2]-elo[1]+1
+		assert(linha.substr(elo[1],largura)=="p".repeat(largura))
+		s.lay.rows[elo[0]]=linha.left(elo[1])+"g".repeat(largura)+linha.substr(elo[2]+1)
+		s.lay._rows_base[elo[0]]=s.lay.rows[elo[0]]
 	var cabo:=0
 	while String(s.lay.objects[-1].id).begins_with("cabo_"):
 		s.lay.objects.pop_back()
 		cabo+=1
 	assert(cabo==34)
 	var perfil := [
+		[35,99,106],[36,99,106],[37,99,106],[38,98,106],[39,98,107],
+		[40,98,108],[41,98,107],[42,99,107],[43,100,106],[44,102,104],
 		[38,113,117],[39,111,118],[40,109,121],[41,108,123],
 		[42,108,124],[43,109,125],[44,110,126],[45,111,126],
 		[46,113,125],[47,114,125],[48,114,124],[49,116,123],
@@ -57,7 +77,7 @@ func _antes_da_ponta() -> RefCounted:
 	while s.lay.objects.size() > 0 and String(s.lay.objects[-1].id).begins_with("pc_"):
 		s.lay.objects.pop_back()
 		retirados += 1
-	assert(restituidas == 322+189 and retirados == 18)
+	assert(restituidas == 322+189+83 and retirados == 18)
 	assert(s.lay.objects.size() == 943 and s.lay.objects[-1].id == "triagem_pomar")
 	s.lay._indexar()
 	return s
@@ -96,6 +116,7 @@ func _init() -> void:
 	var solidos := 0
 	var fora := 0
 	var portas := 0
+	var soleira_tinta := 0
 	for y in range(s.lay.h):
 		for x in range(s.lay.w):
 			var c := Vector2i(x, y)
@@ -107,12 +128,15 @@ func _init() -> void:
 				fora += 1
 				var acao: String = s.lay.gatilho(c).get("tipo", "")
 				if acao == "entrar_casa" or acao.begins_with("sala:"):
-					portas += 1
+					if acao == "sala:tinturaria" and c == Vector2i(101,41):
+						soleira_tinta += 1
+					else:
+						portas += 1
 				else:
 					print("livre_fora ", c, " piso=", s.lay.terreno(c), " gatilho=", acao)
 	print("BASE_COSTA ", s.lay.w, "x", s.lay.h, " inicio=", inicio, " dia=", s.day,
 		" clima=", s.clima, " conectadas=", g.distancias.size(), " agua=", agua,
-		" solidos_secos=", solidos, " livres_fora_da_busca=", fora, " portas=", portas)
+		" solidos_secos=", solidos, " livres_fora_da_busca=", fora, " portas=", portas + soleira_tinta)
 	var falhas := 0
 	# Em 5b47f45 eram 4.044 células. As seis brechas sobre a água
 	# antiga contam à parte das 16 linhas acrescentadas ao sul.
@@ -120,9 +144,15 @@ func _init() -> void:
 		# Reindexar uma instância independente de 9cc7cee, retirando só
 		# a bancada. Comparar os conjuntos, e não apenas os totais.
 		var mm55 := _antes_da_ponta()
+		if mm55==null:
+			quit(1)
+			return
 		var base := G.new()
 		base.marcar(mm55,inicio)
 		var mm48 := _antes_da_ponta()
+		if mm48==null:
+			quit(1)
+			return
 		var ultimo: Dictionary = mm48.lay.objects.pop_back()
 		if ultimo.id != "triagem_pomar" or mm48.lay.objects.size() != 942:
 			falhas += 1
@@ -139,6 +169,7 @@ func _init() -> void:
 		var solidos_mm55 := 0
 		var agua_mm55 := 0
 		var diferencas := 0
+		var elos_antigos := 0
 		for y in range(s.lay.h):
 			for x in range(s.lay.w):
 				var cel := Vector2i(x,y)
@@ -149,9 +180,12 @@ func _init() -> void:
 				elif mm55.lay.bloqueada(cel):
 					solidos_mm55 += 1
 				if s.lay.terreno(cel)!=mm55.lay.terreno(cel):
-					if mm55.lay.terreno(cel)!="w" or s.lay.terreno(cel) not in ["g","p"]:
+					if mm55.lay.terreno(cel)=="w" and s.lay.terreno(cel) in ["g","p"]:
+						diferencas += 1
+					elif mm55.lay.terreno(cel)=="g" and s.lay.terreno(cel)=="p":
+						elos_antigos += 1
+					else:
 						falhas += 1
-					diferencas += 1
 				if base.distancias.has(cel) != (anterior.distancias.has(cel) and cel not in bancada):
 					falhas += 1
 		print("MALHA_MM49 antes=",anterior.distancias.size()," depois=",base.distancias.size()," solidos=",solidos_antes,"->",solidos_mm55)
@@ -177,7 +211,7 @@ func _init() -> void:
 				pontes += 1
 		var antigas := anterior.distancias.size() - costa - pontes - feira - redes
 		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
-		if antigas != 4044 or pontes != 6 or costa != 337 or fora != 12 or portas != 7:
+		if antigas != 4044 or pontes != 6 or costa != 337 or fora-soleira_tinta != 12 or portas != 7 or soleira_tinta != 1:
 			falhas += 1
 		print("MALHA_MM47 anteriores=", antigas + pontes + costa, " feira=", feira)
 		if antigas + pontes + costa != 4387 or feira != 212:
@@ -185,12 +219,15 @@ func _init() -> void:
 		print("MALHA_MM48 anteriores=", antigas + pontes + costa + feira, " redes=", redes)
 		if antigas + pontes + costa + feira != 4599 or redes != 94:
 			falhas += 1
-		if agua_mm55 + solidos_mm55 + fora + base.distancias.size() != 128*72:
+		if agua_mm55 + solidos_mm55 + (fora-soleira_tinta) + base.distancias.size() != 128*72:
 			falhas += 1
 		# Prova adicional da MM56, sem enfraquecer nenhum numero historico.
-		if diferencas!=322+189 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34:
+		# Dos 46 elos, 15 já entram na conta de mar convertido da Ponta e do Cabo.
+		if diferencas!=322+189+83 or elos_antigos!=31 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34+6:
 			falhas += 1
-		for id in ["ponta","mirante","bosque_ponta","cabo"]:
+		if g.distancias.size()!=5208 or agua!=3066 or solidos!=929:
+			falhas += 1
+		for id in ["ponta","mirante","bosque_ponta","cabo","tinturaria"]:
 			var xy: Array = s.lay.mundo.destinos[id]
 			if not g.distancias.has(Vector2i(int(xy[0]),int(xy[1]))):
 				falhas += 1

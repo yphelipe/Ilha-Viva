@@ -107,6 +107,13 @@ def main():
             erros,p=auditar(mapa,obras,irrigacao,recursos)
             if erros: raise SystemExit(f"{obras}, irrigacao={irrigacao}, recursos={recursos}: "+ "\n".join(erros))
             n+=1;portas+=p
+    # Acessível a pé pela grama também era o caso na #29 com a via interrompida.
+    for x,y in [(101,42),(46,64)]:
+        m=copy.deepcopy(mapa)
+        r=m["rows"][y]
+        assert r[x]=="p"
+        m["rows"][y]=r[:x]+"g"+r[x+1:]
+        assert "sem acesso por via: tinturaria (101, 42)" in auditar(m,{})[0]
     # Mutações na configuração específica da correção. Se o lote for
     # redesenhado posteriormente, conservar a propriedade da regressão.
     if "reforma_cabana" in projetos and any(o["id"]=="canteiro_cabana_a" for o in mapa["objects"]):

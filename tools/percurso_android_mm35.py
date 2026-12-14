@@ -101,6 +101,18 @@ def toque_confirmado(tocar, evento, valor):
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
 
 
+def abrir_vigia(centro, toque, tela):
+    # Uma confirmação nova por painel. Captura isolada não prova a aba ativa.
+    for x, y, painel in [(2*centro-20, 14, "mochila"), (centro-138, 21, "diario"),
+                         (centro+164, 43, "colecoes"), (centro+70, 44, "memorias_lugar")]:
+        toque_confirmado(lambda: toque(x, y), "PAINEL", painel)
+    tela("memorias")
+    toque_confirmado(lambda: toque(centro + 78, 44), "VIGIA", "diario")
+    tela("vigia")
+    toque_confirmado(lambda: toque(centro - 152, 216), "VIGIA", "rota")
+    tela("vigia_rota")
+
+
 def conferir_caminhos(dados, alvo):
     """Comprovar o modelo de dois corredores, a pedra extra e o cultivo preservado."""
     stats = dados["progresso"]["stats"]
@@ -159,19 +171,14 @@ def ensaiar(pasta):
     toque(centro + 160, 62)    # vida livre
     toque(centro + 118, 199)   # pular introdução
     tela("perfil")
-    toque(centro + 157, 224)
+    vigia = os.getenv("MM60_VIGIA") == "1"
+    if vigia:
+        toque_confirmado(lambda: toque(centro + 157, 224), "PAINEL", "fazenda")
+    else:
+        toque(centro + 157, 224)
     tela("fazenda", 3)
-    if os.getenv("MM60_VIGIA") == "1":
-        # Confirmação do motor, sem novo toque se a composição atrasar.
-        toque(2*centro - 20, 14)
-        toque(centro - 138, 21)  # Diário
-        toque(centro + 164, 43)  # Descobertas
-        toque(centro + 70, 44)   # Memórias
-        tela("memorias")
-        toque_confirmado(lambda: toque(centro + 78, 44), "VIGIA", "diario")
-        tela("vigia")
-        toque_confirmado(lambda: toque(centro - 152, 216), "VIGIA", "rota")
-        tela("vigia_rota")
+    if vigia:
+        abrir_vigia(centro, toque, tela)
     toque(2*centro - 17, 36)
     tela("mapa")
     toque(centro - 56, 90)     # mercearia
