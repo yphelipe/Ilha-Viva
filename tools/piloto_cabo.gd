@@ -21,6 +21,15 @@ func rodar():
 		k.texture=ImageTexture.create_from_image(Image.load_from_file(artista))
 		k.position=s.pos+Vector2(36,-15)
 		w.mundo.add_child(k)
+	var giros:=OS.get_environment("GIROS")
+	if giros!="":
+		for i in 8:
+			var dir:String=["south","south-east","east","north-east","north","north-west","west","south-west"][i]
+			var im:=Image.load_from_file(giros.path_join("Idle_rotations_"+dir+".png"))
+			var corpo:=Sprite2D.new()
+			corpo.texture=ImageTexture.create_from_image(im)
+			corpo.position=s.pos+Vector2((i-4)*21+10,35)
+			w.mundo.add_child(corpo)
 	w.foco_camera=s.pos-Vector2(0,30)
 	w.redesenhar()
 	for escala in [1,2]:

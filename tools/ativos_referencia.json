@@ -94,6 +94,23 @@
    ],
    "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
    "nota": "Somente retratos da propria Lucia; paleta ou style Bitforge. Nao outros personagens, nao init, nao aprovacao artistica."
+  },
+  "art_candidatos/tinturaria/referencia_kanto_32.png": {
+   "sha256": "f0704c9fd58ab556c1a37cafe47b6c874a4adf03e6aab8e84a314b061d530d9b",
+   "familia": "personagem",
+   "categoria": "personagens",
+   "prefixo_id": "char_kanto_lenco_tinturaria_cabo",
+   "campos": [
+    "/reference_image"
+   ],
+   "endpoints": [
+    "/create-character-v3"
+   ],
+   "lotes": [
+    "H4"
+   ],
+   "autorizada_por": "Direção criativa delegada por Yan. Revisão de 72175e6, 14/12/2026.",
+   "nota": "Só direções e caminhada de Kanto. Original 14×29 sem reescala centrado no canvas de 32, apoio y30."
   }
  },
  "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."

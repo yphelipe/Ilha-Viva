@@ -58,7 +58,8 @@ def conferir(d):
     historico = json.loads(json.dumps(d))
     from cabo_flores import FAIXAS, ampliar
     assert len(historico["objects"]) == 961 + 34 + 6
-    from tinturaria import FAIXAS as panos
+    from tinturaria import FAIXAS as panos, caminho
+    historico["rows"]=caminho(historico["rows"], desfazer=True)
     del historico["salas"]["tinturaria"]
     historico["objects"] = historico["objects"][:961]
     for y,x,faixa in FAIXAS + panos:

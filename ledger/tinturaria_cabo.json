@@ -1,0 +1,325 @@
+{
+ "base": "a13931d1286d6f4127c70c7d6cf4c760561ab53d",
+ "autorizacao": "Yan, construção, interior exclusivo e NPC. Apenas créditos existentes. Lote de produção subordinado aos tetos H, sem ampliação.",
+ "saldo_inicial": 771.6,
+ "reserva": 300,
+ "recibos": {
+  "H3_fachada_casad_tinturaria_cabo": {
+   "job_id": "H3_fachada_casad_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:17:55.372355+00:00",
+   "actual": 1.0,
+   "balance_after": 770.5999999999999,
+   "peca": "fachada",
+   "avaliacao": "Porta alinhada, porém a inicialização conservou massas chapadas. Faltam telhas e volume. Bloquear o gabarito.",
+   "sha256": [
+    "251ef3a8922c6b99d1e555a636379c53383050cbb1f6828d5558c2884e6ae080"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_char_kanto_tinturaria_cabo": {
+   "job_id": "b3685af5-473b-4193-bfe5-f783aac92f42",
+   "category": "personagens",
+   "endpoint": "/create-character-v3",
+   "created": "2026-12-14T15:19:21.276338+00:00",
+   "actual": 2.0,
+   "balance_after": 768.5999999999999,
+   "peca": "kanto",
+   "avaliacao": "8 direções bloqueadas por excesso de preto no contorno.",
+   "sha256": [
+    "0845d43dbe4b37fad733bf43dda94dd9af7c680a9c4452c78c67fc2ba20b7dbe",
+    "a1c280d0fb6f51283ce7e841f44adb3f1e678ff08d657e4e65dae2ecad6dd53e",
+    "11d5a651b3d5490f1a447ad303bb541927d0c9a374706ba52ca1df8dadc060b8",
+    "ee67da5cfdedda37677b26d56189f07e920ece41aadfc4cef48092a9190dd785",
+    "bfb4d545314e468346c60f55dab9fe532a1c12dace06815d62c9c3e0cfa4ae6f",
+    "b9b7174ace24f0f21042687826275fcf5a2682cfcbcd7cfb467d2a86c4308371",
+    "43478511a237bebd372103c77e15f8e55d241ca6e18846898ec9168f27a2b9e8",
+    "1280200c371bf69f7d330dfea8cc6b3552fa8b35c6f4dfda7e74f4bbaa0dacf7"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_fachada_casad_tinturaria_cabo_tear": {
+   "job_id": "H3_fachada_casad_tinturaria_cabo_tear:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-bitforge",
+   "created": "2026-12-14T15:23:43.826438+00:00",
+   "actual": 1.0,
+   "balance_after": 767.5999999999999,
+   "peca": "ateliê",
+   "avaliacao": "Bitforge, contorno preto em 73% da borda. Não usar.",
+   "sha256": [
+    "5411d146e1ab0f63e417260af222f7c2e45beff194199a12946b40bed489a718"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_tear_tinturaria_cabo": {
+   "job_id": "H3_tear_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:24:36.314767+00:00",
+   "actual": 1.0,
+   "balance_after": 766.5999999999999,
+   "peca": "tear",
+   "avaliacao": "Vista em diagonal e largura útil de só 33 px para 48. Não alinha com a bancada.",
+   "sha256": [
+    "7107e807ad5e65143e4fa02288ec0bf87f001dcb3ef40f2d0ff851f67f44c647"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_fachada_casad_tinturaria_cabo_varanda": {
+   "job_id": "H3_fachada_casad_tinturaria_cabo_varanda:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:25:08.021876+00:00",
+   "actual": 1.0,
+   "balance_after": 765.5999999999999,
+   "peca": "varanda",
+   "avaliacao": "Em cena, a base de terra vem colada e a fachada é oblíqua, desvia da entrada. Não integrar.",
+   "sha256": [
+    "926ddde48d7f23f6e64cdbb0509506ed94092c3da9ffe1aa5fc0eb016b14bef1"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_artesa_kanto_tinturaria_cabo": {
+   "job_id": "H3_artesa_kanto_tinturaria_cabo:sync",
+   "category": "personagens",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:26:07.524858+00:00",
+   "actual": 1.0,
+   "balance_after": 764.5999999999999,
+   "peca": "artesa",
+   "avaliacao": "Altura útil 32 px, acima de 26–30. Não reduzir artificialmente.",
+   "sha256": [
+    "1376f142c8597ffe2e18fa7ec3360b6fee9434ef4c3dd8b24b0d3f3811c6b200"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_fachada_casad_tinturaria_cabo_empena": {
+   "job_id": "H3_fachada_casad_tinturaria_cabo_empena:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:26:46.416773+00:00",
+   "actual": 1.0,
+   "balance_after": 763.5999999999999,
+   "peca": "empena",
+   "avaliacao": "Porta alinhada em x101 no Godot. Parede lisa e janela sem panos, testar detalhes de marcenaria antes do aceite.",
+   "sha256": [
+    "5431ada612d11651761ac161aece29d57ba7dea607a46cc5842db75ac3a07aeb"
+   ],
+   "estado": "candidato"
+  },
+  "H3_bancadas_tinturaria_cabo": {
+   "job_id": "H3_bancadas_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:27:28.678947+00:00",
+   "actual": 1.0,
+   "balance_after": 762.5999999999999,
+   "peca": "bancadas",
+   "avaliacao": "Folha frontal com 5 segmentos separáveis. Conferir textura, banho e trama em cena.",
+   "sha256": [
+    "abc9b57271d012c52c4892ace2c269d0057a86bc1e4766af81be89771360a598"
+   ],
+   "estado": "candidato"
+  },
+  "H3_fiandeira_kanto_tinturaria_cabo": {
+   "job_id": "H3_fiandeira_kanto_tinturaria_cabo:sync",
+   "category": "personagens",
+   "endpoint": "/create-image-pixen",
+   "created": "2026-12-14T15:28:03.954669+00:00",
+   "actual": 1.0,
+   "balance_after": 761.5999999999999,
+   "peca": "fiandeira",
+   "avaliacao": "Pixen sem paleta, contorno preto 88%, corpo de 24 px. Bloquear este método.",
+   "sha256": [
+    "9522363456ffa1ca392fb148f15fd02a7c0a019a307bc04791876b50373f69f6"
+   ],
+   "estado": "rejeitado"
+  },
+  "H3_interior_tinturaria_cabo": {
+   "job_id": "H3_interior_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:28:53.435264+00:00",
+   "actual": 1.0,
+   "balance_after": 760.5999999999999,
+   "peca": "sala",
+   "avaliacao": "Casca 304×160 com duas alas, janela e varais. Piso liso requer assoalho e acabamento nos acessos.",
+   "sha256": [
+    "54bc2fee2a16960242194db784a871b5baa201c1a063e62fd6907ec5beed41a9"
+   ],
+   "estado": "candidato"
+  },
+  "H3_lenco_kanto_tinturaria_cabo": {
+   "job_id": "H3_lenco_kanto_tinturaria_cabo:sync",
+   "category": "personagens",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:29:21.578521+00:00",
+   "actual": 1.0,
+   "balance_after": 759.5999999999999,
+   "peca": "lenco",
+   "avaliacao": "Corpo 14×29. Lenço, coque, avental e pés legíveis em 1× e 2× junto ao protagonista. Ensaio de marcha pendente.",
+   "sha256": [
+    "2af807559b246c10fca1ff4fc973e1f0bab6d2b3379e618afecd8a02443f1ce0"
+   ],
+   "estado": "candidato"
+  },
+  "H3_retrato_kanto_tinturaria_cabo": {
+   "job_id": "H3_retrato_kanto_tinturaria_cabo:sync",
+   "category": "personagens",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:30:01.015560+00:00",
+   "actual": 1.0,
+   "balance_after": 758.5999999999999,
+   "peca": "retrato",
+   "avaliacao": "Busto de 47×64 com brinco, coque, turbante e avental. Moldura nativa de 64 px.",
+   "sha256": [
+    "67325f12359d54d6058ae0fa41f4359454785b13ef07e6d36b49fba342c21d9d"
+   ],
+   "estado": "candidato"
+  },
+  "H3_hibisco_tinturaria_cabo": {
+   "job_id": "H3_hibisco_tinturaria_cabo:sync",
+   "category": "vegetacao_terreno",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:30:52.903271+00:00",
+   "actual": 1.0,
+   "balance_after": 757.5999999999999,
+   "peca": "hibisco",
+   "avaliacao": "Hibisco coral com terra própria, 40×28, para recorte sobre o canteiro maduro.",
+   "sha256": [
+    "ec38edd433f02f6b935781c739738e51e0834be4f265728f2394c3e0e260b9b0"
+   ],
+   "estado": "candidato"
+  },
+  "H3_portico_tinturaria_cabo": {
+   "job_id": "H3_portico_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:31:28.825177+00:00",
+   "actual": 1.0,
+   "balance_after": 756.5999999999999,
+   "peca": "portico",
+   "avaliacao": "Porta em arco de 30×38, ferragens e degrau na linha de base. Centralizar em 101.",
+   "sha256": [
+    "19c1a7b3a93e359fea2854d88a844d3a7d6b5b3c659adb28cb5f96b0fd8e22b2"
+   ],
+   "estado": "candidato"
+  },
+  "H3_assoalho_tinturaria_cabo": {
+   "job_id": "H3_assoalho_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:32:03.578071+00:00",
+   "actual": 1.0,
+   "balance_after": 755.5999999999999,
+   "peca": "assoalho",
+   "avaliacao": "Tábuas nativas de 96×80. Usar sombra lateral só na junção direita e trechos claros na circulação.",
+   "sha256": [
+    "25139843272240cab06cb5fff9da2a1fdb15b25d0cdeb43d323fc1d644dd02ca"
+   ],
+   "estado": "candidato"
+  },
+  "H3_tecido_tinturaria_cabo": {
+   "job_id": "H3_tecido_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:32:43.153689+00:00",
+   "actual": 1.0,
+   "balance_after": 754.5999999999999,
+   "peca": "tecido",
+   "avaliacao": "Vareta e franja legíveis, tecido índigo quase preto. Provar no varal com fundo de madeira.",
+   "sha256": [
+    "4bb615adae981cfb463e0865d02dad57753903dd945f6bd7910bed5a26b3e77e"
+   ],
+   "estado": "candidato"
+  },
+  "H3_cuba_tinturaria_cabo": {
+   "job_id": "H3_cuba_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:34:35.667002+00:00",
+   "actual": 1.0,
+   "balance_after": 753.5999999999999,
+   "peca": "cuba",
+   "avaliacao": "Cobre, aduelas e superfície azul distintos a 1×. Usar o centro do posto no banho.",
+   "sha256": [
+    "3037b998d167db706bfc12b00cfaf179c52772e07046edcd267e14857ac1a1b3"
+   ],
+   "estado": "candidato"
+  },
+  "H4_char_kanto_lenco_tinturaria_cabo": {
+   "job_id": "7f97364b-329d-484a-8c06-c90428cf5c33",
+   "category": "personagens",
+   "endpoint": "/create-character-v3",
+   "created": "2026-12-14T15:35:26.171509+00:00",
+   "actual": 1.0,
+   "balance_after": 752.5999999999999,
+   "peca": "direcoes",
+   "avaliacao": "8 direções, 27–29 px, apoio 29–30 e zero contorno preto puro. Comparar alpha e movimento no jogo.",
+   "sha256": [
+    "fd89f8ba863f294efc78a3bdb9e93a9a198c84694d484a17c87aa95d8c654e4d",
+    "fbc15f35b809cfe1b9200609d5428653eda0474440ef00a29f6661c9fcea6c78",
+    "e8108c16ab433c9bdad9fd69ff28daae7d78f6bc3a1c4306d266b606b728e275",
+    "636b9220f5dea24764284e603e8635cf247c0a85524a2ddb4a6628e3fcb4e78f",
+    "2a7cdb5071d121d4c5415c55acaf6e928666150c42fa45875979df71cccebc7c",
+    "3e9064ce252fd958c0be9b359341410d5319bf4a35f0fd7321319b87427a846c",
+    "79a2f57b459846d30e27235c6e2574ffcfc7f7f458766e42812f487a7294c977",
+    "1f95b36b874cd6303f604cf63f454f7ca2e868c5e19e464c95028ff0088d0106"
+   ],
+   "estado": "candidato"
+  },
+  "H4_anim_kanto_lenco_tinturaria_cabo_walk_east": {
+   "job_id": "2023e82f-855c-4fe2-8c28-0047aa9645d1",
+   "category": "personagens",
+   "endpoint": "/characters/animations",
+   "created": "2026-12-14T15:37:17.662787+00:00",
+   "actual": 1.0,
+   "balance_after": 751.5999999999999,
+   "peca": "passo",
+   "avaliacao": "8 quadros a leste. Altura 29–30, bordo preto 0%, pé y30 no quadro inicial e y31 nos demais. Corrigir na âncora, sem redimensionar.",
+   "sha256": [
+    "d9c45e26bc1b4228aa8e4e6ddb96df6cf60502add5df09e486686ebed49772d2",
+    "41d682080ab8bfa18416ddf7c8c71439f0b0d27f618a576eccca907bfce23712",
+    "6e5c4c954c74f9f24c52469af438ec74efe7944d9c040f285250f8b10a9346a2",
+    "710f27e7db78b578a65d0d2730107daef5d438ac10d938b3c2cfaf181543bbef",
+    "735cf77d486ce8f2d22ada08592d698129d46a3f67246fcfa9414f6970c3b34c",
+    "b6cc836907ae5cad31657f50994cb46b8e80be2012ccb20f3d462f979c0df5e5",
+    "6db5851a04ebf7be39d39994b1cf14a0a0e10c7df38949c9fdd7346eb4ddfca6",
+    "f2371a55eea7a013b039d90ddfad1ed3bdc0a31281ffb9aa0b478cbac6e2d4e4"
+   ],
+   "estado": "candidato"
+  },
+  "H3_beiral_tinturaria_cabo": {
+   "job_id": "H3_beiral_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:39:10.226945+00:00",
+   "actual": 1.0,
+   "balance_after": 750.5999999999999,
+   "peca": "beiral",
+   "avaliacao": "Telhado unido de 117×44 com empena, calha e viga do anexo. Usar acima da parede, sem sobrepor telhado anterior.",
+   "sha256": [
+    "2ad14b74fef465893ab417022a48d1a9275af66ba6ebc10d7112446f5de309d7"
+   ],
+   "estado": "candidato"
+  },
+  "H3_urdidura_tinturaria_cabo": {
+   "job_id": "H3_urdidura_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:39:58.214660+00:00",
+   "actual": 1.0,
+   "balance_after": 749.5999999999999,
+   "peca": "urdidura",
+   "avaliacao": "Tear com 46×48 úteis. Fios verticais, travessas, rolo e montantes legíveis.",
+   "sha256": [
+    "1b2dca9b34478c4a952da03ace94383d74b0d0fcac16a0b22a99d83c68a92aa7"
+   ],
+   "estado": "candidato"
+  }
+ },
+ "debito": 22.0,
+ "saldo_final": 749.6
+}

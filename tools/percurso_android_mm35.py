@@ -163,10 +163,11 @@ def ensaiar(pasta):
     tela("fazenda", 3)
     if os.getenv("MM60_VIGIA") == "1":
         # Confirmação do motor, sem novo toque se a composição atrasar.
-        toque(2*centro - 20, 14)
-        toque(centro - 138, 21)  # Diário
-        toque(centro + 164, 43)  # Descobertas
-        toque(centro + 70, 44)   # Memórias
+        # O menu e o diário só recebem o próximo toque depois da troca de aba.
+        toque_confirmado(lambda: toque(2*centro - 20, 14), "CADERNO", "mochila")
+        toque_confirmado(lambda: toque(centro - 138, 21), "CADERNO", "diario")
+        toque_confirmado(lambda: toque(centro + 164, 43), "CADERNO", "colecoes")
+        toque_confirmado(lambda: toque(centro + 70, 44), "CADERNO", "memorias_lugar")
         tela("memorias")
         toque_confirmado(lambda: toque(centro + 78, 44), "VIGIA", "diario")
         tela("vigia")

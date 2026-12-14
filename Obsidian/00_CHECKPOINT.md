@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Tinturaria do Cabo · integração experimental · 14/12/2026
+
+[Ensaio de arte, marcha, diário de custos e rota](TINTURARIA_CABO.md) sobre a13931d. Sem merge. Aceite delegado do corpo de Kanto para animação. Aguardar provas Android e revisão da arquitetura.
+
 ## Tinturaria · piloto isolado sobre #28 · 14/12/2026
 
 Base 766ead2a. Sem promoção. Ver ledger/tinturaria_piloto.json e evidencias/tinturaria. Cliente pl.py, GET /v2/balance e HTTPBearer conforme OpenAPI. Nesta sessão não há servidor PixelLab listado, falta PIXELLAB_HTTP_TOKEN1 e a outra variável disponível recebeu 401. Exemplo MCP corrigido, sem ativar credenciais ou fallback. Saldo desconhecido, zero gerações. Manter trava de interiores.

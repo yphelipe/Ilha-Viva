@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+var kanto:=preload("res://scripts/sim/kanto.gd").new()
 const Oficio = preload("res://scripts/sim/oficio_flores.gd")
 const Florada = preload("res://scripts/sim/florada.gd")
 const Restinga = preload("res://scripts/sim/restinga.gd")
@@ -275,6 +276,7 @@ func _corpos_exteriores() -> Array:
 	return corpos
 
 func _corpos_locais() -> Array:
+	if loc=="tinturaria": return [Pegada.humano(kanto.pos)]
 	if loc == "fazenda":
 		return _corpos_exteriores()
 	var r: Dictionary = vizinhos.residente(loc)
@@ -560,6 +562,7 @@ func tick_mundo(dt: float) -> void:
 	if not is_finite(dt) or dt <= 0.0:
 		return
 	dt = minf(dt, 0.25)
+	if loc=="tinturaria": kanto.andar(pos,dt)
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
 	vizinhos.visita_oficio=prog.stats.has(Oficio.BANHO) and not prog.stats.has(Oficio.TELA)
 	vizinhos.visita_mares=Mares.estado(self) in ["espera","premio","fim"]
@@ -1415,7 +1418,7 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
-	if tipo in ["placa_istmo","bilhete_kanto"]: return ctx
+	if tipo in ["placa_istmo","bilhete_kanto","falar_kanto"]: return ctx
 	if tipo=="tinturaria": return Tinturaria.usar(self,ctx)
 	if tipo=="oficio_flores": return Oficio.usar(self,ctx)
 	if tipo=="florada":
@@ -3414,6 +3417,7 @@ func de_dict(d: Variant) -> String:
 	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
 	pos = Vector2(ajuste.pos)
+	kanto.iniciar(pos)
 	soil = {}
 	for s in d.solo:
 		var cultura: String = String(s[4])

@@ -16,14 +16,28 @@ static func pista(s:Object) -> String:
 	return DICAS[fase(s)]
 
 static func bilhete(s:Object) -> String:
-	var rotina:="Busco água na fonte."
-	if s.minute>=1080: rotina="Levei as faixas à vila."
-	elif s.minute>=720: rotina="Seco panos no cabo."
-	return "Kanto · "+rotina+" Preciso de uma faixa para os feixes. "+pista(s)+"."
+	return "Kanto · Deixei a receita na secagem, à direita. "+pista(s)+"."
+
+static func fala(s:Object) -> String:
+	return [
+		"Amarro os feixes do cais com faixas de flores. Tem uma flor para o canteiro?",
+		"Plantei assim com minha avó. Espere uma noite e corte as pétalas ao amanhecer.",
+		"Já viu o canteiro? Corte as pétalas antes que o vento leve a cor.",
+		"Leve as pétalas à cuba. A água parece escura, mas o fio sai claro.",
+		"Agora é sua vez no tear. Deixe uma beirada firme para o nó.",
+		"Uma faixa pronta! Na vitrine, junto ao tear, deixei duas sementes em troca.",
+		"A faixa vai no primeiro barco. Amanhã podemos começar outra."
+	][fase(s)]
 
 static func contexto(s:Object,c:Vector2i) -> Dictionary:
 	var vazio:={"tipo":"nada","ok":false,"rotulo":""}
-	if s.tool_name()!="mao" or not ((c.y==7 and c.x in [1,2,3,4,9,10,11,12]) or (c.y==5 and c.x in [5,6])): return vazio
+	if s.tool_name()!="mao": return vazio
+	if c.y==6 and c.x in [14,15,16,17] and absf(s.kanto.pos.x-(c.x*16+8))<=13:
+		return {"tipo":"falar_kanto","ok":true,"rotulo":"Conversar com Kanto"}
+	if c.y==4 and c.x in [14,15,16,17]:
+		return {"tipo":"bilhete_kanto","ok":true,"rotulo":"Ler receita do varal",
+			"texto":"Flor no dia anterior. Pétalas na cuba, fios no tear e faixa na vitrine. "+pista(s)+"."}
+	if not ((c.y==7 and c.x in [1,2,3,4,9,10,11,12]) or (c.y==5 and c.x in [5,6])): return vazio
 	var f:=fase(s)
 	var posto:=0 if c.x<=4 else 3 if c.x<=6 else 4 if c.x<=11 else 5
 	if not s.lay.sala_aberta(s.loc,s.minute):

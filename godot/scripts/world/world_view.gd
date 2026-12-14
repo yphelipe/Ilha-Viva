@@ -114,7 +114,7 @@ const SPRITES := {
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
 	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
-	"tinturaria": {"arte":"sprites/casa_vila_b_f4","ancora":"canto","ox":5},
+	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
@@ -1530,7 +1530,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if loc=="tinturaria": tintura.montar(no)
+		if loc=="tinturaria": tintura.montar(no,mundo)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
