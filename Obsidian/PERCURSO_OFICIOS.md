@@ -1,0 +1,48 @@
+# Percurso jogável anterior aos novos interiores
+
+## Alcance da prova
+
+Godot 4.6.3 no desktop. [Vídeo com controles](padaria_moinho/percurso.mp4) e [fontes](padaria_moinho/fontes.json). As cenas comparam a base de 806c1b61 com o percurso de 7e4514f3. Para as cinco vistas do exterior e o mapa, a segunda coluna registra a etapa de 893a40c2. As cenas de controle ajudam a conferir o que permaneceu igual. A captura de um menu, espécie ou estação não valida todos os demais.
+
+Os dois protagonistas completaram a colheita de três espigas, a moagem, a retirada de dois fubás e a fornada até a venda na feira por 360 moedas. A rota validou a mochila cheia, o toque repetido, a recarga, as saídas e a passagem atrás da moega. Nos interiores, a [prova de luz](REVISAO_SEIS_INTERIORES.md) e a [prova do HUD](HUD_SEIS_INTERIORES.md) registram os recuos e os portões de saída. Na margem, os agrupamentos de árvores e arbustos respeitam as posições sólidas. Ainda faltam inspeção global das quatro estações, roupas e expressões, fauna em movimento e contraste de todas as telas.
+
+[CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49382022346) e [Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49382022446) passaram na revisão 7e4514f3. Emulador API 35, paisagem, modo avião, PSS 625.527 KiB. Sem teste em aparelho físico. No desktop com renderização por software, o perfil local excedeu o limite de 100 ms por quadro no percentil 95 (167,25 e 131,38 ms), com 3.816 nós antes e depois. A medição da CI passou.
+
+[APK de teste ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49382022446/artifacts/16806815234) de 41.108.798 bytes, SHA-256 `14cefb85463c9e22e79b6292f3765b60e7d891e779ec79fdbd3db6295669952e`. Revisão anterior 41.108.798 → 41.108.798 (+0,000000 MB). Caminho 41.087.909 → 41.108.798 (+0,020889 MB), 38 → 40 destinos. MM48 40.660.407 → 41.108.798 (+0,448391 MB físicos). Estimativa de ganho elegível 314.891 bytes, déficit de 19.685.109 para o marco de expansão. Faltam 358.891.202 bytes físicos para 400 MB. Marco parcial, sem os novos pilotos.
+
+## Cenas comparáveis
+
+| Cena | Antes 1× | Depois 1× | 2× |
+|---|---|---|---|
+| aceso | [Antes](padaria_moinho/comparacao/antes/aceso_1x.png) | [Depois](padaria_moinho/comparacao/aceso_1x.png) | [Antes](padaria_moinho/comparacao/antes/aceso_2x.png) · [Depois](padaria_moinho/comparacao/aceso_2x.png) |
+| anoitecer | [Antes](padaria_moinho/comparacao/antes/anoitecer_1x.png) | [Depois](padaria_moinho/comparacao/anoitecer_1x.png) | [Antes](padaria_moinho/comparacao/antes/anoitecer_2x.png) · [Depois](padaria_moinho/comparacao/anoitecer_2x.png) |
+| bako/bako | [Antes](padaria_moinho/comparacao/antes/bako/bako_1x.png) | [Depois](padaria_moinho/comparacao/bako/bako_1x.png) | [Antes](padaria_moinho/comparacao/antes/bako/bako_2x.png) · [Depois](padaria_moinho/comparacao/bako/bako_2x.png) |
+| bako/bako_5 | [Antes](padaria_moinho/comparacao/antes/bako/bako_5_1x.png) | [Depois](padaria_moinho/comparacao/bako/bako_5_1x.png) | [Antes](padaria_moinho/comparacao/antes/bako/bako_5_2x.png) · [Depois](padaria_moinho/comparacao/bako/bako_5_2x.png) |
+| bako/pronto | [Antes](padaria_moinho/comparacao/antes/bako/pronto_1x.png) | [Depois](padaria_moinho/comparacao/bako/pronto_1x.png) | [Antes](padaria_moinho/comparacao/antes/bako/pronto_2x.png) · [Depois](padaria_moinho/comparacao/bako/pronto_2x.png) |
+| bako/umido | [Antes](padaria_moinho/comparacao/antes/bako/umido_1x.png) | [Depois](padaria_moinho/comparacao/bako/umido_1x.png) | [Antes](padaria_moinho/comparacao/antes/bako/umido_2x.png) · [Depois](padaria_moinho/comparacao/bako/umido_2x.png) |
+| bako/vazio | [Antes](padaria_moinho/comparacao/antes/bako/vazio_1x.png) | [Depois](padaria_moinho/comparacao/bako/vazio_1x.png) | [Antes](padaria_moinho/comparacao/antes/bako/vazio_2x.png) · [Depois](padaria_moinho/comparacao/bako/vazio_2x.png) |
+| banca | [Antes](padaria_moinho/comparacao/antes/banca_1x.png) | [Depois](padaria_moinho/comparacao/banca_1x.png) | [Antes](padaria_moinho/comparacao/antes/banca_2x.png) · [Depois](padaria_moinho/comparacao/banca_2x.png) |
+| colheita | [Antes](padaria_moinho/comparacao/antes/colheita_1x.png) | [Depois](padaria_moinho/comparacao/colheita_1x.png) | [Antes](padaria_moinho/comparacao/antes/colheita_2x.png) · [Depois](padaria_moinho/comparacao/colheita_2x.png) |
+| feira | [Antes](padaria_moinho/comparacao/antes/feira_1x.png) | [Depois](padaria_moinho/comparacao/feira_1x.png) | [Antes](padaria_moinho/comparacao/antes/feira_2x.png) · [Depois](padaria_moinho/comparacao/feira_2x.png) |
+| margem | [Antes](padaria_moinho/comparacao/antes/margem_1x.png) | [Depois](padaria_moinho/comparacao/margem_1x.png) | [Antes](padaria_moinho/comparacao/antes/margem_2x.png) · [Depois](padaria_moinho/comparacao/margem_2x.png) |
+| masculino/bako/bako | [Antes](padaria_moinho/comparacao/antes/masculino/bako/bako_1x.png) | [Depois](padaria_moinho/comparacao/masculino/bako/bako_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/bako/bako_2x.png) · [Depois](padaria_moinho/comparacao/masculino/bako/bako_2x.png) |
+| masculino/bako/vazio | [Antes](padaria_moinho/comparacao/antes/masculino/bako/vazio_1x.png) | [Depois](padaria_moinho/comparacao/masculino/bako/vazio_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/bako/vazio_2x.png) · [Depois](padaria_moinho/comparacao/masculino/bako/vazio_2x.png) |
+| masculino/moega | [Antes](padaria_moinho/comparacao/antes/masculino/moega_1x.png) | [Depois](padaria_moinho/comparacao/masculino/moega_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/moega_2x.png) · [Depois](padaria_moinho/comparacao/masculino/moega_2x.png) |
+| masculino/sala | [Antes](padaria_moinho/comparacao/antes/masculino/sala_1x.png) | [Depois](padaria_moinho/comparacao/masculino/sala_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/sala_2x.png) · [Depois](padaria_moinho/comparacao/masculino/sala_2x.png) |
+| masculino/teo/galpao | [Antes](padaria_moinho/comparacao/antes/masculino/teo/galpao_1x.png) | [Depois](padaria_moinho/comparacao/masculino/teo/galpao_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/teo/galpao_2x.png) · [Depois](padaria_moinho/comparacao/masculino/teo/galpao_2x.png) |
+| masculino/teo/sala | [Antes](padaria_moinho/comparacao/antes/masculino/teo/sala_1x.png) | [Depois](padaria_moinho/comparacao/masculino/teo/sala_1x.png) | [Antes](padaria_moinho/comparacao/antes/masculino/teo/sala_2x.png) · [Depois](padaria_moinho/comparacao/masculino/teo/sala_2x.png) |
+| moega | [Antes](padaria_moinho/comparacao/antes/moega_1x.png) | [Depois](padaria_moinho/comparacao/moega_1x.png) | [Antes](padaria_moinho/comparacao/antes/moega_2x.png) · [Depois](padaria_moinho/comparacao/moega_2x.png) |
+| moendo | [Antes](padaria_moinho/comparacao/antes/moendo_1x.png) | [Depois](padaria_moinho/comparacao/moendo_1x.png) | [Antes](padaria_moinho/comparacao/antes/moendo_2x.png) · [Depois](padaria_moinho/comparacao/moendo_2x.png) |
+| moinho | [Antes](padaria_moinho/comparacao/antes/moinho_1x.png) | [Depois](padaria_moinho/comparacao/moinho_1x.png) | [Antes](padaria_moinho/comparacao/antes/moinho_2x.png) · [Depois](padaria_moinho/comparacao/moinho_2x.png) |
+| padaria | [Antes](padaria_moinho/comparacao/antes/padaria_1x.png) | [Depois](padaria_moinho/comparacao/padaria_1x.png) | [Antes](padaria_moinho/comparacao/antes/padaria_2x.png) · [Depois](padaria_moinho/comparacao/padaria_2x.png) |
+| ponte | [Antes](padaria_moinho/comparacao/antes/ponte_1x.png) | [Depois](padaria_moinho/comparacao/ponte_1x.png) | [Antes](padaria_moinho/comparacao/antes/ponte_2x.png) · [Depois](padaria_moinho/comparacao/ponte_2x.png) |
+| pronto | [Antes](padaria_moinho/comparacao/antes/pronto_1x.png) | [Depois](padaria_moinho/comparacao/pronto_1x.png) | [Antes](padaria_moinho/comparacao/antes/pronto_2x.png) · [Depois](padaria_moinho/comparacao/pronto_2x.png) |
+| sacos | [Antes](padaria_moinho/comparacao/antes/sacos_1x.png) | [Depois](padaria_moinho/comparacao/sacos_1x.png) | [Antes](padaria_moinho/comparacao/antes/sacos_2x.png) · [Depois](padaria_moinho/comparacao/sacos_2x.png) |
+| sala | [Antes](padaria_moinho/comparacao/antes/sala_1x.png) | [Depois](padaria_moinho/comparacao/sala_1x.png) | [Antes](padaria_moinho/comparacao/antes/sala_2x.png) · [Depois](padaria_moinho/comparacao/sala_2x.png) |
+| teo/fala_0 | [Antes](padaria_moinho/comparacao/antes/teo/fala_0_1x.png) | [Depois](padaria_moinho/comparacao/teo/fala_0_1x.png) | [Antes](padaria_moinho/comparacao/antes/teo/fala_0_2x.png) · [Depois](padaria_moinho/comparacao/teo/fala_0_2x.png) |
+| teo/galpao | [Antes](padaria_moinho/comparacao/antes/teo/galpao_1x.png) | [Depois](padaria_moinho/comparacao/teo/galpao_1x.png) | [Antes](padaria_moinho/comparacao/antes/teo/galpao_2x.png) · [Depois](padaria_moinho/comparacao/teo/galpao_2x.png) |
+| teo/sala | [Antes](padaria_moinho/comparacao/antes/teo/sala_1x.png) | [Depois](padaria_moinho/comparacao/teo/sala_1x.png) | [Antes](padaria_moinho/comparacao/antes/teo/sala_2x.png) · [Depois](padaria_moinho/comparacao/teo/sala_2x.png) |
+| terreiro | [Antes](padaria_moinho/comparacao/antes/terreiro_1x.png) | [Depois](padaria_moinho/comparacao/terreiro_1x.png) | [Antes](padaria_moinho/comparacao/antes/terreiro_2x.png) · [Depois](padaria_moinho/comparacao/terreiro_2x.png) |
+| venda | [Antes](padaria_moinho/comparacao/antes/venda_1x.png) | [Depois](padaria_moinho/comparacao/venda_1x.png) | [Antes](padaria_moinho/comparacao/antes/venda_2x.png) · [Depois](padaria_moinho/comparacao/venda_2x.png) |
+
+Mapa com o HUD [antes](padaria_moinho/comparacao/antes/mapa.png) e [depois](padaria_moinho/comparacao/mapa.png).

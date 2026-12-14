@@ -1,5 +1,5 @@
 {
- "revisao_jogo": "912aa6d88055d5996be54ffdb4e18255ce426a40",
+ "revisao_jogo": "7e4514f329bf5747126434f642edba445d03ac35",
  "debito": 0,
  "fontes_montagem": {
   "sprites/abrigo_pescadores": {
@@ -107,32 +107,11 @@
    "ledger_id": "F_mercearia_f1",
    "status": "candidato"
   },
-  "sprites/mov_benef_mesa_preparo": {
-   "file": "godot/art/sprites/mov_benef_mesa_preparo.png",
-   "sha256": "81ef747190d2e32810e1ec26328d182174d3a5496ab6aeefa25b52fb13c27cb9",
-   "pixellab_job": "H1_moveis_benef_f1:sync",
-   "ledger_id": "H1_moveis_benef_f1",
-   "status": "candidato"
-  },
-  "sprites/mov_benef_prensa": {
-   "file": "godot/art/sprites/mov_benef_prensa.png",
-   "sha256": "f8742573a7ecd5187975155052b917321b1d969e887b477e42d466e903fd8969",
-   "pixellab_job": "H1_moveis_benef_f1:sync",
-   "ledger_id": "H1_moveis_benef_f1",
-   "status": "candidato"
-  },
   "sprites/mov_casad_lareira": {
    "file": "godot/art/sprites/mov_casad_lareira.png",
    "sha256": "82627bdbb4e58f681271dc531c6d338ceb65054bef537e5a3edc12bac733ea48",
    "pixellab_job": "A_interior_casa_d:sync",
    "ledger_id": "A_interior_casa_d",
-   "status": "candidato"
-  },
-  "sprites/mov_loja_sacos": {
-   "file": "godot/art/sprites/mov_loja_sacos.png",
-   "sha256": "3623be6a4a85a160e3be7a16b45ae6db8d461cac9e023efc8c213b1cdfaf05cc",
-   "pixellab_job": "H1_moveis_loja_f1:sync",
-   "ledger_id": "H1_moveis_loja_f1",
    "status": "candidato"
   },
   "sprites/oficina_f1": {
@@ -331,6 +310,7 @@
   "sprites/interior_celeiro_f1",
   "sprites/interior_mercearia_f1",
   "sprites/interior_oficina_f1",
+  "sprites/interior_teo_f1",
   "sprites/jacaranda_f1",
   "sprites/junco_b",
   "sprites/junco_enseada_fibras",
@@ -349,8 +329,6 @@
   "sprites/moirao_amarra_mm48",
   "sprites/moita_salina_mm48",
   "sprites/mostruario_tinturaria_cabo",
-  "sprites/mov_benef_mesa_preparo",
-  "sprites/mov_benef_prensa",
   "sprites/mov_casad_lareira",
   "sprites/mov_loja_caixas",
   "sprites/mov_loja_escritorio",
@@ -386,6 +364,7 @@
   "sprites/reservatorio_vazio",
   "sprites/respiga_seca_mm49",
   "sprites/ruina_f2",
+  "sprites/saleta_enseada_fibras",
   "sprites/samambaia_f1",
   "sprites/servico_cafe_mm49",
   "sprites/taboa_a",
@@ -493,5 +472,49 @@
   "ui/icone_regador",
   "ui/icone_sementes",
   "ui/painel"
- ]
+ ],
+ "fontes_ribeirao": {
+  "sprites/tamarindo_f1": {
+   "file": "godot/art/sprites/tamarindo_f1.png",
+   "sha256": "1d30f793760b0fa56bab3a947ebd22eb804398df2d966c41137f69e7e1000bf0",
+   "pixellab_job": "H1_tamarindo_f1:sync",
+   "ledger_id": "H1_tamarindo_f1",
+   "status": "candidato"
+  },
+  "sprites/acacia_f1": {
+   "file": "godot/art/sprites/acacia_f1.png",
+   "sha256": "b175491aa84257a865f69b5896e610e7fd97578d4bd7506c00c9bc8897f64adb",
+   "pixellab_job": "H1_acacia_f1:sync",
+   "ledger_id": "H1_acacia_f1",
+   "status": "candidato"
+  },
+  "sprites/samambaia_f1": {
+   "file": "godot/art/sprites/samambaia_f1.png",
+   "sha256": "242cdd899edf4ce9f08336e5909c87ffd1ad89dbc35a3880de4ae3f96c9c0c40",
+   "pixellab_job": "H1_samambaia_f1:sync",
+   "ledger_id": "H1_samambaia_f1",
+   "status": "candidato"
+  },
+  "sprites/cafeeiro_f2": {
+   "file": "godot/art/sprites/cafeeiro_f2.png",
+   "sha256": "7ace0a6c64d6159e038833ba03f23d70a9fb10385275d377be3f19dba01e49af",
+   "pixellab_job": "H1_cafeeiro_f2:sync",
+   "ledger_id": "H1_cafeeiro_f2",
+   "status": "candidato"
+  },
+  "sprites/ravenala_f1": {
+   "file": "godot/art/sprites/ravenala_f1.png",
+   "sha256": "9df9f3c7937eb0be8de72d130ee90c773ead411b56eb21c0cf7fa72578dd3c44",
+   "pixellab_job": "F_ravenala_f1:sync",
+   "ledger_id": "F_ravenala_f1",
+   "status": "candidato"
+  },
+  "sprites/hibisco_f1": {
+   "file": "godot/art/sprites/hibisco_f1.png",
+   "sha256": "c354e131a411869c536a90034865f3f7cfbf2aec111473184c3e7786c8df527a",
+   "pixellab_job": "F_hibisco_f1:sync",
+   "ledger_id": "F_hibisco_f1",
+   "status": "candidato"
+  }
+ }
 }

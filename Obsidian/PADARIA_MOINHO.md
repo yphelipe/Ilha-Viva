@@ -73,10 +73,14 @@ Além dos 444 cenários e 8.352 verificações de acesso, a regressão cobre a v
 
 ### Procedência e limites
 
-Zero chamadas e zero créditos. Não houve compra, geração, arquivo de áudio ou novo PNG de runtime. A composição em [fornada_view.gd](../godot/scripts/world/fornada_view.gd) recorta materiais PixelLab da própria ilha em tamanho nativo. A roda usa aro, pás e vigas montados no Godot. A placa e a broa usam o recorte dourado do ícone `icone32_bolinho_bagre`. Faltam um pictograma exclusivo de pão e uma roda feita como peça única caso a direção rejeite essa leitura. As capturas e máscaras ficam fora do pacote. O conjunto está em revisão visual.
+A montagem histórica até 7e4514f3 custou zero créditos. Não houve compra, geração, arquivo de áudio ou novo PNG de runtime. A composição em [fornada_view.gd](../godot/scripts/world/fornada_view.gd) recorta materiais PixelLab da própria ilha em tamanho nativo. A roda usa aro, pás e vigas montados no Godot. A placa e a broa usam o recorte dourado do ícone `icone32_bolinho_bagre`. Faltam um pictograma exclusivo de pão e uma roda feita como peça única caso a direção rejeite essa leitura. As capturas e máscaras ficam fora do pacote. O conjunto está em revisão visual.
 
 ### Base da revisão de acabamento
 
-[Vídeo com HUD do desktop](padaria_moinho/percurso.mp4) · [Fontes e hashes](padaria_moinho/fontes.json). A composição de 912aa6d8 emprega 23 fontes PixelLab. Há 21 com situação de candidata. O uso experimental permanece sujeito a revisão. O vídeo tem 684 quadros e 31,09 s.
+[Vídeo com HUD do desktop](padaria_moinho/percurso.mp4) · [Fontes e hashes da primeira versão](https://github.com/yphelipe/Ilha-Viva/blob/806c1b61/Obsidian/padaria_moinho/fontes.json). A composição de 912aa6d8 emprega 23 fontes PixelLab. Há 21 com situação de candidata. O uso experimental permanece sujeito a revisão. O vídeo tem 684 quadros e 31,09 s.
 
 [Android em emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49373428473/job/151952147765) na mesma revisão, em modo avião, com retirada na padaria e PSS de 618.243 KiB. APK ARM64 de 41.100.519 bytes ante 41.087.909 do Caminho (+0,012610 MB). Faltam 358.899.481 bytes para 400 MB. Destinos de 38 para 40. Não houve teste em aparelho físico.
+
+## Revisão de 7e4514f3
+
+[Vídeo atualizado](padaria_moinho/percurso.mp4) · [fontes e 328 texturas carregadas no percurso](padaria_moinho/fontes.json) · [HUD](HUD_SEIS_INTERIORES.md) · [comparações do jogo](PERCURSO_OFICIOS.md). Três das 21 candidatas iniciais saíram da composição experimental (sacos da loja, prensa e mesa de preparo). Das 20 fontes restantes, 18 tinham estado de candidata e duas tinham aceite para outros usos. Esse APK antecede o lote de interiores inéditos da [revisão da padaria](CORRECAO_PADARIA.md).
