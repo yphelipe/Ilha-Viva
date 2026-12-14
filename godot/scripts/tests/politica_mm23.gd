@@ -85,14 +85,27 @@ func _mapear() -> void:
 func _somar(conta: Dictionary, item: String, n: int = 1) -> void:
 	conta[item] = int(conta.get(item, 0)) + n
 
-func _ir(alvo: Vector2i, ferramenta: String = "mao") -> bool:
+func _viagem(origem_pe: Vector2i, destino_pe: Vector2i) -> float:
+	var delta := (destino_pe - origem_pe).abs()
+	return 1.2 * (delta.x + delta.y)
+
+# A coleta agora alcança a Ponta. Planejar a volta ao mesmo primeiro apoio
+# usado por _ir(CAIXA), incluindo o tempo de efetivar a remessa.
+func _retorno_caixa(de: Vector2i) -> float:
+	for dir in D.DIRS:
+		var pe: Vector2i = CAIXA - D.DIRS[dir]
+		if alcancaveis.has(pe) and s._pe_livre(F._centro(pe)):
+			return _viagem(de, pe) + 5.0
+	return INF
+
+func _ir(alvo: Vector2i, ferramenta: String = "mao", com_retorno: bool = false) -> bool:
 	for dir in D.DIRS:
 		var pe: Vector2i = alvo - D.DIRS[dir]
 		if not alcancaveis.has(pe) or not s._pe_livre(F._centro(pe)):
 			continue
-		var delta: Vector2i = (pe - s.celula()).abs()
-		var custo: float = 1.2 * (delta.x + delta.y)
-		if minutos_dia + custo + 5 > ORCAMENTO:
+		var custo := _viagem(s.celula(), pe)
+		var volta := _retorno_caixa(pe) if com_retorno else 0.0
+		if minutos_dia + custo + 5.0 + volta > ORCAMENTO:
 			return false
 		minutos_dia += custo
 		s.facing = dir
@@ -154,7 +167,7 @@ func _aves() -> void:
 
 func _coletar(c: Vector2i, tipo: String, item: String) -> bool:
 	var n := int(s.inv.get(item,0))
-	if _ir(c) and _usar(tipo):
+	if _ir(c, "mao", true) and _usar(tipo):
 		_somar(producao,item,int(s.inv[item])-n)
 		return true
 	return false
