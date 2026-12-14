@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## G2 | Candidato isolado de acabamento da vila · 14/12/2026 BRT
+
+**Retomada:** [G2, vias e acessos](G2_PILOTO_B_VILA_VIAS.md), branch `novo-rpg/g2-piloto-b-vila-piso`, baseada no polimento G1 `c020823`. Foi criado o acabamento estático das franjas de estrada `vila_acostamento.gd`, ligado ao renderizador; teste Godot e workflow de oito capturas adicionados. **CI/PNG/Android do G2 ainda não aceitos neste registro.** O G1 do Codex e nosso polimento continuam PRs #20/#21 em rascunho; a costa mantém gate artístico aberto. Nenhum merge nem crédito PixelLab. Piloto C de interiores bloqueado.
+
 ## G1 direção | Polimento candidato da restinga · 14/12/2026 BRT
 
 **Retomada prioritária:** [revisão visual de direção](G1_REVISAO_DIRECAO_2026-12-14.md) e [issue #18](https://github.com/yphelipe/Ilha-Viva/issues/18). Branch `novo-rpg/g1-polimento-direcao`, derivada do G1 `a7a0950`. Foram ajustadas sinalização, densidade local e escolha de plantas costeiras; teste Godot e workflow configurados. **CI e inspeção Android deste polimento ainda não atestadas neste registro.** Não integrar sem prova e não liberar vila/interiores. A MM60 `c6c5d92` segue como base histórica de comparação; a MM62 de interiores está na PR #19 separada. Nenhuma arte nova ou crédito PixelLab.

@@ -1,0 +1,43 @@
+name: G2 Vila | Piloto visual de vias
+on:
+  push:
+    branches:
+      - 'novo-rpg/g2-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  piloto-vila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Godot e ambiente de capturas
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          mkdir -p qa_out/g2/vila
+      - name: Renderizar quatro pontos da vila em 1x e 2x
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path godot --import 2>&1 | tee qa_out/g2/import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' qa_out/g2/import.log; then exit 1; fi
+          export GODOT_SILENCE_ROOT_WARNING=1 VISTA49="$GITHUB_WORKSPACE/qa_out/g2/vila"
+          xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' "$GODOT" --path godot --resolution 1152x648 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/vila_acostamento_g2.gd" 2>&1 | tee qa_out/g2/vila.log
+          grep -q "^VILA_G2_OK " qa_out/g2/vila.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' qa_out/g2/vila.log; then exit 1; fi
+          for alvo in vila mercado oficina acesso; do
+            for escala in 1 2; do
+              test -s "qa_out/g2/vila/${alvo}_${escala}x.png"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vila-g2-capturas-e-logs
+          path: qa_out/g2/
