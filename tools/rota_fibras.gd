@@ -167,7 +167,11 @@ func rodar():
 	await trecho(C)
 	await comparar("varanda")
 	await entrar("trancado",8)
+	if OS.has_environment("FIBRA_SLOT"):
+		conferir_save()
+		assert(DirAccess.copy_absolute(ProjectSettings.globalize_path(arquivo),OS.get_environment("FIBRA_SLOT")+".bako.json")==OK)
 	await comparar("bako")
+	await conferir_marcha()
 	await conversar("bako",B.AULA,10,B.REPOUSO)
 	await dormir()
 	await sair()
@@ -207,3 +211,49 @@ func comparar(nome:String):
 			if root.get_visible_rect().intersects(tela) and caminho not in presentes:
 				presentes.append(caminho)
 	print("FIBRAS_VISTA ",nome," ",JSON.stringify(presentes))
+
+# Bako faz a ida e a volta sem intervenção do teste. A posição do pé
+# é medida no alfa de cada textura, inclusive quando o ciclo é espelhado.
+func conferir_marcha():
+	var v=m.world.fibras
+	var poses:Dictionary={}
+	for n_zoom in [1,2]:
+		root.size=Vector2i(576,270)*n_zoom
+		await process_frame
+		await quadros(6)
+		m.world.camera.force_update_scroll()
+		var vistos:Dictionary={}
+		var ciclo:Dictionary={}
+		var filme:=OS.get_environment("BAKO_FILME") if n_zoom==2 else ""
+		for i in 250:
+			var antes:Vector2=s.bako.pos
+			await quadros(1)
+			var sp:Sprite2D=v.pose
+			var tex:Texture2D=sp.texture
+			assert(sp.is_visible_in_tree() and root.get_visible_rect().has_point(sp.get_global_transform_with_canvas()*Vector2(12,16)))
+			assert(s._pe_livre(s.pos) and not s._pe_livre(s.bako.pos))
+			var recurso:=tex.resource_path
+			if s.bako.andando:
+				assert(sp.flip_h==(s.bako.pos.x>antes.x))
+				ciclo[str(sp.flip_h)+recurso]=true
+			var primeira:=not vistos.has(recurso)
+			if primeira or filme!="":
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var im:=root.get_texture().get_image()
+				assert(im.get_size()==root.size)
+				if filme!="": assert(im.save_png(filme.path_join("%04d.png"%i))==OK)
+				if primeira:
+					var caixa:=tex.get_image().get_used_rect()
+					assert(sp.position.y+caixa.end.y==0 and caixa.size.y in [29,30],str(caixa))
+					var nome:=recurso.get_file().trim_suffix("_enseada_fibras.png")
+					assert(im.save_png(saida.path_join("p_"+nome+"_"+str(n_zoom)+"x.png"))==OK)
+					vistos[recurso]=true
+					poses[nome]=recurso
+		assert(ciclo.size()==10 and vistos.size()==9,str(vistos))
+	for nome in poses:
+		print("FIBRAS_VISTA p_",nome," ",JSON.stringify([poses[nome]]))
+	print("BAKO_OK ",s.avatar," poses=",poses.size()," lados=2")
+	root.size=Vector2i(1170,540)
+	await process_frame
+	await quadros(5)

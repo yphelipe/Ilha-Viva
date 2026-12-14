@@ -35,6 +35,14 @@ def gerar(nome):
             lot="H3",init_ref=guia(rid,(w,h),formas),init_strength=peso,
             seed=seed,mobiliario_vila=True,paleta=PALETA,destino=DESTINO,
             shading="detailed shading",detail="highly detailed")
+    if nome=="direcoes":
+        return fluxo.personagem("ref","bako_enseada_fibras",["art_candidatos/enseada_fibras/referencia_bako_32.png",
+            "Malagasy basket maker Bako. Preserve the broad striped golden straw brim, visible eyes under hat and short black beard, sea green shirt, ochre belt and a little coil of golden fiber in one hand. Preserve the original body and boot size.", 8723],lot="H4")
+    if nome=="marcha":
+        return fluxo.animar("bako_enseada_fibras","walk",["east"],lot="H4",modo="v3")
+    if nome=="volta":
+        return fluxo.animar("bako_enseada_fibras","walk",["west"],lot="H4",modo="v3",
+            acao_txt="Side view walk cycle facing left. Small steady alternating strides with two dark boots visibly touching the ground. Both elbows bent, hands high at belt level holding a small golden raffia bundle against chest. Stable head, broad striped straw brim, green shirt, dark trousers. Feet fully inside frame, only the shoes reach the baseline.")
     if nome=="tendal":
         f=[("#402932",(4,4,10,42)),("#402932",(61,4,67,42)),("#9c5934",(1,6,70,10)),("#c48747",(3,29,68,33))]
         for x in (10,24,38,52):
@@ -147,7 +155,8 @@ def executar(peca,pago):
     if not pago:
         return
     d=pl.load_ledger()
-    if any(peca+"_enseada_fibras" in e["id"] for e in d["entries"]):
+    id_peca={"volta":"H4_anim_bako_enseada_fibras_walk_west","direcoes":"H4_char_bako_enseada_fibras","marcha":"H4_anim_bako_enseada_fibras_walk_east"}.get(peca)
+    if any(e["id"]==id_peca if id_peca else e["id"].endswith("_"+peca+"_enseada_fibras") for e in d["entries"]):
         raise SystemExit("Pedido repetido")
     status,msg=consultar()
     print(msg,flush=True)

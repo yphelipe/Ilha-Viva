@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte das Fibras","secagem":"Galpão de secagem","trancado":"Casa de trançado","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -207,6 +207,10 @@ func _draw() -> void:
 			ocupados.append(Rect2(tela(c)-Vector2(3,3),Vector2(6,6)))
 		ocupados.append(Rect2(tela(jogador)-Vector2(5,5),Vector2(10,10)))
 		var ordem := alvos.keys()
+		# O secador fica entre os dois pontos da feira na última faixa livre.
+		if escala<6 and ordem.has("secador"):
+			ordem.erase("secador")
+			ordem.push_front("secador")
 		if alvo.x>=0:
 			ocupados.append(Rect2(tela(alvo)-Vector2(6,6),Vector2(12,12)))
 			var foco: Variant = alvos.find_key(alvo)
@@ -232,7 +236,9 @@ func _draw() -> void:
 					Vector2(p.x+5,p.y-4-tam.y), Vector2(p.x-5-tam.x,p.y-4-tam.y),
 					Vector2(x,p.y+13), Vector2(x,p.y-13-tam.y),
 					Vector2(p.x-8-tam.x,p.y-9-tam.y),Vector2(p.x+8,p.y-9-tam.y),
-					Vector2(x,p.y-20-tam.y),Vector2(p.x-4-tam.x,p.y-2),Vector2(p.x+4,p.y-2),Vector2(x,p.y-28-tam.y)]:
+					Vector2(x,p.y-20-tam.y),Vector2(p.x-4-tam.x,p.y-2),Vector2(p.x+4,p.y-2),Vector2(x,p.y-28-tam.y),
+					Vector2(p.x+8,p.y-18-tam.y), Vector2(p.x-8-tam.x,p.y-18-tam.y),
+					Vector2(p.x+12,p.y-26-tam.y), Vector2(p.x-12-tam.x,p.y-26-tam.y)]:
 				var area:=Rect2(pos.round(),tam)
 				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
 					continue

@@ -8,6 +8,8 @@ Na Tinturaria, entre 6 e 22 horas, procure Kanto à direita e escolha **Aceitar 
 2. Quando os feixes ficarem dourados, retire a fibra. Entregue-a a Bako na Casa de trançado. Ele ensina a cruzar as pontas e deixa a primeira trama sob o peso até amanhã.
 3. Termine a faixa na bancada da janela e troque-a com Kanto por três adubos. Com a pilha cheia, a faixa fica reservada. Outro barco chega no dia seguinte. A encomenda não consome a flor nem a faixa de tingimento.
 
+A rota de Bako liga o posto de ensino aos cestos e dá passagem ao jogador. O corpo aprovado por Jarbas usa quatro direções em repouso e cinco quadros de caminhada nos dois sentidos. 26 fontes em cena, 21 créditos conciliados e saldo de 726,6.
+
 [Capturas, limites e validação](ENSEADA_FIBRAS.md). Integração experimental, sem aprovação artística final.
 
 ## Integração experimental do Cabo · 14/12/2026

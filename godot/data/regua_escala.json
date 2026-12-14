@@ -1349,7 +1349,15 @@
   "sprites/faixa_enseada_fibras": "interior_movel",
   "sprites/alpendre_enseada_fibras": "varanda_fibras",
   "sprites/broto_enseada_fibras": "junco_cortado",
-  "sprites/veneziana_enseada_fibras": "interior_movel"
+  "sprites/veneziana_enseada_fibras": "interior_movel",
+  "sprites/bako_north_enseada_fibras": "morador_adulto",
+  "sprites/bako_east_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_00_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_01_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_04_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_05_enseada_fibras": "morador_adulto",
+  "sprites/bako_west_06_enseada_fibras": "morador_adulto"
  },
  "regras": {
   "crescimento_monotonico": [

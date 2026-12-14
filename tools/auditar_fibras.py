@@ -29,7 +29,7 @@ def conferir(pasta, avatar):
     man = json.loads(Path("godot/art/MANIFEST.json").read_text())["assets"]
     extrato = json.loads(Path("ledger/pixellab_ledger.json").read_text())
     pedidos = [e for e in extrato["entries"] if "enseada_fibras" in e["id"]]
-    assert len(pedidos) == len({e["job_id"] for e in pedidos}) >= 18
+    assert len(pedidos) == len({e["job_id"] for e in pedidos}) == 21
     fontes = {}
     saldo = 747.6
     for e in pedidos:
@@ -50,7 +50,7 @@ def conferir(pasta, avatar):
             assert cenas, res
             fontes[res] = dict(job=e["job_id"],sha256=a["sha256"],cenas=cenas)
     assert set(fontes)=={p for grupo in vistas.values() for p in grupo}
-    assert len(fontes)==len({f["sha256"] for f in fontes.values()})
+    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==26
     return dict(avatar=avatar, saldo=saldo, debito=round(747.6-saldo,3), pedidos=len(pedidos),fontes=fontes)
 
 

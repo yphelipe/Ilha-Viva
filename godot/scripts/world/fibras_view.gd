@@ -40,13 +40,15 @@ func atualizar(s:Object,exterior:bool):
 		umido.visible=f==F.MOLHADA
 	if is_instance_valid(artesao):
 		artesao.visible=s.loc=="trancado"
-		artesao.position=s.bako.pos.round()
+		if artesao.visible: animar_bako(s)
 		faixa.visible=f==F.TROCAR
 	tabuleiro.visible=exterior
 
 const Sombra=preload("res://scripts/world/sombra.gd")
 var artesao:Node2D
 var pose:Sprite2D
+var poses:Dictionary={}
+var passos:Array[Texture2D]=[]
 var seco:Sprite2D
 var umido:Sprite2D
 var junco:Sprite2D
@@ -79,6 +81,37 @@ func montar(no:Node2D,mundo:Node2D,loc:String):
 		mundo.add_child(artesao)
 		artesao.add_child(Sombra.new(8,2.5,0.22))
 		pose=peca(artesao,"bako",-11,-30)
+		poses.south=pose.texture
+		for dir in ["north","west","east"]:
+			poses[dir]=Art.tex("sprites/bako_"+dir+"_enseada_fibras")
+		passos.clear()
+		# Os quadros 2, 3, 7 e 8 excedem os 30 px úteis.
+		for i in [0,1,4,5,6]:
+			passos.append(Art.tex("sprites/bako_west_%02d_enseada_fibras"%i))
+
+func animar_bako(s:Object):
+	var b=s.bako
+	artesao.position=b.pos.round()
+	pose.flip_h=false
+	if b.andando:
+		# O alvo já mudou no instante em que chegou à ponta da bancada.
+		pose.flip_h=b.pos.x==b.direita or (b.pos.x!=b.esquerda and b.alvo>b.pos.x)
+		pose.texture=passos[int(b.distancia/3.0)%passos.size()]
+		pose.position=Vector2(-20,-32)
+		return
+	# Confere os cestos, recebe quem chega e olha para o próximo posto
+	# antes de partir. A direção frontal preserva o corpo original aprovado.
+	var lado:="north" if b.pos.x==b.direita else "south"
+	if b.pos.distance_to(s.pos)<30:
+		var delta:Vector2=s.pos-b.pos
+		if absf(delta.y)>=absf(delta.x):
+			lado="south" if delta.y>=0 else "north"
+		else:
+			lado="east" if delta.x>=0 else "west"
+	elif b.espera<0.4:
+		lado="east" if b.alvo>b.pos.x else "west"
+	pose.texture=poses[lado]
+	pose.position=Vector2(-11,-30) if lado=="south" else Vector2(-16,-31)
 
 func fachada(sp:Sprite2D,id:String):
 	if id=="secagem":

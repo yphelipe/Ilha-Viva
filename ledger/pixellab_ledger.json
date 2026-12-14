@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 729.5999999999999,
- "balance_verified_at": "2026-12-14T16:24:32.481713+00:00",
+ "balance_verified": 726.5999999999999,
+ "balance_verified_at": "2026-12-14T16:41:04.425625+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -9176,6 +9176,54 @@
    "job_id": "H3_alpendre_enseada_fibras:sync",
    "actual": 1.0,
    "balance_after": 729.5999999999999
+  },
+  {
+   "id": "H4_char_bako_enseada_fibras",
+   "lot": "H4",
+   "category": "personagens",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "Malagasy basket maker Bako. Preserve the broad striped golden straw brim, visible eyes under hat and short black beard, ",
+   "balance_before": 729.5999999999999,
+   "created": "2026-12-14T16:34:00.187085+00:00",
+   "job_id": "c044dd9a-1f1f-4f4a-8b6f-a4b880525c0f",
+   "actual": 1.0,
+   "balance_after": 728.5999999999999
+  },
+  {
+   "id": "H4_anim_bako_enseada_fibras_walk_east",
+   "lot": "H4",
+   "category": "personagens",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "animar_v3",
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "bako_enseada_fibras walk east",
+   "balance_before": 728.5999999999999,
+   "created": "2026-12-14T16:37:32.922200+00:00",
+   "job_id": "915fe4a3-1bb2-49fe-84f3-8f586894fe42",
+   "actual": 1.0,
+   "balance_after": 727.5999999999999
+  },
+  {
+   "id": "H4_anim_bako_enseada_fibras_walk_west",
+   "lot": "H4",
+   "category": "personagens",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "animar_v3",
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "bako_enseada_fibras walk west",
+   "balance_before": 727.5999999999999,
+   "created": "2026-12-14T16:40:21.964598+00:00",
+   "job_id": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+   "actual": 1.0,
+   "balance_after": 726.5999999999999
   }
  ],
  "verificacao_mm27": {

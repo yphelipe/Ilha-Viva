@@ -171,6 +171,7 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-tinturaria" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/qa-tinturaria-29" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/tmp-integracao-cabo-30" ]; then TINTURA_REFERENCIA=boot_out/carreira/tinturaria_feminino/fase5_2x.png python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json boot_out/android --fibras; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json.bako.json boot_out/android --bako; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |

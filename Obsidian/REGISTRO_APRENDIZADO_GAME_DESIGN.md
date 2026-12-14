@@ -429,3 +429,7 @@ Dois sentidos de polinização mudaram o ponto de retorno. As rotas de volta pel
 ## 14/12/2026 · Ofício das Flores
 
 Na borda leste o texto preso ao avatar ultrapassou o relógio. A faixa de placa manteve a frase inteira nas duas escalas. O ciclo de nove dias confirmou uma segunda produção mesmo com o cruzamento inverso dos hibiscos. A hipótese de que a escolha permanente incentiva especializações ainda precisa de jogadores. [Prova e limites](OFICIO_DAS_FLORES.md).
+
+## Enseada das Fibras · apoio e leitura da caminhada
+
+O primeiro ciclo de Bako passou na caixa alfa, mas o volume de ráfia parecia substituir o pé. O perfil oeste com os braços dobrados separou os objetos das botas. Quatro quadros excederam a régua por um pixel e foram excluídos. O teste agora mede a linha de apoio no sprite exibido, com as duas orientações e sem alterar a escala. A comparação dos dois percursos e dos descartes está em [Enseada das Fibras](ENSEADA_FIBRAS.md).

@@ -94,6 +94,23 @@
    ],
    "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
    "nota": "Somente retratos da propria Lucia; paleta ou style Bitforge. Nao outros personagens, nao init, nao aprovacao artistica."
+  },
+  "art_candidatos/enseada_fibras/referencia_bako_32.png": {
+   "sha256": "8f79355ac5cb6e33f56ab385dcabb4d3bb4cf23769a19efaba9722b94bceb51a",
+   "familia": "personagem",
+   "categoria": "personagens",
+   "prefixo_id": "char_bako_enseada_fibras",
+   "campos": [
+    "/reference_image"
+   ],
+   "endpoints": [
+    "/create-character-v3"
+   ],
+   "lotes": [
+    "H4"
+   ],
+   "autorizada_por": "Jarbas, direção delegada por Yan, após revisar 9d80d14 a 1× e 2×.",
+   "nota": "Só Bako para direções e caminhada. Pixels nativos de 22 × 30, apoio em y30."
   }
  },
  "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."

@@ -1,8 +1,8 @@
 {
   "avatar": "feminino",
-  "saldo": 729.6,
-  "debito": 18.0,
-  "pedidos": 18,
+  "saldo": 726.6,
+  "debito": 21.0,
+  "pedidos": 21,
   "fontes": {
     "res://art/sprites/tendal_enseada_fibras.png": {
       "job": "H3_tendal_enseada_fibras:sync",
@@ -41,8 +41,7 @@
       "job": "H4_bako_enseada_fibras:sync",
       "sha256": "c2e315c1648987e996a5a8292c98972ca1d72c0c2a24944fc659635e486fffc5",
       "cenas": [
-        "bako",
-        "bako_5",
+        "p_bako",
         "faixa"
       ]
     },
@@ -182,6 +181,64 @@
         "broto",
         "varanda"
       ]
+    },
+    "res://art/sprites/bako_north_enseada_fibras.png": {
+      "job": "c044dd9a-1f1f-4f4a-8b6f-a4b880525c0f",
+      "sha256": "555eba6ef59dffeffbfdf1816ee1d19247d7b1e76768bfc1ce476c415e7b5c67",
+      "cenas": [
+        "p_bako_north"
+      ]
+    },
+    "res://art/sprites/bako_east_enseada_fibras.png": {
+      "job": "c044dd9a-1f1f-4f4a-8b6f-a4b880525c0f",
+      "sha256": "bea6c8ac8c4a5f1a5d08f26f41e54bcd70f37c416b46f15ce6a37f046a9df9ea",
+      "cenas": [
+        "bako",
+        "p_bako_east"
+      ]
+    },
+    "res://art/sprites/bako_west_enseada_fibras.png": {
+      "job": "c044dd9a-1f1f-4f4a-8b6f-a4b880525c0f",
+      "sha256": "975d18dd9953a6b690568235379689a818c8fcce9d4f8ed45b419f21429fd49a",
+      "cenas": [
+        "p_bako_west"
+      ]
+    },
+    "res://art/sprites/bako_west_00_enseada_fibras.png": {
+      "job": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "sha256": "3c349d172d149f81371bf467d022bd41405efa248ceca084ee609d7a49bf0614",
+      "cenas": [
+        "p_bako_west_00"
+      ]
+    },
+    "res://art/sprites/bako_west_01_enseada_fibras.png": {
+      "job": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "sha256": "c95f6f5234e8fd12ccc0b0604689e56eadf52dec7f611f0e1800d6d756c965a9",
+      "cenas": [
+        "p_bako_west_01"
+      ]
+    },
+    "res://art/sprites/bako_west_04_enseada_fibras.png": {
+      "job": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "sha256": "294bb04effc903e59ef5d3b2a77cbf8d3e17ec5761dc9fd403db4cbeb31a1ce9",
+      "cenas": [
+        "p_bako_west_04",
+        "bako_5"
+      ]
+    },
+    "res://art/sprites/bako_west_05_enseada_fibras.png": {
+      "job": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "sha256": "4c6b494531830f36655334a3951a451659c2c48487d89ea674d1ac3134196cb7",
+      "cenas": [
+        "p_bako_west_05"
+      ]
+    },
+    "res://art/sprites/bako_west_06_enseada_fibras.png": {
+      "job": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "sha256": "7f1c3542986d0b8c77487d8d1258bf423a3aed45e12c2815bb53fe46ef797a10",
+      "cenas": [
+        "p_bako_west_06"
+      ]
     }
   },
   "recibos": [
@@ -191,7 +248,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 746.5999999999999
+      "balance_after": 746.6
     },
     {
       "id": "H3_ponte_enseada_fibras",
@@ -199,7 +256,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 745.5999999999999
+      "balance_after": 745.6
     },
     {
       "id": "H3_trancaria_enseada_fibras",
@@ -207,7 +264,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 744.5999999999999
+      "balance_after": 744.6
     },
     {
       "id": "H4_bako_enseada_fibras",
@@ -215,7 +272,7 @@
       "category": "personagens",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 743.5999999999999
+      "balance_after": 743.6
     },
     {
       "id": "H3_galpao_enseada_fibras",
@@ -223,7 +280,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 742.5999999999999
+      "balance_after": 742.6
     },
     {
       "id": "H3_junco_enseada_fibras",
@@ -231,7 +288,7 @@
       "category": "vegetacao_terreno",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 741.5999999999999
+      "balance_after": 741.6
     },
     {
       "id": "H3_saleta_enseada_fibras",
@@ -239,7 +296,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 740.5999999999999
+      "balance_after": 740.6
     },
     {
       "id": "H3_ventilado_enseada_fibras",
@@ -247,7 +304,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 739.5999999999999
+      "balance_after": 739.6
     },
     {
       "id": "H4_rosto_enseada_fibras",
@@ -255,7 +312,7 @@
       "category": "personagens",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 738.5999999999999
+      "balance_after": 738.6
     },
     {
       "id": "H3_bancada_enseada_fibras",
@@ -263,7 +320,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 737.5999999999999
+      "balance_after": 737.6
     },
     {
       "id": "H3_molho_enseada_fibras",
@@ -271,7 +328,7 @@
       "category": "vegetacao_terreno",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 736.5999999999999
+      "balance_after": 736.6
     },
     {
       "id": "H3_cessia_enseada_fibras",
@@ -279,7 +336,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 735.5999999999999
+      "balance_after": 735.6
     },
     {
       "id": "H3_broto_enseada_fibras",
@@ -287,7 +344,7 @@
       "category": "vegetacao_terreno",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 734.5999999999999
+      "balance_after": 734.6
     },
     {
       "id": "H3_veneziana_enseada_fibras",
@@ -295,7 +352,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 733.5999999999999
+      "balance_after": 733.6
     },
     {
       "id": "H3_cobertura_enseada_fibras",
@@ -303,7 +360,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 732.5999999999999
+      "balance_after": 732.6
     },
     {
       "id": "H3_palhoca_enseada_fibras",
@@ -311,7 +368,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 731.5999999999999
+      "balance_after": 731.6
     },
     {
       "id": "H3_faixa_enseada_fibras",
@@ -319,7 +376,7 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 730.5999999999999
+      "balance_after": 730.6
     },
     {
       "id": "H3_alpendre_enseada_fibras",
@@ -327,7 +384,31 @@
       "category": "arquitetura",
       "status": "settled",
       "actual": 1.0,
-      "balance_after": 729.5999999999999
+      "balance_after": 729.6
+    },
+    {
+      "id": "H4_char_bako_enseada_fibras",
+      "job_id": "c044dd9a-1f1f-4f4a-8b6f-a4b880525c0f",
+      "category": "personagens",
+      "status": "settled",
+      "actual": 1.0,
+      "balance_after": 728.6
+    },
+    {
+      "id": "H4_anim_bako_enseada_fibras_walk_east",
+      "job_id": "915fe4a3-1bb2-49fe-84f3-8f586894fe42",
+      "category": "personagens",
+      "status": "settled",
+      "actual": 1.0,
+      "balance_after": 727.6
+    },
+    {
+      "id": "H4_anim_bako_enseada_fibras_walk_west",
+      "job_id": "93a52514-7724-4b10-b569-4447ea7c4e9b",
+      "category": "personagens",
+      "status": "settled",
+      "actual": 1.0,
+      "balance_after": 726.6
     }
   ]
 }

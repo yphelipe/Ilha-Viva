@@ -45,13 +45,17 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False):
+def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if fibras:
+    if bako:
+        st = dados["progresso"]["stats"]
+        condicao(dados["loc"]=="trancado" and dados["dia"]==2 and st["fibra_seca"]==2
+                 and "fibra_aula" not in st, "Visita a Bako fora da etapa de ensino")
+    elif fibras:
         st = dados["progresso"]["stats"]
         condicao(dados["loc"]=="secagem" and dados["dia"]==2 and dados["facing"]=="cima"
                  and st["fibra_tendal"]==1 and "fibra_seca" not in st, "Tendal fora da etapa de retirada")
@@ -96,6 +100,25 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False):
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if bako:
+            from PIL import Image
+            sala = foto(pasta,"trancado")
+            ref = Image.open("boot_out/fibras/feminino/bako_2x.png").convert("RGB")
+            regiao = (374,136,776,260)
+            erro = min(diferenca(ref.crop(regiao), sala.crop((374+x,136+y,776+x,260+y)))
+                       for x in range(6,13) for y in range(-2,3))
+            condicao(erro < 22, f"Casa de trançado divergente, {erro:.2f}")
+            # Só a faixa da caminhada, sem jogador, janela, HUD ou relógio.
+            area = (615,268,798,334)
+            for i in range(12):
+                time.sleep(0.8)
+                atual = foto(pasta,"bako_marcha")
+                delta = diferenca(sala.crop(area),atual.crop(area))
+                if delta > 6:
+                    break
+            condicao(delta > 6, f"Sem movimento de Bako na faixa de trabalho, {delta:.2f}")
+            print(f"::notice title=Bako Android::Dia 2, modo avião, sala RGB {erro:.2f}, movimento {delta:.2f}")
+            return
         if fibras:
             from PIL import Image
             antes = foto(pasta,"tendal_pronto")
@@ -161,4 +184,4 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False):
 
 
 if __name__ == "__main__":
-    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv)
+    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv)
