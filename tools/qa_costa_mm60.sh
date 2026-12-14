@@ -25,6 +25,7 @@ for teste in apoio_cenario vigia ui mata_baobas ponta_costa memorias_lugar regio
     prova "$teste" "$marco" --headless -s "res://scripts/tests/${teste}_tests.gd"
 done
 prova restinga_g1 RESTINGA_G1_OK --headless -s "$PWD/tools/restinga_g1.gd"
+prova placas_restinga_g1 PLACAS_RESTINGA_G1_OK --headless -s "$PWD/tools/placas_restinga_g1.gd"
 prova hud_placas HUD_PLACAS_OK --headless -s "$PWD/tools/hud_placas_mm58.gd"
 prova hud_mm36 HUD_MM36_OK --headless -s res://scripts/tests/hud_mm36_tests.gd
 prova hud_leitura "HUD_LEITURA checks=[0-9]+ falhas=0" --headless -s res://scripts/tests/hud_leitura_tests.gd
