@@ -1,0 +1,45 @@
+name: QA de enquadramento dos interiores
+
+on:
+  push:
+    paths:
+      - tools/auditar_enquadramento_interiores.mjs
+      - tools/test_auditar_enquadramento_interiores.mjs
+      - godot/data/farm_layout.json
+      - godot/project.godot
+      - godot/scripts/world/world_view.gd
+      - .github/workflows/qa-enquadramento-interiores.yml
+  pull_request:
+    paths:
+      - tools/auditar_enquadramento_interiores.mjs
+      - tools/test_auditar_enquadramento_interiores.mjs
+      - godot/data/farm_layout.json
+      - godot/project.godot
+      - godot/scripts/world/world_view.gd
+      - .github/workflows/qa-enquadramento-interiores.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  triagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testar calculo e tratamento de dados
+        run: node tools/test_auditar_enquadramento_interiores.mjs
+      - name: Gerar metricas (informativas, nao gate visual)
+        run: |
+          node tools/auditar_enquadramento_interiores.mjs --json > enquadramento-interiores.json
+          node tools/auditar_enquadramento_interiores.mjs > enquadramento-interiores.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-enquadramento-interiores
+          path: |
+            enquadramento-interiores.json
+            enquadramento-interiores.md
+          retention-days: 14
