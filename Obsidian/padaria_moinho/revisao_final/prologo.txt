@@ -1,0 +1,67 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+ILHA_VIVA_PERFIL t=2920627 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=3007149 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=3089846 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=3190992 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=3221006 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=3250754 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=3444932 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=3476641 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=3521014 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=3672979 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=3705421 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=3741844 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=3838044 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=3857670 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=3878982 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=4059257 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=4086977 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=4113323 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=4220659 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=4246875 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=4287043 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=4384993 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=4408009 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=4430951 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=4574139 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=4618716 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=4665457 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=4752311 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=4779775 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=4803084 valor=masculino_vida_livre_pular
+PERFIL_10_OK 1170 × 540
+ILHA_VIVA_PERFIL t=4974846 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5045315 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5098920 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=5192602 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5215092 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5229322 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=5310283 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5331925 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5350778 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=5446784 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5461710 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5489051 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=5628657 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5687765 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5741076 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=5877317 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=5924969 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=5949527 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=6078552 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=6100454 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=6135228 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=6235555 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=6281482 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=6319387 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=6412984 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=6434740 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=6456705 valor=masculino_vida_livre_pular
+ILHA_VIVA_PERFIL t=6547982 valor=masculino_historia_assistir
+ILHA_VIVA_PERFIL t=6570301 valor=masculino_vida_livre_assistir
+ILHA_VIVA_PERFIL t=6593336 valor=masculino_vida_livre_pular
+PERFIL_10_OK 960 × 540

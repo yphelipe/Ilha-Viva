@@ -184,3 +184,48 @@ Godot 4.6.3 local com as três dicas novas e os 12 controles adicionais de inter
 |[Economia e paginação](padaria_moinho/revisao_final/economy.txt)|221|
 |[Despensa](padaria_moinho/revisao_final/storage.txt)|38|
 |[Caderno](padaria_moinho/revisao_final/caderno.txt)|55|
+
+**Prova visual da mochila em 6cf73c2e.** Para comparar os três ícones no mesmo painel foi preparado um inventário de inspeção com dois ramos, dois favos e um pote. Cada botão foi acionado e o estoque conferido após fechar a tela. A aquisição no jogo está documentada nos percursos independentes acima.
+
+|Tamanho|Salicórnia|Favo|Mel|Pistas simultâneas|
+|---|---|---|---|---|
+|960 × 540|[Ramos](padaria_moinho/revisao_final/salicornia_960.png)|[Favos](padaria_moinho/revisao_final/favo_serra_960.png)|[Pote](padaria_moinho/revisao_final/mel_serra_960.png)|[Diário](padaria_moinho/revisao_final/diario_960.png)|
+|1170 × 540|[Ramos](padaria_moinho/revisao_final/salicornia_1170.png)|[Favos](padaria_moinho/revisao_final/favo_serra_1170.png)|[Pote](padaria_moinho/revisao_final/mel_serra_1170.png)|[Diário](padaria_moinho/revisao_final/diario_1170.png)|
+
+### Entrada de perfil
+
+A [primeira execução Android da revisão da mochila](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/attempts/1) abriu o aplicativo e confirmou o avatar masculino. Faltou o sinal de Vida Livre após um toque. Nenhum critério de aceite ou temporização foi alterado. No desktop usei a posição real de cada controle e injetei um evento de pressão e um de soltura por escolha, conferindo o estado após desenhar o quadro. As 20 sequências de três escolhas foram confirmadas no Godot, dez em [960 × 540](padaria_moinho/revisao_final/livre960.png) e dez em [1170 × 540](padaria_moinho/revisao_final/livre1170.png). [60 confirmações locais](padaria_moinho/revisao_final/prologo.txt). Essa reprodução não identifica a causa do toque perdido no emulador.
+
+A [segunda execução Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/attempts/2) passou no mesmo SHA, com a mesma asserção de toque único. O teste de jogo completo também terminou sem falhas na [CI geral](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001668). A aproximação renderizada de Teo registrou deslocamento máximo de 0,93 px por quadro.
+
+## Exportações da rodada
+
+APK de teste assinado, ARM64, paisagem e sem permissão de internet. Os bytes físicos são do APK, não do ZIP do GitHub. Cada hash e medição vem da execução correspondente. O servidor de armazenamento do GitHub recusou o download direto no workspace. A conferência de assinatura e texturas foi feita pelo job Android no arquivo exportado.
+
+|Revisão|CI geral|Boot API 35|Bytes|Δ MB|Destinos|Texturas de ofícios e bytes ZIP|
+|---|---|---|---:|---:|---:|---:|
+|`fd739dec` Base|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405786750)|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359)|41.267.728|base|40|85 · 41.802|
+|`12edf807` Fachadas|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49415129685)|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49415129615)|41.309.273|+0,041545|40|106 · 56.356|
+|`8201cf91` Foz e margem|[falhou · água](https://github.com/yphelipe/Ilha-Viva/actions/runs/49416678593)|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49416678623)|41.332.150|+0,022877|42|115 · 61.238|
+|`918c057f` Serra e envase|[falhou · inventário](https://github.com/yphelipe/Ilha-Viva/actions/runs/49419542552)|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49419542545)|41.373.014|+0,040864|45|132 · 70.634|
+|`6cf73c2e` Mochila|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001668)|[passou](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636)|41.373.014|+0,000000|45|132 · 70.634|
+
+**[APK de teste de 6cf73c2e](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/artifacts/16823984398) · [Capturas e registros do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/artifacts/16825184318)**
+SHA-256 `aed4ae57b342c1c330f7b519c848dff24de358e84aeffca9bb3371b9e7bb712e`
+
+O Android usou emulador descartável de API 35 em modo avião, 1170 × 540, com suporte a ARM64. Não houve ensaio em aparelho físico. Os testes retomaram saves obtidos por percurso no Godot de desktop, compararam o quadro e pressionaram A. Os vídeos acima são de desktop. A execução Android inclui os prólogos e estas três ações.
+
+* envase em modo avião, RGB 0.19, retirada por A
+* raizes em modo avião, RGB 0.31, retirada por A
+* Modo avião, padaria RGB 0.23, retirada por A
+
+Em relação a fd739dec, 41.267.728 → 41.373.014 bytes (+0,105286 MB). Variação das entradas comprimidas em bytes por grupo, calculada separadamente do tamanho físico.
+
+* Arte +28832
+* Áudio +0
+* Dados +1957
+* Scripts +16918
+
+A meta é parcial. Sobre os 40.660.407 bytes fixos da MM48, o ganho físico é +0,712607 MB. Faltam 19.287.393 bytes físicos para 60.660.407 e 358.626.986 para 400.000.000. O tamanho não comprova o uso de cada byte. O auditor da CI registra “APK 41373014 bytes, diferença física +712607, estimativa de conteúdo +412163, faltam pelo menos 19587837 bytes. O tamanho não comprova a jogabilidade.”. Não atribuí a variação de tamanho ao áudio, à engine ou às evidências.
+
+As quatro fachadas e os arredores usaram 21 de 29 pedidos, o manguezal e os ajustes da rua usaram 9 de 10 e a serra usou 17 de 18. São 47 originais colocados em jogo e dez fora. Os 57 pedidos incluem descartes e foram conciliados por 57 créditos, de 596,6 a 539,6. Nenhuma compra. A validação em cena seguiu a autonomia concedida a Codex. A revisão dos ajustes e das duas regiões pelo diretor de arte permanece separada.

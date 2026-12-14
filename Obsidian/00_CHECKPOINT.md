@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Foz, apicultura e quatro fachadas
+
+Código de jogo em `6cf73c2e` na branch `novo-rpg/padaria-moinho`, sem merge. [Fachadas e estados](FACHADAS_OFICIOS.md), [ajustes da roda e da vitrine, rotas, vídeos e recibos](RAIZES_E_MEL.md). A evolução passou por `12edf807`, `8201cf91` e `918c057f`. São 45 destinos e 47 alvos de guia. Salicórnia para Lúcia na vazante e favos de urze para dobrar a fornada. Foram 57 créditos de 596,6 a 539,6, com 47 originais em cena e 10 descartes. Não repetir os pedidos.
+
+[CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001668) e [boot em emulador, tentativa 2](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/attempts/2) passaram. [APK ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636/artifacts/16823984398) de 41.373.014 bytes (+0,105286 MB desde fd739dec). Sem prova em aparelho físico. Crescimento parcial. Não confundir com aceite artístico do diretor nem com a meta de conteúdo atingida.
+
 ## 14/12 · Rua da feira e alcova
 
 [Revisão da fachada e do quarto](VITRINE_E_ALCOVA.md). Sete integrações e um descarte sobre f10ec2ed. Saldo 596,6. [CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405786750) e [Android offline](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359) aprovados em fd739dec. Manter a soleira, as duas funções dos postes e o acesso à alcova.
