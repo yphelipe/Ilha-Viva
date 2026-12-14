@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","mangue":"Mangue","salina":"Salicórnia","moinho":"Moinho","padaria":"Padaria","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","cume":"Mirante","colmeias":"Colmeias","apiario":"Apiário","mangue":"Mangue","salina":"Salicórnia","moinho":"Moinho","padaria":"Padaria","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")

@@ -325,6 +325,9 @@ func _diario() -> void:
 	if rede>0 and rede<sim.RedesTeo.FEITO:
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Rede do Teo · "+sim.RedesTeo.PASSOS[rede],Color(1,0.86,0.45))
 		y+=16
+	if sim.prog.stats.has(sim.Natureza.VISTA):
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Serra · "+sim.Natureza.trilha(sim),Color("ffda80"))
+		y+=16
 	if sim.inv.get("salicornia",0)>0 or sim.prog.stats.get(sim.Natureza.ENTREGA,0)==sim.day:
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Foz · "+sim.Natureza.pedido(sim),Color("abe7cc"))
 		y+=16

@@ -13,11 +13,15 @@ const PLANTIO={
 	"mb_arbusto_095":"hibisco","mb_arbusto_108":"samambaia",
 	# Restinga. Copa na faixa abrigada, moita e espigas junto ao sal.
 	"pc_frangipani_1":"pandano","pc_coqueiro_1":"tamarindo", "pc_pervinca_2":"salina", "pc_capim_alto_2":"duna",
+	# Mirante e entrada do apiário. As cinco raízes sólidas mantêm o pé,
+	# mas o perfil baixo libera o guarda-corpo, as caixas e o degrau.
+	"mb_mangueira_079":"samambaia","mb_mangueira_072":"urze",
+	"mb_jacaranda_116":"barranco","mb_pandano_074":"roselha",
 	# Mata. Flores silvestres baixas e colhíveis no corredor sombreado.
 	"mb_girassol_313":"pervinca","mb_girassol_314":"pervinca",
 	"mb_girassol_315":"hibisco","mb_girassol_316":"pervinca",
 	"mb_girassol_317":"hibisco","mb_arbusto_110":"samambaia",
-	"mb_arbusto_113":"samambaia","mb_hibisco_119":"cafeeiro",
+	"mb_arbusto_113":"samambaia","mb_hibisco_119":"quartzito",
 	"mb_palmeira_rafia_067":"tamarindo","mb_ravenala_071":"acacia",
 	# Lago doce. Pontas altas nas reentrâncias, juncos curtos no pesqueiro.
 	"mb_junco_258":"taboa","mb_junco_262":"taboa","mb_junco_265":"taboa",

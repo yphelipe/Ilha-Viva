@@ -69,3 +69,83 @@ No ZIP de 83 imagens das 17h12, 10, 62, 64 e 70 mostram margens com intervalos e
 |[H3_oficio_mangue_pontal:sync](../ledger/oficios_exclusivos/H3_oficio_mangue_pontal.json)|16×27|1.0|559.6|[aprovado_em_cena](../godot/art/sprites/oficio_mangue_pontal.png) · `26b84a9b4e75a3e9cb24056b09e5934891007f70e5d91e119b1542dcc0d46f20`|
 |[H3_oficio_mangue_bambuzal:sync](../ledger/oficios_exclusivos/H3_oficio_mangue_bambuzal.json)|15×21|1.0|558.6|[aprovado_em_cena](../godot/art/sprites/oficio_mangue_bambuzal.png) · `7ab6a10b76739c16931aa7232f22db22095c09986518132f683dde47bff61430`|
 |[H3_oficio_mangue_suculenta:sync](../ledger/oficios_exclusivos/H3_oficio_mangue_suculenta.json)|18×23|1.0|557.6|[aprovado_em_cena](../godot/art/sprites/oficio_mangue_suculenta.png) · `c8c51d6d2e7db5b7035b676c7e0ccd0c54e536a389473aa826d83a1d6a3174a6`|
+
+## Trilha de altitude e mel de urze
+
+Do cruzamento na Mata em (89,17), os degraus sobem até o mirante. Observe a florada com a mão em (89,15). Siga pela direita do guarda-corpo e instale um quadro em cada colmeia em (89,12) e (92,12). A partir da manhã seguinte, colha os dois favos. Na Casa de Apicultura em (98,10), das 6h às 22h, use a centrífuga da esquerda. O mel fica pronto em 30 minutos e pode ser envasado à direita. Na padaria, misture o pote na bancada em (12,5) antes de acender o forno. Uma hora e dois fubás rendem duas broas de uma vez. O teste desta variação começa com dois fubás no estoque. A prova da receita original continua colhendo milho e passando pela moega.
+
+A trilha usa uma clareira da Mata dos Baobás. A subida tem retenções de terra, afloramento e urze. O voo da abelha usa posição e orientação animadas sobre um sprite, com repouso na chuva e ao anoitecer. Os favos continuam disponíveis. Há duas alas com pisos contínuos ligados por vão de uma célula. O diário acompanha as etapas e o mapa recebeu três destinos. A referência visual veio das 83 imagens das 17h12, especialmente 03/07/51/52 para altura da porta, 18/30/46/50/77 para o intervalo entre copas e 10/26 para a profundidade dos móveis. Os pedidos só receberam guias do projeto.
+
+**Correções em prova.** A primeira escada girou para a diagonal e ficou fora do jogo. O segundo desenho usou três tábuas horizontais, com apoio no sentido da subida. O primeiro ensaio tinha copas sobre a luneta e a colmeia. O plantio baixo preservou as bases sólidas. A sala nova faltava na lista de locais válidos de save e a sombra dos três objetos externos não tinha deslocamento definido. Ambos foram corrigidos antes da prova abaixo. A CI de 8201cf91 acusou quatro contagens históricas de água. Agora se verifica o recorte exato da Foz e recompõem-se os totais antigos, sem remover as asserções.
+
+**Medidas.** Rua → Foz → serra, 40 → 42 → 45 destinos. Na malha exterior, 5.422 → 5.475 → 5.449 células conectadas. A serra ocupa 25 células sólidas e uma de transição, acrescentando 66 células livres no interior, todas alcançáveis. O perfil de cada protagonista percorreu o caminho pelo jogo com toque duplo, bloqueio frontal, mapa, chuva, sono, recargas, pilha cheia e apenas uma vaga para o lote de duas broas. A prova de legado, separada da caminhada, reconstrói cada uma das 25 posições em História e Vida Livre, com virada do ano.
+
+### Serra · feminino
+
+![mirante 1×](padaria_moinho/serra/feminino_mirante_1x.png)
+[mirante 2×](padaria_moinho/serra/feminino_mirante_2x.png)
+![voo 1×](padaria_moinho/serra/feminino_voo_1x.png)
+[voo 2×](padaria_moinho/serra/feminino_voo_2x.png)
+![favos 1×](padaria_moinho/serra/feminino_favos_1x.png)
+[favos 2×](padaria_moinho/serra/feminino_favos_2x.png)
+![melaria 1×](padaria_moinho/serra/feminino_melaria_1x.png)
+[melaria 2×](padaria_moinho/serra/feminino_melaria_2x.png)
+![extracao 1×](padaria_moinho/serra/feminino_extracao_1x.png)
+[extracao 2×](padaria_moinho/serra/feminino_extracao_2x.png)
+![envase 1×](padaria_moinho/serra/feminino_envase_1x.png)
+[envase 2×](padaria_moinho/serra/feminino_envase_2x.png)
+![broas 1×](padaria_moinho/serra/feminino_broas_1x.png)
+[broas 2×](padaria_moinho/serra/feminino_broas_2x.png)
+[Mapa · cume](padaria_moinho/serra/feminino_mapa_cume.png) [Mapa · colmeias](padaria_moinho/serra/feminino_mapa_colmeias.png) [Mapa · apiario](padaria_moinho/serra/feminino_mapa_apiario.png)
+
+### Serra · masculino
+
+![mirante 1×](padaria_moinho/serra/masculino_mirante_1x.png)
+[mirante 2×](padaria_moinho/serra/masculino_mirante_2x.png)
+![voo 1×](padaria_moinho/serra/masculino_voo_1x.png)
+[voo 2×](padaria_moinho/serra/masculino_voo_2x.png)
+![favos 1×](padaria_moinho/serra/masculino_favos_1x.png)
+[favos 2×](padaria_moinho/serra/masculino_favos_2x.png)
+![melaria 1×](padaria_moinho/serra/masculino_melaria_1x.png)
+[melaria 2×](padaria_moinho/serra/masculino_melaria_2x.png)
+![extracao 1×](padaria_moinho/serra/masculino_extracao_1x.png)
+[extracao 2×](padaria_moinho/serra/masculino_extracao_2x.png)
+![envase 1×](padaria_moinho/serra/masculino_envase_1x.png)
+[envase 2×](padaria_moinho/serra/masculino_envase_2x.png)
+![broas 1×](padaria_moinho/serra/masculino_broas_1x.png)
+[broas 2×](padaria_moinho/serra/masculino_broas_2x.png)
+[Mapa · cume](padaria_moinho/serra/masculino_mapa_cume.png) [Mapa · colmeias](padaria_moinho/serra/masculino_mapa_colmeias.png) [Mapa · apiario](padaria_moinho/serra/masculino_mapa_apiario.png)
+
+### Registros de execução local em Godot 4.6.3
+
+* [base9](padaria_moinho/serra/base9.txt) · `BASE_COSTA_FIM falhas=0`
+* [mapa9](padaria_moinho/serra/mapa9.txt) · `MAPA_ILHA_OK`
+* [leg9b](padaria_moinho/serra/leg9b.txt) · `LEGADO_SERRA_OK vida_livre migrados=25 dia=113`
+* [mata9b](padaria_moinho/serra/mata9b.txt) · `MATA_BAOBAS_OK`
+* [s9dfeminino](padaria_moinho/serra/s9dfeminino.txt) · `SERRA_OK feminino passos=1506 broas=2 16:20`
+* [s9dmasculino](padaria_moinho/serra/s9dmasculino.txt) · `SERRA_OK masculino passos=1506 broas=2 16:20`
+
+### Extrato da serra
+
+557,6 → 539,6. Dezoito débitos unitários, 17 originais em jogo e a escada diagonal descartada. A fila está conciliada. A decisão em cena é técnica e visual de Codex sob a autonomia concedida.
+
+|ID e recibo|Recorte|Custo|Saldo|Decisão e SHA-256|
+|---|---|---|---|---|
+|[H3_oficio_serra_melaria:sync](../ledger/oficios_exclusivos/H3_oficio_serra_melaria.json)|90×73|1.0|556.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_melaria.png) · `de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485`|
+|[H3_oficio_serra_caixa:sync](../ledger/oficios_exclusivos/H3_oficio_serra_caixa.json)|30×41|1.0|555.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_caixa.png) · `ef545eca767c79ea8a039509654196c9e39c827d1f80689be98d8c4f8098fbc2`|
+|[H3_oficio_serra_barranco:sync](../ledger/oficios_exclusivos/H3_oficio_serra_barranco.json)|50×38|1.0|554.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_barranco.png) · `e4f56f30952b1665ea34659cf13bde46fa59c4806b263ea06e63a30fbfb51ebe`|
+|[H3_oficio_serra_mirante:sync](../ledger/oficios_exclusivos/H3_oficio_serra_mirante.json)|57×28|1.0|553.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_mirante.png) · `9033bcfebf1bf2e366947253d1c77015335ec96dbe88de59c9d7bf0ae68ba0c1`|
+|[H3_oficio_serra_favo:sync](../ledger/oficios_exclusivos/H3_oficio_serra_favo.json)|20×26|1.0|552.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_favo.png) · `f1eb05adc06f8b76d7a8b818f937329a71fc79547779b548eb84f227f5713883`|
+|[H3_oficio_serra_pote:sync](../ledger/oficios_exclusivos/H3_oficio_serra_pote.json)|24×24|1.0|551.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_pote.png) · `2daf8b1732f04c1c9c44e75ae0066033492a1752b8a60262b143f6d67bd9d275`|
+|[H3_oficio_serra_abelha:sync](../ledger/oficios_exclusivos/H3_oficio_serra_abelha.json)|15×16|1.0|550.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_abelha.png) · `493be066a81e8f235ec526911637cb4836be9cad7d95309a7e8f6fe4590f7352`|
+|[H3_oficio_serra_urze:sync](../ledger/oficios_exclusivos/H3_oficio_serra_urze.json)|36×31|1.0|549.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_urze.png) · `6507ab7b85543b1c65b16feb374455fbb895aec70caf74cf9afc7bdc755d5b5f`|
+|[H3_oficio_serra_parede:sync](../ledger/oficios_exclusivos/H3_oficio_serra_parede.json)|82×46|1.0|548.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_parede.png) · `cf615847c2d8a61677ced1b2257b33b2d553264abe6935ba4f27e7a71dd06606`|
+|[H3_oficio_serra_piso:sync](../ledger/oficios_exclusivos/H3_oficio_serra_piso.json)|66×66|1.0|547.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_piso.png) · `9a2a498fdc9df35fc644c8895f2f9800093392c04a3500ca23c635a3c28779e8`|
+|[H3_oficio_serra_caixilho:sync](../ledger/oficios_exclusivos/H3_oficio_serra_caixilho.json)|36×38|1.0|546.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_caixilho.png) · `465c599a9c834483477cc2ed2e32ea1e7dade20764e3ad7d1c402cc38f80be0a`|
+|[H3_oficio_serra_extrator:sync](../ledger/oficios_exclusivos/H3_oficio_serra_extrator.json)|36×52|1.0|545.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_extrator.png) · `44078aa5bb1ee9267ce46b9538c3b2fcc5be782313644eef73e0d7522a11779e`|
+|[H3_oficio_serra_estante:sync](../ledger/oficios_exclusivos/H3_oficio_serra_estante.json)|50×38|1.0|544.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_estante.png) · `74cc9ee4388f9e3974d731a68e723a126ca561fb2dc1c361d112e216c23d1537`|
+|[H3_oficio_serra_viga:sync](../ledger/oficios_exclusivos/H3_oficio_serra_viga.json)|13×43|1.0|543.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_viga.png) · `d9112f46c69ff999b7648aa11bad17d2cef2d33adf0b9ae0207f8cd5c038ad5d`|
+|[H3_oficio_serra_quartzito:sync](../ledger/oficios_exclusivos/H3_oficio_serra_quartzito.json)|25×22|1.0|542.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_quartzito.png) · `ac2e6cfdd53aea38d49ee2c5ba65a06a3a1f9cb37930f0ab9367fe390b9307f4`|
+|[H3_oficio_serra_roselha:sync](../ledger/oficios_exclusivos/H3_oficio_serra_roselha.json)|18×24|1.0|541.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_roselha.png) · `b575bde822ebfecc8c066e069514408ad2e85c7aeaf79ad98a4b2fd4966100a2`|
+|[H3_oficio_serra_escada:sync](../ledger/oficios_exclusivos/H3_oficio_serra_escada.json)|34×34|1.0|540.6|[candidato](../art_candidatos/oficios_exclusivos/oficio_serra_escada.png) · `2e0d384461ac2dd959a12589cd7a69484c0db23b04b1a821ee431f84ec830742`|
+|[H3_oficio_serra_paliques:sync](../ledger/oficios_exclusivos/H3_oficio_serra_paliques.json)|30×24|1.0|539.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_paliques.png) · `d0132878737a814ea10552eff539228779ca17cc39da6e558e6c6af163484e22`|

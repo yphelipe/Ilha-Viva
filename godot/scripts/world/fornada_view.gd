@@ -16,6 +16,9 @@ var candeia:Sprite2D
 func iluminar(loc:String,fundo:Sprite2D):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
 	var posto:Vector2=Oficios.POSTO.get(loc,Vector2(144,68))
+	if loc=="apiario":
+		pontos=[[42,43],[104,43],[168,76]]
+		posto=Vector2(72,80)
 	if loc=="mercearia": pontos=[[150,61]]
 	if loc=="secagem": pontos=[[72,44],[184,44]]
 	if loc=="padaria": pontos=[[54,54],[198,54]]

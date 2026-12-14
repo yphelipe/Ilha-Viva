@@ -41,6 +41,10 @@ func rodar():
 	await create_timer(0.25).timeout
 	var anteriores: Dictionary=m.alvos.duplicate()
 	var costa: Dictionary=s.lay.mundo.destinos.duplicate()
+	var alto:={"cume":Vector2i(88,15),"colmeias":Vector2i(89,12),"apiario":Vector2i(98,10)}
+	for id in alto:
+		conferir(m.alvos.get(id)==alto[id] and anteriores.erase(id) and costa.erase(id),"Serra "+id)
+	conferir(anteriores.size()==44 and costa.size()==42,"Raízes da Foz")
 	for id in ["mangue","salina"]:
 		var destino:=Vector2i(14,57) if id=="mangue" else Vector2i(6,61)
 		conferir(m.alvos.get(id)==destino and anteriores.erase(id) and costa.erase(id),"Foz "+id)
@@ -66,7 +70,7 @@ func rodar():
 	for novo in ["travessia","viveiro","entregas"]:
 		conferir(anteriores.erase(novo), "destino da costa "+novo)
 	conferir(anteriores.size()==23 and anteriores.has_all(G.PARADAS.keys()),"21 destinos e as duas paradas de leitura")
-	conferir(s.lay.mundo.destinos.size()==40+2 and m.alvos.size()==42+2 and m.alvos.size()==G.NOMES.size(),"40 destinos, dois do mangue e as duas paradas de leitura")
+	conferir(s.lay.mundo.destinos.size()==40+2+3 and m.alvos.size()==42+2+3 and m.alvos.size()==G.NOMES.size(),"40 destinos, dois do mangue, três da serra e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:

@@ -181,7 +181,7 @@ def conferir(d):
     assert len(atual['mundo']['destinos']) == 34+len(fibras)
     d = novo
     m = d['mundo']
-    assert len(m['destinos']) == 34+len(fibras)+len(SEDES)+len(MANGUE) and m['destinos']['cabo']==[120,48]
+    assert len(m['destinos']) == 34+len(fibras)+len(SEDES)+len(MANGUE)+3 and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0

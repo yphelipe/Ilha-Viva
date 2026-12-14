@@ -222,12 +222,13 @@ jobs:
       - name: "Alas, circulação, estoque e virada da fornada"
         run: |
           set -eo pipefail
-          for prova in alas_broa virada_broa; do
+          for prova in alas_broa virada_broa legado_serra; do
             timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$prova.gd" 2>&1 | tee "$prova.log"
             if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$prova.log"; then exit 1; fi
           done
           grep -q '^ALAS_RESULTADO movimentos=1696 migrados=0 falhas=0$' alas_broa.log
           for modo in historia vida_livre; do grep -q "^VIRADA_BROA_OK $modo dia=113 receita=360$" virada_broa.log; done
+          for modo in historia vida_livre; do grep -q "^LEGADO_SERRA_OK $modo migrados=25 dia=113$" legado_serra.log; done
           export COSTA_OUT="$RUNNER_TEMP/hud-oficios"
           mkdir -p "$COSTA_OUT"
           timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/hud_oficios.gd" 2>&1 | tee hud-oficios.log

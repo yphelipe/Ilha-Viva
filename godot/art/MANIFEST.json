@@ -27102,6 +27102,342 @@
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
    },
    "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_serra_escada": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_serra_escada.png",
+   "w": 34,
+   "h": 34,
+   "sha256": "2e0d384461ac2dd959a12589cd7a69484c0db23b04b1a821ee431f84ec830742",
+   "pixellab_job": "H3_oficio_serra_escada:sync",
+   "ledger_id": "H3_oficio_serra_escada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Three rough uneven low reddish earthen trail steps cut in a highland slope. Front facing. Short warm wooden retaining lo",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/RAIZES_E_MEL.md."
+  },
+  "sprites/oficio_serra_abelha": {
+   "file": "godot/art/sprites/oficio_serra_abelha.png",
+   "w": 15,
+   "h": 16,
+   "sha256": "493be066a81e8f235ec526911637cb4836be9cad7d95309a7e8f6fe4590f7352",
+   "pixellab_job": "H3_oficio_serra_abelha:sync",
+   "ledger_id": "H3_oficio_serra_abelha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single tiny Malagasy honeybee with charcoal abdomen, golden ochre stripes, two pale blue translucent wings, two little",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_barranco": {
+   "file": "godot/art/sprites/oficio_serra_barranco.png",
+   "w": 50,
+   "h": 38,
+   "sha256": "e4f56f30952b1665ea34659cf13bde46fa59c4806b263ea06e63a30fbfb51ebe",
+   "pixellab_job": "H3_oficio_serra_barranco:sync",
+   "ledger_id": "H3_oficio_serra_barranco",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One wide irregular red laterite boulder ledge from a tropical highland cliff, grassy flat top, layered broken ochre rock",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_caixa": {
+   "file": "godot/art/sprites/oficio_serra_caixa.png",
+   "w": 30,
+   "h": 41,
+   "sha256": "ef545eca767c79ea8a039509654196c9e39c827d1f80689be98d8c4f8098fbc2",
+   "pixellab_job": "H3_oficio_serra_caixa:sync",
+   "ledger_id": "H3_oficio_serra_caixa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small Langstroth beehive box with a low teal metal cap roof. Three stacked golden wooden hive supers with recessed dark ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_caixilho": {
+   "file": "godot/art/sprites/oficio_serra_caixilho.png",
+   "w": 36,
+   "h": 38,
+   "sha256": "465c599a9c834483477cc2ed2e32ea1e7dade20764e3ad7d1c402cc38f80be0a",
+   "pixellab_job": "H3_oficio_serra_caixilho:sync",
+   "ledger_id": "H3_oficio_serra_caixilho",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One square casement window with six pale blue green glass panes, warm golden sash and dark walnut framing, teal louvred ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_estante": {
+   "file": "godot/art/sprites/oficio_serra_estante.png",
+   "w": 50,
+   "h": 38,
+   "sha256": "74cc9ee4388f9e3974d731a68e723a126ca561fb2dc1c361d112e216c23d1537",
+   "pixellab_job": "H3_oficio_serra_estante:sync",
+   "ledger_id": "H3_oficio_serra_estante",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A low work station lined with distinct small amber honey jars, an empty glass bottle, rolled wax and a honey dipper on a",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_extrator": {
+   "file": "godot/art/sprites/oficio_serra_extrator.png",
+   "w": 36,
+   "h": 52,
+   "sha256": "44078aa5bb1ee9267ce46b9538c3b2fcc5be782313644eef73e0d7522a11779e",
+   "pixellab_job": "H3_oficio_serra_extrator:sync",
+   "ledger_id": "H3_oficio_serra_extrator",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A hand cranked honey extractor machine, round brushed grey metal drum, dark blue cast iron legs, wooden crank with red h",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_favo": {
+   "file": "godot/art/sprites/oficio_serra_favo.png",
+   "w": 20,
+   "h": 26,
+   "sha256": "f1eb05adc06f8b76d7a8b818f937329a71fc79547779b548eb84f227f5713883",
+   "pixellab_job": "H3_oficio_serra_favo:sync",
+   "ledger_id": "H3_oficio_serra_favo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A small cut piece of golden honeycomb full of distinct hexagon cells with one amber drip on its bottom edge, deep warm s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_melaria": {
+   "file": "godot/art/sprites/oficio_serra_melaria.png",
+   "w": 90,
+   "h": 73,
+   "sha256": "de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485",
+   "pixellab_job": "H3_oficio_serra_melaria:sync",
+   "ledger_id": "H3_oficio_serra_melaria",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One detailed traditional highland honey house facade in Madagascar. Broad hipped roof of dark moss turquoise shingles, l",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_mirante": {
+   "file": "godot/art/sprites/oficio_serra_mirante.png",
+   "w": 57,
+   "h": 28,
+   "sha256": "9033bcfebf1bf2e366947253d1c77015335ec96dbe88de59c9d7bf0ae68ba0c1",
+   "pixellab_job": "H3_oficio_serra_mirante:sync",
+   "ledger_id": "H3_oficio_serra_mirante",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A weathered timber scenic overlook railing, three thick cedar posts with honey coloured rope lashing, small brass viewin",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_paliques": {
+   "file": "godot/art/sprites/oficio_serra_paliques.png",
+   "w": 30,
+   "h": 24,
+   "sha256": "d0132878737a814ea10552eff539228779ca17cc39da6e558e6c6af163484e22",
+   "pixellab_job": "H3_oficio_serra_paliques:sync",
+   "ledger_id": "H3_oficio_serra_paliques",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Three parallel timber risers set into sandy red dirt. Flat front view of a short wide wooden staircase looking due north",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_parede": {
+   "file": "godot/art/sprites/oficio_serra_parede.png",
+   "w": 82,
+   "h": 46,
+   "sha256": "cf615847c2d8a61677ced1b2257b33b2d553264abe6935ba4f27e7a71dd06606",
+   "pixellab_job": "H3_oficio_serra_parede:sync",
+   "ledger_id": "H3_oficio_serra_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Edge to edge seamless wall texture. Cream straw limewashed plaster, small subtle ochre specks. A straight horizontal che",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_piso": {
+   "file": "godot/art/sprites/oficio_serra_piso.png",
+   "w": 66,
+   "h": 66,
+   "sha256": "9a2a498fdc9df35fc644c8895f2f9800093392c04a3500ca23c635a3c28779e8",
+   "pixellab_job": "H3_oficio_serra_piso:sync",
+   "ledger_id": "H3_oficio_serra_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless texture filling entire image, horizontal staggered satin wooden floorboards. Muted honey ash brown and subtle t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_pote": {
+   "file": "godot/art/sprites/oficio_serra_pote.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "2daf8b1732f04c1c9c44e75ae0066033492a1752b8a60262b143f6d67bd9d275",
+   "pixellab_job": "H3_oficio_serra_pote:sync",
+   "ledger_id": "H3_oficio_serra_pote",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small round transparent glass jar of rich amber honey. Linen cloth cap tied with a blue string, one bright reflection an",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_quartzito": {
+   "file": "godot/art/sprites/oficio_serra_quartzito.png",
+   "w": 25,
+   "h": 22,
+   "sha256": "ac2e6cfdd53aea38d49ee2c5ba65a06a3a1f9cb37930f0ab9367fe390b9307f4",
+   "pixellab_job": "H3_oficio_serra_quartzito:sync",
+   "ledger_id": "H3_oficio_serra_quartzito",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single compact low angular outcrop of pale rose quartzite with a tuft of wiry golden grass sprouting on the right. Ver",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_roselha": {
+   "file": "godot/art/sprites/oficio_serra_roselha.png",
+   "w": 18,
+   "h": 24,
+   "sha256": "b575bde822ebfecc8c066e069514408ad2e85c7aeaf79ad98a4b2fd4966100a2",
+   "pixellab_job": "H3_oficio_serra_roselha:sync",
+   "ledger_id": "H3_oficio_serra_roselha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One low succulent rosette of a tropical highland aloe. Compact whorl of muted teal pointed leaves, short coral red bloss",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_urze": {
+   "file": "godot/art/sprites/oficio_serra_urze.png",
+   "w": 36,
+   "h": 31,
+   "sha256": "6507ab7b85543b1c65b16feb374455fbb895aec70caf74cf9afc7bdc755d5b5f",
+   "pixellab_job": "H3_oficio_serra_urze:sync",
+   "ledger_id": "H3_oficio_serra_urze",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low asymmetrical clump of pink flowering Malagasy highland heather. Dark narrow foliage with sparse purple and pink flow",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_serra_viga": {
+   "file": "godot/art/sprites/oficio_serra_viga.png",
+   "w": 13,
+   "h": 43,
+   "sha256": "d9112f46c69ff999b7648aa11bad17d2cef2d33adf0b9ae0207f8cd5c038ad5d",
+   "pixellab_job": "H3_oficio_serra_viga:sync",
+   "ledger_id": "H3_oficio_serra_viga",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One tall vertical carved dark cinnamon wood timber beam, two iron brackets and foot of stone. Heavy square capital at to",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {

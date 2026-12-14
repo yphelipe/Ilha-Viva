@@ -41,6 +41,9 @@ func rodar():
 	s.inv.salicornia=N.Tx.MAX_PILHA
 	assert(not N.usar(s,s.contexto()).ok and N.livre(s,0))
 	s.inv.erase("salicornia")
+	if OS.has_environment("NATUREZA_SLOT"):
+		conferir_save()
+		assert(DirAccess.copy_absolute(ProjectSettings.globalize_path(arquivo),OS.get_environment("NATUREZA_SLOT"))==OK)
 	await executar("cortar")
 	assert(s.inv.salicornia==1 and not m.world.mangue_view.plantas[0].visible)
 	await trecho(Vector2i(8,57))

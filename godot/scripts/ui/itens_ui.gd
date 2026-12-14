@@ -53,6 +53,8 @@ static func cor(id: String) -> Color:
 	return CORES_TIPO.get(String(Defs.ITENS.get(id, {}).get("tipo", "")), Color(0.5, 0.45, 0.4))
 
 static func icone(id: String) -> Texture2D:
+	if id=="favo_serra": return Art.tex("sprites/oficio_serra_favo")
+	if id=="mel_serra": return Art.tex("sprites/oficio_serra_pote")
 	if id=="salicornia": return Art.tex("sprites/oficio_mangue_ramo")
 	if id=="broa":
 		var fatia:=AtlasTexture.new()

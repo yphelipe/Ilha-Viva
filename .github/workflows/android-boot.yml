@@ -66,6 +66,15 @@ jobs:
           timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_broa.gd" 2>&1 | tee "$COSTA_OUT/log"
           grep -q '^BROA_OK feminino' "$COSTA_OUT/log"
           if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+          for regiao in mangue mel; do
+            export NATUREZA_SLOT="$RUNNER_TEMP/$regiao.json" COSTA_OUT="$PWD/boot_out/$regiao"
+            mkdir -p "$COSTA_OUT"
+            timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_$regiao.gd" 2>&1 | tee "$COSTA_OUT/log"
+            test -s "$NATUREZA_SLOT"
+            if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+          done
+          grep -q '^MANGUE_OK feminino' boot_out/mangue/log
+          grep -q '^SERRA_OK feminino' boot_out/mel/log
       - name: Auditar a rede de Teo contra o pacote assinado da Enseada
         if: github.ref_name == 'novo-rpg/caminho-dos-pescadores'
         env:
@@ -196,6 +205,8 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json boot_out/android --fibras; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json.bako.json boot_out/android --bako; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()

@@ -2365,6 +2365,193 @@
     35
    ],
    "exemplo": "mangue · toiceira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_abelha": {
+   "h": [
+    16,
+    16
+   ],
+   "w": [
+    15,
+    15
+   ],
+   "exemplo": "serra · abelha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_barranco": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "serra · barranco no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_caixa": {
+   "h": [
+    41,
+    41
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "serra · caixa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_caixilho": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "serra · caixilho no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_estante": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "serra · estante no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_extrator": {
+   "h": [
+    52,
+    52
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "serra · extrator no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_favo": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "serra · favo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_melaria": {
+   "h": [
+    73,
+    73
+   ],
+   "w": [
+    90,
+    90
+   ],
+   "exemplo": "serra · melaria no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_mirante": {
+   "h": [
+    28,
+    28
+   ],
+   "w": [
+    57,
+    57
+   ],
+   "exemplo": "serra · mirante no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_paliques": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "serra · paliques no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_parede": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    82,
+    82
+   ],
+   "exemplo": "serra · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_piso": {
+   "h": [
+    66,
+    66
+   ],
+   "w": [
+    66,
+    66
+   ],
+   "exemplo": "serra · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_pote": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "serra · pote no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_quartzito": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    25,
+    25
+   ],
+   "exemplo": "serra · quartzito no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_roselha": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    18,
+    18
+   ],
+   "exemplo": "serra · roselha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_urze": {
+   "h": [
+    31,
+    31
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "serra · urze no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_serra_viga": {
+   "h": [
+    43,
+    43
+   ],
+   "w": [
+    13,
+    13
+   ],
+   "exemplo": "serra · viga no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2809,7 +2996,24 @@
   "sprites/oficio_mangue_ramo": "oficio_mangue_ramo",
   "sprites/oficio_mangue_rizofora": "oficio_mangue_rizofora",
   "sprites/oficio_mangue_suculenta": "oficio_mangue_suculenta",
-  "sprites/oficio_mangue_toiceira": "oficio_mangue_toiceira"
+  "sprites/oficio_mangue_toiceira": "oficio_mangue_toiceira",
+  "sprites/oficio_serra_abelha": "oficio_serra_abelha",
+  "sprites/oficio_serra_barranco": "oficio_serra_barranco",
+  "sprites/oficio_serra_caixa": "oficio_serra_caixa",
+  "sprites/oficio_serra_caixilho": "oficio_serra_caixilho",
+  "sprites/oficio_serra_estante": "oficio_serra_estante",
+  "sprites/oficio_serra_extrator": "oficio_serra_extrator",
+  "sprites/oficio_serra_favo": "oficio_serra_favo",
+  "sprites/oficio_serra_melaria": "oficio_serra_melaria",
+  "sprites/oficio_serra_mirante": "oficio_serra_mirante",
+  "sprites/oficio_serra_paliques": "oficio_serra_paliques",
+  "sprites/oficio_serra_parede": "oficio_serra_parede",
+  "sprites/oficio_serra_piso": "oficio_serra_piso",
+  "sprites/oficio_serra_pote": "oficio_serra_pote",
+  "sprites/oficio_serra_quartzito": "oficio_serra_quartzito",
+  "sprites/oficio_serra_roselha": "oficio_serra_roselha",
+  "sprites/oficio_serra_urze": "oficio_serra_urze",
+  "sprites/oficio_serra_viga": "oficio_serra_viga"
  },
  "regras": {
   "crescimento_monotonico": [

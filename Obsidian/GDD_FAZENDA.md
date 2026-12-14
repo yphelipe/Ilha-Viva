@@ -913,3 +913,11 @@ O toldo terracota, a porta escura e a balança identificam Lúcia na chuva. O li
 ## Raízes da Foz
 
 A oeste da Foz há 53 novas células de ilhotas de maré e tabuado. Duas passarelas chegam às raízes e ao banco de salicórnia em ambas as marés. Com a mão, colher um ramo por banco entre 6h e 12h ou a partir das 18h. Entregar dois na sacaria à esquerda da porta de Lúcia, das 8h às 20h, por 96 moedas uma vez por dia. O chama-maré aparece na vazante e se recolhe com a aproximação. [Capturas e testes das rotas](RAIZES_E_MEL.md).
+
+## Mel de urze na Mata dos Baobás
+
+Na estrada da Mata, subir pelos degraus ao norte de (89,17). Com a mão, observar as flores no Mirante da Mata. Instalar um quadro em cada caixa em (89,12) e (92,12). As abelhas voam de dia quando o tempo está seco. A maturação prossegue mesmo na chuva e o favo pode esperar até a próxima visita. Cada quadro rende um favo a partir da manhã seguinte. Um novo quadro inicia outro ciclo.
+
+A Casa de Apicultura abre das 6h até antes das 22h em (98,10). De frente para a centrífuga, entregar os dois favos. Trinta minutos depois, atravessar a passagem até a ala de envase e recolher um mel. A bancada à direita do forno da Padaria da Praça aceita um pote antes de assar. Os mesmos dois fubás rendem duas broas em uma hora. A retirada é integral. A falta de espaço preserva a fornada e o mel. Sem mel, a receita tradicional rende uma broa. O diário dá a próxima pista e o mapa oferece três paradas.
+
+O sítio aproveita a clareira existente. As 25 novas bases sólidas e o portal saem da malha de passagem externa. Quem salvou sobre uma base ocupada volta ao piso livre próximo, sem alteração do inventário. O interior acrescenta 66 células livres alcançáveis. [Percurso e recibos](RAIZES_E_MEL.md).

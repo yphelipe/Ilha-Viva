@@ -2184,6 +2184,70 @@
      ]
     }
    ]
+  },
+  "apiario": {
+   "funcao": "Casa de Apicultura",
+   "implantacao": "Na subida da Mata, entre clareira e colmeias [98, 10]",
+   "relacao_fachada": "Porta sob o óculo. Entrada na extração [4, 9]",
+   "expansao": "Preservar vão de uma célula para o envase.",
+   "evidencia_projeto": "tools/rota_mel.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "extracao",
+      "uso": "Extração",
+      "seed": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "envase",
+      "uso": "Filtragem e envase",
+      "seed": [
+       9,
+       5
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "extracao",
+       "envase"
+      ],
+      "cells": [
+       [
+        8,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "extracao",
+     "uso": "Extração",
+     "acessos": [
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "envase",
+     "uso": "Filtragem e envase",
+     "acessos": [
+      [
+       12,
+       6
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

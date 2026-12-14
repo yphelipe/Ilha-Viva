@@ -41,6 +41,7 @@ var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
 var oficios:=preload("res://scripts/world/oficios_view.gd").new()
 var feira_vila:=preload("res://scripts/world/feira_vila_view.gd").new()
 var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
+var serra_view:=preload("res://scripts/world/serra_view.gd").new()
 var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
@@ -121,6 +122,13 @@ const SPRITES := {
 	"oficina": {"arte":"sprites/oficio_rua_encaixes", "ancora":"canto", "ox":8},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
+	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
+	"quartzito":{"arte":"sprites/oficio_serra_quartzito","ancora":"pe"},
+	"roselha":{"arte":"sprites/oficio_serra_roselha","ancora":"pe"},
+	"urze":{"arte":"sprites/oficio_serra_urze","ancora":"pe"},
+	"apiario":{"arte":"sprites/oficio_serra_melaria","ancora":"canto","ox":8},
+	"caixa_mel":{"arte":"sprites/oficio_serra_caixa","ancora":"canto","ox":1},
+	"cume":{"arte":"sprites/oficio_serra_mirante","ancora":"canto","ox":-4},
 	"moinho": {"arte":"sprites/oficio_rua_pedra", "ancora":"canto", "ox":-1},
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
@@ -225,6 +233,13 @@ const SOMBRAS := {
 	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
 	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"barranco":{"rx":21,"ry":3,"a":0.30,"dy":0.0},
+	"quartzito":{"rx":11,"ry":3,"a":0.30,"dy":0.0},
+	"roselha":{"rx":8,"ry":2,"a":0.25,"dy":0.0},
+	"urze":{"rx":13,"ry":3,"a":0.25,"dy":0.0},
+	"apiario":{"rx":40.0,"ry":4.0,"a":0.24,"dy":0.0},
+	"caixa_mel":{"rx":15.0,"ry":3.0,"a":0.29,"dy":0.0},
+	"cume":{"rx":26.0,"ry":3.0,"a":0.26,"dy":0.0},
 	"moinho":{"rx":46.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"trancado":{"rx":60.0,"ry":4.5,"a":0.17,"dy":0.0},
 	"secagem":{"rx":59.0,"ry":4.0,"a":0.18,"dy":0.0},
@@ -457,6 +472,7 @@ func iniciar(s: Object) -> void:
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
+	if sim.lay.mundo.destinos.has("apiario"): serra_view.montar(self)
 	if sim.lay.mundo.destinos.has("mangue"): mangue_view.montar(self)
 	mares_view.montar(mundo,terreno,objetos_nodes)
 	if objetos_nodes.has("casa_teo") and objetos_nodes.has("oficina"):
@@ -1285,6 +1301,7 @@ func atualizar(dt: float) -> void:
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
 	fornada.atualizar(sim,dt)
+	serra_view.atualizar(sim,dt)
 	gesto_horta.atualizar(sim,dt)
 	if sim.loc=="casa":
 		janela.atualizar(sim,dt)
@@ -1567,7 +1584,8 @@ func _no_sala(loc: String) -> Node2D:
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var exclusiva:=sdm.has("alas") or loc in ["oficina","mercearia"]
 	var tx: Texture2D
-	if exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
+	if loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
+	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)
 	if sdm.has("modular"):
 		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
@@ -1582,6 +1600,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
 		if exclusiva: fornada.iluminar(loc,sp)
+		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
 		if loc=="tinturaria": tintura.montar(no,mundo)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
