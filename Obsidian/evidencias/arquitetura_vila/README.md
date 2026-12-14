@@ -1,10 +1,10 @@
 # Vila · arquitetura no jogo
 
-[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre e72ecb19. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
+[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre 893a40c2. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
 
 ## Vistas comparáveis
 
-Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois em 77be52c6. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
+Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois nesta revisão. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
 
 Imóvel | Antes com HUD | Planta atual | Depois com HUD | 2×
 ---|---|---|---|---
@@ -15,7 +15,7 @@ Galpão de Teo | ![Antes](../../padaria_moinho/teo/galpao_1x.png) | ![Galpão](d
 Padaria | ![Antes](../../padaria_moinho/sala_1x.png) | ![Padaria](depois/padaria_paredes.png) | ![Depois](depois/sala_1x.png) | [Depois](depois/sala_2x.png)
 Moinho | ![Antes](../../padaria_moinho/moega_1x.png) | ![Moinho](depois/moinho_paredes.png) | ![Depois](depois/moega_1x.png) | [Depois](depois/moega_2x.png)
 
-As três últimas linhas usam o antes do dossiê da fornada. O galpão manteve seus dois vãos e a bancada de remendos. A ligação com a casa foi testada nos dois sentidos. Padaria em cotovelo e moinho com corredor entre depósitos já tinham plantas distintas. Suas cascas foram renderizadas novamente após a revisão de guarnições e soleiras em 912aa6d8. Substituí recortes com restrição na composição da fornada. Casa da fazenda, estufa, celeiro, tinturaria do Cabo, trançado e secagem da Enseada ficam fora da vila. Passaram pela verificação de plantas e conservaram suas formas.
+As três últimas linhas usam o antes do dossiê da fornada. O galpão manteve seus dois vãos e a bancada de remendos. A ligação com a casa foi testada nos dois sentidos. Padaria em cotovelo e moinho com corredor entre depósitos já tinham plantas distintas. Suas cascas foram renderizadas novamente com as molduras e a luz de 893a40c2, preservando as substituições da frente paralela. Casa da fazenda, estufa, celeiro, tinturaria do Cabo, trançado e secagem da Enseada ficam fora da vila. Passaram pela verificação de plantas e conservaram suas formas.
 
 ## Conferência visual com as dez referências
 
@@ -32,7 +32,7 @@ Referência | Princípio | Evidência e diferença observada
 09 | Luz, folhagem e nicho | Pervinca na cozinha de Bento e mudas na galeria de Lúcia. Falta a riqueza de luz e folhagem das referências.
 10 | Gradiente entre uso público e familiar | O público sai do salão para a galeria. O outro caminho leva do estoque à copa reservada.
 
-O piso usa células de 16 px e recortes na resolução nativa. Comparei o topo visível das mesas, os pés contra o piso, as molduras escuras das janelas, a separação de cores entre madeira quente, pedra fria e tábuas marítimas, a luz e as sombras. A segunda passagem removeu listras pretas na pedra, separou os fogões e trocou a repetição da bancada de remendos por um varal. As capturas mostram menos sombra de contato e luz de janela que as referências. A carta temporária cruza a mesa. A ala familiar de Lúcia é visível, com entrada vedada ao visitante. Não há aceite estético.
+O piso usa células de 16 px e recortes na resolução nativa. Comparei o topo visível das mesas, os pés contra o piso, as molduras escuras das janelas, a separação de cores entre madeira quente, pedra fria e tábuas marítimas, a luz e as sombras. A segunda passagem removeu listras pretas na pedra, separou os fogões e trocou a repetição da bancada de remendos por um varal. As capturas mostram menos sombra de contato e luz de janela que as referências. A carta cruzava a mesa e persistia no galpão. Agora usa a faixa superior e fecha ao atravessar a porta. A ala familiar de Lúcia é visível, com entrada vedada ao visitante. Não há aceite estético.
 
 ## Procedência
 
@@ -73,4 +73,4 @@ Separadamente, a fornada feminina usou três pés de milho preparados na lavoura
 
 A numeração 01–10 acima é a dos anexos da missão. Em separado, usei as descrições do [catálogo de 83](../../MM40B_83_REFERENCIAS.md) e a [régua da ilha](../../REGUA_VISUAL_83.md). Não houve nova leitura do ZIP. Comparei a articulação da cozinha de Bento (02 e 35), a galeria e o agrupamento de mercadorias (08, 29 e 33), o canto da janela e a mesa de Teo (11 e 41), a altura da bancada diante do corpo (26) e a leitura das passagens à noite (12, 15 e 74). Ainda falta reforçar a incidência de luz junto aos caixilhos e a distinção entre usos na galeria.
 
-O avanço paralelo 912aa6d8 foi mantido nas soleiras e nos testes de migração. O avanço e72ecb19 entra com a auditoria de pedidos liquidados, a prova de pixels e os contratos de câmera, atualizados para alcova na revisão 4. Os arquivos exportáveis são idênticos aos da [execução e8745c70](https://github.com/yphelipe/Ilha-Viva/actions/runs/49374002565). A única alteração posterior dentro de godot está em scripts/tests, excluído pelo preset ARM64.
+O avanço paralelo 912aa6d8 foi mantido nas soleiras e nos testes de migração. O avanço e72ecb19 entra com a auditoria de pedidos liquidados, a prova de pixels e os contratos de câmera, atualizados para alcova na revisão 4. A revisão 893a40c2 fornece a iluminação das superfícies, os encaixes e a oclusão da moega. A travessia atrás dela percorreu 9–10–11 e 11–10–9. [Ver captura](depois/atras_moega_1x.png). A iluminação por shader herdada ainda exige análise de procedência como efeito.

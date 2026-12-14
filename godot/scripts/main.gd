@@ -299,6 +299,8 @@ func _process(dt: float) -> void:
 		trajeto.pontos.clear()
 		_novo_dia()
 	if sim.loc != _loc_vista:
+		if _loc_vista in trajeto.ALAS:
+			hud.fechar_leitura()
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
@@ -985,7 +987,11 @@ func _eventos_do_log() -> void:
 			hud.aviso("Objetivo cumprido: %s" % Progresso.titulo_missao(sim,m), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e.begins_with("aviso:"):
-			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
+			# Cartas e descrições longas usam a área que já evita o corpo e o relógio.
+			if sim.loc in trajeto.ALAS and e.substr(6).length() > 32:
+				hud.ler_placa(e.substr(6))
+			else:
+				hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
 			hud.recado("Um pintinho nasceu!")
 		elif e == "pinto_cresceu":
