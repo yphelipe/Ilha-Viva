@@ -836,3 +836,10 @@ A oeste do Cabo, das 6 às 22h, a estufa de Kanto recebe uma flor no canteiro es
 ### Tinturaria do Cabo · revisão jogável sobre a13931d
 
 Pela trilha do Cabo, entre pela porta em arco de 6h até antes das 22h. A ala de secagem se abre à direita da vitrine. A mão lê a receita no varal e conversa com Kanto, que percorre a bancada sem bloquear a saída. O lote pertence à oficina. Uma flor semeada rende pétalas na manhã seguinte, passa pela cuba e pelo tear e vira uma faixa. Troque na vitrine por duas sementes de nabo. No dia seguinte pode iniciar outro lote. A sala tem 19 × 10 células e preserva as coordenadas do salão anterior. Ver [provas da integração](TINTURARIA_CABO.md).
+
+
+## Broa da Praça e circulação por ofício
+
+O mapa tem 40 destinos de viagem. O Moinho do Ribeirão fica a nordeste da feira junto ao curso de água. A Padaria da Praça fica ao sul da feira, com acesso pelo leste. Quem tem milho pode processar o próprio lote sem abrir uma carreira nova. A moega desconta três espigas e, após 30 minutos do relógio da fazenda, a ala de ensaque libera dois fubás. O forno desconta dois fubás, assa por uma hora e guarda uma broa até a retirada. A venda pelo lado oeste da banca usa o preço corrente. A operação exige a mão e confere o contexto novamente. O prazo viaja no save e a saída só libera o posto quando o estoque aceita o lote inteiro.
+
+A forma da sala deve explicar a atividade mesmo com o mobiliário oculto. Um corredor com dois varais serve à secagem. A aula de Bako reserva o espaço amplo aos aprendizes e leva a um nicho pelo estreitamento. As cartas de Teo ficam na frente da alcova, as redes ocupam uma baia fora do eixo de conserto. A padaria separa o público do calor em uma planta em L. O moinho liga descarga, circulação ao redor da moega e ensaque em linha. Vão, piso, parede, solidez, soleira e retorno derivam da mesma planta. Guias e acesso aos NPCs continuam válidos. [Pranchas e escopo de teste](PADARIA_MOINHO.md).

@@ -439,3 +439,8 @@ Na borda leste o texto preso ao avatar ultrapassou o relógio. A faixa de placa 
 ## Enseada das Fibras · apoio e leitura da caminhada
 
 O primeiro ciclo de Bako passou na caixa alfa, mas o volume de ráfia parecia substituir o pé. O perfil oeste com os braços dobrados separou os objetos das botas. Quatro quadros excederam a régua por um pixel e foram excluídos. O teste agora mede a linha de apoio no sprite exibido, com as duas orientações e sem alterar a escala. A comparação dos dois percursos e dos descartes está em [Enseada das Fibras](ENSEADA_FIBRAS.md).
+
+
+## Broa da Praça · distinguir a planta antes do mobiliário
+
+Na revisão de 88f246aa, a repetição residia na profundidade única e nas bordas retangulares, mesmo onde a função e o material já mudavam. A sugestão de Yan sobre alas, recuos e conexões estreitas levou à construção de seis malhas por setores. Um vão de uma célula exige prova pelo pé nos dois sentidos. A mudança também exige testar onde o personagem já podia ter sido salvo. O ensaio em `tools/alas_broa.gd` cobre os pisos antigos, guias de movimento e a máscara do chão. [Resultados e comparações](PADARIA_MOINHO.md).

@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Broa da Praça · seis plantas em revisão
+
+Branch `novo-rpg/padaria-moinho` sobre 88f246aa. Recuperação em fabd046a, cadeia do milho e migração em 58afd5a3, mapa e prova da malha em aced08d4. Não houve merge nem débito. [Percurso, comparações, silhuetas e limites](PADARIA_MOINHO.md). O parecer sobre repetição arquitetônica motivou a revisão das quatro salas antigas. A nova composição aguarda inspeção.
+
 ## Caminho dos Pescadores · integração experimental
 
 Base da Enseada 20dc0db. Rota e dois ambientes em 6d58796c. Reparo, Diário, retorno, pagamento e provas automatizadas em 8de43ab4, branch novo-rpg/caminho-dos-pescadores, sem merge. De manhã fale com Teo perto do barco e escolha **Rede do barco**. Consulte a mesa de casa, recupere a rede na enseada a leste, separe a corda e trabalhe na bancada atrás da porta ao lado do fogão. O pescador paga 45 moedas uma vez.
