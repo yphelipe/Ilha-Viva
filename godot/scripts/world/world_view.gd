@@ -396,6 +396,8 @@ func iniciar(s: Object) -> void:
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
 		no.add_child(sp)
+		if o.id in ["padaria","moinho","mercearia","casa_teo","oficina","trancado","secagem"]:
+			preload("res://scripts/world/oficios_art.gd").new().entrada_externa(no,o)
 		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no

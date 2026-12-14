@@ -1,5 +1,10 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 14/12 · Continuidade visual dos oito ambientes
+
+[Revisão dos encaixes e soleiras](ACABAMENTO_OFICIOS.md). A partir de 3a600b04, manter a transmissão no plano posterior, cesto assentado no aparador, linho fosco, piso de baixa repetição, plaina e os perfis das portas na escala nativa. Preservar a largura física em todas as transições e nunca usar o móvel como novo obstáculo sem revisar a circulação. Quatro débitos adicionais, saldo de 610,6. A seleção no jogo passa de 72 a 75 originais dos ofícios.
+
+
 ## 14/12 · Acabamento da Padaria da Praça e oito ofícios
 
 [Capturas e comparação com as referências](OITO_OFICIOS.md) · [Pedidos, débitos e seleção](RECIBOS_OFICIOS.md)

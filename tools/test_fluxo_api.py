@@ -110,6 +110,11 @@ def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
         if (REAL / rel).exists():
             (T / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REAL / rel, T / rel)
     led = json.loads(json.dumps(LEDGER_REAL)); led["entries"] = []
+    # A API simulada começa em 1000, sem transações. Reconstituir o regime
+    # do lote B, inclusive as cotas e calibrações que este ensaio deve barrar.
+    # O saldo integral tem sua própria matriz de sucesso e falhas na mesma CI.
+    led.pop("politica_creditos", None)
+    led.update(balance_verified=1000.0, reserve=300.0)
     led["lots"]["B"].update({"authorized": True, "aceite_yan": True, "cap": 25.0,
                              "categories": {"teo": 12.0, "personagem": 12.0, "galinheiro": 5.0},
                              "calibracoes": {"bitforge": {"autorizada": True, "categoria": "galinheiro", "reserva_maxima": 5.0}}})

@@ -1134,17 +1134,6 @@
    ],
    "exemplo": "padaria · reserva no recorte alfa nativo. Protagonista de 28 px."
   },
-  "oficio_padaria_papeleira": {
-   "h": [
-    39,
-    39
-   ],
-   "w": [
-    30,
-    30
-   ],
-   "exemplo": "padaria · papeleira no recorte alfa nativo. Protagonista de 28 px."
-  },
   "oficio_padaria_brasa": {
    "h": [
     19,
@@ -1892,6 +1881,50 @@
     19
    ],
    "exemplo": "oficina · aparas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_aparador": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    40,
+    40
+   ],
+   "exemplo": "padaria · aparador no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_arvore": {
+   "h": [
+    13,
+    13
+   ],
+   "w": [
+    88,
+    88
+   ],
+   "exemplo": "moinho · arvore no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_ardosia": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "oficina · ardosia no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_plaina": {
+   "h": [
+    20,
+    20
+   ],
+   "w": [
+    35,
+    35
+   ],
+   "exemplo": "oficina · plaina no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2225,7 +2258,6 @@
   "sprites/oficio_padaria_janela": "oficio_padaria_janela",
   "sprites/oficio_padaria_preparo": "oficio_padaria_preparo",
   "sprites/oficio_padaria_reserva": "oficio_padaria_reserva",
-  "sprites/oficio_padaria_papeleira": "oficio_padaria_papeleira",
   "sprites/oficio_padaria_brasa": "oficio_padaria_brasa",
   "sprites/oficio_padaria_broa": "oficio_padaria_broa",
   "sprites/oficio_padaria_batente": "oficio_padaria_batente",
@@ -2293,7 +2325,11 @@
   "sprites/oficio_oficina_orcamentos": "oficio_oficina_orcamentos",
   "sprites/oficio_oficina_oleo": "oficio_oficina_oleo",
   "sprites/oficio_oficina_painel": "oficio_oficina_painel",
-  "sprites/oficio_oficina_aparas": "oficio_oficina_aparas"
+  "sprites/oficio_oficina_aparas": "oficio_oficina_aparas",
+  "sprites/oficio_padaria_aparador": "oficio_padaria_aparador",
+  "sprites/oficio_moinho_arvore": "oficio_moinho_arvore",
+  "sprites/oficio_oficina_ardosia": "oficio_oficina_ardosia",
+  "sprites/oficio_oficina_plaina": "oficio_oficina_plaina"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -42,7 +42,15 @@ class FilaTest(unittest.TestCase):
         self.fila["items"].reverse()
         self.assertTrue(self.erros(self.placa))
 
+    def test_saldo_integral(self):
+        self.ledger["balance_verified"] = 306
+        self.assertFalse(self.erros(self.placa))
+        self.ledger["balance_verified"] = 0
+        self.assertTrue(self.erros(self.placa))
+
     def test_reserva(self):
+        self.ledger.pop("politica_creditos", None)
+        self.ledger["reserve"] = 300
         self.ledger["balance_verified"] = 306
         self.assertTrue(self.erros(self.placa))
 

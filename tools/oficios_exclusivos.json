@@ -199,6 +199,14 @@
     "piso de grés fosco com fiadas desencontradas e esmalte levemente gasto. Arenito plano perdeu textura",
     "Seamless game floor tile. Muted almond clay flagstones with short subtle scuffs, weathered sandstone grains. Broad rectangular pale warm grey biscuits laid in staggered half running bond. Fully flat walkable low contrast surface. Tiny pores, a few chips and a few ivory grain flecks. Minimal narrow muted tan hairline joints. Diffuse top down light. Uniform edge to edge texture.",
     831223
+   ],
+   [
+    "aparador",
+    48,
+    32,
+    "tampo de apoio do cesto com aba saliente e espigas verticais de apoio",
+    "A small sturdy bakery sideboard with a very wide level thick solid dark walnut top board. Top is completely empty, long warm polished horizontal edge. Narrow indigo cabinet below. Two chunky short straight side supports. Dark inset drawer with brass knob, two level feet. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831224
    ]
   ],
   "guias": {
@@ -1412,6 +1420,53 @@
       63
      ]
     ]
+   ],
+   "aparador": [
+    [
+     "#6e3821",
+     [
+      2,
+      4,
+      45,
+      10
+     ]
+    ],
+    [
+     "#c58b59",
+     [
+      3,
+      4,
+      44,
+      6
+     ]
+    ],
+    [
+     "#412a25",
+     [
+      6,
+      10,
+      41,
+      29
+     ]
+    ],
+    [
+     "#414a65",
+     [
+      10,
+      12,
+      37,
+      28
+     ]
+    ],
+    [
+     "#987341",
+     [
+      21,
+      16,
+      25,
+      18
+     ]
+    ]
    ]
   },
   "forca": {
@@ -1421,7 +1476,8 @@
    "linho": 43,
    "cestos": 45,
    "lambril": 108,
-   "gres": 102
+   "gres": 102,
+   "aparador": 79
   }
  },
  {
@@ -1561,6 +1617,14 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, dark chestnut beams with square steel studs and iron foot plate. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831315
+   ],
+   [
+    "arvore",
+    88,
+    22,
+    "eixo alto entre o pinhão e o rotor da moega, com mancais nas extremidades",
+    "One long slender perfectly horizontal mill line shaft, straight dark forged steel cylindrical axle with a thin blue reflective top highlight running from one side to the other. Two short thick brass collars close to the ends and a dark rim. Elongated and straight, wall hardware for a small historic watermill. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831316
    ]
   ],
   "forca": {
@@ -1577,7 +1641,8 @@
    "medida": 47,
    "bica": 54,
    "engrenagem": 100,
-   "esteio": 68
+   "esteio": 68,
+   "arvore": 104
   },
   "guias": {
    "moega": [
@@ -2265,6 +2330,71 @@
       53,
       14,
       60
+     ]
+    ]
+   ],
+   "arvore": [
+    [
+     "#362c32",
+     [
+      2,
+      8,
+      85,
+      14
+     ]
+    ],
+    [
+     "#525365",
+     [
+      2,
+      9,
+      85,
+      12
+     ]
+    ],
+    [
+     "#978778",
+     [
+      2,
+      9,
+      85,
+      9
+     ]
+    ],
+    [
+     "#6f4428",
+     [
+      6,
+      5,
+      14,
+      17
+     ]
+    ],
+    [
+     "#c58a48",
+     [
+      8,
+      6,
+      12,
+      14
+     ]
+    ],
+    [
+     "#67402b",
+     [
+      73,
+      5,
+      81,
+      17
+     ]
+    ],
+    [
+     "#c88c48",
+     [
+      75,
+      6,
+      79,
+      14
      ]
     ]
    ]
@@ -4077,6 +4207,22 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, oiled redwood with dovetail detailing and bronze nail heads. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831717
+   ],
+   [
+    "plaina",
+    48,
+    26,
+    "plaina e fitas de apara no tampo de Bento",
+    "Single miniature carpenters hand plane resting horizontally. Long level flat wooden sole, small angled blue steel blade and warm varnished curved handle on the right. One tightly curled short pale shaving to the left. Readable small tool on an island joiners table. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831718
+   ],
+   [
+    "ardosia",
+    112,
+    64,
+    "pedras do ateliê, faces foscas e juntas estreitas",
+    "Seamless top down texture of cut stone slabs in a joinery workshop. Large staggered smooth warm grey flagstones. Quiet clean honed stone faces. Delicate low value changes, sparse edge wear. Narrow even grey grout. Very few small pores. Diffuse light. Flat full bleed floor material.",
+    831719
    ]
   ],
   "guias": {
@@ -4781,6 +4927,226 @@
       60
      ]
     ]
+   ],
+   "plaina": [
+    [
+     "#5d3622",
+     [
+      10,
+      15,
+      41,
+      20
+     ]
+    ],
+    [
+     "#b4753f",
+     [
+      11,
+      14,
+      40,
+      17
+     ]
+    ],
+    [
+     "#415c67",
+     [
+      21,
+      8,
+      26,
+      15
+     ]
+    ],
+    [
+     "#773c27",
+     [
+      31,
+      7,
+      36,
+      15
+     ]
+    ],
+    [
+     "#f1d28b",
+     [
+      4,
+      13,
+      8,
+      18
+     ]
+    ]
+   ],
+   "ardosia": [
+    [
+     "#716671",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#988687",
+     [
+      1,
+      1,
+      27,
+      15
+     ]
+    ],
+    [
+     "#938289",
+     [
+      29,
+      1,
+      55,
+      15
+     ]
+    ],
+    [
+     "#96838a",
+     [
+      57,
+      1,
+      83,
+      15
+     ]
+    ],
+    [
+     "#9a8989",
+     [
+      85,
+      1,
+      111,
+      15
+     ]
+    ],
+    [
+     "#96838a",
+     [
+      -13,
+      17,
+      13,
+      31
+     ]
+    ],
+    [
+     "#9a8989",
+     [
+      15,
+      17,
+      41,
+      31
+     ]
+    ],
+    [
+     "#988687",
+     [
+      43,
+      17,
+      69,
+      31
+     ]
+    ],
+    [
+     "#938289",
+     [
+      71,
+      17,
+      97,
+      31
+     ]
+    ],
+    [
+     "#96838a",
+     [
+      99,
+      17,
+      125,
+      31
+     ]
+    ],
+    [
+     "#96838a",
+     [
+      1,
+      33,
+      27,
+      47
+     ]
+    ],
+    [
+     "#9a8989",
+     [
+      29,
+      33,
+      55,
+      47
+     ]
+    ],
+    [
+     "#988687",
+     [
+      57,
+      33,
+      83,
+      47
+     ]
+    ],
+    [
+     "#938289",
+     [
+      85,
+      33,
+      111,
+      47
+     ]
+    ],
+    [
+     "#988687",
+     [
+      -13,
+      49,
+      13,
+      63
+     ]
+    ],
+    [
+     "#938289",
+     [
+      15,
+      49,
+      41,
+      63
+     ]
+    ],
+    [
+     "#96838a",
+     [
+      43,
+      49,
+      69,
+      63
+     ]
+    ],
+    [
+     "#9a8989",
+     [
+      71,
+      49,
+      97,
+      63
+     ]
+    ],
+    [
+     "#988687",
+     [
+      99,
+      49,
+      125,
+      63
+     ]
+    ]
    ]
   },
   "forca": {
@@ -4801,7 +5167,9 @@
    "mesa_casa": 58,
    "botija": 41,
    "samambaia": 42,
-   "esteio": 68
+   "esteio": 68,
+   "plaina": 57,
+   "ardosia": 127
   },
   "lotes": {
    "escrivaninha": "H1",

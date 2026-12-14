@@ -24724,7 +24724,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24743,7 +24743,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24762,26 +24762,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
-   },
-   "selecao_oficios": "Jogo"
-  },
-  "sprites/oficio_padaria_papeleira": {
-   "file": "godot/art/sprites/oficio_padaria_papeleira.png",
-   "w": 30,
-   "h": 39,
-   "sha256": "4770c432e28bd93a70a940c5a355d5b902e28d07b533b24f262808a29dfcfea8",
-   "pixellab_job": "H2_oficio_padaria_papeleira:sync",
-   "ledger_id": "H2_oficio_padaria_papeleira",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, hor",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24800,7 +24781,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24819,7 +24800,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24838,7 +24819,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24857,7 +24838,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24876,7 +24857,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24895,7 +24876,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24914,7 +24895,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24933,7 +24914,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24952,7 +24933,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24971,7 +24952,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -24990,7 +24971,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -25009,7 +24990,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
    },
    "selecao_oficios": "Jogo"
@@ -25028,7 +25009,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25047,7 +25028,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25066,7 +25047,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25085,7 +25066,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25104,7 +25085,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25123,7 +25104,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25142,7 +25123,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25161,7 +25142,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25180,7 +25161,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
    },
    "selecao_oficios": "Jogo"
@@ -25199,7 +25180,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25218,7 +25199,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25237,7 +25218,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25256,7 +25237,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25275,7 +25256,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25294,7 +25275,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25313,7 +25294,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25332,7 +25313,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
    },
    "selecao_oficios": "Jogo"
@@ -25351,7 +25332,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25370,7 +25351,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25389,7 +25370,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25408,7 +25389,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25427,7 +25408,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25446,7 +25427,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25465,7 +25446,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
    },
    "selecao_oficios": "Jogo"
@@ -25484,7 +25465,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25503,7 +25484,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25522,7 +25503,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25541,7 +25522,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25560,7 +25541,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25579,7 +25560,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25598,7 +25579,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
    },
    "selecao_oficios": "Jogo"
@@ -25617,7 +25598,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25636,7 +25617,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25655,7 +25636,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25674,7 +25655,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25693,7 +25674,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25712,7 +25693,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25731,7 +25712,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25750,7 +25731,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
    },
    "selecao_oficios": "Jogo"
@@ -25769,7 +25750,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25788,7 +25769,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25807,7 +25788,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25826,7 +25807,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25845,7 +25826,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25864,7 +25845,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25883,7 +25864,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
@@ -25902,7 +25883,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -25921,7 +25902,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -25940,7 +25921,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -25959,7 +25940,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -25978,7 +25959,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -25997,7 +25978,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -26016,7 +25997,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -26035,7 +26016,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -26054,7 +26035,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -26073,7 +26054,7 @@
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
    },
    "selecao_oficios": "Jogo"
@@ -26103,6 +26084,95 @@
    "status": "candidato",
    "note": "Full bleed flat straight back wall texture from a tropical island bread shop. Pale limewashed apricot plaster above a de",
    "selecao_oficios": "Fora"
+  },
+  "sprites/oficio_padaria_aparador": {
+   "file": "godot/art/sprites/oficio_padaria_aparador.png",
+   "w": 40,
+   "h": 27,
+   "sha256": "6e56c68719bbc2960d8cb5fdce0b7b747fe35a91dd9243196670f9c6da2a95d0",
+   "pixellab_job": "H2_oficio_padaria_aparador:sync",
+   "ledger_id": "H2_oficio_padaria_aparador",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A small sturdy bakery sideboard with a very wide level thick solid dark walnut top board. Top is completely empty, long ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_arvore": {
+   "file": "godot/art/sprites/oficio_moinho_arvore.png",
+   "w": 88,
+   "h": 13,
+   "sha256": "34fca4669e05592466a96a659aedab395a42ff1f8e6750f39244652361302dc6",
+   "pixellab_job": "H2_oficio_moinho_arvore:sync",
+   "ledger_id": "H2_oficio_moinho_arvore",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One long slender perfectly horizontal mill line shaft, straight dark forged steel cylindrical axle with a thin blue refl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_ardosia": {
+   "file": "godot/art/sprites/oficio_oficina_ardosia.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "0e7cc47c11f392c315c14f8a972c261838ca30577ee5e108fb237fa088f80c31",
+   "pixellab_job": "H4_oficio_oficina_ardosia:sync",
+   "ledger_id": "H4_oficio_oficina_ardosia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless top down texture of cut stone slabs in a joinery workshop. Large staggered smooth warm grey flagstones. Quiet c",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_plaina": {
+   "file": "godot/art/sprites/oficio_oficina_plaina.png",
+   "w": 35,
+   "h": 20,
+   "sha256": "4e1508711164b4687fd50938cd2a20e6a932c88b72380b32fefc9fd861bd8ca9",
+   "pixellab_job": "H4_oficio_oficina_plaina:sync",
+   "ledger_id": "H4_oficio_oficina_plaina",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single miniature carpenters hand plane resting horizontally. Long level flat wooden sole, small angled blue steel blade ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_padaria_papeleira": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_papeleira.png",
+   "w": 30,
+   "h": 39,
+   "sha256": "4770c432e28bd93a70a940c5a355d5b902e28d07b533b24f262808a29dfcfea8",
+   "pixellab_job": "H2_oficio_padaria_papeleira:sync",
+   "ledger_id": "H2_oficio_padaria_papeleira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, hor",
+   "selecao_oficios": "Substituído pelo aparador"
   }
  },
  "verificacao_mm27": {

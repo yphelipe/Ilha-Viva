@@ -39,6 +39,11 @@ func pavimentar(a:Image,i:Image,area:Rect2i,origem:=Vector2i.ZERO,tamanho:=Vecto
 
 func por(a:Image,peca:String,x:int,y:int):
 	var im:=carregar(peca)
+	# Um pano fosco recebe menos luz especular que a tigela à janela.
+	# Preservar o alfa e as dobras, sem alterar a textura importada.
+	if peca=="linho":
+		im=im.duplicate() as Image
+		im.adjust_bcs(0.81,1.06,1.0)
 	var p:=Vector2i(x-im.get_width()/2,y-im.get_height())
 	assert(Rect2i(Vector2i.ZERO,a.get_size()).encloses(Rect2i(p,im.get_size())))
 	# A sombra só atenua a luz nos texels do piso sob a base opaca da peça.
@@ -47,11 +52,48 @@ func por(a:Image,peca:String,x:int,y:int):
 			var ponto:=im.get_height()-1
 			while ponto>=0 and im.get_pixel(u,ponto).a==0: ponto-=1
 			if ponto<im.get_height()-6: continue
-			for v in range(1,4):
+			for v in range(1,5):
 				var q:=p+Vector2i(u+1,ponto+v)
+				if q.x>=a.get_width() or q.y>=a.get_height(): continue
 				var cor:=a.get_pixelv(q)
-				if cor.a>0: a.set_pixelv(q,cor.darkened([0.0,0.34,0.19,0.08][v]))
+				if cor.a>0:
+					var k:float=[0.0,0.48,0.28,0.13,0.05][v]
+					a.set_pixelv(q,cor*Color(1-k,1-k,1-k*0.8))
 	a.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),p)
+
+# O mesmo veio de madeira reaparece junto à soleira do lado de fora.
+# As ombreiras ficam em ambos os lados da largura física, nunca na passagem.
+func degrau(perfil:Image,w:int)->Image:
+	var madeira:=perfil.duplicate() as Image
+	madeira.rotate_90(CLOCKWISE)
+	var h:=mini(7,madeira.get_height()-2)
+	var bloco:=Image.create(w,h,false,Image.FORMAT_RGBA8)
+	pavimentar(bloco,madeira,Rect2i(0,0,w,h),Vector2i(5,1),Vector2i(madeira.get_width()-10,h))
+	return bloco
+
+func saida(a:Image,sd:Dictionary,piso:Image,perfil:Image):
+	var x:int=sd.saida[0][0]*16
+	var y:int=sd.saida[0][1]*16
+	var largura:int=16*sd.saida.size()
+	pavimentar(a,piso,Rect2i(x,y,largura,16))
+	var soleira:=degrau(perfil,largura)
+	a.blend_rect(soleira,Rect2i(Vector2i.ZERO,soleira.get_size()),Vector2i(x,y+9))
+	for lado in [x-6,x+largura]:
+		pavimentar(a,perfil,Rect2i(lado,y,6,16),Vector2i(2,perfil.get_height()-17),Vector2i(6,16))
+
+func entrada_externa(no:Node2D,obj:Dictionary):
+	ambiente="teo" if obj.id=="casa_teo" else obj.id
+	var porta:Array=[]
+	for gatilho in obj.gatilhos:
+		if gatilho.tipo=="sala:"+ambiente: porta.append(gatilho.dx)
+	assert(not porta.is_empty())
+	var perfil:=carregar("batente" if ambiente=="padaria" else "esteio")
+	var t:=Sprite2D.new()
+	t.name="Soleira"
+	t.centered=false
+	t.texture=ImageTexture.create_from_image(degrau(perfil,16*porta.size()))
+	t.position=Vector2((obj.x+porta.min())*16,-1)
+	no.add_child(t)
 
 func padaria(sd:Dictionary,sem_moveis:bool)->Image:
 	var a:=Image.create(sd.w*16,sd.h*16,false,Image.FORMAT_RGBA8)
@@ -115,7 +157,7 @@ func padaria(sd:Dictionary,sem_moveis:bool)->Image:
 			pavimentar(a,viga,Rect2i(cx-23,y,46,5),Vector2i(8,2),Vector2i(46,5))
 	for porta in sd.estrutura.portas_internas:
 		for xy in porta.cells: pavimentar(a,p,Rect2i(xy[0]*16,xy[1]*16,16,16))
-	for xy in sd.saida: pavimentar(a,p,Rect2i(xy[0]*16,xy[1]*16,16,16))
+	saida(a,sd,p,poste)
 	por(a,"janela",54,61)
 	por(a,"janela",198,61)
 	if sem_moveis: return a
@@ -128,8 +170,9 @@ func padaria(sd:Dictionary,sem_moveis:bool)->Image:
 	a.blit_rect(forno,Rect2i(18,41,23,6),Vector2i(133,76))
 	por(a,"preparo",200,80)
 	por(a,"linho",198,81)
-	por(a,"papeleira",160,174)
-	por(a,"cestos",160,163)
+	# O fundo do cesto penetra três pixels no tampo e sombreia a aba.
+	por(a,"aparador",162,178)
+	por(a,"cestos",162,155)
 	por(a,"expositor",184,192)
 	return a
 
@@ -156,9 +199,14 @@ func montar(identificador:String,sd:Dictionary,sem_moveis:=false)->Image:
 	var extensa:bool=alas.has("redes") or alas.has("familia") or alas.has("quarto")
 	var a:=Image.create(sd.w*16,sd.h*16,false,Image.FORMAT_RGBA8)
 	var piso:=carregar({"remendos":"conves","mercearia":"piso_ceramico"}.get(ambiente,"piso"))
+	if ambiente=="oficina":
+		var ardosia:=carregar("ardosia")
+		assert(ardosia.get_size()==piso.get_size())
+		piso=piso.duplicate() as Image
+		for y in piso.get_height():
+			for x in piso.get_width():
+				piso.set_pixel(x,y,ardosia.get_pixel(x,y).lerp(piso.get_pixel(x,y),0.21))
 	var parede:=carregar("parede")
-	var lateral:=parede.duplicate() as Image
-	lateral.rotate_90(CLOCKWISE)
 	var perfil:=carregar("esteio")
 	var eixo:int=(perfil.get_width()-7)/2
 	var travessa:=perfil.duplicate() as Image
@@ -195,9 +243,7 @@ func montar(identificador:String,sd:Dictionary,sem_moveis:=false)->Image:
 		for xy in porta.cells:
 			var t:=Vector2i(xy[0]*16,xy[1]*16)
 			pavimentar(a,piso,Rect2i(t,Vector2i(16,16)),Vector2i(t.x%64,0),Vector2i(16,16))
-	for xy in sd.saida:
-		pavimentar(a,piso,Rect2i(xy[0]*16,xy[1]*16,16,16))
-		pavimentar(a,parede,Rect2i(xy[0]*16,xy[1]*16+12,16,4),Vector2i(0,parede.get_height()-4),Vector2i(16,4))
+	saida(a,sd,piso,perfil)
 	if sem_moveis: return a
 	for janela in ABERTURAS[ambiente]:
 		if compacta and janela[0]>a.get_width(): continue
@@ -215,16 +261,30 @@ func montar(identificador:String,sd:Dictionary,sem_moveis:=false)->Image:
 	if ambiente=="secagem": secador(a)
 	if ambiente=="teo":
 		# Vão de acesso ao galpão em (1,3), com batentes da sala de cartas.
-		pavimentar(a,lateral,Rect2i(16,10,16,38),Vector2i(0,8),Vector2i(6,16))
+		# Recortar o vão até a soleira real. A sombra interna vem do fundo da sala.
+		a.fill_rect(Rect2i(16,11,16,35),Color.TRANSPARENT)
+		var vao:=carregar("esteio")
+		for lado in [10,32]:
+			pavimentar(a,vao,Rect2i(lado,10,6,38),Vector2i(2,8),Vector2i(6,32))
+		var patamar:=degrau(vao,16)
+		a.blend_rect(patamar,Rect2i(0,0,16,7),Vector2i(16,46))
 		pavimentar(a,parede,Rect2i(13,7,22,4),Vector2i(0,44),Vector2i(22,4))
 	if ambiente=="moinho":
 		# Suportes na parede do eixo e sombra sob os pés da máquina.
 		for x in [222,244]:
 			pavimentar(a,perfil,Rect2i(x,18,6,46),Vector2i(eixo,9),Vector2i(6,l))
+		# Eixo superior fixo na parede. O prisma vertical desce até a moega.
+		# Fica no plano do fundo, atrás do avatar, sem mudar o recorte do corpo.
+		var eixo_alto:=carregar("arvore")
+		a.blend_rect(eixo_alto,Rect2i(6,0,76,13),Vector2i(164,32))
+		var acoplamento:=eixo_alto.get_region(Rect2i(14,2,25,9))
+		acoplamento.rotate_90(CLOCKWISE)
+		a.blend_rect(acoplamento,Rect2i(0,0,9,25),Vector2i(166,40))
+		a.blend_rect(eixo_alto,Rect2i(5,0,12,13),Vector2i(164,32))
 		for x in [150,184]:
 			for u in 11:
 				for v in 3:
-					a.set_pixel(x+u,109+v,a.get_pixel(x+u,109+v).darkened(0.32-0.09*v))
+					a.set_pixel(x+u,109+v,a.get_pixel(x+u,109+v).darkened(0.47-0.14*v))
 	if ambiente=="mercearia" and not extensa:
 		por(a,"conservas",224,173)
 	for obj in PECAS[ambiente]:
@@ -237,6 +297,8 @@ func montar(identificador:String,sd:Dictionary,sem_moveis:=false)->Image:
 			if obj[0]=="orcamentos": x=201
 			if obj[0]=="oleo": x=214
 		por(a,obj[0],x,obj[2])
+	if ambiente=="oficina":
+		por(a,"plaina",129,87)
 	return a
 
 func maquina()->ImageTexture:
