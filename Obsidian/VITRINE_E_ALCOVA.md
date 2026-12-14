@@ -86,3 +86,7 @@ O [teste de inicialização](https://github.com/yphelipe/Ilha-Viva/actions/runs/
 | Estimativa de ganho elegível desde MM48, bytes | 361.311 | 364.828 | +3.517 |
 
 Comparação fixa MM48 de 40.660.407 para 41.267.728 bytes (+0,607321 MB). Expansão parcial. Faltam pelo menos 19.635.172 bytes elegíveis até o marco líquido de 20 milhões. Não houve alteração de música ou compressão. A auditoria verifica presença e identidade das texturas no pacote. As comparações em cena verificam uso e visibilidade.
+
+## CI concluída
+
+A [execução 49405786750](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405786750) passou em fd739dec. Testes, percurso MM49 e exportação Android concluídos. O ensaio de Lúcia e Teo passou com os dois perfis. A jogada renderizada registrou `QA_FIM falhas=0`, 73 quadros andando na chegada de Teo e deslocamento máximo de 1,85 px por quadro. Os critérios anteriores permanecem em vigor. O teste de desempenho e vazamento de nós também passou. Os commits de evidência posteriores não modificam o jogo exportado.

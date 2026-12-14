@@ -2,7 +2,7 @@
 
 ## 14/12 · Rua da feira e alcova
 
-[Revisão da fachada e do quarto](VITRINE_E_ALCOVA.md). Sete integrações e um descarte sobre f10ec2ed. Saldo 596,6. Manter a soleira, as duas funções dos postes e o acesso à alcova.
+[Revisão da fachada e do quarto](VITRINE_E_ALCOVA.md). Sete integrações e um descarte sobre f10ec2ed. Saldo 596,6. [CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405786750) e [Android offline](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359) aprovados em fd739dec. Manter a soleira, as duas funções dos postes e o acesso à alcova.
 
 ## 14/12 · Adendo de Lúcia e Teo
 
