@@ -1,0 +1,20 @@
+[
+ {"id":"padaria","lote":"H2","refs":[2,26,29],"pecas":[
+ ["piso",96,64,"cozinha, salão e despensa","Entire seamless repeating material texture filling the whole rectangle edge to edge. Flat overhead bakery floor surface of small square, matte sunbaked clay tiles in muted dusty rose and honey ochre, shallow narrow darker russet joints. Straight level horizontal rows and vertical columns. Subtle worn corners, restrained contrast. No props.",618201],
+ ["ladrilho",96,64,"piso contínuo em toda a planta","Flat top view, uniform red clay square tiles. Grid of six by four full rectangular tiles, slight value variation and speckled terracotta patina. Fine cinnamon grout lines evenly spaced, no border around image. Pure surface pattern only.",618207],
+ ["parede",96,48,"parede de fundo e guarnição","Full bleed flat straight back wall texture from a tropical island bread shop. Pale limewashed apricot plaster above a deep desaturated teal painted timber wainscot. Slim carved horizontal cinnamon wood upper beam, continuous dark skirting at the bottom edge. No openings. Repeat horizontally edge to edge.",618202],
+ ["janela",40,40,"luz da despensa e do preparo","Small bakery casement in a dark teal frame. Bright cream and pale blue panes in four equal squares, slender amber sill beneath them. Tiny braided wheat knot tied to the left frame, soft highlights.",618203],
+ ["forno",64,72,"forno a lenha, pé em 144,96","Broad vaulted island masonry bread oven of russet firebricks. Stubby chimney with dark cap, stepped shoulders, deep black arched firebox in lower middle with a thick pale stone hearth ledge. Warm brick voussoirs around opening. Small brass latch. Soot gathers near the opening, unlit.",618204],
+ ["vitrine",80,40,"balcão em L, apoio em 184,192","Long low bread display counter with a short left return. Restrained petrol blue tongue and groove front, amber hardwood rim, narrow glazed display case full of small round golden corn loaves with scored tops. Shallow square wicker tray at left. No lettering.",618205],
+ ["reserva",40,42,"despensa, farinha e potes na prateleira em 36,80","Short bread shop pantry unit on square feet, two open shelves in chestnut sapwood. Three fat flour jars with light blue glazed lids, an open linen sack spilling flour, bundles of dried maize on the left. Clear separation of each vessel.",618208],
+ ["papeleira",32,44,"embalagem da broa, retorno oeste em 160,176","Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, horizontal pale maple lip, two short shelves filled with round reed bread baskets. Upright posts on each edge. Square-on view.",618210],
+ ["retorno",32,34,"lado curto da vitrine em 160,176","Small square bread shop checkout stand in painted petrol blue timber with an amber oak countertop. A small polished brass till with a curved lever stands on top. Straight front square plinth flush with both side walls.",618209],
+ ["preparo",48,40,"bancada de preparo, pé em 200,80","Short stout kneading table with two level dark chestnut legs. Cream stone slab with a flour dusted rolling pin and small yellow dough ball. Low shelf below holds a blue ceramic mixing bowl.",618206]
+ ],"guias":{
+ "parede":[["#edc698",[0,0,95,47]],["#6b3b33",[0,0,95,5]],["#46646a",[0,30,95,47]],["#753a2d",[0,43,95,47]],["#ab6434",[0,28,95,30]]],
+ "papeleira":[["#543537",[2,10,29,42]],["#73633d",[4,5,27,15]],["#e4ac63",[3,11,28,15]],["#365364",[4,17,27,41]],["#785431",[4,26,27,30]]],
+ "forno":[["#572c36",[21,2,43,30]],["#ae5332",[2,25,61,68]],["#bd6339",[4,29,12,17,24,12,41,12,54,18,60,29]],["#341e2b",[15,54,15,40,23,33,41,33,49,40,49,54]],["#dfaf71",[4,54,59,59]],["#593445",[2,66,61,70]]],
+ "vitrine":[["#593635",[2,9,24,37]],["#3f5d62",[2,21,77,38]],["#c88140",[1,16,78,22]],["#915337",[3,9,74,16]],["#ebb456",[8,4,24,13]],["#de9d49",[30,6,48,14]],["#eaae46",[53,4,72,13]]],
+ "preparo":[["#593635",[4,21,10,38]],["#593635",[37,21,43,38]],["#925432",[6,31,42,35]],["#cc9e66",[1,9,46,21]],["#844626",[1,18,46,22]]]
+ }}
+]

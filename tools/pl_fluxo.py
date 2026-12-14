@@ -243,7 +243,7 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
-def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None, mobiliario_vila=False):
+def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None, mobiliario_vila=False, superficie=False):
     """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (1.0 observado em D_galinheiro_f5, 96x104; style_image). Paleta = ativos APROVADOS ou paleta autoral
     liberada (experimental/validada); vazia => nao paga. style/init so de ativo APROVADO. Verificacao de paleta REAL. Resultado e SEMPRE candidato."""
     # Pixen nao tem estes campos no schema: nunca descartar uma restricao explicita silenciosamente.
@@ -286,6 +286,12 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     origens = {}
     body = {"description": M.ESTILO[fam] + (M.FRENTE_VILA if frontal else "") + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": view or "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
+    if superficie:
+        # Uma textura plana não pode herdar o prompt de objeto 3/4.
+        if frontal or fam != "objeto" or motor != "pixflux":
+            raise ValueError("Superfície opaca requer PixFlux sem mobiliário")
+        body["description"] = "Seamless pixel art material texture, full bleed, selective outline, crisp 1px details. " + desc
+        body["no_background"] = False
     if os.environ.get("MANTER_FUNDO") == "1":
         body["no_background"] = False         # MM15: cenario retangular opaco (casca de interior): o recorte de fundo apagou piso e laterais chapados (F_teo_casca_f1, 1 credito perdido)
     if outline: body["outline"] = outline     # acabamento da familia (MM08-B): construcoes seguem a casa_d = contorno preto unico + sombreado/detalhe altos
