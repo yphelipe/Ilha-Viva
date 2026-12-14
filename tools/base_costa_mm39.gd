@@ -27,7 +27,17 @@ func _nova() -> RefCounted:
 ## para a prova MM49 sem apagar a expansao MM56 do jogo real.
 func _antes_da_ponta() -> RefCounted:
 	var s := _nova()
+	var cabo:=0
+	while String(s.lay.objects[-1].id).begins_with("cabo_"):
+		s.lay.objects.pop_back()
+		cabo+=1
+	assert(cabo==34)
 	var perfil := [
+		[38,113,117],[39,111,118],[40,109,121],[41,108,123],
+		[42,108,124],[43,109,125],[44,110,126],[45,111,126],
+		[46,113,125],[47,114,125],[48,114,124],[49,116,123],
+		[50,118,123],[51,120,123],[52,120,124],[53,119,124],
+		[54,119,123],[55,119,122],[56,119,122],[57,120,121],
 		[52,104,113],[53,102,115],[54,100,117],[55,99,118],
 		[56,98,118],[57,97,119],[58,97,120],[59,95,120],
 		[60,94,121],[61,96,121],[62,98,121],[63,97,120],
@@ -47,7 +57,7 @@ func _antes_da_ponta() -> RefCounted:
 	while s.lay.objects.size() > 0 and String(s.lay.objects[-1].id).begins_with("pc_"):
 		s.lay.objects.pop_back()
 		retirados += 1
-	assert(restituidas == 322 and retirados == 18)
+	assert(restituidas == 322+189 and retirados == 18)
 	assert(s.lay.objects.size() == 943 and s.lay.objects[-1].id == "triagem_pomar")
 	s.lay._indexar()
 	return s
@@ -178,15 +188,15 @@ func _init() -> void:
 		if agua_mm55 + solidos_mm55 + fora + base.distancias.size() != 128*72:
 			falhas += 1
 		# Prova adicional da MM56, sem enfraquecer nenhum numero historico.
-		if diferencas!=322 or s.lay.objects.size()-mm55.lay.objects.size()!=18:
+		if diferencas!=322+189 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34:
 			falhas += 1
-		for id in ["ponta","mirante","bosque_ponta"]:
+		for id in ["ponta","mirante","bosque_ponta","cabo"]:
 			var xy: Array = s.lay.mundo.destinos[id]
 			if not g.distancias.has(Vector2i(int(xy[0]),int(xy[1]))):
 				falhas += 1
 		if agua + solidos + fora + g.distancias.size() != 128*72:
 			falhas += 1
-		print("MALHA_MM56 celulas=",diferencas," objetos=",s.lay.objects.size()-mm55.lay.objects.size(),
+		print("MALHA_PONTA_E_CABO celulas=",diferencas," objetos=",s.lay.objects.size()-mm55.lay.objects.size(),
 			" destinos=",s.lay.mundo.destinos.size()," caminho=",g.distancias.size())
 
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}

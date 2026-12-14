@@ -23,6 +23,16 @@ rota() {
     mkdir -p "$COSTA_OUT"
     prova "rota_$1" "QUADRA_G2B_OK $1" "${args[@]}" -s "$PWD/tools/rota_quadra_g2b.gd"
 }
+cabo() {
+    export ROTA_AVATAR=$1 COSTA_OUT="$out/cabo_$1"
+    mkdir -p "$COSTA_OUT"
+    prova "cabo_$1" "CABO_OK $1" "${args[@]}" -s "$PWD/tools/rota_cabo.gd"
+}
+if [[ -n "${CABO_SLOT:-}" ]]; then
+    cabo feminino
+    test -s "$CABO_SLOT"
+    exit 0
+fi
 if [[ -n "${G2B_SLOT:-}" ]]; then
     # A prova Android recebe a própria partida de desktop, sem editar o JSON.
     rota feminino
@@ -34,6 +44,8 @@ for teste in circulacao_vila vigia; do
 done
 rota feminino
 rota masculino
+cabo feminino
+cabo masculino
 for avatar in feminino masculino; do
     ROTA_AVATAR="$avatar" COSTA_OUT="$out/$avatar" prova "tramas_$avatar" "TRAMAS_OK $avatar" "${args[@]}" -s "$PWD/tools/rota_tramas.gd"
 done

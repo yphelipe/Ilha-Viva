@@ -360,20 +360,21 @@ func mundo() -> void:
 				contagem[corpo.id] = contagem.get(corpo.id,0)+1
 	# Reconstituir os numeros de MM45-48 descontando apenas a conversao
 	# conhecida de agua em terra. Pontes e habitats antigos sao mantidos.
-	anterior.mar_sul += pontes + retiradas_antigas
+	# Cabo das Flores converte mais 183 casas ao norte e 6 ao sul.
+	anterior.mar_sul += pontes + retiradas_antigas + 183
 	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},
 		"hidrografia original com as seis aguas anteriores as pontes")
 	var costa := contagem.duplicate()
-	costa.mar_sul += secos_feira + retiradas_antigas
+	costa.mar_sul += secos_feira + retiradas_antigas + 183
 	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},
 		"mascaras da hidrografia do viveiro, descontada a Ponta")
 	var feira := contagem.duplicate()
-	feira.mar_sul += secos_redes + retiradas_antigas
+	feira.mar_sul += secos_redes + retiradas_antigas + 183
 	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},
 		"mascaras da hidrografia da feira, descontada a Ponta")
 	var agua_anterior := contagem.duplicate()
-	agua_anterior.mar_sul += retiradas_antigas + retiradas_sul
-	check(secos_redes == 117 + retiradas_sul and secos_feira == 348 + retiradas_sul
+	agua_anterior.mar_sul += retiradas_antigas + retiradas_sul + 189
+	check(secos_redes == 117 + retiradas_sul + 6 and secos_feira == 348 + retiradas_sul + 6
 		and agua_anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},
 		"ramal da Casa das Redes e mar original preservados; MM56 converte 322 celulas")
 	for trecho in [Rect2i(53,62,4,1),Rect2i(50,66,6,1)]:
