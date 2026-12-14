@@ -4,7 +4,9 @@
 
 A #32 corrigiu o apoio da fachada antes da ordenação. O sprite expõe a base de 122 × 40 via AtlasTexture em vez da folha de 122 × 87. O teste original passou de 1 para 0 falhas em 3.470 casos. Três verificações adicionais fixam recorte, linha e âncora. Régua local com as 23 classes atribuídas sem ampliar as faixas existentes.
 
-Base a30563ec da #30, arte e planta de e8ad6903 sobre o piloto 72175e6. Apenas as 23 texturas de jogo entram no manifesto novo. Sem pranchas, recusas, geração ou promoção. Preservados o sinal após renderização e o teste de retomada da #30. Planta reproduzida pelo gerador, MM17 e Mata dos Baobás passaram localmente. Android compara o APK assinado da #30 (40.946.735 bytes) com a exportação e as capturas da carreira em integracao.json. Validação remota pendente ao publicar.
+Atualização ea306a4d da #31. Integradas a régua da produção e as duas peças novas (mostruário e sementeira), total de 25 no jogo. Os 14 descartes e 5 arquivos externos são verificados na origem. O arrasto começa dentro do analógico. A ausência da terceira parada após as duas leituras da #31 continua sendo falha. Foram aprovados 17 testes de roteiro, 36 casos de parada e 180 ensaios de gesto no Godot.
+
+Primeira integração. Base a30563ec da #30, arte e planta de e8ad6903 sobre o piloto 72175e6. Apenas as 23 texturas de jogo entram no manifesto novo. Sem pranchas, recusas, geração ou promoção. Preservados o sinal após renderização e o teste de retomada da #30. Planta reproduzida pelo gerador, MM17 e Mata dos Baobás passaram localmente. Android compara o APK assinado da #30 (40.946.735 bytes) com a exportação e as capturas da carreira em integracao.json. Validação remota pendente ao publicar.
 
 ## Regressões da tinturaria · 14/12/2026
 

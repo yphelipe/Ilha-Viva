@@ -32,7 +32,7 @@ def fontes(arte):
         return git("diff", "--name-only", a, b, "--", "godot/").splitlines()
     novos = delta(BASE, arte)
     diferentes = set(novos) & set(delta(arte,"HEAD"))
-    conciliados = {"godot/scripts/world/world_view.gd","godot/scripts/world/tinturaria_view.gd","godot/scripts/main.gd","godot/scripts/ui/menu_jogo.gd","godot/art/MANIFEST.json"}
+    conciliados = {"godot/scripts/world/world_view.gd","godot/scripts/tests/mata_baobas_tests.gd","godot/scripts/main.gd","godot/scripts/ui/menu_jogo.gd","godot/art/MANIFEST.json"}
     return dict(conciliados=sorted(diferentes & conciliados), arte=git("rev-parse", arte), arvore_arte=git("rev-parse", arte+":godot"),
                 arvore_atual=git("rev-parse","HEAD:godot"), desde_base=novos,
                 sobreposicao=sorted(set(novos) & set(delta(BASE,QA))),
@@ -110,14 +110,14 @@ def main():
     ativos = sorted({r for q in quadros.values() for r in q["texturas"]})
     fontes_png = sorted(p for p in origem["desde_base"] if p.endswith(".png"))
     todos = ["res://"+p.removeprefix("godot/") for p in fontes_png]
-    exigir(len(todos)==23, "Inventário da integração mudou")
+    exigir(len(todos)==25, "Inventário da integração mudou")
     anterior, antes = medir(a.anterior, [])
     exigir(anterior["sha256"]==REFERENCIA and anterior["bytes"]==40946735, "APK de referência incorreto")
     novo, depois = medir(a.apk, sorted(set(ativos) | set(todos)))
     exigir(novo["layout"]==sha((RAIZ/"godot/data/farm_layout.json").read_bytes()), "Mapa divergente")
     mudancas = sorted(n for n in antes.keys() | depois.keys() if antes.get(n)!=depois.get(n))
     ctex = {dest for r in todos for dest in novo["texturas"][r]}
-    exigir(len(ctex)==23 and not ctex.intersection(antes), "CTEX ausente ou já existente")
+    exigir(len(ctex)==25 and not ctex.intersection(antes), "CTEX ausente ou já existente")
     exigir(not anterior["kanto"] and novo["kanto"], "Kanto")
     exigir(any("retrato_kanto" in r for r in quadros["kanto5"]["texturas"]), "Retrato")
     exigir(any("fachada_casad_tinturaria_cabo_empena" in r for r in quadros["fachada"]["texturas"]), "Fachada")
@@ -129,7 +129,13 @@ def main():
         bytes_cena = sum(z.getinfo(n).compress_size for n in novos_em_cena)
         novo["fora_das_capturas"] = sorted(set(todos) - set(ativos))
         novo["bytes_ctex_em_cena"] = bytes_cena
-        print(f"::notice title=Texturas observadas::{len(novos_em_cena)}/23 CTEX novos em cena, {bytes_cena} bytes ZIP. Fora das capturas: {novo['fora_das_capturas']}")
+        print(f"::notice title=Texturas observadas::{len(novos_em_cena)}/25 CTEX novos em cena, {bytes_cena} bytes ZIP. Fora das capturas: {novo['fora_das_capturas']}")
+        extras = {r for r in todos if r.endswith(("/mostruario_tinturaria_cabo.png","/sementeira_tinturaria_cabo.png"))}
+        exigir(len(extras)==2 and extras <= set(ativos), "Mostruário ou sementeira ausente em cena")
+        acrescimo = sum(z.getinfo(n).compress_size for r in extras for n in novo["texturas"][r])
+        piloto = sum(z.getinfo(n).compress_size for n in ctex) - acrescimo
+        novo["lotes_zip"] = {"primeiras_23": piloto, "mostruario_sementeira": acrescimo}
+        print(f"::notice title=Lotes do Cabo::23 CTEX {piloto} bytes, duas peças {acrescimo} bytes")
     delta = novo["bytes"]-anterior["bytes"]
     a.saida.write_text(json.dumps(dict(fontes=origem, quadros=quadros, anterior=anterior, atual=novo,
                                       delta_bytes=delta, caminhos_alterados=mudancas), indent=2, ensure_ascii=False))

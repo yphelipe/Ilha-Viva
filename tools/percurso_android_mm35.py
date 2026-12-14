@@ -64,9 +64,11 @@ def caminhar_ate_roca(k):
         log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
         return re.findall(r"ILHA_VIVA_PARADA t=(\d+) y=([0-9.]+) alvo=(\d+),(\d+)", log)
 
-    for duracao in (1450, 900, 900):
+    # Centro y214, raio 26. Iniciar dentro da área exclusiva do analógico,
+    # sem habilitar a mira do solo. A terceira correção tolera frames perdidos.
+    for duracao in (1450, 900, 1250):
         antes = paradas()[-1:]
-        adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), duracao)
+        adb("shell", "input", "swipe", round(52*k), round(192*k), round(52*k), round(252*k), duracao)
         for _ in range(12):
             time.sleep(0.5)
             fim = paradas()[-1:]

@@ -318,8 +318,166 @@
     "1b2dca9b34478c4a952da03ace94383d74b0d0fcac16a0b22a99d83c68a92aa7"
    ],
    "estado": "candidato"
+  },
+  "H3_sementeira_tinturaria_cabo": {
+   "job_id": "H3_sementeira_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:46:14.894881+00:00",
+   "actual": 1.0,
+   "balance_after": 748.5999999999999,
+   "peca": "sementeira",
+   "avaliacao": "Caixa de plantio 60×39. Terra com grãos e tábuas frontais, adequada ao canteiro de 64 px. Comparar no cultivo.",
+   "sha256": [
+    "c317c0fbc9fbf14a5bb50c77a8d45fba895e05bd32716b12ca26c8a818619294"
+   ],
+   "estado": "candidato"
+  },
+  "H3_mostruario_tinturaria_cabo": {
+   "job_id": "H3_mostruario_tinturaria_cabo:sync",
+   "category": "arquitetura",
+   "endpoint": "/create-image-pixflux",
+   "created": "2026-12-14T15:47:11.399180+00:00",
+   "actual": 1.0,
+   "balance_after": 747.5999999999999,
+   "peca": "mostruario",
+   "avaliacao": "Três panos com franjas, apoio de madeira e sombra sob a marquise. Comparação em fachada e após troca.",
+   "sha256": [
+    "f1fa0472071ce82a67276dd84eb81da42e10436de8cd0ecdfd4798b31094e7d4"
+   ],
+   "estado": "candidato"
   }
  },
- "debito": 22.0,
- "saldo_final": 749.6
+ "debito": 24.0,
+ "saldo_final": 747.6,
+ "autorizacao_adicional": "14/12/2026. Yan autoriza utilizar saldo existente inclusive a reserva se necessário. Sem compra, sem alterar travas gerais. Não foi necessário usar reserva.",
+ "aceite": "Direção criativa delegada por Yan, revisão de 72175e6. Corpo com lenço autorizado para marcha e direções. Inspeção final da sala e fachada pendente.",
+ "regua": "Dimensões alfa úteis em pixels [largura, altura, último y opaco]. Sem redimensionamento.",
+ "medidas": {
+  "sprites/assoalho_tinturaria_cabo": [
+   96,
+   80,
+   79
+  ],
+  "sprites/bancadas_tinturaria_cabo": [
+   229,
+   51,
+   50
+  ],
+  "sprites/beiral_tinturaria_cabo": [
+   117,
+   44,
+   43
+  ],
+  "sprites/cuba_tinturaria_cabo": [
+   26,
+   25,
+   24
+  ],
+  "sprites/fachada_casad_tinturaria_cabo_empena": [
+   122,
+   87,
+   86
+  ],
+  "sprites/hibisco_tinturaria_cabo": [
+   40,
+   28,
+   27
+  ],
+  "sprites/interior_tinturaria_cabo": [
+   304,
+   160,
+   159
+  ],
+  "sprites/kanto_east_00_tinturaria_cabo": [
+   19,
+   29,
+   30
+  ],
+  "sprites/kanto_east_01_tinturaria_cabo": [
+   18,
+   30,
+   31
+  ],
+  "sprites/kanto_east_02_tinturaria_cabo": [
+   17,
+   29,
+   31
+  ],
+  "sprites/kanto_east_03_tinturaria_cabo": [
+   17,
+   30,
+   31
+  ],
+  "sprites/kanto_east_04_tinturaria_cabo": [
+   18,
+   30,
+   31
+  ],
+  "sprites/kanto_east_05_tinturaria_cabo": [
+   17,
+   30,
+   31
+  ],
+  "sprites/kanto_east_06_tinturaria_cabo": [
+   17,
+   29,
+   31
+  ],
+  "sprites/kanto_east_07_tinturaria_cabo": [
+   17,
+   30,
+   31
+  ],
+  "sprites/kanto_east_tinturaria_cabo": [
+   17,
+   29,
+   30
+  ],
+  "sprites/kanto_north_tinturaria_cabo": [
+   14,
+   27,
+   29
+  ],
+  "sprites/kanto_west_tinturaria_cabo": [
+   17,
+   29,
+   30
+  ],
+  "sprites/lenco_kanto_tinturaria_cabo": [
+   14,
+   29,
+   28
+  ],
+  "sprites/mostruario_tinturaria_cabo": [
+   44,
+   30,
+   29
+  ],
+  "sprites/portico_tinturaria_cabo": [
+   30,
+   38,
+   37
+  ],
+  "sprites/retrato_kanto_tinturaria_cabo": [
+   47,
+   64,
+   63
+  ],
+  "sprites/sementeira_tinturaria_cabo": [
+   60,
+   39,
+   38
+  ],
+  "sprites/tecido_tinturaria_cabo": [
+   37,
+   29,
+   28
+  ],
+  "sprites/urdidura_tinturaria_cabo": [
+   46,
+   48,
+   47
+  ]
+ }
 }

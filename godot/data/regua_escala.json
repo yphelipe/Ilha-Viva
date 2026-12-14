@@ -848,60 +848,71 @@
    ],
    "exemplo": "Bica e cilindro vertical atrás do tanque de dois pisos."
   },
-  "cabo_interior": {
-   "h": [
-    160,
-    160
-   ],
+  "ala_tinturaria": {
    "w": [
     304,
     304
    ],
-   "exemplo": "Sala de 19 × 10 células em tinturaria_view.gd"
-  },
-  "cabo_bancadas": {
    "h": [
-    51,
-    51
+    160,
+    160
    ],
-   "w": [
-    229,
-    229
-   ],
-   "exemplo": "Três recortes de mobiliário em tinturaria_view.gd"
+   "exemplo": "19 × 10 células com passagem interna"
   },
-  "cabo_beiral": {
-   "h": [
-    44,
-    44
-   ],
-   "w": [
-    117,
-    117
-   ],
-   "exemplo": "Faixas de 11 e 30 px em tinturaria_view.gd"
-  },
-  "cabo_assoalho": {
-   "h": [
-    80,
-    80
-   ],
+  "tabuas_tinturaria": {
    "w": [
     96,
     96
    ],
-   "exemplo": "Módulo de 6 × 5 células em tinturaria_view.gd"
-  },
-  "cabo_portico": {
    "h": [
-    38,
-    38
+    80,
+    80
    ],
+   "exemplo": "Amostra de seis por cinco células, recorte sem escala"
+  },
+  "folha_tinturaria": {
+   "w": [
+    229,
+    229
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "exemplo": "Folha nativa com cinco segmentos de mobiliário"
+  },
+  "beiral_duplo": {
+   "w": [
+    117,
+    117
+   ],
+   "h": [
+    44,
+    44
+   ],
+   "exemplo": "Empena e alpendre de oficina na base de oito células"
+  },
+  "florada_canteiro": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    28,
+    28
+   ],
+   "exemplo": "Maciço maduro sobre o canteiro de quatro células"
+  },
+  "porta_tinturaria": {
    "w": [
     30,
     30
    ],
-   "exemplo": "Moldura da entrada em tinturaria_view.gd"
+   "h": [
+    38,
+    38
+   ],
+   "exemplo": "Porta e moldura na escala de um adulto com um degrau"
   }
  },
  "ativos": {
@@ -1175,13 +1186,13 @@
   "sprites/icone32_queijo_fresco": "icone_item32",
   "sprites/icone32_semente_nabo": "icone_item32",
   "sprites/bomba_gotejo_mm49": "bomba_manual",
-  "sprites/assoalho_tinturaria_cabo": "cabo_assoalho",
-  "sprites/bancadas_tinturaria_cabo": "cabo_bancadas",
-  "sprites/beiral_tinturaria_cabo": "cabo_beiral",
+  "sprites/assoalho_tinturaria_cabo": "tabuas_tinturaria",
+  "sprites/bancadas_tinturaria_cabo": "folha_tinturaria",
+  "sprites/beiral_tinturaria_cabo": "beiral_duplo",
   "sprites/cuba_tinturaria_cabo": "interior_movel",
   "sprites/fachada_casad_tinturaria_cabo_empena": "oficina",
-  "sprites/hibisco_tinturaria_cabo": "interior_movel",
-  "sprites/interior_tinturaria_cabo": "cabo_interior",
+  "sprites/hibisco_tinturaria_cabo": "florada_canteiro",
+  "sprites/interior_tinturaria_cabo": "ala_tinturaria",
   "sprites/kanto_east_00_tinturaria_cabo": "morador_adulto",
   "sprites/kanto_east_01_tinturaria_cabo": "morador_adulto",
   "sprites/kanto_east_02_tinturaria_cabo": "morador_adulto",
@@ -1194,10 +1205,12 @@
   "sprites/kanto_north_tinturaria_cabo": "morador_adulto",
   "sprites/kanto_west_tinturaria_cabo": "morador_adulto",
   "sprites/lenco_kanto_tinturaria_cabo": "morador_adulto",
-  "sprites/portico_tinturaria_cabo": "cabo_portico",
+  "sprites/portico_tinturaria_cabo": "porta_tinturaria",
   "sprites/retrato_kanto_tinturaria_cabo": "retrato",
-  "sprites/tecido_tinturaria_cabo": "interior_movel",
-  "sprites/urdidura_tinturaria_cabo": "interior_movel"
+  "sprites/tecido_tinturaria_cabo": "varal",
+  "sprites/urdidura_tinturaria_cabo": "interior_movel",
+  "sprites/mostruario_tinturaria_cabo": "varal",
+  "sprites/sementeira_tinturaria_cabo": "interior_movel"
  },
  "regras": {
   "crescimento_monotonico": [

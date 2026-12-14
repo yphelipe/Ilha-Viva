@@ -27,16 +27,15 @@ func detalhe(pai:Node2D,id:String,x:int,y:int,fases:Array=[],area:=Rect2()) -> S
 func fachada(sp:Sprite2D):
 	estados.clear()
 	# Só o reboco e a base da empena. Recorte nativo, sem sobrepor os dois telhados.
-	# A sombra e a arte devem ler a mesma textura de 40 px de altura.
-	var base:=AtlasTexture.new()
-	base.atlas=sp.texture
-	base.region=Rect2(0,47,122,40)
-	sp.texture=base
-	sp.position.y=-base.get_height()
+	var parede:=AtlasTexture.new()
+	parede.atlas=sp.texture
+	parede.region=Rect2(0,47,122,40)
+	sp.texture=parede
+	sp.position.y=-40
 	detalhe(sp,"beiral_tinturaria_cabo",1,-39,[],Rect2(0,0,117,11))
 	detalhe(sp,"beiral_tinturaria_cabo",1,-29,[],Rect2(0,14,117,30))
 	detalhe(sp,"portico_tinturaria_cabo",22,2)
-	detalhe(sp,"interior_tinturaria_cabo",69,1,[],Rect2(227,11,44,30))
+	detalhe(sp,"mostruario_tinturaria_cabo",69,1)
 	detalhe(sp,"tecido_tinturaria_cabo",72,2,[5,6])
 
 func montar(no:Node2D,mundo:Node2D):
@@ -48,7 +47,7 @@ func montar(no:Node2D,mundo:Node2D):
 	detalhe(no,PISO,224,64,[],Rect2(32,0,64,80))
 	detalhe(no,"kit_naval_soleira",96,144)
 	detalhe(no,"mov_loja_tapete",96,112)
-	detalhe(no,MOVEIS,18,83,[],Rect2(0,8,60,43))
+	detalhe(no,"sementeira_tinturaria_cabo",18,87)
 	for x in [23,48]:
 		detalhe(no,"flor_b",x,87,[1])
 	detalhe(no,"hibisco_tinturaria_cabo",27,73,[2])
