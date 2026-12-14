@@ -1,91 +1,43 @@
-broa-masculino.log:COSTA_TRECHO (9, 14) alvo=(9, 14) sol
-broa-masculino.log:COSTA_TRECHO (10, 14) alvo=(10, 14) sol
-broa-masculino.log:COSTA_TRECHO (11, 14) alvo=(11, 14) sol
-broa-masculino.log:COSTA_TRECHO (75, 8) alvo=(75, 8) sol
-broa-masculino.log:LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
-broa-masculino.log:LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
-broa-masculino.log:MOINHO_OK masculino
-broa-masculino.log:COSTA_TRECHO (58, 28) alvo=(58, 28) sol
-broa-masculino.log:LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
-broa-masculino.log:LOTE padaria (9, 6) { "tipo": "broa", "op": "tirar", "rotulo": "Retirar broa", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
-broa-masculino.log:PADARIA_OK masculino
-broa-masculino.log:COSTA_TRECHO (52, 18) alvo=(52, 18) sol
-broa-masculino.log:LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
-broa-masculino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-broa-masculino.log:BROA_OK masculino historia ouro=610 passos=685
-broa-feminino.log:COSTA_TRECHO (9, 14) alvo=(9, 14) sol
-broa-feminino.log:COSTA_TRECHO (10, 14) alvo=(10, 14) sol
-broa-feminino.log:COSTA_TRECHO (11, 14) alvo=(11, 14) sol
-broa-feminino.log:COSTA_TRECHO (75, 8) alvo=(75, 8) sol
-broa-feminino.log:LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
-broa-feminino.log:LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
-broa-feminino.log:MOINHO_OK feminino
-broa-feminino.log:COSTA_TRECHO (58, 28) alvo=(58, 28) sol
-broa-feminino.log:LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
-broa-feminino.log:LOTE padaria (9, 6) { "tipo": "broa", "op": "tirar", "rotulo": "Retirar broa", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
-broa-feminino.log:PADARIA_OK feminino
-broa-feminino.log:COSTA_TRECHO (52, 18) alvo=(52, 18) sol
-broa-feminino.log:LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
-broa-feminino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-broa-feminino.log:BROA_OK feminino vida_livre ouro=610 passos=685
-teo-masculino.log:COSTA_TRECHO (60, 12) alvo=(60, 12) sol
-teo-masculino.log:COSTA_TRECHO (65, 11) alvo=(65, 11) sol
-teo-masculino.log:COSTA_TRECHO (68, 11) alvo=(68, 11) sol
-teo-masculino.log:COSTA_TRECHO (73, 10) alvo=(73, 10) sol
-teo-masculino.log:COSTA_TRECHO (75, 14) alvo=(75, 14) sol
-teo-masculino.log:COSTA_TRECHO (82, 19) alvo=(82, 19) sol
-teo-masculino.log:COSTA_TRECHO (90, 23) alvo=(90, 23) sol
-teo-masculino.log:COSTA_TRECHO (93, 27) alvo=(93, 27) sol
-teo-masculino.log:COSTA_TRECHO (60, 12) alvo=(60, 12) sol
-teo-masculino.log:COSTA_TRECHO (61, 13) alvo=(61, 13) sol
-teo-masculino.log:PESCADORES_OK masculino 45
-teo-feminino.log:COSTA_TRECHO (60, 12) alvo=(60, 12) sol
-teo-feminino.log:COSTA_TRECHO (65, 11) alvo=(65, 11) sol
-teo-feminino.log:COSTA_TRECHO (68, 11) alvo=(68, 11) sol
-teo-feminino.log:COSTA_TRECHO (73, 10) alvo=(73, 10) sol
-teo-feminino.log:COSTA_TRECHO (75, 14) alvo=(75, 14) sol
-teo-feminino.log:COSTA_TRECHO (82, 19) alvo=(82, 19) sol
-teo-feminino.log:COSTA_TRECHO (90, 23) alvo=(90, 23) sol
-teo-feminino.log:COSTA_TRECHO (93, 27) alvo=(93, 27) sol
-teo-feminino.log:COSTA_TRECHO (60, 12) alvo=(60, 12) sol
-teo-feminino.log:COSTA_TRECHO (61, 13) alvo=(61, 13) sol
-teo-feminino.log:PESCADORES_OK feminino 45
-bako-masculino.log:COSTA_TRECHO (100, 42) alvo=(100, 42) sol
-bako-masculino.log:PONTE_OK masculino
-bako-masculino.log:COSTA_TRECHO (101, 42) alvo=(101, 42) sol
-bako-masculino.log:COSTA_TRECHO (87, 42) alvo=(87, 42) sol
-bako-masculino.log:COSTA_TRECHO (80, 50) alvo=(80, 50) sol
-bako-masculino.log:COSTA_TRECHO (85, 42) alvo=(85, 42) sol
-bako-masculino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-bako-masculino.log:COSTA_TRECHO (85, 42) alvo=(85, 42) chuva
-bako-masculino.log:COSTA_TRECHO (73, 48) alvo=(73, 48) chuva
-bako-masculino.log:BAKO_OK masculino poses=9 lados=2
-bako-masculino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
-bako-masculino.log:COSTA_TRECHO (73, 48) alvo=(73, 48) sol
-bako-masculino.log:COSTA_TRECHO (101, 42) alvo=(101, 42) sol
-bako-masculino.log:FIBRAS_LIMITE_OK masculino
-bako-masculino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-bako-masculino.log:FIBRAS_OK masculino 4 3
-bako-feminino.log:COSTA_TRECHO (100, 42) alvo=(100, 42) sol
-bako-feminino.log:PONTE_OK feminino
-bako-feminino.log:COSTA_TRECHO (101, 42) alvo=(101, 42) sol
-bako-feminino.log:COSTA_TRECHO (87, 42) alvo=(87, 42) sol
-bako-feminino.log:COSTA_TRECHO (80, 50) alvo=(80, 50) sol
-bako-feminino.log:COSTA_TRECHO (85, 42) alvo=(85, 42) sol
-bako-feminino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-bako-feminino.log:COSTA_TRECHO (85, 42) alvo=(85, 42) chuva
-bako-feminino.log:COSTA_TRECHO (73, 48) alvo=(73, 48) chuva
-bako-feminino.log:BAKO_OK feminino poses=9 lados=2
-bako-feminino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
-bako-feminino.log:COSTA_TRECHO (73, 48) alvo=(73, 48) sol
-bako-feminino.log:COSTA_TRECHO (101, 42) alvo=(101, 42) sol
-bako-feminino.log:FIBRAS_LIMITE_OK feminino
-bako-feminino.log:COSTA_TRECHO (7, 9) alvo=(7, 9) sol
-bako-feminino.log:FIBRAS_OK feminino 4 3
-alas.log:ALAS teo (272, 144) 1
-alas.log:ALAS remendos (304, 192) 1
-alas.log:ALAS trancado (336, 160) 1
-alas.log:ALAS secagem (288, 160) 2
-alas.log:ALAS padaria (320, 240) 2
-alas.log:ALAS moinho (368, 176) 2
-alas.log:ALAS_RESULTADO movimentos=1696 migrados=172 falhas=0
+efibras/feminino.log:FIBRAS_OK feminino 4 3
+efibras/feminino.log:PISO_EM_CENA secagem res://art/sprites/ventilado_enseada_fibras.png (64, 24)
+efibras/feminino.log:PISO_EM_CENA trancado res://art/sprites/saleta_enseada_fibras.png (64, 24)
+epescadores/feminino.log:PESCADORES_OK feminino 45
+epescadores/feminino.log:PISO_EM_CENA remendos res://art/sprites/abrigo_pescadores.png (64, 24)
+epescadores/masculino.log:PESCADORES_OK masculino 45
+epescadores/masculino.log:PISO_EM_CENA remendos res://art/sprites/abrigo_pescadores.png (64, 24)
+prova2.log:ALAS_RESULTADO movimentos=1696 migrados=172 falhas=0
+render15d.log:INTERIOR_RENDER_OK
+rfeminino.log:BROA_OK feminino vida_livre ouro=610 passos=679
+rmasculino.log:BROA_OK masculino historia ouro=610 passos=679
+PISO_EM_CENA secagem res://art/sprites/ventilado_enseada_fibras.png (64, 24)
+PISO_EM_CENA secagem res://art/sprites/ventilado_enseada_fibras.png (64, 24)
+PISO_EM_CENA secagem res://art/sprites/ventilado_enseada_fibras.png (64, 24)
+PISO_EM_CENA trancado res://art/sprites/saleta_enseada_fibras.png (64, 24)
+PISO_EM_CENA trancado res://art/sprites/saleta_enseada_fibras.png (64, 24)
+PISO_EM_CENA trancado res://art/sprites/saleta_enseada_fibras.png (64, 24)
+FIBRAS_OK masculino 4 3
+FIBRAS_LIMITES_OK validos=14 invalidos=114 retomadas=8 passos=1200
+BAKO_OK feminino poses=9 lados=2
+PONTE_OK feminino
+FIBRAS_LIMITE_OK feminino
+FIBRAS_OK feminino 4 3
+BAKO_OK masculino poses=9 lados=2
+PONTE_OK masculino
+FIBRAS_LIMITE_OK masculino
+FIBRAS_OK masculino 4 3
+PESCADORES_OK feminino 45
+PESCADORES_TEXTURAS_OK feminino 6 720.6
+PESCADORES_OK masculino 45
+PESCADORES_TEXTURAS_OK masculino 6 720.6
+AUDITORIA_OK fonte_regular
+AUDITORIA_OK job_id
+AUDITORIA_OK status
+AUDITORIA_OK endpoint
+AUDITORIA_OK duplicata
+AUDITORIA_OK fora_do_acervo
+codec_name=h264
+width=1170
+height=540
+nb_frames=684
+duration=31.090909
+size=5484015
