@@ -42,3 +42,48 @@ H3_graminea_duna_mm60. 30 × 28 px. Saldo 773,6 → 772,6. O primeiro plano de a
 [![](evidencias/mm60/ensaio/tamanu_1x.png)](evidencias/mm60/ensaio/tamanu_2x.png)
 
 H3_tamanu_mm60. 50 × 65 px. Saldo 772,6 → 771,6. O piloto perdeu a irregularidade da copa e a escala das folhas. Rejeitado. A composição usa um tamarindo do acervo no apoio de 107,53. Não houve série. Cinco chamadas H3 na missão, quatro em vegetação e terreno, uma em objetos. Nenhuma chamada H4.
+
+## 5 • Prancha para revisão da issue 12
+
+[Vídeo de 23,1 s pelo centro da vila](evidencias/mm60/portoes.mp4) · [24 testes e percursos](evidencias/mm60/regressao.txt) · [log feminino](evidencias/mm60/vigia_feminino.log) · [log masculino](evidencias/mm60/vigia_masculino.log)
+
+Cada miniatura aponta para a vista Godot a 2×. As duas colunas usam o mesmo foco, iluminação, zoom e avatar. Abra a imagem da tabela em outra guia para ver 576 × 324 a 1×. Base MM58 df61f19 e código jogável de4d9c3.
+
+| Ambiente | Antes | Depois |
+|---|---|---|
+| Restinga | [![](evidencias/mm60/base58/restinga_1x.png)](evidencias/mm60/base58/restinga_2x.png) | [![](evidencias/mm60/jogo/restinga_1x.png)](evidencias/mm60/jogo/restinga_2x.png) |
+| Mata | [![](evidencias/mm60/base58/mata_1x.png)](evidencias/mm60/base58/mata_2x.png) | [![](evidencias/mm60/jogo/mata_1x.png)](evidencias/mm60/jogo/mata_2x.png) |
+| Lago de água doce | [![](evidencias/mm60/base58/lago_1x.png)](evidencias/mm60/base58/lago_2x.png) | [![](evidencias/mm60/jogo/lago_1x.png)](evidencias/mm60/jogo/lago_2x.png) |
+| Fazenda | [![](evidencias/mm60/base58/fazenda_1x.png)](evidencias/mm60/base58/fazenda_2x.png) | [![](evidencias/mm60/jogo/fazenda_1x.png)](evidencias/mm60/jogo/fazenda_2x.png) |
+| Vila | [![](evidencias/mm60/base58/vila_1x.png)](evidencias/mm60/base58/vila_2x.png) | [![](evidencias/mm60/jogo/vila_1x.png)](evidencias/mm60/jogo/vila_2x.png) |
+| Dois lotes contíguos | [![](evidencias/mm60/base58/vizinhos_1x.png)](evidencias/mm60/base58/vizinhos_2x.png) | [![](evidencias/mm60/jogo/vizinhos_1x.png)](evidencias/mm60/jogo/vizinhos_2x.png) |
+| Quintal de Teo | [![](evidencias/mm60/base58/teo_1x.png)](evidencias/mm60/base58/teo_2x.png) | [![](evidencias/mm60/jogo/teo_1x.png)](evidencias/mm60/jogo/teo_2x.png) |
+| Oficina e moradia de Bento | [![](evidencias/mm60/base58/bento_1x.png)](evidencias/mm60/base58/bento_2x.png) | [![](evidencias/mm60/jogo/bento_1x.png)](evidencias/mm60/jogo/bento_2x.png) |
+| Trilha | [![](evidencias/mm60/antes/caminho_1x.png)](evidencias/mm60/antes/caminho_2x.png) | [![](evidencias/mm60/jogo/caminho_1x.png)](evidencias/mm60/jogo/caminho_2x.png) |
+| Margem | [![](evidencias/mm60/antes/margem_1x.png)](evidencias/mm60/antes/margem_2x.png) | [![](evidencias/mm60/jogo/margem_1x.png)](evidencias/mm60/jogo/margem_2x.png) |
+| Mirante | [![](evidencias/mm60/antes/mirante_1x.png)](evidencias/mm60/antes/mirante_2x.png) | [![](evidencias/mm60/jogo/mirante_1x.png)](evidencias/mm60/jogo/mirante_2x.png) |
+| Bosque | [![](evidencias/mm60/antes/bosque_1x.png)](evidencias/mm60/antes/bosque_2x.png) | [![](evidencias/mm60/jogo/bosque_1x.png)](evidencias/mm60/jogo/bosque_2x.png) |
+| Retorno | [![](evidencias/mm60/antes/retorno_1x.png)](evidencias/mm60/antes/retorno_2x.png) | [![](evidencias/mm60/jogo/retorno_1x.png)](evidencias/mm60/jogo/retorno_2x.png) |
+
+As folhas correm com a proximidade física. A abertura considera também cada morador, antes que o pé encoste na passagem. As travessas fixas acompanham os apoios sólidos dos cafeeiros, barril e lenha. A rua lateral fica livre. Em tools/passagens_mm60.gd, Teo cruza o portão vindo da praça e sai novamente. A jogadora atravessa os dois lotes. Os 231 quadros a 10 Hz são de desktop com HUD, sem saltos entre os dois pátios. Bento trabalha dentro da oficina.
+
+### Vigia das correntes
+
+| Antes | Medição | Montagem | Mesa | Serviço |
+|---|---|---|---|---|
+| [![](evidencias/mm60/jogo/mirante_1x.png)](evidencias/mm60/jogo/mirante_2x.png) | [![](evidencias/mm60/jogo/marca_1x.png)](evidencias/mm60/jogo/marca_2x.png) | [![](evidencias/mm60/jogo/obra_1x.png)](evidencias/mm60/jogo/obra_2x.png) | [![](evidencias/mm60/jogo/livro_1x.png)](evidencias/mm60/jogo/livro_2x.png) | [![](evidencias/mm60/jogo/aberta_1x.png)](evidencias/mm60/jogo/aberta_2x.png) |
+
+Os cinco enquadramentos acima isolam as fases para inspeção. As capturas a seguir são da partida contínua e comprovam o acesso real. A rota usa o tempo de simulação acelerado. Avisos em tempo de tela, como a carpa, podem permanecer em imagens posteriores.
+
+[Diário](evidencias/mm60/rota/feminino_diario.png) · [Pesca na chuva](evidencias/mm60/rota/feminino_fisgada.png) · [Secador](evidencias/mm60/rota/feminino_redes_secar.png) · [Entrega](evidencias/mm60/rota/feminino_redes_entregar.png) · [Foice](evidencias/mm60/rota/feminino_ceifa.png)
+
+| Ação | Protagonista feminina | Protagonista masculino |
+|---|---|---|
+| Dia 1 • baixa | [![feminino](evidencias/mm60/rota/feminino_vigia_baixa.png)](evidencias/mm60/rota/feminino_vigia_baixa.png) | [![masculino](evidencias/mm60/rota/masculino_vigia_baixa.png)](evidencias/mm60/rota/masculino_vigia_baixa.png) |
+| Dia 2 • Bento | [![feminino](evidencias/mm60/rota/feminino_bento2.png)](evidencias/mm60/rota/feminino_bento2.png) | [![masculino](evidencias/mm60/rota/masculino_bento2.png)](evidencias/mm60/rota/masculino_bento2.png) |
+| Dia 2 • Teo | [![feminino](evidencias/mm60/rota/feminino_teo2.png)](evidencias/mm60/rota/feminino_teo2.png) | [![masculino](evidencias/mm60/rota/masculino_teo2.png)](evidencias/mm60/rota/masculino_teo2.png) |
+| Dia 3 • alta | [![feminino](evidencias/mm60/rota/feminino_vigia_alta.png)](evidencias/mm60/rota/feminino_vigia_alta.png) | [![masculino](evidencias/mm60/rota/masculino_vigia_alta.png)](evidencias/mm60/rota/masculino_vigia_alta.png) |
+| Dia 3 • abrir o livro | [![feminino](evidencias/mm60/rota/feminino_teo3.png)](evidencias/mm60/rota/feminino_teo3.png) | [![masculino](evidencias/mm60/rota/masculino_teo3.png)](evidencias/mm60/rota/masculino_teo3.png) |
+| Dia 4 • recuperar energia | [![feminino](evidencias/mm60/rota/feminino_vigia_pausa.png)](evidencias/mm60/rota/feminino_vigia_pausa.png) | [![masculino](evidencias/mm60/rota/masculino_vigia_pausa.png)](evidencias/mm60/rota/masculino_vigia_pausa.png) |
+
+A prova de compatibilidade usa duas partidas produzidas pelo executável Godot 4.6.3 com os scripts MM58 df61f19. tools/legado_costa_mm60.gd com CRIAR58 grava nas soleiras de Teo e Bento após uma memória. Sem a variável, lê pela versão nova, testa 12 sementes, ouro, posição livre e uma lembrança, grava em outro slot e confere todo o estado após a segunda leitura. A suíte de memórias também percorre os 15 gatilhos e conserva as 12 lembranças do cenário antigo. A inspeção visual independente ainda está pendente.

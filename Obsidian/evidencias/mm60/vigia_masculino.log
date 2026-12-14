@@ -1,0 +1,68 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CARREIRA 1 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0 } fazenda (7, 9)
+COSTA_TRECHO (27, 32) alvo=(27, 32) sol
+ALVO fazenda(27, 32){ "tipo": "coletar_recurso", "rotulo": "Juntar pedra", "ok": true, "recurso": "pedra_s5" } 07:10
+COSTA_TRECHO (103, 62) alvo=(103, 62) sol
+COSTA_TRECHO (109, 55) alvo=(109, 55) sol
+COSTA_TRECHO (112, 67) alvo=(112, 67) sol
+VIGIA diario 1 11:10 (112, 67) sol
+COSTA_TRECHO (112, 52) alvo=(112, 52) sol
+ALVO fazenda(112, 52){ "ok": true, "tipo": "vigia_baixa", "rotulo": "Marcar a baixa", "detalhe_hud": "Iniciar Vigia das correntes" } 11:40
+COSTA_MAO vigia_baixa alvo=(112, 51) tela=(337.0, 113.0)
+VIGIA vigia_baixa 1 11:40 (112, 52) sol
+COSTA_TRECHO (115, 56) alvo=(115, 56) sol
+ALVO fazenda(115, 56){ "tipo": "coletar_recurso", "rotulo": "Juntar madeira", "ok": true, "recurso": "pc_galhada_1" } 12:00
+COSTA_TRECHO (117, 62) alvo=(117, 62) sol
+ALVO fazenda(117, 62){ "tipo": "coletar_recurso", "rotulo": "Juntar madeira", "ok": true, "recurso": "pc_galhada_2" } 12:20
+COSTA_TRECHO (105, 55) alvo=(105, 55) sol
+ALVO fazenda(105, 55){ "tipo": "coletar_recurso", "rotulo": "Juntar folha de aloé", "ok": true, "recurso": "pc_aloe_1" } 12:50
+COSTA_TRECHO (88, 63) alvo=(88, 63) sol
+COSTA_MAO redes_construir alvo=(88, 62) tela=(292.5, 118.0)
+VIGIA redes_construir 1 13:30 (88, 63) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=2
+COSTA_TRECHO (69, 19) alvo=(69, 19) chuva
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 08:10
+CONVERSA bento{ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } (8, 7)(0, -1) 08:10
+VIGIA bento2 2 08:10 (8, 7) chuva
+COSTA_TRECHO (60, 12) alvo=(60, 12) chuva
+EIXO teo(8, 7)(135.0, 126.0){ "id": "teo", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+EIXO teo(8, 5)(135.0, 87.5){ "id": "teo", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+ALVO teo(8, 5){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 09:00
+CONVERSA teo{ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } (8, 5)(0, -1) 09:00
+VIGIA teo2 2 09:00 (8, 5) chuva
+EIXO teo(8, 7)(135.0, 119.0){ "id": "teo", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+EIXO teo(4, 7)(72.0, 119.0){ "id": "teo", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+COSTA_TRECHO (59, 62) alvo=(59, 62) chuva
+VIGIA mordida 2 12:20 (59, 62) chuva
+VIGIA fisgada 2 12:20 (59, 62) chuva
+MARES_PESCA_OK carpa enseada
+COSTA_TRECHO (86, 63) alvo=(86, 63) chuva
+ALVO fazenda(86, 63){ "tipo": "redes_secar", "rotulo": "Secar carpa para a feira", "detalhe_hud": "+52 ouro e 1 adubo amanhã", "ok": true, &"peixe": "carpa", &"ouro": 28 } 13:40
+COSTA_MAO redes_secar alvo=(86, 62) tela=(292.5, 118.0)
+VIGIA redes_secar 2 13:40 (86, 63) chuva
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=3
+COSTA_TRECHO (86, 63) alvo=(86, 63) sol
+COSTA_MAO redes_entregar alvo=(86, 62) tela=(292.5, 118.0)
+VIGIA redes_entregar 3 09:40 (86, 63) sol
+COSTA_TRECHO (112, 52) alvo=(112, 52) sol
+ALVO fazenda(112, 52){ "ok": false, "tipo": "vigia_info", "rotulo": "Alta do meio-dia às 18h", "detalhe_hud": "Volte na alta e anote a nova linha da água." } 10:40
+COSTA_MAO vigia_alta alvo=(112, 51) tela=(337.0, 113.0)
+VIGIA vigia_alta 3 12:00 (112, 52) sol
+COSTA_TRECHO (31, 17) alvo=(31, 17) sol
+CONVERSA teo{ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } (31, 17)(30, 17) 16:00
+VIGIA teo3 3 16:00 (31, 17) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=4
+COSTA_TRECHO (114, 58) alvo=(114, 58) nublado
+VIGIA ceifa 4 10:40 (114, 58) nublado
+COSTA_TRECHO (112, 52) alvo=(112, 52) nublado
+COSTA_MAO vigia_pausa alvo=(112, 51) tela=(337.0, 113.0)
+VIGIA vigia_pausa 4 10:50 (112, 52) nublado
+COSTA_TRECHO (7, 9) alvo=(7, 9) nublado
+ROTA60_OK masculino 4796 passos 4
