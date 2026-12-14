@@ -48,8 +48,8 @@ func fachada(id:String)->Texture2D:
 
 # Fragmentos de piso livre e rostos de parede dos próprios ambientes.
 const MATERIAIS={
-	LOJA:[45,124,112,32,14,8,109,50], GRAO:[61,100,96,29,61,14,77,48],
-	TEO:[5,67,32,47,42,6,9,43], OFICINA:[32,110,112,32,111,7,54,48],
+	LOJA:[45,124,112,32,14,8,109,50], GRAO:[61,100,96,29,90,14,80,48],
+	TEO:[5,67,32,47,16,6,20,13], OFICINA:[32,110,112,32,113,7,64,48],
 	BAKO:[20,70,128,40,16,10,207,48], SECA:[20,92,144,44,16,12,205,48],
 	REDES:[20,74,128,48,16,13,207,46]}
 
@@ -68,25 +68,41 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 		var area:=Rect2i(z[0]*16,z[1]*16,(z[2]-z[0]+1)*16,(z[3]-z[1]+1)*16)
 		var topo:=area.position.y
 		var alt:=mini(48,topo)
-		if setor in ["salao","vento"]: alt=12
+		if setor in ["salao","vento"]: alt=16
 		var fonte:String={"cozinha":OFICINA,"despensa":GRAO,"roda":SECA,"nicho":BAKO}.get(setor,material)
 		painel(a,fonte,area)
-		if alt==12:
+		if alt==16:
 			for x in range(area.position.x,area.end.x,16):
-				colar(a,LOJA,39,93,16,12,x,topo-alt)
+				colar(a,LOJA,39,93,16,16,x,topo-alt)
+		elif fonte==SECA:
+			# Centralizar o conjunto inteiro de janelas. Não cortar o caixilho no recuo.
+			var largura:=72 if area.size.x<144 else 144
+			var sobra:=(area.size.x-largura)/2
+			for borda in [area.position.x,area.end.x-sobra]:
+				for i in range(0,sobra,8):
+					colar(a,SECA,16,12,mini(8,sobra-i),alt,borda+i,topo-alt)
+			colar(a,SECA,18,12,largura,alt,area.position.x+sobra,topo-alt)
 		else:
 			painel(a,fonte,Rect2i(area.position.x,topo-alt,area.size.x,alt),true)
 		for x in [area.position.x-6,area.end.x]:
 			for j in range(topo-alt,area.end.y,48):
 				colar(a,LOJA,123,6,6,mini(48,area.end.y-j),x,j)
 		for x in range(area.position.x,area.end.x,16):
-			colar(a,REDES,20,6,16,5,x,topo-alt)
-			colar(a,LOJA,40,178,16,5,x,area.end.y)
+			colar(a,REDES,20,6,16,7,x,topo-alt)
+			colar(a,"interior_casa_d",32,168,16,8,x,area.end.y)
 	for porta in sd.estrutura.portas_internas:
 		for xy in porta.cells:
-			painel(a,material,Rect2i(xy[0]*16,xy[1]*16,16,16))
+			var u:=int(xy[0])*16
+			var v:=int(xy[1])*16
+			# Soleira de madeira em toda a largura livre. Guarnição do lado sólido.
+			colar(a,GRAO,100,144,16,16,u,v)
+			var vertical:bool="vento" in porta.liga or "salao" in porta.liga
+			if vertical:
+				for borda in [u-4,u+16]: colar(a,LOJA,123,6,4,16,borda,v)
+			else:
+				for borda in [v-4,v+16]: colar(a,REDES,20,6,16,4,u,borda)
 	for xy in sd.saida:
-		colar(a,LOJA,120,176,16,16,xy[0]*16,xy[1]*16)
+		colar(a,GRAO,100,144,16,16,xy[0]*16,xy[1]*16)
 	if sem_moveis: return a
 	match loc:
 		"teo":
