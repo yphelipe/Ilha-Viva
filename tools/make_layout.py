@@ -820,6 +820,8 @@ from caminho_pescadores import montar as montar_pescadores
 montar_pescadores(mapa)
 from padaria_moinho import montar as montar_broa
 montar_broa(mapa)
+from arquitetura_vila import montar as montar_vila
+montar_vila(mapa["salas"])
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 

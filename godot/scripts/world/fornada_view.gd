@@ -61,6 +61,8 @@ func painel(a:Image,fonte:String,p:Rect2i,parede:=false):
 			colar(a,fonte,m[k],m[k+1],mini(m[k+2],p.size.x-x),mini(m[k+3],p.size.y-y),p.position.x+x,p.position.y+y)
 
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
+	if loc in ["teo","oficina","mercearia"]:
+		return preload("res://scripts/world/alas_vila.gd").compor(self,loc,sd,sem_moveis)
 	var a:=Image.create(int(sd.w)*16,int(sd.h)*16,false,Image.FORMAT_RGBA8)
 	var material:String=sd.arte.trim_prefix("sprites/")
 	for setor in sd.alas:
@@ -89,11 +91,6 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 		colar(a,LOJA,120,176,16,16,xy[0]*16,xy[1]*16)
 	if sem_moveis: return a
 	match loc:
-		"teo":
-			colar(a,TEO,4,4,134,63,4,0)
-			colar(a,TEO,46,70,53,35,46,70)
-			colar(a,TEO,140,34,33,70,223,42)
-			colar(a,TEO,117,4,22,35,185,24)
 		"remendos":
 			colar(a,"malha_pendente_mm48",0,0,60,48,201,60)
 			colar(a,"cofo_redes_mm48",0,0,28,30,250,81)

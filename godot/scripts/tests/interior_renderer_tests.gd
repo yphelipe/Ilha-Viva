@@ -282,7 +282,7 @@ func _sala_separada() -> void:
 	w.mostrar_local("teo")
 	check(w._veu != null and w._veu.modulate.a > 0.9, "entrada: comeca no preto")
 	check(not w.terreno.visible and not w.objetos_nodes.casa_teo.visible and w._salas_nodes.teo.visible, "so a sala aparece (terreno e fachada ocultos)")
-	check(w.camera.limit_left == int(-(480 - 11 * 16) * 0.5) and w.camera.limit_right == int(176 + (480 - 176) * 0.5), "camera fixa centraliza a sala 11x9")
+	check(w.camera.limit_left==-96 and w.camera.limit_right==384 and w.camera.limit_top==-7 and w.camera.limit_bottom==263, "camera da sala 18x14 deixa espaço para a barra")
 	w.atualizar(0.0)
 	check(w.clima_view.modo != "chuva", "sem chuva dentro da sala separada")
 	s.minute = 720.0

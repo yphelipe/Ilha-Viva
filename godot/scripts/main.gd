@@ -272,7 +272,7 @@ func _process(dt: float) -> void:
 		_manejo_recente.tempo -= dt
 		if _manejo_recente.tempo <= 0.0:
 			_manejo_recente.clear()
-	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
+	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or (sim.loc != "fazenda" and sim.loc not in trajeto.ALAS) or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
 	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
 		audio.atualizar_abertura(dt, sim)
@@ -355,7 +355,17 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 		sim.facing="cima"
 		_agir()
 
+func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
+	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		trajeto.planejar(sim,c)
+
+func _pode_andar_na_sala()->bool:
+	return _sessao_pronta and not pausado and not tela_aberta and cena==null and pesca==null and acao_bloqueio<=0.0 and _entrada_dir()==Vector2.ZERO and sim.loc in trajeto.ALAS and sim.tool_name()=="mao"
+
 func _mirar_solo(p: Vector2) -> Callable:
+	if _pode_andar_na_sala():
+		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
+		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
 	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
 		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
 		if Rect2(106,10,44,40).has_point(ponto):
