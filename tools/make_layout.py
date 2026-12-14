@@ -814,6 +814,8 @@ from costa_mm56 import ampliar as ampliar_ponta
 ampliar_ponta(mapa)
 from cabo_flores import ampliar as ampliar_cabo
 ampliar_cabo(mapa)
+from plantas_vila import aplicar as aplicar_plantas_vila
+aplicar_plantas_vila(mapa["salas"])
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 
