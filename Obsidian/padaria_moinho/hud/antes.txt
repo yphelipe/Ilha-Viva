@@ -1,0 +1,115 @@
+INTERSECAO padaria junco
+INTERSECAO padaria junco
+INTERSECAO padaria [[P: (336.0, 239.0), S: (16.0, 16.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (224.0, 167.0), S: (81.0, 40.0)], [P: (218.0, 198.0), S: (45.0, 12.0)]]
+INTERSECAO padaria [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (380.0, 234.0), S: (30.0, 30.0)]]
+INTERSECAO padaria [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (224.0, 231.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (258.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (292.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+HUD padaria 960 12:00 sol (152.0, 110.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO padaria junco
+INTERSECAO padaria junco
+INTERSECAO padaria [[P: (388.5, 239.0), S: (16.0, 16.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (276.5, 167.0), S: (81.0, 40.0)], [P: (270.0, 198.0), S: (45.0, 12.0)]]
+INTERSECAO padaria [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (276.5, 231.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (310.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (344.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO padaria [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+HUD padaria 1170 12:00 sol (152.0, 110.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO moinho junco
+INTERSECAO moinho junco
+HUD moinho 960 12:00 sol (168.0, 78.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO moinho junco
+INTERSECAO moinho junco
+HUD moinho 1170 12:00 sol (168.0, 78.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO teo junco
+INTERSECAO teo junco
+HUD teo 960 12:00 sol (72.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO teo junco
+INTERSECAO teo junco
+HUD teo 1170 12:00 sol (72.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO remendos junco
+INTERSECAO remendos junco
+INTERSECAO remendos [[P: (200.0, 183.0), S: (16.0, 16.0)], [P: (203.0, 198.0), S: (75.0, 12.0)]]
+HUD remendos 960 12:00 sol (120.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO remendos junco
+INTERSECAO remendos junco
+INTERSECAO remendos [[P: (252.5, 183.0), S: (16.0, 16.0)], [P: (255.0, 198.0), S: (75.0, 12.0)]]
+HUD remendos 1170 12:00 sol (120.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO trancado junco
+INTERSECAO trancado junco
+HUD trancado 960 12:00 sol (120.0, 142.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO trancado junco
+INTERSECAO trancado junco
+HUD trancado 1170 12:00 sol (120.0, 142.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO secagem junco
+INTERSECAO secagem junco
+INTERSECAO secagem [[P: (208.0, 199.0), S: (16.0, 16.0)], [P: (181.0, 198.0), S: (118.0, 12.0)]]
+HUD secagem 960 12:00 sol (168.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO secagem junco
+INTERSECAO secagem junco
+INTERSECAO secagem [[P: (260.5, 199.0), S: (16.0, 16.0)], [P: (234.0, 198.0), S: (118.0, 12.0)]]
+HUD secagem 1170 12:00 sol (168.0, 126.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO entrada junco
+INTERSECAO entrada junco
+INTERSECAO entrada [[P: (334.0, 207.0), S: (20.0, 30.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (336.0, 239.0), S: (16.0, 16.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (380.0, 234.0), S: (30.0, 30.0)]]
+INTERSECAO entrada [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (224.0, 231.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (258.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (292.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+HUD entrada 960 12:00 sol (264.0, 222.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO entrada junco
+INTERSECAO entrada junco
+INTERSECAO entrada [[P: (386.5, 207.0), S: (20.0, 30.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (388.5, 239.0), S: (16.0, 16.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (276.5, 231.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (310.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (344.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO entrada [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+HUD entrada 1170 12:00 sol (264.0, 222.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO balcao junco
+INTERSECAO balcao junco
+INTERSECAO balcao [[P: (254.0, 191.0), S: (20.0, 30.0)], [P: (207.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO balcao [[P: (336.0, 239.0), S: (16.0, 16.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (224.0, 167.0), S: (81.0, 40.0)], [P: (207.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO balcao [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (380.0, 234.0), S: (30.0, 30.0)]]
+INTERSECAO balcao [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (224.0, 231.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (258.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (292.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+HUD balcao 960 12:00 sol (184.0, 206.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO balcao junco
+INTERSECAO balcao junco
+INTERSECAO balcao [[P: (306.5, 191.0), S: (20.0, 30.0)], [P: (259.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO balcao [[P: (388.5, 239.0), S: (16.0, 16.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (276.5, 167.0), S: (81.0, 40.0)], [P: (259.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO balcao [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (276.5, 231.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (310.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (344.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO balcao [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+HUD balcao 1170 12:00 sol (184.0, 206.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO receita junco
+INTERSECAO receita junco
+INTERSECAO receita [[P: (254.0, 191.0), S: (20.0, 30.0)], [P: (207.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO receita [[P: (336.0, 239.0), S: (16.0, 16.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (224.0, 167.0), S: (81.0, 40.0)], [P: (207.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO receita [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (380.0, 234.0), S: (30.0, 30.0)]]
+INTERSECAO receita [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (224.0, 231.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (258.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (292.0, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (224.0, 239.0), S: (160.0, 8.0)], [P: (326.0, 234.0), S: (32.0, 32.0)]]
+HUD receita 960 12:00 sol (184.0, 206.0) (44.0, 44.0) (30.0, 30.0)
+INTERSECAO receita junco
+INTERSECAO receita junco
+INTERSECAO receita [[P: (306.5, 191.0), S: (20.0, 30.0)], [P: (259.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO receita [[P: (388.5, 239.0), S: (16.0, 16.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (276.5, 167.0), S: (81.0, 40.0)], [P: (259.0, 198.0), S: (67.0, 12.0)]]
+INTERSECAO receita [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (276.5, 231.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (310.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (344.5, 234.0), S: (32.0, 32.0)]]
+INTERSECAO receita [[P: (276.5, 239.0), S: (160.0, 8.0)], [P: (378.5, 234.0), S: (32.0, 32.0)]]
+HUD receita 1170 12:00 sol (184.0, 206.0) (44.0, 44.0) (30.0, 30.0)
+HUD_OFICIOS 1332 historico=true
