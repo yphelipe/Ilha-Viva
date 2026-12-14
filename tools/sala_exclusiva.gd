@@ -19,7 +19,14 @@ func rodar():
 	while is_instance_valid(m.world._veu) and m.world._veu.modulate.a>0:
 		await RenderingServer.frame_post_draw
 	var sala:Node=m.world._salas_nodes[ambiente]
-	preload("padaria_exclusiva.gd").new().instalar(m,s)
+	var arte:=preload("res://scripts/world/oficios_art.gd").new()
+	var alvo:=arte.montar(ambiente,s.lay.sala_dados(ambiente))
+	var fases:=arte.fases()
+	assert(arte.fontes_novas.size()==16 and fases.size()==3)
+	assert(sala.get_child(1).texture.get_image().get_data()==alvo.get_data())
+	for k in 3:
+		assert(fases[k].get_image().get_data()==m.world.fornada.fases[k].get_image().get_data())
+	print("PADARIA_RUNTIME ",arte.fontes_novas.keys())
 	for pose in ["dia","noite","entrada","balcao"]:
 		s.pos=F._centro({"entrada":Vector2i(16,13),"balcao":Vector2i(11,12)}.get(pose,POSICOES[ambiente]))
 		s.minute=1260 if pose=="noite" else 720

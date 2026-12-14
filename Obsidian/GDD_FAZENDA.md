@@ -1,5 +1,12 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 14/12 · Acabamento da Padaria da Praça e oito ofícios
+
+[Capturas e comparação com as referências](OITO_OFICIOS.md) · [Pedidos, débitos e seleção](RECIBOS_OFICIOS.md)
+
+Oito interiores com pisos, paredes e equipamento próprios. 72 originais ativos de 106 gerados por 106 créditos. Saldo final do lote de 614,6. Na padaria, as sete peças novas são exclusivas da sala. O piso de arenito e grés mantém a fiada, com juntas de menor contraste. Lambril, pás, cestos, potes e linho situam a produção em torno do forno e do balcão. Manter entrada e corredor livres, o aviso à esquerda e os três estados da fornada. A malha de colisão e o formato dos saves foram preservados. As alas adicionais de fcb8451a seguem em prova isolada, sem merge.
+
+
 ## Regra permanente de Yan · arte e referências
 
 Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa.

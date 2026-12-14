@@ -24304,7 +24304,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Broad vaulted island masonry bread oven of russet firebricks. Stubby chimney with dark cap, stepped shoulders, deep blac"
+   "note": "Broad vaulted island masonry bread oven of russet firebricks. Stubby chimney with dark cap, stepped shoulders, deep blac",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_padaria_vitrine": {
    "file": "art_candidatos/oficios_exclusivos/oficio_padaria_vitrine.png",
@@ -24316,19 +24317,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Long low bread display counter with a short left return. Restrained petrol blue tongue and groove front, amber hardwood "
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_janela": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_janela.png",
-   "w": 40,
-   "h": 38,
-   "sha256": "ed74bad11af63fd2a6d51fe32f6afdd999ba2bb6eb8688195c2a1e15e6d14692",
-   "pixellab_job": "H2_oficio_padaria_janela:sync",
-   "ledger_id": "H2_oficio_padaria_janela",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Small bakery casement in a dark teal frame. Bright cream and pale blue panes in four equal squares, slender amber sill b"
+   "note": "Long low bread display counter with a short left return. Restrained petrol blue tongue and groove front, amber hardwood ",
+   "selecao_oficios": "Fora"
   },
   "rejeitados/oficios_exclusivos/oficio_padaria_piso": {
    "file": "art_rejeitados/oficios_exclusivos/oficio_padaria_piso.png",
@@ -24340,7 +24330,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
-   "note": "Entire seamless repeating material texture filling the whole rectangle edge to edge. Flat overhead bakery floor surface  | Diorama diagonal com móveis no lugar de superfície plana. Bloqueada configuração de objeto 3/4 para pisos."
+   "note": "Entire seamless repeating material texture filling the whole rectangle edge to edge. Flat overhead bakery floor surface  | Diorama diagonal com móveis no lugar de superfície plana. Bloqueada configuração de objeto 3/4 para pisos.",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_padaria_ladrilho": {
    "file": "art_candidatos/oficios_exclusivos/oficio_padaria_ladrilho.png",
@@ -24352,43 +24343,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Flat top view, uniform red clay square tiles. Grid of six by four full rectangular tiles, slight value variation and spe"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_parede.png",
-   "w": 96,
-   "h": 48,
-   "sha256": "2d3f055d71510c8aeecdd616ce36aa2ca7395b6f8796a3ef5ed4d82642aa909a",
-   "pixellab_job": "H2_oficio_padaria_parede:sync",
-   "ledger_id": "H2_oficio_padaria_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Full bleed flat straight back wall texture from a tropical island bread shop. Pale limewashed apricot plaster above a de"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_preparo": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_preparo.png",
-   "w": 46,
-   "h": 37,
-   "sha256": "3bd5e50707c23d3b9c7360b7f4aa6e507f2f6a86531bf44fed3670a231e322cd",
-   "pixellab_job": "H2_oficio_padaria_preparo:sync",
-   "ledger_id": "H2_oficio_padaria_preparo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Short stout kneading table with two level dark chestnut legs. Cream stone slab with a flour dusted rolling pin and small"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_reserva": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_reserva.png",
-   "w": 34,
-   "h": 35,
-   "sha256": "c201cdb5acf8b1e29136dbec684db122ad058bb3e20b4c39015cd9ce560a2c20",
-   "pixellab_job": "H2_oficio_padaria_reserva:sync",
-   "ledger_id": "H2_oficio_padaria_reserva",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Short bread shop pantry unit on square feet, two open shelves in chestnut sapwood. Three fat flour jars with light blue "
+   "note": "Flat top view, uniform red clay square tiles. Grid of six by four full rectangular tiles, slight value variation and spe",
+   "selecao_oficios": "Fora"
   },
   "rejeitados/oficios_exclusivos/oficio_padaria_retorno": {
    "file": "art_rejeitados/oficios_exclusivos/oficio_padaria_retorno.png",
@@ -24400,79 +24356,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
-   "note": "Small square bread shop checkout stand in painted petrol blue timber with an amber oak countertop. A small polished bras | Caixa em perspectiva diagonal encoberto pelos pães."
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_papeleira": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_papeleira.png",
-   "w": 30,
-   "h": 39,
-   "sha256": "4770c432e28bd93a70a940c5a355d5b902e28d07b533b24f262808a29dfcfea8",
-   "pixellab_job": "H2_oficio_padaria_papeleira:sync",
-   "ledger_id": "H2_oficio_padaria_papeleira",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, hor"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_brasa": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_brasa.png",
-   "w": 25,
-   "h": 19,
-   "sha256": "d279540a674a28c633db562e45689506699db74626935e41810f1ed33d8f922d",
-   "pixellab_job": "H2_oficio_padaria_brasa:sync",
-   "ledger_id": "H2_oficio_padaria_brasa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One tiny low cluster of hot orange and yellow flames licking above a pair of dark charcoal logs. Three short uneven poin"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_broa": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_broa.png",
-   "w": 29,
-   "h": 14,
-   "sha256": "fe40aa59c05cff8ce74d40524ae2ea51a4d9c5f914da5739bc9f7de3c6a7c092",
-   "pixellab_job": "H2_oficio_padaria_broa:sync",
-   "ledger_id": "H2_oficio_padaria_broa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single small squat round baked golden maize loaf with two cream scored cuts on the domed crust. Amber dots and a thin ch"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_batente": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_batente.png",
-   "w": 16,
-   "h": 61,
-   "sha256": "743a654f9c88258165afa4c651ce9d175db0963042c7eecb6f8692f59c60c9a2",
-   "pixellab_job": "H2_oficio_padaria_batente:sync",
-   "ledger_id": "H2_oficio_padaria_batente",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single slim vertical bakery door jamb. Straight dark chestnut upright, beveled honey sapwood ridge along the left edge, "
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_abobada": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_abobada.png",
-   "w": 59,
-   "h": 68,
-   "sha256": "436ebc226b26353ddf469291aafe5bc0a601ac394418b8de49a10f2f75084dcd",
-   "pixellab_job": "H2_oficio_padaria_abobada:sync",
-   "ledger_id": "H2_oficio_padaria_abobada",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Detailed squat brick bakery kiln. Radial arch made of nine individually outlined fired orange bricks with light mortar j"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_expositor": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_expositor.png",
-   "w": 76,
-   "h": 26,
-   "sha256": "b49d490bc45adc61004c58fb6fd145dd0450b3e5896b553c31af9ad8a7d190de",
-   "pixellab_job": "H2_oficio_padaria_expositor:sync",
-   "ledger_id": "H2_oficio_padaria_expositor",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Low bread display case, divided into three distinct shallow trays. Three separate loaves with clear gaps: two scored dar"
+   "note": "Small square bread shop checkout stand in painted petrol blue timber with an amber oak countertop. A small polished bras | Caixa em perspectiva diagonal encoberto pelos pães.",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_padaria_terracota": {
    "file": "art_candidatos/oficios_exclusivos/oficio_padaria_terracota.png",
@@ -24484,19 +24369,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Overhead view of a continuous earthen floor. Full bleed baked clay pavers in staggered broken bond, muted apricot and so"
-  },
-  "candidatos/oficios_exclusivos/oficio_padaria_lajota": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_lajota.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "7b6d6e8aa32d19965e068ccaefb51dc98bd22c4802bc9bb1473d7f5f3de92d36",
-   "pixellab_job": "H2_oficio_padaria_lajota:sync",
-   "ledger_id": "H2_oficio_padaria_lajota",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Subtle handmade horizontal oblong clay bricks of muted warm ochre, alternating lengths, staggered courses of plain ungla"
+   "note": "Overhead view of a continuous earthen floor. Full bleed baked clay pavers in staggered broken bond, muted apricot and so",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_moinho_moega": {
    "file": "art_candidatos/oficios_exclusivos/oficio_moinho_moega.png",
@@ -24508,43 +24382,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A single grain mill machine. Wide rectangular hollow trapezoid hopper of chestnut slats above a circular grey granite mi"
-  },
-  "candidatos/oficios_exclusivos/oficio_moinho_piso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_moinho_piso.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "92c75c807465f37d29d06c1eaba129aaa2b3b8efa23f06decbabeef9dd41beff",
-   "pixellab_job": "H2_oficio_moinho_piso:sync",
-   "ledger_id": "H2_oficio_moinho_piso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Straight overhead view of a continuous surface of wide, worn grey ash wood floorboards in horizontal rows with offset en"
-  },
-  "candidatos/oficios_exclusivos/oficio_moinho_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_moinho_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "e0d625ab95bc9e095fd07505a4f25e88397eca832f480444b7732890505b5a11",
-   "pixellab_job": "H2_oficio_moinho_parede:sync",
-   "ledger_id": "H2_oficio_moinho_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Continuous straight mill back wall. Narrow strip of uneven dark grey river stone blocks at bottom, weathered ochre timbe"
-  },
-  "candidatos/oficios_exclusivos/oficio_moinho_sacos": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_moinho_sacos.png",
-   "w": 44,
-   "h": 29,
-   "sha256": "72bfb87dc322804099ea6603ffc5134e4f62a926bae9c5a8affc4e064870fdb8",
-   "pixellab_job": "H2_oficio_moinho_sacos:sync",
-   "ledger_id": "H2_oficio_moinho_sacos",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Two separate bulging undyed linen flour sacks on one baseline. One short sack open with yellow corn flour, one taller sa"
+   "note": "A single grain mill machine. Wide rectangular hollow trapezoid hopper of chestnut slats above a circular grey granite mi",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_moinho_eixo": {
    "file": "art_candidatos/oficios_exclusivos/oficio_moinho_eixo.png",
@@ -24556,7 +24395,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Heavy horizontal drive shaft facing the viewer. Round iron-bound cogwheel fixed on a squared timber support with a small"
+   "note": "Heavy horizontal drive shaft facing the viewer. Round iron-bound cogwheel fixed on a squared timber support with a small",
+   "selecao_oficios": "Fora"
   },
   "rejeitados/oficios_exclusivos/oficio_moinho_janela": {
    "file": "art_rejeitados/oficios_exclusivos/oficio_moinho_janela.png",
@@ -24568,7 +24408,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
-   "note": "A square watermill window. Bright pale cyan glass, thin dark iron cross muntins, chipped ochre stone sill and short shut | Fachada inteira em vez de janela"
+   "note": "A square watermill window. Bright pale cyan glass, thin dark iron cross muntins, chipped ochre stone sill and short shut | Fachada inteira em vez de janela",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_moinho_funil": {
    "file": "art_candidatos/oficios_exclusivos/oficio_moinho_funil.png",
@@ -24580,55 +24421,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "One enormous broad rectangular wooden hopper. Wide horizontal rim and dark open top over a huge trapezoidal bin narrowin"
-  },
-  "candidatos/oficios_exclusivos/oficio_moinho_caixilho": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_moinho_caixilho.png",
-   "w": 42,
-   "h": 36,
-   "sha256": "7bdaf6642f56464f37f7319b1c97b2ea4045c053b8fc1f08aa7aa73c589a35e4",
-   "pixellab_job": "H2_oficio_moinho_caixilho:sync",
-   "ledger_id": "H2_oficio_moinho_caixilho",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One single rectangular window sash, four panes of pale aqua glass with ivory reflections, broad dark blue painted wooden"
-  },
-  "candidatos/oficios_exclusivos/oficio_mercearia_peso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_peso.png",
-   "w": 102,
-   "h": 41,
-   "sha256": "4bf7ca010f15c60523c52f8bfb57ba6d5b6a4da7b53c6064c21be1b9b4572995",
-   "pixellab_job": "H2_oficio_mercearia_peso:sync",
-   "ledger_id": "H2_oficio_mercearia_peso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Long grocery counter with a brass weighing scale standing on top at center, shiny golden dial, copper pan, a small bag o"
-  },
-  "candidatos/oficios_exclusivos/oficio_mercearia_estoque": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_estoque.png",
-   "w": 88,
-   "h": 25,
-   "sha256": "cd01dc3f917d0c205f908fb26e148e4cf3371f62aa7ab5c0a9b52f294f0852ec",
-   "pixellab_job": "H2_oficio_mercearia_estoque:sync",
-   "ledger_id": "H2_oficio_mercearia_estoque",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Wide well stocked grocery shelves. Three tiers of amber preserves, little blue jars, folded rice bags and open red spice"
-  },
-  "candidatos/oficios_exclusivos/oficio_mercearia_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_parede.png",
-   "w": 112,
-   "h": 32,
-   "sha256": "821528a7df654b4bf9fbef8708e7b881d5582fc931e1059e9aa24448fb72d249",
-   "pixellab_job": "H2_oficio_mercearia_parede:sync",
-   "ledger_id": "H2_oficio_mercearia_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Straight front wall of a tropical spice shop. Sunflower yellow limewash with a forest green dado, central rectangular sh"
+   "note": "One enormous broad rectangular wooden hopper. Wide horizontal rim and dark open top over a huge trapezoidal bin narrowin",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_mercearia_piso": {
    "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_piso.png",
@@ -24640,103 +24434,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Overhead continuous pale honey maple strip flooring. Flat staggered parquet laid horizontally, very sparse nail holes, s"
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_remendo": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_remendo.png",
-   "w": 94,
-   "h": 37,
-   "sha256": "4f87acba881502d977d0cf6d8ed8a32c426ca0b15c2349e07e18a69b0509ec83",
-   "pixellab_job": "H3_oficio_remendos_remendo:sync",
-   "ledger_id": "H3_oficio_remendos_remendo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Pale thick shipwright bench, a visibly damaged loop of blue fishing net spread across the top. Netting shuttle and a gol"
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_malha": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_malha.png",
-   "w": 62,
-   "h": 46,
-   "sha256": "628195b629c4d6b5d648131cb46045a489f875ea2844f06e79cd9f479ca22ca5",
-   "pixellab_job": "H3_oficio_remendos_malha:sync",
-   "ledger_id": "H3_oficio_remendos_malha",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A draped emerald hand knotted seine with large open diamond holes and knotted scalloped ends. Tied to two posts, heavy n"
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_cortica": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_cortica.png",
-   "w": 41,
-   "h": 32,
-   "sha256": "f9e205df7e73606c1900c56013bf82f634e1fd5226c80c69cc19a8dcf426617d",
-   "pixellab_job": "H3_oficio_remendos_cortica:sync",
-   "ledger_id": "H3_oficio_remendos_cortica",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A short tarred rope curving between iron hooks with three hanging oval cork floats, each marked by one line of ivory pai"
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "cf344ce89ef857e9a2e4115c4adcf09d7165b3ca00f11df4958374ffea1a40ea",
-   "pixellab_job": "H3_oficio_remendos_parede:sync",
-   "ledger_id": "H3_oficio_remendos_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Interior wall in bleached turquoise boards, dark salt-stained lower strakes, slim rusty hooks on an upper horizontal rai"
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_janela": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_janela.png",
-   "w": 34,
-   "h": 33,
-   "sha256": "f6625cce32569a9d3434955812b91c3307ab2855be6c17eaf237cd9773e98ad6",
-   "pixellab_job": "H3_oficio_remendos_janela:sync",
-   "ledger_id": "H3_oficio_remendos_janela",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A wide low porthole made of brass and salvaged teak, pale sea foam reflections, four little rivets and a rope border."
-  },
-  "candidatos/oficios_exclusivos/oficio_remendos_conves": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_remendos_conves.png",
-   "w": 96,
-   "h": 64,
-   "sha256": "16dadffdac9a3db952172c247d2408d116261fd583524873f1a033fc72802d1f",
-   "pixellab_job": "H3_oficio_remendos_conves:sync",
-   "ledger_id": "H3_oficio_remendos_conves",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Direct overhead texture of narrow warm pale palm planks in even horizontal courses. Tiny dark paired wooden peg heads, s"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_cartas": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_cartas.png",
-   "w": 58,
-   "h": 29,
-   "sha256": "cbfda1e1e1f28b6f4f97edd79786d9c4af235b90ad936c7f1dd3cf528296ecde",
-   "pixellab_job": "H4_oficio_teo_cartas:sync",
-   "ledger_id": "H4_oficio_teo_cartas",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Short chart table of carved tropical teak on two heavy feet. A cream parchment coastal chart lies open across the tablet"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_leito": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_leito.png",
-   "w": 28,
-   "h": 52,
-   "sha256": "7572d6a1828fb62a4c85be4c82ce36a4d209fee33a2c42c56a9604fc585291f3",
-   "pixellab_job": "H4_oficio_teo_leito:sync",
-   "ledger_id": "H4_oficio_teo_leito",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One narrow wooden daybed seen from foot end. Small ivory pillow at the top under a dark teak headboard. Thick marine blu"
+   "note": "Overhead continuous pale honey maple strip flooring. Flat staggered parquet laid horizontally, very sparse nail holes, s",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_teo_anzol": {
    "file": "art_candidatos/oficios_exclusivos/oficio_teo_anzol.png",
@@ -24748,67 +24447,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A ship cabin wall rail with three neat loops of pale coir line, dangling carved blue cork floats, one tiny brass bell an"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_piso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_piso.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "19e0792130fbc84cb8c75372282dbcb5e2794c0e9675a15e41336d5f5bfbc96b",
-   "pixellab_job": "H4_oficio_teo_piso:sync",
-   "ledger_id": "H4_oficio_teo_piso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Sun bleached honey palm wood boards, long slim strips with dark dovetail plugs and soft ivory edge highlights, worn matt"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "34dd09acda72b8fa08eae2485c01e8174009d34b1fbe3c571ee2bf9241c9880e",
-   "pixellab_job": "H4_oficio_teo_parede:sync",
-   "ledger_id": "H4_oficio_teo_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Seaside cabin wall in chalk washed sea glass blue, dark navy tongue and groove lower boards with brass hooks. Chunky car"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_janela": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_janela.png",
-   "w": 34,
-   "h": 27,
-   "sha256": "be778386a39f5e872e9989f45f0059ef766da5a4a7354fca1f576328036cac36",
-   "pixellab_job": "H4_oficio_teo_janela:sync",
-   "ledger_id": "H4_oficio_teo_janela",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One marine cabin window, salt blue shutters flung open, warm four pane sash, simple brass latch. Light glints on the pal"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_encaixes": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_encaixes.png",
-   "w": 99,
-   "h": 40,
-   "sha256": "1656defe4b67641394f7507367b5fb6f352a48d90e6708f36c4b43498c0b2759",
-   "pixellab_job": "H4_oficio_oficina_encaixes:sync",
-   "ledger_id": "H4_oficio_oficina_encaixes",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Massive golden hardwood joinery workbench, finely cut dovetails in the broad front rail. One green iron vise on the left"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_torno": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_torno.png",
-   "w": 42,
-   "h": 23,
-   "sha256": "a580b02673fdf8d8bdc6e30bb76036aed12239d391d840b3e703ecb9e24aa846",
-   "pixellab_job": "H4_oficio_oficina_torno:sync",
-   "ledger_id": "H4_oficio_oficina_torno",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Small traditional wood lathe. Pale spindle between olive green headstocks, brass crank and rounded flywheel at the right"
+   "note": "A ship cabin wall rail with three neat loops of pale coir line, dangling carved blue cork floats, one tiny brass bell an",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_cama": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_cama.png",
@@ -24820,7 +24460,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A broad handmade double bed with a carved chestnut headboard, two offset pillows in cotton pillowcases, folded brick red"
+   "note": "A broad handmade double bed with a carved chestnut headboard, two offset pillows in cotton pillowcases, folded brick red",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_copa": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_copa.png",
@@ -24832,31 +24473,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Low two-door pine kitchen dresser, turned handles. A squat teal enamel kettle, two clay bowls and a folded cloth on top."
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_piso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_piso.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "444ef919a2d59684947e699079ab1185919ad56c396f550f5ba2966507f4d3de",
-   "pixellab_job": "H4_oficio_oficina_piso:sync",
-   "ledger_id": "H4_oficio_oficina_piso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Top view of a continuous floor of small irregular warm grey basalt flagstones. Faint ochre edges, low contrast thin ston"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "65b464ebd1bb26579593f23aa54fdbcf5134b7e8f5a29b0d0afab89846ffff1c",
-   "pixellab_job": "H4_oficio_oficina_parede:sync",
-   "ledger_id": "H4_oficio_oficina_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Carpenter interior back wall, apricot plaster with dark carved wood framing. Thick lower strip of river stones, ochre sh"
+   "note": "Low two-door pine kitchen dresser, turned handles. A squat teal enamel kettle, two clay bowls and a folded cloth on top.",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_janela": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_janela.png",
@@ -24868,31 +24486,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Rectangular carpentry workshop window, green painted casement, four upper clear glass panes and deep wooden ledge with b"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_tear": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_tear.png",
-   "w": 76,
-   "h": 48,
-   "sha256": "c4a74b6a803d2c900459e08a0882d0882016eb75715d0384b97a28861e6a5bf1",
-   "pixellab_job": "H4_oficio_trancado_tear:sync",
-   "ledger_id": "H4_oficio_trancado_tear",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A raffia weaving frame upright on a low timber bench. Parallel vertical strands of golden raffia, partial coral and gree"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_cestos": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_cestos.png",
-   "w": 42,
-   "h": 23,
-   "sha256": "8f95077d579a834fa3e48101b8e700b9f22b0b44624dcf2e39149bd5f7602f97",
-   "pixellab_job": "H4_oficio_trancado_cestos:sync",
-   "ledger_id": "H4_oficio_trancado_cestos",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Two nesting hand woven sisal baskets. One round chestnut rim with cream weave and a large flat oval basket with dark che"
+   "note": "Rectangular carpentry workshop window, green painted casement, four upper clear glass panes and deep wooden ledge with b",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_trancado_trama": {
    "file": "art_candidatos/oficios_exclusivos/oficio_trancado_trama.png",
@@ -24904,43 +24499,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Compact finishing table with a rolled red raffia runner tied by a turquoise cord on a pale wood worktop, brass shears an"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_piso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_piso.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "392897e9a33fbfa6b9c0c9bfd0569c515da555e27bde414d2a7ae9247aaa1381",
-   "pixellab_job": "H4_oficio_trancado_piso:sync",
-   "ledger_id": "H4_oficio_trancado_piso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Top view of tightly woven pale tan raffia mat flooring. Subtle horizontal chevron fibers in short runs, slight value cha"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "91df8bb631779d95ead13a6cabb469019cc7f7c79f78fd66450244f04e9b0102",
-   "pixellab_job": "H4_oficio_trancado_parede:sync",
-   "ledger_id": "H4_oficio_trancado_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Warm pale ochre clay back wall of a raffia school. Narrow terracotta lower panels, dark tropical timber crown with braid"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_janela": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_janela.png",
-   "w": 40,
-   "h": 36,
-   "sha256": "d59c187baf74038f5a5cc258f01aeba5945374e215a7a9398b1efd6e9c15bd1e",
-   "pixellab_job": "H4_oficio_trancado_janela:sync",
-   "ledger_id": "H4_oficio_trancado_janela",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A bright square four pane window with short tied open madder red linen curtains. Bamboo curtain pole and woven sill."
+   "note": "Compact finishing table with a rolled red raffia runner tied by a turquoise cord on a pale wood worktop, brass shears an",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_secagem_varal": {
    "file": "art_candidatos/oficios_exclusivos/oficio_secagem_varal.png",
@@ -24952,67 +24512,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "An empty straight drying horse for fibers. Two weathered dark upright posts joined by a long pale bamboo spar with two b"
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_reserva": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_reserva.png",
-   "w": 43,
-   "h": 30,
-   "sha256": "eb409289ad46c341336886449f4c7584ecf8963b52a5890448d5572d7c5c3142",
-   "pixellab_job": "H4_oficio_secagem_reserva:sync",
-   "ledger_id": "H4_oficio_secagem_reserva",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Shallow slatted wooden bin filled with rolled broad green pandanus leaves neatly tied with ochre rope. Two upright corne"
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_umida": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_umida.png",
-   "w": 53,
-   "h": 29,
-   "sha256": "dc8138965b1cf7d0a373427c744ef148524315908b9a8a6bc5282f0af9068997",
-   "pixellab_job": "H4_oficio_secagem_umida:sync",
-   "ledger_id": "H4_oficio_secagem_umida",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Three hanging flat bunches of freshly cut dark blue green pandanus strips, bound at the top with brown cord, droplets at"
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_seca": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_seca.png",
-   "w": 42,
-   "h": 26,
-   "sha256": "19e943dab7a729c057876f4efc378e275726626fafa9bb1f289babbf6b2c206b",
-   "pixellab_job": "H4_oficio_secagem_seca:sync",
-   "ledger_id": "H4_oficio_secagem_seca",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Three suspended bunches of dry golden raffia, tied into separate bundles with bright coral bindings. Uneven frayed pale "
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_piso": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_piso.png",
-   "w": 112,
-   "h": 64,
-   "sha256": "5f07aa1daadf642b575db2081093ebe1ca2e5ae35d3fccf6e644d0c3144efa86",
-   "pixellab_job": "H4_oficio_secagem_piso:sync",
-   "ledger_id": "H4_oficio_secagem_piso",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Flat overhead view of clean narrow reed drying shed floor planks in a horizontal running bond, warm toasted bamboo with "
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_parede": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_parede.png",
-   "w": 112,
-   "h": 48,
-   "sha256": "433756ca535a7941fd7915c133f686fe478c244d8b042c7c9da40194a96ea5ea",
-   "pixellab_job": "H4_oficio_secagem_parede:sync",
-   "ledger_id": "H4_oficio_secagem_parede",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Exact front wall. A broad open horizontal louvered window in the middle of pale sand plaster with teal painted slatted s"
+   "note": "An empty straight drying horse for fibers. Two weathered dark upright posts joined by a long pale bamboo spar with two b",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_teo_fogo": {
    "file": "art_candidatos/oficios_exclusivos/oficio_teo_fogo.png",
@@ -25024,19 +24525,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A squat cast iron fisherman's stove on stone feet, ash door, short chimney and a small copper kettle with a loop handle,"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_cofo": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_cofo.png",
-   "w": 26,
-   "h": 26,
-   "sha256": "9c7f5b0acda1bcbfc27c5f2c4598e5baaa4ff24d7ba328b04aee1676903e1287",
-   "pixellab_job": "H1_oficio_teo_cofo:sync",
-   "ledger_id": "H1_oficio_teo_cofo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A short woven reed creel with a blue fishing net spilling out, two small coral floats and a loop of rope, oval rim. Orth"
+   "note": "A squat cast iron fisherman's stove on stone feet, ash door, short chimney and a small copper kettle with a loop handle,",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_mercearia_colcha": {
    "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_colcha.png",
@@ -25048,31 +24538,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Single narrow pine bed seen from the foot, simple white pillow and a raspberry and ivory patchwork quilt with a folded t"
-  },
-  "candidatos/oficios_exclusivos/oficio_mercearia_especiarias": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_especiarias.png",
-   "w": 16,
-   "h": 33,
-   "sha256": "eb9a97725794b46026fe70644e5c2f024ac7cfefcd66e70887f1a17ca8d34e87",
-   "pixellab_job": "H1_oficio_mercearia_especiarias:sync",
-   "ledger_id": "H1_oficio_mercearia_especiarias",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Open tall burlap sack full of bright yellow turmeric with rolled rim, woven raw flax tied with a blue stripe. Orthograph"
-  },
-  "candidatos/oficios_exclusivos/oficio_mercearia_conservas": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_conservas.png",
-   "w": 32,
-   "h": 30,
-   "sha256": "c42c7c54888bd5f6dc8440e2f489d05c46600ece553c50f98572c0f4fcb52c8b",
-   "pixellab_job": "H1_oficio_mercearia_conservas:sync",
-   "ledger_id": "H1_oficio_mercearia_conservas",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Low wooden crate containing two large stoneware preserve jars, one wider than the other, blue glaze, linen lids tied wit"
+   "note": "Single narrow pine bed seen from the foot, simple white pillow and a raspberry and ivory patchwork quilt with a folded t",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_escrivaninha": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_escrivaninha.png",
@@ -25084,7 +24551,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A carpenter's small writing desk, dark polished hardwood, two drawers, on top an open ivory ledger with a pencil, rolled"
+   "note": "A carpenter's small writing desk, dark polished hardwood, two drawers, on top an open ivory ledger with a pencil, rolled",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_ferragens": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_ferragens.png",
@@ -25096,67 +24564,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Low open joiner's toolbox with a high arch handle, tiny metal clamps and hand planes, faded red lacquer, brass trim. Ort"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_painel": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_painel.png",
-   "w": 62,
-   "h": 27,
-   "sha256": "45f528ed6fb97737e4684ded805764325d87e94e1085998924eb754b3f0d8868",
-   "pixellab_job": "H4_oficio_oficina_painel:sync",
-   "ledger_id": "H4_oficio_oficina_painel",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Carpenters tool board. Long dark chestnut wooden wall rack with several hanging short bright steel hand tools, metal han"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_bascula": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_bascula.png",
-   "w": 40,
-   "h": 32,
-   "sha256": "b376bd73a3e5e3ce323453b2f0349ab556e1c876f8e1afd06305548170e2e339",
-   "pixellab_job": "H4_oficio_oficina_bascula:sync",
-   "ledger_id": "H4_oficio_oficina_bascula",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A single rectangular carpentry shop window seen from inside. Six frosted pale blue glass panes split by dark wooden mull"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_orcamentos": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_orcamentos.png",
-   "w": 46,
-   "h": 35,
-   "sha256": "ea92c48c893c46d9d1b232761624727d0ee0d5994dcd4b3db5304078a8e78e80",
-   "pixellab_job": "H4_oficio_oficina_orcamentos:sync",
-   "ledger_id": "H4_oficio_oficina_orcamentos",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Wide frontal plan chest, narrow top of polished golden wood, two wide visible drawers with blue enamel knobs, white scro"
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_aparas": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_aparas.png",
-   "w": 19,
-   "h": 36,
-   "sha256": "4d4720a48fec80c999862ea6445e9ae542ff70d845551f6451500569f31ea717",
-   "pixellab_job": "H4_oficio_oficina_aparas:sync",
-   "ledger_id": "H4_oficio_oficina_aparas",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Bound upright bundle of five rough planks of different lengths, several wood cut ends showing, two dark blue horizontal "
-  },
-  "candidatos/oficios_exclusivos/oficio_oficina_oleo": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_oleo.png",
-   "w": 19,
-   "h": 30,
-   "sha256": "3518c660c8958aab41526090c61aaa2555daf115c821a2f79dfa564e1783c6f0",
-   "pixellab_job": "H4_oficio_oficina_oleo:sync",
-   "ledger_id": "H4_oficio_oficina_oleo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Short round blue metal pail containing two wide gold and red wood staining brushes, curved handle rests against bright e"
+   "note": "Low open joiner's toolbox with a high arch handle, tiny metal clamps and hand planes, faded red lacquer, brass trim. Ort",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_oficina_mesa_casa": {
    "file": "art_candidatos/oficios_exclusivos/oficio_oficina_mesa_casa.png",
@@ -25168,19 +24577,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Warm home kitchen table, red cotton runner hanging at left, ceramic jug and little bread plate at right. Flat horizontal"
-  },
-  "candidatos/oficios_exclusivos/oficio_teo_chapa": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_teo_chapa.png",
-   "w": 50,
-   "h": 45,
-   "sha256": "6cf779c4cccd815036dc9d96457f8b18f9e499ceae8f0168d83de87a798c664e",
-   "pixellab_job": "H4_oficio_teo_chapa:sync",
-   "ledger_id": "H4_oficio_teo_chapa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Wide iron cookstove front. Horizontal blackened iron hotplate, tiny copper kettle and chimney, blue enameled square fire"
+   "note": "Warm home kitchen table, red cotton runner hanging at left, ceramic jug and little bread plate at right. Flat horizontal",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_teo_cabide": {
    "file": "art_candidatos/oficios_exclusivos/oficio_teo_cabide.png",
@@ -25192,7 +24590,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Fisherman wall pegs with a hanging coil of ochre rope on left, short blue net with small coral floats and a steel hook b"
+   "note": "Fisherman wall pegs with a hanging coil of ochre rope on left, short blue net with small coral floats and a steel hook b",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_teo_lampiao": {
    "file": "art_candidatos/oficios_exclusivos/oficio_teo_lampiao.png",
@@ -25204,7 +24603,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A small storm oil lamp with brass loop and amber flame on a tiny blue bedside cabinet with one drawer. Front and centere"
+   "note": "A small storm oil lamp with brass loop and amber flame on a tiny blue bedside cabinet with one drawer. Front and centere",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_teo_agua": {
    "file": "art_candidatos/oficios_exclusivos/oficio_teo_agua.png",
@@ -25216,43 +24616,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Tall narrow terracotta water jug with thick indigo salt glaze and a short woven rope handle, small cream stopper. Rounde"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_acabamento": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_acabamento.png",
-   "w": 48,
-   "h": 29,
-   "sha256": "61d2ea6e112374e296d64cdd3937842b493ffbee751a72d257989734851b3eaf",
-   "pixellab_job": "H4_oficio_trancado_acabamento:sync",
-   "ledger_id": "H4_oficio_trancado_acabamento",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Front view weaving bench. Perfectly level pale wood top with a long flat crimson raffia braid and two ochre fiber spools"
-  },
-  "candidatos/oficios_exclusivos/oficio_trancado_faixa": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_trancado_faixa.png",
-   "w": 34,
-   "h": 14,
-   "sha256": "98156d40d115649531403d76c1fa522c1f459f8c63443b4af72cd7aa9d3801b7",
-   "pixellab_job": "H4_oficio_trancado_faixa:sync",
-   "ledger_id": "H4_oficio_trancado_faixa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single flat horizontal woven raffia sash. Fine red central chevron motif and gold border on teal blue band, short pale y"
-  },
-  "candidatos/oficios_exclusivos/oficio_secagem_travessa": {
-   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_travessa.png",
-   "w": 80,
-   "h": 40,
-   "sha256": "212a4579de3b5972a75ab0b788ababdef53d0677ed29fc261d3db3a48625c0f3",
-   "pixellab_job": "H4_oficio_secagem_travessa:sync",
-   "ledger_id": "H4_oficio_secagem_travessa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equ"
+   "note": "Tall narrow terracotta water jug with thick indigo salt glaze and a short woven rope handle, small cream stopper. Rounde",
+   "selecao_oficios": "Ala separada"
   },
   "candidatos/oficios_exclusivos/oficio_moinho_polia": {
    "file": "art_candidatos/oficios_exclusivos/oficio_moinho_polia.png",
@@ -25264,7 +24629,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Single circular mill pulley mounted flush on wall, straight face with bronze rim, central peg, four oak spokes and a nar"
+   "note": "Single circular mill pulley mounted flush on wall, straight face with bronze rim, central peg, four oak spokes and a nar",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_moinho_rodizio": {
    "file": "art_candidatos/oficios_exclusivos/oficio_moinho_rodizio.png",
@@ -25276,7 +24642,8 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Front view of short wooden grain chute lodged in a broad block masonry base of hewn granite stones. Wooden spout centere"
+   "note": "Front view of short wooden grain chute lodged in a broad block masonry base of hewn granite stones. Wooden spout centere",
+   "selecao_oficios": "Fora"
   },
   "candidatos/oficios_exclusivos/oficio_mercearia_cafe": {
    "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_cafe.png",
@@ -25288,7 +24655,1454 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "One small glossy coffee plant with two red berries and deep green lanceolate leaves in a carved terracotta planter. Sing"
+   "note": "One small glossy coffee plant with two red berries and deep green lanceolate leaves in a carved terracotta planter. Sing",
+   "selecao_oficios": "Ala separada"
+  },
+  "candidatos/oficios_exclusivos/oficio_moinho_transmissao": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_moinho_transmissao.png",
+   "w": 38,
+   "h": 39,
+   "sha256": "b272541f6dd1c18f3d3aba4401894619ac32675b1e6b8288b5fcbde0726ea4cf",
+   "pixellab_job": "H2_oficio_moinho_transmissao:sync",
+   "ledger_id": "H2_oficio_moinho_transmissao",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Mill drive shaft on a low bolted oak trestle seen straight ahead. A brass and cast iron toothed cog wheel seen face on, ",
+   "selecao_oficios": "Fora"
+  },
+  "candidatos/oficios_exclusivos/oficio_oficina_botija": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_botija.png",
+   "w": 20,
+   "h": 28,
+   "sha256": "4c2c65b4d33aada3fde38531e079409e93f36f886514781909986ca3633d5d2b",
+   "pixellab_job": "H4_oficio_oficina_botija:sync",
+   "ledger_id": "H4_oficio_oficina_botija",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One small round blue glazed pottery water jug on low bare wooden stool. White lip and tiny dark handle. Orthographic fro",
+   "selecao_oficios": "Ala separada"
+  },
+  "candidatos/oficios_exclusivos/oficio_oficina_samambaia": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_oficina_samambaia.png",
+   "w": 24,
+   "h": 30,
+   "sha256": "3fa13904694bc3101daa5064c87f0b73e562ea64291d3aa0d4f1a2716d206553",
+   "pixellab_job": "H4_oficio_oficina_samambaia:sync",
+   "ledger_id": "H4_oficio_oficina_samambaia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A tiny bushy hanging fern with cascading green fronds in short blue and cream clay pot. Crisp jade leaves. Orthographic ",
+   "selecao_oficios": "Ala separada"
+  },
+  "candidatos/oficios_exclusivos/oficio_mercearia_caixa": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_caixa.png",
+   "w": 31,
+   "h": 25,
+   "sha256": "7abed1b8b8b8221cf55cd76ef87b61dd4c2a872a950dcf8cdac56c1ab643dd80",
+   "pixellab_job": "H2_oficio_mercearia_caixa:sync",
+   "ledger_id": "H2_oficio_mercearia_caixa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A wide shallow open crate with an assortment of green gourds and red onions visible at the top. Indigo painted front pla",
+   "selecao_oficios": "Ala separada"
+  },
+  "sprites/oficio_padaria_janela": {
+   "file": "godot/art/sprites/oficio_padaria_janela.png",
+   "w": 40,
+   "h": 38,
+   "sha256": "ed74bad11af63fd2a6d51fe32f6afdd999ba2bb6eb8688195c2a1e15e6d14692",
+   "pixellab_job": "H2_oficio_padaria_janela:sync",
+   "ledger_id": "H2_oficio_padaria_janela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small bakery casement in a dark teal frame. Bright cream and pale blue panes in four equal squares, slender amber sill b",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_preparo": {
+   "file": "godot/art/sprites/oficio_padaria_preparo.png",
+   "w": 46,
+   "h": 37,
+   "sha256": "3bd5e50707c23d3b9c7360b7f4aa6e507f2f6a86531bf44fed3670a231e322cd",
+   "pixellab_job": "H2_oficio_padaria_preparo:sync",
+   "ledger_id": "H2_oficio_padaria_preparo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short stout kneading table with two level dark chestnut legs. Cream stone slab with a flour dusted rolling pin and small",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_reserva": {
+   "file": "godot/art/sprites/oficio_padaria_reserva.png",
+   "w": 34,
+   "h": 35,
+   "sha256": "c201cdb5acf8b1e29136dbec684db122ad058bb3e20b4c39015cd9ce560a2c20",
+   "pixellab_job": "H2_oficio_padaria_reserva:sync",
+   "ledger_id": "H2_oficio_padaria_reserva",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short bread shop pantry unit on square feet, two open shelves in chestnut sapwood. Three fat flour jars with light blue ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_papeleira": {
+   "file": "godot/art/sprites/oficio_padaria_papeleira.png",
+   "w": 30,
+   "h": 39,
+   "sha256": "4770c432e28bd93a70a940c5a355d5b902e28d07b533b24f262808a29dfcfea8",
+   "pixellab_job": "H2_oficio_padaria_papeleira:sync",
+   "ledger_id": "H2_oficio_padaria_papeleira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, hor",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_brasa": {
+   "file": "godot/art/sprites/oficio_padaria_brasa.png",
+   "w": 25,
+   "h": 19,
+   "sha256": "d279540a674a28c633db562e45689506699db74626935e41810f1ed33d8f922d",
+   "pixellab_job": "H2_oficio_padaria_brasa:sync",
+   "ledger_id": "H2_oficio_padaria_brasa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One tiny low cluster of hot orange and yellow flames licking above a pair of dark charcoal logs. Three short uneven poin",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_broa": {
+   "file": "godot/art/sprites/oficio_padaria_broa.png",
+   "w": 29,
+   "h": 14,
+   "sha256": "fe40aa59c05cff8ce74d40524ae2ea51a4d9c5f914da5739bc9f7de3c6a7c092",
+   "pixellab_job": "H2_oficio_padaria_broa:sync",
+   "ledger_id": "H2_oficio_padaria_broa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single small squat round baked golden maize loaf with two cream scored cuts on the domed crust. Amber dots and a thin ch",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_batente": {
+   "file": "godot/art/sprites/oficio_padaria_batente.png",
+   "w": 16,
+   "h": 61,
+   "sha256": "743a654f9c88258165afa4c651ce9d175db0963042c7eecb6f8692f59c60c9a2",
+   "pixellab_job": "H2_oficio_padaria_batente:sync",
+   "ledger_id": "H2_oficio_padaria_batente",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slim vertical bakery door jamb. Straight dark chestnut upright, beveled honey sapwood ridge along the left edge, ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_abobada": {
+   "file": "godot/art/sprites/oficio_padaria_abobada.png",
+   "w": 59,
+   "h": 68,
+   "sha256": "436ebc226b26353ddf469291aafe5bc0a601ac394418b8de49a10f2f75084dcd",
+   "pixellab_job": "H2_oficio_padaria_abobada:sync",
+   "ledger_id": "H2_oficio_padaria_abobada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Detailed squat brick bakery kiln. Radial arch made of nine individually outlined fired orange bricks with light mortar j",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_expositor": {
+   "file": "godot/art/sprites/oficio_padaria_expositor.png",
+   "w": 76,
+   "h": 26,
+   "sha256": "b49d490bc45adc61004c58fb6fd145dd0450b3e5896b553c31af9ad8a7d190de",
+   "pixellab_job": "H2_oficio_padaria_expositor:sync",
+   "ledger_id": "H2_oficio_padaria_expositor",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low bread display case, divided into three distinct shallow trays. Three separate loaves with clear gaps: two scored dar",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_arenito": {
+   "file": "godot/art/sprites/oficio_padaria_arenito.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "31447eb92066618d2bc1bd456f39b76500ba17d9dad6bc4ab8edb70f7164f503",
+   "pixellab_job": "H2_oficio_padaria_arenito:sync",
+   "ledger_id": "H2_oficio_padaria_arenito",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless orthographic top down texture of worn pale warm biscuit stone tiles laid in staggered running bond. Close light",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_gres": {
+   "file": "godot/art/sprites/oficio_padaria_gres.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "c5b590fb23e7f38ac45afd3dba5ad6178670760472c2f12c19a2c3c9a06e3453",
+   "pixellab_job": "H2_oficio_padaria_gres:sync",
+   "ledger_id": "H2_oficio_padaria_gres",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless game floor tile. Muted almond clay flagstones with short subtle scuffs, weathered sandstone grains. Broad recta",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_lambril": {
+   "file": "godot/art/sprites/oficio_padaria_lambril.png",
+   "w": 96,
+   "h": 48,
+   "sha256": "1b58a2716bcdf28b1ac8a32caa2341f99a890654ee6d353382f690b9422bc40a",
+   "pixellab_job": "H2_oficio_padaria_lambril:sync",
+   "ledger_id": "H2_oficio_padaria_lambril",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One continuous flat bakery interior wall panel. Upper ivory limewash plaster. A long muted spruce green wainscot of vert",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_cestos": {
+   "file": "godot/art/sprites/oficio_padaria_cestos.png",
+   "w": 38,
+   "h": 26,
+   "sha256": "9daf296a3b83ba4642c51f9ee7956767ad35569fbbd5fc468090ac6e0cf78845",
+   "pixellab_job": "H2_oficio_padaria_cestos:sync",
+   "ledger_id": "H2_oficio_padaria_cestos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Two stacked low oval wicker proofing baskets on a bakery shelf. Pale woven raffia, raw cream linen lining folded over on",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_linho": {
+   "file": "godot/art/sprites/oficio_padaria_linho.png",
+   "w": 36,
+   "h": 27,
+   "sha256": "afd940c9786c676788bcabba2b04f2d3c891f1c26973621db28b61fe6605f8d5",
+   "pixellab_job": "H2_oficio_padaria_linho:sync",
+   "ledger_id": "H2_oficio_padaria_linho",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single folded raw linen cloth draped over a short horizontal kitchen towel bar. Cream fabric with two woven indigo strip",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_pas": {
+   "file": "godot/art/sprites/oficio_padaria_pas.png",
+   "w": 24,
+   "h": 33,
+   "sha256": "ac1457c7721a8a3c265ca8332f9f2ff1d6142c7c9c445696b843e71bb15fedf6",
+   "pixellab_job": "H2_oficio_padaria_pas:sync",
+   "ledger_id": "H2_oficio_padaria_pas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Two narrow wooden baker paddles hung from brass hooks on a short walnut wall rail. Honey colored flat rounded blades at ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_padaria_farinha": {
+   "file": "godot/art/sprites/oficio_padaria_farinha.png",
+   "w": 52,
+   "h": 24,
+   "sha256": "a68a06874958504486a7d686e68c662f2fa6438a9f8ce9064c26e254e136e50a",
+   "pixellab_job": "H2_oficio_padaria_farinha:sync",
+   "ledger_id": "H2_oficio_padaria_farinha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small hanging kitchen wall shelf. Three squat ceramic flour jars, one malachite green with pale lid, one ivory with blue",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a padaria"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_piso": {
+   "file": "godot/art/sprites/oficio_moinho_piso.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "92c75c807465f37d29d06c1eaba129aaa2b3b8efa23f06decbabeef9dd41beff",
+   "pixellab_job": "H2_oficio_moinho_piso:sync",
+   "ledger_id": "H2_oficio_moinho_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight overhead view of a continuous surface of wide, worn grey ash wood floorboards in horizontal rows with offset en",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_parede": {
+   "file": "godot/art/sprites/oficio_moinho_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "e0d625ab95bc9e095fd07505a4f25e88397eca832f480444b7732890505b5a11",
+   "pixellab_job": "H2_oficio_moinho_parede:sync",
+   "ledger_id": "H2_oficio_moinho_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Continuous straight mill back wall. Narrow strip of uneven dark grey river stone blocks at bottom, weathered ochre timbe",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_esteio": {
+   "file": "godot/art/sprites/oficio_moinho_esteio.png",
+   "w": 14,
+   "h": 61,
+   "sha256": "96f0293f63e828479ac9742ada25407fe120e8ba64c489c58a089e0a95e60259",
+   "pixellab_job": "H2_oficio_moinho_esteio:sync",
+   "ledger_id": "H2_oficio_moinho_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, dark chestnut beams with square steel",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_caixilho": {
+   "file": "godot/art/sprites/oficio_moinho_caixilho.png",
+   "w": 42,
+   "h": 36,
+   "sha256": "7bdaf6642f56464f37f7319b1c97b2ea4045c053b8fc1f08aa7aa73c589a35e4",
+   "pixellab_job": "H2_oficio_moinho_caixilho:sync",
+   "ledger_id": "H2_oficio_moinho_caixilho",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One single rectangular window sash, four panes of pale aqua glass with ivory reflections, broad dark blue painted wooden",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_sacos": {
+   "file": "godot/art/sprites/oficio_moinho_sacos.png",
+   "w": 44,
+   "h": 29,
+   "sha256": "72bfb87dc322804099ea6603ffc5134e4f62a926bae9c5a8affc4e064870fdb8",
+   "pixellab_job": "H2_oficio_moinho_sacos:sync",
+   "ledger_id": "H2_oficio_moinho_sacos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Two separate bulging undyed linen flour sacks on one baseline. One short sack open with yellow corn flour, one taller sa",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_bica": {
+   "file": "godot/art/sprites/oficio_moinho_bica.png",
+   "w": 50,
+   "h": 44,
+   "sha256": "b7703b06ca0f5f4d319abec543f21226cd58a96bdacb6c714dee3574f234f65b",
+   "pixellab_job": "H2_oficio_moinho_bica:sync",
+   "ledger_id": "H2_oficio_moinho_bica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Pair of heavy timber posts support a wide blue grey iron flour spout. Square oak platform and wide open gap below the ce",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_engrenagem": {
+   "file": "godot/art/sprites/oficio_moinho_engrenagem.png",
+   "w": 34,
+   "h": 34,
+   "sha256": "a6b18101efbada62467c01575d1663996f44148a06b99e3040ad10c84832fbb9",
+   "pixellab_job": "H2_oficio_moinho_engrenagem:sync",
+   "ledger_id": "H2_oficio_moinho_engrenagem",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One single large round bronze cog, circular brass wheel with eight square teeth, bright hub and black central hole. Perf",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_tremonha": {
+   "file": "godot/art/sprites/oficio_moinho_tremonha.png",
+   "w": 46,
+   "h": 54,
+   "sha256": "c4b89b101af7e107227644b8260c42550a38d686ed3aee177a026355506160bf",
+   "pixellab_job": "H2_oficio_moinho_tremonha:sync",
+   "ledger_id": "H2_oficio_moinho_tremonha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Large old grain hopper machine. Open top shows dark recessed mouth in a thick rectangular timber rim. Inlaid trapezoid b",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_moinho_medida": {
+   "file": "godot/art/sprites/oficio_moinho_medida.png",
+   "w": 30,
+   "h": 18,
+   "sha256": "ff23f11a5e4d9e0ac35331336e3e998b67b5b351eba2aca51357088e52e8ff95",
+   "pixellab_job": "H2_oficio_moinho_medida:sync",
+   "ledger_id": "H2_oficio_moinho_medida",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single shallow mound of golden corn kernels filling a wide wooden rectangular grain measure with a narrow dark front l",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a moinho"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_piso": {
+   "file": "godot/art/sprites/oficio_teo_piso.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "19e0792130fbc84cb8c75372282dbcb5e2794c0e9675a15e41336d5f5bfbc96b",
+   "pixellab_job": "H4_oficio_teo_piso:sync",
+   "ledger_id": "H4_oficio_teo_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Sun bleached honey palm wood boards, long slim strips with dark dovetail plugs and soft ivory edge highlights, worn matt",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_parede": {
+   "file": "godot/art/sprites/oficio_teo_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "34dd09acda72b8fa08eae2485c01e8174009d34b1fbe3c571ee2bf9241c9880e",
+   "pixellab_job": "H4_oficio_teo_parede:sync",
+   "ledger_id": "H4_oficio_teo_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seaside cabin wall in chalk washed sea glass blue, dark navy tongue and groove lower boards with brass hooks. Chunky car",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_esteio": {
+   "file": "godot/art/sprites/oficio_teo_esteio.png",
+   "w": 14,
+   "h": 60,
+   "sha256": "4bb6569e7cca93e4e96b3ca1d9da7bd4a6afa9d91fdabf4f744286851b9a199d",
+   "pixellab_job": "H4_oficio_teo_esteio:sync",
+   "ledger_id": "H4_oficio_teo_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, dark waxed oak with warm copper bands",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_janela": {
+   "file": "godot/art/sprites/oficio_teo_janela.png",
+   "w": 34,
+   "h": 27,
+   "sha256": "be778386a39f5e872e9989f45f0059ef766da5a4a7354fca1f576328036cac36",
+   "pixellab_job": "H4_oficio_teo_janela:sync",
+   "ledger_id": "H4_oficio_teo_janela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One marine cabin window, salt blue shutters flung open, warm four pane sash, simple brass latch. Light glints on the pal",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_chapa": {
+   "file": "godot/art/sprites/oficio_teo_chapa.png",
+   "w": 50,
+   "h": 45,
+   "sha256": "6cf779c4cccd815036dc9d96457f8b18f9e499ceae8f0168d83de87a798c664e",
+   "pixellab_job": "H4_oficio_teo_chapa:sync",
+   "ledger_id": "H4_oficio_teo_chapa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wide iron cookstove front. Horizontal blackened iron hotplate, tiny copper kettle and chimney, blue enameled square fire",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_cofo": {
+   "file": "godot/art/sprites/oficio_teo_cofo.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "9c7f5b0acda1bcbfc27c5f2c4598e5baaa4ff24d7ba328b04aee1676903e1287",
+   "pixellab_job": "H1_oficio_teo_cofo:sync",
+   "ledger_id": "H1_oficio_teo_cofo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A short woven reed creel with a blue fishing net spilling out, two small coral floats and a loop of rope, oval rim. Orth",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_cartas": {
+   "file": "godot/art/sprites/oficio_teo_cartas.png",
+   "w": 58,
+   "h": 29,
+   "sha256": "cbfda1e1e1f28b6f4f97edd79786d9c4af235b90ad936c7f1dd3cf528296ecde",
+   "pixellab_job": "H4_oficio_teo_cartas:sync",
+   "ledger_id": "H4_oficio_teo_cartas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short chart table of carved tropical teak on two heavy feet. A cream parchment coastal chart lies open across the tablet",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_leito": {
+   "file": "godot/art/sprites/oficio_teo_leito.png",
+   "w": 28,
+   "h": 52,
+   "sha256": "7572d6a1828fb62a4c85be4c82ce36a4d209fee33a2c42c56a9604fc585291f3",
+   "pixellab_job": "H4_oficio_teo_leito:sync",
+   "ledger_id": "H4_oficio_teo_leito",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One narrow wooden daybed seen from foot end. Small ivory pillow at the top under a dark teak headboard. Thick marine blu",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_conves": {
+   "file": "godot/art/sprites/oficio_remendos_conves.png",
+   "w": 96,
+   "h": 64,
+   "sha256": "16dadffdac9a3db952172c247d2408d116261fd583524873f1a033fc72802d1f",
+   "pixellab_job": "H3_oficio_remendos_conves:sync",
+   "ledger_id": "H3_oficio_remendos_conves",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Direct overhead texture of narrow warm pale palm planks in even horizontal courses. Tiny dark paired wooden peg heads, s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_parede": {
+   "file": "godot/art/sprites/oficio_remendos_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "cf344ce89ef857e9a2e4115c4adcf09d7165b3ca00f11df4958374ffea1a40ea",
+   "pixellab_job": "H3_oficio_remendos_parede:sync",
+   "ledger_id": "H3_oficio_remendos_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Interior wall in bleached turquoise boards, dark salt-stained lower strakes, slim rusty hooks on an upper horizontal rai",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_esteio": {
+   "file": "godot/art/sprites/oficio_remendos_esteio.png",
+   "w": 11,
+   "h": 26,
+   "sha256": "d858bd35e2352882603faf54a5fbf8eb77010ad1cd799619ce1bc60c1ec92116",
+   "pixellab_job": "H3_oficio_remendos_esteio:sync",
+   "ledger_id": "H3_oficio_remendos_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, weathered pale driftwood with teal pa",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_janela": {
+   "file": "godot/art/sprites/oficio_remendos_janela.png",
+   "w": 34,
+   "h": 33,
+   "sha256": "f6625cce32569a9d3434955812b91c3307ab2855be6c17eaf237cd9773e98ad6",
+   "pixellab_job": "H3_oficio_remendos_janela:sync",
+   "ledger_id": "H3_oficio_remendos_janela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A wide low porthole made of brass and salvaged teak, pale sea foam reflections, four little rivets and a rope border.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_remendo": {
+   "file": "godot/art/sprites/oficio_remendos_remendo.png",
+   "w": 94,
+   "h": 37,
+   "sha256": "4f87acba881502d977d0cf6d8ed8a32c426ca0b15c2349e07e18a69b0509ec83",
+   "pixellab_job": "H3_oficio_remendos_remendo:sync",
+   "ledger_id": "H3_oficio_remendos_remendo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Pale thick shipwright bench, a visibly damaged loop of blue fishing net spread across the top. Netting shuttle and a gol",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_cortica": {
+   "file": "godot/art/sprites/oficio_remendos_cortica.png",
+   "w": 41,
+   "h": 32,
+   "sha256": "f9e205df7e73606c1900c56013bf82f634e1fd5226c80c69cc19a8dcf426617d",
+   "pixellab_job": "H3_oficio_remendos_cortica:sync",
+   "ledger_id": "H3_oficio_remendos_cortica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A short tarred rope curving between iron hooks with three hanging oval cork floats, each marked by one line of ivory pai",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_malha": {
+   "file": "godot/art/sprites/oficio_remendos_malha.png",
+   "w": 62,
+   "h": 46,
+   "sha256": "628195b629c4d6b5d648131cb46045a489f875ea2844f06e79cd9f479ca22ca5",
+   "pixellab_job": "H3_oficio_remendos_malha:sync",
+   "ledger_id": "H3_oficio_remendos_malha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A draped emerald hand knotted seine with large open diamond holes and knotted scalloped ends. Tied to two posts, heavy n",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_piso": {
+   "file": "godot/art/sprites/oficio_secagem_piso.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "5f07aa1daadf642b575db2081093ebe1ca2e5ae35d3fccf6e644d0c3144efa86",
+   "pixellab_job": "H4_oficio_secagem_piso:sync",
+   "ledger_id": "H4_oficio_secagem_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Flat overhead view of clean narrow reed drying shed floor planks in a horizontal running bond, warm toasted bamboo with ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_parede": {
+   "file": "godot/art/sprites/oficio_secagem_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "433756ca535a7941fd7915c133f686fe478c244d8b042c7c9da40194a96ea5ea",
+   "pixellab_job": "H4_oficio_secagem_parede:sync",
+   "ledger_id": "H4_oficio_secagem_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Exact front wall. A broad open horizontal louvered window in the middle of pale sand plaster with teal painted slatted s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_esteio": {
+   "file": "godot/art/sprites/oficio_secagem_esteio.png",
+   "w": 14,
+   "h": 61,
+   "sha256": "406584c06d25693ddd9b2271ab98cf5b734f0dbeca16e6aaa708183c20b68caa",
+   "pixellab_job": "H4_oficio_secagem_esteio:sync",
+   "ledger_id": "H4_oficio_secagem_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, whitewashed timber with cobalt metal ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_reserva": {
+   "file": "godot/art/sprites/oficio_secagem_reserva.png",
+   "w": 43,
+   "h": 30,
+   "sha256": "eb409289ad46c341336886449f4c7584ecf8963b52a5890448d5572d7c5c3142",
+   "pixellab_job": "H4_oficio_secagem_reserva:sync",
+   "ledger_id": "H4_oficio_secagem_reserva",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Shallow slatted wooden bin filled with rolled broad green pandanus leaves neatly tied with ochre rope. Two upright corne",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_travessa": {
+   "file": "godot/art/sprites/oficio_secagem_travessa.png",
+   "w": 80,
+   "h": 40,
+   "sha256": "212a4579de3b5972a75ab0b788ababdef53d0677ed29fc261d3db3a48625c0f3",
+   "pixellab_job": "H4_oficio_secagem_travessa:sync",
+   "ledger_id": "H4_oficio_secagem_travessa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_umida": {
+   "file": "godot/art/sprites/oficio_secagem_umida.png",
+   "w": 53,
+   "h": 29,
+   "sha256": "dc8138965b1cf7d0a373427c744ef148524315908b9a8a6bc5282f0af9068997",
+   "pixellab_job": "H4_oficio_secagem_umida:sync",
+   "ledger_id": "H4_oficio_secagem_umida",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Three hanging flat bunches of freshly cut dark blue green pandanus strips, bound at the top with brown cord, droplets at",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_seca": {
+   "file": "godot/art/sprites/oficio_secagem_seca.png",
+   "w": 42,
+   "h": 26,
+   "sha256": "19e943dab7a729c057876f4efc378e275726626fafa9bb1f289babbf6b2c206b",
+   "pixellab_job": "H4_oficio_secagem_seca:sync",
+   "ledger_id": "H4_oficio_secagem_seca",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Three suspended bunches of dry golden raffia, tied into separate bundles with bright coral bindings. Uneven frayed pale ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_piso": {
+   "file": "godot/art/sprites/oficio_trancado_piso.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "392897e9a33fbfa6b9c0c9bfd0569c515da555e27bde414d2a7ae9247aaa1381",
+   "pixellab_job": "H4_oficio_trancado_piso:sync",
+   "ledger_id": "H4_oficio_trancado_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Top view of tightly woven pale tan raffia mat flooring. Subtle horizontal chevron fibers in short runs, slight value cha",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_parede": {
+   "file": "godot/art/sprites/oficio_trancado_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "91df8bb631779d95ead13a6cabb469019cc7f7c79f78fd66450244f04e9b0102",
+   "pixellab_job": "H4_oficio_trancado_parede:sync",
+   "ledger_id": "H4_oficio_trancado_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Warm pale ochre clay back wall of a raffia school. Narrow terracotta lower panels, dark tropical timber crown with braid",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_esteio": {
+   "file": "godot/art/sprites/oficio_trancado_esteio.png",
+   "w": 16,
+   "h": 62,
+   "sha256": "c5a16f9fc970f9167c5fa20bd84ca4b14c577ace8bb64abc12107e0550be6076",
+   "pixellab_job": "H4_oficio_trancado_esteio:sync",
+   "ledger_id": "H4_oficio_trancado_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, lacquered mahogany bound with pale wo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_janela": {
+   "file": "godot/art/sprites/oficio_trancado_janela.png",
+   "w": 40,
+   "h": 36,
+   "sha256": "d59c187baf74038f5a5cc258f01aeba5945374e215a7a9398b1efd6e9c15bd1e",
+   "pixellab_job": "H4_oficio_trancado_janela:sync",
+   "ledger_id": "H4_oficio_trancado_janela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A bright square four pane window with short tied open madder red linen curtains. Bamboo curtain pole and woven sill.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_acabamento": {
+   "file": "godot/art/sprites/oficio_trancado_acabamento.png",
+   "w": 48,
+   "h": 29,
+   "sha256": "61d2ea6e112374e296d64cdd3937842b493ffbee751a72d257989734851b3eaf",
+   "pixellab_job": "H4_oficio_trancado_acabamento:sync",
+   "ledger_id": "H4_oficio_trancado_acabamento",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Front view weaving bench. Perfectly level pale wood top with a long flat crimson raffia braid and two ochre fiber spools",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_tear": {
+   "file": "godot/art/sprites/oficio_trancado_tear.png",
+   "w": 76,
+   "h": 48,
+   "sha256": "c4a74b6a803d2c900459e08a0882d0882016eb75715d0384b97a28861e6a5bf1",
+   "pixellab_job": "H4_oficio_trancado_tear:sync",
+   "ledger_id": "H4_oficio_trancado_tear",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A raffia weaving frame upright on a low timber bench. Parallel vertical strands of golden raffia, partial coral and gree",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_cestos": {
+   "file": "godot/art/sprites/oficio_trancado_cestos.png",
+   "w": 42,
+   "h": 23,
+   "sha256": "8f95077d579a834fa3e48101b8e700b9f22b0b44624dcf2e39149bd5f7602f97",
+   "pixellab_job": "H4_oficio_trancado_cestos:sync",
+   "ledger_id": "H4_oficio_trancado_cestos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Two nesting hand woven sisal baskets. One round chestnut rim with cream weave and a large flat oval basket with dark che",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_trancado_faixa": {
+   "file": "godot/art/sprites/oficio_trancado_faixa.png",
+   "w": 34,
+   "h": 14,
+   "sha256": "98156d40d115649531403d76c1fa522c1f459f8c63443b4af72cd7aa9d3801b7",
+   "pixellab_job": "H4_oficio_trancado_faixa:sync",
+   "ledger_id": "H4_oficio_trancado_faixa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single flat horizontal woven raffia sash. Fine red central chevron motif and gold border on teal blue band, short pale y",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a trancado"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_piso_ceramico": {
+   "file": "godot/art/sprites/oficio_mercearia_piso_ceramico.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "a3aa651e0f0533e47952f63dc456e3056a3e10c224cf3e290d7b5169a450fcff",
+   "pixellab_job": "H2_oficio_mercearia_piso_ceramico:sync",
+   "ledger_id": "H2_oficio_mercearia_piso_ceramico",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless flat repeating texture of muted mauve clay floor in staggered rows. Subtle individual rectangular earthenware t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_parede": {
+   "file": "godot/art/sprites/oficio_mercearia_parede.png",
+   "w": 112,
+   "h": 32,
+   "sha256": "821528a7df654b4bf9fbef8708e7b881d5582fc931e1059e9aa24448fb72d249",
+   "pixellab_job": "H2_oficio_mercearia_parede:sync",
+   "ledger_id": "H2_oficio_mercearia_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight front wall of a tropical spice shop. Sunflower yellow limewash with a forest green dado, central rectangular sh",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_esteio": {
+   "file": "godot/art/sprites/oficio_mercearia_esteio.png",
+   "w": 16,
+   "h": 60,
+   "sha256": "060b91661b1c1b1559539c491e155cdeb0a46443a1961cf6efdc9ccd8b12a51d",
+   "pixellab_job": "H2_oficio_mercearia_esteio:sync",
+   "ledger_id": "H2_oficio_mercearia_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, honey wood with carved emerald green ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_peso": {
+   "file": "godot/art/sprites/oficio_mercearia_peso.png",
+   "w": 102,
+   "h": 41,
+   "sha256": "4bf7ca010f15c60523c52f8bfb57ba6d5b6a4da7b53c6064c21be1b9b4572995",
+   "pixellab_job": "H2_oficio_mercearia_peso:sync",
+   "ledger_id": "H2_oficio_mercearia_peso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Long grocery counter with a brass weighing scale standing on top at center, shiny golden dial, copper pan, a small bag o",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_estoque": {
+   "file": "godot/art/sprites/oficio_mercearia_estoque.png",
+   "w": 88,
+   "h": 25,
+   "sha256": "cd01dc3f917d0c205f908fb26e148e4cf3371f62aa7ab5c0a9b52f294f0852ec",
+   "pixellab_job": "H2_oficio_mercearia_estoque:sync",
+   "ledger_id": "H2_oficio_mercearia_estoque",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wide well stocked grocery shelves. Three tiers of amber preserves, little blue jars, folded rice bags and open red spice",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_especiarias": {
+   "file": "godot/art/sprites/oficio_mercearia_especiarias.png",
+   "w": 16,
+   "h": 33,
+   "sha256": "eb9a97725794b46026fe70644e5c2f024ac7cfefcd66e70887f1a17ca8d34e87",
+   "pixellab_job": "H1_oficio_mercearia_especiarias:sync",
+   "ledger_id": "H1_oficio_mercearia_especiarias",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Open tall burlap sack full of bright yellow turmeric with rolled rim, woven raw flax tied with a blue stripe. Orthograph",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_conservas": {
+   "file": "godot/art/sprites/oficio_mercearia_conservas.png",
+   "w": 32,
+   "h": 30,
+   "sha256": "c42c7c54888bd5f6dc8440e2f489d05c46600ece553c50f98572c0f4fcb52c8b",
+   "pixellab_job": "H1_oficio_mercearia_conservas:sync",
+   "ledger_id": "H1_oficio_mercearia_conservas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low wooden crate containing two large stoneware preserve jars, one wider than the other, blue glaze, linen lids tied wit",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_piso": {
+   "file": "godot/art/sprites/oficio_oficina_piso.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "444ef919a2d59684947e699079ab1185919ad56c396f550f5ba2966507f4d3de",
+   "pixellab_job": "H4_oficio_oficina_piso:sync",
+   "ledger_id": "H4_oficio_oficina_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Top view of a continuous floor of small irregular warm grey basalt flagstones. Faint ochre edges, low contrast thin ston",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_parede": {
+   "file": "godot/art/sprites/oficio_oficina_parede.png",
+   "w": 112,
+   "h": 48,
+   "sha256": "65b464ebd1bb26579593f23aa54fdbcf5134b7e8f5a29b0d0afab89846ffff1c",
+   "pixellab_job": "H4_oficio_oficina_parede:sync",
+   "ledger_id": "H4_oficio_oficina_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Carpenter interior back wall, apricot plaster with dark carved wood framing. Thick lower strip of river stones, ochre sh",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_esteio": {
+   "file": "godot/art/sprites/oficio_oficina_esteio.png",
+   "w": 14,
+   "h": 64,
+   "sha256": "9c67ea3ee6163d2a74c726e3fa386f6627b82950ae1c9c7c1cee67a5e85b0042",
+   "pixellab_job": "H4_oficio_oficina_esteio:sync",
+   "ledger_id": "H4_oficio_oficina_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single slender straight upright square timber structural post. Interior room edge, oiled redwood with dovetail detailing",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_bascula": {
+   "file": "godot/art/sprites/oficio_oficina_bascula.png",
+   "w": 40,
+   "h": 32,
+   "sha256": "b376bd73a3e5e3ce323453b2f0349ab556e1c876f8e1afd06305548170e2e339",
+   "pixellab_job": "H4_oficio_oficina_bascula:sync",
+   "ledger_id": "H4_oficio_oficina_bascula",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single rectangular carpentry shop window seen from inside. Six frosted pale blue glass panes split by dark wooden mull",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_encaixes": {
+   "file": "godot/art/sprites/oficio_oficina_encaixes.png",
+   "w": 99,
+   "h": 40,
+   "sha256": "1656defe4b67641394f7507367b5fb6f352a48d90e6708f36c4b43498c0b2759",
+   "pixellab_job": "H4_oficio_oficina_encaixes:sync",
+   "ledger_id": "H4_oficio_oficina_encaixes",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Massive golden hardwood joinery workbench, finely cut dovetails in the broad front rail. One green iron vise on the left",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_torno": {
+   "file": "godot/art/sprites/oficio_oficina_torno.png",
+   "w": 42,
+   "h": 23,
+   "sha256": "a580b02673fdf8d8bdc6e30bb76036aed12239d391d840b3e703ecb9e24aa846",
+   "pixellab_job": "H4_oficio_oficina_torno:sync",
+   "ledger_id": "H4_oficio_oficina_torno",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small traditional wood lathe. Pale spindle between olive green headstocks, brass crank and rounded flywheel at the right",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_orcamentos": {
+   "file": "godot/art/sprites/oficio_oficina_orcamentos.png",
+   "w": 46,
+   "h": 35,
+   "sha256": "ea92c48c893c46d9d1b232761624727d0ee0d5994dcd4b3db5304078a8e78e80",
+   "pixellab_job": "H4_oficio_oficina_orcamentos:sync",
+   "ledger_id": "H4_oficio_oficina_orcamentos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wide frontal plan chest, narrow top of polished golden wood, two wide visible drawers with blue enamel knobs, white scro",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_oleo": {
+   "file": "godot/art/sprites/oficio_oficina_oleo.png",
+   "w": 19,
+   "h": 30,
+   "sha256": "3518c660c8958aab41526090c61aaa2555daf115c821a2f79dfa564e1783c6f0",
+   "pixellab_job": "H4_oficio_oficina_oleo:sync",
+   "ledger_id": "H4_oficio_oficina_oleo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short round blue metal pail containing two wide gold and red wood staining brushes, curved handle rests against bright e",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_painel": {
+   "file": "godot/art/sprites/oficio_oficina_painel.png",
+   "w": 62,
+   "h": 27,
+   "sha256": "45f528ed6fb97737e4684ded805764325d87e94e1085998924eb754b3f0d8868",
+   "pixellab_job": "H4_oficio_oficina_painel:sync",
+   "ledger_id": "H4_oficio_oficina_painel",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Carpenters tool board. Long dark chestnut wooden wall rack with several hanging short bright steel hand tools, metal han",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_oficina_aparas": {
+   "file": "godot/art/sprites/oficio_oficina_aparas.png",
+   "w": 19,
+   "h": 36,
+   "sha256": "4d4720a48fec80c999862ea6445e9ae542ff70d845551f6451500569f31ea717",
+   "pixellab_job": "H4_oficio_oficina_aparas:sync",
+   "ledger_id": "H4_oficio_oficina_aparas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Bound upright bundle of five rough planks of different lengths, several wood cut ends showing, two dark blue horizontal ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/OITO_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a oficina"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_padaria_lajota": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_lajota.png",
+   "w": 112,
+   "h": 64,
+   "sha256": "7b6d6e8aa32d19965e068ccaefb51dc98bd22c4802bc9bb1473d7f5f3de92d36",
+   "pixellab_job": "H2_oficio_padaria_lajota:sync",
+   "ledger_id": "H2_oficio_padaria_lajota",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Subtle handmade horizontal oblong clay bricks of muted warm ochre, alternating lengths, staggered courses of plain ungla",
+   "selecao_oficios": "Fora"
+  },
+  "candidatos/oficios_exclusivos/oficio_padaria_parede": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_padaria_parede.png",
+   "w": 96,
+   "h": 48,
+   "sha256": "2d3f055d71510c8aeecdd616ce36aa2ca7395b6f8796a3ef5ed4d82642aa909a",
+   "pixellab_job": "H2_oficio_padaria_parede:sync",
+   "ledger_id": "H2_oficio_padaria_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Full bleed flat straight back wall texture from a tropical island bread shop. Pale limewashed apricot plaster above a de",
+   "selecao_oficios": "Fora"
   }
  },
  "verificacao_mm27": {

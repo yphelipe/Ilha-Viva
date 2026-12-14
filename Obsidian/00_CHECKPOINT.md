@@ -1,5 +1,12 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Acabamento da Padaria da Praça e oito ofícios
+
+[Capturas e comparação com as referências](OITO_OFICIOS.md) · [Pedidos, débitos e seleção](RECIBOS_OFICIOS.md)
+
+Oito interiores com pisos, paredes e equipamento próprios. 72 originais ativos de 106 gerados por 106 créditos. Saldo final do lote de 614,6. Na padaria, as sete peças novas são exclusivas da sala. O piso de arenito e grés mantém a fiada, com juntas de menor contraste. Lambril, pás, cestos, potes e linho situam a produção em torno do forno e do balcão. Manter entrada e corredor livres, o aviso à esquerda e os três estados da fornada. A malha de colisão e o formato dos saves foram preservados. As alas adicionais de fcb8451a seguem em prova isolada, sem merge.
+
+
 ## 14/12 · Ofícios exclusivos e saldo disponível
 
 **Política vigente de Yan · 14/12/2026.** Para todo o Ilha Viva, usar conforme a necessidade até o saldo existente e confirmado da PixelLab. Substitui reservas, tetos internos de fase, lote e categoria (inclusive H1–H4 e os 7 de arquitetura) e pedidos de autorização por cota em documentos anteriores. Sem compra, recarga ou saldo negativo. Valores antigos servem à auditoria. Fila paga única via tools/pl.py, custo conhecido, conferência de saldo e pendências, deduplicação, recibo, ID, hash e conciliação após cada pedido. Em divergência, suspender débitos. Yan autoriza revisar, corrigir e integrar autonomamente o que passar na câmera do jogo contra o ZIP das 17h12, com escala, contorno, perspectiva, materiais, cores, luz e função próprios, circulação e colisões verificadas nos dois avatares. Manter fora o que destoar. A autonomia não reabilita rejeitos nem atribui inspeções pessoais a Yan.

@@ -1,0 +1,10 @@
+PADARIA_RUNTIME ["arenito", "gres", "lambril", "batente", "janela", "pas", "farinha", "reserva", "abobada", "preparo", "linho", "papeleira", "cestos", "expositor", "brasa", "broa"]
+SALA masculino dia (152.0, 110.0) 720.0 1 Forno frio
+SALA masculino dia (152.0, 110.0) 720.0 2 Forno frio
+SALA masculino noite (152.0, 110.0) 1260.0 1 Forno frio
+SALA masculino noite (152.0, 110.0) 1260.0 2 Forno frio
+SALA masculino entrada (264.0, 222.0) 720.0 1
+SALA masculino entrada (264.0, 222.0) 720.0 2
+SALA masculino balcao (184.0, 206.0) 720.0 1 Receita de broa
+SALA masculino balcao (184.0, 206.0) 720.0 2 Receita de broa
+SALA_EXCLUSIVA_OK padaria masculino

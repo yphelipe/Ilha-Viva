@@ -1,0 +1,37 @@
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+COSTA_TRECHO (11, 14) alvo=(11, 14) sol
+COSTA_TRECHO (75, 8) alvo=(75, 8) sol
+EIXO moinho(3, 7)(56.0, 119.5){  }
+EIXO moinho(10, 7)(168.0, 119.5){  }
+OCLUSAO feminino (168.0, 117.0002) (-100.0, -100.0)
+LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
+EIXO moinho(14, 7)(231.0, 117.0002){  }
+EIXO moinho(14, 6)(231.0, 103.0002){  }
+EIXO moinho(19, 6)(311.5, 103.0002){  }
+LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
+EIXO moinho(14, 6)(231.0, 101.0){  }
+EIXO moinho(14, 4)(231.0, 69.50003){  }
+EIXO moinho(10, 4)(168.0, 69.50003){  }
+OCLUSAO feminino (168.0, 69.50003) (19.0, 1.500031)
+EIXO moinho(8, 4)(136.5, 69.50003){  }
+TRAVESSIA_MOEGA feminino [9, 10, 11]
+TRAVESSIA_MOEGA feminino [11, 10, 9]
+EIXO moinho(8, 7)(136.5, 122.0){  }
+OCLUSAO feminino (136.5, 122.0) (-100.0, -100.0)
+EIXO moinho(3, 7)(56.0, 122.0){  }
+COSTA_TRECHO (58, 28) alvo=(58, 28) sol
+EIXO padaria(16, 10)(264.0, 166.0){  }
+EIXO padaria(12, 10)(201.0, 166.0){  }
+EIXO padaria(12, 6)(201.0, 103.0){  }
+EIXO padaria(3, 6)(54.0, 103.0){  }
+EIXO padaria(9, 6)(152.0, 103.0){  }
+LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+LOTE padaria (9, 6) { "tipo": "broa", "op": "tirar", "rotulo": "Retirar broa", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+EIXO padaria(12, 6)(201.0, 101.0001){  }
+EIXO padaria(12, 10)(201.0, 167.5001){  }
+EIXO padaria(16, 10)(264.0, 167.5001){  }
+COSTA_TRECHO (52, 18) alvo=(52, 18) sol
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+BROA_OK feminino vida_livre ouro=610 passos=679

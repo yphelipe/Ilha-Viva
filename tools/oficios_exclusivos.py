@@ -21,7 +21,7 @@ def preparar(sala, item):
     lot = sala.get("lotes", {}).get(item[0], sala["lote"])
     nome, w, h, uso, descricao, seed = item
     rid = f"oficio_{sala['id']}_{nome}"
-    plano = nome in ("conves","lajota", "terracota", "ladrilho", "parede", "piso")
+    plano = nome in ("gres","arenito","lambril","piso_ceramico","conves","lajota", "terracota", "ladrilho", "parede", "piso")
     if sala["id"]=="padaria" and nome=="piso":
         raise SystemExit("Diorama recusado, configuração bloqueada")
     formas = sala.get("guias", {}).get(nome)
@@ -39,7 +39,7 @@ def preparar(sala, item):
     return dict(rid=rid, w=w, h=h, fam="objeto", cat="arquitetura", lot=lot,
                 desc=descricao, seed=seed, superficie=plano, mobiliario_vila=not plano,
                 init_ref=guia(rid,(w,h),formas) if formas else None, init_strength={"lajota":134,"abobada":39,"expositor":41,"terracota":68}.get(nome,sala.get("forca",{}).get(nome,105)),
-                view="low top-down" if nome in ("conves","piso","ladrilho","terracota","lajota") else "side",
+                view="low top-down" if nome in ("gres","arenito","piso_ceramico","conves","piso","ladrilho","terracota","lajota") else "side",
                 paleta=PALETA, destino=DESTINO,
                 negativo="characters, furniture, sky, frame, border, cast shadows, horizon, text, perspective lines" if plano else pl_metodo.NEGATIVO_VILA+", letters, floating feet",
                 shading="detailed shading",detail="highly detailed")

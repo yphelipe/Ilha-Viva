@@ -1100,6 +1100,798 @@
     36
    ],
    "nota": "Pescadores, escala nativa da peça."
+  },
+  "oficio_padaria_janela": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    40,
+    40
+   ],
+   "exemplo": "padaria · janela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_preparo": {
+   "h": [
+    37,
+    37
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "padaria · preparo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_reserva": {
+   "h": [
+    35,
+    35
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "padaria · reserva no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_papeleira": {
+   "h": [
+    39,
+    39
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "padaria · papeleira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_brasa": {
+   "h": [
+    19,
+    19
+   ],
+   "w": [
+    25,
+    25
+   ],
+   "exemplo": "padaria · brasa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_broa": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    29,
+    29
+   ],
+   "exemplo": "padaria · broa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_batente": {
+   "h": [
+    61,
+    61
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "padaria · batente no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_abobada": {
+   "h": [
+    68,
+    68
+   ],
+   "w": [
+    59,
+    59
+   ],
+   "exemplo": "padaria · abobada no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_expositor": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    76,
+    76
+   ],
+   "exemplo": "padaria · expositor no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_arenito": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "padaria · arenito no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_gres": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "padaria · gres no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_lambril": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    96,
+    96
+   ],
+   "exemplo": "padaria · lambril no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_cestos": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    38,
+    38
+   ],
+   "exemplo": "padaria · cestos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_linho": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "padaria · linho no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_pas": {
+   "h": [
+    33,
+    33
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "padaria · pas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_padaria_farinha": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    52,
+    52
+   ],
+   "exemplo": "padaria · farinha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_piso": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "moinho · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "moinho · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_esteio": {
+   "h": [
+    61,
+    61
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "moinho · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_caixilho": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "moinho · caixilho no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_sacos": {
+   "h": [
+    29,
+    29
+   ],
+   "w": [
+    44,
+    44
+   ],
+   "exemplo": "moinho · sacos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_bica": {
+   "h": [
+    44,
+    44
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "moinho · bica no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_engrenagem": {
+   "h": [
+    34,
+    34
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "moinho · engrenagem no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_tremonha": {
+   "h": [
+    54,
+    54
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "moinho · tremonha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_moinho_medida": {
+   "h": [
+    18,
+    18
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "moinho · medida no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_piso": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "teo · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "teo · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_esteio": {
+   "h": [
+    60,
+    60
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "teo · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_janela": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "teo · janela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_chapa": {
+   "h": [
+    45,
+    45
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "teo · chapa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_cofo": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    26,
+    26
+   ],
+   "exemplo": "teo · cofo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_cartas": {
+   "h": [
+    29,
+    29
+   ],
+   "w": [
+    58,
+    58
+   ],
+   "exemplo": "teo · cartas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_leito": {
+   "h": [
+    52,
+    52
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "teo · leito no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_conves": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    96,
+    96
+   ],
+   "exemplo": "remendos · conves no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "remendos · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_esteio": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    11,
+    11
+   ],
+   "exemplo": "remendos · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_janela": {
+   "h": [
+    33,
+    33
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "remendos · janela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_remendo": {
+   "h": [
+    37,
+    37
+   ],
+   "w": [
+    94,
+    94
+   ],
+   "exemplo": "remendos · remendo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_cortica": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    41,
+    41
+   ],
+   "exemplo": "remendos · cortica no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_malha": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    62,
+    62
+   ],
+   "exemplo": "remendos · malha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_piso": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "secagem · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "secagem · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_esteio": {
+   "h": [
+    61,
+    61
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "secagem · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_reserva": {
+   "h": [
+    30,
+    30
+   ],
+   "w": [
+    43,
+    43
+   ],
+   "exemplo": "secagem · reserva no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_travessa": {
+   "h": [
+    40,
+    40
+   ],
+   "w": [
+    80,
+    80
+   ],
+   "exemplo": "secagem · travessa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_umida": {
+   "h": [
+    29,
+    29
+   ],
+   "w": [
+    53,
+    53
+   ],
+   "exemplo": "secagem · umida no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_seca": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "secagem · seca no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_piso": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "trancado · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "trancado · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_esteio": {
+   "h": [
+    62,
+    62
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "trancado · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_janela": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    40,
+    40
+   ],
+   "exemplo": "trancado · janela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_acabamento": {
+   "h": [
+    29,
+    29
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "trancado · acabamento no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_tear": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    76,
+    76
+   ],
+   "exemplo": "trancado · tear no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_cestos": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "trancado · cestos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_trancado_faixa": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "trancado · faixa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_piso_ceramico": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "mercearia · piso_ceramico no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_parede": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "mercearia · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_esteio": {
+   "h": [
+    60,
+    60
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "mercearia · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_peso": {
+   "h": [
+    41,
+    41
+   ],
+   "w": [
+    102,
+    102
+   ],
+   "exemplo": "mercearia · peso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_estoque": {
+   "h": [
+    25,
+    25
+   ],
+   "w": [
+    88,
+    88
+   ],
+   "exemplo": "mercearia · estoque no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_especiarias": {
+   "h": [
+    33,
+    33
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "mercearia · especiarias no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_conservas": {
+   "h": [
+    30,
+    30
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "mercearia · conservas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_piso": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "oficina · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    112,
+    112
+   ],
+   "exemplo": "oficina · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_esteio": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "oficina · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_bascula": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    40,
+    40
+   ],
+   "exemplo": "oficina · bascula no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_encaixes": {
+   "h": [
+    40,
+    40
+   ],
+   "w": [
+    99,
+    99
+   ],
+   "exemplo": "oficina · encaixes no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_torno": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "oficina · torno no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_orcamentos": {
+   "h": [
+    35,
+    35
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "oficina · orcamentos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_oleo": {
+   "h": [
+    30,
+    30
+   ],
+   "w": [
+    19,
+    19
+   ],
+   "exemplo": "oficina · oleo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_painel": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    62,
+    62
+   ],
+   "exemplo": "oficina · painel no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_oficina_aparas": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    19,
+    19
+   ],
+   "exemplo": "oficina · aparas no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -1429,7 +2221,79 @@
   "sprites/banco_pescadores": "banco_teo",
   "sprites/abrigo_pescadores": "galpao_redes",
   "sprites/remendo_pescadores": "mesa_de_redes",
-  "sprites/boias_pescadores": "linha_boias"
+  "sprites/boias_pescadores": "linha_boias",
+  "sprites/oficio_padaria_janela": "oficio_padaria_janela",
+  "sprites/oficio_padaria_preparo": "oficio_padaria_preparo",
+  "sprites/oficio_padaria_reserva": "oficio_padaria_reserva",
+  "sprites/oficio_padaria_papeleira": "oficio_padaria_papeleira",
+  "sprites/oficio_padaria_brasa": "oficio_padaria_brasa",
+  "sprites/oficio_padaria_broa": "oficio_padaria_broa",
+  "sprites/oficio_padaria_batente": "oficio_padaria_batente",
+  "sprites/oficio_padaria_abobada": "oficio_padaria_abobada",
+  "sprites/oficio_padaria_expositor": "oficio_padaria_expositor",
+  "sprites/oficio_padaria_arenito": "oficio_padaria_arenito",
+  "sprites/oficio_padaria_gres": "oficio_padaria_gres",
+  "sprites/oficio_padaria_lambril": "oficio_padaria_lambril",
+  "sprites/oficio_padaria_cestos": "oficio_padaria_cestos",
+  "sprites/oficio_padaria_linho": "oficio_padaria_linho",
+  "sprites/oficio_padaria_pas": "oficio_padaria_pas",
+  "sprites/oficio_padaria_farinha": "oficio_padaria_farinha",
+  "sprites/oficio_moinho_piso": "oficio_moinho_piso",
+  "sprites/oficio_moinho_parede": "oficio_moinho_parede",
+  "sprites/oficio_moinho_esteio": "oficio_moinho_esteio",
+  "sprites/oficio_moinho_caixilho": "oficio_moinho_caixilho",
+  "sprites/oficio_moinho_sacos": "oficio_moinho_sacos",
+  "sprites/oficio_moinho_bica": "oficio_moinho_bica",
+  "sprites/oficio_moinho_engrenagem": "oficio_moinho_engrenagem",
+  "sprites/oficio_moinho_tremonha": "oficio_moinho_tremonha",
+  "sprites/oficio_moinho_medida": "oficio_moinho_medida",
+  "sprites/oficio_teo_piso": "oficio_teo_piso",
+  "sprites/oficio_teo_parede": "oficio_teo_parede",
+  "sprites/oficio_teo_esteio": "oficio_teo_esteio",
+  "sprites/oficio_teo_janela": "oficio_teo_janela",
+  "sprites/oficio_teo_chapa": "oficio_teo_chapa",
+  "sprites/oficio_teo_cofo": "oficio_teo_cofo",
+  "sprites/oficio_teo_cartas": "oficio_teo_cartas",
+  "sprites/oficio_teo_leito": "oficio_teo_leito",
+  "sprites/oficio_remendos_conves": "oficio_remendos_conves",
+  "sprites/oficio_remendos_parede": "oficio_remendos_parede",
+  "sprites/oficio_remendos_esteio": "oficio_remendos_esteio",
+  "sprites/oficio_remendos_janela": "oficio_remendos_janela",
+  "sprites/oficio_remendos_remendo": "oficio_remendos_remendo",
+  "sprites/oficio_remendos_cortica": "oficio_remendos_cortica",
+  "sprites/oficio_remendos_malha": "oficio_remendos_malha",
+  "sprites/oficio_secagem_piso": "oficio_secagem_piso",
+  "sprites/oficio_secagem_parede": "oficio_secagem_parede",
+  "sprites/oficio_secagem_esteio": "oficio_secagem_esteio",
+  "sprites/oficio_secagem_reserva": "oficio_secagem_reserva",
+  "sprites/oficio_secagem_travessa": "oficio_secagem_travessa",
+  "sprites/oficio_secagem_umida": "oficio_secagem_umida",
+  "sprites/oficio_secagem_seca": "oficio_secagem_seca",
+  "sprites/oficio_trancado_piso": "oficio_trancado_piso",
+  "sprites/oficio_trancado_parede": "oficio_trancado_parede",
+  "sprites/oficio_trancado_esteio": "oficio_trancado_esteio",
+  "sprites/oficio_trancado_janela": "oficio_trancado_janela",
+  "sprites/oficio_trancado_acabamento": "oficio_trancado_acabamento",
+  "sprites/oficio_trancado_tear": "oficio_trancado_tear",
+  "sprites/oficio_trancado_cestos": "oficio_trancado_cestos",
+  "sprites/oficio_trancado_faixa": "oficio_trancado_faixa",
+  "sprites/oficio_mercearia_piso_ceramico": "oficio_mercearia_piso_ceramico",
+  "sprites/oficio_mercearia_parede": "oficio_mercearia_parede",
+  "sprites/oficio_mercearia_esteio": "oficio_mercearia_esteio",
+  "sprites/oficio_mercearia_peso": "oficio_mercearia_peso",
+  "sprites/oficio_mercearia_estoque": "oficio_mercearia_estoque",
+  "sprites/oficio_mercearia_especiarias": "oficio_mercearia_especiarias",
+  "sprites/oficio_mercearia_conservas": "oficio_mercearia_conservas",
+  "sprites/oficio_oficina_piso": "oficio_oficina_piso",
+  "sprites/oficio_oficina_parede": "oficio_oficina_parede",
+  "sprites/oficio_oficina_esteio": "oficio_oficina_esteio",
+  "sprites/oficio_oficina_bascula": "oficio_oficina_bascula",
+  "sprites/oficio_oficina_encaixes": "oficio_oficina_encaixes",
+  "sprites/oficio_oficina_torno": "oficio_oficina_torno",
+  "sprites/oficio_oficina_orcamentos": "oficio_oficina_orcamentos",
+  "sprites/oficio_oficina_oleo": "oficio_oficina_oleo",
+  "sprites/oficio_oficina_painel": "oficio_oficina_painel",
+  "sprites/oficio_oficina_aparas": "oficio_oficina_aparas"
  },
  "regras": {
   "crescimento_monotonico": [

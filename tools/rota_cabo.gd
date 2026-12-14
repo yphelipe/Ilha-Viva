@@ -38,6 +38,9 @@ func mapa(id:String):
 	assert(s.guia.destino==id)
 
 func comparar(nome:String):
+	await comparar_hud(nome)
+
+func comparar_hud(nome:String):
 	for n in [1,2]:
 		root.size=Vector2i(576,270)*n
 		await process_frame

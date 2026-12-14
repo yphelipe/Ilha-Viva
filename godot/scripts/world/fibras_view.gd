@@ -64,18 +64,20 @@ func peca(no:Node2D,id:String,x:int,y:int,area:=Rect2())->Sprite2D:
 	no.add_child(sp)
 	return sp
 
+func estado_interior(no:Node2D,id:String,centro:int,alto:int)->Sprite2D:
+	var sp:=Sprite2D.new()
+	sp.texture=Art.tex("sprites/oficio_"+id)
+	sp.centered=false
+	sp.position=Vector2(centro-sp.texture.get_width()/2,alto)
+	no.add_child(sp)
+	return sp
+
 func montar(no:Node2D,mundo:Node2D,loc:String):
 	if loc=="secagem":
-		for x in [134,195]:
-			peca(no,"tendal",x,70,Rect2(0 if x==134 else 61,0,7,42))
-		peca(no,"tendal",141,70,Rect2(7,0,54,4))
-		seco=peca(no,"tendal",134,70)
-		umido=peca(no,"molho",146,75)
-		peca(no,"cessia",18,46)
+		seco=estado_interior(no,"secagem_seca",168,72)
+		umido=estado_interior(no,"secagem_umida",168,72)
 	else:
-		peca(no,"bancada",17,72)
-		peca(no,"cessia",163,46)
-		faixa=peca(no,"faixa",34,69)
+		faixa=estado_interior(no,"trancado_faixa",56,77)
 		artesao=Node2D.new()
 		artesao.visible=false
 		mundo.add_child(artesao)

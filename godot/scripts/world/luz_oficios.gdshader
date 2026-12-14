@@ -28,7 +28,7 @@ void fragment() {
 		// Transparência de oclusão só na interseção com o corpo. O pé
 		// e as laterais da moega continuam opacos durante a travessia.
 		float d = length((p - corpo) / vec2(12.0, 19.0));
-		float pes = smoothstep(8.0, 16.0, p.y - corpo.y);
+		float pes = smoothstep(6.0, 13.0, p.y - corpo.y);
 		COLOR.a *= mix(0.14, 1.0, max(pes, smoothstep(0.66, 1.28, d)));
 		COLOR.rgb *= mix(vec3(0.90,0.86,0.88),vec3(1.0),sol);
 	} else {

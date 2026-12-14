@@ -143,6 +143,62 @@
     "bancada de preparo, pé em 200,80",
     "Short stout kneading table with two level dark chestnut legs. Cream stone slab with a flour dusted rolling pin and small yellow dough ball. Low shelf below holds a blue ceramic mixing bowl.",
     618206
+   ],
+   [
+    "arenito",
+    112,
+    64,
+    "lajotas assentadas a meia vez com junta fina de argamassa taupe",
+    "Seamless orthographic top down texture of worn pale warm biscuit stone tiles laid in staggered running bond. Close light values, tiny sandy flecks, muted warm beige and dusty rose clay tile faces with very fine subdued soft taupe grout. Gentle edge wear, very quiet low contrast, flush continuous surface, full bleed.",
+    831217
+   ],
+   [
+    "pas",
+    32,
+    44,
+    "par de pás suspensas na alvenaria à esquerda do forno",
+    "Two narrow wooden baker paddles hung from brass hooks on a short walnut wall rail. Honey colored flat rounded blades at bottom, long slender handles pointing straight up, warm edge light, a little flour on one blade. Tight readable silhouettes. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831218
+   ],
+   [
+    "farinha",
+    60,
+    26,
+    "potes na prateleira do salão, fora da passagem",
+    "Small hanging kitchen wall shelf. Three squat ceramic flour jars, one malachite green with pale lid, one ivory with blue band, one small jade pot. Cork caps, tiny warm white glints, deep navy undersides. Long horizontal walnut ledge visible below jars. Two short brackets. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831219
+   ],
+   [
+    "linho",
+    40,
+    32,
+    "linho na bancada de preparo",
+    "Single folded raw linen cloth draped over a short horizontal kitchen towel bar. Cream fabric with two woven indigo stripes across the lower hem. Vertical folds and a small corner turned up, short shaded bottom edge. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831220
+   ],
+   [
+    "cestos",
+    44,
+    32,
+    "cestos baixos de fermentação no tampo de retorno do balcão",
+    "Two stacked low oval wicker proofing baskets on a bakery shelf. Pale woven raffia, raw cream linen lining folded over one lip, deep woven dark brown rim shadow. Long horizontal broad mouth, clear asymmetry in weave. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831221
+   ],
+   [
+    "lambril",
+    96,
+    48,
+    "painel da padaria em cal e lambril verde com rodapé espesso",
+    "One continuous flat bakery interior wall panel. Upper ivory limewash plaster. A long muted spruce green wainscot of vertical tongue and groove boards along bottom third. Fine copper trim, thick walnut baseboard with deep blue-grey contact shadow below. Horizontal beam and light wood rounding at top, perfectly straight architectural trim. Empty all the way across. Full bleed.",
+    831222
+   ],
+   [
+    "gres",
+    112,
+    64,
+    "piso de grés fosco com fiadas desencontradas e esmalte levemente gasto. Arenito plano perdeu textura",
+    "Seamless game floor tile. Muted almond clay flagstones with short subtle scuffs, weathered sandstone grains. Broad rectangular pale warm grey biscuits laid in staggered half running bond. Fully flat walkable low contrast surface. Tiny pores, a few chips and a few ivory grain flecks. Minimal narrow muted tan hairline joints. Diffuse top down light. Uniform edge to edge texture.",
+    831223
    ]
   ],
   "guias": {
@@ -730,7 +786,642 @@
       22
      ]
     ]
+   ],
+   "arenito": [
+    [
+     "#9b8071",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#b7967f",
+     [
+      1,
+      1,
+      27,
+      15
+     ]
+    ],
+    [
+     "#b79981",
+     [
+      29,
+      1,
+      55,
+      15
+     ]
+    ],
+    [
+     "#bc9c87",
+     [
+      57,
+      1,
+      83,
+      15
+     ]
+    ],
+    [
+     "#b99b85",
+     [
+      85,
+      1,
+      111,
+      15
+     ]
+    ],
+    [
+     "#bc9c87",
+     [
+      -13,
+      17,
+      13,
+      31
+     ]
+    ],
+    [
+     "#b99b85",
+     [
+      15,
+      17,
+      41,
+      31
+     ]
+    ],
+    [
+     "#b7967f",
+     [
+      43,
+      17,
+      69,
+      31
+     ]
+    ],
+    [
+     "#b79981",
+     [
+      71,
+      17,
+      97,
+      31
+     ]
+    ],
+    [
+     "#bc9c87",
+     [
+      99,
+      17,
+      125,
+      31
+     ]
+    ],
+    [
+     "#bc9c87",
+     [
+      1,
+      33,
+      27,
+      47
+     ]
+    ],
+    [
+     "#b99b85",
+     [
+      29,
+      33,
+      55,
+      47
+     ]
+    ],
+    [
+     "#b7967f",
+     [
+      57,
+      33,
+      83,
+      47
+     ]
+    ],
+    [
+     "#b79981",
+     [
+      85,
+      33,
+      111,
+      47
+     ]
+    ],
+    [
+     "#b7967f",
+     [
+      -13,
+      49,
+      13,
+      63
+     ]
+    ],
+    [
+     "#b79981",
+     [
+      15,
+      49,
+      41,
+      63
+     ]
+    ],
+    [
+     "#bc9c87",
+     [
+      43,
+      49,
+      69,
+      63
+     ]
+    ],
+    [
+     "#b99b85",
+     [
+      71,
+      49,
+      97,
+      63
+     ]
+    ],
+    [
+     "#b7967f",
+     [
+      99,
+      49,
+      125,
+      63
+     ]
+    ]
+   ],
+   "pas": [
+    [
+     "#683620",
+     [
+      4,
+      11,
+      27,
+      15
+     ]
+    ],
+    [
+     "#a3602f",
+     [
+      9,
+      3,
+      11,
+      32
+     ]
+    ],
+    [
+     "#bf783b",
+     [
+      20,
+      5,
+      22,
+      30
+     ]
+    ],
+    [
+     "#b16b35",
+     [
+      5,
+      26,
+      14,
+      40
+     ]
+    ],
+    [
+     "#c68d59",
+     [
+      17,
+      24,
+      26,
+      38
+     ]
+    ]
+   ],
+   "farinha": [
+    [
+     "#4d2d22",
+     [
+      2,
+      17,
+      57,
+      21
+     ]
+    ],
+    [
+     "#296657",
+     [
+      6,
+      4,
+      21,
+      17
+     ]
+    ],
+    [
+     "#edd6ac",
+     [
+      25,
+      7,
+      39,
+      17
+     ]
+    ],
+    [
+     "#377667",
+     [
+      43,
+      9,
+      53,
+      17
+     ]
+    ]
+   ],
+   "linho": [
+    [
+     "#69402d",
+     [
+      3,
+      7,
+      36,
+      10
+     ]
+    ],
+    [
+     "#e2d4b2",
+     [
+      7,
+      6,
+      31,
+      28
+     ]
+    ],
+    [
+     "#4a777c",
+     [
+      7,
+      21,
+      31,
+      23
+     ]
+    ]
+   ],
+   "cestos": [
+    [
+     "#a36330",
+     [
+      6,
+      15,
+      37,
+      26
+     ]
+    ],
+    [
+     "#d9a058",
+     [
+      4,
+      10,
+      39,
+      16
+     ]
+    ],
+    [
+     "#f1deae",
+     [
+      8,
+      6,
+      35,
+      11
+     ]
+    ]
+   ],
+   "lambril": [
+    [
+     "#e0c995",
+     [
+      0,
+      0,
+      95,
+      47
+     ]
+    ],
+    [
+     "#563128",
+     [
+      0,
+      0,
+      95,
+      5
+     ]
+    ],
+    [
+     "#86502e",
+     [
+      0,
+      5,
+      95,
+      6
+     ]
+    ],
+    [
+     "#71402c",
+     [
+      0,
+      27,
+      95,
+      29
+     ]
+    ],
+    [
+     "#416662",
+     [
+      0,
+      30,
+      95,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      0,
+      30,
+      0,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      12,
+      30,
+      12,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      24,
+      30,
+      24,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      36,
+      30,
+      36,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      48,
+      30,
+      48,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      60,
+      30,
+      60,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      72,
+      30,
+      72,
+      42
+     ]
+    ],
+    [
+     "#335555",
+     [
+      84,
+      30,
+      84,
+      42
+     ]
+    ],
+    [
+     "#73432e",
+     [
+      0,
+      43,
+      95,
+      46
+     ]
+    ],
+    [
+     "#42343c",
+     [
+      0,
+      47,
+      95,
+      47
+     ]
+    ]
+   ],
+   "gres": [
+    [
+     "#a28777",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#b5957e",
+     [
+      1,
+      1,
+      27,
+      15
+     ]
+    ],
+    [
+     "#c19f87",
+     [
+      29,
+      1,
+      55,
+      15
+     ]
+    ],
+    [
+     "#ba9a81",
+     [
+      57,
+      1,
+      83,
+      15
+     ]
+    ],
+    [
+     "#b79885",
+     [
+      85,
+      1,
+      111,
+      15
+     ]
+    ],
+    [
+     "#ba9a81",
+     [
+      -13,
+      17,
+      13,
+      31
+     ]
+    ],
+    [
+     "#b79885",
+     [
+      15,
+      17,
+      41,
+      31
+     ]
+    ],
+    [
+     "#b5957e",
+     [
+      43,
+      17,
+      69,
+      31
+     ]
+    ],
+    [
+     "#c19f87",
+     [
+      71,
+      17,
+      97,
+      31
+     ]
+    ],
+    [
+     "#ba9a81",
+     [
+      99,
+      17,
+      125,
+      31
+     ]
+    ],
+    [
+     "#ba9a81",
+     [
+      1,
+      33,
+      27,
+      47
+     ]
+    ],
+    [
+     "#b79885",
+     [
+      29,
+      33,
+      55,
+      47
+     ]
+    ],
+    [
+     "#b5957e",
+     [
+      57,
+      33,
+      83,
+      47
+     ]
+    ],
+    [
+     "#c19f87",
+     [
+      85,
+      33,
+      111,
+      47
+     ]
+    ],
+    [
+     "#b5957e",
+     [
+      -13,
+      49,
+      13,
+      63
+     ]
+    ],
+    [
+     "#c19f87",
+     [
+      15,
+      49,
+      41,
+      63
+     ]
+    ],
+    [
+     "#ba9a81",
+     [
+      43,
+      49,
+      69,
+      63
+     ]
+    ],
+    [
+     "#b79885",
+     [
+      71,
+      49,
+      97,
+      63
+     ]
+    ],
+    [
+     "#b5957e",
+     [
+      99,
+      49,
+      125,
+      63
+     ]
+    ]
    ]
+  },
+  "forca": {
+   "arenito": 135,
+   "pas": 58,
+   "farinha": 49,
+   "linho": 43,
+   "cestos": 45,
+   "lambril": 108,
+   "gres": 102
   }
  },
  {
@@ -822,6 +1513,54 @@
     "apoio e canaleta da máquina de moagem",
     "Front view of short wooden grain chute lodged in a broad block masonry base of hewn granite stones. Wooden spout centered between two square supports; a few pale flour crumbs below. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831309
+   ],
+   [
+    "transmissao",
+    44,
+    42,
+    "mancal ancorado no extremo do eixo, frente da parede norte",
+    "Mill drive shaft on a low bolted oak trestle seen straight ahead. A brass and cast iron toothed cog wheel seen face on, hub and five spokes. Navy blue metal braces. Two wide level oak feet. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831310
+   ],
+   [
+    "tremonha",
+    56,
+    60,
+    "máquina principal com volume, substitui funil plano se passar em cena",
+    "Large old grain hopper machine. Open top shows dark recessed mouth in a thick rectangular timber rim. Inlaid trapezoid bin with honey oak staves, black iron straps and brass rivets narrowing into a small centered outlet above two strong wooden legs mounted on stone blocks. Detailed pixel art for Malagasy farming RPG. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831311
+   ],
+   [
+    "medida",
+    36,
+    30,
+    "grão visível só enquanto mói",
+    "A single shallow mound of golden corn kernels filling a wide wooden rectangular grain measure with a narrow dark front lip, visible top surface. Clearly distinct individual small yellow seed pixels. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831312
+   ],
+   [
+    "bica",
+    56,
+    48,
+    "posto de ensaque fixo à direita",
+    "Pair of heavy timber posts support a wide blue grey iron flour spout. Square oak platform and wide open gap below the centered nozzle for workers to place flour sacks. Symmetrical front view. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831313
+   ],
+   [
+    "engrenagem",
+    40,
+    40,
+    "mancal redondo no pano da parede da roda",
+    "One single large round bronze cog, circular brass wheel with eight square teeth, bright hub and black central hole. Perfectly flat round silhouette seen from the front, centered like a clock face, flat disk. No box. No table. No stands. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831314
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, dark chestnut beams with square steel studs and iron foot plate. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831315
    ]
   ],
   "forca": {
@@ -832,7 +1571,13 @@
    "funil": 78,
    "caixilho": 81,
    "polia": 53,
-   "rodizio": 66
+   "rodizio": 66,
+   "transmissao": 42,
+   "tremonha": 46,
+   "medida": 47,
+   "bica": 54,
+   "engrenagem": 100,
+   "esteio": 68
   },
   "guias": {
    "moega": [
@@ -1194,6 +1939,334 @@
       28
      ]
     ]
+   ],
+   "transmissao": [
+    [
+     "#44303a",
+     [
+      2,
+      32,
+      41,
+      38
+     ]
+    ],
+    [
+     "#734833",
+     [
+      5,
+      10,
+      11,
+      36
+     ]
+    ],
+    [
+     "#734833",
+     [
+      32,
+      10,
+      38,
+      36
+     ]
+    ],
+    [
+     "#bc7c39",
+     [
+      8,
+      6,
+      35,
+      30
+     ]
+    ],
+    [
+     "#373348",
+     [
+      17,
+      13,
+      26,
+      21
+     ]
+    ]
+   ],
+   "tremonha": [
+    [
+     "#4b2b27",
+     [
+      3,
+      5,
+      52,
+      14
+     ]
+    ],
+    [
+     "#a05b2e",
+     [
+      7,
+      12,
+      48,
+      26
+     ]
+    ],
+    [
+     "#965134",
+     [
+      11,
+      27,
+      44,
+      33
+     ]
+    ],
+    [
+     "#7c402b",
+     [
+      17,
+      34,
+      38,
+      40
+     ]
+    ],
+    [
+     "#342536",
+     [
+      22,
+      40,
+      33,
+      46
+     ]
+    ],
+    [
+     "#54352b",
+     [
+      6,
+      19,
+      12,
+      54
+     ]
+    ],
+    [
+     "#54352b",
+     [
+      43,
+      19,
+      49,
+      54
+     ]
+    ],
+    [
+     "#5b5558",
+     [
+      4,
+      51,
+      15,
+      57
+     ]
+    ],
+    [
+     "#5b5558",
+     [
+      40,
+      51,
+      51,
+      57
+     ]
+    ]
+   ],
+   "medida": [
+    [
+     "#e29f33",
+     [
+      6,
+      10,
+      29,
+      19
+     ]
+    ],
+    [
+     "#724123",
+     [
+      3,
+      17,
+      32,
+      22
+     ]
+    ]
+   ],
+   "bica": [
+    [
+     "#4e3031",
+     [
+      3,
+      39,
+      52,
+      44
+     ]
+    ],
+    [
+     "#754736",
+     [
+      6,
+      6,
+      12,
+      39
+     ]
+    ],
+    [
+     "#754736",
+     [
+      43,
+      6,
+      49,
+      39
+     ]
+    ],
+    [
+     "#6f6471",
+     [
+      10,
+      4,
+      45,
+      14
+     ]
+    ],
+    [
+     "#423d4d",
+     [
+      22,
+      13,
+      33,
+      22
+     ]
+    ]
+   ],
+   "engrenagem": [
+    [
+     "#694120",
+     [
+      [
+       12,
+       4
+      ],
+      [
+       27,
+       4
+      ],
+      [
+       35,
+       12
+      ],
+      [
+       35,
+       27
+      ],
+      [
+       27,
+       35
+      ],
+      [
+       12,
+       35
+      ],
+      [
+       4,
+       27
+      ],
+      [
+       4,
+       12
+      ]
+     ]
+    ],
+    [
+     "#996334",
+     [
+      1,
+      15,
+      38,
+      23
+     ]
+    ],
+    [
+     "#996334",
+     [
+      15,
+      1,
+      23,
+      38
+     ]
+    ],
+    [
+     "#c68535",
+     [
+      9,
+      9,
+      30,
+      30
+     ]
+    ],
+    [
+     "#6f3f28",
+     [
+      13,
+      13,
+      26,
+      26
+     ]
+    ],
+    [
+     "#e5ad57",
+     [
+      16,
+      16,
+      23,
+      23
+     ]
+    ],
+    [
+     "#321f24",
+     [
+      18,
+      18,
+      21,
+      21
+     ]
+    ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#693c2f",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#544054",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#544054",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   }
  },
@@ -1270,6 +2343,30 @@
     "vaso da galeria de Lúcia",
     "One small glossy coffee plant with two red berries and deep green lanceolate leaves in a carved terracotta planter. Single low decorative potted plant. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831407
+   ],
+   [
+    "caixa",
+    48,
+    34,
+    "estoque junto à ala privada",
+    "A wide shallow open crate with an assortment of green gourds and red onions visible at the top. Indigo painted front plank with horizontal brown wood trim. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831408
+   ],
+   [
+    "piso_ceramico",
+    112,
+    64,
+    "chão da venda com lajotas ameixa claras, substitui superfície lisa",
+    "Seamless flat repeating texture of muted mauve clay floor in staggered rows. Subtle individual rectangular earthenware tiles baked to pale muted rose clay with tiny scattered highlights, fine dusty mortar. Uniform edge to edge top down floor pattern.",
+    831409
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, honey wood with carved emerald green lacquer trim and a small gold button. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831410
    ]
   ],
   "guias": {
@@ -1558,6 +2655,237 @@
       20
      ]
     ]
+   ],
+   "caixa": [
+    [
+     "#345358",
+     [
+      3,
+      15,
+      44,
+      29
+     ]
+    ],
+    [
+     "#678945",
+     [
+      6,
+      7,
+      41,
+      18
+     ]
+    ]
+   ],
+   "piso_ceramico": [
+    [
+     "#b27569",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#bc837b",
+     [
+      1,
+      1,
+      27,
+      15
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      29,
+      1,
+      55,
+      15
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      57,
+      1,
+      83,
+      15
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      85,
+      1,
+      111,
+      15
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      -13,
+      17,
+      13,
+      31
+     ]
+    ],
+    [
+     "#bc837b",
+     [
+      15,
+      17,
+      41,
+      31
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      43,
+      17,
+      69,
+      31
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      71,
+      17,
+      97,
+      31
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      99,
+      17,
+      125,
+      31
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      1,
+      33,
+      27,
+      47
+     ]
+    ],
+    [
+     "#bc837b",
+     [
+      29,
+      33,
+      55,
+      47
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      57,
+      33,
+      83,
+      47
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      85,
+      33,
+      111,
+      47
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      -13,
+      49,
+      13,
+      63
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      15,
+      49,
+      41,
+      63
+     ]
+    ],
+    [
+     "#bc837b",
+     [
+      43,
+      49,
+      69,
+      63
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      71,
+      49,
+      97,
+      63
+     ]
+    ],
+    [
+     "#bb8174",
+     [
+      99,
+      49,
+      125,
+      63
+     ]
+    ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#944622",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#305b3c",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#305b3c",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -1568,7 +2896,10 @@
    "colcha": 49,
    "especiarias": 49,
    "conservas": 49,
-   "cafe": 43
+   "cafe": 43,
+   "caixa": 48,
+   "piso_ceramico": 99,
+   "esteio": 68
   },
   "lotes": {
    "colcha": "H1",
@@ -1640,6 +2971,14 @@
     "galpão de redes, réguas estreitas",
     "Direct overhead texture of narrow warm pale palm planks in even horizontal courses. Tiny dark paired wooden peg heads, subtle streaks of salt and soft brown grain. Flat lighting, irregular board lengths.",
     620014
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, weathered pale driftwood with teal paint and a navy rope binding. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831507
    ]
   ],
   "guias": {
@@ -1912,6 +3251,44 @@
       63
      ]
     ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#897061",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#364553",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#364553",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -1921,7 +3298,8 @@
    "remendo": 45,
    "cortica": 45,
    "malha": 45,
-   "conves": 93
+   "conves": 93,
+   "esteio": 68
   }
  },
  {
@@ -2029,6 +3407,14 @@
     "talha de água junto às redes",
     "Tall narrow terracotta water jug with thick indigo salt glaze and a short woven rope handle, small cream stopper. Rounded belly with bright reflection. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831611
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, dark waxed oak with warm copper bands and tiny brass rivets. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831612
    ]
   ],
   "guias": {
@@ -2478,6 +3864,44 @@
       18
      ]
     ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#674030",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#aa5a33",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#aa5a33",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -2492,7 +3916,8 @@
    "chapa": 76,
    "cabide": 59,
    "lampiao": 54,
-   "agua": 45
+   "agua": 45,
+   "esteio": 68
   },
   "lotes": {
    "fogo": "H1",
@@ -2628,6 +4053,30 @@
     "mesa privativa do anexo",
     "Warm home kitchen table, red cotton runner hanging at left, ceramic jug and little bread plate at right. Flat horizontal edge and two short parallel legs. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831714
+   ],
+   [
+    "botija",
+    32,
+    32,
+    "botija na cabeceira do quarto",
+    "One small round blue glazed pottery water jug on low bare wooden stool. White lip and tiny dark handle. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831715
+   ],
+   [
+    "samambaia",
+    34,
+    38,
+    "folhagem de sombra no limite sul da copa",
+    "A tiny bushy hanging fern with cascading green fronds in short blue and cream clay pot. Crisp jade leaves. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831716
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, oiled redwood with dovetail detailing and bronze nail heads. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831717
    ]
   ],
   "guias": {
@@ -3254,6 +4703,84 @@
       14
      ]
     ]
+   ],
+   "botija": [
+    [
+     "#6a442e",
+     [
+      6,
+      20,
+      25,
+      28
+     ]
+    ],
+    [
+     "#46708e",
+     [
+      9,
+      6,
+      22,
+      20
+     ]
+    ]
+   ],
+   "samambaia": [
+    [
+     "#b48b63",
+     [
+      7,
+      20,
+      26,
+      33
+     ]
+    ],
+    [
+     "#387955",
+     [
+      3,
+      6,
+      30,
+      22
+     ]
+    ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#853e27",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#562d29",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#562d29",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3271,7 +4798,10 @@
    "orcamentos": 76,
    "aparas": 60,
    "oleo": 52,
-   "mesa_casa": 58
+   "mesa_casa": 58,
+   "botija": 41,
+   "samambaia": 42,
+   "esteio": 68
   },
   "lotes": {
    "escrivaninha": "H1",
@@ -3350,6 +4880,14 @@
     "primeira faixa trançada pronta sobre o tear",
     "Single flat horizontal woven raffia sash. Fine red central chevron motif and gold border on teal blue band, short pale yarn fringe at both ends. Flat strip. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831807
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, lacquered mahogany bound with pale woven sisal rope and a warm diamond carving. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831808
    ]
   ],
   "guias": {
@@ -3645,6 +5183,44 @@
       15
      ]
     ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#894023",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#d39440",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#d39440",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3655,7 +5231,8 @@
    "cestos": 45,
    "trama": 45,
    "acabamento": 75,
-   "faixa": 77
+   "faixa": 77,
+   "esteio": 68
   }
  },
  {
@@ -3722,6 +5299,14 @@
     "varal frontal com dois pés nos limites do tendal",
     "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equal stone feet on same baseline. Short loops of string tied at each end. Large empty space under beam. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831906
+   ],
+   [
+    "esteio",
+    16,
+    64,
+    "travessa de arremate e montante contínuo da ala",
+    "Single slender straight upright square timber structural post. Interior room edge, whitewashed timber with cobalt metal bands and a single brass bolt. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831907
    ]
   ],
   "guias": {
@@ -3968,6 +5553,44 @@
       43
      ]
     ]
+   ],
+   "esteio": [
+    [
+     "#3b262a",
+     [
+      1,
+      1,
+      14,
+      62
+     ]
+    ],
+    [
+     "#a58566",
+     [
+      3,
+      3,
+      12,
+      60
+     ]
+    ],
+    [
+     "#395679",
+     [
+      1,
+      3,
+      14,
+      8
+     ]
+    ],
+    [
+     "#395679",
+     [
+      1,
+      53,
+      14,
+      60
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3977,7 +5600,8 @@
    "reserva": 45,
    "umida": 45,
    "seca": 45,
-   "travessa": 95
+   "travessa": 95,
+   "esteio": 68
   }
  }
 ]

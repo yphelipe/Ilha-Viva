@@ -3,6 +3,7 @@ extends RefCounted
 ## em pixels da fonte importada, no sprite realmente visível da sala.
 const Art=preload("res://scripts/art.gd")
 const AMOSTRAS={
+	"teo":[Vector2i.ZERO,Vector2i(32,64)],
 	"remendos":[Vector2i(20,74),Vector2i(16,64)],
 	"trancado":[Vector2i(20,70),Vector2i(16,64)],
 	"secagem":[Vector2i(20,92),Vector2i(16,96)]}
@@ -11,24 +12,24 @@ static func registrar(m:Object,s:Object,visivel:Rect2,presentes:Array[String],su
 	if not AMOSTRAS.has(s.loc): return
 	var sala:Dictionary=s.lay.sala_dados(s.loc)
 	var caminho:String="res://art/"+sala.arte+".png"
-	if not caminho.ends_with(sufixo): return
-	var origem:Image=Art.tex(sala.arte).get_image()
-	if origem.is_compressed(): assert(origem.decompress()==OK)
-	origem.convert(Image.FORMAT_RGBA8)
-	var par:Array=AMOSTRAS[s.loc]
-	var tamanho:=Vector2i(64,24)
-	var recorte:=origem.get_region(Rect2i(par[0],tamanho))
-	assert(recorte.get_used_rect().size==tamanho)
-	var lote:Node=m.world._salas_nodes[s.loc]
-	for node in lote.get_children():
-		if not node is Sprite2D or not node.is_visible_in_tree(): continue
-		if node.texture.get_size()!=Vector2(sala.w,sala.h)*16: continue
-		var tela:Rect2=node.get_global_transform_with_canvas()*Rect2(par[1],tamanho)
-		if not visivel.encloses(tela): continue
-		var impresso:Image=node.texture.get_image().get_region(Rect2i(par[1],tamanho))
-		impresso.convert(Image.FORMAT_RGBA8)
-		if recorte.get_data()==impresso.get_data():
-			if not caminho in presentes: presentes.append(caminho)
-			print("PISO_EM_CENA ",s.loc," ",caminho," ",tamanho)
-			return
-	assert(false,"Ausente ou diferente na superfície em cena "+caminho)
+	if s.loc=="teo":
+		if sufixo!="_pescadores.png": return
+	elif not caminho.ends_with(sufixo): return
+	# A sala atual é um compósito exclusivo. Verificar todos os pixels originais
+	# da composição no nó visível, incluindo a região de 64×24 da prova inicial.
+	var sp:Sprite2D=m.world._salas_nodes[s.loc].get_child(1)
+	assert(sp.is_visible_in_tree() and sp.texture.get_size()==Vector2(sala.w,sala.h)*16)
+	var area:=Rect2(AMOSTRAS[s.loc][1],Vector2i(64,24))
+	assert(visivel.encloses(sp.get_global_transform_with_canvas()*area))
+	var arte:=preload("res://scripts/world/oficios_art.gd").new()
+	var alvo:=arte.montar(s.loc,sala)
+	var impresso:=sp.texture.get_image()
+	impresso.convert(Image.FORMAT_RGBA8)
+	assert(alvo.get_data()==impresso.get_data())
+	var piso:String="conves" if s.loc=="remendos" else "piso"
+	assert(arte.fontes_novas.has(piso))
+	for chave in arte.fontes_novas:
+		var fonte:String="res://art/sprites/oficio_"+s.loc+"_"+chave+".png"
+		assert(ResourceLoader.exists(fonte))
+		presentes.append(fonte)
+	print("PISO_EM_CENA ",s.loc," ",piso," ",alvo.get_size())

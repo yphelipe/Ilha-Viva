@@ -30,7 +30,10 @@ def conferir(pasta, avatar):
     extrato = json.loads(Path("ledger/pixellab_ledger.json").read_text())
     pedidos = [e for e in extrato["entries"] if "enseada_fibras" in e["id"]]
     assert len(pedidos) == len({e["job_id"] for e in pedidos}) == 21
+    atuais = "PISO_EM_CENA trancado piso " in log
+    substituidos = {"bancada","faixa","molho","saleta","tendal","ventilado"}
     fontes = {}
+    originais = set()
     saldo = 747.6
     for e in pedidos:
         assert e["status"] == "settled" and e["actual"] == e["estimate"]
@@ -46,11 +49,19 @@ def conferir(pasta, avatar):
                 continue
             assert a["status"] != "rejeitado" and p.suffix == ".png"
             res = "res://"+p.relative_to("godot").as_posix()
+            originais.add(a["sha256"])
+            if atuais and p.stem.removesuffix("_enseada_fibras") in substituidos:
+                continue
             cenas = [k for k,v in vistas.items() if res in v]
             assert cenas, res
             fontes[res] = dict(job=e["job_id"],sha256=a["sha256"],cenas=cenas)
+    assert len(originais) == 26
+    if atuais:
+        from auditar_oficios import em_cena
+        assert len(fontes) == 20
+        fontes.update(em_cena(man, vistas, {"trancado":8, "secagem":7}))
     assert set(fontes)=={p for grupo in vistas.values() for p in grupo}
-    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==26
+    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==(35 if atuais else 26)
     return dict(avatar=avatar, saldo=saldo, debito=round(747.6-saldo,3), pedidos=len(pedidos),fontes=fontes)
 
 

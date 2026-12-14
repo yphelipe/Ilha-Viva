@@ -34,21 +34,3 @@ static func trilha(base:Image,terra:Image):
 		var img:=Art.tex("sprites/"+detalhe[0]).get_image()
 		var pe:=Vector2i(detalhe[1],detalhe[2])*16+Vector2i(8,12)
 		base.blend_rect(img,Rect2i(Vector2i.ZERO,img.get_size()),pe-Vector2i(img.get_width()/2,img.get_height()))
-
-static func peca(no:Node2D,id:String,x:int,y:int):
-	var sp:=Sprite2D.new()
-	sp.texture=Art.tex("sprites/"+id)
-	sp.centered=false
-	sp.position=Vector2(x,y)
-	no.add_child(sp)
-
-static func montar(no:Node2D,loc:String):
-	if loc=="teo":
-		peca(no,"vigia_pescadores",88,5)
-		peca(no,"carta_pescadores",46,70)
-		peca(no,"banco_pescadores",50,91)
-	else:
-		peca(no,"malha_pendente_mm48",22,34)
-		peca(no,"cofo_redes_mm48",18,53)
-		peca(no,"remendo_pescadores",67,77)
-		peca(no,"boias_pescadores",83,14)

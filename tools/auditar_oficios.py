@@ -50,9 +50,14 @@ def verificar():
         assert resposta["usage"]["generations"] == e["actual"] == 1
         [ativo] = associados
         assert e["job_id"] == ativo["pixellab_job"] == chave + ":sync"
-        assert ativo["status"] in {"rejeitado", "candidato"}
         png = ROOT / ativo["file"]
-        assert png.parent.parent.name in {"art_candidatos", "art_rejeitados"}
+        if ativo["status"] == "aprovado_em_cena":
+            assert png.parent == ROOT / "godot/art/sprites"
+            assert ativo["comparacao_stardew"]["veredito"] == "comparavel"
+        else:
+            diretorio = {"rejeitado": "art_rejeitados", "candidato": "art_candidatos"}[ativo["status"]]
+            assert png.parent == ROOT / diretorio / "oficios_exclusivos"
+        assert png.stem == chave.split("_", 1)[1]
         assert sha256(png.read_bytes()).hexdigest() == ativo["sha256"]
         assert ativo["sha256"] not in hashes
         hashes.add(ativo["sha256"])
@@ -67,5 +72,45 @@ def verificar():
     print("OFICIOS_OK", len(hashes), "PNGs", dict(por_sala), dict(custo), "saldo após lote", round(anterior, 1))
 
 
+def em_cena(manifesto, vistas, ambientes):
+    fontes = {}
+    for sala, total in ambientes.items():
+        prefixo = "sprites/oficio_" + sala + "_"
+        ativos = [a for k, a in manifesto.items() if k.startswith(prefixo)]
+        assert len(ativos) == total, sala
+        for a in ativos:
+            p = ROOT / a["file"]
+            res = "res://" + p.relative_to(ROOT / "godot").as_posix()
+            cenas = [k for k, v in vistas.items() if res in v]
+            assert cenas and sha256(p.read_bytes()).hexdigest() == a["sha256"], res
+            assert a["status"] == "aprovado_em_cena"
+            fontes[res] = dict(job=a["pixellab_job"], sha256=a["sha256"], cenas=cenas)
+    return fontes
+
+
+def pacote(arquivo):
+    from zipfile import ZipFile
+    from auditar_tinturaria_apk import resolver
+    m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
+    fontes = {"res://art/"+k+".png" for k, a in m.items()
+              if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
+    assert len(fontes) == 72
+    resumo = {}
+    with ZipFile(arquivo) as z:
+        imports = {"res://" + k[7:-7] for k in z.namelist()
+                   if k.startswith("assets/art/sprites/oficio_") and k.endswith(".png.import")}
+        assert imports == fontes, imports ^ fontes
+        for res in sorted(fontes):
+            for nome, digest in resolver(z, res).items():
+                assert digest not in resumo
+                assert sha256((ROOT/"godot"/nome[7:]).read_bytes()).hexdigest() == digest
+                resumo[digest] = (res, z.getinfo(nome).compress_size)
+    print("OFICIOS_APK", len(fontes), "texturas", sum(x[1] for x in resumo.values()), "bytes ZIP")
+    return resumo
+
+
 if __name__ == "__main__":
+    import sys
     verificar()
+    if len(sys.argv) == 2:
+        print(json.dumps(pacote(sys.argv[1]), indent=1))

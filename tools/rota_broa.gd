@@ -48,6 +48,9 @@ func aguardar(chave:String):
 	await quadros(4)
 	reabrir()
 
+func tamanho_maquina()->Vector2:
+	return Vector2(47,56)
+
 func conferir_oclusao(maquina:Sprite2D,atras:bool):
 	var mat:ShaderMaterial=maquina.material
 	var centro:Vector2=mat.get_shader_parameter("corpo")
@@ -105,7 +108,7 @@ func rodar():
 	await eixo(Vector2.LEFT,14)
 	await eixo(Vector2.UP,4)
 	var maquina:Sprite2D=m.world.mundo.get_node("Moega")
-	assert(maquina.visible and m.world.mundo.y_sort_enabled and maquina.texture.get_size()==Vector2(47,56))
+	assert(maquina.visible and m.world.mundo.y_sort_enabled and maquina.texture.get_size()==tamanho_maquina())
 	assert(m.world.jogador.get_parent()==maquina.get_parent() and maquina.z_index==m.world.jogador.z_index)
 	await eixo(Vector2.LEFT,10)
 	assert(s.pos.y<maquina.position.y and maquina.get_rect().has_point(maquina.to_local(m.world.jogador.global_position)))

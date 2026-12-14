@@ -1544,8 +1544,10 @@ func _no_sala(loc: String) -> Node2D:
 	no.add_child(fundo)
 	var sdm: Dictionary = sim.lay.sala_dados(loc)
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
-	var tx: Texture2D = Art.tex(arte) if arte != "" else null
-	if sdm.has("alas"): tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
+	var exclusiva:=sdm.has("alas") or loc in ["oficina","mercearia"]
+	var tx: Texture2D
+	if exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
+	elif arte!="": tx=Art.tex(arte)
 	if sdm.has("modular"):
 		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
 		var casca: Image = SalaModular.compor(sdm, Art.tex)
@@ -1558,10 +1560,9 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if sdm.has("alas"): fornada.iluminar(loc,sp)
+		if exclusiva: fornada.iluminar(loc,sp)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
 		if loc=="tinturaria": tintura.montar(no,mundo)
-		if loc in ["teo","remendos"]: Caminho.montar(no,loc)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):

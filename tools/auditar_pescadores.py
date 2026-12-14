@@ -24,6 +24,7 @@ def conferir(pasta, avatar):
     extrato = json.loads(Path("ledger/pixellab_ledger.json").read_text())
     pedidos = [e for e in extrato["entries"] if e["id"].endswith("_pescadores")]
     assert len(pedidos) == len({e["job_id"] for e in pedidos}) == 6
+    atuais = "PISO_EM_CENA teo piso " in log
     fontes = {}
     saldo = 726.6
     for e in pedidos:
@@ -38,9 +39,14 @@ def conferir(pasta, avatar):
         assert a["ledger_id"] == e["id"] and sha(p) == a["sha256"]
         assert a["pixellab_job"] == e["job_id"] and a["status"] != "rejeitado"
         res = "res://"+p.relative_to("godot").as_posix()
-        assert res in vistas[cena]
+        if not atuais: assert res in vistas[cena]
         fontes[res] = dict(job=e["job_id"],sha256=a["sha256"],cena=cena)
     assert len({f["sha256"] for f in fontes.values()}) == 6
+    if atuais:
+        from auditar_oficios import em_cena
+        fontes = em_cena(man, vistas, {"teo":8, "remendos":7})
+        assert len({f["sha256"] for f in fontes.values()}) == 15
+        assert all(res in vistas["sala" if "/oficio_teo_" in res else "galpao"] for res in fontes)
     return dict(avatar=avatar, saldo=saldo, debito=6, fontes=fontes)
 
 def apk(rel, arquivo, base):

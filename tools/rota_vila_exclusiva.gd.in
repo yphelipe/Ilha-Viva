@@ -1,0 +1,6 @@
+extends "rota_arquitetura.gd"
+## Script externo à branch de jogo. Executar em cópia da planta fcb8451a.
+func entrar(local:String,linha:int):
+	await super.entrar(local,linha)
+	preload("ala_exclusiva.gd").new(local).instalar(m,s)
+	assert(m.world._salas_nodes[local].get_meta("exclusiva") and s._pe_livre(s.pos))
