@@ -115,6 +115,9 @@ const SPRITES := {
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
 	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
+	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
+	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
+	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
@@ -215,6 +218,8 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
+	"trancado":{"rx":60.0,"ry":4.5,"a":0.17,"dy":0.0},
+	"secagem":{"rx":59.0,"ry":4.0,"a":0.18,"dy":0.0},
 	"tinturaria": {"rx":52.0,"ry":3.5,"a":0.14,"dy":0.0},
 	"cabana": {"rx": 52.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
@@ -369,6 +374,7 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:
 			paisagem.registrar(sp,base_y)
@@ -1534,6 +1540,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
 		if loc=="tinturaria": tintura.montar(no,mundo)
+		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)

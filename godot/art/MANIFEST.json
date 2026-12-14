@@ -23706,30 +23706,6 @@
    "status": "candidato",
    "note": "Display rail with three distinct colored handwoven cotton lamba shawls hanging vertically on a single wooden pole. One r | Três panos com franjas, apoio de madeira e sombra sob a marquise. Comparação em fachada e após troca."
   },
-  "candidatos/enseada_fibras/tendal_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/tendal_enseada_fibras.png",
-   "w": 68,
-   "h": 42,
-   "sha256": "b7523e34fbee07f953c9e53d77881dc9b120e7caec9c71195c2709f14198ea5d",
-   "pixellab_job": "H3_tendal_enseada_fibras:sync",
-   "ledger_id": "H3_tendal_enseada_fibras",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Broad wooden drying rack. Four hanging bunches of drying golden raffia leaves with long thin fibrous ends tied by rust c"
-  },
-  "candidatos/enseada_fibras/trancaria_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/trancaria_enseada_fibras.png",
-   "w": 120,
-   "h": 86,
-   "sha256": "295cb00c83571b5fbfd291d8d1cfe0094a7202f07535fd4a1bde8370bc27f5b0",
-   "pixellab_job": "H3_trancaria_enseada_fibras:sync",
-   "ledger_id": "H3_trancaria_enseada_fibras",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Malagasy basket weavers cottage. Wide thick hip roof of layered straw thatch with carved ridge finials, bright individua"
-  },
   "sprites/ponte_enseada_fibras": {
    "file": "godot/art/sprites/ponte_enseada_fibras.png",
    "w": 126,
@@ -23742,8 +23718,32 @@
    "status": "candidato",
    "note": "One straight long wooden footbridge spanning from left to right. Seen from above looking south. Walkway of vertical plan"
   },
-  "candidatos/enseada_fibras/bako_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/bako_enseada_fibras.png",
+  "candidatos/enseada_fibras/broto_enseada_fibras": {
+   "file": "art_candidatos/enseada_fibras/broto_enseada_fibras.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "2df4ff7d8571a54a9595ac8a8e83996186369bfa49ea97e1e8c3a60ad2a5acda",
+   "pixellab_job": "H3_broto_enseada_fibras:sync",
+   "ledger_id": "H3_broto_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A very low wide cut clump of wetland sedge. Short yellow cut reed stubble in the middle, several fresh green leaf shoots"
+  },
+  "candidatos/enseada_fibras/veneziana_enseada_fibras": {
+   "file": "art_candidatos/enseada_fibras/veneziana_enseada_fibras.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "3a02b27f404d0fe44c95e0fd7415577047c3abcd39054f09518a7100af967379",
+   "pixellab_job": "H3_veneziana_enseada_fibras:sync",
+   "ledger_id": "H3_veneziana_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One rectangular teak louvered shutter. Straight horizontal slats with dark gaps. Chunky square wooden frame, bright wood"
+  },
+  "sprites/bako_enseada_fibras": {
+   "file": "godot/art/sprites/bako_enseada_fibras.png",
    "w": 22,
    "h": 30,
    "sha256": "c2e315c1648987e996a5a8292c98972ca1d72c0c2a24944fc659635e486fffc5",
@@ -23754,8 +23754,32 @@
    "status": "candidato",
    "note": "Adult Malagasy male basket maker Bako. Broad straw sunhat with rust ribbon, dark brown skin, little black beard, dark ey"
   },
-  "candidatos/enseada_fibras/galpao_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/galpao_enseada_fibras.png",
+  "sprites/bancada_enseada_fibras": {
+   "file": "godot/art/sprites/bancada_enseada_fibras.png",
+   "w": 78,
+   "h": 40,
+   "sha256": "33adcf837b3b2619ea0fe33e731e1b75992d7aff935db2f2fa006981ddb3489f",
+   "pixellab_job": "H3_bancada_enseada_fibras:sync",
+   "ledger_id": "H3_bancada_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Hand weaving workbench. Wide flat wooden table, thick level front edge, two squat legs. A partially woven raffia strap d"
+  },
+  "sprites/cessia_enseada_fibras": {
+   "file": "godot/art/sprites/cessia_enseada_fibras.png",
+   "w": 42,
+   "h": 34,
+   "sha256": "9ec20b40912828894a31af71ddf770e51c6797c00824ceab55edc37ab54c06bb",
+   "pixellab_job": "H3_cessia_enseada_fibras:sync",
+   "ledger_id": "H3_cessia_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Display of three nested oval woven raffia baskets with terracotta red zigzag patterns. Dark opening visible from above, "
+  },
+  "sprites/galpao_enseada_fibras": {
+   "file": "godot/art/sprites/galpao_enseada_fibras.png",
    "w": 120,
    "h": 69,
    "sha256": "af30e11e1b7f2d4d852102616eb58e50f433aac01f1061e7c38e6a1e9ea79c3d",
@@ -23766,8 +23790,8 @@
    "status": "candidato",
    "note": "Open wood drying barn with a broad sea green patinated metal roof, thick timber beams. Wide dark open central bay for en"
   },
-  "candidatos/enseada_fibras/junco_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/junco_enseada_fibras.png",
+  "sprites/junco_enseada_fibras": {
+   "file": "godot/art/sprites/junco_enseada_fibras.png",
    "w": 34,
    "h": 36,
    "sha256": "2ccd79510086a366f6f95daac564be30bd4b5ed34817ab6a81f7713beaf31f57",
@@ -23778,8 +23802,32 @@
    "status": "candidato",
    "note": "One compact tussock of Malagasy mat sedge, many slender arching green blades of leaves with warm yellow green tips, thre"
   },
-  "candidatos/enseada_fibras/saleta_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/saleta_enseada_fibras.png",
+  "sprites/molho_enseada_fibras": {
+   "file": "godot/art/sprites/molho_enseada_fibras.png",
+   "w": 44,
+   "h": 29,
+   "sha256": "2c29189caa0500a248e47c1e63ed0348bde941afbc1b15a1401f576b2e1fc2fb",
+   "pixellab_job": "H3_molho_enseada_fibras:sync",
+   "ledger_id": "H3_molho_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Four compact green bundles of freshly cut wet long narrow reeds tied with brown string at the top hanging straight down "
+  },
+  "sprites/rosto_enseada_fibras": {
+   "file": "godot/art/sprites/rosto_enseada_fibras.png",
+   "w": 55,
+   "h": 63,
+   "sha256": "f2a04e6f307e514e10e7a58591df2dd23b0876d3ecd21ae8980cb443c0fe90f3",
+   "pixellab_job": "H4_rosto_enseada_fibras:sync",
+   "ledger_id": "H4_rosto_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Portrait of Bako, a middle aged Malagasy basket maker, deep brown skin, kind dark eyes, short curly black beard, broad b"
+  },
+  "sprites/saleta_enseada_fibras": {
+   "file": "godot/art/sprites/saleta_enseada_fibras.png",
    "w": 240,
    "h": 160,
    "sha256": "922760aafa0812cfeda47c4df886d46b296ff32696778027133183d23d8e9e00",
@@ -23790,8 +23838,8 @@
    "status": "candidato",
    "note": "Full rectangular indoor cutaway room background, orthogonal. Warm Malagasy basket weaving workshop. Bright turquoise sky"
   },
-  "candidatos/enseada_fibras/ventilado_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/ventilado_enseada_fibras.png",
+  "sprites/ventilado_enseada_fibras": {
+   "file": "godot/art/sprites/ventilado_enseada_fibras.png",
    "w": 240,
    "h": 160,
    "sha256": "196dd6f900ad46393001883d3b8c4b318134ae7810c98c097420d1e2b8a1afcc",
@@ -23802,17 +23850,29 @@
    "status": "candidato",
    "note": "Full rectangular indoor cutaway room background, orthogonal. Old coastal drying shed. Three broad louvered windows with "
   },
-  "candidatos/enseada_fibras/rosto_enseada_fibras": {
-   "file": "art_candidatos/enseada_fibras/rosto_enseada_fibras.png",
-   "w": 55,
-   "h": 63,
-   "sha256": "f2a04e6f307e514e10e7a58591df2dd23b0876d3ecd21ae8980cb443c0fe90f3",
-   "pixellab_job": "H4_rosto_enseada_fibras:sync",
-   "ledger_id": "H4_rosto_enseada_fibras",
+  "sprites/trancaria_enseada_fibras": {
+   "file": "godot/art/sprites/trancaria_enseada_fibras.png",
+   "w": 120,
+   "h": 86,
+   "sha256": "295cb00c83571b5fbfd291d8d1cfe0094a7202f07535fd4a1bde8370bc27f5b0",
+   "pixellab_job": "H3_trancaria_enseada_fibras:sync",
+   "ledger_id": "H3_trancaria_enseada_fibras",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Portrait of Bako, a middle aged Malagasy basket maker, deep brown skin, kind dark eyes, short curly black beard, broad b"
+   "note": "Malagasy basket weavers cottage. Wide thick hip roof of layered straw thatch with carved ridge finials, bright individua"
+  },
+  "sprites/tendal_enseada_fibras": {
+   "file": "godot/art/sprites/tendal_enseada_fibras.png",
+   "w": 68,
+   "h": 42,
+   "sha256": "b7523e34fbee07f953c9e53d77881dc9b120e7caec9c71195c2709f14198ea5d",
+   "pixellab_job": "H3_tendal_enseada_fibras:sync",
+   "ledger_id": "H3_tendal_enseada_fibras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Broad wooden drying rack. Four hanging bunches of drying golden raffia leaves with long thin fibrous ends tied by rust c"
   }
  },
  "verificacao_mm27": {

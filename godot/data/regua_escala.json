@@ -924,6 +924,72 @@
     56
    ],
    "nota": "Fibras, escala nativa da peça."
+  },
+  "mesa_fibras": {
+   "w": [
+    78,
+    78
+   ],
+   "h": [
+    40,
+    40
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "galpao_fibras": {
+   "w": [
+    120,
+    120
+   ],
+   "h": [
+    69,
+    69
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "junco_maduro": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    36,
+    36
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "feixe_verde": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    29,
+    29
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "sala_fibras": {
+   "w": [
+    240,
+    240
+   ],
+   "h": [
+    160,
+    160
+   ],
+   "nota": "Fibras, escala nativa da peça."
+  },
+  "tendal_fibras": {
+   "w": [
+    68,
+    68
+   ],
+   "h": [
+    42,
+    42
+   ],
+   "nota": "Fibras, escala nativa da peça."
   }
  },
  "ativos": {
@@ -1222,7 +1288,18 @@
   "sprites/urdidura_tinturaria_cabo": "interior_movel",
   "sprites/mostruario_tinturaria_cabo": "varal",
   "sprites/sementeira_tinturaria_cabo": "interior_movel",
-  "sprites/ponte_enseada_fibras": "passagem_fibras"
+  "sprites/ponte_enseada_fibras": "passagem_fibras",
+  "sprites/bako_enseada_fibras": "morador_adulto",
+  "sprites/bancada_enseada_fibras": "mesa_fibras",
+  "sprites/cessia_enseada_fibras": "interior_movel",
+  "sprites/galpao_enseada_fibras": "galpao_fibras",
+  "sprites/junco_enseada_fibras": "junco_maduro",
+  "sprites/molho_enseada_fibras": "feixe_verde",
+  "sprites/rosto_enseada_fibras": "retrato",
+  "sprites/saleta_enseada_fibras": "sala_fibras",
+  "sprites/ventilado_enseada_fibras": "sala_fibras",
+  "sprites/trancaria_enseada_fibras": "oficina",
+  "sprites/tendal_enseada_fibras": "tendal_fibras"
  },
  "regras": {
   "crescimento_monotonico": [

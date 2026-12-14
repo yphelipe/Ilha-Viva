@@ -1703,6 +1703,92 @@
      }
     ]
    }
+  },
+  "trancado": {
+   "funcao": "Trançar após a aula de Bako",
+   "implantacao": "Varanda na curva sul",
+   "relacao_fachada": "Vão de entrada em [73, 48]",
+   "expansao": "Preservar a faixa central livre até a saída.",
+   "evidencia_projeto": "tools/rota_fibras.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "trancado",
+      "uso": "Ensino da trança",
+      "seed": [
+       7,
+       8
+      ]
+     }
+    ],
+    "portas_internas": [],
+    "justificativa_integrada": "Bako demonstra a trama à vista da bancada."
+   },
+   "zonas": [
+    {
+     "id": "posto",
+     "uso": "Trançar após a aula de Bako",
+     "acessos": [
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "ensino",
+     "uso": "Aula",
+     "acessos": [
+      [
+       10,
+       7
+      ]
+     ]
+    }
+   ]
+  },
+  "secagem": {
+   "funcao": "Secar fibras ao vento",
+   "implantacao": "Junto à cabeceira oeste",
+   "relacao_fachada": "Vão de entrada em [85, 42]",
+   "expansao": "Preservar a faixa central livre até a saída.",
+   "evidencia_projeto": "tools/rota_fibras.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "secagem",
+      "uso": "Corrente de ar",
+      "seed": [
+       7,
+       8
+      ]
+     }
+    ],
+    "portas_internas": [],
+    "justificativa_integrada": "O ar cruza o galpão entre as venezianas e o vão de carga."
+   },
+   "zonas": [
+    {
+     "id": "posto",
+     "uso": "Secar fibras ao vento",
+     "acessos": [
+      [
+       10,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "estoque",
+     "uso": "Conferir feixes",
+     "acessos": [
+      [
+       2,
+       5
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

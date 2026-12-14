@@ -96,6 +96,26 @@ def gerar(nome):
         return fluxo.sprite(rid,64,64,"retrato","personagens",
             "Portrait of Bako, a middle aged Malagasy basket maker, deep brown skin, kind dark eyes, short curly black beard, broad brimmed golden straw hat with a red band, sea green work shirt. Smile lines, warm smile, rounded nose. No lettering, no frame.",
             lot="H4",seed=742,destino=DESTINO,detail="highly detailed")
+    if nome=="bancada":
+        f=[("#683735",(4,16,75,31)),("#d69e5e",(5,13,74,23)),("#553337",(4,23,75,25)),
+           ("#79462c",(6,25,12,39)),("#843d2f",(67,25,73,39)),("#efc874",(19,10,54,34))]
+        for x in range(21,55,5):f.append(("#c07b39",(x,12,x+2,34)))
+        for y in (15,23,28):f.append(("#8d4b2b",(20,y,54,y+2)))
+        f.extend([("#855434",(57,8,71,15)),("#ca8e4c",(59,5,69,14))])
+        return madeira(80,42,f,"Hand weaving workbench. Wide flat wooden table, thick level front edge, two squat legs. A partially woven raffia strap draped over its center with cream and rust diamond patterns and a fringe. Small coil of fiber and wooden shuttle on tabletop.",6704,65)
+    if nome=="molho":
+        return fluxo.sprite(rid,48,34,"objeto","vegetacao_terreno",
+           "Four compact green bundles of freshly cut wet long narrow reeds tied with brown string at the top hanging straight down side by side like tassels, dark green with light mint highlights. No frame or pot.",seed=6302,lot="H3",destino=DESTINO)
+    if nome=="cessia":
+        return fluxo.sprite(rid,52,38,"objeto","arquitetura",
+           "Display of three nested oval woven raffia baskets with terracotta red zigzag patterns. Dark opening visible from above, two high curved loop handles. Set on the ground together, no floor or shelf.",seed=8441,lot="H3",destino=DESTINO,paleta=PALETA,mobiliario_vila=True)
+    if nome=="broto":
+        return fluxo.sprite(rid,32,32,"objeto","vegetacao_terreno",
+           "A very low wide cut clump of wetland sedge. Short yellow cut reed stubble in the middle, several fresh green leaf shoots arching out of the sides, flat base, no soil or flowers.",seed=4521,lot="H3",destino=DESTINO)
+    if nome=="veneziana":
+        f=[("#4c2f2e",(1,1,32,32)),("#30242a",(3,4,29,29))]
+        for y in range(5,29,5): f.extend([("#ad683c",(4,y,29,y+2)),("#edb570",(5,y,28,y))])
+        return madeira(34,34,f,"One rectangular teak louvered shutter. Straight horizontal slats with dark gaps. Chunky square wooden frame, bright wood grain and corner bolts. Front elevation.",6576,80)
     raise ValueError(nome)
 
 
