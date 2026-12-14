@@ -29,7 +29,7 @@ func conferir(caminho:String,id:String) -> bool:
 	# A única diferença permitida na gravação integral é a revisão exata das plantas.
 	if antigo.get("revisoes_salas")!={"teo":2.0}: return false
 	var esperado:Dictionary=antigo.duplicate(true)
-	esperado.revisoes_salas={"teo":3.0,"remendos":1.0,"secagem":1.0}
+	esperado.revisoes_salas={"teo":4.0,"oficina":1.0,"mercearia":1.0,"remendos":1.0,"secagem":1.0}
 	var s:=F.new()
 	var erro:=s.carregar(caminho)
 	if erro!="" or JSON.parse_string(JSON.stringify(s.para_dict()))!=esperado:

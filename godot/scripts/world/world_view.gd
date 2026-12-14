@@ -1545,7 +1545,9 @@ func _no_sala(loc: String) -> Node2D:
 	var sdm: Dictionary = sim.lay.sala_dados(loc)
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var tx: Texture2D = Art.tex(arte) if arte != "" else null
-	if sdm.has("alas"): tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
+	if sdm.has("alas"):
+		_cria_moveis(loc,sdm)
+		tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	if sdm.has("modular"):
 		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
 		var casca: Image = SalaModular.compor(sdm, Art.tex)
@@ -1577,6 +1579,9 @@ func _cria_moveis(loc: String, sd: Dictionary) -> void:
 	var lista: Array = []
 	for m in sd.get("moveis", []):
 		var tx: Texture2D = Art.tex(String(m.sprite))
+		if m.has("recorte"):
+			var r:Array=m.recorte
+			tx=fornada.recorte(String(m.sprite).trim_prefix("sprites/"),Rect2i(r[0],r[1],r[2],r[3]))
 		if tx == null:
 			continue
 		var sp: Sprite2D = Sprite2D.new()
@@ -1667,6 +1672,12 @@ func mostrar_local(loc: String) -> void:
 			camera.limit_top = int(minf(0.0, -(vp.y - sh) * 0.5))
 			camera.limit_right = int(maxf(sw, sw + (vp.x - sw) * 0.5))
 			camera.limit_bottom = int(maxf(sh, sh + (vp.y - sh) * 0.5))
+			if loc in ["teo","oficina","mercearia"]:
+				if loc != "teo":
+					camera.limit_left += 32
+					camera.limit_right += 32
+				camera.limit_top += 16
+				camera.limit_bottom += 16
 		else:
 			camera.limit_left = 0
 			camera.limit_top = 0

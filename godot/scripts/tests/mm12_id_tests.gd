@@ -232,7 +232,7 @@ func _init() -> void:
 		check(not sd.is_empty(), "sala %s existe" % id)
 		var tex: Texture2D = load("res://art/" + String(sd.arte) + ".png")
 		if sd.has("alas"):
-			check(tex!=null and tex.get_size()==Vector2(176,144),"fonte original da sala do Teo")
+			check(tex!=null and tex.get_size()=={"teo":Vector2(176,144),"oficina":Vector2(240,159),"mercearia":Vector2(256,192)}[id],"fonte original de "+id)
 			var composta:=preload("res://scripts/world/fornada_view.gd").new().sala(id,sd)
 			tex=ImageTexture.create_from_image(composta)
 		check(tex != null and tex.get_width() >= int(sd.w) * 16 - 2 and tex.get_height() >= int(sd.h) * 16 - 16, "arte da sala %s cobre a grade (%dx%d)" % [id, int(sd.w), int(sd.h)])

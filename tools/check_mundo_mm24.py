@@ -39,6 +39,8 @@ def conferir(d):
     from padaria_moinho import montar as montar_broa, desfazer as desfazer_broa, SEDES
     novo = d
     d = json.loads(json.dumps(novo))
+    import arquitetura_vila
+    arquitetura_vila.desfazer(d["salas"])
     desfazer_broa(d)
     d = json.loads(json.dumps(d))
     originais = jardins(d['objects'][:769], desfazer=True)
@@ -102,6 +104,7 @@ def conferir(d):
     montar_pescadores(copia)
     assert sha(copia) == "67e21e9154d48e3ee5e1aac2145c7aee5be89c33ad9344f5ab72873e442d1364", "Caminho dos Pescadores 88f246aa"
     montar_broa(copia)
+    arquitetura_vila.montar(copia["salas"])
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
