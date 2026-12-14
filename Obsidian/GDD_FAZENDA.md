@@ -1,5 +1,13 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## G1 | Ponta da Costa, piloto A em revisão
+
+A entrada pelo oeste liga a placa do coqueiro à bifurcação da restinga. A trilha estreita acompanha a duna e se dissolve na praia. A placa com dois mourões indica o caminho da Vigia ao norte. A ravenala marca o bosque ao sul. Samambaias e flores baixas deixam passagens livres. As rochas ocupam água já bloqueada e os novos pés de copa ficam em apoios já sólidos. As copas cedem visualmente quando a pessoa passa atrás.
+
+O atlas da costa fornece também os tons escuros da faixa úmida. Essa faixa é uma pista da borda física, sem indicar horário de maré. A maré e o livro continuam definidos pela simulação da MM60. O posto ocupa (112,51) e se usa de (112,52), com a mão apontada para o norte. A sequência leva da baixa à obra de Bento, à alta e à conversa com Teo depois de entregar o peixe seco. O descanso aberto recupera até 12 de energia por dia. Preservar as três leituras e as 15 memórias em saves anteriores.
+
+[Comparações 1× e 2×, roteiro, filme e testes](G1_PILOTO_A_COSTA.md). Escopo limitado à composição no exterior da Ponta. A direção ainda precisa avaliar esta revisão antes de abrir os pilotos B e C.
+
 ## MM58 | Placas da Ponta e direção de arte costeira
 
 Com a mão equipada, A em uma placa apresenta o texto em uma faixa que preserva o relógio e a posição do jogador. Cada releitura substitui a anterior. A faixa pausa o boletim da manhã e fecha ao abrir uma conversa. As pistas de orientação, coleta e alternância de pesqueiros cabem em 64 caracteres. A Ponta continua com as três notas e o bônus único da MM57, sem alterar coordenadas, saves, destinos, agenda ou economia.
