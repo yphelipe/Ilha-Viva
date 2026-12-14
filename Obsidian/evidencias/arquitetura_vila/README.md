@@ -1,10 +1,10 @@
 # Vila · arquitetura no jogo
 
-[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre 65295b1e. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
+[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre 912aa6d8. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
 
 ## Vistas comparáveis
 
-Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois em 99a1081b. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
+Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois em 3abb0406. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
 
 Imóvel | Antes com HUD | Planta atual | Depois com HUD | 2×
 ---|---|---|---|---
@@ -12,10 +12,10 @@ Teo | ![Antes](antes/teo_1x.png) | ![Casa](depois/teo_planta.png) | ![Depois](de
 Bento | ![Antes](antes/oficina_1x.png) | ![Oficina](depois/oficina_planta.png) | ![Depois](depois/oficina_1x.png) | [Antes](antes/oficina_2x.png) · [Depois](depois/oficina_2x.png)
 Lúcia | ![Antes](antes/mercearia_1x.png) | ![Mercearia](depois/mercearia_planta.png) | ![Depois](depois/mercearia_1x.png) | [Antes](antes/mercearia_2x.png) · [Depois](depois/mercearia_2x.png)
 Galpão de Teo | ![Antes](../../padaria_moinho/teo/galpao_1x.png) | ![Galpão](depois/remendos_planta.png) | ![Depois](depois/remendos_1x.png) | [Depois](depois/remendos_2x.png)
-Padaria | ![Antes](../../padaria_moinho/sala_1x.png) | ![Padaria](../../padaria_moinho/pisos/padaria_paredes.png) | ![Depois](depois/sala_1x.png) | [Depois](depois/sala_2x.png)
-Moinho | ![Antes](../../padaria_moinho/moega_1x.png) | ![Moinho](../../padaria_moinho/pisos/moinho_paredes.png) | ![Depois](depois/moega_1x.png) | [Depois](depois/moega_2x.png)
+Padaria | ![Antes](../../padaria_moinho/sala_1x.png) | ![Padaria](depois/padaria_paredes.png) | ![Depois](depois/sala_1x.png) | [Depois](depois/sala_2x.png)
+Moinho | ![Antes](../../padaria_moinho/moega_1x.png) | ![Moinho](depois/moinho_paredes.png) | ![Depois](depois/moega_1x.png) | [Depois](depois/moega_2x.png)
 
-As três últimas linhas usam o antes do dossiê da fornada. O galpão manteve seus dois vãos e a bancada de remendos. A ligação com a casa foi testada nos dois sentidos. Padaria em cotovelo e moinho com corredor entre depósitos já tinham plantas distintas. Suas cascas conferem byte a byte com a nova renderização. Substituí recortes com restrição na composição da fornada. Casa da fazenda, estufa, celeiro, tinturaria do Cabo, trançado e secagem da Enseada ficam fora da vila. Passaram pela verificação de plantas e conservaram suas formas.
+As três últimas linhas usam o antes do dossiê da fornada. O galpão manteve seus dois vãos e a bancada de remendos. A ligação com a casa foi testada nos dois sentidos. Padaria em cotovelo e moinho com corredor entre depósitos já tinham plantas distintas. Suas cascas foram renderizadas novamente após a revisão de guarnições e soleiras em 912aa6d8. Substituí recortes com restrição na composição da fornada. Casa da fazenda, estufa, celeiro, tinturaria do Cabo, trançado e secagem da Enseada ficam fora da vila. Passaram pela verificação de plantas e conservaram suas formas.
 
 ## Conferência visual com as dez referências
 
