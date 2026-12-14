@@ -73,3 +73,16 @@ Base à esquerda, [fd739dec](https://github.com/yphelipe/Ilha-Viva/commit/fd739d
 - 1.696 movimentos nas plantas e 172 migrações de posição, sem falhas. Nas duas proporções de tela, zero interseções do rótulo na soleira e folga mínima de 6 pixels entre Teo e o cesto em 98 amostras por avatar.
 - O teste da feira verificou a alternância do poste oeste e a circulação ao redor. A prova da vitrine confere o catálogo interativo, a posição de cada placa, a ligação da veneziana e da sacaria à fachada e os pixels do telhado fora do emblema.
 - Sem mudanças no mapa, nas colisões, no preço dos serviços ou nos saves. Arte original aplicada por uso. Os resultados técnicos não substituem uma revisão visual da direção.
+
+## Android de fd739decb59531c7cb1030d7e926369a49e05ee5
+
+O [teste de inicialização](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359) passou em modo avião no emulador x86_64 API 35 com suporte à ABI arm64-v8a. [APK ARM64 validado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359/artifacts/16814748927) · [Evidência Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49405789359/artifacts/16816256045). SHA-256 `7e1518fb9c5ef1d78dd0e4b0a53e901dbd062941778a2d588ad92e52b5315c50`. Sem prova em aparelho físico. As fotos de composição e o percurso dos dois avatares são do Godot no desktop.
+
+| Medida comparável | f10ec2ed | fd739dec | Variação |
+|---|---:|---:|---:|
+| APK assinado em bytes | 41.253.821 | 41.267.728 | +13.907 (+0,013907 MB) |
+| Texturas verificadas pela auditoria de ofícios | 78 | 85 | +7 |
+| Texturas dos ofícios compactadas no APK, bytes | 39.120 | 41.802 | +2.682 |
+| Estimativa de ganho elegível desde MM48, bytes | 361.311 | 364.828 | +3.517 |
+
+Comparação fixa MM48 de 40.660.407 para 41.267.728 bytes (+0,607321 MB). Expansão parcial. Faltam pelo menos 19.635.172 bytes elegíveis até o marco líquido de 20 milhões. Não houve alteração de música ou compressão. A auditoria verifica presença e identidade das texturas no pacote. As comparações em cena verificam uso e visibilidade.

@@ -1082,3 +1082,7 @@ Base 7641f92 com viveiro, 24 destinos, 40 encomendas e 15 técnicas de cozinha. 
 Branch novo-rpg/mm17-android-boot-mm47-feira-das-mares. Base 655a92b, merge 2603953 de 3aeb960, jogo 435b02d, provas 2b3c5e7 e bfd3b7c. [Guia e evidências](MM47_FEIRA_DAS_MARES.md). [Medição e diagnóstico Android](MM47_APK.md). A versão 47 mantém com.ynoviq.fazenda.rotina42. Conferir anotações de APK e resultados da execução consolidada antes de distribuir. Sem aceite artístico automático.
 
 MM47, candidato 8ba331e. APK assinado 40.604.885 → 40.626.033 bytes (+0,021148 MB), 24 → 27 destinos. Nabo regado e caminhos confirmados. Correção posterior do parâmetro de pacote do ensaio de prólogos, sem mudança de conteúdo. A confirmação da entrega depende da execução Android correspondente.
+
+### Anexo de verificação · vitrine e alcova de fd739dec
+
+[Pacote e medições](VITRINE_E_ALCOVA.md#android-de-fd739decb59531c7cb1030d7e926369a49e05ee5). Android emulado offline aprovado. APK ARM64 com 41.267.728 bytes, sete texturas novas em uso e oito créditos liquidados. As evidências do desktop foram publicadas em fe6c3f8c.
