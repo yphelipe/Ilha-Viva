@@ -1658,6 +1658,9 @@ func mostrar_local(loc: String) -> void:
 		_separada_ativa = separada
 		_fade_preto()
 	if camera != null:
+		# A sala ocupa y=16..239. Reservar a faixa dos atalhos a partir
+		# de y=231, inclusive com a ferramenta selecionada. Sem mudar o zoom.
+		camera.offset=Vector2(0,27) if loc=="padaria" and not continuo else Vector2.ZERO
 		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)
 			var sd: Dictionary = sim.lay.sala_dados(loc)

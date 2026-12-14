@@ -33,6 +33,8 @@ void fragment() {
 		COLOR.rgb *= mix(vec3(0.90,0.86,0.88),vec3(1.0),sol);
 	} else {
 		float luz = max(abertura(p, abertura_a), max(abertura(p, abertura_b), abertura(p, abertura_c)));
+		// Degraus de luz em pixels nativos, mantendo veios, juntas e sombras.
+		luz = floor(luz * 12.0 + 0.5) / 12.0;
 		float perto = 1.0 - smoothstep(4.0, 94.0, length((p - posto) * vec2(0.92, 1.22)));
 		vec3 sombra = mix(vec3(0.59,0.65,0.83), vec3(0.90,0.91,0.99), sol);
 		vec3 ambiente = sombra + vec3(0.23,0.20,0.11)*luz*sol;

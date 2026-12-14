@@ -225,6 +225,11 @@ jobs:
           done
           grep -q '^ALAS_RESULTADO movimentos=1696 migrados=0 falhas=0$' alas_broa.log
           for modo in historia vida_livre; do grep -q "^VIRADA_BROA_OK $modo dia=113 receita=360$" virada_broa.log; done
+          export COSTA_OUT="$RUNNER_TEMP/hud-oficios"
+          mkdir -p "$COSTA_OUT"
+          timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/hud_oficios.gd" 2>&1 | tee hud-oficios.log
+          grep -q '^HUD_OFICIOS [0-9]* historico=false$' hud-oficios.log
+          if grep -E 'INTERSECAO|SCRIPT ERROR|ERROR:' hud-oficios.log; then exit 1; fi
       - name: "MM38 | Dois prólogos, escolhas, diário e seis músicas"
         run: |
           set -eo pipefail

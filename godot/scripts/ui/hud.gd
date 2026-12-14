@@ -34,6 +34,8 @@ const LINHAS_MANHA := 3
 const SEGUNDOS_MANHA := 3.8
 var _fade_campo: Tween
 var _faixa_superior := false
+var _sala_avisos := ""
+const SALAS_AVISOS := ["padaria","moinho","remendos","teo","secagem","trancado"]
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
 signal ferramenta_escolhida(i: int)
@@ -151,6 +153,7 @@ func _atualiza_topo(pos_tela: Vector2) -> void:
 	if esquerda != _esquerda:
 		_esquerda = esquerda
 		_posiciona_relogio()
+		_posiciona_ferramenta()
 
 func _label(pai: Control, p: Vector2, t: String) -> Label:
 	var l: Label = Label.new()
@@ -229,6 +232,12 @@ func _atualiza_ferramenta() -> void:
 		_posiciona_ferramenta()
 
 func _posiciona_ferramenta() -> void:
+	if _sala_avisos!="":
+		# A reentrância a oeste do salão fica vazia abaixo da despensa.
+		# Nas demais salas há espaço sobre a viga superior.
+		var esquerda:=_sala_avisos=="padaria" or not _esquerda
+		lbl_ferramenta.position=Vector2(6 if esquerda else _topo.end.x+6,156 if _sala_avisos=="padaria" else 5)
+		return
 	var slot := _rect_slot(sim.tool_idx, raiz.size)
 	var p := Vector2(slot.get_center().x - lbl_ferramenta.size.x * 0.5, slot.position.y - 8 - lbl_ferramenta.size.y)
 	lbl_ferramenta.position = p.round()
@@ -246,6 +255,12 @@ func slot_em(p: Vector2) -> int:
 ## A ação e a confirmação ocupam duas linhas estáveis. No limite sul
 ## da câmera, ambas sobem para liberar o corpo e a célula de interação.
 func _posicao_faixa(l: Label) -> Vector2:
+	if _sala_avisos=="padaria":
+		return Vector2(6,120 if l==confirmacao else 138)
+	if _sala_avisos!="":
+		var x:=lbl_ferramenta.get_rect().end.x+6
+		var fim:float=raiz.size.x-Toque.COLUNA-4 if _esquerda else _topo.position.x-4
+		return Vector2(clampf((raiz.size.x-l.size.x)*0.5,x,maxf(x,fim-l.size.x)),4 if l==confirmacao else 20).round()
 	var y := raiz.size.y - RECUO_CONTEXTO
 	if _faixa_superior:
 		y = _topo.end.y + Toque.INTERVALO
@@ -306,6 +321,10 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 		leitura.position = Vector2((inicio + fim - largura)*0.5, 6).round()
 		if leitura.get_rect().intersects(Rect2(pe - Vector2(18, 36), Vector2(36, 48))):
 			leitura.position.y = ceilf(pe.y + 14)
+		if _sala_avisos=="padaria":
+			leitura.size.x=floorf(raiz.size.x*0.5)-82
+			leitura.size.y=leitura.get_minimum_size().y
+			leitura.position=Vector2(6,114)
 		leitura.show()
 		_tempo_placa = maxf(0, _tempo_placa - dt)
 		return
@@ -368,6 +387,10 @@ func estado_manejo(ctx: Dictionary) -> String:
 
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	_atualiza_topo(pos_tela)
+	var sala:String=sim.loc if sim.loc in SALAS_AVISOS else ""
+	if sala!=_sala_avisos:
+		_sala_avisos=sala
+		_posiciona_ferramenta()
 	_atualiza_ferramenta()
 	var inicio_avisos := raiz.size.y - RECUO_CONTEXTO - PASSO_AVISO
 	_faixa_superior = sim.loc == "fazenda" and pos_tela.y + 2 * Defs.TILE > inicio_avisos
@@ -376,7 +399,8 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	# Na Vigia, a resposta entra sozinha e depois dá lugar à próxima
 	# ação. A faixa de leitura da placa tem prioridade sobre ambas.
 	var vigia:=String(ctx.get("tipo","")).begins_with("vigia_") or String(ctx.get("tipo","")) in ["trama","restinga","florada","bilhete_kanto","falar_kanto","falar_bako","broa","reparo","fibras","tinturaria","oficio_flores"]
-	if String(ctx.get("rotulo", "")) != "" and not (vigia and (confirmacao.visible or leitura.visible)):
+	var ocupado:=(_sala_avisos!="" and (leitura.visible or _tempo_placa>0.0 or confirmacao.visible)) or (vigia and (confirmacao.visible or leitura.visible))
+	if String(ctx.get("rotulo", "")) != "" and not ocupado:
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
 		var estado:=estado_manejo(ctx)
@@ -398,7 +422,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		var perto := Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 		var aviso := Rect2(perto, rotulo_ctx.size)
 		var atalhos := Rect2(raiz.size.x - Toque.COLUNA, Toque.MARGEM, Toque.COLUNA, Toque.ALTURA)
-		if ctx.get("faixa",false) or ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","reparo","fibras","tinturaria","oficio_flores"] or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
+		if _sala_avisos!="" or ctx.get("faixa",false) or ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","reparo","fibras","tinturaria","oficio_flores"] or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
 			rotulo_ctx.position = _posicao_faixa(rotulo_ctx)
 		else:
 			rotulo_ctx.position = perto

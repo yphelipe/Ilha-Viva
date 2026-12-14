@@ -140,16 +140,12 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 		var fonte:String={"cozinha":OFICINA,"despensa":GRAO,"roda":SECA,"nicho":BAKO}.get(setor,material)
 		var x:=area.position.x
 		var w:=area.size.x
-		# Carvalho na carga e no ensaque. A faixa cinza segue o eixo de circulação.
+		# Tábuas contínuas em cada ala. Só a luz da janela incide sobre elas.
 		painel(a,fonte,area)
 		if setor=="salao":
 			painel(a,BAKO,area)
 		if setor=="alcova":
 			for dx in [0,40]: colar(a,"interior_casa_d",106,88,40,64,x+dx,topo)
-		if loc=="moinho" and setor!="roda":
-			var y:=112 if setor=="carga" else 96
-			var inicio:=x+32 if setor=="carga" else x
-			painel(a,SECA,Rect2i(inicio,y,w-32,16))
 		if alt==16:
 			faixa(a,REDES,Rect2i(16,48,64,16),x,topo-alt,w)
 		elif fonte==SECA:
