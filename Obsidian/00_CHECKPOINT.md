@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## G1 | Piloto A em revisão · 14/12/2026 UTC
+
+Retomar por [G1, comparações e provas](G1_PILOTO_A_COSTA.md), [issue #18](https://github.com/yphelipe/Ilha-Viva/issues/18) e [briefing](https://github.com/yphelipe/Ilha-Viva/blob/40c3a38/Obsidian/G1_REFERENCIAS_E_MISSAO_VISUAL_CODEX.md). Conferir a ponta remota de `novo-rpg/g1-piloto-a-costa`. A base é a MM60 c6c5d92, com encerramento técnico e aceite humano ainda aberto. A composição 15b86b1 e a revisão de teste 30559ba preservam o mapa, o save e o acervo. Zero créditos PixelLab, sem nova arte ou promoção de rejeitos. PRs #16 e #17 mantidas separadas.
+
+Godot 4.6.3 passou nas 29 provas locais da costa e na regressão de desempenho. Ambos os avatares cumpriram a rota de quatro dias. Mesmas 71.168 posições livres por avatar. [CI geral](https://github.com/yphelipe/Ilha-Viva/actions/runs/49197690942), [boot Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49197690996) e [CI da costa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49197690935) passaram. APK assinado 0.1.61-debug de 40.887.236 → 40.891.495 bytes (+0,004259 MB), 32 → 32 destinos. Emulador offline, sem validação física.
+
+Manter a revisão visual aberta. Conferir a bifurcação a 1×, os apoios do costão e a chegada ao posto durante o jogo. Não iniciar vila ou interiores sem o aceite anterior. Nenhum merge, fechamento de issue ou nova geração por este checkpoint.
+
 ## MM58 | Produção da costa • 13/12/2026
 
 Branch `novo-rpg/mm58-pixellab-arte-costa` desde `38cfe7e`. [Código testado](https://github.com/yphelipe/Ilha-Viva/commit/138e20150f8347e178e4877b7909cfc1a384b804) e [painel de arte e jogabilidade](MM58_REVISAO_COSTA.md). Os commits posteriores ao código testado são documentais.

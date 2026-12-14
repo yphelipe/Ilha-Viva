@@ -12,6 +12,7 @@ const PisoRural = preload("res://scripts/world/piso_rural.gd")
 const Servico = preload("res://scripts/world/servico_quintal.gd")
 var _servico: Servico
 const Quintal = preload("res://scripts/world/quintal_mm36.gd")
+const Restinga=preload("res://scripts/world/restinga.gd")
 const CostaVivaView=preload("res://scripts/world/costa_viva_view.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
@@ -414,6 +415,8 @@ func iniciar(s: Object) -> void:
 	mares_view.montar(mundo,terreno,objetos_nodes)
 	if objetos_nodes.has("casa_teo") and objetos_nodes.has("oficina"):
 		quintais.montar(self)
+	if objetos_nodes.has("pc_placa_mirante"):
+		Restinga.montar(self)
 	vigia_view.montar(mundo,objetos_nodes,sim)
 	redes_view.montar(mundo,objetos_nodes,sim)
 	feira_vila.montar(mundo,objetos_nodes,sim)
@@ -596,7 +599,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var pisos := PisoRural.new()
 	var ponta:bool=L.w==128 and L.h==72 and L.terreno(Vector2i(109,60))!="w"
 	var margem_areia:={}
-	var praia:=CostaVivaView.texturas() if ponta else {}
+	var praia:=Restinga.new(pisos.tile("uuuu",false,0)) if ponta else null
 	# Cada célula participa de quatro vértices. Avaliar vizinhança só uma vez.
 	var terra := {}
 	for y in L.h:
@@ -607,8 +610,6 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				terra[c]=true
 				continue
 			if ponta and x>=98 and y>=52 and y<=67:
-				if x in CostaVivaView.TRILHA.get(y,[]):
-					terra[c]=true
 				continue
 			if t == "f":
 				# A área disponível permanece no layout. Antes da enxada há
@@ -661,8 +662,8 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 							continue
 						var recorte := Rect2i(Vector2i(canto) * (T/2),Vector2i(T/2,T/2))
 						base.blend_rect(pedras[kp],recorte,pos + recorte.position)
-			if ponta and i>=99 and i<=123 and j>=52 and j<=68:
-				CostaVivaView.compor(base,praia,i,j,pos)
+			if ponta and ((i>=99 and i<=123 and j>=52 and j<=68) or (i==98 and j in [60,61])):
+				praia.compor(base,pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
 				if not _agua_img.has(kw):
@@ -679,9 +680,13 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 						_agua_img[kw] = iw
 				var iwt: Variant = _agua_img[kw]
 				if iwt != null:
-					if ponta and i>=99 and i<=123 and j>=52 and j<=68 and kw!="uuuu" and CostaVivaView.areia(Vector2i(i,j)):
+					if ponta and i>=99 and i<=123 and j>=52 and j<=68 and kw!="uuuu" and Restinga.praia(i,j):
+						praia.margens.append(pos)
 						iwt=CostaVivaView.margem(iwt,kw,margem_areia)
 					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)
+
+	if ponta:
+		praia.molhar(base)
 
 ## Mato alto assado na MESMA textura estatica da grama (dual-grid): zero chamadas de desenho extras (o orcamento de 450 foi estourado quando eram tiles soltos).
 func _assa_mato(L: Object, base: Image) -> void:
