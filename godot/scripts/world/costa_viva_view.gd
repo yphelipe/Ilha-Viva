@@ -4,24 +4,29 @@ extends RefCounted
 const Art=preload("res://scripts/art.gd")
 const Materiais=preload("res://scripts/world/materiais_terreno.gd")
 const TRILHA={
-	52:[112],53:[111,112],54:[111],55:[110,111],56:[108,109,110],
-	57:[108,109],58:[108],59:[102,103,108,109],
-	60:[98,99,100,101,102,103,104,107,108,109,110,111,112,113,114],
-	61:[104,105,106,107,110],62:[110],63:[109,110],
+	52:[112],53:[111,112],54:[111],55:[111],56:[109,110,111],
+	57:[108,109,110],58:[108,109],59:[101,102,107,108,109],
+	60:[98,99,100,101,102,103,104,106,107,108,109,110],
+	61:[104,105,106,107,109,110],62:[110],63:[109,110],
 	64:[108,109],65:[108,109,110,111,112],66:[111]
 }
 # Primeira célula da praia oriental em cada linha. Continua sob a lâmina.
-const ORLA=[109,110,113,114,114,115,114,112,113,113,115,114,113,111,110,110]
+const ORLA=[108,109,111,112,113,113,112,111,111,112,113,112,110,109,106,105]
 
 static func areia(c:Vector2i)->bool:
 	if c.x<99 or c.y<51 or c.y>68:
 		return false
 	if (c.y<=53 and c.x>=108) or (c.y>=66 and c.x>=108) or c.x>=ORLA[clampi(c.y-52,0,15)]:
 		return true
-	return (c.y>=65 and c.x<=104) or (c.y==64 and c.x in [101,102,103]) or (c.x<=102 and c.y<=54)
+	if c.y>=66 or c.y==65 and c.x<=106 or c.y==64 and c.x<=102:
+		return true
+	if c.y<=52 or c.y==53 and c.x<=103 or c.y==54 and c.x<=102 or c.y==55 and c.x<=101:
+		return true
+	return c.y>=63 and c.x<=99
 
 static func texturas()->Dictionary:
 	var pisos:={}
+	pisos["terra"]=Art.tex("terrain/grass_dirt/uuuu").get_image()
 	var relva:=Materiais.paleta(Art.tex("terrain/coral_mm60/uuuu").get_image())
 	for k in Materiais.CHAVES:
 		# llll é areia, uuuu é grama. Só recortar a relva da base PixelLab.
@@ -51,7 +56,24 @@ static func compor(base:Image,pisos:Dictionary,i:int,j:int,pos:Vector2i):
 			if area.has_area():
 				base.blend_rect(pisos[k],Rect2i(area.position-alvo,area.size),area.position)
 	elif pisos.has(k):
-		base.blend_rect(pisos[k],Rect2i(0,0,16,16),pos)
+		# Entre a praia e o tapete alto, uma borda de solo seco.
+		# Apenas amostras opacas dos dois materiais, sem tingir o chão.
+		var areia_tile:Image=pisos[k]
+		var terra:Image=pisos.terra
+		for y in 16:
+			for x in 16:
+				var p:=Vector2i(x,y)
+				if areia_tile.get_pixelv(p).a>0:
+					base.set_pixelv(pos+p,areia_tile.get_pixelv(p))
+					continue
+				var n:=absi(hash(pos+p))%9
+				if n<2: continue
+				var r:=1 if n<5 else 2
+				for d in [Vector2i.LEFT,Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN]:
+					var q:Vector2i=p+d*r
+					if q==q.clampi(0,15) and areia_tile.get_pixelv(q).a>0:
+						base.set_pixelv(pos+p,terra.get_pixelv(p))
+						break
 
 # Remover a junta de grama da textura de água só onde o piso é praia.
 # Os pixels de água, espuma e fundo são os originais.
@@ -86,13 +108,6 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 	luz.color=Color(1,0.82,0.61)
 	luz.texture_scale=0.85
 	mundo.add_child(luz)
-	# Baixada abrigada. Duas touceiras rasteiras no limite da mata.
-	for p in [Vector2i(102,56),Vector2i(106,53)]:
-		var touceira:=Sprite2D.new()
-		touceira.texture=Art.tex("sprites/samambaia_f1")
-		touceira.position=Vector2(p*16)+Vector2(8,3)
-		mundo.add_child(touceira)
-		objetos["folha_vigia_"+str(p)]=touceira
 	atualizar(s,true)
 
 func _por(arte:String,x:int,y:int,recorte:=Rect2()):
@@ -119,19 +134,27 @@ func atualizar(s:Object,exterior:bool):
 	for filho in base.get_children():
 		base.remove_child(filho)
 		filho.queue_free()
-	var sombra:=Sombra.new(24,5,0.29)
-	sombra.position.y=-3
+	# Travessas e estacas sobre a água. A prancha de acesso termina
+	# na areia do apoio 112,52. O livro deixa o centro do vão livre.
+	var sombra:=Sombra.new(28,6,0.39)
+	sombra.position=Vector2(1,-1)
 	base.add_child(sombra)
-	for y in [-16,-8]:
-		for i in 3:
-			_por("interior_casa_d",-24+i*16,y,Rect2(105+i*13,104+((i+y)*7+300)%42,16,8))
+	for x in [-23,15]:
+		_por("moirao_amarra_mm48",x,-17,Rect2(6,9,8,20))
+	for x in [-24,0]:
+		_por("kit_naval_pisoB",x,-5,Rect2(0,0,24,7))
+		_por("kit_naval_pisoA",x,-17,Rect2(0,0,24,13))
+	_por("kit_naval_pisoA",-12,-4,Rect2(2,11,24,9))
+	for x in [-25,18]:
+		_por("moirao_amarra_mm48",x,-15,Rect2(6,8,8,18))
 	if fase in ["inicio","marca","obra"]:
-		_por("moirao_amarra_mm48",-22,-36)
+		_por("moirao_amarra_mm48",-20,-39)
 		if fase=="marca":
-			_por("teo_int_cesto",2,-23)
+			_por("teo_int_cesto",1,-25)
 		if fase=="obra":
-			_por("lenha_f1",-4,-25)
+			_por("lenha_f1",-5,-27)
+			_por("kit_naval_pisoB",-14,-12,Rect2(0,0,28,5))
 	else:
-		_por("vigia_mare_mm60",-20,-38)
+		_por("vigia_mare_mm60",-20,-40)
 		if fase=="aberta":
-			_por("teo_int_cesto",4,-19)
+			_por("teo_int_cesto",6,-22)

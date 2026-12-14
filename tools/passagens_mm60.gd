@@ -40,7 +40,7 @@ func caminhar(c:Vector2i):
 	assert(s.celula()==c,str(c))
 
 func rodar():
-	s.avatar="feminino"
+	s.avatar="masculino" if OS.get_environment("ROTA_AVATAR")=="masculino" else "feminino"
 	s.tool_idx=F.Defs.TOOLS.find("mao")
 	arquivo="user://travessia60.json"
 	assert(s.salvar(arquivo))
@@ -60,9 +60,12 @@ func rodar():
 	for i in 80: await observar()
 	await caminhar(Vector2i(58,12))
 	await caminhar(Vector2i(59,12))
+	await caminhar(Vector2i(63,12))
+	await caminhar(Vector2i(59,12))
 	await caminhar(Vector2i(58,12))
 	await caminhar(Vector2i(58,17))
 	await caminhar(Vector2i(62,19))
+	await caminhar(Vector2i(65,18))
 	await caminhar(Vector2i(67,19))
 	await caminhar(Vector2i(69,19))
 	await caminhar(Vector2i(72,18))

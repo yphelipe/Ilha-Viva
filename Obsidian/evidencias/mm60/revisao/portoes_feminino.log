@@ -1,0 +1,48 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (60, 19) alvo=(60, 19) sol
+COSTA_TRECHO (57, 15) alvo=(57, 15) sol
+RUA (57, 15) 12:20 (58, 21)
+TEO (59, 14) 16 12:40
+TEO (59, 13) 48 12:50
+TEO (60, 13) 48 12:50
+TEO (60, 12) 48 12:50
+PASSOU (58, 12) 13:10
+PASSOU (59, 12) 13:10
+PASSOU (63, 12) 13:20
+PASSOU (59, 12) 13:30
+PASSOU (58, 12) 13:40
+PASSOU (58, 17) 13:40
+PASSOU (62, 19) 13:50
+TEO (59, 12) 48 14:00
+TEO (58, 12) 48 14:00
+TEO (57, 12) 46 14:00
+PASSOU (65, 18) 14:00
+TEO (56, 12) 12 14:00
+TEO (56, 11) 0 14:10
+PASSOU (67, 19) 14:10
+TEO (55, 11) 0 14:10
+TEO (54, 11) 0 14:10
+PASSOU (69, 19) 14:10
+TEO (54, 10) 0 14:10
+TEO (53, 10) 0 14:10
+TEO (52, 10) 0 14:20
+PASSOU (72, 18) 14:20
+TEO (51, 10) 0 14:20
+PASSOU (72, 20) 14:20
+TEO (50, 10) 0 14:20
+TEO (49, 10) 0 14:20
+TEO (48, 10) 0 14:30
+TEO (48, 9) 0 14:30
+TEO (47, 9) 0 14:30
+TEO (46, 9) 0 14:30
+PASSOU (65, 19) 14:30
+TEO (46, 10) 0 14:40
+TEO (45, 10) 0 14:40
+TEO (44, 10) 0 14:40
+PASSOU (60, 19) 14:40
+FIM_PORTOES true 0
+PORTOES_OK

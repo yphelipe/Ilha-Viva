@@ -771,3 +771,9 @@ No Diário, abrir Descobertas, Memórias e Vigia. O contador distingue as 12 lem
 A partir do dia seguinte, falar com Bento na oficina e confirmar duas madeiras e uma folha de aloé. Na manhã posterior a bancada substitui as tábuas. Anotar a alta das 12h às 18h. Uma entrega do secador da Casa das Redes a partir dessa manhã conta mesmo que anteceda a leitura. Teo fornece a vara em carreiras novas desde o dia 2. Há peixe no baixio durante a alta. O secador aceita a pesca e, após uma noite, a entrega rende a cotação e os benefícios habituais. Conversar com Teo e autorizar a consulta pública do livro concede uma vez 10 de amizade. A Vigia então recupera até 12 de energia por dia se houver cansaço. Lúcia comenta o uso da previsão na cozinha.
 
 Os portões da casa de Teo e da oficina correm com a aproximação do jogador ou dos moradores. Os pisos levam à rede de pesca e à área de estoque, sem transformar o jardim em parede. Consulte [Costa Viva](MM60_COSTA_VIVA.md) para os habitats e a inspeção visual. As datas opcionais vigia_* ficam nas estatísticas da carreira e são validadas antes da carga. Nenhuma mudança de versão do save.
+
+### Revisão de composição da MM60
+
+A restinga junta a praia ao piso batido com uma franja de areia sobre terra. Os pés da Vigia persistem da marcação à abertura do livro. A placa, a resposta da ação e a pista seguinte alternam a leitura. A captura de peixe usa a faixa de confirmação.
+
+Teo guarda a rede no alpendre e usa a lateral para o barco. Bento recebe materiais pelo lado da bancada e atende pela porta de frente para a praça. Cada vão tem folha móvel comandada pela distância dos pés, inclusive para moradores. O jardim de café mantém a samambaia atravessável em 61,15. As âncoras existentes continuam válidas nos arquivos antigos.

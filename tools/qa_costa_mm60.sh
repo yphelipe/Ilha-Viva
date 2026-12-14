@@ -32,9 +32,9 @@ for ROTA_AVATAR in masculino feminino; do
     export ROTA_AVATAR
     prova "vigia_$ROTA_AVATAR" "ROTA60_OK $ROTA_AVATAR" "${args[@]}" -s "$PWD/tools/rota_costa_mm60.gd"
     prova "passeio_$ROTA_AVATAR" "PASSEIO_MM58_OK $ROTA_AVATAR" "${args[@]}" -s "$PWD/tools/passeio_ponta_mm58.gd"
+    prova "portoes_$ROTA_AVATAR" PORTOES_OK "${args[@]}" -s "$PWD/tools/passagens_mm60.gd"
 done
 prova gestos GESTOS60_OK "${args[@]}" -s "$PWD/tools/gestos_mm60.gd"
-prova portoes PORTOES_OK "${args[@]}" -s "$PWD/tools/passagens_mm60.gd"
 prova vistas COSTA60_OK "${args[@]}" -s "$PWD/tools/vistas_costa_mm60.gd"
 prova habitats HABITATS_OK "${args[@]}" -s "$PWD/tools/habitats_mm60.gd"
 echo COSTA_VIVA_OK

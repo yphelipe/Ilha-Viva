@@ -11,6 +11,7 @@ func _init():
 	assert(s.de_dict(JSON.parse_string(JSON.stringify(s.para_dict())))=="")
 	assert(V.fase(s)=="inicio" and not V.pode(s,"teo"))
 	assert(s.lay.bloqueada(V.POSTO) and s.lay.terreno(V.POSTO)=="w")
+	assert(not s.lay.bloqueada(Vector2i(61,15))) # samambaia atravessável entre os dois apoios
 	for vao in Q.VAOS.values():
 		for x in range(vao.position.x,vao.end.x):
 			assert(not s.lay.bloqueada(Vector2i(x,vao.position.y)))

@@ -913,9 +913,8 @@ func _iniciar_pesca() -> void:
 
 func _fim_pesca(res: Dictionary) -> void:
 	pesca = null
-	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if res.ok:
-		hud.aviso("+1 %s" % String(Defs.ITENS[res.peixe].nome).to_lower(), tela + Vector2(-14, -40))
+		hud.retorno_campo("+1 %s" % String(Defs.ITENS[res.peixe].nome).to_lower())
 	else:
 		audio.tocar("pesca_escapou")
 

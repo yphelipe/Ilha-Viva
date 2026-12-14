@@ -97,3 +97,50 @@ A regressão adicional inclui os pontos de toque do Diário e a passagem dos mor
 ### Retorno da coleta e revisão pendente
 
 A CI de d1e52c1 passou nos percursos da fazenda e da Costa Viva, mas o laboratório de economia parou na caixa de remessas. Reproduzido também na MM58 df61f19, dias 187 e 57 das sementes 2301 e 2302. A estratégia de coleta viajava até a Ponta sem reservar o tempo da volta. Agora calcula o custo até o apoio livre da caixa e os cinco minutos da remessa antes de sair. Mantidos os 1100 minutos, os oito planos de trabalho, a jornada de 336 dias, a conferência de crédito e a retomada. Em Godot 4.6.3 passaram 48 medições por dificuldade, 144 no total. Nenhuma mudança nos preços ou no relógio de jogo. A revisão da prancha solicitou ajustes. O aceite visual continua em aberto.
+
+## 6 • Revisão da aprovação parcial
+
+[Vídeo da visita aos dois quintais](evidencias/mm60/revisao/portoes.mp4) · [Trajeto do jogador e de Teo](evidencias/mm60/revisao/portoes.log)
+
+Comparação com a seção 5. O Godot 4.6.3 registrou o mesmo foco, dia, horário e escala. Abra as miniaturas para 2×. Cada vista a 1× tem 576 × 324 pixels. O vídeo é do desktop com HUD a 1170 × 540, 279 quadros em 27,9 segundos. A revisão do novo conjunto continua aberta.
+
+| Local | Aprovação parcial | Ajustes em jogo |
+|---|---|---|
+| Restinga | [![restinga](evidencias/mm60/jogo/restinga_1x.png)](evidencias/mm60/jogo/restinga_2x.png) | [![restinga](evidencias/mm60/revisao/restinga_1x.png)](evidencias/mm60/revisao/restinga_2x.png) |
+| Margem | [![margem](evidencias/mm60/jogo/margem_1x.png)](evidencias/mm60/jogo/margem_2x.png) | [![margem](evidencias/mm60/revisao/margem_1x.png)](evidencias/mm60/revisao/margem_2x.png) |
+| Caminho | [![caminho](evidencias/mm60/jogo/caminho_1x.png)](evidencias/mm60/jogo/caminho_2x.png) | [![caminho](evidencias/mm60/revisao/caminho_1x.png)](evidencias/mm60/revisao/caminho_2x.png) |
+| Bosque | [![bosque](evidencias/mm60/jogo/bosque_1x.png)](evidencias/mm60/jogo/bosque_2x.png) | [![bosque](evidencias/mm60/revisao/bosque_1x.png)](evidencias/mm60/revisao/bosque_2x.png) |
+| Retorno | [![retorno](evidencias/mm60/jogo/retorno_1x.png)](evidencias/mm60/jogo/retorno_2x.png) | [![retorno](evidencias/mm60/revisao/retorno_1x.png)](evidencias/mm60/revisao/retorno_2x.png) |
+| Mata | [![mata](evidencias/mm60/jogo/mata_1x.png)](evidencias/mm60/jogo/mata_2x.png) | [![mata](evidencias/mm60/revisao/mata_1x.png)](evidencias/mm60/revisao/mata_2x.png) |
+| Lago | [![lago](evidencias/mm60/jogo/lago_1x.png)](evidencias/mm60/jogo/lago_2x.png) | [![lago](evidencias/mm60/revisao/lago_1x.png)](evidencias/mm60/revisao/lago_2x.png) |
+| Fazenda | [![fazenda](evidencias/mm60/jogo/fazenda_1x.png)](evidencias/mm60/jogo/fazenda_2x.png) | [![fazenda](evidencias/mm60/revisao/fazenda_1x.png)](evidencias/mm60/revisao/fazenda_2x.png) |
+| Vila | [![vila](evidencias/mm60/jogo/vila_1x.png)](evidencias/mm60/jogo/vila_2x.png) | [![vila](evidencias/mm60/revisao/vila_1x.png)](evidencias/mm60/revisao/vila_2x.png) |
+| Vizinhos | [![vizinhos](evidencias/mm60/jogo/vizinhos_1x.png)](evidencias/mm60/jogo/vizinhos_2x.png) | [![vizinhos](evidencias/mm60/revisao/vizinhos_1x.png)](evidencias/mm60/revisao/vizinhos_2x.png) |
+| Teo | [![teo](evidencias/mm60/jogo/teo_1x.png)](evidencias/mm60/jogo/teo_2x.png) | [![teo](evidencias/mm60/revisao/teo_1x.png)](evidencias/mm60/revisao/teo_2x.png) |
+| Bento | [![bento](evidencias/mm60/jogo/bento_1x.png)](evidencias/mm60/jogo/bento_2x.png) | [![bento](evidencias/mm60/revisao/bento_1x.png)](evidencias/mm60/revisao/bento_2x.png) |
+| Mirante | [![mirante](evidencias/mm60/jogo/mirante_1x.png)](evidencias/mm60/jogo/mirante_2x.png) | [![mirante](evidencias/mm60/revisao/mirante_1x.png)](evidencias/mm60/revisao/mirante_2x.png) |
+| Marca | [![marca](evidencias/mm60/jogo/marca_1x.png)](evidencias/mm60/jogo/marca_2x.png) | [![marca](evidencias/mm60/revisao/marca_1x.png)](evidencias/mm60/revisao/marca_2x.png) |
+| Obra | [![obra](evidencias/mm60/jogo/obra_1x.png)](evidencias/mm60/jogo/obra_2x.png) | [![obra](evidencias/mm60/revisao/obra_1x.png)](evidencias/mm60/revisao/obra_2x.png) |
+| Livro | [![livro](evidencias/mm60/jogo/livro_1x.png)](evidencias/mm60/jogo/livro_2x.png) | [![livro](evidencias/mm60/revisao/livro_1x.png)](evidencias/mm60/revisao/livro_2x.png) |
+| Aberta | [![aberta](evidencias/mm60/jogo/aberta_1x.png)](evidencias/mm60/jogo/aberta_2x.png) | [![aberta](evidencias/mm60/revisao/aberta_1x.png)](evidencias/mm60/revisao/aberta_2x.png) |
+
+### Ações com HUD no percurso de quatro dias
+
+| Ação | Antes | Agora |
+|---|---|---|
+| feminino • baixa | ![antes](evidencias/mm60/rota/feminino_vigia_baixa.png) | ![depois](evidencias/mm60/revisao/feminino_vigia_baixa.png) |
+| feminino • alta | ![antes](evidencias/mm60/rota/feminino_vigia_alta.png) | ![depois](evidencias/mm60/revisao/feminino_vigia_alta.png) |
+| feminino • pausa | ![antes](evidencias/mm60/rota/feminino_vigia_pausa.png) | ![depois](evidencias/mm60/revisao/feminino_vigia_pausa.png) |
+| masculino • baixa | ![antes](evidencias/mm60/rota/masculino_vigia_baixa.png) | ![depois](evidencias/mm60/revisao/masculino_vigia_baixa.png) |
+| masculino • alta | ![antes](evidencias/mm60/rota/masculino_vigia_alta.png) | ![depois](evidencias/mm60/revisao/masculino_vigia_alta.png) |
+| masculino • pausa | ![antes](evidencias/mm60/rota/masculino_vigia_pausa.png) | ![depois](evidencias/mm60/revisao/masculino_vigia_pausa.png) |
+
+### Critérios e procedência
+
+* Restinga e mata, referências 09, 30, 46, 49, 50 e 77. A praia contorna o bosque sul, a abertura para a água usa a textura seca de grass_dirt junto dos cantos de coral e a relva alta dispersa sai da areia. Os grupos baixos ficam nos pés já existentes. Juncos e taboas acompanham o lago. Hibiscos e pervincas preservam a coleta das flores.
+* Mirante, referências 62, 64 e 70. O piso naval A e B, os apoios de moirao_amarra_mm48 e a sombra do estrado permanecem nas cinco fases. O acesso a pé continua em 112,52. A bancada aparece depois de dormir e o cesto retorna na fase de serviço.
+* Lotes, referências 03, 06, 24, 52 e 65. Teo usa malha_pendente_mm48 e teo_int_cesto na parede do alpendre. Bento usa a parte superior do painel de ferramentas mov_oficina_painel_serra e o barril de aduelas mov_naval_barril. As peças pertencem aos grupos das fachadas sólidas. O piso de serviço desemboca na praça. As duas folhas auxiliares abrem de acordo com a aproximação. Em 61,15 a verificação física detectou a folhagem baixa e a passagem foi mantida sem travessa.
+* Avisos. A captura de peixe e a próxima ação usam a mesma faixa. Na Vigia o detalhe contextual aguarda a confirmação se apagar. A rota verifica o enquadramento da mensagem e a ausência de texto simultâneo nas duas leituras e no descanso.
+* Acervo PixelLab do jogo, em escala nativa. Sem novos pedidos ou geração a partir de peças recusadas. Custo adicional da revisão zero. Último saldo conciliado 771,6 após os cinco débitos H3. A comparação utiliza o catálogo textual MM40B.
+
+[Resultados locais](evidencias/mm60/revisao/testes.txt) · [Rota feminina](evidencias/mm60/revisao/vigia_feminino.log) · [Rota masculina](evidencias/mm60/revisao/vigia_masculino.log) · [Portões com a jogadora](evidencias/mm60/revisao/portoes_feminino.log) · [Portões com o jogador](evidencias/mm60/revisao/portoes_masculino.log)

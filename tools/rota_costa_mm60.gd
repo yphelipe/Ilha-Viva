@@ -6,6 +6,9 @@ const BAIXIO:=Vector2i(59,62)
 var especie:String
 
 func foto(nome:String):
+	if nome in [V.INICIO,V.ALTA,V.PAUSA]:
+		assert(m.hud.confirmacao.visible and not m.hud.rotulo_ctx.visible)
+		assert(m.hud.raiz.get_rect().encloses(m.hud.confirmacao.get_rect()))
 	print("VIGIA ",nome," ",s.day," ",s.hora_texto()," ",s.celula()," ",s.clima)
 	await gravar(nome)
 

@@ -369,6 +369,7 @@ func iniciar(s: Object) -> void:
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
 		no.add_child(sp)
+		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
 		varanda.incluir(String(o.id),sp)
@@ -735,6 +736,9 @@ func _mato_celulas(L: Object) -> Dictionary:
 	for y in range(L.h):
 		for x in range(L.w):
 			var c: Vector2i = Vector2i(x, y)
+			# A restinga tem forração própria e o quintal é mantido.
+			if (x>=98 and y>=52 and y<=67) or (x>=54 and x<=74 and y>=8 and y<=19):
+				continue
 			var limiar: float = MATO_LIMIAR
 			for dy in range(-3, 4):
 				for dx in range(-3, 4):
