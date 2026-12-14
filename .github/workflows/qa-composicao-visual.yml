@@ -1,0 +1,42 @@
+name: QA composicao visual do Ilha Viva
+
+"on":
+  push:
+    paths:
+      - tools/auditar_composicao_visual.mjs
+      - tools/test_auditoria_composicao_visual.mjs
+      - godot/data/farm_layout.json
+      - .github/workflows/qa-composicao-visual.yml
+  pull_request:
+    paths:
+      - tools/auditar_composicao_visual.mjs
+      - tools/test_auditoria_composicao_visual.mjs
+      - godot/data/farm_layout.json
+      - .github/workflows/qa-composicao-visual.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  triagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes da ferramenta de composicao
+        run: node tools/test_auditoria_composicao_visual.mjs
+      - name: Relatorio baseado no layout atual
+        run: |
+          node tools/auditar_composicao_visual.mjs --json > qa-composicao.json
+          node tools/auditar_composicao_visual.mjs > qa-composicao.md
+      - name: Publicar evidencias para comparacao
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-composicao-mapa
+          path: |
+            qa-composicao.json
+            qa-composicao.md
+          retention-days: 14
