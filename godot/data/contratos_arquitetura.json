@@ -1705,29 +1705,54 @@
    }
   },
   "trancado": {
-   "funcao": "Trançar após a aula de Bako",
-   "implantacao": "Varanda na curva sul",
-   "relacao_fachada": "Vão de entrada em [73, 48]",
-   "expansao": "Preservar a faixa central livre até a saída.",
-   "evidencia_projeto": "tools/rota_fibras.gd",
+   "funcao": "Casa de trançado",
+   "implantacao": "Conexão da sala com [73, 48]",
+   "relacao_fachada": "Chegada por [7, 8]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
+   "evidencia_projeto": "tools/rota_broa.gd",
    "estrutura": {
     "comodos": [
      {
-      "id": "trancado",
-      "uso": "Ensino da trança",
+      "id": "aula",
+      "uso": "Aula de Bako",
       "seed": [
-       7,
-       8
+       1,
+       4
+      ]
+     },
+     {
+      "id": "nicho",
+      "uso": "Arremate de cestos",
+      "seed": [
+       16,
+       3
       ]
      }
     ],
-    "portas_internas": [],
-    "justificativa_integrada": "Bako demonstra a trama à vista da bancada."
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "aula",
+       "nicho"
+      ],
+      "cells": [
+       [
+        14,
+        5
+       ],
+       [
+        15,
+        5
+       ]
+      ]
+     }
+    ]
    },
    "zonas": [
     {
-     "id": "posto",
-     "uso": "Trançar após a aula de Bako",
+     "id": "aula",
+     "uso": "Aula de Bako",
      "acessos": [
       [
        3,
@@ -1736,84 +1761,157 @@
      ]
     },
     {
-     "id": "ensino",
-     "uso": "Aula",
+     "id": "nicho",
+     "uso": "Arremate de cestos",
      "acessos": [
       [
-       10,
-       7
+       17,
+       4
       ]
      ]
     }
    ]
   },
   "secagem": {
-   "funcao": "Secar fibras ao vento",
-   "implantacao": "Junto à cabeceira oeste",
-   "relacao_fachada": "Vão de entrada em [85, 42]",
-   "expansao": "Preservar a faixa central livre até a saída.",
-   "evidencia_projeto": "tools/rota_fibras.gd",
+   "funcao": "Galpão de secagem",
+   "implantacao": "Conexão da sala com [85, 42]",
+   "relacao_fachada": "Chegada por [7, 8]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
+   "evidencia_projeto": "tools/rota_broa.gd",
    "estrutura": {
     "comodos": [
      {
-      "id": "secagem",
-      "uso": "Corrente de ar",
+      "id": "vento",
+      "uso": "Travessia ventilada",
       "seed": [
-       7,
-       8
+       1,
+       6
+      ]
+     },
+     {
+      "id": "reserva",
+      "uso": "Varal de reserva",
+      "seed": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "tendal",
+      "uso": "Fibra ao vento",
+      "seed": [
+       8,
+       3
       ]
      }
     ],
-    "portas_internas": [],
-    "justificativa_integrada": "O ar cruza o galpão entre as venezianas e o vão de carga."
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "vento",
+       "reserva"
+      ],
+      "cells": [
+       [
+        4,
+        5
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "vento",
+       "tendal"
+      ],
+      "cells": [
+       [
+        13,
+        5
+       ]
+      ]
+     }
+    ]
    },
    "zonas": [
     {
-     "id": "posto",
-     "uso": "Secar fibras ao vento",
+     "id": "vento",
+     "uso": "Travessia ventilada",
      "acessos": [
       [
-       10,
-       7
+       7,
+       8
       ]
      ]
     },
     {
-     "id": "estoque",
-     "uso": "Conferir feixes",
+     "id": "reserva",
+     "uso": "Varal de reserva",
      "acessos": [
       [
-       2,
-       5
+       4,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "tendal",
+     "uso": "Fibra ao vento",
+     "acessos": [
+      [
+       13,
+       4
       ]
      ]
     }
    ]
   },
   "remendos": {
-   "funcao": "Consertar a rede de Teo",
-   "implantacao": "Fundos da residência do pescador",
-   "relacao_fachada": "Porta interna ao lado do fogão",
-   "expansao": "Preservar os acessos pelos dois lados da bancada.",
-   "evidencia_projeto": "tools/rota_pescadores.gd",
+   "funcao": "Galpão de redes",
+   "implantacao": "Conexão da sala com [1, 4]",
+   "relacao_fachada": "Chegada por [7, 8]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
+   "evidencia_projeto": "tools/rota_broa.gd",
    "estrutura": {
     "comodos": [
      {
-      "id": "remendos",
-      "uso": "Remendar redes",
+      "id": "reparo",
+      "uso": "Remendo e boias",
       "seed": [
-       7,
-       8
+       1,
+       4
+      ]
+     },
+     {
+      "id": "baia",
+      "uso": "Redes penduradas",
+      "seed": [
+       12,
+       6
       ]
      }
     ],
-    "portas_internas": [],
-    "justificativa_integrada": "Dois corredores livres entre bancada, cesto de cordas e porta da sala."
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "reparo",
+       "baia"
+      ],
+      "cells": [
+       [
+        11,
+        7
+       ]
+      ]
+     }
+    ]
    },
    "zonas": [
     {
-     "id": "posto",
-     "uso": "Remendar a rede",
+     "id": "reparo",
+     "uso": "Remendo e boias",
      "acessos": [
       [
        7,
@@ -1822,55 +1920,266 @@
      ]
     },
     {
-     "id": "estoque",
-     "uso": "Escolher corda",
+     "id": "baia",
+     "uso": "Redes penduradas",
      "acessos": [
       [
-       2,
-       5
+       13,
+       7
       ]
      ]
     }
    ]
   },
   "padaria": {
-   "funcao": "Assar a broa",
-   "implantacao": "Ao sul da praça",
-   "relacao_fachada": "Vão de entrada em [58, 28]",
-   "expansao": "Manter livre o trajeto à soleira.",
+   "funcao": "Padaria da Praça",
+   "implantacao": "Conexão da sala com [58, 28]",
+   "relacao_fachada": "Chegada por [16, 13]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
    "evidencia_projeto": "tools/rota_broa.gd",
    "estrutura": {
     "comodos": [
      {
-      "id": "padaria",
-      "uso": "Massa e fornadas",
+      "id": "despensa",
+      "uso": "Sacos sob a chaminé",
       "seed": [
-       7,
-       8
+       1,
+       4
+      ]
+     },
+     {
+      "id": "cozinha",
+      "uso": "Forno e bancada",
+      "seed": [
+       6,
+       4
+      ]
+     },
+     {
+      "id": "salao",
+      "uso": "Balcão e vitrine",
+      "seed": [
+       9,
+       10
       ]
      }
     ],
-    "portas_internas": [],
-    "justificativa_integrada": "O balcão em L separa o preparo da fila e deixa o forno acessível pela direita."
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "despensa",
+       "cozinha"
+      ],
+      "cells": [
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "cozinha",
+       "salao"
+      ],
+      "cells": [
+       [
+        12,
+        9
+       ]
+      ]
+     }
+    ]
    },
    "zonas": [
     {
-     "id": "forno",
-     "uso": "Assar a broa",
+     "id": "despensa",
+     "uso": "Sacos sob a chaminé",
      "acessos": [
       [
-       10,
+       2,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "cozinha",
+     "uso": "Forno e bancada",
+     "acessos": [
+      [
+       9,
        6
       ]
      ]
     },
     {
-     "id": "balcao",
-     "uso": "Consultar a receita",
+     "id": "salao",
+     "uso": "Balcão e vitrine",
      "acessos": [
       [
-       5,
+       10,
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  "teo": {
+   "funcao": "Casa do Teo",
+   "implantacao": "Conexão da sala com [60, 12]",
+   "relacao_fachada": "Chegada por [4, 7]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
+   "evidencia_projeto": "tools/rota_broa.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "cartas",
+      "uso": "Cartas e fogão",
+      "seed": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "alcova",
+      "uso": "Repouso do pescador",
+      "seed": [
+       11,
+       4
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "cartas",
+       "alcova"
+      ],
+      "cells": [
+       [
+        10,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "cartas",
+     "uso": "Cartas e fogão",
+     "acessos": [
+      [
+       4,
        7
+      ]
+     ]
+    },
+    {
+     "id": "alcova",
+     "uso": "Repouso do pescador",
+     "acessos": [
+      [
+       13,
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  "moinho": {
+   "funcao": "Moinho do Ribeirão",
+   "implantacao": "Conexão da sala com [75, 8]",
+   "relacao_fachada": "Chegada por [3, 9]",
+   "expansao": "Manter livres as passagens e os setores de uso.",
+   "evidencia_projeto": "tools/rota_broa.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "carga",
+      "uso": "Descarga de milho",
+      "seed": [
+       1,
+       6
+      ]
+     },
+     {
+      "id": "roda",
+      "uso": "Eixo e moega",
+      "seed": [
+       7,
+       3
+      ]
+     },
+     {
+      "id": "ensaque",
+      "uso": "Retirada do fubá",
+      "seed": [
+       17,
+       5
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "carga",
+       "roda"
+      ],
+      "cells": [
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "roda",
+       "ensaque"
+      ],
+      "cells": [
+       [
+        16,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "carga",
+     "uso": "Descarga de milho",
+     "acessos": [
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "roda",
+     "uso": "Eixo e moega",
+     "acessos": [
+      [
+       11,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "ensaque",
+     "uso": "Retirada do fubá",
+     "acessos": [
+      [
+       19,
+       6
       ]
      ]
     }

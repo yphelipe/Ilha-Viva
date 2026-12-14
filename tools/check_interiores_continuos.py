@@ -71,6 +71,19 @@ def auditar(sala, ativos, medir):
         ap=ativos.get(a) if isinstance(a,str) else None
         if not ap or not ap.get("pixellab_job") or not ap.get("ledger_id") or ap.get("status") not in ("candidato","aprovado_em_cena","em_revisao_diretriz"):
             erro(f"arte sem procedencia ativa: {a}")
+        elif sala.get("alas"):
+            # As imagens recortadas mantêm sua dimensão nativa. A planta é maior
+            # que a peça fonte. Conferir também a extensão e cada célula composta.
+            fontes={"sprites/interior_teo_f1":(176,144),"sprites/abrigo_pescadores":(240,160),
+                    "sprites/ventilado_enseada_fibras":(240,160)}
+            piso={(x,y) for x0,y0,x1,y1 in sala["alas"].values()
+                  for y in range(y0,y1+1) for x in range(x0,x1+1)}
+            piso.update(tuple(c) for porta in sala["estrutura"]["portas_internas"] for c in porta["cells"])
+            piso.update(saidas)
+            real={(x,y) for y,row in enumerate(sala["rows"]) for x,v in enumerate(row) if v=="f"}
+            if (medir(a)!=fontes.get(a) or piso!=real or max(x for x,y in piso)+2!=w
+                    or max(y for x,y in piso)+1+(max(y for x,y in piso)>max(y for x,y in saidas))!=h):
+                erro(f"dimensao nativa incorreta: {a}")
         elif medir(a) != area: erro(f"dimensao nativa incorreta: {a}")
         return erros
     spec=sala.get("arte_continua",{})
@@ -148,7 +161,7 @@ def main():
         assert not auditar(sep,ativos,medir), auditar(sep,ativos,medir)
         q=copy.deepcopy(sep); del q["migracoes_planta"]["1"]
         assert any("migracao ausente da revisao 1" in e for e in auditar(q,ativos,medir))
-        q=copy.deepcopy(sep); q["migracoes_planta"]["2"]=q["migracoes_planta"]["1"]
+        q=copy.deepcopy(sep); q["migracoes_planta"][str(sep["revisao_planta"])]=q["migracoes_planta"]["1"]
         assert any("futura" in e for e in auditar(q,ativos,medir))
         q=copy.deepcopy(sep); q["migracoes_planta"]["1"]["fallback"]=[0,0]
         assert any("fallback" in e for e in auditar(q,ativos,medir))

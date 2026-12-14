@@ -10,7 +10,7 @@ const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.
 	"animal": Color(0.86, 0.80, 0.62), "coleta": Color(0.74, 0.40, 0.55), "material": Color(0.55, 0.42, 0.28), "processado": Color(0.80, 0.66, 0.38), "peixe": Color(0.30, 0.50, 0.68), "prato": Color(0.66, 0.30, 0.24)}
 const SIGLAS := {"semente_nabo": "SNb", "semente_tomate": "STm", "racao": "Raç", "nabo": "Nab", "tomate": "Tom", "ovo": "Ovo", "leite": "Lei", "flor": "Flr", "semente_milho": "SMl", "semente_abobora": "SAb", "semente_mandioca": "SMd", "semente_batata_doce": "SBd", "batata_doce": "Bat", "mandioca": "Mnd", "milho": "Mil", "abobora": "Abo", "laranja": "Lrj", "aloe": "Alo", "carpa": "Crp", "truta": "Trt",
 	"bagre": "Bag", "omelete": "Oml", "ensopado": "Ens", "salada": "Sal", "truta_ervas": "TrE", "caldo_peixe": "Cld", "bolinho_bagre": "Bol", "sopa_tomate": "Sop",
-	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "fuba": "Fub", "achard": "Ach", "queijo_fresco": "Qjo"}
+	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "broa":"Bro", "fuba": "Fub", "achard": "Ach", "queijo_fresco": "Qjo"}
 const AJUDA := {"semente": "Plante em solo arado na estação certa.", "racao": "Alimente as galinhas junto ao galinheiro.",
 	"insumo": "Adube plantas em crescimento. Regue para ativar.", "cultura": "Venda, cozinhe ou guarde para usar depois.",
 	"animal": "Venda, cozinhe ou use no ninho.", "coleta": "Flores rebrotam após alguns dias.", "material": "Para obras e reformas. Junte galhos e pedras ou compre do Bento.",
@@ -53,6 +53,11 @@ static func cor(id: String) -> Color:
 	return CORES_TIPO.get(String(Defs.ITENS.get(id, {}).get("tipo", "")), Color(0.5, 0.45, 0.4))
 
 static func icone(id: String) -> Texture2D:
+	if id=="broa":
+		var fatia:=AtlasTexture.new()
+		fatia.atlas=Art.tex("sprites/icone32_bolinho_bagre")
+		fatia.region=Rect2(11,0,16,11)
+		return fatia
 	for c in ["sprites/icone32_" + id, "ui/icone_" + id]:
 		if Art.existe(c):
 			return Art.tex(c)

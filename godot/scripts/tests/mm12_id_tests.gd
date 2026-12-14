@@ -231,6 +231,10 @@ func _init() -> void:
 		var sd: Dictionary = L.salas.get(id, {})
 		check(not sd.is_empty(), "sala %s existe" % id)
 		var tex: Texture2D = load("res://art/" + String(sd.arte) + ".png")
+		if sd.has("alas"):
+			check(tex!=null and tex.get_size()==Vector2(176,144),"fonte original da sala do Teo")
+			var composta:=preload("res://scripts/world/fornada_view.gd").new().sala(id,sd)
+			tex=ImageTexture.create_from_image(composta)
 		check(tex != null and tex.get_width() >= int(sd.w) * 16 - 2 and tex.get_height() >= int(sd.h) * 16 - 16, "arte da sala %s cobre a grade (%dx%d)" % [id, int(sd.w), int(sd.h)])
 		var k: String = "%d_%d_%s" % [int(sd.w), int(sd.h), str(sd.saida)]
 		check(not chaves.has(k), "sala %s tem planta/porta diferentes das outras salas (%s)" % [id, k])

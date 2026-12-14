@@ -2,6 +2,7 @@ extends Node2D
 ## Visão da fazenda: terreno por grade dupla (tileset Wang PixelLab), solo/cultivos, objetos ordenados por Y, jogador, câmera e luz do dia.
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
+var fornada=preload("res://scripts/world/fornada_view.gd").new()
 const Art = preload("res://scripts/art.gd")
 const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
 const Mobiliario = preload("res://scripts/world/mobiliario_vila.gd")
@@ -118,6 +119,8 @@ const SPRITES := {
 	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
+	"padaria":{"arte":"sprites/mercearia_f1","ancora":"canto","ox":0},
+	"moinho":{"arte":"sprites/oficina_f1","ancora":"canto","ox":0},
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
@@ -220,6 +223,8 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
+	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"moinho":{"rx":46.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"trancado":{"rx":60.0,"ry":4.5,"a":0.17,"dy":0.0},
 	"secagem":{"rx":59.0,"ry":4.0,"a":0.18,"dy":0.0},
 	"tinturaria": {"rx":52.0,"ry":3.5,"a":0.14,"dy":0.0},
@@ -339,6 +344,7 @@ func iniciar(s: Object) -> void:
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
 		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
+		if o.tipo in ["padaria","moinho"]: tx=fornada.fachada(o.tipo)
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
@@ -377,6 +383,7 @@ func iniciar(s: Object) -> void:
 		no.y_sort_enabled = false
 		sp.position -= no.position
 		if o.id in ["secagem","trancado"]: fibras.fachada(sp,o.id)
+		if o.id=="moinho": fornada.instalar_roda(sp)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:
@@ -1257,6 +1264,7 @@ func atualizar(dt: float) -> void:
 	_passo = fase_passo(_rig_jogador(),_passo,_ultimo_pe.distance_to(sim.pos)) if _andando and sim.loc==_local_pe else 0.0
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
+	fornada.atualizar(sim,dt)
 	gesto_horta.atualizar(sim,dt)
 	if sim.loc=="casa":
 		janela.atualizar(sim,dt)
@@ -1537,6 +1545,7 @@ func _no_sala(loc: String) -> Node2D:
 	var sdm: Dictionary = sim.lay.sala_dados(loc)
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var tx: Texture2D = Art.tex(arte) if arte != "" else null
+	if sdm.has("alas"): tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	if sdm.has("modular"):
 		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
 		var casca: Image = SalaModular.compor(sdm, Art.tex)
@@ -1549,6 +1558,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
+		if loc in ["padaria","moinho"]: fornada.montar(no,loc)
 		if loc=="tinturaria": tintura.montar(no,mundo)
 		if loc in ["teo","remendos"]: Caminho.montar(no,loc)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)

@@ -37,7 +37,7 @@ func rodar() -> void:
 			check(s.custo_energia("lavrar")==Perfis.custo_energia(cfg,4) and s.custo_pesca()==Perfis.custo_energia(cfg,2),"energia aplicada")
 			check(s.preco_venda("nabo")==Perfis.preco_venda(cfg,40),"venda aplicada")
 			var before: Dictionary = s.para_dict()
-			check(before.versao==11 and before.revisoes_salas=={"teo":2} and before.carreira==cfg,"versao perfil e planta")
+			check(before.versao==11 and before.revisoes_salas=={"teo":3,"secagem":1,"remendos":1} and before.carreira==cfg,"versao perfil e planta")
 			check(not s.aplicar_inicio("classico") and s.para_dict()==before,"nao redefine carreira existente")
 			var r = FarmSim.new()
 			check(r.de_dict(before)=="" and r.para_dict()==before,"roundtrip v11")

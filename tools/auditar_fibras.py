@@ -63,7 +63,9 @@ def apk(rel, arquivo, base):
     with ZipFile(arquivo) as z:
         layout=json.loads(z.read("assets/data/farm_layout.json"))
         assert all(k in layout["salas"] for k in ["trancado","secagem","tinturaria"])
-        assert len(layout["mundo"]["destinos"])==38
+        destinos=layout["mundo"]["destinos"]
+        assert len(destinos.keys()-{"padaria","moinho"})==38
+        assert destinos["padaria"]==[58,28] and destinos["moinho"]==[75,8]
         for res, item in rel["fontes"].items():
             item["ctex"]=resolver(z,res)
             for nome,h in item["ctex"].items():

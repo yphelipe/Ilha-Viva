@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const Broa=preload("res://scripts/sim/broa.gd")
 const RedesTeo=preload("res://scripts/sim/pescadores.gd")
 const Fibras=preload("res://scripts/sim/fibras.gd")
 var bako:=preload("res://scripts/sim/kanto.gd").new(152.0,200.0)
@@ -939,6 +940,9 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc in ["padaria","moinho"] or (loc=="fazenda" and c==Broa.FEIRA):
+		var forno:=Broa.contexto(self,c)
+		if not forno.is_empty(): return forno
 	if loc=="fazenda" and c==RedesTeo.MARGEM and tool_name()=="mao":
 		var margem:=RedesTeo.contexto(self,c)
 		if not margem.is_empty(): return margem
@@ -1447,6 +1451,7 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="broa": return Broa.usar(self,ctx)
 	if tipo=="reparo": return RedesTeo.usar(self,ctx)
 	if tipo=="fibras": return Fibras.usar(self,ctx)
 	if tipo in ["placa_istmo","bilhete_kanto","falar_kanto","falar_bako"]: return ctx
@@ -3159,6 +3164,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Broa.validar(dados): return "fornada inválida"
 	if not RedesTeo.validar(dados): return "estado da rede inválido"
 	if not Fibras.validar(dados,int(d.dia)): return "encomenda de fibras inválida"
 	if not Tinturaria.validar(dados,int(d.dia)): return "lote da tinturaria inválido"
@@ -3480,7 +3486,7 @@ func de_dict(d: Variant) -> String:
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
+			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

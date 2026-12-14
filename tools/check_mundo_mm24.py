@@ -100,7 +100,7 @@ def conferir(d):
     assert json.loads(json.dumps(copia))==base
     montar(copia)
     montar_pescadores(copia)
-    assert json.loads(json.dumps(copia)) == atual
+    assert sha(copia) == "67e21e9154d48e3ee5e1aac2145c7aee5be89c33ad9344f5ab72873e442d1364", "Caminho dos Pescadores 88f246aa"
     montar_broa(copia)
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
