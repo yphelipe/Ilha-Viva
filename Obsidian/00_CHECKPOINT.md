@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Integração experimental do Cabo · 14/12/2026
+
+Base a30563ec da #30, arte e planta de e8ad6903 sobre o piloto 72175e6. Apenas as 23 texturas de jogo entram no manifesto novo. Sem pranchas, recusas, geração ou promoção. Preservados o sinal após renderização e o teste de retomada da #30. Planta reproduzida pelo gerador, MM17 e Mata dos Baobás passaram localmente. Android compara o APK assinado da #30 (40.946.735 bytes) com a exportação e as capturas da carreira em integracao.json. Validação remota pendente ao publicar.
+
 ## Regressões da tinturaria · 14/12/2026
 
 Branch novo-rpg/qa-tinturaria-29 sobre a13931d. Sem merge, promoção ou alteração de arte. A #28 passou no acesso, na hidrografia e na reconstrução MM49. A #29 interrompia a via, deixava as 83 células da enseada fora da restituição de água e tentava remover o Cabo antes dos seis objetos anexados. Corrigidos 47 elos de piso, incluindo a frente da porta. O hash do mapa reconstituído da #28 e os anteriores são exigidos. MM17 passou em 444 cenários com 6.576 verificações, MM21 em 268, MM49 recuperou 4.693 → 4.691 e terminou sem falhas. Controle Android aguarda confirmação de cada painel desenhado antes do toque seguinte. O log anterior não identifica qual painel atrasou. Ver PR de correção para a CI da revisão e APK.

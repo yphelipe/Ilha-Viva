@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30']
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,10 +69,22 @@ jobs:
           export OFICIO_SLOT="$RUNNER_TEMP/oficio.json" OUT_G2B="$RUNNER_TEMP/oficio"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
       - name: Percorrer a tinturaria e guardar o slot da faixa
-        if: github.ref_name == 'novo-rpg/experimento-tinturaria' || github.ref_name == 'novo-rpg/qa-tinturaria-29'
+        if: github.ref_name == 'novo-rpg/experimento-tinturaria' || github.ref_name == 'novo-rpg/qa-tinturaria-29' || github.ref_name == 'novo-rpg/tmp-integracao-cabo-30'
         run: |
           export TINTURA_SLOT="$RUNNER_TEMP/tinturaria.json" OUT_G2B="$RUNNER_TEMP/tinturaria"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
+      - name: Conferir a integração da arte contra o APK exato da PR 30
+        if: github.ref_name == 'novo-rpg/tmp-integracao-cabo-30'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          arte=e8ad6903de89c734aa332d660c5fc6a046cc47ba
+          git fetch --no-tags --depth=1 origin "$arte" a13931d1286d6f4127c70c7d6cf4c760561ab53d a30563ec4a542fcf0620cb01ff7e9fc4cdc21ee3
+          gh run download 49322173613 -n Fazenda-APK-Android-boot-validado -D "$RUNNER_TEMP/pr30"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/pr30/Fazenda.apk"
+          cp -r "$RUNNER_TEMP/tinturaria" boot_out/carreira
+          python3 -B tools/apk_tinturaria.py dist/Fazenda.apk boot_out/texturas.json
+          python3 -B tools/auditar_tinturaria_apk.py --arte "$arte" --cena boot_out/carreira --anterior "$RUNNER_TEMP/pr30/Fazenda.apk" --apk dist/Fazenda.apk --saida boot_out/integracao.json
       - name: Medir APKs anteriores disponíveis sem repetir exportações
         env:
           GH_TOKEN: ${{ github.token }}
@@ -145,6 +157,7 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-tinturaria" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/qa-tinturaria-29" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/tmp-integracao-cabo-30" ]; then TINTURA_REFERENCIA=boot_out/carreira/tinturaria_feminino/fase5_2x.png python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |
