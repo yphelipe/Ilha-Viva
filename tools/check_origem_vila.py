@@ -36,6 +36,8 @@ if __name__=='__main__':
             fontes.add('sprites/'+nome)
     for nome in re.findall(r'"(?:sprites/)?([a-zA-Z0-9_]+)"',(root/"godot/scripts/world/fornada_view.gd").read_text()):
         if "sprites/"+nome in assets: fontes.add("sprites/"+nome)
+    overlay=(root/"godot/scripts/world/pescadores_view.gd").read_text()
+    fontes.update("sprites/"+k for k in re.findall(r'peca\(no,"(\w+)"',overlay))
     for k in sorted(fontes):
         assert motivo(k)=='rastreado',(k,motivo(k))
         assert assets[k]['file']=='godot/art/'+k+'.png'
