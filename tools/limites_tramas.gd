@@ -5,6 +5,7 @@ const R=F.Restinga
 const T=F.Tramas
 
 func _init():
+	limites_oficio()
 	var s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
 	var d:Dictionary=s.para_dict()
 	assert(F.validar(d)=="")
@@ -31,3 +32,37 @@ func _init():
 	assert(not s.prog.stats.has(R.PODA) and s.composto.residuos==s.Compostagem.CAP)
 	print("LIMITES_TRAMAS_OK")
 	quit()
+
+func limites_oficio():
+	const O=F.Oficio
+	var s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
+	s.day=5
+	s.tool_idx=F.Defs.TOOLS.find("mao")
+	s.facing="cima"
+	s.prog.stats.merge({T.PETALAS:1,T.TINTA:1,T.FIBRA:1,T.CESTO:1,T.CAIS:1,F.Florada.COLHEITA:3})
+	s.loc="mercearia"
+	s.pos=F._centro(O.BALCAO+Vector2i.DOWN)
+	s.minute=1200
+	assert(s.contexto().tipo!="oficio_flores")
+	s.minute=480
+	assert(s.contexto().acao=="banho")
+	assert(s.usar().motivo=="sem_flor" and not s.prog.stats.has(O.BANHO))
+	s.loc="fazenda"
+	s.pos=F._centro(Vector2i(12,9))
+	s.prog.stats.merge({O.BANHO:3,O.FIO:4,O.TELA:4,O.USO:2,O.LOTE:4})
+	assert(O.validar(s.prog.stats,5))
+	for impossivel in [{O.USO:3},{O.LOTE:6},{O.RETIRADA:5},{O.FIO:3},{O.TELA:3}]:
+		var copia:Dictionary=s.para_dict()
+		copia.progresso.stats.merge(impossivel,true)
+		assert(F.validar(copia)=="sequência da peneira inválida")
+	var ctx:Dictionary=s.contexto()
+	s.inv.racao=s.EstoqueTx.MAX_PILHA-1
+	assert(s.usar().motivo=="limite_quantidade")
+	assert(s.inv.racao==s.EstoqueTx.MAX_PILHA-1 and s.contexto()==ctx)
+	s.inv.racao-=1
+	assert(s.usar().ok and s.inv.racao==s.EstoqueTx.MAX_PILHA)
+	assert(not O.usar(s,ctx).ok)
+	s.day=8
+	assert(s.contexto().acao=="repor" and s.usar().motivo=="sem_flor")
+	assert(not s.prog.stats.has(O.LOTE))
+	print("LIMITES_OFICIO_OK")

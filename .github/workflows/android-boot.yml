@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores']
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,15 +63,20 @@ jobs:
         run: |
           export CABO_SLOT="$RUNNER_TEMP/cabo.json" OUT_G2B="$RUNNER_TEMP/cabo"
           xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
+      - name: Percorrer dois ciclos e guardar o slot da primeira retirada
+        if: github.ref_name == 'novo-rpg/experimento-oficio-das-flores'
+        run: |
+          export OFICIO_SLOT="$RUNNER_TEMP/oficio.json" OUT_G2B="$RUNNER_TEMP/oficio"
+          xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_quadra_g2b.sh
       - name: Medir APKs anteriores disponíveis sem repetir exportações
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM48-bafea32.apk"
-          if timeout 70 gh run download 49304990364 -n Fazenda-APK-Android-boot-validado -D "$RUNNER_TEMP/pr26"; then
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/pr26/Fazenda.apk"
+          if timeout 70 gh run download 49307300494 -n Fazenda-APK-Android-boot-validado -D "$RUNNER_TEMP/pr27"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/pr27/Fazenda.apk"
           else
-            echo "::warning::Referência #26 indisponível para a comparação direta."
+            echo "::warning::Referência #27 indisponível para a comparação direta."
           fi
       - name: Conferir conteúdo e variação consecutiva dos APKs MM48 → MM49
         run: |
@@ -92,9 +97,9 @@ jobs:
           print("::notice title=MM49 sobre MM48::" + resumo)
           PY
           python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk "${anterior[@]}" --sem-recibos --codigo HEAD --aviso > boot_out/conteudo.md
-          anterior26=()
-          if test -s "$RUNNER_TEMP/pr26/Fazenda.apk"; then anterior26=("$RUNNER_TEMP/pr26/Fazenda.apk"); fi
-          python -B tools/medir_tramas.py dist/Fazenda.apk "$base" "${anterior26[@]}"
+          anterior27=()
+          if test -s "$RUNNER_TEMP/pr27/Fazenda.apk"; then anterior27=("$RUNNER_TEMP/pr27/Fazenda.apk"); fi
+          python -B tools/medir_tramas.py dist/Fazenda.apk "$base" "${anterior27[@]}"
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
       - name: Detectar aceleracao e registrar hash do APK exato
@@ -133,6 +138,7 @@ jobs:
             MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
             if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |
@@ -154,3 +160,9 @@ jobs:
         with: { name: android-boot-evidencias, path: boot_out/ }
       - uses: actions/upload-artifact@v4
         with: { name: Fazenda-APK-Android-boot-validado, path: dist/Fazenda.apk }
+  comparar:
+    if: github.ref_name == 'novo-rpg/experimento-oficio-das-flores'
+    needs: boot
+    uses: ./.github/workflows/marcha-mirante.yml
+    with:
+      candidata: true

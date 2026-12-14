@@ -5,6 +5,7 @@ const Art = preload("res://scripts/art.gd")
 const ACESSO_LOJA = [Vector2i(47,17),Vector2i(48,17),Vector2i(48,18),Vector2i(49,17),Vector2i(50,17)]
 var veneziana: Sprite2D
 var reserva: Sprite2D
+var meada: Sprite2D
 var sacaria: Sprite2D
 var recado: Sprite2D
 var cofo: Sprite2D
@@ -72,6 +73,8 @@ func montar(w:Object):
 	var loja:=corpo(w,"mercearia")
 	estrado(w.terreno,Vector2i(44*16,17*16-3),8,"loja",7)
 	anexar(loja,"mov_loja_caixas",65,-31,Rect2(0,16,14,31))
+	meada=anexar(loja,"malha_pendente_mm48",16,-35)
+	meada.self_modulate=Color(1.5,0.65,0.8)
 	sacaria=anexar(loja,"mov_loja_sacos",55,-28)
 	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
@@ -118,6 +121,7 @@ func atualizar(s:Object):
 		return
 	veneziana.visible=not s.lay.sala_aberta("mercearia",s.minute)
 	sacaria.visible=not veneziana.visible
+	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
 	reserva.visible=int(s.entregas.get("ampliacao",0))==0
 	cofo.visible=not s.vizinhos.em_casal and not s.vizinhos.presente("teo")
 	recado.visible=not s.pedido_ativo().is_empty()

@@ -45,13 +45,16 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False):
+def ensaiar(slot, pasta, cabo=False, oficio=False):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if cabo:
+    if oficio:
+        condicao(dados["pos"]==[168,158] and dados["dia"]==5 and dados["facing"]=="cima"
+                 and dados["progresso"]["stats"]["oficio_lote"]==4, "Peneira incorreta")
+    elif cabo:
         condicao(dados["pos"] == [1944,878] and dados["dia"]==1 and dados["ferramenta"]==3
                  and dados["ouro"]==250 and dados["inv"]["semente_nabo"]==12, "Partida fora do istmo")
     else:
@@ -86,6 +89,13 @@ def ensaiar(slot, pasta, cabo=False):
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if oficio:
+            foto(pasta, "peneira")
+            adb("shell", "input", "tap", 1090, 460)
+            esperar("ILHA_VIVA_OFICIO +1 adubo")
+            foto(pasta, "adubo")
+            print("::notice title=Ofício::Modo avião, dia 5, retomada e retirada por A")
+            return
         if cabo:
             atravessar(pasta)
             return
@@ -110,4 +120,4 @@ def ensaiar(slot, pasta, cabo=False):
 
 
 if __name__ == "__main__":
-    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv)
+    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv)

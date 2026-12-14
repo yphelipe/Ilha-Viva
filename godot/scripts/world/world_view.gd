@@ -28,6 +28,7 @@ var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
+var oficio_view:=preload("res://scripts/world/oficio_view.gd").new()
 var florada_view:=preload("res://scripts/world/florada_view.gd").new()
 var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
 var vigia_view:=CostaVivaView.new()
@@ -369,6 +370,7 @@ func iniciar(s: Object) -> void:
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
+			sb.unida = String(o.id).begins_with("cabo_")
 			sb.name = "Sombra"
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
@@ -426,6 +428,7 @@ func iniciar(s: Object) -> void:
 	feira_vila.montar(mundo,objetos_nodes,sim)
 	if feira_vila.caixa!=null:
 		_alinhar_sombra_cenario(feira_vila.caixa)
+	if objetos_nodes.has("hibisco_q0"): oficio_view.montar(self)
 	if objetos_nodes.has("cabo_hibisco_120_47"): florada_view.montar(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
@@ -1321,6 +1324,7 @@ func atualizar(dt: float) -> void:
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
+	oficio_view.atualizar(sim)
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)
@@ -1521,6 +1525,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
+		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
 	no.visible = false
@@ -1596,6 +1601,7 @@ func mostrar_local(loc: String) -> void:
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
+	oficio_view.atualizar(sim)
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)

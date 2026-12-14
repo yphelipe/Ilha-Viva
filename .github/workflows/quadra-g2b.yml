@@ -6,6 +6,7 @@ on:
       - novo-rpg/g2-integracao-vila
       - novo-rpg/experimento-cestos-da-mare
       - novo-rpg/experimento-cabo-das-flores
+      - novo-rpg/experimento-oficio-das-flores
   workflow_dispatch:
 permissions:
   contents: read

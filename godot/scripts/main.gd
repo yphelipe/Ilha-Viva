@@ -374,7 +374,9 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
-		if (c in sim.Florada.PES or c in sim.Restinga.PLANTAS) and Defs.DIRS.values().has(c-pe):
+		if ((c in sim.Oficio.CANTEIROS or c==sim.Tramas.COSTA) and not sim.Oficio.contexto(sim,c).is_empty() or c in sim.Florada.PES or c in sim.Restinga.PLANTAS) and Defs.DIRS.values().has(c-pe):
+			return _manejar_perto.bind(c,pe,sim.day)
+		if c==sim.Florada.PLACA and Defs.DIRS.values().has(c-pe):
 			return _manejar_perto.bind(c,pe,sim.day)
 		if c in sim.Tramas.PLANTAS and Defs.DIRS.values().has(c-pe) and sim.Tramas.fase(sim)!="fim":
 			return _manejar_perto.bind(c,pe,sim.day,int(sim.Mares.alta(sim)))
@@ -448,7 +450,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (ctx.tipo in ["florada", "restinga", "trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (ctx.tipo in ["placa_istmo","oficio_flores","florada", "restinga", "trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -508,7 +510,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -542,7 +544,7 @@ func _contato(anim: String) -> void:
 		return
 	_aplicar(ctx)
 
-const RETORNO_CAMPO := ["florada", "restinga", "trama", "bombear", "viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
+const RETORNO_CAMPO := ["oficio_flores","florada", "restinga", "trama", "bombear", "viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
 
 func _aplicar(ctx: Dictionary) -> void:
 	# Múltiplas bancadas prontas podem ser gerenciadas; um lote mantém coleta rápida.
@@ -556,7 +558,7 @@ func _aplicar(ctx: Dictionary) -> void:
 	var r: Dictionary = sim.usar()
 	if OS.has_feature("android") and OS.is_debug_build() and r.ok and r.tipo in ["lavrar","plantar","regar"]:
 		_ultimo_cultivo_android=r.tipo
-	if r.ok and (r.tipo in ["florada", "restinga", "trama", "bombear", "ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("vigia_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
+	if r.ok and (r.tipo in ["oficio_flores","florada", "restinga", "trama", "bombear", "ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("vigia_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo=="bombear":
@@ -625,6 +627,9 @@ func _aplicar(ctx: Dictionary) -> void:
 			return
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
+			return
+		if r.tipo=="placa_istmo":
+			hud.ler_placa(r.texto)
 			return
 		if String(r.tipo) in ["ler","observar_ria","medida","conhecer_vale","recuperar_margem"]:
 			return                       # o texto chega como evento "aviso:" (micro-historia ambiental)
@@ -1024,4 +1029,4 @@ func _texto_ok(t: String) -> String:
 	return {"folhas": "+1 resíduo vegetal", "lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido", "coletar_recurso": "Material recolhido", "silo": "Silo abastecido", "ben_recolher": "Recolhido", "estufa_colher": "Colhido da estufa", "alimentar_zebu": "Zebu alimentada", "escovar_zebu": "Escovada", "ordenhar_zebu": "Leite ordenhado"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
-	return {"horta_adubo":"Traga 1 adubo na mochila","lago_congelado":"Gelo fino! Use a fonte da vila", "residuos_cheios":"Use a composteira primeiro", "limite_quantidade": "Libere espaço na mochila", "sem_energia": "Sem energia", "sem_madeira": "Faltam madeiras", "regador_vazio": "Água insuficiente", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "sem_leite": "Ainda sem leite", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado", "obra_em_curso": "Obra em andamento", "silo_cheio": "Silo cheio", "longe_do_silo": "Chegue mais perto do silo", "ferramenta_necessaria": "Falta a ferramenta certa"}.get(m, "Nao da")
+	return {"sem_flor":"Traga 1 flor silvestre","horta_adubo":"Traga 1 adubo na mochila","lago_congelado":"Gelo fino! Use a fonte da vila", "residuos_cheios":"Use a composteira primeiro", "limite_quantidade": "Libere espaço na mochila", "sem_energia": "Sem energia", "sem_madeira": "Faltam madeiras", "regador_vazio": "Água insuficiente", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "sem_leite": "Ainda sem leite", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado", "obra_em_curso": "Obra em andamento", "silo_cheio": "Silo cheio", "longe_do_silo": "Chegue mais perto do silo", "ferramenta_necessaria": "Falta a ferramenta certa"}.get(m, "Nao da")

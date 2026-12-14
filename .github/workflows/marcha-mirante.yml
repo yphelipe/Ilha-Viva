@@ -1,0 +1,81 @@
+name: Comparativo de marcha no mirante
+on:
+  workflow_call:
+    inputs:
+      candidata:
+        type: boolean
+        default: false
+  push:
+    branches: [novo-rpg/experimento-oficio-das-flores]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  marcha:
+    if: inputs.candidata || contains(github.event.head_commit.message, '[marcha]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platform-tools' }
+      - uses: actions/download-artifact@v4
+        if: inputs.candidata
+        with: { name: Fazenda-APK-Android-boot-validado, path: pr28 }
+      - name: Conferir APKs assinados e caminhar até o mirante
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 49307300494 -n Fazenda-APK-Android-boot-validado -D pr27
+          if test -s pr28/Fazenda.apk; then
+            sha256sum pr28/Fazenda.apk
+          else
+            gh run download 49304990364 -n Fazenda-APK-Android-boot-validado -D pr26
+            echo "de9b8c31b2eab8b94780b6ef13b4507bd38a46d60a8d00e3a3d8c5d460cbf1ac  pr26/Fazenda.apk" | sha256sum -c
+          fi
+          echo "e88ad8bbd4653af7dcbd998a310c8f6c345f4a750698efd142afdcf747e7beb0  pr27/Fazenda.apk" | sha256sum -c
+          python3 -m pip install Pillow
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gd.zip" https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/gd.zip" -d "$RUNNER_TEMP/gd"
+          gd="$RUNNER_TEMP/gd/Godot_v4.6.3-stable_linux.x86_64"
+          chmod +x "$gd"
+          "$gd" --headless --path godot --import
+          MIRANTE_SLOT="$PWD/mirante.json" timeout 90 "$gd" --headless --path godot -s "$PWD/tools/slot_mirante.gd"
+      - name: Preparar emulador
+        run: |
+          mkdir -p boot_out
+          uname -a | tee boot_out/runner.txt
+          if test -c /dev/kvm; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+          fi
+          if test -r /dev/kvm && test -w /dev/kvm; then
+            echo KVM_DISPONIVEL
+          else
+            echo KVM_INDISPONIVEL_TESTE_SOFTWARE
+          fi | tee boot_out/kvm.txt
+      - name: "Marcha ABBA em Android API 35"
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 2
+          ram-size: 3072M
+          emulator-options: -no-snapshot-load -no-snapshot-save -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          disable-linux-hw-accel: auto
+          emulator-boot-timeout: 1200
+          script: |
+            adb shell getprop ro.product.cpu.abilist | tee boot_out/emulator-abis.txt
+            grep -q arm64-v8a boot_out/emulator-abis.txt
+            adb shell cmd connectivity airplane-mode enable
+            adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
+            grep -q '^1' boot_out/modo-aviao.txt
+            python3 -B tools/marcha_mirante.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: marcha-mirante, path: marcha/ }

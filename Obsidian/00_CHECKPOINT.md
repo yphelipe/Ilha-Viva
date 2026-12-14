@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Ofício das Flores · 14/12/2026
+
+novo-rpg/experimento-oficio-das-flores sobre 8e470ce da #27. [Duas carreiras e dois ciclos](OFICIO_DAS_FLORES.md). A #27 fechou com 40.925.577 B, +8.520 físicos e +6.042 úteis provisórios sobre a #26. Comparativo ABBA no mirante e APK 0.1.66-debug na PR experimental. Sem promoção, merge, créditos ou alteração da branch do Work.
+
 ## Cabo das Flores · piloto territorial de 14/12/2026
 
 Branch novo-rpg/experimento-cabo-das-flores, sobre 3cac294 da #26. [Mapa, percurso e limites](CABO_DAS_FLORES.md). Área conectada 4.999 → 5.174 casas. Destinos cadastrados 32 → 33. A versão 0.1.65-debug mantém o pacote. Ver na PR a medição ARM64, a CI e a marcha no emulador. Tramas e Restinga preservadas. Sem integração nas origens, gasto ou promoção no #15.

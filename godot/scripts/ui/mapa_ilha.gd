@@ -338,7 +338,7 @@ func _atualizar() -> void:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
 			if previa.destino=="cabo":
-				menu.status.text="A leste do mirante, siga o istmo até os hibiscos."
+				menu.status.text=s.Florada.pista(s)
 			elif previa.destino=="secador":
 				menu.status.text=preload("res://scripts/ui/guia_secador.gd").pista(s)
 			elif previa.destino=="casa_redes":

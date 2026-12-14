@@ -243,9 +243,12 @@ const VISITA_CHUVA := {
 	"teo": [{"de":360,"cell":null},{"de":540,"cell":[70,62]},{"de":960,"cell":null}],
 	"lucia": [{"de":360,"cell":null},{"de":1200,"cell":[64,63]},{"de":1370,"cell":null}]
 }
+var visita_oficio:=false
 var visita_mares:=false
 
 func _visita(id:String, minuto:float, clima:String) -> String:
+	if id=="lucia" and visita_oficio and not visita_mares and clima not in ["neve","chuva"] and minuto>=1200:
+		return "oficio"
 	if not visita_mares or not VISITA_MARES.has(id) or clima=="neve" or (id=="teo" and em_casal):
 		return ""
 	var tipo:="mares_chuva" if clima=="chuva" else "mares"
@@ -275,6 +278,7 @@ func reacao_mares(id:String, escolha:String, fase:String) -> String:
 	return "Sua muda já tem destino! A vizinha que provou o caldo pediu a primeira da fila."
 
 func _entradas(id: String, tipo: String, feira_ev: Dictionary = {}) -> Array:
+	if tipo=="oficio": return [{"de":360,"cell":null},{"de":1200,"cell":[48,20]},{"de":1290,"cell":null}]
 	if tipo in ["mares", "mares_chuva"]:
 		return VISITA_CHUVA[id] if tipo=="mares_chuva" else VISITA_MARES[id]
 	if tipo == "feira":
@@ -293,6 +297,7 @@ func _alvo_wp(id: String, tipo: String, minuto: float, feira_ev: Dictionary = {}
 
 ## Novo dia: cada morador volta ao estado inicial do dia (ausente/fora do mapa) e zera os contadores diarios.
 func novo_dia(dia: int) -> void:
+	visita_oficio=false
 	visita_mares=false
 	for id in estado.keys():
 		var e: Dictionary = estado[id]

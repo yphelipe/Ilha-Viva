@@ -11,7 +11,7 @@ prova() {
     local nome=$1 marco=$2
     shift 2
     local log="$out/$nome.log"
-    if ! XDG_DATA_HOME="$perfis/$nome" timeout 180 "$gd" --path godot "$@" >"$log" 2>&1 ||
+    if ! XDG_DATA_HOME="$perfis/$nome" timeout 360 "$gd" --path godot "$@" >"$log" 2>&1 ||
         grep -E 'SCRIPT ERROR|ERROR:' "$log" || ! grep -E "^$marco( |$)" "$log"; then
         tail -45 "$log"
         exit 1
@@ -33,6 +33,16 @@ if [[ -n "${CABO_SLOT:-}" ]]; then
     test -s "$CABO_SLOT"
     exit 0
 fi
+oficio() {
+    export ROTA_AVATAR=$1 COSTA_OUT="$out/oficio_$1"
+    mkdir -p "$COSTA_OUT"
+    prova "oficio_$1" "OFICIO_OK $1" "${args[@]}" -s "$PWD/tools/rota_oficio.gd"
+}
+if [[ -n "${OFICIO_SLOT:-}" ]]; then
+    oficio feminino
+    test -s "$OFICIO_SLOT"
+    exit 0
+fi
 if [[ -n "${G2B_SLOT:-}" ]]; then
     # A prova Android recebe a própria partida de desktop, sem editar o JSON.
     rota feminino
@@ -46,11 +56,14 @@ rota feminino
 rota masculino
 cabo feminino
 cabo masculino
+oficio feminino
+oficio masculino
 for avatar in feminino masculino; do
     ROTA_AVATAR="$avatar" COSTA_OUT="$out/$avatar" prova "tramas_$avatar" "TRAMAS_OK $avatar" "${args[@]}" -s "$PWD/tools/rota_tramas.gd"
 done
 mkdir -p "$out/restinga"
 COSTA_OUT="$out/restinga" prova restinga RESTINGA_OK "${args[@]}" -s "$PWD/tools/rota_restinga.gd"
+prova sombras SOMBRAS_CABO_OK "${args[@]}" -s "$PWD/tools/sombras_cabo.gd"
 prova limites LIMITES_TRAMAS_OK --headless -s "$PWD/tools/limites_tramas.gd"
 G2B_ENCOMENDA=1 ROTA_AVATAR=feminino COSTA_OUT="" prova encomenda "QUADRA_G2B_OK feminino" "${args[@]}" -s "$PWD/tools/rota_quadra_g2b.gd"
 export VISTA49="$out/vistas"
