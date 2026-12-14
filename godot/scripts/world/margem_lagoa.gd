@@ -57,6 +57,8 @@ func atualizar(s: Object, exterior: bool) -> void:
 	if _ultimo==[minuto,s.clima,sul,exterior]:
 		return
 	_ultimo=[minuto,s.clima,sul,exterior]
+	for tufo in tufos:
+		tufo.visible=exterior
 	var noite:=Luzes.intensidade(minuto)
 	var energia:=0.29*noite+(0.11 if s.clima=="chuva" else 0.0)
 	claros[0].position=s._centro(SUL if sul else Vector2i(26,15))

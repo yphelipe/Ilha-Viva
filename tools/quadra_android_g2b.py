@@ -45,13 +45,15 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False, rede=False, broa=False):
+def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False, rede=False, broa=False, vila=None):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if broa:
+    if vila:
+        condicao(dados["loc"]==vila and dados["ouro"]==(250 if vila=="mercearia" else 160), "Slot da vila divergente")
+    elif broa:
         condicao(dados["loc"]=="padaria" and dados["facing"]=="cima"
                  and dados["progresso"]["stats"]["fornada_praca"]>0 and not dados["inv"].get("broa"),
                  "Posição ou estoque incorretos para retirar a broa")
@@ -107,6 +109,17 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if vila:
+            from PIL import Image
+            atual = foto(pasta, vila)
+            ref = Image.open(f"boot_out/vila/{vila}_2x.png").convert("RGB")
+            caixa = (326,35,830,387) if vila=="teo" else (135,35,875,390)
+            a,b,c,d = caixa
+            erro = min(diferenca(ref.crop(caixa), atual.crop((a+x,b+y,c+x,d+y)))
+                       for x in range(6,13) for y in range(-2,3))
+            condicao(erro<18, f"{vila} divergente no Android {erro:.2f}")
+            print(f"::notice title=Interior Android::{vila} offline RGB {erro:.2f}")
+            return
         if broa:
             from PIL import Image
             forno = foto(pasta,"forno")
@@ -217,4 +230,8 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
 
 
 if __name__ == "__main__":
+    if "--vila" in sys.argv:
+        for nome in ("mercearia","teo","oficina"):
+            ensaiar((Path(sys.argv[1]) / (nome+".json")).read_bytes(), Path(sys.argv[2]), vila=nome)
+        sys.exit(0)
     ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv, "--rede" in sys.argv, "--broa" in sys.argv)

@@ -117,6 +117,9 @@ provar horta_mm45 HORTA_MM45_OK
 grep -qx EMENDA_MM45_OK "$out/horta_mm45-ilha.log"
 provar lagoa_mm45 LAGOA_MM45_OK
 provar guia_mm45 GUIA_MM45_OK
+export PLANTA_88="$dados/planta88.json"
+python3 -B tools/planta_88.py "$PLANTA_88"
+provar alas_broa "ALAS_RESULTADO .*falhas=0"
 provar base_costa_mm39 'BASE_COSTA_FIM falhas=0'
 provar ilhas_guia_mm39 'ILHAS_GUIA total=5'
 provar vistas_mm45 VISTAS_MM45_OK

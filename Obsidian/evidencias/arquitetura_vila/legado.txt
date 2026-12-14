@@ -1,0 +1,122 @@
+godot/art/sprites/casa_vila_b_f1.png restrição visual H1_casa_vila_b_f1 H1_casa_vila_b_f1:sync
+godot/art/sprites/casa_vila_b_f2.png restrição visual H1_casa_vila_b_f2 H1_casa_vila_b_f2:sync
+godot/art/sprites/casa_vila_b_f3.png restrição visual H1_casa_vila_b_f3 H1_casa_vila_b_f3:sync
+godot/art/sprites/celeiro_f1.png restrição visual H1_celeiro_f1 H1_celeiro_f1:sync
+godot/art/sprites/celeiro_f2.png restrição visual H1_celeiro_f2 H1_celeiro_f2:sync
+godot/art/sprites/cultura_batata_doce_0.png restrição visual H1_cultura_batata_doce_0 H1_cultura_batata_doce_0:sync
+godot/art/sprites/cultura_batata_doce_1.png restrição visual H1_cultura_batata_doce_1 H1_cultura_batata_doce_1:sync
+godot/art/sprites/cultura_batata_doce_2.png restrição visual H1_cultura_batata_doce_2 H1_cultura_batata_doce_2:sync
+godot/art/sprites/cultura_batata_doce_3.png restrição visual H1_cultura_batata_doce_3 H1_cultura_batata_doce_3:sync
+godot/art/sprites/estufa_f1.png restrição visual H1_estufa_f1 H1_estufa_f1:sync
+godot/art/sprites/fachada_casad_p5.png restrição visual H1_fachada_casad_p5 H1_fachada_casad_p5:sync
+godot/art/sprites/fachada_casad_p6.png restrição visual H1_fachada_casad_p6 H1_fachada_casad_p6:sync
+godot/art/sprites/kit_benef_pisoA.png restrição visual H1_kit_benef_f1 H1_kit_benef_f1:sync
+godot/art/sprites/kit_benef_pisoB.png restrição visual H1_kit_benef_f1 H1_kit_benef_f1:sync
+godot/art/sprites/kit_benef_porta.png restrição visual H1_kit_benef_f1 H1_kit_benef_f1:sync
+godot/art/sprites/kit_benef_rosto.png restrição visual H1_kit_benef_f1 H1_kit_benef_f1:sync
+godot/art/sprites/kit_benef_soleira.png restrição visual H1_kit_benef_f1 H1_kit_benef_f1:sync
+godot/art/sprites/kit_casa_pisoA.png restrição visual H1_kit_casa_f1 H1_kit_casa_f1:sync
+godot/art/sprites/kit_casa_pisoB.png restrição visual H1_kit_casa_f1 H1_kit_casa_f1:sync
+godot/art/sprites/kit_casa_porta.png restrição visual H1_kit_casa_f1 H1_kit_casa_f1:sync
+godot/art/sprites/kit_casa_rosto.png restrição visual H1_kit_casa_f1 H1_kit_casa_f1:sync
+godot/art/sprites/kit_casa_soleira.png restrição visual H1_kit_casa_f1 H1_kit_casa_f1:sync
+godot/art/sprites/kit_celeiro_pisoA.png restrição visual H1_kit_celeiro_f1 H1_kit_celeiro_f1:sync
+godot/art/sprites/kit_celeiro_pisoB.png restrição visual H1_kit_celeiro_f1 H1_kit_celeiro_f1:sync
+godot/art/sprites/kit_celeiro_porta.png restrição visual H1_kit_celeiro_f1 H1_kit_celeiro_f1:sync
+godot/art/sprites/kit_celeiro_rosto.png restrição visual H1_kit_celeiro_f1 H1_kit_celeiro_f1:sync
+godot/art/sprites/kit_celeiro_soleira.png restrição visual H1_kit_celeiro_f1 H1_kit_celeiro_f1:sync
+godot/art/sprites/kit_loja_pisoA.png restrição visual H1_kit_loja_f1 H1_kit_loja_f1:sync
+godot/art/sprites/kit_loja_pisoB.png restrição visual H1_kit_loja_f1 H1_kit_loja_f1:sync
+godot/art/sprites/kit_loja_porta.png restrição visual H1_kit_loja_f1 H1_kit_loja_f1:sync
+godot/art/sprites/kit_loja_rosto.png restrição visual H1_kit_loja_f1 H1_kit_loja_f1:sync
+godot/art/sprites/kit_loja_soleira.png restrição visual H1_kit_loja_f1 H1_kit_loja_f1:sync
+godot/art/sprites/kit_naval_pisoA.png restrição visual H1_kit_naval_f1 H1_kit_naval_f1:sync
+godot/art/sprites/kit_naval_pisoB.png restrição visual H1_kit_naval_f1 H1_kit_naval_f1:sync
+godot/art/sprites/kit_naval_porta.png restrição visual H1_kit_naval_f1 H1_kit_naval_f1:sync
+godot/art/sprites/kit_naval_rosto.png restrição visual H1_kit_naval_f1 H1_kit_naval_f1:sync
+godot/art/sprites/kit_naval_soleira.png restrição visual H1_kit_naval_f1 H1_kit_naval_f1:sync
+godot/art/sprites/kit_oficina_pisoA.png restrição visual H1_kit_oficina_f1 H1_kit_oficina_f1:sync
+godot/art/sprites/kit_oficina_pisoB.png restrição visual H1_kit_oficina_f1 H1_kit_oficina_f1:sync
+godot/art/sprites/kit_oficina_porta.png restrição visual H1_kit_oficina_f1 H1_kit_oficina_f1:sync
+godot/art/sprites/kit_oficina_rosto.png restrição visual H1_kit_oficina_f1 H1_kit_oficina_f1:sync
+godot/art/sprites/kit_oficina_soleira.png restrição visual H1_kit_oficina_f1 H1_kit_oficina_f1:sync
+godot/art/sprites/kit_vidro_pisoA.png restrição visual H1_kit_vidro_f1 H1_kit_vidro_f1:sync
+godot/art/sprites/kit_vidro_pisoB.png restrição visual H1_kit_vidro_f1 H1_kit_vidro_f1:sync
+godot/art/sprites/kit_vidro_porta.png restrição visual H1_kit_vidro_f1 H1_kit_vidro_f1:sync
+godot/art/sprites/kit_vidro_rosto.png restrição visual H1_kit_vidro_f1 H1_kit_vidro_f1:sync
+godot/art/sprites/kit_vidro_soleira.png restrição visual H1_kit_vidro_f1 H1_kit_vidro_f1:sync
+godot/art/sprites/lemure_f1.png restrição visual H1_lemure_f1 H1_lemure_f1:sync
+godot/art/sprites/lemure_f2.png restrição visual H1_lemure_f2 H1_lemure_f2:sync
+godot/art/sprites/mov_benef_bancada_balanca.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_banco.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_barril.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_caixas_balcao.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_janela.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_mesa_preparo.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_benef_prensa.png restrição visual H1_moveis_benef_f1 H1_moveis_benef_f1:sync
+godot/art/sprites/mov_casa_armario.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_cama.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_comoda.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_fogao.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_janela.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_mesa.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_planta.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_casa_tapete.png restrição visual H1_moveis_casa_f1 H1_moveis_casa_f1:sync
+godot/art/sprites/mov_loja_balcao.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_caixas.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_escritorio.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_estantes.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_gondola.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_sacos.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_tapete.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_loja_vitrine.png restrição visual H1_moveis_loja_f1 H1_moveis_loja_f1:sync
+godot/art/sprites/mov_naval_balcao_peixe.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_barril.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_cama.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_fogao.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_mesa.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_mesa_peixe.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_naval_rede.png restrição visual H1_moveis_naval_f1 H1_moveis_naval_f1:sync
+godot/art/sprites/mov_oficina_balcao.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_bancada.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_escrivaninha.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_janela.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_mesa_trabalho.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_painel_ferramentas.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_painel_serra.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_oficina_prateleira.png restrição visual H1_moveis_oficina_f1 H1_moveis_oficina_f1:sync
+godot/art/sprites/mov_rural_balde.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_bancada_vasos.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_cavalete.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_cocho.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_fardo.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_silo.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/mov_rural_vaso.png restrição visual H1_moveis_rural_f1 H1_moveis_rural_f1:sync
+godot/art/sprites/pato_f2.png restrição visual H1_pato_f2 H1_pato_f2:sync
+godot/art/sprites/tulipa_africana_f1.png restrição visual H1_tulipa_africana_f1 H1_tulipa_africana_f1:sync
+godot/icon.svg sem manifesto None None
+godot/scripts/main.gd revisar desenho [181]
+godot/scripts/ui/cena_view.gd revisar desenho [89]
+godot/scripts/ui/criacao.gd revisar desenho [205]
+godot/scripts/ui/dialogo.gd revisar desenho [43]
+godot/scripts/ui/estilo.gd revisar desenho [30, 62, 111, 114, 117, 121, 122, 127, 128, 133, 134, 138, 139, 141]
+godot/scripts/ui/historia.gd revisar desenho [40]
+godot/scripts/ui/hud.gd revisar desenho [61, 198, 221]
+godot/scripts/ui/mapa_ilha.gd revisar desenho [185, 189, 194, 195, 198, 199, 257, 258, 261, 262, 263, 264, 265, 266]
+godot/scripts/ui/menu_jogo.gd revisar desenho [334, 339, 1022, 1028]
+godot/scripts/ui/pesca_view.gd revisar desenho [102, 103, 113, 116, 117, 121, 122, 133, 134, 145, 146, 150, 152, 153, 155, 157]
+godot/scripts/ui/touch.gd revisar desenho [63, 64, 65, 71, 72, 73]
+godot/scripts/world/clima_view.gd revisar desenho [34, 43]
+godot/scripts/world/costa_viva_view.gd revisar desenho [14]
+godot/scripts/world/gradacao.gd revisar desenho [5]
+godot/scripts/world/luz_regional.gd revisar desenho [87]
+godot/scripts/world/materiais_terreno.gd revisar desenho [27, 40, 44]
+godot/scripts/world/mobiliario_vila.gd revisar desenho [34]
+godot/scripts/world/passagem_view.gd revisar desenho [72, 89]
+godot/scripts/world/pescadores_view.gd revisar desenho [29]
+godot/scripts/world/piso_rural.gd revisar desenho [27, 48]
+godot/scripts/world/sala_modular.gd revisar desenho [249]
+godot/scripts/world/servico_quintal.gd revisar desenho [30]
+godot/scripts/world/solo_canteiro.gd revisar desenho [112, 128]
+godot/scripts/world/sombra.gd revisar desenho [37, 39, 40]
+godot/scripts/world/world_view.gd revisar desenho [557, 716, 818, 843, 847, 848, 878, 1232, 1397, 1540]

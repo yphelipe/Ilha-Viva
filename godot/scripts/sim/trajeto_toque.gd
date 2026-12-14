@@ -5,6 +5,12 @@ const Passos = preload("res://scripts/sim/guia_mundo.gd")
 const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
 var desvios := 0
+var origem := ""
+const ALAS = ["mercearia","teo","oficina"]
+
+static func bloqueada(s:Object,c:Vector2i)->bool:
+	return s.lay.bloqueada(c) if s.loc=="fazenda" else s.lay.sala_bloqueada(c,s.loc)
+
 
 ## Quando um corpo ocupa o centro da célula, ainda pode haver uma saída
 ## pela faixa livre sob os pés. Verifica os dois trechos, sem mover o jogador.
@@ -20,12 +26,14 @@ static func trecho(s: Object, a: Vector2, b: Vector2, corpos: Array) -> bool:
 	return true
 
 static func _porta(s: Object, c: Vector2i) -> bool:
+	if s.loc=="teo" and c==Vector2i(1,3): return true
+	if s.loc in ALAS: return s.lay.sala_saida(c,s.loc)
 	var tipo := String(s.lay.gatilho(c).get("tipo",""))
 	return tipo == "entrar_casa" or tipo.begins_with("sala:")
 
 static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	var c: Vector2i = s.celula()
-	if s.loc!="fazenda" or not (v-c) in Passos.RUMOS or s.lay.bloqueada(v):
+	if (s.loc!="fazenda" and s.loc not in ALAS) or not (v-c) in Passos.RUMOS or bloqueada(s,v):
 		return null
 	if _porta(s, v):
 		return null
@@ -36,6 +44,7 @@ static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	return null
 
 func planejar(s: Object, destino: Vector2i) -> void:
+	origem = s.loc
 	desvios = 0
 	_tracar(s, destino)
 
@@ -43,7 +52,7 @@ func planejar(s: Object, destino: Vector2i) -> void:
 ## recalcula do pé atual para o mesmo alvo, sem executar a ação desse alvo.
 ## A fila é a única intenção pendente. Cancelá-la impede toda retomada.
 func avancar(s: Object, manual: Vector2, dt: float) -> bool:
-	if manual != Vector2.ZERO or s.loc != "fazenda" or s.tool_name() != "mao":
+	if (not pontos.is_empty() and origem != s.loc) or manual != Vector2.ZERO or (s.loc != "fazenda" and s.loc not in ALAS) or s.tool_name() != "mao":
 		pontos.clear()
 		return s.mover(manual, dt)
 	if pontos.is_empty() or dt <= 0.0 or not is_finite(dt):
@@ -63,13 +72,13 @@ func avancar(s: Object, manual: Vector2, dt: float) -> bool:
 func _tracar(s: Object, destino: Vector2i) -> void:
 	pontos.clear()
 	var inicio: Vector2i = s.celula()
-	if inicio == destino or s.loc != "fazenda" or s.tool_name() != "mao" or s.lay.bloqueada(destino):
+	if inicio == destino or (s.loc != "fazenda" and s.loc not in ALAS) or s.tool_name() != "mao" or bloqueada(s,destino):
 		return
 	if _porta(s, inicio) or _porta(s, destino):
 		return
 	var fila: Array[Vector2i] = [inicio]
 	var pais := {inicio:inicio}
-	var corpos: Array = s._corpos_exteriores()
+	var corpos: Array = s._corpos_locais()
 	if not s._pe_livre(s._centro(destino), corpos):
 		return
 	var guia := Passos.new()
@@ -91,7 +100,8 @@ func _tracar(s: Object, destino: Vector2i) -> void:
 		i += 1
 		for d: Vector2i in Passos.RUMOS:
 			var v := c+d
-			if pais.has(v) or s.lay.bloqueada(v) or not guia._livre(s,c,v,corpos):
+			if s.loc in ALAS and s.lay.entrada_servico(s.loc,c,v): continue
+			if pais.has(v) or bloqueada(s,v) or not guia._livre(s,c,v,corpos):
 				continue
 			if _porta(s, v):
 				continue

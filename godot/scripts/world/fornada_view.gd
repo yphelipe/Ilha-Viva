@@ -130,6 +130,8 @@ func contato(a:Image,x:int,y:int,w:int):
 	faixa(a,LOJA,Rect2i(45,119,32,2),x,y,w)
 
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
+	if loc in ["teo","oficina","mercearia"]:
+		return preload("res://scripts/world/alas_vila.gd").compor(self,loc,sd,sem_moveis)
 	var a:=Image.create(int(sd.w)*16,int(sd.h)*16,false,Image.FORMAT_RGBA8)
 	var material:String=sd.arte.trim_prefix("sprites/")
 	for setor in sd.alas:
