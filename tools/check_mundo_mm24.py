@@ -57,6 +57,8 @@ def conferir(d):
               (64,98,119),(65,100,117),(66,102,115),(67,105,114)]
     historico = json.loads(json.dumps(d))
     from enseada_fibras import montar, desfazer, DESTINOS as fibras
+    from caminho_pescadores import montar as montar_pescadores
+    del historico["salas"]["remendos"]
     desfazer(historico)
     base = json.loads(json.dumps(historico))
     assert len(base["mundo"]["destinos"])==34
@@ -92,6 +94,7 @@ def conferir(d):
     ampliar(copia)
     assert json.loads(json.dumps(copia))==base
     montar(copia)
+    montar_pescadores(copia)
     assert json.loads(json.dumps(copia)) == atual
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])

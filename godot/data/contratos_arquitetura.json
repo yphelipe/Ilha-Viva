@@ -1789,6 +1789,49 @@
      ]
     }
    ]
+  },
+  "remendos": {
+   "funcao": "Consertar a rede de Teo",
+   "implantacao": "Fundos da residência do pescador",
+   "relacao_fachada": "Porta interna ao lado do fogão",
+   "expansao": "Preservar os acessos pelos dois lados da bancada.",
+   "evidencia_projeto": "tools/rota_pescadores.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "remendos",
+      "uso": "Remendar redes",
+      "seed": [
+       7,
+       8
+      ]
+     }
+    ],
+    "portas_internas": [],
+    "justificativa_integrada": "Dois corredores livres entre bancada, cesto de cordas e porta da sala."
+   },
+   "zonas": [
+    {
+     "id": "posto",
+     "uso": "Remendar a rede",
+     "acessos": [
+      [
+       7,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "estoque",
+     "uso": "Escolher corda",
+     "acessos": [
+      [
+       2,
+       5
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

@@ -30,6 +30,7 @@ const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
 var tintura:=preload("res://scripts/world/tinturaria_view.gd").new()
 var fibras:=preload("res://scripts/world/fibras_view.gd").new()
+const Caminho=preload("res://scripts/world/pescadores_view.gd")
 var oficio_view:=preload("res://scripts/world/oficio_view.gd").new()
 var florada_view:=preload("res://scripts/world/florada_view.gd").new()
 var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
@@ -710,6 +711,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 
 	if ponta:
 		praia.molhar(base)
+		Caminho.trilha(base,pisos.tile("uuuu",false,0))
 
 ## Mato alto assado na MESMA textura estatica da grama (dual-grid): zero chamadas de desenho extras (o orcamento de 450 foi estourado quando eram tiles soltos).
 func _assa_mato(L: Object, base: Image) -> void:
@@ -1541,6 +1543,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
 		if loc=="tinturaria": tintura.montar(no,mundo)
+		if loc in ["teo","remendos"]: Caminho.montar(no,loc)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):

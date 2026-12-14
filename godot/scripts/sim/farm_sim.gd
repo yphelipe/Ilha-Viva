@@ -471,6 +471,17 @@ func _transicao_separada(destino: String, chegada: Vector2, antes: Vector2) -> b
 
 func _gatilhos_de_passo(antes: Vector2) -> void:
 	var c: Vector2i = celula()
+	if loc=="teo" and c==Vector2i(1,3) and pos.y<antes.y:
+		if _transicao_separada("remendos",_centro(Vector2i(7,8)),antes):
+			facing="cima"
+			_ev("entrou_remendos")
+		return
+	if loc=="remendos" and lay.sala_saida(c,loc):
+		if _transicao_separada("teo",_centro(Vector2i(1,4)),antes):
+			vizinhos.preparar_residencia(loc,_celulas_do_pe())
+			facing="baixo"
+			_ev("entrou_teo")
+		return
 	if loc == "fazenda":
 		var g: Dictionary = lay.gatilho(c)
 		var tipo: String = String(g.get("tipo", ""))
@@ -939,6 +950,8 @@ func contexto() -> Dictionary:
 		var r: Dictionary = vizinhos.residente(loc)
 		if not r.is_empty() and r.cell == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(r.id)].nome, "ok": true, "morador": String(r.id)}
+		if loc=="teo" and c.y==6 and c.x in range(3,7):
+			return {"tipo":"ler","ok":true,"rotulo":"Carta náutica","texto":"Siga a areia até a margem a leste. Galpão pela porta à esquerda."}
 		if loc=="tinturaria": return Tinturaria.contexto(self,c)
 		if lay.entrada_servico(loc,celula(),c):
 			return {"tipo":"nada","rotulo":"Acesso de serviço","ok":false}
