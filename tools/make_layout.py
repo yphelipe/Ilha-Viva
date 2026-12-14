@@ -812,6 +812,8 @@ arquivo.write_text(json.dumps(mapa,separators=(",",":")))
 # MM56: a Ponta da Costa deve ser reprodutivel desde a base MM55-A.
 from costa_mm56 import ampliar as ampliar_ponta
 ampliar_ponta(mapa)
+from cabo_flores import ampliar as ampliar_cabo
+ampliar_cabo(mapa)
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 

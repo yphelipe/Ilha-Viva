@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","cabo":"Cabo"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -337,7 +337,9 @@ func _atualizar() -> void:
 		else:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
-			if previa.destino=="secador":
+			if previa.destino=="cabo":
+				menu.status.text="A leste do mirante, siga o istmo até os hibiscos."
+			elif previa.destino=="secador":
 				menu.status.text=preload("res://scripts/ui/guia_secador.gd").pista(s)
 			elif previa.destino=="casa_redes":
 				menu.status.text=preload("res://scripts/ui/guia_redes.gd").pista(s)

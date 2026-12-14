@@ -28,6 +28,7 @@ var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
+var florada_view:=preload("res://scripts/world/florada_view.gd").new()
 var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
 var vigia_view:=CostaVivaView.new()
 var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
@@ -425,6 +426,7 @@ func iniciar(s: Object) -> void:
 	feira_vila.montar(mundo,objetos_nodes,sim)
 	if feira_vila.caixa!=null:
 		_alinhar_sombra_cenario(feira_vila.caixa)
+	if objetos_nodes.has("cabo_hibisco_120_47"): florada_view.montar(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1319,7 +1321,9 @@ func atualizar(dt: float) -> void:
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
-	if _exterior_visivel(): tramas_view.atualizar(sim)
+	if _exterior_visivel():
+		tramas_view.atualizar(sim)
+		florada_view.atualizar(sim)
 	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel(),dt)
 	feira_vila.atualizar(sim,_exterior_visivel(),dt)
@@ -1592,7 +1596,9 @@ func mostrar_local(loc: String) -> void:
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
-	if _exterior_visivel(): tramas_view.atualizar(sim)
+	if _exterior_visivel():
+		tramas_view.atualizar(sim)
+		florada_view.atualizar(sim)
 	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel())
 	feira_vila.atualizar(sim,_exterior_visivel())
@@ -1836,6 +1842,8 @@ func _invade_zona(area: Rect2, zonas: Array[Rect2]) -> bool:
 
 func _sub_bosque(l: Object) -> void:
 	var zonas := _projecoes_uso(l)
+	for c in sim.Florada.PES:
+		zonas.append(Rect2(sim._centro(c+Vector2i.DOWN)-Vector2(7,27),Vector2(14,28)))
 	# Reservar o corpo na parada do guia. A moita salina da margem
 	# projetava as folhas sobre os pés de quem plantava junto à ráfia.
 	for c in sim.Restinga.PLANTAS:

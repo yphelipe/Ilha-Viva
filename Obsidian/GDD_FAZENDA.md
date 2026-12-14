@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Cabo das Flores · piloto
+
+A leste do mirante, o istmo leva a um capão de hibiscos, frangipanis e flamboyants. Escolha Cabo das Flores no mapa. Use a mão em um hibisco e siga o guia até o outro para levar pólen. O lado escolhido muda o lugar da colheita. Durma e volte à planta polinizada para retirar uma flor silvestre. O ciclo reabre três dias depois da colheita. A flor serve nas receitas existentes.
+
 ## Restinga · experimento na costa oeste
 
 Quadro → Tramas → Outro caminho. Separe a muda, aproveite as cascas de café e plante junto à ráfia. Recolha um resíduo para compostagem na manhã seguinte e depois de três em três dias. O canteiro não acumula safras. A capacidade da composteira continua valendo.

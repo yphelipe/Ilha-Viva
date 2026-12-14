@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Cabo das Flores · piloto territorial de 14/12/2026
+
+Branch novo-rpg/experimento-cabo-das-flores, sobre 3cac294 da #26. [Mapa, percurso e limites](CABO_DAS_FLORES.md). Área conectada 4.999 → 5.174 casas. Destinos cadastrados 32 → 33. A versão 0.1.65-debug mantém o pacote. Ver na PR a medição ARM64, a CI e a marcha no emulador. Tramas e Restinga preservadas. Sem integração nas origens, gasto ou promoção no #15.
+
 ## Restinga · experimento de 14/12/2026
 
 Após o checkpoint 1a5dd08, [sondagem e percurso de cinco dias](RESTINGA.md) na mesma candidata. Um canteiro de retorno na costa, nenhum destino ou território novo. Ver na PR a medição do APK assinado 0.1.64-debug contra a #25 e a referência MM48. Sem promoção.

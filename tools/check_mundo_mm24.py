@@ -58,6 +58,18 @@ def conferir(d):
               (60,94,121),(61,96,121),(62,98,121),(63,97,120),
               (64,98,119),(65,100,117),(66,102,115),(67,105,114)]
     historico = json.loads(json.dumps(d))
+    from cabo_flores import FAIXAS, ampliar
+    assert len(historico["objects"]) == 961 + 34
+    historico["objects"] = historico["objects"][:961]
+    for y,x,faixa in FAIXAS:
+        linha = historico["rows"][y]
+        assert linha[x:x+len(faixa)] == faixa
+        historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
+    historico["mundo"] = json.loads(json.dumps(compilar(historico)))
+    assert sha(historico) == "5b96697fdc1064899f7f8979a7429adc592122f34fe633deaba72b6d29b8d254", "layout original da #26"
+    copia = json.loads(json.dumps(historico))
+    ampliar(copia)
+    assert json.loads(json.dumps(copia)) == atual
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
     historico['objects'] = historico['objects'][:943]
@@ -127,7 +139,7 @@ def conferir(d):
     # Reusar o mundo novo para conferir colisão, rotas e alcance da MM56.
     d = atual
     m = d['mundo']
-    assert len(m['destinos']) == 32
+    assert len(m['destinos']) == 33 and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0

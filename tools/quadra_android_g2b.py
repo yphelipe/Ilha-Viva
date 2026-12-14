@@ -1,5 +1,6 @@
 """Reabre uma partida percorrida em desktop no mesmo APK das provas de boot."""
 import json
+import re
 import os
 from pathlib import Path
 import sys
@@ -22,13 +23,39 @@ def esperar(marco):
     raise RuntimeError("Sem confirmação do Godot para " + marco)
 
 
-def ensaiar(slot, pasta):
+def atravessar(pasta):
+    # Mesmo enquadramento de 1170×540 do ensaio da roça. A câmera
+    # encosta no limite leste e acompanha o pé somente na vertical.
+    foto(pasta, "cabo_inicio")
+    for nome, toque, y in [("ida", 130, 814), ("volta", 386, 878)]:
+        adb("logcat", "-c")
+        adb("shell", "input", "tap", 962, toque)
+        esperar("ILHA_VIVA_PARADA")
+        esperar("ILHA_VIVA_MARCHA")
+        log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
+        paradas = re.findall(r"ILHA_VIVA_PARADA t=\d+ y=([0-9.]+) alvo=121,", log)
+        condicao(paradas and abs(float(paradas[-1])-y)<0.06, f"Parada fora do istmo {paradas}")
+        marcha = re.findall(r"ILHA_VIVA_MARCHA n=(\d+) p50_ms=([\d.]+) p95_ms=([\d.]+) draws=(\d+)",log)
+        condicao(marcha, "Sem amostras de marcha")
+        n,p50,p95,draws = marcha[-1]
+        memoria = adb("shell", "dumpsys", "meminfo", PKG).decode(errors="replace")
+        (pasta / f"cabo_{nome}.txt").write_text(log+"\n"+memoria)
+        pss = re.search(r"TOTAL PSS:\s+(\d+)",memoria)
+        foto(pasta, "cabo_"+nome)
+        print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
+
+
+def ensaiar(slot, pasta, cabo=False):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    condicao(dados["facing"] == "cima" and dados["entregas"].get("ampliacao", 0) == 0
+    if cabo:
+        condicao(dados["pos"] == [1944,878] and dados["dia"]==1 and dados["ferramenta"]==3
+                 and dados["ouro"]==250 and dados["inv"]["semente_nabo"]==12, "Partida fora do istmo")
+    else:
+        condicao(dados["facing"] == "cima" and dados["entregas"].get("ampliacao", 0) == 0
              and dados["inv"]["semente_nabo"] == 17 and dados["ouro"] == 160, "Partida incorreta")
     act = adb("shell", "cmd", "package", "resolve-activity", "--brief", "-a", "android.intent.action.MAIN",
               "-c", "android.intent.category.LAUNCHER", PKG).decode().strip().splitlines()[-1]
@@ -56,9 +83,12 @@ def ensaiar(slot, pasta):
         esperar("ILHA_VIVA_BOOT_READY|titulo")
         esperar("ILHA_VIVA_BOOT_FRAME")
         time.sleep(5)
-        titulo = foto(pasta, "g2b_titulo")
+        titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if cabo:
+            atravessar(pasta)
+            return
         praca = foto(pasta, "g2b_praca")
         condicao(diferenca(titulo, praca) > 10, "Continuar não abriu a praça")
         adb("shell", "input", "tap", 1090, 460)
@@ -80,4 +110,4 @@ def ensaiar(slot, pasta):
 
 
 if __name__ == "__main__":
-    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]))
+    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv)

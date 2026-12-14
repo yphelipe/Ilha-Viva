@@ -421,3 +421,7 @@ A maré muda o custo de tempo sem excluir o jogador que chega tarde. Duas partid
 ## 14/12/2026 · Retorno pela restinga
 
 No caminho à banca, três pontos reduziram a caminhada sem ação próxima. A prova de cinco dias distinguiu a primeira noite do intervalo posterior de três dias. A captura revelou uma moita decorativa sobre os pés que a colisão livre não detectava. Reservar a projeção do corpo na parada do guia. Ainda não sabemos se o resíduo sozinho motiva retornos sem instrução. [Dados](RESTINGA.md).
+
+## 14/12/2026 · Cabo das Flores
+
+Dois sentidos de polinização mudaram o ponto de retorno. As rotas de volta pelo mapa mediram distâncias diferentes. O lado norte prolongou a viagem da segunda manhã. Testar a hipótese de que escolher o lado justifica o deslocamento com jogadores, pois a automação só confirmou viabilidade. A prova de retomada revelou uma incompatibilidade entre números do JSON e a busca tipada em lista. [Registro](CABO_DAS_FLORES.md).

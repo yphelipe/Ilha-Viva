@@ -76,6 +76,8 @@ def compilar(d):
         destinos['casa_redes'] = [88,63]
     if any(o['id'] == 'pc_placa_ponta' for o in d['objects']):
         destinos.update(ponta=[102,60], mirante=[110,56], bosque_ponta=[110,65])
+    if any(o["id"] == "cabo_hibisco_120_47" for o in d["objects"]):
+        destinos["cabo"] = [120,48]
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

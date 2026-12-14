@@ -375,7 +375,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		confirmacao.position = _posicao_faixa(confirmacao)
 	# Na Vigia, a resposta entra sozinha e depois dá lugar à próxima
 	# ação. A faixa de leitura da placa tem prioridade sobre ambas.
-	var vigia:=String(ctx.get("tipo","")).begins_with("vigia_") or String(ctx.get("tipo","")) in ["trama","restinga"]
+	var vigia:=String(ctx.get("tipo","")).begins_with("vigia_") or String(ctx.get("tipo","")) in ["trama","restinga","florada"]
 	if String(ctx.get("rotulo", "")) != "" and not (vigia and (confirmacao.visible or leitura.visible)):
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
