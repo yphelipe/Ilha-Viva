@@ -204,6 +204,7 @@ jobs:
             awk '/TOTAL PSS:/ {print "::notice title=PSS em KiB::" $3; exit}' boot_out/android/memoria.txt
           fi
           if test -f boot_out/android/percurso.log; then
+            grep -m2 -E '^(AssertionError|RuntimeError|TimeoutError):' boot_out/android/percurso.log | cut -c1-130 | sed 's/^/::notice title=Falha no percurso::/' || true
             awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO|VIGIA|PAINEL|PERFIL) [a-z0-9_]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
             awk '/^ANDROID_PARADA [0-9]+ [0-9.]+ [0-9]+ [0-9]+$/ {print "::notice title=Roça::" $0}' boot_out/android/percurso.log
           fi

@@ -106,7 +106,10 @@ def toque_confirmado(tocar, evento, valor):
 def escolher_perfil(centro, toque):
     # Provar cada escolha renderizada antes de tocar no botão seguinte.
     toque_confirmado(lambda: toque(centro - 52, 195), "PERFIL", "masculino_historia_assistir")
+    # Emulação ARM traduzida. Separar os gestos mesmo se o desenho confirmar cedo.
+    time.sleep(1)
     toque_confirmado(lambda: toque(centro + 160, 62), "PERFIL", "masculino_vida_livre_assistir")
+    time.sleep(1)
     toque_confirmado(lambda: toque(centro + 118, 199), "PERFIL", "masculino_vida_livre_pular")
 
 

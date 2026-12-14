@@ -229,7 +229,7 @@ func _draw() -> void:
 			var x:=clampf(p.x-tam.x/2,0,size.x-tam.x)
 			var y:=clampf(p.y-tam.y/2,0,size.y-tam.y)
 			# Um segundo afastamento curto preserva nomes em grupos densos.
-			for pos:Vector2 in [Vector2(x,p.y+4), Vector2(x,p.y+8),
+			var opcoes: Array[Vector2] = [Vector2(x,p.y+4), Vector2(x,p.y+8),
 					Vector2(x,p.y-4-tam.y), Vector2(x,p.y-8-tam.y),
 					Vector2(p.x+6,y), Vector2(p.x-6-tam.x,y),
 					Vector2(p.x+5,p.y+4), Vector2(p.x-5-tam.x,p.y+4),
@@ -238,7 +238,16 @@ func _draw() -> void:
 					Vector2(p.x-8-tam.x,p.y-9-tam.y),Vector2(p.x+8,p.y-9-tam.y),
 					Vector2(x,p.y-20-tam.y),Vector2(p.x-4-tam.x,p.y-2),Vector2(p.x+4,p.y-2),Vector2(x,p.y-28-tam.y),
 					Vector2(p.x+8,p.y-18-tam.y), Vector2(p.x-8-tam.x,p.y-18-tam.y),
-					Vector2(p.x+12,p.y-26-tam.y), Vector2(p.x-12-tam.x,p.y-26-tam.y)]:
+					Vector2(p.x+12,p.y-26-tam.y), Vector2(p.x-12-tam.x,p.y-26-tam.y)]
+			# Entre o Juncal e a ponte sobra uma faixa menor que os saltos fixos.
+			# Procura só quando as posições usuais se esgotam e mantém os hitboxes.
+			for indice in range(opcoes.size()+1):
+				if indice==opcoes.size():
+					if escala>=6: break
+					var extra:=_faixa_livre(p,tam,janela,ocupados)
+					if extra.x<0: break
+					opcoes.append(extra)
+				var pos:Vector2=opcoes[indice]
 				var area:=Rect2(pos.round(),tam)
 				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
 					continue
@@ -412,3 +421,16 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		dedo = -2
 		arraste = false
+
+func _faixa_livre(p:Vector2,tam:Vector2,janela:Rect2,ocupados:Array[Rect2])->Vector2:
+	var melhor:=Vector2(-1,-1)
+	var distancia:=44.0
+	for dy in range(-42,43,3):
+		for dx in range(-42,43,3):
+			var area:=Rect2((p+Vector2(dx,dy)-tam/2).round(),tam)
+			var d:=area.get_center().distance_to(p)
+			if d>=distancia or not janela.encloses(area): continue
+			if ocupados.any(func(a:Rect2):return a.intersects(area)): continue
+			melhor=area.position
+			distancia=d
+	return melhor

@@ -937,7 +937,14 @@ jobs:
           grep -qx "TINTURA_PARADAS_OK 180" gesto.log
           if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
-        run: xvfb-run -a bash tools/qa_mm45.sh
+        run: |
+          if ! xvfb-run -a bash tools/qa_mm45.sh; then
+            find qa_out/mm45 -name '*.log' -printf '%T@ %p\n' | sort -rn | head -3 | cut -d' ' -f2- | while read -r log; do
+              echo "::error title=Rota::$log"
+              grep -m4 -E 'ERROR:|^ +at:|^ +\[0\]' "$log" | cut -c1-185 | sed 's/^/::notice title=Interrupção::/' || true
+            done
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: viver-na-costa-mm45, path: qa_out/mm45/ }
