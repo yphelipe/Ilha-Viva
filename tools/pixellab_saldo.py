@@ -24,7 +24,7 @@ def consultar():
     ledger = pl.load_ledger()
     pendencias = sum(e["status"] in ("reserved", "submitted") for e in ledger["entries"])
     confere = math.isclose(saldo, ledger["balance_verified"], abs_tol=0.0001, rel_tol=0)
-    livre = saldo >= max(pl.RESERVA, ledger["reserve"]) and confere and not pendencias
+    livre = saldo >= max(pl.RESERVA, ledger["reserve"]) and confere and not pendencias and not ledger.get("bloqueio_financeiro")
     situacao = "confere" if confere else "diverge"
     return (0 if livre else 6), (
         f"Saldo PixelLab {saldo:g} | ledger {situacao} | pendências locais {pendencias}"

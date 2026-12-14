@@ -109,6 +109,9 @@ def main():
     plano=json.loads(PLAN.read_text())
     if args.test:
         teste(plano); return
+    if pl.saldo_integral(pl.load_ledger()):
+        print("Plano MM17 histórico. Vigora o saldo disponível. Nada gravado.")
+        return
     if not args.aplicar:
         l=pl.load_ledger()
         _,exposicao,margem=preparar(l,plano,float(l["balance_verified"]))

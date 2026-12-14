@@ -798,6 +798,30 @@
     "moega principal de quatro células, centro 173,110",
     "One enormous broad rectangular wooden hopper. Wide horizontal rim and dark open top over a huge trapezoidal bin narrowing to a grain spout. Oak slats and chunky iron corner bands. Symmetric vertical feet on one baseline. Compact stone foot with iron axle wheel at the left.",
     619107
+   ],
+   [
+    "caixilho",
+    42,
+    36,
+    "aberturas em três alas",
+    "One single rectangular window sash, four panes of pale aqua glass with ivory reflections, broad dark blue painted wooden outer frame, one crossbar of oak, two hinges. No roof or house, frame only.",
+    619108
+   ],
+   [
+    "polia",
+    46,
+    46,
+    "mecanismo de correia na parede central",
+    "Single circular mill pulley mounted flush on wall, straight face with bronze rim, central peg, four oak spokes and a narrow leather belt dropping down from both sides. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831308
+   ],
+   [
+    "rodizio",
+    52,
+    38,
+    "apoio e canaleta da máquina de moagem",
+    "Front view of short wooden grain chute lodged in a broad block masonry base of hewn granite stones. Wooden spout centered between two square supports; a few pale flour crumbs below. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831309
    ]
   ],
   "forca": {
@@ -805,7 +829,10 @@
    "piso": 94,
    "parede": 50,
    "eixo": 36,
-   "funil": 78
+   "funil": 78,
+   "caixilho": 81,
+   "polia": 53,
+   "rodizio": 66
   },
   "guias": {
    "moega": [
@@ -1053,6 +1080,120 @@
       40
      ]
     ]
+   ],
+   "caixilho": [
+    [
+     "#523831",
+     [
+      1,
+      1,
+      40,
+      34
+     ]
+    ],
+    [
+     "#bbdfdf",
+     [
+      5,
+      4,
+      36,
+      30
+     ]
+    ],
+    [
+     "#68483b",
+     [
+      19,
+      3,
+      22,
+      31
+     ]
+    ],
+    [
+     "#68483b",
+     [
+      3,
+      16,
+      39,
+      18
+     ]
+    ],
+    [
+     "#b37441",
+     [
+      0,
+      30,
+      41,
+      34
+     ]
+    ]
+   ],
+   "polia": [
+    [
+     "#66402a",
+     [
+      5,
+      7,
+      40,
+      37
+     ]
+    ],
+    [
+     "#c18a44",
+     [
+      7,
+      17,
+      38,
+      22
+     ]
+    ],
+    [
+     "#ad6f31",
+     [
+      19,
+      6,
+      25,
+      36
+     ]
+    ],
+    [
+     "#363141",
+     [
+      18,
+      16,
+      26,
+      23
+     ]
+    ]
+   ],
+   "rodizio": [
+    [
+     "#64545a",
+     [
+      3,
+      12,
+      48,
+      33
+     ]
+    ],
+    [
+     "#342638",
+     [
+      15,
+      8,
+      36,
+      29
+     ]
+    ],
+    [
+     "#a5693a",
+     [
+      19,
+      15,
+      32,
+      28
+     ]
+    ]
    ]
   }
  },
@@ -1099,12 +1240,36 @@
     619303
    ],
    [
-    "semente",
-    46,
+    "colcha",
+    34,
+    54,
+    "Lúcia, leito da família",
+    "Single narrow pine bed seen from the foot, simple white pillow and a raspberry and ivory patchwork quilt with a folded teal runner. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820604
+   ],
+   [
+    "especiarias",
+    24,
+    44,
+    "Lúcia, sacaria de loja",
+    "Open tall burlap sack full of bright yellow turmeric with rolled rim, woven raw flax tied with a blue stripe. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820605
+   ],
+   [
+    "conservas",
+    36,
+    36,
+    "Lúcia, canto da galeria",
+    "Low wooden crate containing two large stoneware preserve jars, one wider than the other, blue glaze, linen lids tied with twine. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820606
+   ],
+   [
+    "cafe",
     40,
-    "galeria de sementes",
-    "A compact shop display with four shallow trays of green seedlings, striped seed packets and a terracotta pot. Warm cane framework, two short feet, bright yellow accent.",
-    619304
+    34,
+    "vaso da galeria de Lúcia",
+    "One small glossy coffee plant with two red berries and deep green lanceolate leaves in a carved terracotta planter. Single low decorative potted plant. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831407
    ]
   ],
   "guias": {
@@ -1286,6 +1451,113 @@
       36
      ]
     ]
+   ],
+   "colcha": [
+    [
+     "#764332",
+     [
+      3,
+      2,
+      30,
+      51
+     ]
+    ],
+    [
+     "#efcc9a",
+     [
+      6,
+      6,
+      27,
+      16
+     ]
+    ],
+    [
+     "#b6514d",
+     [
+      5,
+      19,
+      28,
+      44
+     ]
+    ],
+    [
+     "#407674",
+     [
+      6,
+      35,
+      27,
+      38
+     ]
+    ]
+   ],
+   "especiarias": [
+    [
+     "#ae6944",
+     [
+      4,
+      6,
+      19,
+      29
+     ]
+    ],
+    [
+     "#e9a146",
+     [
+      5,
+      4,
+      18,
+      9
+     ]
+    ]
+   ],
+   "conservas": [
+    [
+     "#356274",
+     [
+      3,
+      7,
+      17,
+      26
+     ]
+    ],
+    [
+     "#588081",
+     [
+      19,
+      3,
+      32,
+      26
+     ]
+    ],
+    [
+     "#9d5531",
+     [
+      2,
+      20,
+      33,
+      33
+     ]
+    ]
+   ],
+   "cafe": [
+    [
+     "#8a482b",
+     [
+      9,
+      19,
+      30,
+      31
+     ]
+    ],
+    [
+     "#3d6b49",
+     [
+      5,
+      7,
+      34,
+      20
+     ]
+    ]
    ]
   },
   "forca": {
@@ -1293,7 +1565,15 @@
    "parede": 73,
    "peso": 45,
    "estoque": 45,
-   "semente": 45
+   "colcha": 49,
+   "especiarias": 49,
+   "conservas": 49,
+   "cafe": 43
+  },
+  "lotes": {
+   "colcha": "H1",
+   "especiarias": "H1",
+   "conservas": "H1"
   }
  },
  {
@@ -1352,6 +1632,14 @@
     "malha na baia",
     "A draped emerald hand knotted seine with large open diamond holes and knotted scalloped ends. Tied to two posts, heavy navy hem weighted by small pebbles.",
     619405
+   ],
+   [
+    "conves",
+    96,
+    64,
+    "galpão de redes, réguas estreitas",
+    "Direct overhead texture of narrow warm pale palm planks in even horizontal courses. Tiny dark paired wooden peg heads, subtle streaks of salt and soft brown grain. Flat lighting, irregular board lengths.",
+    620014
    ]
   ],
   "guias": {
@@ -1512,15 +1800,2184 @@
       27
      ]
     ]
+   ],
+   "janela": [
+    [
+     "#704936",
+     [
+      3,
+      2,
+      36,
+      32
+     ]
+    ],
+    [
+     "#87c7d0",
+     [
+      8,
+      5,
+      30,
+      27
+     ]
+    ],
+    [
+     "#b0893c",
+     [
+      1,
+      30,
+      38,
+      34
+     ]
+    ]
+   ],
+   "conves": [
+    [
+     "#bb8354",
+     [
+      0,
+      0,
+      95,
+      63
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      7,
+      95,
+      7
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      15,
+      95,
+      15
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      23,
+      95,
+      23
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      31,
+      95,
+      31
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      39,
+      95,
+      39
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      47,
+      95,
+      47
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      55,
+      95,
+      55
+     ]
+    ],
+    [
+     "#865335",
+     [
+      0,
+      63,
+      95,
+      63
+     ]
+    ]
    ]
   },
   "forca": {
    "piso": 102,
    "parede": 57,
-   "janela": 45,
+   "janela": 59,
    "remendo": 45,
    "cortica": 45,
-   "malha": 45
+   "malha": 45,
+   "conves": 93
+  }
+ },
+ {
+  "id": "teo",
+  "lote": "H4",
+  "refs": [
+   2,
+   11,
+   23,
+   44
+  ],
+  "pecas": [
+   [
+    "piso",
+    112,
+    64,
+    "alas e soleiras",
+    "Sun bleached honey palm wood boards, long slim strips with dark dovetail plugs and soft ivory edge highlights, worn matte surface, quiet warm grain. Looking straight down.",
+    619500
+   ],
+   [
+    "parede",
+    112,
+    48,
+    "fecho superior e rodapé",
+    "Seaside cabin wall in chalk washed sea glass blue, dark navy tongue and groove lower boards with brass hooks. Chunky carved top and base rails in teak. No openings.",
+    619501
+   ],
+   [
+    "janela",
+    40,
+    36,
+    "iluminação da ala",
+    "One marine cabin window, salt blue shutters flung open, warm four pane sash, simple brass latch. Light glints on the pale turquoise glass.",
+    619502
+   ],
+   [
+    "cartas",
+    64,
+    38,
+    "Teo, mesa de cartas náuticas x80,y108",
+    "Short chart table of carved tropical teak on two heavy feet. A cream parchment coastal chart lies open across the tabletop, blue coastline, divider and a little brass compass. One rolled scroll in a side cubby, no letters.",
+    619503
+   ],
+   [
+    "leito",
+    36,
+    56,
+    "alcova de Teo, 234,110",
+    "One narrow wooden daybed seen from foot end. Small ivory pillow at the top under a dark teak headboard. Thick marine blue quilt with cream ticking stripes hanging over the front. Two short honey-colored bedposts.",
+    619504
+   ],
+   [
+    "anzol",
+    62,
+    34,
+    "ala costeira de Teo",
+    "A ship cabin wall rail with three neat loops of pale coir line, dangling carved blue cork floats, one tiny brass bell and a folded rust red oilskin. Straight horizontal top.",
+    619505
+   ],
+   [
+    "fogo",
+    48,
+    44,
+    "Teo, fogão da sala",
+    "A squat cast iron fisherman's stove on stone feet, ash door, short chimney and a small copper kettle with a loop handle, cool charcoal with brass latches. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820806
+   ],
+   [
+    "cofo",
+    34,
+    34,
+    "Teo, ala de redes",
+    "A short woven reed creel with a blue fishing net spilling out, two small coral floats and a loop of rope, oval rim. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820807
+   ],
+   [
+    "chapa",
+    52,
+    46,
+    "chapa frontal na sala de cartas",
+    "Wide iron cookstove front. Horizontal blackened iron hotplate, tiny copper kettle and chimney, blue enameled square firebox door with brass handle. Two stone feet. No side faces. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831608
+   ],
+   [
+    "cabide",
+    60,
+    36,
+    "apetrechos para o nicho inferior",
+    "Fisherman wall pegs with a hanging coil of ochre rope on left, short blue net with small coral floats and a steel hook beneath. Broad wooden beam perfectly level. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831609
+   ],
+   [
+    "lampiao",
+    32,
+    38,
+    "luz de leitura da alcova",
+    "A small storm oil lamp with brass loop and amber flame on a tiny blue bedside cabinet with one drawer. Front and centered. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831610
+   ],
+   [
+    "agua",
+    32,
+    38,
+    "talha de água junto às redes",
+    "Tall narrow terracotta water jug with thick indigo salt glaze and a short woven rope handle, small cream stopper. Rounded belly with bright reflection. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831611
+   ]
+  ],
+  "guias": {
+   "piso": [
+    [
+     "#c49b74",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      7,
+      111,
+      7
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      15,
+      111,
+      15
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      23,
+      111,
+      23
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      31,
+      111,
+      31
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      39,
+      111,
+      39
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      47,
+      111,
+      47
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      55,
+      111,
+      55
+     ]
+    ],
+    [
+     "#aa7751",
+     [
+      0,
+      63,
+      111,
+      63
+     ]
+    ]
+   ],
+   "parede": [
+    [
+     "#95c8cc",
+     [
+      0,
+      0,
+      111,
+      47
+     ]
+    ],
+    [
+     "#633521",
+     [
+      0,
+      0,
+      111,
+      5
+     ]
+    ],
+    [
+     "#32607c",
+     [
+      0,
+      35,
+      111,
+      47
+     ]
+    ],
+    [
+     "#633521",
+     [
+      0,
+      44,
+      111,
+      47
+     ]
+    ]
+   ],
+   "cartas": [
+    [
+     "#713425",
+     [
+      4,
+      14,
+      11,
+      36
+     ]
+    ],
+    [
+     "#713425",
+     [
+      52,
+      14,
+      59,
+      36
+     ]
+    ],
+    [
+     "#ab613d",
+     [
+      1,
+      7,
+      62,
+      21
+     ]
+    ],
+    [
+     "#ffde96",
+     [
+      12,
+      3,
+      46,
+      15
+     ]
+    ]
+   ],
+   "leito": [
+    [
+     "#6a432c",
+     [
+      3,
+      2,
+      32,
+      53
+     ]
+    ],
+    [
+     "#e3c180",
+     [
+      6,
+      6,
+      29,
+      17
+     ]
+    ],
+    [
+     "#32647e",
+     [
+      4,
+      17,
+      31,
+      47
+     ]
+    ]
+   ],
+   "anzol": [
+    [
+     "#723d24",
+     [
+      1,
+      3,
+      60,
+      8
+     ]
+    ],
+    [
+     "#927345",
+     [
+      10,
+      8,
+      20,
+      25
+     ]
+    ],
+    [
+     "#9b4923",
+     [
+      39,
+      8,
+      56,
+      30
+     ]
+    ]
+   ],
+   "janela": [
+    [
+     "#53362d",
+     [
+      2,
+      1,
+      37,
+      34
+     ]
+    ],
+    [
+     "#9cd2d7",
+     [
+      6,
+      4,
+      33,
+      29
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      18,
+      3,
+      20,
+      31
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      4,
+      15,
+      35,
+      17
+     ]
+    ],
+    [
+     "#b68146",
+     [
+      1,
+      30,
+      38,
+      34
+     ]
+    ]
+   ],
+   "fogo": [
+    [
+     "#48424c",
+     [
+      5,
+      13,
+      43,
+      39
+     ]
+    ],
+    [
+     "#393845",
+     [
+      8,
+      2,
+      15,
+      17
+     ]
+    ],
+    [
+     "#ae6031",
+     [
+      26,
+      6,
+      39,
+      14
+     ]
+    ]
+   ],
+   "cofo": [
+    [
+     "#aa6939",
+     [
+      4,
+      11,
+      29,
+      30
+     ]
+    ],
+    [
+     "#456173",
+     [
+      7,
+      4,
+      25,
+      16
+     ]
+    ]
+   ],
+   "chapa": [
+    [
+     "#463744",
+     [
+      4,
+      17,
+      47,
+      41
+     ]
+    ],
+    [
+     "#24313b",
+     [
+      2,
+      13,
+      49,
+      18
+     ]
+    ],
+    [
+     "#313c42",
+     [
+      8,
+      2,
+      16,
+      14
+     ]
+    ],
+    [
+     "#30677a",
+     [
+      11,
+      21,
+      38,
+      36
+     ]
+    ],
+    [
+     "#a85831",
+     [
+      30,
+      4,
+      41,
+      13
+     ]
+    ]
+   ],
+   "cabide": [
+    [
+     "#834734",
+     [
+      3,
+      5,
+      56,
+      10
+     ]
+    ],
+    [
+     "#cd9653",
+     [
+      8,
+      9,
+      23,
+      29
+     ]
+    ],
+    [
+     "#3c6b83",
+     [
+      28,
+      9,
+      44,
+      25
+     ]
+    ],
+    [
+     "#d86637",
+     [
+      46,
+      9,
+      51,
+      22
+     ]
+    ]
+   ],
+   "lampiao": [
+    [
+     "#486272",
+     [
+      3,
+      18,
+      28,
+      34
+     ]
+    ],
+    [
+     "#946448",
+     [
+      2,
+      17,
+      29,
+      21
+     ]
+    ],
+    [
+     "#eaab52",
+     [
+      11,
+      5,
+      20,
+      17
+     ]
+    ]
+   ],
+   "agua": [
+    [
+     "#8f4b32",
+     [
+      8,
+      12,
+      23,
+      33
+     ]
+    ],
+    [
+     "#346781",
+     [
+      10,
+      7,
+      21,
+      18
+     ]
+    ]
+   ]
+  },
+  "forca": {
+   "piso": 102,
+   "parede": 57,
+   "janela": 53,
+   "cartas": 45,
+   "leito": 45,
+   "anzol": 45,
+   "fogo": 49,
+   "cofo": 49,
+   "chapa": 76,
+   "cabide": 59,
+   "lampiao": 54,
+   "agua": 45
+  },
+  "lotes": {
+   "fogo": "H1",
+   "cofo": "H1"
+  }
+ },
+ {
+  "id": "oficina",
+  "lote": "H4",
+  "refs": [
+   2,
+   26,
+   29,
+   35
+  ],
+  "pecas": [
+   [
+    "piso",
+    112,
+    64,
+    "alas e soleiras",
+    "Top view of a continuous floor of small irregular warm grey basalt flagstones. Faint ochre edges, low contrast thin stone joints, dull flat interior light.",
+    619600
+   ],
+   [
+    "parede",
+    112,
+    48,
+    "fecho superior e rodapé",
+    "Carpenter interior back wall, apricot plaster with dark carved wood framing. Thick lower strip of river stones, ochre shelf rail and small metal brackets. No windows or openings.",
+    619601
+   ],
+   [
+    "janela",
+    40,
+    36,
+    "iluminação da ala",
+    "Rectangular carpentry workshop window, green painted casement, four upper clear glass panes and deep wooden ledge with brass latch.",
+    619602
+   ],
+   [
+    "encaixes",
+    100,
+    42,
+    "bancada de encaixes em 128,112",
+    "Massive golden hardwood joinery workbench, finely cut dovetails in the broad front rail. One green iron vise on the left. Short tenoned boards, wooden mallet and red square on the top. Two thick straight feet, stretcher under bench.",
+    619603
+   ],
+   [
+    "torno",
+    48,
+    38,
+    "torno de Bento",
+    "Small traditional wood lathe. Pale spindle between olive green headstocks, brass crank and rounded flywheel at the right end. Heavy horizontal base with two dark feet.",
+    619604
+   ],
+   [
+    "cama",
+    60,
+    48,
+    "anexo residencial de Bento, cama",
+    "A broad handmade double bed with a carved chestnut headboard, two offset pillows in cotton pillowcases, folded brick red woven coverlet with a thin yellow checked stripe. Broad squared low footboard on short feet.",
+    619605
+   ],
+   [
+    "copa",
+    58,
+    42,
+    "anexo residencial, armário da copa",
+    "Low two-door pine kitchen dresser, turned handles. A squat teal enamel kettle, two clay bowls and a folded cloth on top. Muted blue cabinet front with darker raised wood molding around it.",
+    619606
+   ],
+   [
+    "escrivaninha",
+    52,
+    40,
+    "Bento, posto de orçamento",
+    "A carpenter's small writing desk, dark polished hardwood, two drawers, on top an open ivory ledger with a pencil, rolled plans, a brass inkwell. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820907
+   ],
+   [
+    "ferragens",
+    36,
+    34,
+    "Bento, caixa de peças",
+    "Low open joiner's toolbox with a high arch handle, tiny metal clamps and hand planes, faded red lacquer, brass trim. Orthographic village RPG furniture, level front, vertical posts, narrow visible top, warm upper left daylight, restrained dark brown outline, single isolated sprite",
+    820908
+   ],
+   [
+    "painel",
+    78,
+    40,
+    "painel de ferramentas preso à parede do vão",
+    "Carpenters tool board. Long dark chestnut wooden wall rack with several hanging short bright steel hand tools, metal hand saw, little brass square, pale handles, small blue clamps. Dense workshop details. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831709
+   ],
+   [
+    "bascula",
+    44,
+    40,
+    "janela interna acima da bancada",
+    "A single rectangular carpentry shop window seen from inside. Six frosted pale blue glass panes split by dark wooden mullions. Brass latch and thick horizontal wood sill with sawdust. No awning, walls or facade. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831710
+   ],
+   [
+    "orcamentos",
+    54,
+    38,
+    "secretária na cabeceira leste da oficina",
+    "Wide frontal plan chest, narrow top of polished golden wood, two wide visible drawers with blue enamel knobs, white scroll on top with brass dividers. Feet on the same horizontal line. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831711
+   ],
+   [
+    "aparas",
+    32,
+    44,
+    "feixe de madeira na lateral esquerda",
+    "Bound upright bundle of five rough planks of different lengths, several wood cut ends showing, two dark blue horizontal ropes, broad grounded foot. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831712
+   ],
+   [
+    "oleo",
+    34,
+    34,
+    "balde de acabamento no chão",
+    "Short round blue metal pail containing two wide gold and red wood staining brushes, curved handle rests against bright enamel, small dark oval base. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831713
+   ],
+   [
+    "mesa_casa",
+    48,
+    38,
+    "mesa privativa do anexo",
+    "Warm home kitchen table, red cotton runner hanging at left, ceramic jug and little bread plate at right. Flat horizontal edge and two short parallel legs. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831714
+   ]
+  ],
+  "guias": {
+   "piso": [
+    [
+     "#907b76",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#705f5a",
+     [
+      0,
+      15,
+      111,
+      15
+     ]
+    ],
+    [
+     "#705f5a",
+     [
+      0,
+      31,
+      111,
+      31
+     ]
+    ],
+    [
+     "#705f5a",
+     [
+      0,
+      47,
+      111,
+      47
+     ]
+    ],
+    [
+     "#705f5a",
+     [
+      0,
+      63,
+      111,
+      63
+     ]
+    ]
+   ],
+   "parede": [
+    [
+     "#d6a068",
+     [
+      0,
+      0,
+      111,
+      47
+     ]
+    ],
+    [
+     "#5e332a",
+     [
+      0,
+      0,
+      111,
+      5
+     ]
+    ],
+    [
+     "#754631",
+     [
+      0,
+      35,
+      111,
+      47
+     ]
+    ],
+    [
+     "#5e332a",
+     [
+      0,
+      44,
+      111,
+      47
+     ]
+    ]
+   ],
+   "encaixes": [
+    [
+     "#634223",
+     [
+      5,
+      12,
+      16,
+      40
+     ]
+    ],
+    [
+     "#634223",
+     [
+      83,
+      12,
+      94,
+      40
+     ]
+    ],
+    [
+     "#b56c35",
+     [
+      2,
+      7,
+      97,
+      22
+     ]
+    ],
+    [
+     "#714331",
+     [
+      10,
+      30,
+      91,
+      34
+     ]
+    ],
+    [
+     "#317163",
+     [
+      8,
+      5,
+      23,
+      24
+     ]
+    ]
+   ],
+   "torno": [
+    [
+     "#663124",
+     [
+      2,
+      19,
+      45,
+      34
+     ]
+    ],
+    [
+     "#516051",
+     [
+      6,
+      8,
+      14,
+      27
+     ]
+    ],
+    [
+     "#516051",
+     [
+      31,
+      7,
+      41,
+      27
+     ]
+    ],
+    [
+     "#be8544",
+     [
+      11,
+      12,
+      32,
+      15
+     ]
+    ]
+   ],
+   "cama": [
+    [
+     "#764738",
+     [
+      2,
+      2,
+      57,
+      45
+     ]
+    ],
+    [
+     "#f2cd8c",
+     [
+      5,
+      7,
+      54,
+      17
+     ]
+    ],
+    [
+     "#9b382b",
+     [
+      5,
+      18,
+      54,
+      39
+     ]
+    ]
+   ],
+   "copa": [
+    [
+     "#62432e",
+     [
+      3,
+      14,
+      54,
+      40
+     ]
+    ],
+    [
+     "#486974",
+     [
+      6,
+      22,
+      51,
+      37
+     ]
+    ],
+    [
+     "#b17d4b",
+     [
+      1,
+      12,
+      56,
+      18
+     ]
+    ]
+   ],
+   "janela": [
+    [
+     "#53362d",
+     [
+      2,
+      1,
+      37,
+      34
+     ]
+    ],
+    [
+     "#9cd2d7",
+     [
+      6,
+      4,
+      33,
+      29
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      18,
+      3,
+      20,
+      31
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      4,
+      15,
+      35,
+      17
+     ]
+    ],
+    [
+     "#b68146",
+     [
+      1,
+      30,
+      38,
+      34
+     ]
+    ]
+   ],
+   "escrivaninha": [
+    [
+     "#7f4432",
+     [
+      3,
+      12,
+      48,
+      35
+     ]
+    ],
+    [
+     "#e8c295",
+     [
+      17,
+      7,
+      37,
+      17
+     ]
+    ],
+    [
+     "#4b3032",
+     [
+      6,
+      23,
+      45,
+      26
+     ]
+    ]
+   ],
+   "ferragens": [
+    [
+     "#8a482e",
+     [
+      3,
+      14,
+      32,
+      30
+     ]
+    ],
+    [
+     "#bc713e",
+     [
+      4,
+      4,
+      31,
+      8
+     ]
+    ],
+    [
+     "#794435",
+     [
+      4,
+      5,
+      7,
+      18
+     ]
+    ],
+    [
+     "#794435",
+     [
+      28,
+      5,
+      31,
+      18
+     ]
+    ]
+   ],
+   "painel": [
+    [
+     "#663835",
+     [
+      3,
+      6,
+      74,
+      30
+     ]
+    ],
+    [
+     "#975434",
+     [
+      2,
+      8,
+      75,
+      12
+     ]
+    ],
+    [
+     "#b18b64",
+     [
+      7,
+      12,
+      12,
+      33
+     ]
+    ],
+    [
+     "#a9ab9a",
+     [
+      18,
+      12,
+      23,
+      31
+     ]
+    ],
+    [
+     "#5f8996",
+     [
+      32,
+      9,
+      38,
+      29
+     ]
+    ],
+    [
+     "#d19b69",
+     [
+      48,
+      11,
+      54,
+      36
+     ]
+    ],
+    [
+     "#a7aca9",
+     [
+      62,
+      13,
+      66,
+      32
+     ]
+    ]
+   ],
+   "bascula": [
+    [
+     "#533138",
+     [
+      3,
+      4,
+      40,
+      34
+     ]
+    ],
+    [
+     "#a6d6d9",
+     [
+      6,
+      7,
+      37,
+      30
+     ]
+    ],
+    [
+     "#593e32",
+     [
+      15,
+      7,
+      17,
+      30
+     ]
+    ],
+    [
+     "#593e32",
+     [
+      26,
+      7,
+      28,
+      30
+     ]
+    ],
+    [
+     "#6c3f31",
+     [
+      6,
+      17,
+      37,
+      19
+     ]
+    ],
+    [
+     "#ab663f",
+     [
+      1,
+      32,
+      42,
+      35
+     ]
+    ]
+   ],
+   "orcamentos": [
+    [
+     "#61382c",
+     [
+      4,
+      9,
+      49,
+      34
+     ]
+    ],
+    [
+     "#bd8050",
+     [
+      3,
+      6,
+      50,
+      13
+     ]
+    ],
+    [
+     "#854338",
+     [
+      6,
+      16,
+      47,
+      21
+     ]
+    ],
+    [
+     "#92523b",
+     [
+      6,
+      24,
+      47,
+      29
+     ]
+    ],
+    [
+     "#f8dbac",
+     [
+      9,
+      4,
+      34,
+      10
+     ]
+    ]
+   ],
+   "aparas": [
+    [
+     "#ac6136",
+     [
+      8,
+      8,
+      13,
+      39
+     ]
+    ],
+    [
+     "#d49450",
+     [
+      15,
+      3,
+      20,
+      39
+     ]
+    ],
+    [
+     "#9e5934",
+     [
+      22,
+      12,
+      25,
+      39
+     ]
+    ],
+    [
+     "#534340",
+     [
+      6,
+      24,
+      26,
+      27
+     ]
+    ]
+   ],
+   "oleo": [
+    [
+     "#34576a",
+     [
+      6,
+      13,
+      27,
+      29
+     ]
+    ],
+    [
+     "#a1c1bb",
+     [
+      4,
+      10,
+      29,
+      13
+     ]
+    ],
+    [
+     "#cc924b",
+     [
+      12,
+      2,
+      16,
+      18
+     ]
+    ]
+   ],
+   "mesa_casa": [
+    [
+     "#7b4528",
+     [
+      4,
+      15,
+      9,
+      34
+     ]
+    ],
+    [
+     "#7b4528",
+     [
+      38,
+      15,
+      43,
+      34
+     ]
+    ],
+    [
+     "#ae6c41",
+     [
+      2,
+      10,
+      45,
+      21
+     ]
+    ],
+    [
+     "#b04736",
+     [
+      9,
+      10,
+      17,
+      24
+     ]
+    ],
+    [
+     "#e4cd92",
+     [
+      31,
+      4,
+      38,
+      14
+     ]
+    ]
+   ]
+  },
+  "forca": {
+   "piso": 102,
+   "parede": 57,
+   "janela": 53,
+   "encaixes": 45,
+   "torno": 45,
+   "cama": 45,
+   "copa": 45,
+   "escrivaninha": 49,
+   "ferragens": 49,
+   "painel": 52,
+   "bascula": 79,
+   "orcamentos": 76,
+   "aparas": 60,
+   "oleo": 52,
+   "mesa_casa": 58
+  },
+  "lotes": {
+   "escrivaninha": "H1",
+   "ferragens": "H1"
+  }
+ },
+ {
+  "id": "trancado",
+  "lote": "H4",
+  "refs": [
+   11,
+   26,
+   32
+  ],
+  "pecas": [
+   [
+    "piso",
+    112,
+    64,
+    "alas e soleiras",
+    "Top view of tightly woven pale tan raffia mat flooring. Subtle horizontal chevron fibers in short runs, slight value changes, fine seams, muted straw colours.",
+    619700
+   ],
+   [
+    "parede",
+    112,
+    48,
+    "fecho superior e rodapé",
+    "Warm pale ochre clay back wall of a raffia school. Narrow terracotta lower panels, dark tropical timber crown with braided fiber trim. No openings.",
+    619701
+   ],
+   [
+    "janela",
+    40,
+    36,
+    "iluminação da ala",
+    "A bright square four pane window with short tied open madder red linen curtains. Bamboo curtain pole and woven sill.",
+    619702
+   ],
+   [
+    "tear",
+    82,
+    54,
+    "Bako, aula de trançado",
+    "A raffia weaving frame upright on a low timber bench. Parallel vertical strands of golden raffia, partial coral and green mat on lower cross piece, thin blue weaving shuttle. Two upright legs facing forward.",
+    619703
+   ],
+   [
+    "cestos",
+    50,
+    36,
+    "amostras em aula",
+    "Two nesting hand woven sisal baskets. One round chestnut rim with cream weave and a large flat oval basket with dark chevron bands. Twisted handles, amber straw texture, flat base.",
+    619704
+   ],
+   [
+    "trama",
+    48,
+    40,
+    "Bako, nicho de acabamento",
+    "Compact finishing table with a rolled red raffia runner tied by a turquoise cord on a pale wood worktop, brass shears and a needle case on the right. Little inset drawers below.",
+    619705
+   ],
+   [
+    "acabamento",
+    52,
+    36,
+    "mesa do nicho de acabamento",
+    "Front view weaving bench. Perfectly level pale wood top with a long flat crimson raffia braid and two ochre fiber spools resting on the plank, dark rattan legs aligned vertically. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831806
+   ],
+   [
+    "faixa",
+    40,
+    28,
+    "primeira faixa trançada pronta sobre o tear",
+    "Single flat horizontal woven raffia sash. Fine red central chevron motif and gold border on teal blue band, short pale yarn fringe at both ends. Flat strip. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831807
+   ]
+  ],
+  "guias": {
+   "piso": [
+    [
+     "#d5a861",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#b0824e",
+     [
+      0,
+      11,
+      111,
+      11
+     ]
+    ],
+    [
+     "#b0824e",
+     [
+      0,
+      23,
+      111,
+      23
+     ]
+    ],
+    [
+     "#b0824e",
+     [
+      0,
+      35,
+      111,
+      35
+     ]
+    ],
+    [
+     "#b0824e",
+     [
+      0,
+      47,
+      111,
+      47
+     ]
+    ],
+    [
+     "#b0824e",
+     [
+      0,
+      59,
+      111,
+      59
+     ]
+    ]
+   ],
+   "parede": [
+    [
+     "#ebb972",
+     [
+      0,
+      0,
+      111,
+      47
+     ]
+    ],
+    [
+     "#593934",
+     [
+      0,
+      0,
+      111,
+      5
+     ]
+    ],
+    [
+     "#7d4239",
+     [
+      0,
+      35,
+      111,
+      47
+     ]
+    ],
+    [
+     "#593934",
+     [
+      0,
+      44,
+      111,
+      47
+     ]
+    ]
+   ],
+   "tear": [
+    [
+     "#684331",
+     [
+      5,
+      2,
+      10,
+      51
+     ]
+    ],
+    [
+     "#684331",
+     [
+      71,
+      2,
+      76,
+      51
+     ]
+    ],
+    [
+     "#b27434",
+     [
+      3,
+      4,
+      78,
+      8
+     ]
+    ],
+    [
+     "#dfae59",
+     [
+      12,
+      9,
+      69,
+      35
+     ]
+    ],
+    [
+     "#783a29",
+     [
+      2,
+      35,
+      79,
+      42
+     ]
+    ]
+   ],
+   "trama": [
+    [
+     "#6d4134",
+     [
+      5,
+      17,
+      42,
+      37
+     ]
+    ],
+    [
+     "#bc8547",
+     [
+      1,
+      12,
+      46,
+      22
+     ]
+    ],
+    [
+     "#a34726",
+     [
+      7,
+      5,
+      35,
+      13
+     ]
+    ]
+   ],
+   "janela": [
+    [
+     "#53362d",
+     [
+      2,
+      1,
+      37,
+      34
+     ]
+    ],
+    [
+     "#9cd2d7",
+     [
+      6,
+      4,
+      33,
+      29
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      18,
+      3,
+      20,
+      31
+     ]
+    ],
+    [
+     "#583f2b",
+     [
+      4,
+      15,
+      35,
+      17
+     ]
+    ],
+    [
+     "#b68146",
+     [
+      1,
+      30,
+      38,
+      34
+     ]
+    ]
+   ],
+   "acabamento": [
+    [
+     "#754330",
+     [
+      6,
+      10,
+      11,
+      31
+     ]
+    ],
+    [
+     "#754330",
+     [
+      40,
+      10,
+      45,
+      31
+     ]
+    ],
+    [
+     "#b07836",
+     [
+      3,
+      10,
+      48,
+      19
+     ]
+    ],
+    [
+     "#c66938",
+     [
+      6,
+      6,
+      14,
+      11
+     ]
+    ],
+    [
+     "#c04c38",
+     [
+      18,
+      9,
+      42,
+      13
+     ]
+    ]
+   ],
+   "faixa": [
+    [
+     "#b99449",
+     [
+      3,
+      7,
+      36,
+      20
+     ]
+    ],
+    [
+     "#2f686a",
+     [
+      5,
+      9,
+      34,
+      18
+     ]
+    ],
+    [
+     "#b84b39",
+     [
+      8,
+      12,
+      31,
+      15
+     ]
+    ]
+   ]
+  },
+  "forca": {
+   "piso": 102,
+   "parede": 57,
+   "janela": 53,
+   "tear": 45,
+   "cestos": 45,
+   "trama": 45,
+   "acabamento": 75,
+   "faixa": 77
+  }
+ },
+ {
+  "id": "secagem",
+  "lote": "H4",
+  "refs": [
+   8,
+   33,
+   38
+  ],
+  "pecas": [
+   [
+    "piso",
+    112,
+    64,
+    "alas e soleiras",
+    "Flat overhead view of clean narrow reed drying shed floor planks in a horizontal running bond, warm toasted bamboo with a few subtle paired dark pegs and slim seams.",
+    619800
+   ],
+   [
+    "parede",
+    112,
+    48,
+    "fecho superior e rodapé",
+    "Exact front wall. A broad open horizontal louvered window in the middle of pale sand plaster with teal painted slatted shutters showing narrow bands of pale sky. Solid dark sill and narrow top rail.",
+    619801
+   ],
+   [
+    "varal",
+    78,
+    48,
+    "tendal de trabalho, centro em 165,112",
+    "An empty straight drying horse for fibers. Two weathered dark upright posts joined by a long pale bamboo spar with two brown lashings. Empty open space between the legs. Wide flat feet aligned.",
+    619802
+   ],
+   [
+    "reserva",
+    48,
+    34,
+    "estoque de folhas",
+    "Shallow slatted wooden bin filled with rolled broad green pandanus leaves neatly tied with ochre rope. Two upright corner pegs, rope handles.",
+    619803
+   ],
+   [
+    "umida",
+    54,
+    34,
+    "fibras úmidas penduradas",
+    "Three hanging flat bunches of freshly cut dark blue green pandanus strips, bound at the top with brown cord, droplets at the irregular lower tips, suspended alone without supports.",
+    619804
+   ],
+   [
+    "seca",
+    54,
+    34,
+    "fibras prontas",
+    "Three suspended bunches of dry golden raffia, tied into separate bundles with bright coral bindings. Uneven frayed pale tips. Bare fiber alone without supports.",
+    619805
+   ],
+   [
+    "travessa",
+    86,
+    46,
+    "varal frontal com dois pés nos limites do tendal",
+    "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equal stone feet on same baseline. Short loops of string tied at each end. Large empty space under beam. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831906
+   ]
+  ],
+  "guias": {
+   "piso": [
+    [
+     "#a57553",
+     [
+      0,
+      0,
+      111,
+      63
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      9,
+      111,
+      9
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      19,
+      111,
+      19
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      29,
+      111,
+      29
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      39,
+      111,
+      39
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      49,
+      111,
+      49
+     ]
+    ],
+    [
+     "#795545",
+     [
+      0,
+      59,
+      111,
+      59
+     ]
+    ]
+   ],
+   "parede": [
+    [
+     "#d3c487",
+     [
+      0,
+      0,
+      111,
+      47
+     ]
+    ],
+    [
+     "#40393b",
+     [
+      0,
+      0,
+      111,
+      5
+     ]
+    ],
+    [
+     "#386052",
+     [
+      0,
+      35,
+      111,
+      47
+     ]
+    ],
+    [
+     "#40393b",
+     [
+      0,
+      44,
+      111,
+      47
+     ]
+    ],
+    [
+     "#40393b",
+     [
+      41,
+      5,
+      72,
+      41
+     ]
+    ],
+    [
+     "#bce3e2",
+     [
+      44,
+      7,
+      69,
+      37
+     ]
+    ],
+    [
+     "#40393b",
+     [
+      55,
+      5,
+      58,
+      41
+     ]
+    ]
+   ],
+   "varal": [
+    [
+     "#674431",
+     [
+      4,
+      3,
+      10,
+      45
+     ]
+    ],
+    [
+     "#674431",
+     [
+      67,
+      3,
+      73,
+      45
+     ]
+    ],
+    [
+     "#ac793b",
+     [
+      1,
+      4,
+      76,
+      10
+     ]
+    ],
+    [
+     "#55382a",
+     [
+      2,
+      41,
+      14,
+      46
+     ]
+    ],
+    [
+     "#55382a",
+     [
+      63,
+      41,
+      75,
+      46
+     ]
+    ]
+   ],
+   "reserva": [
+    [
+     "#75432f",
+     [
+      2,
+      14,
+      45,
+      31
+     ]
+    ],
+    [
+     "#526f40",
+     [
+      5,
+      5,
+      43,
+      16
+     ]
+    ]
+   ],
+   "travessa": [
+    [
+     "#75412b",
+     [
+      7,
+      5,
+      12,
+      41
+     ]
+    ],
+    [
+     "#75412b",
+     [
+      73,
+      5,
+      78,
+      41
+     ]
+    ],
+    [
+     "#9c6243",
+     [
+      3,
+      4,
+      82,
+      10
+     ]
+    ],
+    [
+     "#575766",
+     [
+      4,
+      38,
+      15,
+      43
+     ]
+    ],
+    [
+     "#575766",
+     [
+      70,
+      38,
+      81,
+      43
+     ]
+    ]
+   ]
+  },
+  "forca": {
+   "piso": 102,
+   "parede": 73,
+   "varal": 45,
+   "reserva": 45,
+   "umida": 45,
+   "seca": 45,
+   "travessa": 95
   }
  }
 ]

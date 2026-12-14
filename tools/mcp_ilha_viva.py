@@ -3,6 +3,7 @@ Apenas leitura, diagnóstico e execução de testes/capturas autorizados por lis
 Não gera arte, não chama PixelLab, não escreve saves reais, não faz commits.
 """
 import hashlib
+import pl
 import io
 import json
 import os
@@ -159,7 +160,7 @@ def resumo_projeto() -> dict:
             continue
         gasto = sum(float(e["actual"] if e.get("actual") is not None else e.get("estimate", 0))
                     for e in led["entries"] if e["lot"] == nome)
-        lotes[nome] = {"usado": round(gasto, 2), "restante": round(regra["cap"] - gasto, 2)}
+        lotes[nome] = {"usado": round(gasto, 2), "restante": None if pl.saldo_integral(led) else round(regra["cap"] - gasto, 2)}
     estados = {}
     for a in man.values():
         k = a.get("status", "sem_status")

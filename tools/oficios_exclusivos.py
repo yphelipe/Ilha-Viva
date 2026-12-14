@@ -18,10 +18,10 @@ DADOS = Path(__file__).with_name("oficios_exclusivos.json")
 
 
 def preparar(sala, item):
-    lot = sala["lote"]
+    lot = sala.get("lotes", {}).get(item[0], sala["lote"])
     nome, w, h, uso, descricao, seed = item
     rid = f"oficio_{sala['id']}_{nome}"
-    plano = nome in ("lajota", "terracota", "ladrilho", "parede", "piso")
+    plano = nome in ("conves","lajota", "terracota", "ladrilho", "parede", "piso")
     if sala["id"]=="padaria" and nome=="piso":
         raise SystemExit("Diorama recusado, configuração bloqueada")
     formas = sala.get("guias", {}).get(nome)
@@ -39,7 +39,7 @@ def preparar(sala, item):
     return dict(rid=rid, w=w, h=h, fam="objeto", cat="arquitetura", lot=lot,
                 desc=descricao, seed=seed, superficie=plano, mobiliario_vila=not plano,
                 init_ref=guia(rid,(w,h),formas) if formas else None, init_strength={"lajota":134,"abobada":39,"expositor":41,"terracota":68}.get(nome,sala.get("forca",{}).get(nome,105)),
-                view="low top-down" if nome in ("piso","ladrilho","terracota","lajota") else "side",
+                view="low top-down" if nome in ("conves","piso","ladrilho","terracota","lajota") else "side",
                 paleta=PALETA, destino=DESTINO,
                 negativo="characters, furniture, sky, frame, border, cast shadows, horizon, text, perspective lines" if plano else pl_metodo.NEGATIVO_VILA+", letters, floating feet",
                 shading="detailed shading",detail="highly detailed")
@@ -71,7 +71,15 @@ def main():
     entradas=[e for e in ledger["entries"] if "_oficio_" in e["id"]]
     if any(e['id'].endswith('_'+opts['rid']) for e in ledger["entries"]):
         raise SystemExit("Pedido existente")
-    if any(e['status']!='settled' or e.get("actual")!=1 for e in entradas):
+    def conciliada(e):
+        if e['status']=="settled" and e.get("actual")==1:
+            return True
+        # Única falha HTTP confirmada pelo GET de saldo. Mantém o ID gasto
+        # bloqueado mesmo sem débito e não dá exceção a outras falhas.
+        return (e.get("job_id")=="H3_oficio_remendos_piso:http500"
+                and e["status"]=="failed" and e.get("actual")==0
+                and e["balance_before"]==e["balance_after"])
+    if not all(conciliada(e) for e in entradas):
         raise SystemExit("Conciliar rodada")
     if sum(e["id"].startswith(opts["lot"]+"_oficio_"+args.sala+"_") for e in entradas)>=len(sala["pecas"]) or pl_metodo.custo("pixflux")!=1 or not pl_metodo.custo_verificado("pixflux"):
         raise SystemExit("Limite conservador do piloto ou custo")

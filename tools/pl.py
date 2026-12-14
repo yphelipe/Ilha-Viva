@@ -1,5 +1,5 @@
 """Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_HTTP_TOKEN1 via ambiente seguro.
-Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
+Toda chamada paga passa por paid(): saldo real -> verificação de cobertura e duplicatas -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
 import base64, datetime, hashlib, json, math, os, struct, sys, tempfile, time, urllib.request, urllib.error, zlib
@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 LEDGER = ROOT / "ledger/pixellab_ledger.json"
 MANIFEST = ROOT / "godot/art/MANIFEST.json"
 BASE = "https://api.pixellab.ai/v2"
-RESERVA = 300.0
+RESERVA = 0.0
 TOKEN_ENV = "PIXELLAB_HTTP_TOKEN1"
 
 
@@ -55,6 +55,13 @@ def balance():
     if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
         raise ValueError("Saldo PixelLab inesperado")
     return float(value)
+
+
+def saldo_integral(ledger):
+    """Os tetos numéricos ficam preservados para reproduzir as auditorias antigas."""
+    regra = ledger.get("politica_creditos", {})
+    return (regra.get("modo") == "saldo_disponivel" and regra.get("autorizacao") == "Yan"
+            and ledger.get("reserve") == 0)
 
 
 def load_ledger():
@@ -158,6 +165,7 @@ def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chav
     if category not in regras.get("categories", {}):
         print("TRAVA: categoria sem orçamento explícito:", category)
         return False, {"trava": ["categoria sem orçamento explícito: " + category]}, None
+    integral = saldo_integral(l)
     cap = float(regras["cap"])
     cat_cap = float(regras["categories"][category])
     nominal = float(estimate)
@@ -183,18 +191,23 @@ def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chav
             return False, {"trava": ["calibração única já utilizada; revisar custo e autorização"]}, None
         reserva_chamada = float(limite)
     estimate = reserva_chamada
+    digest = hashlib.sha256(json.dumps([path,body], sort_keys=True, separators=(",",":")).encode()).hexdigest()
+    if any(x.get("request_sha256") == digest for x in l["entries"]):
+        return False, {"trava": ["mesmo corpo já enviado"]}, None
     bal = balance()
+    if integral and not math.isclose(bal, l["balance_verified"], abs_tol=1e-6, rel_tol=0):
+        return False, {"trava": ["saldo diverge do ledger, reconciliar"]}, None
     l["balance_verified"], l["balance_verified_at"] = bal, datetime.datetime.now(datetime.timezone.utc).isoformat()
     spent = lot_spent(l, lot)
     cat_spent = sum(float(e.get("actual") if e.get("actual") is not None else e.get("estimate", 0)) for e in l["entries"] if e["lot"] == lot and e["category"] == category)
 
     if any(e["id"] == entry_id and not (e.get("status") == "failed" and float(e.get("actual") or 0) == 0.0) for e in l["entries"]):   # repetir so apos falha de validacao NAO cobrada (diagnosticada)
         erros.append("id duplicado (nada de gerar de novo sem diagnostico: use outro id deliberado)")
-    if bal - estimate < l["reserve"]:
-        erros.append(f"violaria a reserva intocavel de {l['reserve']}: saldo {bal}, estimativa {estimate}")
-    if spent + estimate > cap:
+    if not math.isfinite(bal) or bal - estimate < max(0, l["reserve"]):
+        erros.append(f"saldo insuficiente, reserva de {l['reserve']}: saldo {bal}, estimativa {estimate}")
+    if not integral and spent + estimate > cap:
         erros.append(f"estouraria o teto do lote {lot}: gasto {spent} + {estimate} > {cap}")
-    if cat_cap is not None and cat_spent + estimate > cat_cap:
+    if not integral and cat_cap is not None and cat_spent + estimate > cat_cap:
         erros.append(f"estouraria o teto da categoria {category}: {cat_spent} + {estimate} > {cat_cap}")
     if not l["lots"][lot].get("authorized") or not l["lots"][lot].get("aceite_yan"):
         erros.append(f"lote {lot} sem aceite explicito do Yan (registrar aceite_yan=true no ledger SO apos autorizacao dele)")
@@ -204,7 +217,7 @@ def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chav
         return False, {"trava": erros}, None
     e = {"id": entry_id, "lot": lot, "category": category, "estimate": estimate, "estimate_nominal": nominal,
          "custo_chave": ch, "status": "reserved", "endpoint": path, "note": note, "balance_before": bal,
-         "created": l["balance_verified_at"]}
+         "request_sha256": digest, "created": l["balance_verified_at"]}
     l["entries"].append(e)
     save_ledger(l)
     st, resp = call("POST", path, body)
@@ -265,11 +278,13 @@ def _liquidar(l, e, after, ok):
     motivos = []
     if e["actual"] > e["estimate"] + 1e-6:
         motivos.append("cobrança acima da reserva da chamada")
-    if lot_spent(l, e["lot"]) > regras["cap"] + 1e-6:
+    if not saldo_integral(l) and lot_spent(l, e["lot"]) > regras["cap"] + 1e-6:
         motivos.append("teto do lote ultrapassado")
-    if gasto_cat > regras["categories"][categoria] + 1e-6:
+    if not saldo_integral(l) and gasto_cat > regras["categories"][categoria] + 1e-6:
         motivos.append("teto da categoria ultrapassado")
-    if after < l["reserve"] - 1e-6:
+    if after > e["balance_before"] or (ok and e["actual"] == 0):
+        motivos.append("saldo sem débito confirmado ou com mudança externa")
+    if after < max(0, l["reserve"]):
         motivos.append("reserva protegida violada")
     if motivos:
         regras["encerrado"] = True

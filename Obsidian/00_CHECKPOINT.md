@@ -1,5 +1,12 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Ofícios exclusivos e saldo disponível
+
+**Política vigente de Yan · 14/12/2026.** Para todo o Ilha Viva, usar conforme a necessidade até o saldo existente e confirmado da PixelLab. Substitui reservas, tetos internos de fase, lote e categoria (inclusive H1–H4 e os 7 de arquitetura) e pedidos de autorização por cota em documentos anteriores. Sem compra, recarga ou saldo negativo. Valores antigos servem à auditoria. Fila paga única via tools/pl.py, custo conhecido, conferência de saldo e pendências, deduplicação, recibo, ID, hash e conciliação após cada pedido. Em divergência, suspender débitos. Yan autoriza revisar, corrigir e integrar autonomamente o que passar na câmera do jogo contra o ZIP das 17h12, com escala, contorno, perspectiva, materiais, cores, luz e função próprios, circulação e colisões verificadas nos dois avatares. Manter fora o que destoar. A autonomia não reabilita rejeitos nem atribui inspeções pessoais a Yan.
+
+Oito interiores, 83 originais conciliados, 720,6 → 637,6. Houve também um erro HTTP 500 sem cobrança em H3_oficio_remendos_piso. O convés novo tem ID independente. As respostas ficam em ledger/oficios_exclusivos e a auditoria offline em tools/auditar_oficios.py. O ID com sufixo sync identifica a chamada local síncrona. A montagem e o aceite de uso ficam separados do recibo. Manter a planta da vila fcb8451a em cópia de prova, sem mesclar a frente paralela.
+
+
 ## Broa da Praça · seis plantas em revisão
 
 Branch `novo-rpg/padaria-moinho` sobre 88f246aa. Recuperação em fabd046a, cadeia do milho e migração em 58afd5a3, mapa e prova da malha em aced08d4. Não houve merge nem débito. [Percurso, comparações, silhuetas e limites](PADARIA_MOINHO.md). O parecer sobre repetição arquitetônica motivou a revisão das quatro salas antigas. A nova composição aguarda inspeção.

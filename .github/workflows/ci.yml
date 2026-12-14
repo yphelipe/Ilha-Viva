@@ -22,7 +22,10 @@ jobs:
         with: { python-version: '3.12' }
       - run: python -m pip install pillow numpy jsonschema
       - name: "MM24 - autenticacao PixelLab (API simulada, zero creditos)"
-        run: python tools/test_pixellab_auth.py
+        run: |
+          python tools/test_pixellab_auth.py
+          python tools/test_saldo_integral.py
+          python tools/auditar_oficios.py
       - name: MM47 | Parada do analógico no canteiro
         run: python -B tools/test_paradas_mm47.py
       - name: MM23 | Triagem offline dos rigs e da rebrota

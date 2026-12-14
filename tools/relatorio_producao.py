@@ -3,6 +3,7 @@ Usa a mesma regra de exposicao de pl._paid_serial: actual quando presente, senao
 python tools/relatorio_producao.py [--json|--test]
 """
 import argparse
+import pl
 import json
 from pathlib import Path
 
@@ -24,6 +25,10 @@ def resumo(l):
             cost = exposicao(lot, cat)
             cats[cat] = {"teto": limit, "exposicao": cost, "restante": round(limit - cost, 4)}
         lots[lot] = {"teto": rule["cap"], "exposicao": used, "restante": round(rule["cap"] - used, 4), "categorias": cats}
+    if pl.saldo_integral(l):
+        for lote in lots.values():
+            for registro in [lote, *lote["categorias"].values()]:
+                registro.update(teto=None, restante=None)
     pendentes = [e["id"] for e in entries if e.get("status") in ("reserved", "submitted")]
     saldo = l.get("balance_verified")
     return {"saldo_registrado": saldo, "saldo_data": l.get("balance_verified_at"), "reserva": l["reserve"],
@@ -62,6 +67,9 @@ def main():
     print("Reserva:", r["reserva"], "| margem registrada:", r["margem_saldo_registrado"])
     print("Pendentes:", r["pendentes"], "| bloqueio financeiro:", r["bloqueio_financeiro"])
     for lot, x in r["lotes"].items():
+        if x["teto"] is None:
+            print(f"{lot}: {x['exposicao']:g} usados, sem cota interna")
+            continue
         print(f"{lot}: {x['exposicao']:g}/{x['teto']:g}, restante {x['restante']:g}")
         for c, v in x["categorias"].items():
             print(f"  {c}: {v['restante']:g} restantes (teto {v['teto']:g})")

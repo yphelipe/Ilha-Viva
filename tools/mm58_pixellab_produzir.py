@@ -6,6 +6,7 @@ chama a infraestrutura PixelLab existente. Somente UM item por invocacao.
 Nao altera diretivas artisticas nem promove automaticamente o ativo.
 """
 import argparse
+import pl
 import hashlib
 import json
 import os
@@ -82,7 +83,7 @@ def validar(fila, ledger, alvo_pago=None, independente=False):
     erros = []
     if fila.get("schema") != 1 or fila.get("minimum_reserve") != 300:
         erros.append("schema ou reserva incorretos")
-    if ledger.get("reserve", 0) < 300:
+    if not pl.saldo_integral(ledger) and ledger.get("reserve", 0) < 300:
         erros.append("reserva remota do ledger menor que 300")
     if ledger.get("bloqueio_financeiro"):
         erros.append("incidente financeiro no ledger")
@@ -168,12 +169,12 @@ def validar(fila, ledger, alvo_pago=None, independente=False):
                 erros.append("Piloto anterior sem aprovacao em cena: " + anterior)
     for (lot, categoria), custo in compromissos.items():
         regras = ledger["lots"][lot]
-        if gasto(ledger, lot, categoria) + custo > float(regras["categories"][categoria]) + 1.0e-6:
+        if not pl.saldo_integral(ledger) and gasto(ledger, lot, categoria) + custo > float(regras["categories"][categoria]) + 1.0e-6:
             erros.append(lot + "/" + categoria + ": fila excede categoria")
     for lot in {k[0] for k in compromissos}:
-        if gasto(ledger, lot) + sum(c for (l, _), c in compromissos.items() if l == lot) > float(ledger["lots"][lot]["cap"]) + 1.0e-6:
+        if not pl.saldo_integral(ledger) and gasto(ledger, lot) + sum(c for (l, _), c in compromissos.items() if l == lot) > float(ledger["lots"][lot]["cap"]) + 1.0e-6:
             erros.append(lot + ": fila excede teto global")
-    if ledger.get("balance_verified", 0) - sum(compromissos.values()) < 300:
+    if ledger.get("balance_verified", 0) - sum(compromissos.values()) < ledger["reserve"]:
         erros.append("a fila excede a ultima estimativa disponivel de saldo (nao e consulta live)")
     return erros
 
@@ -262,8 +263,8 @@ def main():
     if args.listar or args.validar or not args.id:
         for item in fila["items"]:
             print("%s | %s | %s/%s | %s" % (item["status"], item["id"], item["lot"], item["category"], item["motor"]))
-        print("MM58_FILA_OK itens=%d pilotos=%d saldo_registrado=%.1f reserva=300" %
-              (len(fila["items"]), sum(i["status"] == "piloto" for i in fila["items"]), ledger["balance_verified"]))
+        print("MM58_FILA_OK itens=%d pilotos=%d saldo_registrado=%.1f reserva=%.1f" %
+              (len(fila["items"]), sum(i["status"] == "piloto" for i in fila["items"]), ledger["balance_verified"], ledger["reserve"]))
         if not args.id:
             return 0
     try:

@@ -29,7 +29,7 @@ async def main():
             assert nomes == {"resumo_projeto","buscar_referencias","medir_sprite","comparar_sprites",
                              "ver_evidencia","auditar","testar_godot","capturar_cena"}, nomes
             d = dado(await s.call_tool("resumo_projeto", {}))
-            assert d["mapa"]["w"] >= 16 and d["reserva"] == 300
+            assert d["mapa"]["w"] >= 16 and d["reserva"] == 0 and all(x["restante"] is None for x in d["lotes"].values())
             r = dado(await s.call_tool("buscar_referencias", {"tema": "arquitetura", "limite": 3}))
             assert 1 <= len(r["resultados"]) <= 3
             r = dado(await s.call_tool("buscar_referencias", {"tema": "A01"}))

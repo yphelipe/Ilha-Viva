@@ -1,6 +1,6 @@
 """Auditoria de procedencia da arte (CI): todo PNG em godot/art/ precisa ter linha no MANIFEST com sha256 igual, job PixelLab e custo; nenhuma linha orfa; nenhum arquivo fora do manifesto.
-Tambem confere que o ledger fecha com o manifesto (ids de ledger existentes) e que a reserva de 300 nao foi violada. Sai com codigo 1 em qualquer defeito. python tools/check_art.py"""
-import hashlib, json, sys
+Tambem confere que o ledger fecha com o manifesto (ids de ledger existentes) e que a reserva vigente nao foi violada. Sai com codigo 1 em qualquer defeito. python tools/check_art.py"""
+import hashlib, json, sys, pl
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 man = json.loads((ROOT / "godot/art/MANIFEST.json").read_text())["assets"]
@@ -68,7 +68,7 @@ if bal is not None and bal < led["reserve"]:
     erros.append(f"reserva violada: saldo {bal} < {led['reserve']}")
 for lot, d in led["lots"].items():
     gasto = sum(float(e.get("actual") if e.get("actual") is not None else e.get("estimate", 0)) for e in led["entries"] if e["lot"] == lot)
-    if gasto > d["cap"] + 1e-6:
+    if not pl.saldo_integral(led) and gasto > d["cap"] + 1e-6:
         erros.append(f"lote {lot} acima do teto: {gasto} > {d['cap']}")
 print(f"MANIFESTO {len(man)} ativos, {len(arquivos)} png, ledger {len(led['entries'])} entradas, saldo {bal}")
 for e in erros:
