@@ -2,7 +2,7 @@
 
 ## Tinturaria do Cabo · integração experimental · 14/12/2026
 
-[Ensaio de arte, marcha, diário de custos e rota](TINTURARIA_CABO.md) sobre a13931d. Sem merge. Aceite delegado do corpo de Kanto para animação. Aguardar provas Android e revisão da arquitetura.
+[Ensaio de arte, marcha, diário de custos e rota](TINTURARIA_CABO.md) sobre a13931d. Sem merge. Aceite delegado do corpo de Kanto para animação. PR experimental #31, primeiro checkpoint e8ad690. Régua de 25 texturas, 4 rotas, 24 créditos liquidados. Aguardar provas Android e revisão da arquitetura.
 
 ## Tinturaria · piloto isolado sobre #28 · 14/12/2026
 

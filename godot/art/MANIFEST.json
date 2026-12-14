@@ -23909,6 +23909,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "A round wide open wooden vat of deep indigo blue liquid for dyeing yarn. Dark teak staves, two copper bands, light refle | Cobre, aduelas e superfície azul distintos a 1×. Usar o centro do posto no banho."
+  },
+  "sprites/sementeira_tinturaria_cabo": {
+   "file": "godot/art/sprites/sementeira_tinturaria_cabo.png",
+   "w": 60,
+   "h": 39,
+   "sha256": "c317c0fbc9fbf14a5bb50c77a8d45fba895e05bd32716b12ca26c8a818619294",
+   "pixellab_job": "H3_sementeira_tinturaria_cabo:sync",
+   "ledger_id": "H3_sementeira_tinturaria_cabo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A single raised rectangular wooden planting bed indoors. Open top showing fresh dark earth in three short rows, pegged p | Caixa de plantio 60×39. Terra com grãos e tábuas frontais, adequada ao canteiro de 64 px. Comparar no cultivo."
+  },
+  "sprites/mostruario_tinturaria_cabo": {
+   "file": "godot/art/sprites/mostruario_tinturaria_cabo.png",
+   "w": 44,
+   "h": 30,
+   "sha256": "f1fa0472071ce82a67276dd84eb81da42e10436de8cd0ecdfd4798b31094e7d4",
+   "pixellab_job": "H3_mostruario_tinturaria_cabo:sync",
+   "ledger_id": "H3_mostruario_tinturaria_cabo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Display rail with three distinct colored handwoven cotton lamba shawls hanging vertically on a single wooden pole. One r | Três panos com franjas, apoio de madeira e sombra sob a marquise. Comparação em fachada e após troca."
   }
  },
  "verificacao_mm27": {

@@ -23,7 +23,7 @@ def medir(arquivo):
             assert h not in vistos, p
             vistos.add(h)
             recursos[p.name] = dict(textura=item.filename, bytes_zip=item.compress_size, sha256=h)
-    assert len(recursos) >= 23
+    assert len(recursos) == 25
     arte = sum(r["bytes_zip"] for r in recursos.values())
     n = arquivo.stat().st_size
     print(f"::notice title=Ateliê::{BASE} -> {n} ({n-BASE:+d} bytes), {len(recursos)} CTEX, {arte} bytes ZIP de texturas")

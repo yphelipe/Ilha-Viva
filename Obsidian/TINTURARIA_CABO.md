@@ -38,4 +38,23 @@ O percurso de quatro dias em Godot 4.6.3 atravessa o Cabo, semeia, retoma, colhe
 
 ### Runtime
 
-23 texturas em `godot/art/sprites/*tinturaria_cabo*.png`. Planta em `godot/data/farm_layout.json`, receita e colisão em `godot/scripts/sim/{tinturaria,kanto,farm_sim}.gd`, composição em `godot/scripts/world/tinturaria_view.gd`, conversa em `godot/scripts/ui/dialogo.gd` e retrato em `godot/data/retratos.json`. Recibos, hashes e avaliações em [ledger](../ledger/tinturaria_cabo.json). Até a urdidura, 21 pedidos por 22 créditos, de 771,6 a 749,6. Sem compra. Não há aprovação final da arquitetura. O APK experimental deve ser comparado contra 40.946.735 bytes da #29, com inventário CTEX e capturas no artefato de boot.
+O checkpoint e8ad690 continha 23 texturas em `godot/art/sprites/*tinturaria_cabo*.png`. Planta em `godot/data/farm_layout.json`, receita e colisão em `godot/scripts/sim/{tinturaria,kanto,farm_sim}.gd`, composição em `godot/scripts/world/tinturaria_view.gd`, conversa em `godot/scripts/ui/dialogo.gd` e retrato em `godot/data/retratos.json`. Recibos, hashes e avaliações em [ledger](../ledger/tinturaria_cabo.json). Até a urdidura, 21 pedidos por 22 créditos, de 771,6 a 749,6. Sem compra. Não há aprovação final da arquitetura. O APK experimental deve ser comparado contra 40.946.735 bytes da #29, com inventário CTEX e capturas no artefato de boot.
+
+## Revisão da régua e da circulação
+
+No primeiro checkpoint [e8ad690](https://github.com/yphelipe/Ilha-Viva/tree/e8ad690), o teste da régua detectou 23 sprites sem classe. A revisão cadastra cada recurso no arquivo de escala e fixa os retângulos alfa e os pés medidos em [medidas](../ledger/tinturaria_cabo.json). O teste permanente `tools/check_tinturaria.py` cruza PNGs, manifesto e recibos sem consultar a rede. Os oito quadros de Kanto em movimento têm 17 a 19 px de largura e 29 a 30 de altura. A cuba mede 26 × 25, o tear 46 × 48 e o beiral 117 × 44. A revisão soma o mostruário com três lamba de 44 × 30 e o canteiro de 60 × 39. As faixas de classe anteriores foram preservadas.
+
+A sombra da casa passou a seguir o atlas de parede recortado. A verificação de hidrografia conta as 83 células da enseada antes de comparar as máscaras históricas. O caminho recompilado é idêntico byte a byte ao mapa do jogo. O gesto da carreira História precisa ser retomado depois da narrativa ao voltar para a cama. A prova avança as páginas e volta a caminhar. A saída e as interações continuam sujeitas ao alcance e às colisões.
+
+|Godot 4.6.3|História|Vida livre|
+|---|---|---|
+|Feminino|Dia 4, 14 sementes|Dia 4, 14 sementes|
+|Masculino|Dia 4, 14 sementes|Dia 4, 14 sementes|
+
+As quatro partidas começaram com 12 sementes e uma flor coletada no mapa. O roteiro conversa com Kanto antes e depois da troca, verifica falas diferentes e preserva o ouro da transação. [História no segundo protagonista](tinturaria_cabo/historia_masculino_2x.png). A suíte de limites cobre falta de espaço, fechamento às 22h e quatro recargas na secagem com 960 passos sem sobreposição.
+
+[Vídeo da marcha no Godot desktop com HUD](tinturaria_cabo/marcha.mp4). Nove segundos, 180 amostras de 50 ms simulados. Na execução local, tempo de lógica mediano de 1,212 ms e p95 de 4,587 ms, excluindo renderização, espera de tela e gravação. Não equivale a FPS no aparelho.
+
+23 pedidos originais liquidados. Dos 44 PNGs resultantes, 25 estão vinculados ao jogo experimental, cinco rotações ficam externas e 14 PNGs de sete pedidos foram recusados. As diagonais não são necessárias na travessia lateral. A pose sul conserva o próprio corpo aceito. A volta usa a marcha a leste espelhada. A autorização de marcha não dá aceite final à composição da arquitetura. Rota, diálogos e sala continuam em revisão na [PR #31](https://github.com/yphelipe/Ilha-Viva/pull/31).
+
+Custo acumulado de 24 créditos, 771,6 → 747,6, conferido por consulta gratuita sem pendências locais. Inclui todos os descartes. Nenhuma compra. Os arquivos da resposta do fornecedor ficam fora da exportação. A prova de boot contém o inventário de texturas em `texturas.json` e capturas `android/faixa.png` e `android/sementes.png` quando a etapa alcança a troca no emulador.

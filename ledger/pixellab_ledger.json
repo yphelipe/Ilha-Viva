@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 749.5999999999999,
- "balance_verified_at": "2026-12-14T15:40:17.994834+00:00",
+ "balance_verified": 747.5999999999999,
+ "balance_verified_at": "2026-12-14T15:47:30.676882+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -8856,6 +8856,38 @@
    "job_id": "H3_urdidura_tinturaria_cabo:sync",
    "actual": 1.0,
    "balance_after": 749.5999999999999
+  },
+  {
+   "id": "H3_sementeira_tinturaria_cabo",
+   "lot": "H3",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "A single raised rectangular wooden planting bed indoors. Open top showing fresh dark earth in three short rows, pegged p",
+   "balance_before": 749.5999999999999,
+   "created": "2026-12-14T15:46:14.894881+00:00",
+   "job_id": "H3_sementeira_tinturaria_cabo:sync",
+   "actual": 1.0,
+   "balance_after": 748.5999999999999
+  },
+  {
+   "id": "H3_mostruario_tinturaria_cabo",
+   "lot": "H3",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Display rail with three distinct colored handwoven cotton lamba shawls hanging vertically on a single wooden pole. One r",
+   "balance_before": 748.5999999999999,
+   "created": "2026-12-14T15:47:11.399180+00:00",
+   "job_id": "H3_mostruario_tinturaria_cabo:sync",
+   "actual": 1.0,
+   "balance_after": 747.5999999999999
   }
  ],
  "verificacao_mm27": {

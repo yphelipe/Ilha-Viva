@@ -44,6 +44,32 @@ MOVEIS={
 
 
 def gerar(nome):
+    if nome=="mostruario":
+        rid="mostruario_tinturaria_cabo"
+        f=[("#583435",(0,1,45,4)),("#83402d",(1,6,44,31))]
+        for x,col,b in [(3,"#a24338",26),(16,"#445678",31),(30,"#c58d42",28)]:
+            f.extend([(col,(x,3,x+11,b)),("#f5cf8d",(x,b-8,x+11,b-7)),
+                      ("#613438",(x,b-5,x+11,b-5)),("#e9bb77",(x,b-3,x+11,b-3))])
+        g=guia(rid,(46,34),f)
+        return fluxo.sprite(rid,46,34,"objeto","arquitetura",
+            "Display rail with three distinct colored handwoven cotton lamba shawls hanging vertically on a single wooden pole. One rust, one indigo blue and one gold, warm contrasting woven bands, thin fringe at the bottom, bright top-left glints on folds. Front elevation.",
+            lot="H3",seed=7685,init_ref=g,init_strength=88,mobiliario_vila=True,
+            paleta=["tools/paletas/arquitetura_autoral_v1.png"],destino=DESTINO,shading="detailed shading",detail="highly detailed")
+    if nome=="sementeira":
+        rid="sementeira_tinturaria_cabo"
+        f=[("#523334",(2,6,61,43)),("#915134",(3,7,60,41)),("#d69a52",(4,7,59,9)),
+           ("#452d32",(6,10,57,30)),("#a9653c",(2,30,61,42)),("#dd9c62",(2,30,61,32)),
+           ("#5c3930",(2,35,61,36))]
+        for x in [3,54]:
+            f.extend([("#664035",(x,6,x+6,44)),("#c68849",(x+1,7,x+4,42)),
+                      ("#4d3438",(x+1,33,x+3,35))])
+        for y in [13,19,25]:
+            f.append(("#663b37",(11,y,52,y+1)))
+        g=guia(rid,(64,46),f)
+        return fluxo.sprite(rid,64,46,"objeto","arquitetura",
+            "A single raised rectangular wooden planting bed indoors. Open top showing fresh dark earth in three short rows, pegged posts, worn planks and brass nailheads along front. No plants, flowers, ground or background.",
+            lot="H3",init_ref=g,init_strength=75,seed=6248,mobiliario_vila=True,
+            paleta=["tools/paletas/arquitetura_autoral_v1.png"],destino=DESTINO,shading="detailed shading",detail="highly detailed")
     if nome=="beiral":
         rid="beiral_tinturaria_cabo"
         # Duas águas com calha, testeira sombreada e viga apoiada sobre o anexo.
