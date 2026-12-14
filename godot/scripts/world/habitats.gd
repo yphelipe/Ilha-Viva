@@ -4,10 +4,10 @@ extends RefCounted
 const PLANTIO={
 	# Restinga. Copa na faixa abrigada, moita e espigas junto ao sal.
 	"pc_coqueiro_1":"tamarindo", "pc_pervinca_2":"salina", "pc_capim_alto_2":"duna",
-	# Mata. Remover flores de horta do corredor sombreado.
-	"mb_girassol_313":"samambaia","mb_girassol_314":"samambaia",
-	"mb_girassol_315":"samambaia","mb_girassol_316":"samambaia",
-	"mb_girassol_317":"samambaia","mb_arbusto_110":"samambaia",
+	# Mata. Flores silvestres baixas e colhíveis no corredor sombreado.
+	"mb_girassol_313":"pervinca","mb_girassol_314":"pervinca",
+	"mb_girassol_315":"pervinca","mb_girassol_316":"pervinca",
+	"mb_girassol_317":"pervinca","mb_arbusto_110":"samambaia",
 	"mb_arbusto_113":"samambaia","mb_hibisco_119":"cafeeiro",
 	"mb_palmeira_rafia_067":"tamarindo","mb_ravenala_071":"acacia",
 	# Lago doce. Pontas altas nas reentrâncias, juncos curtos no pesqueiro.

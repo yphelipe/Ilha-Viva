@@ -87,3 +87,9 @@ Os cinco enquadramentos acima isolam as fases para inspeção. As capturas a seg
 | Dia 4 • recuperar energia | [![feminino](evidencias/mm60/rota/feminino_vigia_pausa.png)](evidencias/mm60/rota/feminino_vigia_pausa.png) | [![masculino](evidencias/mm60/rota/masculino_vigia_pausa.png)](evidencias/mm60/rota/masculino_vigia_pausa.png) |
 
 A prova de compatibilidade usa duas partidas produzidas pelo executável Godot 4.6.3 com os scripts MM58 df61f19. tools/legado_costa_mm60.gd com CRIAR58 grava nas soleiras de Teo e Bento após uma memória. Sem a variável, lê pela versão nova, testa 12 sementes, ouro, posição livre e uma lembrança, grava em outro slot e confere todo o estado após a segunda leitura. A suíte de memórias também percorre os 15 gatilhos e conserva as 12 lembranças do cenário antigo. A inspeção visual independente ainda está pendente.
+
+### Correção do vínculo entre planta e coleta
+
+A CI de de4d9c3 encontrou 26 sprites cuja espécie substituía o identificador físico. A revisão preserva o tipo do mapa para sombra, coleta e reaparecimento, e separa a escolha da textura. Os cinco antigos girassóis da mata aparecem como flores silvestres baixas e continuam no ciclo da coleta. O ensaio de apoio passou em 3310 verificações sem alterar a suíte. A prancha de ambientes foi recapturada. As fotos da rota são do checkpoint de4d9c3. A CI Costa Viva gera as fotos da rota também no código corrigido.
+
+A regressão adicional inclui os pontos de toque do Diário e a passagem dos moradores pelos portões. O boot da MM60 testa a entrada em Diário → Descobertas → Memórias → Vigia, a ativação da rota e o retorno ao mundo, além das verificações anteriores. O aceite depende dos resultados do próprio SHA e da revisão humana das imagens.

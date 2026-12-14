@@ -548,8 +548,12 @@ func _selecionar_memoria(id: String) -> void:
 func _ir_vigia() -> void:
 	sim.guia.marcar(sim,sim.Vigia.POSTO+Vector2i.DOWN,"Vigia","Mão para cima")
 	fechar_menu()
+	if OS.has_feature("android") and OS.is_debug_build() and sim.guia.distancias.has(sim.celula()):
+		print("ILHA_VIVA_VIGIA t=%d valor=rota"%Time.get_ticks_usec())
 
 func _vigia() -> void:
+	if OS.has_feature("android") and OS.is_debug_build():
+		print("ILHA_VIVA_VIGIA t=%d valor=diario"%Time.get_ticks_usec())
 	var st:Dictionary=sim.prog.stats
 	var v=sim.Vigia
 	var cor:=Color(1,0.86,0.45)

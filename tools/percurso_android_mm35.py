@@ -161,6 +161,17 @@ def ensaiar(pasta):
     tela("perfil")
     toque(centro + 157, 224)
     tela("fazenda", 3)
+    if os.getenv("MM60_VIGIA") == "1":
+        # Confirmação do motor, sem novo toque se a composição atrasar.
+        toque(2*centro - 20, 14)
+        toque(centro - 138, 21)  # Diário
+        toque(centro + 164, 43)  # Descobertas
+        toque(centro + 70, 44)   # Memórias
+        tela("memorias")
+        toque_confirmado(lambda: toque(centro + 78, 44), "VIGIA", "diario")
+        tela("vigia")
+        toque_confirmado(lambda: toque(centro - 152, 216), "VIGIA", "rota")
+        tela("vigia_rota")
     toque(2*centro - 17, 36)
     tela("mapa")
     toque(centro - 56, 90)     # mercearia

@@ -353,7 +353,9 @@ func iniciar(s: Object) -> void:
 			sp.material = materiais_regionais[2]
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
-		sp.set_meta("tipo", String(o.tipo))
+		# O tipo físico governa o gatilho, a persistência e a linha da sombra.
+		sp.set_meta("tipo", String(original.tipo))
+		sp.set_meta("especie_visual", String(o.tipo))
 		var no: Node2D = Node2D.new()
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
@@ -401,7 +403,7 @@ func iniciar(s: Object) -> void:
 				sp.set_meta("eixo_tronco",20.0)
 				_alinhar_sombra_cenario(sp)
 			_pomares.append({"sp": sp, "id": String(o.id), "f1": com_fruta, "f2": sem_fruta})
-		if String(o.tipo) in ["flor", "flor2", "girassol"]:
+		if String(original.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
@@ -1762,9 +1764,9 @@ func redesenhar() -> void:
 ## Paleta vegetal já ativa, agrupada por solo. Não oferecer como coleta.
 # densidade de sub-bosque, variação do limiar de mato, vegetação baixa
 const BORDAS := {
-	"fazenda":[0.22,0.06,"pervinca","flor2"],
+	"fazenda":[0.22,0.06,"arbusto","pervinca"],
 	"pasto":[0.44,-0.10,"samambaia","pervinca"],
-	"vila":[0.20,0.11,"flor","flor2"],
+	"vila":[0.20,0.11,"pervinca","buganvilia"],
 	"nascente":[0.65,-0.08,"samambaia","junco"],
 	"riacho":[0.72,-0.14,"junco","samambaia"],
 	"mata_baobas":[0.79,-0.13,"samambaia","arbusto"],

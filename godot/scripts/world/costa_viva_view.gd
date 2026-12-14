@@ -86,14 +86,13 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 	luz.color=Color(1,0.82,0.61)
 	luz.texture_scale=0.85
 	mundo.add_child(luz)
-	# Pequenos grupos rasteiros, sem colher, sempre fora da faixa de passagem.
-	for p in [Vector2i(100,58),Vector2i(102,56),Vector2i(106,53)]:
-		for d in [Vector2i(0,2),Vector2i(11,p.x%7),Vector2i(-8,-7)]:
-			var flor:=Sprite2D.new()
-			flor.texture=Art.tex("sprites/flor_c" if (p.x+d.y)%3==0 else "sprites/flor_b")
-			flor.position=Vector2(p*16+d)+Vector2(8,8)
-			mundo.add_child(flor)
-			objetos["flor_vigia_"+str(flor.position)]=flor
+	# Baixada abrigada. Duas touceiras rasteiras no limite da mata.
+	for p in [Vector2i(102,56),Vector2i(106,53)]:
+		var touceira:=Sprite2D.new()
+		touceira.texture=Art.tex("sprites/samambaia_f1")
+		touceira.position=Vector2(p*16)+Vector2(8,3)
+		mundo.add_child(touceira)
+		objetos["folha_vigia_"+str(p)]=touceira
 	atualizar(s,true)
 
 func _por(arte:String,x:int,y:int,recorte:=Rect2()):

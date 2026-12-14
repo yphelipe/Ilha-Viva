@@ -221,6 +221,7 @@ func rodar():
 	s.facing="cima"
 	await quadros(10)
 	await pescar()
+	await create_timer(1.6).timeout
 	s.tool_idx=F.Defs.TOOLS.find("mao")
 	await trecho(Vector2i(86,63))
 	await mirar()

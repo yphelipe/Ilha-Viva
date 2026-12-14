@@ -111,12 +111,12 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
-            bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |
           if test -f boot_out/android/percurso.log; then
-            awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO) [a-z0-9]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
+            awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO|VIGIA) [a-z0-9]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
             awk '/^ANDROID_PARADA [0-9]+ [0-9.]+ [0-9]+ [0-9]+$/ {print "::notice title=Roça::" $0}' boot_out/android/percurso.log
           fi
       - name: Localizar a última prova Android concluída

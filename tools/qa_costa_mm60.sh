@@ -18,7 +18,7 @@ prova() {
         exit 1
     fi
 }
-for teste in vigia ui mata_baobas ponta_costa memorias_lugar regioes_visuais sala_save flow_touch estacoes_mundo agenda_povoado mm12 mm12_id lucia_rotina correio memoria_presentes; do
+for teste in apoio_cenario vigia ui mata_baobas ponta_costa memorias_lugar regioes_visuais sala_save flow_touch estacoes_mundo agenda_povoado mm12 mm12_id lucia_rotina correio memoria_presentes; do
     marco="${teste^^}_OK"
     if [[ $teste == ui ]]; then marco=UI_TESTES_OK; fi
     if [[ $teste == flow_touch ]]; then marco=FLUXO_CONTROLES_OK; fi
@@ -33,6 +33,8 @@ for ROTA_AVATAR in masculino feminino; do
     prova "vigia_$ROTA_AVATAR" "ROTA60_OK $ROTA_AVATAR" "${args[@]}" -s "$PWD/tools/rota_costa_mm60.gd"
     prova "passeio_$ROTA_AVATAR" "PASSEIO_MM58_OK $ROTA_AVATAR" "${args[@]}" -s "$PWD/tools/passeio_ponta_mm58.gd"
 done
+prova gestos GESTOS60_OK "${args[@]}" -s "$PWD/tools/gestos_mm60.gd"
+prova portoes PORTOES_OK "${args[@]}" -s "$PWD/tools/passagens_mm60.gd"
 prova vistas COSTA60_OK "${args[@]}" -s "$PWD/tools/vistas_costa_mm60.gd"
 prova habitats HABITATS_OK "${args[@]}" -s "$PWD/tools/habitats_mm60.gd"
 echo COSTA_VIVA_OK
