@@ -931,3 +931,7 @@ Na Casa de Cura, das 6h às 22h, escalde uma vagem na tina de cobre. Atravesse o
 Na padaria, dois fubás continuam rendendo uma broa de milho ou duas com mel. Para a encomenda, misture o mel à direita do forno, acrescente uma baunilha na bancada esquerda e asse os dois fubás. Entregue o par na extremidade esquerda do balcão por 900 moedas, no máximo uma vez por dia. A remessa comum vale 375 por broa aromática antes dos modificadores. A encomenda paga 150 a mais pelo par. O pagamento da primeira venda do tutorial é independente.
 
 Em saves de acf02925, a clareira ganha 24 bases sólidas e uma porta. A posição sobre nova base migra para piso livre. As pontes da Foz conservam as colisões e recebem estacas com linha de maré. Os suportes, potes e restos de cera da melaria deixam o miolo e a passagem livres. [Pranchas, provas e recibos da missão](ENCOSTA_BAUNILHA.md).
+
+### Leitura da Encosta em 1× · revisão da PR #35
+
+O jogador identifica flor aberta, formação do fruto e colheita pelo contorno. A flor dupla fecha em um ovário curto. Três vagens compridas sinalizam a hora de colher mesmo na chuva. No terreiro, o travessão vazio recebe vagens em leque e o lote curado aparece atado. O chapéu deixa os dois sinais visíveis. As duas áreas da Casa de Cura distinguem o banho da etapa seca pelo piso e pelos utensílios. Na trilha, as entradas de capim são só de chão. Os espaços de toque, as receitas e a persistência permanecem os mesmos. [Pares na mesma câmera e recibos](ENCOSTA_BAUNILHA.md#revisão-da-encosta).

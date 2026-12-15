@@ -76,3 +76,70 @@ Mesma posição na trilha do apiário, primavera 1, 9h40, sol. Capturas diretas 
 - [Mapa](encosta/check_mundo_mm24.txt) com 45 → 48 destinos e 47 → 50 pontos selecionáveis. [Malha](encosta/testextra.txt) com 5.449 → 5.424 células externas conectadas, 24 bases e uma entrada. [Interior](encosta/check_plantas_funcionais.txt) com 69 de 69 células livres acessíveis. As 24 bases foram testadas nas duas carreiras, incluindo virada do ano na cura e rejeição de datas futuras.
 - Duas gravações reais em acf02925 na posição que a casa ocupa hoje foram reabertas em 06d44689. Pé (1752,286) → (1736,302), sem alterar dia, inventário ou 250 moedas. Os dois entraram na casa, saíram, voltaram à fazenda e gravaram. [Fazendeira](encosta/save_feminino.txt) · [Fazendeiro](encosta/save_masculino.txt).
 - O Diário rola as pistas para preservar os botões inferiores. A paginação de Descobertas foi afastada da última linha de ícones. [451 verificações de interface](encosta/ui3.txt). [Procedência](encosta/check_art.txt) e [escala](encosta/check_escala.txt). A auditoria geral ainda indica pendências de arte herdadas, inclusive o ícone SVG antigo. Nenhuma mudança de áudio ou de compressão.
+
+## Revisão da Encosta
+
+Código [9fe7f774](https://github.com/yphelipe/Ilha-Viva/commit/9fe7f774). Comparação dirigida com [06d44689](https://github.com/yphelipe/Ilha-Viva/commit/06d44689) em Godot 4.6.3, no desktop. [Roteiro](../tools/vistas_cura.gd) executado nas duas árvores. A cada parada ele alterna a luz de sol e chuva e restaura o clima da partida. Câmera, HUD, posição, dia e minuto coincidem nos 18 pares, conforme os registros [antes](encosta/revisao/antes.txt) e [depois](encosta/revisao/depois.txt). Clique nas imagens de 576 × 270 para abrir a captura de 1152 × 540.
+
+* Cultivo. O par de flores é seguido por um pequeno ovário com pétala murcha. No dia seguinte, três vagens longas de borda clara pendem ao lado do tronco. Na colheita o ramo some até a próxima florada. A mudança afeta a apresentação, sem novo contador no save.
+* Terreiro. A armação traseira sustenta o leque de vagens. Na manhã seguinte surge um molho escuro com atadura clara. O produto some na retirada. A prova de toque confere o encontro das máscaras do avatar e do produto acima de 50% de opacidade. Zero pixels sobrepostos em 433 da secagem e em 248 do lote pronto com cada protagonista.
+* Casa. A tina tem uma base de barro poroso sobre lajotas irregulares. Na ala seca restam as grandes fiadas. Uma peneira e um utensílio pendem ao lado da janela, em complemento ao suporte já existente. O vão entre alas e as áreas de uso permanecem livres.
+* Caminho. As bordas de grama entram na terra batida pela composição do terreno. Os dois tipos de capim são baixos. O layout físico é idêntico ao da primeira entrega. A Foz e a apicultura permanecem intactas.
+* Referências do ZIP das 17h12. 18, 30, 46, 50 e 77 para orlas e vazios. 13 e 24 para função dos setores e escala dos objetos. Nenhum pixel ou imagem do ZIP foi usado na produção.
+
+### Chuva
+
+|Cena|Antes 1×|Depois 1×|
+|---|---|---|
+|Flor|[![Flor antes](encosta/revisao/antes_tutores_chuva_1x.png)](encosta/revisao/antes_tutores_chuva_2x.png)|[![Flor depois](encosta/revisao/depois_tutores_chuva_1x.png)](encosta/revisao/depois_tutores_chuva_2x.png)|
+|Polinização|[![Polinização antes](encosta/revisao/antes_polen_chuva_1x.png)](encosta/revisao/antes_polen_chuva_2x.png)|[![Polinização depois](encosta/revisao/depois_polen_chuva_1x.png)](encosta/revisao/depois_polen_chuva_2x.png)|
+|Colheita|[![Colheita antes](encosta/revisao/antes_vagens_chuva_1x.png)](encosta/revisao/antes_vagens_chuva_2x.png)|[![Colheita depois](encosta/revisao/depois_vagens_chuva_1x.png)](encosta/revisao/depois_vagens_chuva_2x.png)|
+|Sem lote|[![Sem lote antes](encosta/revisao/antes_vazia_chuva_1x.png)](encosta/revisao/antes_vazia_chuva_2x.png)|[![Sem lote depois](encosta/revisao/depois_vazia_chuva_1x.png)](encosta/revisao/depois_vazia_chuva_2x.png)|
+|Secagem|[![Secagem antes](encosta/revisao/antes_secando_chuva_1x.png)](encosta/revisao/antes_secando_chuva_2x.png)|[![Secagem depois](encosta/revisao/depois_secando_chuva_1x.png)](encosta/revisao/depois_secando_chuva_2x.png)|
+|Pronto|[![Pronto antes](encosta/revisao/antes_curada_chuva_1x.png)](encosta/revisao/antes_curada_chuva_2x.png)|[![Pronto depois](encosta/revisao/depois_curada_chuva_1x.png)](encosta/revisao/depois_curada_chuva_2x.png)|
+|Caminho|[![Caminho antes](encosta/revisao/antes_casa_cura_chuva_1x.png)](encosta/revisao/antes_casa_cura_chuva_2x.png)|[![Caminho depois](encosta/revisao/depois_casa_cura_chuva_1x.png)](encosta/revisao/depois_casa_cura_chuva_2x.png)|
+|Banho|[![Banho antes](encosta/revisao/antes_tina_chuva_1x.png)](encosta/revisao/antes_tina_chuva_2x.png)|[![Banho depois](encosta/revisao/depois_tina_chuva_1x.png)](encosta/revisao/depois_tina_chuva_2x.png)|
+|Arca|[![Arca antes](encosta/revisao/antes_arca_chuva_1x.png)](encosta/revisao/antes_arca_chuva_2x.png)|[![Arca depois](encosta/revisao/depois_arca_chuva_1x.png)](encosta/revisao/depois_arca_chuva_2x.png)|
+
+### Sol
+
+|Cena|Antes 1×|Depois 1×|
+|---|---|---|
+|Flor|[![Flor antes](encosta/revisao/antes_tutores_sol_1x.png)](encosta/revisao/antes_tutores_sol_2x.png)|[![Flor depois](encosta/revisao/depois_tutores_sol_1x.png)](encosta/revisao/depois_tutores_sol_2x.png)|
+|Polinização|[![Polinização antes](encosta/revisao/antes_polen_sol_1x.png)](encosta/revisao/antes_polen_sol_2x.png)|[![Polinização depois](encosta/revisao/depois_polen_sol_1x.png)](encosta/revisao/depois_polen_sol_2x.png)|
+|Colheita|[![Colheita antes](encosta/revisao/antes_vagens_sol_1x.png)](encosta/revisao/antes_vagens_sol_2x.png)|[![Colheita depois](encosta/revisao/depois_vagens_sol_1x.png)](encosta/revisao/depois_vagens_sol_2x.png)|
+|Sem lote|[![Sem lote antes](encosta/revisao/antes_vazia_sol_1x.png)](encosta/revisao/antes_vazia_sol_2x.png)|[![Sem lote depois](encosta/revisao/depois_vazia_sol_1x.png)](encosta/revisao/depois_vazia_sol_2x.png)|
+|Secagem|[![Secagem antes](encosta/revisao/antes_secando_sol_1x.png)](encosta/revisao/antes_secando_sol_2x.png)|[![Secagem depois](encosta/revisao/depois_secando_sol_1x.png)](encosta/revisao/depois_secando_sol_2x.png)|
+|Pronto|[![Pronto antes](encosta/revisao/antes_curada_sol_1x.png)](encosta/revisao/antes_curada_sol_2x.png)|[![Pronto depois](encosta/revisao/depois_curada_sol_1x.png)](encosta/revisao/depois_curada_sol_2x.png)|
+|Caminho|[![Caminho antes](encosta/revisao/antes_casa_cura_sol_1x.png)](encosta/revisao/antes_casa_cura_sol_2x.png)|[![Caminho depois](encosta/revisao/depois_casa_cura_sol_1x.png)](encosta/revisao/depois_casa_cura_sol_2x.png)|
+|Banho|[![Banho antes](encosta/revisao/antes_tina_sol_1x.png)](encosta/revisao/antes_tina_sol_2x.png)|[![Banho depois](encosta/revisao/depois_tina_sol_1x.png)](encosta/revisao/depois_tina_sol_2x.png)|
+|Arca|[![Arca antes](encosta/revisao/antes_arca_sol_1x.png)](encosta/revisao/antes_arca_sol_2x.png)|[![Arca depois](encosta/revisao/depois_arca_sol_1x.png)](encosta/revisao/depois_arca_sol_2x.png)|
+
+### Recibos da revisão
+
+Foram 13 originais a 1 crédito cada. Dez entraram em 9fe7f774 após o ensaio. O botão ainda parecia aberto, a primeira franja parecia um losango e a grade do grés ficou uniforme. Esses três foram para art_rejeitados. O código de aprovação no manifesto identifica a inspeção de implementação do Codex. A revisão de direção continua na PR.
+
+A missão soma 34 respostas pagas, 29 usos e cinco descartes. Saldo consultado 539,6 → 518,6 → 505,6. Cada débito teve conciliação antes do pedido seguinte, sem compra ou recarga.
+
+|ID e recibo|Recorte|Custo|Saldo|Decisão e SHA-256|
+|---|---|---|---|---|
+|[H3_oficio_encosta_pendao:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_pendao.json)|22×26|1.0|517.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_pendao.png) · `c306cf1d3ec435640f4ce8faf430f23242726d9be50d81b45a62387dcb734643`|
+|[H3_oficio_encosta_botao:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_botao.json)|17×24|1.0|516.6|[rejeitado](../art_rejeitados/oficios_exclusivos/oficio_encosta_botao.png) · `5cbbe2a5d5ac38dfe247c6d4448e23d1790fd97f642e36a64afbcafb0b3aaa63`|
+|[H3_oficio_encosta_trave:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_trave.json)|34×30|1.0|515.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_trave.png) · `5f17ba246b0bb08dee8d3420b9826084197c32a7460cf27a96ca650efe59a942`|
+|[H3_oficio_encosta_frescas:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_frescas.json)|32×22|1.0|514.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_frescas.png) · `215ff690f68e7fff07776380263ea80e25c87fc039510cf359f82394f197ea7b`|
+|[H3_oficio_encosta_curadas:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_curadas.json)|18×26|1.0|513.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_curadas.png) · `7ca0868c42fbf5b83d59cfa1a7ee123769384df9246a9c8f7b7597b26ca11b4d`|
+|[H3_oficio_encosta_peneira:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_peneira.json)|28×23|1.0|512.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_peneira.png) · `613e870f6e77f504fd9316108d0735fabbd276e07a3d0024c87eee54a3277d56`|
+|[H3_oficio_encosta_franja:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_franja.json)|22×17|1.0|511.6|[rejeitado](../art_rejeitados/oficios_exclusivos/oficio_encosta_franja.png) · `e4f89fbf2c5c023adbcb79b20f5650584c0af7121f09e5721007b09bd0325e82`|
+|[H3_oficio_encosta_arenito:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_arenito.json)|64×64|1.0|510.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_arenito.png) · `95b14c3e03483cab29d363db9dfff300146990af385d8638753213a1f6194a8c`|
+|[H3_oficio_encosta_rebentos:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_rebentos.json)|37×21|1.0|509.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_rebentos.png) · `18a820442d37e0ddb401b46c1f0c4ffa009e2f10ed268a3651e89cea715cb975`|
+|[H3_oficio_encosta_pegamento:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_pegamento.json)|14×25|1.0|508.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_pegamento.png) · `55ed525a717da36195f3a1b23803a79bec2e5f5b53cd93aa9f48ff6b3295e456`|
+|[H3_oficio_encosta_gres:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_gres.json)|64×64|1.0|507.6|[rejeitado](../art_rejeitados/oficios_exclusivos/oficio_encosta_gres.png) · `06f44eeb52d6a58493b6d71005b11397a109a1ea660bb1d33059c6b9d1e3e801`|
+|[H3_oficio_encosta_hastes:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_hastes.json)|20×17|1.0|506.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_hastes.png) · `2495029b28b524a3c632f291704be4710bbd5c30e2fbaef9929d539467e6320a`|
+|[H3_oficio_encosta_piso_ceramico:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_piso_ceramico.json)|64×64|1.0|505.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_piso_ceramico.png) · `2ff1658753971ea8681f2591b5a37236c3b006b2cfebff02d25b8b3bbb9471bc`|
+
+### Provas de interação em 9fe7f774
+
+* [Vida livre](encosta/revisao/rota_feminino.txt) e [história](encosta/revisao/rota_masculino.txt). Nos dois percursos, 5.512 passos da simulação ao ar livre, plantio à venda no dia 7, dois destinos da mesma massa testados separadamente. A rota de mel rendeu 720. Na encomenda de baunilha o par rendeu 900. Os estoques cheios e os toques repetidos preservaram o lote. As recargas conferiram a persistência entre estágios.
+* [Colheita](encosta/revisao/masculino_vagens_1x.png), [secagem](encosta/revisao/masculino_secando_1x.png) e [retirada](encosta/revisao/masculino_curada_1x.png) com o segundo protagonista.
+* [205 verificações de circulação, 6.283 de mapa, 153 de história e a sequência da enxada](encosta/revisao/mm35.txt). A falha da primeira CI veio da busca da pista entre filhos diretos após a introdução da rolagem. A prova percorre os rótulos da lista e confere unicidade, altura, visibilidade e largura.
+* [Auditoria de procedência](encosta/revisao/originais.txt). O teste reabre o PNG de cada resposta, confere o recorte alfa, o hash, o débito e as duas pontas de saldo.
