@@ -2,9 +2,9 @@
  "schema": 1,
  "nota": "Medidas na composição de 96 × 78 px com batente e respiro, ver Obsidian/PESCA_E_POLEIRO.md. Revalidar arquitetura_tests.gd ao mudar a arte.",
  "galinheiro": {
-  "arte": "sprites/oficio_pesqueiro_capoeira",
-  "porta_px": [13, 34],
-  "portinhola_px": [64, 80],
+  "arte": "sprites/galinheiro_casa_poedeiras",
+  "porta_px": [12, 33],
+  "portinhola_px": [60, 76],
   "fonte": "medicao manual sobre a grade; porta = moldura externa"
  }
 }

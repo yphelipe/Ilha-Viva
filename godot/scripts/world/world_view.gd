@@ -154,7 +154,7 @@ const SPRITES := {
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
 	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/oficio_pesqueiro_capoeira", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
+	"galinheiro": {"arte": "sprites/galinheiro_casa_poedeiras", "ancora": "canto", "ox": 2},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pomar": {"arte": "sprites/arvore_fruta_f1", "ancora": "pe"},       # MM13: laranjeira colhivel (estado f1 com fruta / f2 sem fruta)
@@ -269,7 +269,7 @@ const SOMBRAS := {
 	"varal": {"rx": 20.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
 	"mesa_feira": {"rx": 18.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"cerca_quebrada": {"rx": 17.0, "ry": 2.5, "a": 0.12, "dy": 1.0},
-	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"galinheiro": {"rx": 42.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
 	"composteira": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
@@ -386,7 +386,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		if o.id=="padaria": tx=fornada.telhas(tx)
 		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
-		if o.id=="galinheiro": tx=ImageTexture.create_from_image(preload("res://scripts/world/aviario_view.gd").fachada(tx))
+		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:

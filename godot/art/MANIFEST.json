@@ -28950,6 +28950,83 @@
    "status": "rejeitado",
    "note": "A low flat scatter of loose straw, isolated thin horizontal bent stalks of straw on a coop floor. Several pale golden st",
    "selecao_oficios": "Silhueta de uma casinha."
+  },
+  "candidatos/galinheiro_producao/galinheiro_producao_a": {
+   "file": "art_candidatos/galinheiro_producao/galinheiro_producao_a.png",
+   "w": 93,
+   "h": 70,
+   "sha256": "9d34be618c0bd9282051b6097301497eae094c2a9d1d25df6a252a4df295388c",
+   "pixellab_job": "H3_galinheiro_producao_a:sync",
+   "ledger_id": "H3_galinheiro_producao_a",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A small hen house with a broad steep roof of blue grey slate shingles in clearly separated overlapping rows, dark ridge ",
+   "motivo": "Variante nao escolhida (15/12/2026): telhado de ardosia chapado ou detalhe inconsistente frente a variante e; mantida so para auditoria de custo."
+  },
+  "candidatos/galinheiro_producao/galinheiro_producao_b": {
+   "file": "art_candidatos/galinheiro_producao/galinheiro_producao_b.png",
+   "w": 95,
+   "h": 71,
+   "sha256": "79bc3610cacfce6f4461de1cb148a4059b8f2a39a4a7cf42f6ac69bdedda47a8",
+   "pixellab_job": "H3_galinheiro_producao_b:sync",
+   "ledger_id": "H3_galinheiro_producao_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Cozy farmyard hen house, front elevation. Deep teal green shingle roof with mossy patches and layered rows of round shin",
+   "motivo": "Variante nao escolhida (15/12/2026): telhado de ardosia chapado ou detalhe inconsistente frente a variante e; mantida so para auditoria de custo."
+  },
+  "candidatos/galinheiro_producao/galinheiro_producao_c": {
+   "file": "art_candidatos/galinheiro_producao/galinheiro_producao_c.png",
+   "w": 94,
+   "h": 71,
+   "sha256": "2c7505335b283eb0ee39ad6666a47040656c56fe64909ec948acd06a9ad9c147",
+   "pixellab_job": "H3_galinheiro_producao_c:sync",
+   "ledger_id": "H3_galinheiro_producao_c",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Rustic poultry house with a high steep roof of warm grey slate tiles and a stone chimney-like vent, cream limewash walls",
+   "motivo": "Variante nao escolhida (15/12/2026): telhado de ardosia chapado ou detalhe inconsistente frente a variante e; mantida so para auditoria de custo."
+  },
+  "candidatos/galinheiro_producao/galinheiro_producao_d": {
+   "file": "art_candidatos/galinheiro_producao/galinheiro_producao_d.png",
+   "w": 95,
+   "h": 70,
+   "sha256": "8b8d78c76348ce94bf51cbfb371986fdd2c6480a88e3e2fd63b11cf2fb6169d7",
+   "pixellab_job": "H3_galinheiro_producao_d:sync",
+   "ledger_id": "H3_galinheiro_producao_d",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Cozy farmyard hen house, front elevation. Roof of blue slate shingles drawn as many small overlapping rounded scales in ",
+   "motivo": "Variante d: telhas legiveis mas faixa vermelha na cumeeira, ninho de palha e porta de celeiro destoam; nao escolhida frente a e."
+  },
+  "candidatos/galinheiro_producao/galinheiro_producao_e": {
+   "file": "art_candidatos/galinheiro_producao/galinheiro_producao_e.png",
+   "w": 94,
+   "h": 78,
+   "sha256": "37d7d79a091b65a3c5f935059d9be85ed0f619bbe060b8ca825eb716b8f1c524",
+   "pixellab_job": "H3_galinheiro_producao_e:sync",
+   "ledger_id": "H3_galinheiro_producao_e",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Small hen house, front elevation. Steep roof covered in clearly visible individual overlapping slate shingles in stagger"
+  },
+  "sprites/galinheiro_casa_poedeiras": {
+   "file": "godot/art/sprites/galinheiro_casa_poedeiras.png",
+   "w": 94,
+   "h": 78,
+   "sha256": "37d7d79a091b65a3c5f935059d9be85ed0f619bbe060b8ca825eb716b8f1c524",
+   "pixellab_job": "H3_galinheiro_producao_e:sync",
+   "ledger_id": "H3_galinheiro_producao_e",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Small hen house, front elevation. Steep roof covered in clearly visible individual overlapping slate shingles in stagger",
+   "uso": "Casa das Poedeiras (galinheiro da fazenda). Substitui a capoeira de telhado vermelho REPROVADA pela direcao em 15/12/2026. Variante e de 5 (a-e, 5 creditos H3). Aceite artistico pendente de Yan."
   }
  },
  "verificacao_mm27": {

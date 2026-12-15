@@ -9,25 +9,24 @@ Atualizado em 15/12/2026. Produção principal transferida do Codex para Claude.
 - PRs abertas examinadas: #33 (alas da vila), #35 (Encosta da Baunilha, passarelas, apicultura), #37 (rota Foz→Encosta), #38 (primeira pescaria e galinheiro); #11–#32 são a cadeia experimental/QA empilhada (cada uma sobre a anterior).
 
 ## 2. Etapa atual
-**P0 · Recuperação e arquitetura** (concluída nesta publicação): base escolhida, ledger conciliado, ZIP de referências lido (83 arquivos, 81 distintos, mesmo conjunto catalogado em `MM40B_83_REFERENCIAS.md`).
-**P1 · Casa das Poedeiras (galinheiro) – construção central de telhado vermelho REPROVADA pela direção.** Diagnóstico: arte `oficio_pesqueiro_capoeira` (96×75) é chapada, sem contorno escuro, telhado em placa única sem telhas legíveis, parede baixa, porta e janela sem moldura; destoa do acabamento de `casa_d` (régua de acabamento).
-Próximas entregas, em ordem: P1 nova fachada do galinheiro (PixelLab, com sombra/base/terreno) → P2 revisão das demais construções da fazenda e da vila contra a régua → P3 vegetação por ambiente, caminhos e colisões → P4 interiores com personalidade → P5 animais e personagens (masculino/ferramentas) → integração das branches paralelas.
-
+**P1 · Casa das Poedeiras (galinheiro) — ENTREGUE como candidato, aguardando aceite de Yan.** A construção central de telhado vermelho (capoeira `oficio_pesqueiro_capoeira`, 96×75, chapada, sem contorno, telhado em placa única, composição por sobreposição de peças) foi substituída por arte própria `sprites/galinheiro_casa_poedeiras` (94×78): telhado de ardosia azul com telhas individuais e lucarna, reboco claro com enxaimel castanho, embasamento de pedra, porta humana à esquerda (px 12–33, alinhada à célula-gatilho) e portinhola com rampa à direita (px 60–76). Sombra de contato reforçada (rx 42, alfa 0,24). Pegada de colisão recalculada (faixa dy=-4 agora bloqueia: 14 px de telhado) via `tools/make_layout.py`.
+Próximas entregas, em ordem: P2 revisão das demais construções da fazenda e da vila contra a régua (casa_d é a régua de acabamento; mercearia/Teo/oficina/celeiro/estufa a auditar) → P3 vegetação por ambiente, caminhos e colisões → P4 interiores com personalidade → P5 animais e personagens (masculino/ferramentas) → integração das branches paralelas (`arquitetura-vila-3`, `jarbas/plantas-vila-dez14`).
 ## 3. Artes criadas e efetivamente integradas
-Nenhuma nova nesta publicação (ver seção 4). Inventário herdado: 2.255 ativos no manifesto, 1.334 PNG.
-
+| Arte | Estado | Observação |
+|---|---|---|
+| `sprites/galinheiro_casa_poedeiras` (94×78, H3, variante e) | **Integrada na cena** (candidato, sem aceite artístico) | Substitui a capoeira vermelha. Testes `arquitetura`, `mm12_id`, `mm11`, `obras_prop` verdes. |
+| variantes a, b, c, d | Geradas e **rejeitadas** (custo registrado) | a/c: telhado azul chapado; b: telhado ondulado sem telhas; d: faixa vermelha, ninho de palha e porta de celeiro destoam. Em `art_candidatos/galinheiro_producao/`. |
+Limitações vistas na captura: a "musgo" na cumeeira lê-se como pingos ocres; o telhado azul é mais frio que o restante da fazenda (intencional: identidade própria, mas precisa de aprovação); o postigo/rampa convivem com sobras de objetos antigos (barril e tábua) na soleira.
 ## 4. Créditos PixelLab
-- Saldo real confirmado pela API em 15/12/2026: **446,6**. Ledger conciliado (`pixellab_saldo.consultar()` → "ledger confere", 0 pendências).
-- **Divergência encontrada e conciliada:** o ledger de `1e88eb3f` dizia 455,6; a API informou 446,6. Foram 9,0 créditos debitados fora de qualquer ledger publicado (provavelmente execução local do Codex não publicada; nenhuma branch remota tem entrada posterior). Registrado como `CONC_001` (`tools/conciliar_saldo.py`, saldo lido da API, nunca digitado). **Pendência: Yan/Codex confirmarem a origem dos 9,0.**
-- Gastos desta produção: 0,0 até aqui.
+- Saldo real confirmado pela API: **441,6** (446,6 → 441,6 após 5 pedidos de 1,0 do galinheiro). Ledger concilia (`pixellab_saldo.consultar()`).
+- **Divergência inicial conciliada:** o ledger de `1e88eb3f` dizia 455,6; a API informou 446,6. Foram 9,0 créditos debitados fora de qualquer ledger publicado (provável execução local do Codex não publicada). Registrado como `CONC_001` (`tools/conciliar_saldo.py`, saldo lido da API, nunca digitado). **Pendência: Yan/Codex confirmarem a origem dos 9,0.**
+- Gastos desta produção (lote H3, arquitetura): 5,0 — `H3_galinheiro_producao_a…e`, 1 aproveitado, 4 rejeitados.
 - Política vigente (14/12): saldo existente como único limite, sem reserva nem cota; sem compra/recarga/saldo negativo.
-
 ## 5. Testes e problemas
-Ainda não executados nesta branch (apenas o ledger/arte): `check_art` OK (ARTE_PROCEDENCIA_OK). Problema conhecido: `import.log`/`mm14.log` e `*.uid` surgem como mudanças após testes; não commitar os logs.
-
+Godot 4.6.3 headless: `arquitetura_tests` OK (corrigido: a arte nova substitui a composição `aviario_view.fachada`; teste agora mede a arte real), `mm12_id` 250/0, `mm11` 163/0, `obras_prop` 154/0. Gates Python: `check_art`, `check_escala`, `check_implantacao`, `check_mapa_estrutura` OK; `make_layout.py` regenerado (só o objeto `galinheiro` mudou). **Ainda não executados nesta branch:** CI espelho completo, QA em cena completo, APK, aparelho físico.
+Problemas: `*.uid` e `import.log`/`mm14.log` aparecem como mudanças após rodar o Godot (não commitados).
 ## 6. Capturas reais do jogo
-Antes (HEAD 1e88eb3f, Godot 4.6.3 headless/xvfb 1170×540): `Obsidian/producao/antes_casa_galinheiro.png` (a construção reprovada ao centro).
-
+Godot 4.6.3 (xvfb, 1170×540, HUD, mesma câmera e hora): `Obsidian/producao/antes_depois_galinheiro.png` (acima: antes, HEAD 1e88eb3f; abaixo: depois), `antes_casa_galinheiro.png`, `depois_casa_galinheiro.png`, `antes_comparativo_casa_d_galinheiro.png`.
 ## 7. APK
 Último APK ARM64 de teste publicado pelo PR #38: **41.554.095 bytes** (41.504.009 → 41.554.095, +0,050086 MB). Meta de crescimento do projeto: 400 MB de conteúdo útil (AGENTS.md). Este trabalho ainda não gerou APK.
 
