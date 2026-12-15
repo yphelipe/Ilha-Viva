@@ -76,7 +76,9 @@ func rodar() -> void:
 			if d==Vector2i.DOWN:
 				assert(sp.self_modulate.a==1.0)
 	print("POMAR árvores=",total," lados livres=",livres," atenuadas por trás=",ocultas)
-	assert(total==12 and livres==47 and ocultas==12)
+	# 15/12/2026: a Casa das Poedeiras PixelLab nao cobre mais a celula (22,4) (0/256 pixels opacos; a pegada de 21 celulas termina em x=22 so nas fileiras 5..7). Todos os 48 lados das 12 arvores ficam livres.
+	assert(total==12 and livres==48 and ocultas==12)
+	assert(s._pe_livre(F._centro(Vector2i(22,4))) and s.lay.objeto_em(Vector2i(22,4)) != "galinheiro")
 	for pm in w._pomares:
 		s.flores_colhidas[pm.id] = s.day
 	w.atualizar(0.0)

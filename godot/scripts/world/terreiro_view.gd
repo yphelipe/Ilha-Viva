@@ -61,7 +61,8 @@ func atualizar(s: Object, exterior: bool) -> void:
 	var vagas: int = s.vagas_galinheiro
 	var entrega := vagas + 2 * int(s.entregas.get("ampliacao",0))
 	obra_ninho.visible = exterior and vagas == base and entrega > base
-	obra_saida.visible = exterior and vagas < base+4 and entrega >= base+4
+	# Cada estado e uma fachada inteira (arte PixelLab): com 4 vagas e duas encomendas a obra do ninho vem primeiro; a da saida so com o abrigo pronto (6 vagas).
+	obra_saida.visible = exterior and vagas == base+2 and entrega >= base+4
 	alpendre.visible = exterior and vagas >= base+4
 	ovos.visible = exterior and s.ovos_prontos > 0
 	lote.visible = exterior and s.ovos_prontos > 1

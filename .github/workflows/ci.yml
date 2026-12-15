@@ -184,7 +184,7 @@ jobs:
           grep -qx SOLO_MM41_OK mm40b.log
           grep -qx TRILHAS_MM41_OK mm40b.log
           grep -q '^COCHO_MM41_OK ' mm40b.log
-          grep -qx 'POMAR árvores=12 lados livres=47 atenuadas por trás=12' mm40b.log
+          grep -qx 'POMAR árvores=12 lados livres=48 atenuadas por trás=12' mm40b.log
           grep -qx POMAR1_MM45_OK mm40b.log
           grep -qx AGUA_MM40B_OK mm40b.log
           grep -q '^VARANDA_MM40B .*falhas=0$' mm40b.log
