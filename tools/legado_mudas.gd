@@ -23,7 +23,7 @@ func _init():
 				assert(s.de_dict(s.para_dict())=="" and s.pos==pe)
 				n+=1
 		assert(n==32,str(n))
-		for k in [R.CORTE,R.REGA,R.PESO,R.ENVIO]:
+		for k in [R.CORTE,R.REGA,R.PESO,R.ENVIO,R.PRIMEIRA,R.COMENTARIO]:
 			var ruim:=base.duplicate(true)
 			ruim.progresso.stats[k]=2
 			assert(F.new().de_dict(ruim)!="")
@@ -32,7 +32,7 @@ func _init():
 			assert(s.Mares.alta(s)==(hora==830))
 			var guia:=G.new()
 			guia.marcar(s,Vector2i(7,9))
-			assert(guia.distancias.size()==5417 and s.lay.mundo.destinos.size()==50)
+			assert(guia.distancias.size()==5425 and s.lay.mundo.destinos.size()==50)
 			for xy in s.lay.mundo.destinos.values():
 				assert(guia.distancias.has(Vector2i(xy[0],xy[1])),str(xy))
 			for x in range(25,37):

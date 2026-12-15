@@ -112,12 +112,14 @@ func guardar_posto(nome:String):
 		var base:=OS.get_environment("SLOTS36").path_join(s.avatar+"_"+nome)
 		assert(DirAccess.copy_absolute(ProjectSettings.globalize_path(arquivo),base+".json")==OK)
 		var file:=FileAccess.open(base+".xy",FileAccess.WRITE)
-		file.store_line("%d %d"%[roundi(centro.x),roundi(centro.y)])
+		var piso:Vector2=sp.get_canvas_transform()*Vector2(88,152)
+		file.store_line("%d %d %d %d"%[roundi(centro.x),roundi(centro.y),roundi(piso.x),roundi(piso.y)])
 		file.close()
 
 func despachar():
 	await trecho(Vector2i(82,16))
 	await entrar("entreposto",9)
+	assert("à direita" in R.pista(s))
 	await guardar_posto("longe")
 	var sp:Sprite2D=m.world.rota.maquinas.entreposto[1]
 	var centro:=sp.get_global_transform_with_canvas()*sp.get_rect().get_center()
@@ -166,6 +168,44 @@ func despachar():
 	await rua()
 	reabrir()
 
+func visita_lucia():
+	await trecho(Vector2i(50,18))
+	esperar(481)
+	await quadros(8)
+	var loja=m.world.quintais.quadra
+	assert(loja.vaso.is_visible_in_tree()==(s.day==6))
+	await create_timer(1.4).timeout
+	print("VASO ",loja.vaso.get_global_transform_with_canvas().origin," ",s.day)
+	await comparar_hud("vaso_dia"+str(s.day))
+	if s.day==5: return
+	var st:Dictionary=s.prog.stats
+	assert(st.get(R.PRIMEIRA)==5 and not st.has(R.COMENTARIO))
+	var legado=st.duplicate(true)
+	legado.erase(R.PRIMEIRA)
+	assert(R.validar(legado,6))
+	var original:Dictionary=s.para_dict().duplicate(true)
+	var antigo:Dictionary=original.duplicate(true)
+	antigo.progresso.stats=legado
+	assert(s.de_dict(antigo)=="" and R.vaso(s))
+	reabrir()
+	assert(R.vaso(s) and s.gold==435)
+	assert(s.de_dict(original)=="")
+	await entrar("mercearia",8)
+	await eixo(Vector2.LEFT,4)
+	await falar("lucia")
+	assert(s.prog.stats.get(R.COMENTARIO)==6)
+	reabrir()
+	assert(s.prog.stats.get(R.COMENTARIO)==6)
+	assert("salicórnia da Foz" not in s.conversar_com("lucia").texto)
+	await eixo(Vector2.RIGHT,8)
+	await rua()
+	assert(loja.vaso.is_visible_in_tree() and s.gold==435)
+	var vasos:=0
+	for filho in loja.vaso.get_parent().get_children():
+		if filho is Sprite2D and filho.texture==loja.vaso.texture: vasos+=1
+	assert(vasos==1)
+	print("VASO_OK ",s.avatar," conversa e remessa únicas")
+
 func rodar():
 	var modo:="historia" if OS.get_environment("ROTA_AVATAR")=="masculino" else "vida_livre"
 	s=F.nova_carreira_configurada(F.Perfis.criar(modo,"classico",true))
@@ -181,12 +221,18 @@ func rodar():
 		match dia:
 			1: await estufa_rio()
 			2: await levar_muda()
-			5: await despachar()
+			5:
+				await despachar()
+				await visita_lucia()
+		if dia in [2,3,4]:
+			reabrir()
+			for dado in ["Entreposto da Mata","6h–22h","1 nabo","165"]: assert(dado in R.pista(s))
 		assert(s.loc=="fazenda")
 		await dormir()
 		await sair()
 	reabrir()
 	assert(s.day==6 and s.prog.stats[R.ENVIO]==5)
+	await visita_lucia()
 	print("ROTA36_OK ",modo," ",s.avatar," ",s.gold," passos=",passos)
 	await encerrar()
 	quit()

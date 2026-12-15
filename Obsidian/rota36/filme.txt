@@ -1,0 +1,45 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 06:10
+COSTA_TRECHO (14, 56) alvo=(14, 56) sol
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 } 08:20
+SERRA (14, 56) { "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 }
+COSTA_TRECHO (37, 58) alvo=(37, 58) sol
+ALVO fazenda(37, 58){ "tipo": "viveiro_abrir", "ok": true, "rotulo": "Abrir o viveiro comunitário" } 09:10
+MAPA_CABO estufim passos=8
+COSTA_TRECHO (30, 59) alvo=(30, 59) sol
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "estaquia", "rotulo": "Plantar 1 salicórnia", "ok": true, "alvo": (4, 6), "dia": 1 } 09:40
+POSTO estufim (4, 7) estaquia 09:40
+ALVO estufim(13, 6){ "tipo": "natureza", "op": "irrigar", "rotulo": "Regar a estaca", "ok": true, "alvo": (13, 5), "dia": 1 } 10:10
+POSTO estufim (13, 6) irrigar 10:10
+EIXO estufim(13, 8)(216.0, 136.0001){  }
+EIXO estufim(8, 8)(135.5, 136.0001){  }
+EIXO estufim(8, 10)(135.5, 167.5001){  }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO feminino dia=2
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 3 noite(s) · Úmido", "ok": false } 06:20
+COSTA_TRECHO (24, 53) alvo=(24, 53) chuva
+FILME 38 (30, 59) 08:10
+EIXO estufim(4, 10)(73.0, 174.0){  }
+EIXO estufim(4, 7)(73.0, 118.0){  }
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 2 } 08:30
+EIXO estufim(8, 7)(136.0, 117.0){  }
+EIXO estufim(8, 10)(136.0, 169.5){  }
+FILME 150 (37, 58) 09:00
+FILME 315 (50, 18) 10:30
+FILME 434 (82, 16) 11:30
+EIXO entreposto(5, 5)(88.0, 88.0){  }
+ALVO entreposto(5, 5){ "tipo": "natureza", "op": "pesar", "rotulo": "Reservar 1 muda para a vila", "ok": true, "alvo": (5, 4), "dia": 2 } 11:40
+POSTO entreposto (5, 5) pesar 11:40
+EIXO entreposto(5, 8)(88.0, 137.5001){  }
+EIXO entreposto(14, 8)(235.0, 137.5001){  }
+ALVO entreposto(14, 8){ "tipo": "ler", "rotulo": "Balcão de despacho", "texto": "Despacho à direita · leve 1 nabo por 165 moedas.", "ok": true, "faixa": true } 12:00
+EIXO entreposto(5, 8)(88.0, 133.0001){  }
+EIXO entreposto(5, 9)(88.0, 154.0001){  }
+FILME 611 (69, 19) 13:00
+FILME36_OK 619

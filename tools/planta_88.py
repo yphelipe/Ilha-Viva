@@ -5,8 +5,12 @@ from pathlib import Path
 import sys
 import arquitetura_vila
 import padaria_moinho
+import rota_mudas
+import rotas_natureza
 
 d=json.loads(Path('godot/data/farm_layout.json').read_text())
+rota_mudas.desfazer(d)
+rotas_natureza.desfazer(d)
 arquitetura_vila.desfazer(d['salas'])
 padaria_moinho.desfazer(d)
 import enseada_fibras, caminho_pescadores

@@ -110,6 +110,9 @@ def pacote(arquivo):
                 assert sha256((ROOT/"godot"/nome[7:]).read_bytes()).hexdigest() == digest
                 resumo[digest] = (res, z.getinfo(nome).compress_size)
     print("OFICIOS_APK", len(fontes), "texturas", sum(x[1] for x in resumo.values()), "bytes ZIP")
+    rota = [n for res, n in resumo.values() if "/oficio_rota_" in res]
+    assert len(rota) == 21
+    print("OFICIOS_ROTA", len(rota), "texturas", sum(rota), "bytes ZIP")
     return resumo
 
 

@@ -7,22 +7,33 @@ const CORTE="muda_corte"
 const REGA="muda_rega"
 const PESO="muda_peso"
 const ENVIO="muda_envio"
+const PRIMEIRA="muda_primeira"
+const COMENTARIO="muda_comentario"
 const PRECO=165
 const SALAS=["estufim","entreposto"]
 
 static func validar(st:Dictionary,dia:int)->bool:
-	for k in [CORTE,REGA,PESO,ENVIO]:
+	for k in [CORTE,REGA,PESO,ENVIO,PRIMEIRA,COMENTARIO]:
 		if not st.has(k): continue
 		if not Tx.quantidade_valida(st[k]) or st[k]<=0 or st[k]>dia: return false
 		if not st.has(Horto.ABERTURA) or st[k]<st[Horto.ABERTURA]: return false
 	if st.has(REGA) and (not st.has(CORTE) or st[REGA]<st[CORTE]): return false
 	if st.has(PESO) and st[PESO]<=st.get(ENVIO,0): return false
+	if st.has(PRIMEIRA) and st[PRIMEIRA]>st.get(ENVIO,0): return false
+	if st.has(COMENTARIO) and (not st.has(ENVIO) or st[COMENTARIO]<=st.get(PRIMEIRA,st[ENVIO])): return false
 	return true
+
+# Saves da primeira revisão só conheciam a última remessa.
+static func vaso(s:Object)->bool:
+	var st:Dictionary=s.prog.stats
+	return st.has(ENVIO) and s.day>st.get(PRIMEIRA,st[ENVIO])
 
 static func pista(s:Object)->String:
 	var st:Dictionary=s.prog.stats
 	if not st.has(Horto.ABERTURA): return "Abra o viveiro na Travessia do Rancho."
-	if st.has(PESO): return "Despacho à direita · leve 1 nabo por 165 moedas."
+	if st.has(PESO):
+		if s.loc=="entreposto": return "Despacho à direita · leve 1 nabo por %d moedas."%PRECO
+		return "Reserva no Entreposto da Mata · 6h–22h · 1 nabo por %d moedas."%PRECO
 	if s.inv.get("muda_salina",0)>0:
 		if st.get(ENVIO,0)==s.day: return "A próxima pesagem abre amanhã."
 		return "Pese a muda no Entreposto da Mata."
@@ -91,6 +102,7 @@ static func aplicar(s:Object,ctx:Dictionary)->Dictionary:
 		"expedir":
 			if not s._cabe_ouro(PRECO) or not s._gastar("nabo",1): return cheio
 			st.erase(PESO)
+			if not st.has(PRIMEIRA): st[PRIMEIRA]=st.get(ENVIO,s.day)
 			st[ENVIO]=s.day
 			s.gold+=PRECO
 			msg="Lúcia · Nabo para a sopa e muda para o quintal! +165"

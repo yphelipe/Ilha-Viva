@@ -953,3 +953,9 @@ A silhueta vazia identifica o imóvel. Uma porta exterior continua levando a uma
 Por decisão permanente de Yan, toda arte visível de Ilha Viva exige origem PixelLab comprovada, inclusive cada frame, piso, parede, planta, efeito, ícone, menu, botão e elemento de HUD. Conferir arquivo, hash, registro, vetos e coerência no jogo antes de integrar. Nenhuma referência, captura, arte de outro gerador, desenho procedural ou peça provisória serve de ativo. Código pode recortar, montar, animar e posicionar peças verificadas. Conservar originais e registrar pendências de legado. Testes técnicos não concedem aprovação visual.
 
 [Conferência das dez referências, vistas sem móveis, percurso e limites](evidencias/arquitetura_vila/README.md). Comparar escala, perspectiva, luz, sombra, contorno e paleta em 1× e 2×. Material de análise permanece fora do APK.
+
+### #36 · Rota das Mudas
+
+A [rota](ROTA_DAS_MUDAS.md) liga os serviços da vila, a Foz e o caminho da Encosta. A Casa das Mudas (30,59) usa a travessia comunitária já aberta. Na maré baixa, colha salicórnia. Plante na mesa e regue na cisterna. A estaca vira muda depois da noite. Pese a muda no Entreposto da Mata (82,16) para reservar o pedido. Os dois salões recebem das 6h às 22h. A reserva atravessa noites e recargas, sem prazo de perda. Entregue 1 nabo à direita por 165 moedas, no máximo uma vez por dia. Um toque distante só aproxima. De perto, mão ou toque no balcão confirmam. O diário troca a direção local pelo nome do posto e o horário ao sair.
+
+No dia seguinte à primeira entrega, Lúcia expõe a salicórnia ao lado da mercearia e comenta a origem uma vez em conversa comum. Novos pedidos mantêm o mesmo vaso. A data da primeira entrega fica separada da última e o save legado aceita a data conhecida. Nenhum destino adicional para o vaso. Permanecem 50 destinos nas duas marés.

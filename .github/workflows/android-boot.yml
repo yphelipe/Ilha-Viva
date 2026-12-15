@@ -81,6 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           python -B tools/auditar_oficios.py dist/Fazenda.apk | tee boot_out/oficios.txt
+          grep '^OFICIOS_ROTA ' boot_out/oficios.txt | sed 's/^/::notice title=Rota das Mudas::/'
           grep '^OFICIOS_APK ' boot_out/oficios.txt | sed 's/^/::notice title=Texturas dos oito interiores::/'
           echo "::notice title=SHA-256 dos ofícios::$(sha256sum dist/Fazenda.apk | cut -d' ' -f1)"
           export ROTA_AVATAR=feminino BROA_SLOT="$RUNNER_TEMP/broa.json" COSTA_OUT="$PWD/boot_out/broa"
@@ -233,13 +234,13 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/tmp-integracao-cabo-30" ]; then TINTURA_REFERENCIA=boot_out/carreira/tinturaria_feminino/fase5_2x.png python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json boot_out/android --fibras; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json.bako.json boot_out/android --bako; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/baunilha.json" boot_out/android --baunilha; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/mudas_android.py "$RUNNER_TEMP/mudas" boot_out/android/mudas; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/alas-vila-revisao" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py boot_out/vila boot_out/android --vila; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/baunilha.json" boot_out/android --baunilha; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then bash tools/rota36_android.sh; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/alas-vila-revisao" ]; then python3 -B tools/quadra_android_g2b.py boot_out/vila boot_out/android --vila; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi
       - name: Registrar deslocamento efetivo no emulador

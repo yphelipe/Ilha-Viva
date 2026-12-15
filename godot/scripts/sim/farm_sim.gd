@@ -2435,7 +2435,11 @@ func conversar_com(id: String) -> Dictionary:
 			r.expressao = "feliz"
 			r.ponta = true
 	if id == "lucia" and _perto_do_morador(id) and not feira_aberta() and r.texto == texto_base and not r.get("mesa",false):
-		if prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
+		if Natureza.R.vaso(self) and not prog.stats.has(Natureza.R.COMENTARIO):
+			r.texto = "Viu o vaso lá fora? É a sua salicórnia da Foz. Veio pelo Entreposto e já soltou uma folha!"
+			r.expressao = "feliz"
+			prog.stats[Natureza.R.COMENTARIO] = day
+		elif prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
 			r.texto = "Viu a caixa na entrada? Os seus nabos vão na sopa de hoje. Guardei as folhas para o caldo."
 			prog.stats["fala_nabos"] = 1
 	# Só substituir a primeira fala normal, presencial, sem encobrir eventos ou serviços.

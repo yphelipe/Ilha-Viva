@@ -20,6 +20,11 @@ def log():
     return adb("logcat", "-d", "-v", "brief").decode(errors="replace")
 
 
+def entrar(act,pasta,nome):
+    abrir(act,pasta,nome)
+    esperar("ILHA_VIVA_CENA entreposto ")
+
+
 def registrar(pasta, nome, atos):
     linhas = log()
     (pasta / (nome + ".log")).write_text(linhas)
@@ -64,9 +69,9 @@ def visita(act, slots, pasta, avatar):
     inicial = json.loads(origem.read_bytes())
     condicao(inicial["loc"]=="entreposto" and inicial["avatar"]==avatar and inicial["inv"]["nabo"]==1,
              "Sem nabo da horta")
-    x,y = [int(i)*2 for i in origem.with_suffix(".xy").read_text().split()]
+    x,y,porta_x,porta_y = [int(i)*2 for i in origem.with_suffix(".xy").read_text().split()]
     instalar(origem)
-    abrir(act, pasta, avatar+"_chegada")
+    entrar(act, pasta, avatar+"_chegada")
     # 10 casas até o móvel. Interromper antes da chegada e observar parado.
     adb("shell", f"input tap {x} {y}; input swipe 104 427 104 280 420")
     esperar("ILHA_VIVA_MUDAS_CANCELAR")
@@ -75,7 +80,7 @@ def visita(act, slots, pasta, avatar):
     registrar(pasta, avatar+"_cancelar", [])
     # De volta ao eixo da saída por toque no piso livre.
     adb("logcat","-c")
-    tocar(x-320, y+68)
+    tocar(porta_x, porta_y)
     esperar("ILHA_VIVA_MUDAS_PARADA (5, 9)")
     adb("shell","input","swipe",104,390,104,532,530)
     esperar("ILHA_VIVA_MUDAS_PORTA fazenda")
@@ -91,12 +96,12 @@ def visita(act, slots, pasta, avatar):
     registrar(pasta, avatar+"_aproximar", [])
     previo = salvar(pasta, avatar+"_antes", inicial, False)
     condicao([int(i//16) for i in previo["pos"]]==[15,8], "Fora do centro")
-    abrir(act,pasta,avatar+"_retomar")
+    entrar(act,pasta,avatar+"_retomar")
     duplo(x,y)
     esperar("ILHA_VIVA_MUDAS_ATO expedir")
     registrar(pasta,avatar+"_primeira",["expedir"])
     final = salvar(pasta,avatar+"_depois",previo,True)
-    abrir(act,pasta,avatar+"_reabrir")
+    entrar(act,pasta,avatar+"_reabrir")
     tocar()
     tocar(x,y)
     registrar(pasta,avatar+"_repetir",[])
@@ -112,7 +117,7 @@ def visita(act, slots, pasta, avatar):
                 continue
             nome=f"{avatar}_{coluna}_{via}"
             instalar(arq)
-            abrir(act,pasta,nome+"_antes")
+            entrar(act,pasta,nome+"_antes")
             duplo(1090,460) if via=="A" else duplo(x,y)
             esperar(f"ILHA_VIVA_MUDAS_ATO expedir {avatar} ({coluna}, 8)")
             registrar(pasta,nome,["expedir"])
@@ -137,7 +142,10 @@ def main(slots,pasta):
         for avatar in ["feminino","masculino"]:
             visita(act,slots,pasta,avatar)
     except Exception as exc:
-        (pasta/"erro.log").write_text(log())
+        linhas = log()
+        (pasta/"erro.log").write_text(linhas)
+        for linha in [l for l in linhas.splitlines() if "ILHA_VIVA_MUDAS_" in l or "SCRIPT ERROR" in l][-8:]:
+            aviso(linha[:220])
         foto(pasta,"erro")
         print("::error title=Entreposto Android::"+str(exc)[:480])
         raise

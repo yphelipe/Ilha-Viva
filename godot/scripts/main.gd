@@ -314,6 +314,8 @@ func _process(dt: float) -> void:
 			hud.fechar_leitura()
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
+		if OS.has_feature("android") and OS.is_debug_build():
+			print("ILHA_VIVA_CENA ",sim.loc," ",sim.celula())
 	world.atualizar(dt)
 	if acao_bloqueio > 0.0:
 		acao_bloqueio = maxf(0.0,acao_bloqueio-dt) if world.acao_ativa() else 0.0

@@ -37,7 +37,7 @@ func _encosta() -> RefCounted:
 		if arvores.has(obj.id):
 			obj.x=arvores[obj.id][0]
 			obj.y=arvores[obj.id][1]
-	for faixa in [[58, 30, 30, 'p', 'g'], [59, 29, 30, 'p', 'g'], [60, 25, 29, 'p', 'g'], [60, 30, 34, 'p', 'g'], [61, 28, 29, 'p', 'g'], [62, 27, 28, 'p', 'g'], [63, 27, 27, 'p', 'g'], [15, 82, 82, 'p', 'g'], [16, 81, 83, 'p', 'g'], [17, 81, 83, 'p', 'g'], [55, 27, 32, 'g', 'w'], [56, 26, 33, 'g', 'w'], [57, 26, 33, 'g', 'w'], [58, 28, 32, 'g', 'w'], [59, 29, 30, 'g', 'w']]:
+	for faixa in [[58, 30, 30, 'p', 'g'], [59, 29, 30, 'p', 'g'], [60, 25, 29, 'p', 'g'], [60, 30, 34, 'p', 'g'], [61, 28, 29, 'p', 'g'], [62, 27, 28, 'p', 'g'], [63, 27, 27, 'p', 'g'], [15, 82, 82, 'p', 'g'], [16, 81, 83, 'p', 'g'], [17, 81, 83, 'p', 'g'], [55, 26, 33, 'g', 'w'], [56, 26, 33, 'g', 'w'], [57, 26, 33, 'g', 'w'], [58, 28, 32, 'g', 'w'], [59, 29, 30, 'g', 'w']]:
 		var y:int=faixa[0]
 		var linha:String=s.lay.rows[y]
 		for x in range(faixa[1],faixa[2]+1):
@@ -462,7 +462,7 @@ func _init() -> void:
 	g.marcar(s,inicio)
 	print("MALHA_MUDAS antes=",anterior.distancias.size()," atual=",g.distancias.size())
 	if OS.get_environment("COSTA_MM40").is_empty():
-		if g.distancias.size()!=5417 or s.lay.mundo.destinos.size()!=50: falhas+=1
+		if g.distancias.size()!=5425 or s.lay.mundo.destinos.size()!=50: falhas+=1
 		for xy in s.lay.mundo.destinos.values():
 			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
 		for c in anterior.distancias:

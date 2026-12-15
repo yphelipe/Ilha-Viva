@@ -6,6 +6,7 @@ const ACESSO_LOJA = [Vector2i(47,17),Vector2i(48,17),Vector2i(48,18),Vector2i(49
 var veneziana: Sprite2D
 var reserva: Sprite2D
 var meada: Sprite2D
+var vaso: Sprite2D
 var sacaria: Sprite2D
 var recado: Sprite2D
 var cofo: Sprite2D
@@ -94,6 +95,8 @@ func montar(w:Object):
 	anexar(loja,"mov_loja_caixas",65,-31,Rect2(0,16,14,31))
 	meada=anexar(loja,"malha_pendente_mm48",16,-35)
 	meada.self_modulate=Color(1.5,0.65,0.8)
+	vaso=anexar(loja,"oficio_rota_muda",112,-30)
+	vaso.visible=false
 	sacaria=anexar(loja,"oficio_rua_safra",53,-27)
 	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
@@ -152,6 +155,7 @@ func atualizar(s:Object):
 	if not is_instance_valid(veneziana):
 		return
 	veneziana.visible=not s.lay.sala_aberta("mercearia",s.minute)
+	vaso.visible=s.Natureza.R.vaso(s)
 	sacaria.visible=not veneziana.visible
 	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
 	reserva.visible=int(s.entregas.get("ampliacao",0))==0

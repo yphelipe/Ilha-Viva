@@ -4,7 +4,7 @@ from rotas_natureza import trocar
 from mundo_mm24 import compilar
 
 PORTAS={"estufim":[30,59],"entreposto":[82,16]}
-ILHOTA={55:[(27,32)],56:[(26,33)],57:[(26,33)],58:[(28,32)],59:[(29,30)]}
+ILHOTA={55:[(26,33)],56:[(26,33)],57:[(26,33)],58:[(28,32)],59:[(29,30)]}
 RAMAL={58:[(30,30)],59:[(29,30)],60:[(25,29),(30,34)],61:[(28,29)],
        62:[(27,28)],63:[(27,27)],15:[(82,82)],16:[(81,83)],17:[(81,83)]}
 # Um corredor inteiro entre as lojas e a encosta. Preservar os IDs das copas.

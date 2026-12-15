@@ -120,6 +120,8 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
         time.sleep(5)
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
+        if regiao:
+            esperar("ILHA_VIVA_CENA " + dados["loc"] + " ")
         time.sleep(9)
         if regiao:
             from PIL import Image

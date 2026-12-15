@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+RUA loja_chuva_2x.png (808.0, 302.0) 732.25 chuva (808.0, 302.0)
+RUA loja_chuva_1x.png (808.0, 302.0) 732.25 chuva (808.0, 302.0)
+RUA loja_sol_2x.png (808.0, 302.0) 732.25 sol (808.0, 302.0)
+RUA loja_sol_1x.png (808.0, 302.0) 732.25 sol (808.0, 302.0)
+RUA loja_fechada_2x.png (808.0, 302.0) 1260.0 chuva (808.0, 302.0)
+RUA loja_fechada_1x.png (808.0, 302.0) 1260.0 chuva (808.0, 302.0)
+RUA quarto_720_2x.png (72.0, 126.0) 720.0 sol (144.0, 128.0)
+RUA quarto_720_1x.png (72.0, 126.0) 720.0 sol (144.0, 128.0)
+RUA quarto_1260_2x.png (72.0, 126.0) 1260.0 sol (144.0, 128.0)
+RUA quarto_1260_1x.png (72.0, 126.0) 1260.0 sol (144.0, 128.0)
+RUA_OK feminino

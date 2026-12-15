@@ -7,3 +7,57 @@ O ZIP das 17h12 foi conferido localmente, com o catálogo MM40B e a régua de 83
 Primeiro ensaio da integração em Godot 4.6.3 com ambos os avatares. Em cada ramo independente da mesma colheita a mão e o toque lançaram um pagamento único de 165 moedas. As três colunas ao sul do balcão são válidas. O ensaio Android tem sua própria matriz, com saves gerados pela caminhada. Aguardando CI.
 
 PixelLab de 505,6 para 479,6. 26 PNGs, 21 usados, cinco descartes e dois retornos transparentes sem débito. Originais e respostas em ledger/oficios_exclusivos. Aprovação em cena significa triagem técnica pelo executor sob delegação. Não atribui aprovação pessoal a Yan.
+
+## Como reconhecer o pedido
+
+|Leitura|Primeiro ensaio a 1×|Revisão a 1×|
+|---|---|---|
+|Terra úmida e bandeja, falta uma noite|![Rega inicial](rota36/teste1/irrigada_1x.png)|![Rega](rota36/feminino/irrigada_1x.png)|
+|Vaso alto, à esquerda do chapéu, pronto para levar|![Vaso inicial](rota36/teste1/muda_1x.png)|![Vaso destacado](rota36/feminino/muda_1x.png)|
+|Pesagem e pedido reservado|![Só na balança](rota36/teste1/pesada_1x.png)|![Também no despacho](rota36/feminino/pesada_1x.png)|
+
+A primeira pedra tinha juntas quase pretas e luzes azuis tão claras quanto os pratos da balança. O segundo e o terceiro ensaios de material voltaram sem pixels. A revisão reduz o contraste só da textura nova do entreposto ao montar o piso. O recibo e o PNG ficam intactos. A muda aparece no canto do despacho como indicação de reserva, sem criar uma segunda unidade no inventário. Depois da entrega, o vaso desaparece dos dois pontos e fica uma caixa lacrada até amanhã.
+
+|Carreira|Balcão com pedido|Balcão depois de entregar|
+|---|---|---|
+|Vida livre|![Pedido](rota36/feminino/aguarda_1x.png)|![Entregue](rota36/feminino/remessa_1x.png)|
+|História|![Pedido](rota36/masculino/aguarda_1x.png)|![Entregue](rota36/masculino/remessa_1x.png)|
+
+As imagens com HUD são do Godot desktop. A sequência mostra o produto acima da aba, o pé à frente do painel e o corredor inferior desimpedido. A máquina fica translúcida quando o pé passa por trás. A verificação visual é do executor, sem estudo de reconhecimento com jogadores. [Imagens em dois tamanhos, incluindo o mapa](rota36/feminino) e [segunda carreira](rota36/masculino).
+
+## A mesma câmera na integração e na revisão
+
+As vistas fixas de tools/vistas_rota36.gd usam a base integrada 3485c07e e o mapa revisado, com HUD às 10h10, sol e chuva na subida. São poses de comparação e ficam separadas da caminhada.
+
+|Local|Antes|Depois|Escala dupla|
+|---|---|---|---|
+|Praça|![Antes](rota36/antes/vila_1x.png)|![Depois](rota36/depois/vila_1x.png)|[antes](rota36/antes/vila_2x.png) · [depois](rota36/depois/vila_2x.png)|
+|Foz|![Antes](rota36/antes/foz_1x.png)|![Depois](rota36/depois/foz_1x.png)|[antes](rota36/antes/foz_2x.png) · [depois](rota36/depois/foz_2x.png)|
+|Margem|![Antes](rota36/antes/margem_1x.png)|![Depois](rota36/depois/margem_1x.png)|[antes](rota36/antes/margem_2x.png) · [depois](rota36/depois/margem_2x.png)|
+|Curva da serra|![Antes](rota36/antes/entreposto_1x.png)|![Depois](rota36/depois/entreposto_1x.png)|[antes](rota36/antes/entreposto_2x.png) · [depois](rota36/depois/entreposto_2x.png)|
+|Encosta|![Antes](rota36/antes/alto_1x.png)|![Depois](rota36/depois/alto_1x.png)|[antes](rota36/antes/alto_2x.png) · [depois](rota36/depois/alto_2x.png)|
+
+- Flores baixas nos quintais, juncos na água, samambaias e copa bifurcada na subida. As quatro árvores deslocadas conservam seus IDs e a camada de vegetação baixa não acrescenta bloqueios. A faixa ao norte da Casa das Mudas permanece água de estuário nas duas marés.
+- [Vila em uso](rota36/vila). A planta de #33 convive com o leme, o leito e a candeia de Teo, a bancada de encaixes e o estoque variado de Lúcia. [Caminhada pelos moradores](rota36/vilarev.txt). A [prova de sete dias](rota36/van2.txt) preserva milho, mel, vagens, cura e venda da broa perfumada de #35.
+- [Recibos, IDs, custos e hashes](rota36/recibos.md). A caixa de perspectiva diagonal, a estufa plana e a conífera não foram usadas. A quarta rejeição parecia uma embalagem no chão e a quinta, uma floreira diagonal.
+- [Vídeo contínuo da segunda manhã](rota36/percurso.mp4). A partir da ponte do Pomar, coleta do vaso enraizado, passagem pelo Rancho e pela praça, pesagem, consulta e retorno à oficina. Godot 4.6.3, 1170 × 540, 10 quadros por segundo simulado, controles programados e caminho físico, sem áudio. A quitação ocorre no quinto dia, após colher o nabo, e está nas provas de saldo.
+
+## Regressões de integração
+
+1. A planta histórica precisa retirar as camadas em ordem inversa. tools/planta_88.py volta a reproduzir o SHA-256 67e21e9154d48e3ee5e1aac2145c7aee5be89c33ad9344f5ab72873e442d1364. O teste não troca o hash de referência.
+2. O primeiro recorte criava seis células de grama isoladas ao norte do viveiro. Duas faixas laterais as ligam à costa. A [malha exterior](rota36/novaleg.txt) tem 5.425 células alcançáveis contra 5.424 na Encosta e 50 destinos contra 48. As cinco ilhas históricas fora da rota continuam no ensaio. Salas novas acrescentam 83 e 91 células livres. O teste de legado cobre as 32 bases das duas construções e das quatro árvores, guarda inventário, ouro e progresso e repete a leitura. São posições de regressão, incluindo células anteriormente submersas, sem afirmar que eram 32 saves de jogadores.
+3. O rótulo do entreposto tirava o moinho da visão geral. A visão compacta usa “Posto” e distribui os três nomes na faixa da serra sem reduzir a área de toque. [38.250 verificações](rota36/lbl5.txt). A lista e o zoom ainda apresentam o nome completo.
+4. Em alcance lateral, o primeiro teste só andou até o centro. A seleção agora usa a frente de cada posto. A distância, o caminho não armazena operação de estoque. Um novo gesto após chegar é necessário. [Vida livre](rota36/r10.txt) e [História](rota36/r9.txt) partem do título, plantam e regam, aguardam a chuva e a colheita, saem e voltam, reabrem os dados e dormem até o dia 6. Seis ramificações por avatar, um despacho em cada uma. A injeção de pilha cheia é restrita à tentativa de retirada recusada e desfeita antes da colheita. O fluxo produtivo não injeta insumos.
+
+## O que chegou à vila
+
+O diário mantém a reserva depois de dormir e recarregar. Fora do salão mostra Entreposto da Mata, 6h–22h, 1 nabo, 165 moedas. Na sala indica o lado direito. O marcador da primeira entrega independe da data da última. Um save da primeira versão sem esse marcador usa a remessa conhecida. O vaso não cria sólido nem multiplica a recompensa. No teste inicial o caixote ocultava o vaso. Ele agora repousa na prateleira à direita da porta, junto da venda.
+
+|Percurso com HUD|Dia 5 após pagar, sem vaso|Dia 6 após dormir e carregar|Conversa pessoal|
+|---|---|---|---|
+|Vida livre|![Antes](rota36/feminino/vaso_dia5_1x.png)|![Depois](rota36/feminino/vaso_dia6_1x.png)|[Lúcia](rota36/feminino/feminino_lucia.png)|
+|História|![Antes](rota36/masculino/vaso_dia5_1x.png)|![Depois](rota36/masculino/vaso_dia6_1x.png)|[Lúcia](rota36/masculino/masculino_lucia.png)|
+
+Mesmo ponto e chuva em ambos os dias, às 11h20 e 8h. A fala sobre a salicórnia entra na próxima conversa presencial comum. O registro impede a repetição mesmo após carregar. As duas rotas em Godot 4.6.3 deram 2.283 passos de simulação exterior cada, saldo 435. O jogo usa o vaso do lote, sem nova geração.
+
+Primeira exportação de dc50cbbb, 41.504.009 bytes. A prova 49502876160 confirmou cultivo, padaria e Foz. Falhou antes de confirmar o envase. A nova prova mantém as asserções e guarda os resultados de cada região mesmo se outra falhar. O teste de retorno ao limiar recebe do Godot a posição do centro do piso, antes estimada uma linha acima.
