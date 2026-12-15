@@ -160,3 +160,23 @@ Aproximei os pés até y=293, em x=1816 e x=1832. Os troncos do suporte barraram
 [Seis corridas intercaladas](encosta/revisao/tempos.txt) em 1170 × 540, Godot 4.6.3, renderização por software Mesa llvmpipe. Cada uma percorreu 240 quadros após aquecimento e terminou em (1766,5 / 318). O log usa base para 06d44689 e encosta para 9fe7f774. A mediana das três medianas por versão passou de 23,374 a 23,764 ms por quadro (+0,390 ms). A mediana dos três percentis 95 passou de 33,837 a 33,244 ms. Foram 11 nós adicionais e a textura do chão permaneceu única em todas as corridas. São medições do desktop, sem extrapolação para aparelho físico.
 
 [Regressões locais](encosta/revisao/regressoes.txt). 79 suítes sem janela e uma ferramenta de inspeção da sala. A ferramenta precisou das variáveis de sala, piloto e destino da CI, com as quais produziu a imagem esperada. Entre as verificações estão 137 de controles, 156 de portais, 451 de interface e 498 de animações. O teste de UI ainda registra um aviso de âncoras do painel de pesca.
+
+## Android da revisão
+
+[APK ARM64 assinado de teste](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755042/artifacts/16833396628) · [Provas e capturas do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755042/artifacts/16833970789) · [Execução de boot](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755042).
+
+|Código|Versão de teste|APK físico em bytes|Δ MB sobre o anterior|Destinos / guia|Texturas de ofícios no APK|Bytes ZIP dos ofícios|
+|---|---|---:|---:|---:|---:|---:|
+|[6cf73c2e](https://github.com/yphelipe/Ilha-Viva/actions/runs/49421001636) em acf02925|0.1.68|41.373.014|+0,000000|45 / 47|132|70.634|
+|[06d44689](https://github.com/yphelipe/Ilha-Viva/actions/runs/49437027553)|0.1.68|41.418.653|+0,045639|48 / 50|151|81.420|
+|[9fe7f774](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755042)|0.1.70|41.441.453|+0,022800|48 / 50|161|86.940|
+
+Versão 0.1.70-debug em paisagem. Emulador API 35 com suporte a ARM64 em modo avião. Manifesto sem INTERNET. A prova reabriu saves preparados pela rota do Godot e acionou A. Erro médio RGB da região medida contra o desktop em 2× de 0,18 na arca, 0,20 no envase, 0,57 nas raízes e 0,23 na padaria. PSS de 622.642 KiB no emulador. O percurso integral de sete dias é do Godot desktop. Falta validação em aparelho físico.
+
+SHA-256 do APK extraído do artefato de 9fe7f774 · `a4e15d2e94b7c911b85ff9a572e43478d97abc02a8910af9f1e91f5c23d2944d`. O ZIP do GitHub tem tamanho diferente.
+
+Da base acf02925 à revisão houve +68.439 bytes físicos (+0,068439 MB). Nas entradas comprimidas, arte +16.306, áudio +0 com o mesmo hash, dados +1.122 e scripts +13.697. O APK contém 29 novas texturas de ofícios. As cinco descartadas e a documentação não entram no jogo.
+
+Meta parcial. Sobre a MM48 de 40.660.407 bytes, +0,781046 MB físicos. Faltam 19.218.954 bytes físicos para 60.660.407 e 358.558.547 para 400.000.000. A auditoria de conteúdo útil estima +443.042 bytes sobre a MM48 e pelo menos 19.556.958 ainda faltantes no primeiro marco.
+
+A [CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755096) de 9fe7f774 passou nas rotas, testes gerais e exportação ARM64. A exportação da CI é separada do artefato instalado pelo fluxo de boot. Os commits 189ddffc e 9a03b795 registram as comparações e o vídeo. A inspeção técnica e visual do Codex não atribui à direção o aceite da revisão. A [PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) segue sem merge.

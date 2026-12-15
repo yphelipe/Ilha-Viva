@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 15/12 · Revisão da Encosta da Baunilha
+
+[PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) em `novo-rpg/encosta-baunilha` sobre acf02925. Trabalho da vila #33 preservado. 20097559 apoiou a passarela e equipou a melaria. 06d44689 introduziu a cura e a encomenda. Código final de jogo em `9fe7f774`. [Revisão 1× e 2×](ENCOSTA_BAUNILHA.md#revisão-da-encosta) em 189ddffc e [vídeo com a chegada e retirada](encosta/revisao/baunilha.mp4) em 9a03b795.
+
+[CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755096) e [Android emulado em modo avião](ENCOSTA_BAUNILHA.md#android-da-revisão) passaram. APK de teste 0.1.70-debug ARM64, 41.373.014 → 41.441.453 bytes (+0,068439 MB), parcial. Destinos 45 → 48. Dois protagonistas, sete dias, duas vendas alternativas e retomada de saves anteriores. Inspeção de implementação em cena pelo Codex. Revisão de direção e aparelho físico ainda pendentes.
+
+PixelLab 539,6 → 505,6 créditos, 29 originais em uso e cinco descartados. Não repetir os 34 pedidos H3_oficio_encosta. A armação da esteira e os tufos da borda são visuais, preservam as duas células de trabalho e a navegação.
+
 ## 14/12 · Foz, apicultura e quatro fachadas
 
 Código de jogo em `6cf73c2e` na branch `novo-rpg/padaria-moinho`, sem merge. [Fachadas e estados](FACHADAS_OFICIOS.md), [ajustes da roda e da vitrine, rotas, vídeos e recibos](RAIZES_E_MEL.md). A evolução passou por `12edf807`, `8201cf91` e `918c057f`. São 45 destinos e 47 alvos de guia. Salicórnia para Lúcia na vazante e favos de urze para dobrar a fornada. Foram 57 créditos de 596,6 a 539,6, com 47 originais em cena e 10 descartes. Não repetir os pedidos.
