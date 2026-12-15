@@ -54,3 +54,30 @@ PixelLab síncrono, registro local H3_oficio_pesqueiro_ seguido da chave da peç
 - Sem pesca, o pacote de ração primeiro deixa 226. Faltam 74 para a compra da ave de 300. Mesmo ciclo agrícola e primeiro ovo, saldo 298 no dia 9, sem vara. Nenhuma moeda, ave, isca ou semente injetada nas partidas.
 - Testes de limite separados simulam pilha cheia de peixe e ovo, prioridade de Lúcia, reação única de Bento e colisões. Dois arquivos reais da rota anterior reabriram no dia 6 com 435 moedas, posição (808,302), inventário e progresso intactos. A regressão das mudas confere 32 posições antigas por carreira, duas marés, 5.425 células e 50 destinos.
 - Revisão de encaixe. Vidro da fachada nova religa à noite, pássaros pousados ficam acima da travessa, a cortiça ganha água aberta e o atalho de Teo não cobre Aa. O selo de execução não substitui a apreciação artística da direção.
+
+### Provas independentes da revisão 12f540ec
+
+Os [25 identificadores, débitos, saldos e hashes](pesqueiro/recibos.md) conferem com as respostas originais. Nos dois ensaios gráficos de estados, o cache começou com nove texturas novas carregadas junto à lagoa, chegou a doze com as três espécies e a cortiça e a vinte após entrar no galinheiro. Isso mede carregamento no Godot. Os elementos condicionais só aparecem no estado correspondente.
+
+| Ração, página 1 | Galinha, página 2 |
+|---|---|
+| ![](pesqueiro/masculino_racao.png) | ![](pesqueiro/feminino_galinha.png) |
+
+![Diário após a compra antecipada de ração](pesqueiro/feminino_racao_primeiro.png)
+
+Em [aves_sem_vara](../tools/aves_sem_vara.gd), o primeiro ensaio esperava encontrar a ave na primeira página da mercearia e parou ali. O ensaio corrigido usa **Próxima** até o item real. Nos dois avatares, comprou pelo botão da loja e terminou com 298 moedas. Em [pesca_sem_roca](../tools/pesca_sem_roca.gd), as 12 sementes permaneceram na mochila. O guia seguiu Teo às 9h50, 13h10, 16h10 e 19h20, em quatro posições distintas. Na [manhã chuvosa do dia 2](pesqueiro/feminino_teo.png), os protagonistas encontraram Teo dentro de casa. Ambos completaram o pedido no dia 3 com 337 moedas, sem ração nem aves.
+
+[Resumo do terminal](pesqueiro/provas.txt). Os ensaios usam Godot 4.6.3 com importação feita, raiz do repositório e diretório de dados isolado. Para repetir, use um diretório novo por partida.
+
+~~~bash
+export ROTA_AVATAR=feminino   # repetir com masculino
+for caso in rota_pesqueiro pesca_sem_roca aves_sem_vara estados_pesqueiro; do
+  export COSTA_OUT="$(mktemp -d)" XDG_DATA_HOME="$(mktemp -d)"
+  unset SEM_PESCA
+  if [ "$caso" = aves_sem_vara ]; then export SEM_PESCA=1; fi
+  xvfb-run -a godot --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/$caso.gd"
+done
+godot --headless --path godot -s "$PWD/tools/limites_pesqueiro.gd"
+~~~
+
+O ensaio MM45 esperava só os dois juncos da margem na lista de visibilidade. Agora verifica os dois nos pontos antigos, duas luzes e cada uma das seis texturas adicionais uma única vez. Mantém cancelamento, energia, pesca e reabastecimento com sol, chuva, noite e gelo nos lotes 0, 1, 2 e novamente 0. O ajuste é restrito ao ensaio.

@@ -1,5 +1,17 @@
 extends "rota36.gd"
 ## Ensaio visual separado. Não é a prova econômica desde a criação.
+func comparar_hud(nome:String):
+	await super.comparar_hud(nome)
+	var texturas:PackedStringArray=[]
+	for k in preload("res://scripts/art.gd")._cache:
+		if k.begins_with("sprites/oficio_pesqueiro_"):
+			var tex=preload("res://scripts/art.gd")._cache[k]
+			assert(tex!=null and tex.resource_path=="res://art/"+k+".png")
+			texturas.append(k.get_file().trim_prefix("oficio_pesqueiro_"))
+	texturas.sort()
+	print("TEXTURAS_ACUMULADAS ",nome," ",texturas.size()," ",",".join(texturas))
+	if nome=="repouso": assert(texturas.size()==20)
+
 func rodar():
 	s=F.nova_carreira("classico")
 	s.avatar=OS.get_environment("ROTA_AVATAR")

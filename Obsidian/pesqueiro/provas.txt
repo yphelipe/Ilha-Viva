@@ -1,0 +1,119 @@
+[finais]
+OK   world_view usa a arte medida (sprites/oficio_pesqueiro_capoeira)
+OK   centro do gatilho (x=24.0 da arte) dentro da porta desenhada [13.0, 34.0]
+OK   celula do gatilho (porta) livre
+OK   celula diante da porta livre
+OK   linha da base: unica celula livre e a da porta, livres=[1]
+OK   pegada sem buracos: celulas >=50% opacas bloqueadas, falhas=[]
+OK   pegada sem parede fantasma: celulas <25% opacas livres, falhas=[]
+OK   sombra cobre 75% da largura da construcao
+OK   terreiro permite a celula diante da portinhola (21, 8)
+OK   terreiro com espaco (>=12 celulas): 28
+OK   escala relativa a casa_d: largura 0.91x altura 0.90x
+ARQUITETURA_OK
+MM12-ID checks=250 falhas=0
+MM12_ID_OK
+PORTAIS checks=156 falhas=0
+PORTAIS_OK
+LAYOUT_TESTES_OK
+AVES checks=150 falhas=0
+AVES_OK
+lagoa_estoque: falhas=0
+CRIAS checks=34 falhas=0
+CRIAS_OK
+CONSERVACAO checks=120 falhas=0
+CONSERVACAO_OK
+SIM_TESTES_OK
+FLUXO_CONTROLES checks=137 falhas=0
+FLUXO_CONTROLES_OK
+MM17_CARREIRA checks=150 falhas=0
+MM17_CARREIRA_OK
+LIMITES_PESQUEIRO_OK
+LEGADO_MUDAS_OK historia bases=32 mares=2 destinos=50
+LEGADO_MUDAS_OK vida_livre bases=32 mares=2 destinos=50
+[mg2]
+LUCIA_REABERTA feminino 6 435 (808.0, 302.0)
+LUCIA_REABERTA masculino 6 435 (808.0, 302.0)
+RETOMADA_PESQUEIRO_OK
+[mapp]
+ABRIGO_OK 1 0 0
+MAPA_TEO_OK masculino
+TRAPICHE_OK carpa lagoa
+PAGO { "carpa": 1 } 28 328
+TRAPICHE_OK carpa lagoa
+PEDIDO { "ok": true, "ouro": 39, "pontos": 40 }
+PAGO { "nabo": 6 } 240 707
+ABRIGO_OK 7 1 0
+ABRIGO_OK 8 0 1
+PAGO { "ovo": 1 } 12 395
+PRIMEIROS_OK masculino historia 9 395
+[jogada]
+ABRIGO_OK 1 0 0
+QUADROS 1 0
+TRAPICHE_OK carpa lagoa
+PAGO { "carpa": 1 } 28 328
+TRAPICHE_OK carpa lagoa
+PEDIDO { "ok": true, "ouro": 39, "pontos": 40 }
+PAGO { "nabo": 6 } 240 707
+ABRIGO_OK 7 1 0
+QUADROS 7 261
+ABRIGO_OK 8 0 1
+QUADROS 8 433
+PAGO { "ovo": 1 } 12 395
+PRIMEIROS_OK feminino vida_livre 9 395
+[semroca]
+MAPA_TEO_OK feminino
+ONDE_TEO 09:50 (65, 9)
+ONDE_TEO 13:10 (61, 12)
+ONDE_TEO 16:10 (30, 17)
+ONDE_TEO 19:20 (56, 10)
+TRAPICHE_OK carpa lagoa
+PAGO { "carpa": 1 } 28 298
+TRAPICHE_OK carpa lagoa
+PEDIDO { "ok": true, "ouro": 39, "pontos": 40 }
+SO_PESCA_OK feminino 337 dia 3
+[semrocam]
+MAPA_TEO_OK masculino
+ONDE_TEO 09:50 (65, 9)
+ONDE_TEO 13:10 (61, 12)
+ONDE_TEO 16:10 (30, 17)
+ONDE_TEO 19:20 (56, 10)
+TRAPICHE_OK carpa lagoa
+PAGO { "carpa": 1 } 28 298
+TRAPICHE_OK carpa lagoa
+PEDIDO { "ok": true, "ouro": 39, "pontos": 40 }
+SO_PESCA_OK masculino 337 dia 3
+[balcaom]
+ABRIGO_OK 1 0 0
+BALCAO racao pagina=1 saldo=226
+PAGO { "nabo": 6 } 240 586
+BALCAO galinha pagina=2 saldo=286
+ABRIGO_OK 7 1 0
+ABRIGO_OK 8 0 1
+PAGO { "ovo": 1 } 12 298
+PRIMEIROS_OK masculino historia 9 298
+[balcaof]
+ABRIGO_OK 1 0 0
+BALCAO racao pagina=1 saldo=226
+PAGO { "nabo": 6 } 240 586
+BALCAO galinha pagina=2 saldo=286
+ABRIGO_OK 7 1 0
+ABRIGO_OK 8 0 1
+PAGO { "ovo": 1 } 12 298
+PRIMEIROS_OK feminino vida_livre 9 298
+[txf]
+TEXTURAS_ACUMULADAS repouso 20 bagre,batente,canico,capoeira,carpa,conves,cortica,graos,milheto,nenufar,palhada,papiro,parede,poleiro,postura,respiro,seixos,trapiche,truta,veneziana
+ESTADOS_OK
+[txm]
+TEXTURAS_ACUMULADAS repouso 20 bagre,batente,canico,capoeira,carpa,conves,cortica,graos,milheto,nenufar,palhada,papiro,parede,poleiro,postura,respiro,seixos,trapiche,truta,veneziana
+ESTADOS_OK
+[reg43]
+APOIOS_MM43_OK base pixels de fruta=120
+SAFRAS_MM43_OK 6
+APOIOS_MM43_OK piloto pixels de fruta=120
+MM43_VISTA_OK
+MARGEM_MM45_OK 0
+MARGEM_MM45_OK 1
+MARGEM_MM45_OK 2
+MARGEM_MM45_OK 0
+LAGOA_MM45_OK
