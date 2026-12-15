@@ -1,0 +1,4 @@
+PENDENCIA_VISUAL: icone SVG legado, substituir por PixelLab aprovado
+MANIFESTO 2192 ativos, 1283 png, ledger 783 entradas, saldo 518.5999999999999
+DIRETRIZ_STARDEW pendentes: eliminatorios=0 inferiores=4 nao_verificados=1
+ARTE_PROCEDENCIA_OK

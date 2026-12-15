@@ -45,3 +45,34 @@ Base acf02925. O ZIP das 17h12 (SHA-256 `9e7d6d985c6c85cd2803a1b30b57f2ed0a178d9
 |[H3_oficio_encosta_broa:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_broa.json)|24×23|1.0|520.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_broa.png) · `9d2a5552a34d80a6dc1929306b50e7e9d6b2e08813ce3b8421a3e02bd7398505`|
 |[H3_oficio_encosta_esteira:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_esteira.json)|33×22|1.0|519.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_esteira.png) · `d5ff72802562882e9b1f975ee0343abb6f974dde078ccac7f1a8b445a06fde19`|
 |[H3_oficio_encosta_sombreiro:sync](../ledger/oficios_exclusivos/H3_oficio_encosta_sombreiro.json)|46×59|1.0|518.6|[aprovado_em_cena](../godot/art/sprites/oficio_encosta_sombreiro.png) · `15267f4e727adb0d5457da6c7f9618c7b6dabb03eedb771866018338530235a2`|
+
+## Percurso em 06d44689
+
+[Filme do cultivo e da cura](encosta/baunilha.mp4) · Godot em desktop, 1170 × 540 com HUD, quatro trechos em dias distintos, 485 quadros a 20 fps. Não é gravação do emulador.
+
+Mesma posição na trilha do apiário, primavera 1, 9h40, sol. Capturas diretas no Godot 4.6.3 com HUD, sem redimensionar ou substituir elementos. O mapa conserva as árvores anteriores e insere as duas trepadeiras entre o caminho novo e a margem.
+
+|acf02925|06d44689|
+|---|---|
+|![Clareira](encosta/feminino_antes_1x.png)|![Orquídeas](encosta/feminino_depois_1x.png)|
+|[Fazendeira 2×](encosta/feminino_antes_2x.png)|[Fazendeira 2×](encosta/feminino_depois_2x.png)|
+|[Fazendeiro 1×](encosta/masculino_antes_1x.png) · [2×](encosta/masculino_antes_2x.png)|[Fazendeiro 1×](encosta/masculino_depois_1x.png) · [2×](encosta/masculino_depois_2x.png)|
+
+|Cultivo e cura|Produtos e venda|
+|---|---|
+|[![Vagens](encosta/feminino_vagens_1x.png)](encosta/feminino_vagens_2x.png)|[![Milho](encosta/masculino_milharal_1x.png)](encosta/masculino_milharal_2x.png)|
+|[![Tina](encosta/feminino_tina_1x.png)](encosta/feminino_tina_2x.png)|[![Moagem](encosta/masculino_moendo_1x.png)](encosta/masculino_moendo_2x.png)|
+|[![Arca](encosta/masculino_arca_1x.png)](encosta/masculino_arca_2x.png)|[![Venda](encosta/feminino_venda_mel_1x.png)](encosta/feminino_venda_mel_2x.png)|
+|[![Esteira](encosta/masculino_secando_1x.png)](encosta/masculino_secando_2x.png)|[![Assar](encosta/masculino_perfumada_1x.png)](encosta/masculino_perfumada_2x.png)|
+|[![Retirada](encosta/feminino_curada_1x.png)](encosta/feminino_curada_2x.png)|[![Pedido](encosta/feminino_encomenda_1x.png)](encosta/feminino_encomenda_2x.png)|
+
+[Mapa](encosta/feminino_mapa_cura.png) · [Diário](encosta/masculino_diario_broa_flor.png) · [Broas na mochila](encosta/feminino_broa_flor.png) · [Galeria e logs](encosta)
+
+### O que foi medido
+
+- [História](encosta/ba_masculino.txt) e [vida livre](encosta/ba_feminino.txt) completaram sete dias, 5.512 passos do simulador exterior por percurso. Prova dirigida, não sessão cega. Compra de cinco sementes pelo serviço de balcão (140 moedas), três plantios à mão, rega, chuva, colheita, moagem, favos, extração e envase. Sem criação de milho, fubá, mel ou massa por fixture. Pilhas no limite são simuladas só nos testes negativos e restauradas antes da retirada. O save foi reaberto nas transições e durante o processamento.
+- Um mesmo ponto de partida com mel na massa testou as duas escolhas. Venda individual de duas broas na feira por 720 ou mistura da baunilha, forno e entrega da dupla por 900 na ponta esquerda da padaria. A primeira venda também cumpriu o objetivo de 40 moedas ao sair. As receitas não se somam no mesmo save. Retorno à casa, 1.130 moedas no caminho da encomenda, sem segunda cobrança ou pagamento em toques repetidos.
+- As provas respeitam o caminho atrás da moega e a lateral direita da vitrine. O bloqueio ao tentar atravessar o balcão foi reproduzido e o percurso corrigido. A progressão passou a considerar a chuva real do quinto dia e a interrupção por narrativa na carreira História.
+- [Mapa](encosta/check_mundo_mm24.txt) com 45 → 48 destinos e 47 → 50 pontos selecionáveis. [Malha](encosta/testextra.txt) com 5.449 → 5.424 células externas conectadas, 24 bases e uma entrada. [Interior](encosta/check_plantas_funcionais.txt) com 69 de 69 células livres acessíveis. As 24 bases foram testadas nas duas carreiras, incluindo virada do ano na cura e rejeição de datas futuras.
+- Duas gravações reais em acf02925 na posição que a casa ocupa hoje foram reabertas em 06d44689. Pé (1752,286) → (1736,302), sem alterar dia, inventário ou 250 moedas. Os dois entraram na casa, saíram, voltaram à fazenda e gravaram. [Fazendeira](encosta/save_feminino.txt) · [Fazendeiro](encosta/save_masculino.txt).
+- O Diário rola as pistas para preservar os botões inferiores. A paginação de Descobertas foi afastada da última linha de ícones. [451 verificações de interface](encosta/ui3.txt). [Procedência](encosta/check_art.txt) e [escala](encosta/check_escala.txt). A auditoria geral ainda indica pendências de arte herdadas, inclusive o ícone SVG antigo. Nenhuma mudança de áudio ou de compressão.

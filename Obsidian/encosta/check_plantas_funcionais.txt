@@ -1,0 +1,17 @@
+casa: 65/101 piso livre, 65 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+mercearia: 65/75 piso livre, 65 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+teo: 45/68 piso livre, 45 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+oficina: 45/67 piso livre, 45 alcançáveis | LEGADO PENDENTE | sem erro estático; revisão espacial necessária
+estufa: 30/62 piso livre, 30 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+celeiro: 44/67 piso livre, 44 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+tinturaria: 47/83 piso livre, 47 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+trancado: 63/84 piso livre, 63 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+secagem: 65/73 piso livre, 65 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+remendos: 58/82 piso livre, 58 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+padaria: 75/95 piso livre, 75 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+moinho: 77/92 piso livre, 77 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+apiario: 66/75 piso livre, 66 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+cura: 69/81 piso livre, 69 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+GABARITOS_COMPARTIMENTADOS_OK: 9 plantas, 1274 células alcançáveis
+PLANTAS_FUNCIONAIS_MUTACOES_OK
+PLANTAS_FUNCIONAIS_OK (legado explicitamente pendente; sem aceite visual)
