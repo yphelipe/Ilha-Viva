@@ -432,6 +432,11 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/arquitetura_tests.gd 2>&1 | tee arq.log
           grep -qx ARQUITETURA_OK arq.log
+      - name: "Galinheiro - pegada fisica, acesso lateral, entrada, saida e circulacao (P1c)"
+        run: |
+          "$GODOT" --headless --path godot -s "$PWD/tools/galinheiro_acesso_p1.gd" 2>&1 | tee galinheiro_acesso.log
+          grep -q GALINHEIRO_ACESSO_OK galinheiro_acesso.log
+          if grep -E 'SCRIPT ERROR|Parse Error' galinheiro_acesso.log; then exit 1; fi
       - name: Terreno - mato alto (mascara segura, deterministica, tileset completo) (MM10-2)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/terreno_tests.gd 2>&1 | tee terreno.log

@@ -5,6 +5,7 @@ var saida: String = "/tmp/predios"
 var lista: String = "casa_galinheiro:20:5"
 var hora: float = 600.0
 var clima: String = "sol"
+var vagas: int = -1     # >=0: forca vagas_galinheiro (mostra o abrigo ampliado)
 var main: Node
 
 func foto(nome: String) -> void:
@@ -23,6 +24,7 @@ func rodar() -> void:
 		if a.begins_with("--lista="): lista = a.substr(8)
 		if a.begins_with("--hora="): hora = float(a.substr(7))
 		if a.begins_with("--clima="): clima = a.substr(8)
+		if a.begins_with("--vagas="): vagas = int(a.substr(8))
 	DirAccess.make_dir_recursive_absolute(saida)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://captura_predio.json"))
 	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
@@ -42,6 +44,8 @@ func rodar() -> void:
 		await process_frame
 	main.sim.clima_forcado = clima
 	main.sim.minute = hora
+	if vagas >= 0:
+		main.sim.vagas_galinheiro = vagas
 	print("PAUSADO ", main.pausado)
 	if "--interiores" in OS.get_cmdline_user_args():
 		var ids: Array = main.sim.lay.salas.keys()
@@ -64,7 +68,7 @@ func rodar() -> void:
 		if p.size() < 3:
 			continue
 		main.sim.pos = Vector2(int(p[1]), int(p[2])) * 16.0 + Vector2(8, 8)
-		for i in range(40):
+		for i in range(150):      # a camera suaviza o deslocamento: sem esperar, o quadro sai no foco anterior
 			await process_frame
 		await foto(String(p[0]))
 	quit(0)

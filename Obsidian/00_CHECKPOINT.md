@@ -1,4 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 15/12 · Produção Claude P1c · revisão intermediária · branch `claude/producao-ilha-viva` (PR #40)
+
+Galinheiro **provisório** (gabarito de código, não aprovado como init_image nem referência; referência única `casa_d`). Seis células de telhado coincidem com a pegada física (60–79 % opacos); acesso lateral, entrada, saída e circulação testados (`tools/galinheiro_acesso_p1.gd`, no CI). Créditos PixelLab: rodada 13,0, saldo 433,6; CONC_001 (9,0) com origem não determinada. Painéis em `producao/revisao_*.png`. APK: não construído nesta branch; aparelho físico não testado. Detalhes em `STATUS_PRODUCAO.md` §2b.
+
 ## 15/12 · Primeira pescaria e vida no galinheiro · [PR #38](https://github.com/yphelipe/Ilha-Viva/pull/38)
 
 Branch `novo-rpg/primeira-pescaria-galinheiro` derivada de 0d03af1b. Sem merge. Primeiro checkpoint bbe32353. Revisão de jogo 12f540ec. [Placas comparativas, percursos, vídeo e comprovantes](PESCA_E_POLEIRO.md). Godot 4.6.3 confirmou 50 destinos, rota da Lúcia e as duas carreiras com pesca e aves juntas ou independentes. PixelLab de 479,6 para 455,6, com 20 PNGs integrados e quatro descartes. [CI fdfbb8d5](https://github.com/yphelipe/Ilha-Viva/actions/runs/49547815794) e [Android 12f540ec](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078) aprovados na mesma árvore de jogo. [APK de teste ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078/artifacts/16885423573) de 41.504.009 → 41.554.095 bytes, +0,050086 MB (+0,1207%). Emulador API 35 offline. Parecer de direção e aparelho físico pendentes.

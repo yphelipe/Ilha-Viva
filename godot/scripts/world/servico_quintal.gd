@@ -214,8 +214,11 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var frente := _grupo(mundo,Vector2(272,128))
 	fixas.append(frente)
 	# A cobertura e a janela são as do original. Só a folha baixa se move.
-	abertura = _parte(frente,g,Rect2i(61,56,13,12),Vector2(66,-12))
-	abertura.self_modulate = Color(0.24,0.22,0.28)
+	# 15/12/2026: o vao do postigo da Casa das Poedeiras (arte 94x78, origem no canto de (17,7)+2px) fica em x 62..73, y 60..68 da arte.
+	# Aberto, o proprio vao escurece com tom quente; fechado, vale o desenho. Nada de retangulo preto sobre a rampa.
+	var casa := Art.tex("sprites/galinheiro_casa_poedeiras")
+	abertura = _parte(frente,casa,Rect2i(62,60,11,8),Vector2(64,-18))
+	abertura.self_modulate = Color(0.34,0.24,0.21)
 	_parte(frente,tabuas,Rect2i(81,120,20,6),Vector2(14,0))
 	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(65,0)).self_modulate = Color(0.82,0.77,0.70)
 	# A ampliação cobre a baia da esquerda, dentro da pegada já reservada.

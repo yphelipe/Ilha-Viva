@@ -77,3 +77,10 @@ Leitura: **somente a casa_d** tem contorno escuro (0,32 de pixels < 35; borda es
 - Fachadas: `bitforge` com `style_image = casa_d.png` (canvas 128x104 igual ao da casa_d: exigência da API) + gabarito de massa em `init_image`; saída recortada pela caixa útil. `pixen` reproduz o detalhe, mas não controla projeção (gerou isométrico em 15/12): descartado para fachadas.
 - Registro: referência liberada em `tools/ativos_referencia.json` (`aprovados` → `godot/art/sprites/casa_d.png`) por decisão expressa do Yan.
 - Todo candidato é verificado em cena real, no mesmo zoom, ao lado da casa_d, com o personagem; "compilou" não é aprovação.
+
+## 6. Revisão intermediária (15/12/2026)
+- Painéis reais (mesmo zoom/luz, protagonista em cena): `producao/revisao_casa_galinheiro_personagem.png` e `producao/revisao_interiores_casa_d.png`.
+- O galinheiro integrado é **provisório** (gabarito de código como init_image, proibido como referência aprovada): não usar como `init_image` nem como `style_image`. Só a `casa_d` é referência.
+- Pegada: as seis células do telhado (dy=−4) têm 60–79 % de pixels opacos; bloquear é correto. Verificar sempre a pegada por pixels **antes** de mexer em contagens esperadas.
+- Aprendizado de captura: a câmera precisa de ~150 quadros para assentar (`captura_predio.gd`, opção `--vagas=N` para testar estados de ampliação).
+- Próximo passo PixelLab (não executado): `/edit-image-pro-flash` ou `/create-image-pro-flash` com `casa_d` como estilo; custo 5–6 por chamada (consulta gratuita); máximo 2 tentativas.
