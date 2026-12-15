@@ -2552,6 +2552,50 @@
     13
    ],
    "exemplo": "serra · viga no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_esteio": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    8,
+    8
+   ],
+   "exemplo": "encosta · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_quadros": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "encosta · quadros no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_prateleira": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "encosta · prateleira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_cera": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "encosta · cera no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -3013,7 +3057,11 @@
   "sprites/oficio_serra_quartzito": "oficio_serra_quartzito",
   "sprites/oficio_serra_roselha": "oficio_serra_roselha",
   "sprites/oficio_serra_urze": "oficio_serra_urze",
-  "sprites/oficio_serra_viga": "oficio_serra_viga"
+  "sprites/oficio_serra_viga": "oficio_serra_viga",
+  "sprites/oficio_encosta_esteio": "oficio_encosta_esteio",
+  "sprites/oficio_encosta_quadros": "oficio_encosta_quadros",
+  "sprites/oficio_encosta_prateleira": "oficio_encosta_prateleira",
+  "sprites/oficio_encosta_cera": "oficio_encosta_cera"
  },
  "regras": {
   "crescimento_monotonico": [

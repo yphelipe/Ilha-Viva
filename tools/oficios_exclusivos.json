@@ -16638,5 +16638,218 @@
     ]
    ]
   }
+ },
+ {
+  "id": "encosta",
+  "lote": "H3",
+  "pecas": [
+   [
+    "esteio",
+    32,
+    32,
+    "estaca curta da passarela no canal",
+    "Short stout vertical pile of old dark tropical hardwood with a flat cut top, two tight loops of pale hemp cord midway, dark wet foot. Single straight post. No water, no ground. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832300
+   ],
+   [
+    "quadros",
+    32,
+    32,
+    "porta-quadros do apicultor",
+    "Small wall mounted beekeeper rack of empty wooden honeycomb frames hanging from hooks, one with amber hexagonal wax, dark teal bottom rail. No wall. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832301
+   ],
+   [
+    "prateleira",
+    40,
+    32,
+    "potes de mel na parede de envase",
+    "Small single oak wall shelf with three round honey jars of different sizes, amber glass, honey inside, blue and ivory cloth lids, shelf brackets underneath. No wall. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832302
+   ],
+   [
+    "cera",
+    32,
+    32,
+    "bandeja de cera sob o extrator",
+    "Very shallow blue grey tin drip pan seen from above, thin lip and small scattered crumbs of golden beeswax, a few honey drips. No floor. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832303
+   ]
+  ],
+  "categorias": {
+   "esteio": "arquitetura",
+   "quadros": "arquitetura",
+   "prateleira": "arquitetura",
+   "cera": "objetos_ui"
+  },
+  "forca": {
+   "esteio": 97,
+   "quadros": 80,
+   "prateleira": 82,
+   "cera": 96
+  },
+  "guias": {
+   "esteio": [
+    [
+     "#5c3829",
+     [
+      11,
+      7,
+      20,
+      25
+     ]
+    ],
+    [
+     "#966644",
+     [
+      12,
+      6,
+      19,
+      9
+     ]
+    ],
+    [
+     "#ba8c52",
+     [
+      10,
+      12,
+      21,
+      15
+     ]
+    ],
+    [
+     "#352732",
+     [
+      11,
+      21,
+      19,
+      25
+     ]
+    ]
+   ],
+   "quadros": [
+    [
+     "#71452b",
+     [
+      4,
+      5,
+      27,
+      8
+     ]
+    ],
+    [
+     "#c48642",
+     [
+      6,
+      9,
+      13,
+      24
+     ]
+    ],
+    [
+     "#e8b53d",
+     [
+      16,
+      9,
+      25,
+      24
+     ]
+    ],
+    [
+     "#3d5858",
+     [
+      4,
+      24,
+      27,
+      26
+     ]
+    ]
+   ],
+   "prateleira": [
+    [
+     "#593725",
+     [
+      3,
+      19,
+      36,
+      22
+     ]
+    ],
+    [
+     "#bc6d27",
+     [
+      6,
+      10,
+      14,
+      18
+     ]
+    ],
+    [
+     "#bf6620",
+     [
+      18,
+      6,
+      25,
+      18
+     ]
+    ],
+    [
+     "#ef9829",
+     [
+      28,
+      12,
+      34,
+      18
+     ]
+    ],
+    [
+     "#317578",
+     [
+      17,
+      5,
+      26,
+      7
+     ]
+    ]
+   ],
+   "cera": [
+    [
+     "#46545e",
+     [
+      3,
+      11,
+      28,
+      21
+     ]
+    ],
+    [
+     "#778389",
+     [
+      5,
+      12,
+      26,
+      19
+     ]
+    ],
+    [
+     "#e19e36",
+     [
+      9,
+      15,
+      14,
+      17
+     ]
+    ],
+    [
+     "#c18626",
+     [
+      20,
+      14,
+      22,
+      15
+     ]
+    ]
+   ]
+  }
  }
 ]

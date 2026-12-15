@@ -27438,6 +27438,82 @@
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
    },
    "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_esteio": {
+   "file": "godot/art/sprites/oficio_encosta_esteio.png",
+   "w": 8,
+   "h": 22,
+   "sha256": "7fe875e5fc014982707ed6916d70ee65f3f944c1ad883305236ccfb381b4e0d7",
+   "pixellab_job": "H3_oficio_encosta_esteio:sync",
+   "ledger_id": "H3_oficio_encosta_esteio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short stout vertical pile of old dark tropical hardwood with a flat cut top, two tight loops of pale hemp cord midway, d",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_quadros": {
+   "file": "godot/art/sprites/oficio_encosta_quadros.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "9225bc0bd3952d3db25c97ae68da3f5ea73459b5984405b2d2b4628406f73a4d",
+   "pixellab_job": "H3_oficio_encosta_quadros:sync",
+   "ledger_id": "H3_oficio_encosta_quadros",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small wall mounted beekeeper rack of empty wooden honeycomb frames hanging from hooks, one with amber hexagonal wax, dar",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_prateleira": {
+   "file": "godot/art/sprites/oficio_encosta_prateleira.png",
+   "w": 32,
+   "h": 24,
+   "sha256": "dad0d1683a762f273d643ab5209b3315d44aa5987692e941deac970bdd999036",
+   "pixellab_job": "H3_oficio_encosta_prateleira:sync",
+   "ledger_id": "H3_oficio_encosta_prateleira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small single oak wall shelf with three round honey jars of different sizes, amber glass, honey inside, blue and ivory cl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_cera": {
+   "file": "godot/art/sprites/oficio_encosta_cera.png",
+   "w": 20,
+   "h": 14,
+   "sha256": "34a5678b4adef974cdd52a874dd042d76cb21abbf26f0c6961decef716a30b58",
+   "pixellab_job": "H3_oficio_encosta_cera:sync",
+   "ledger_id": "H3_oficio_encosta_cera",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Very shallow blue grey tin drip pan seen from above, thin lip and small scattered crumbs of golden beeswax, a few honey ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {
