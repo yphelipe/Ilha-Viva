@@ -2761,6 +2761,116 @@
     16
    ],
    "exemplo": "encosta · viga no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_pendao": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "encosta · pendao no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_trave": {
+   "h": [
+    30,
+    30
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "encosta · trave no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_frescas": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "encosta · frescas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_curadas": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    18,
+    18
+   ],
+   "exemplo": "encosta · curadas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_peneira": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "encosta · peneira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_arenito": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "encosta · arenito no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_rebentos": {
+   "h": [
+    21,
+    21
+   ],
+   "w": [
+    37,
+    37
+   ],
+   "exemplo": "encosta · rebentos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_pegamento": {
+   "h": [
+    25,
+    25
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "encosta · pegamento no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_hastes": {
+   "h": [
+    17,
+    17
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "encosta · hastes no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_piso_ceramico": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "encosta · piso_ceramico no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -3241,7 +3351,17 @@
   "sprites/oficio_encosta_sombreiro": "oficio_encosta_sombreiro",
   "sprites/oficio_encosta_varanda": "oficio_encosta_varanda",
   "sprites/oficio_encosta_verde": "oficio_encosta_verde",
-  "sprites/oficio_encosta_viga": "oficio_encosta_viga"
+  "sprites/oficio_encosta_viga": "oficio_encosta_viga",
+  "sprites/oficio_encosta_pendao": "oficio_encosta_pendao",
+  "sprites/oficio_encosta_trave": "oficio_encosta_trave",
+  "sprites/oficio_encosta_frescas": "oficio_encosta_frescas",
+  "sprites/oficio_encosta_curadas": "oficio_encosta_curadas",
+  "sprites/oficio_encosta_peneira": "oficio_encosta_peneira",
+  "sprites/oficio_encosta_arenito": "oficio_encosta_arenito",
+  "sprites/oficio_encosta_rebentos": "oficio_encosta_rebentos",
+  "sprites/oficio_encosta_pegamento": "oficio_encosta_pegamento",
+  "sprites/oficio_encosta_hastes": "oficio_encosta_hastes",
+  "sprites/oficio_encosta_piso_ceramico": "oficio_encosta_piso_ceramico"
  },
  "regras": {
   "crescimento_monotonico": [

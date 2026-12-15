@@ -42,13 +42,45 @@ func amanhecer():
 	await sair()
 	await horta()
 
+func sinal(estado:String):
+	var v=m.world.encosta_view
+	if estado in ["flor","polen","verde","repouso"]:
+		assert(v.flores[0].is_visible_in_tree()==(estado=="flor"))
+		assert(v.frutos[0].is_visible_in_tree()==(estado=="polen"))
+		assert(v.vagens[0].is_visible_in_tree()==(estado=="verde"))
+		return
+	assert(v.trave.is_visible_in_tree())
+	assert(v.verde.is_visible_in_tree()==(estado=="secando"))
+	assert(v.seca.is_visible_in_tree()==(estado=="curada"))
+	if estado=="vazia": return
+	# Medir a interseção alfa no plano do mundo, incluindo a aba do chapéu.
+	var lote:Sprite2D=v.verde if estado=="secando" else v.seca
+	var pessoa:Sprite2D=m.world.jogador
+	var produto:=lote.texture.get_image()
+	var corpo:=pessoa.texture.get_image()
+	var d:=Vector2i(lote.global_position+lote.offset-pessoa.global_position-pessoa.offset)
+	var pixels:=0
+	var cobertos:=0
+	for x in produto.get_width():
+		for y in produto.get_height():
+			if produto.get_pixel(x,y).a<0.5: continue
+			pixels+=1
+			var ponto:=d+Vector2i(x,y)
+			if not Rect2i(Vector2i.ZERO,corpo.get_size()).has_point(ponto): continue
+			if pessoa.flip_h: ponto.x=corpo.get_width()-1-ponto.x
+			if corpo.get_pixelv(ponto).a>=0.5: cobertos+=1
+	print("CARGA ",s.avatar," ",estado," sobrepostos=",cobertos," de ",pixels)
+	assert(pixels>0 and cobertos==0 and lote.modulate.a==1.0)
+
 func encosta():
 	await mapa("orquideas")
 	await trecho(Vector2i(98,10))
 	await trecho(Vector2i(101,17))
 	await mirar()
 	await comparar("tutores")
+	sinal("flor")
 	await manejar("polinizar")
+	sinal("polen")
 	assert(Orquidea.fase(s,0)=="polen")
 	await trecho(Vector2i(104,17))
 	await manejar("polinizar")
@@ -58,8 +90,10 @@ func encosta():
 	await mirar()
 	await create_timer(1.25).timeout
 	await comparar("vagens")
+	sinal("verde")
 	assert(Orquidea.fase(s,0)=="verde")
 	await manejar("colher_vagem")
+	sinal("repouso")
 	assert(s.inv.vagem_verde==1 and Orquidea.fase(s,0)=="repouso")
 	await conferir_produto("vagem_verde")
 	await mapa("cura")
@@ -91,12 +125,15 @@ func encosta():
 	await manejar("estender")
 	assert(s.prog.stats[Orquidea.SOL]==s.day)
 	await comparar("secando")
+	sinal("secando")
 	await amanhecer()
 	await trecho(Vector2i(113,18))
 	await mirar()
 	await create_timer(1.25).timeout
 	await comparar("curada")
+	sinal("curada")
 	await manejar("recolher")
+	sinal("vazia")
 	assert(s.inv.baunilha==1 and not s.prog.stats.has(Orquidea.SOL))
 	await conferir_produto("baunilha")
 

@@ -424,6 +424,7 @@ func iniciar(s: Object) -> void:
 		if o.tipo in ["tutor","terreiro_cura"]:
 			sp.position.x=o.x*T+16-w/2
 			encosta_view.detalhe(sp,o.id)
+			if o.id=="terreiro_cura": encosta_view.orla(terreno,materiais_regionais[1])
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:
@@ -708,6 +709,15 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					terra[c] = true
 			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
+	# Línguas de grama no pátio da cura. O piso lógico continua caminhável.
+	if L.salas.has("cura"):
+		for c in [Vector2i(99,19),Vector2i(103,20),Vector2i(104,20),
+				Vector2i(105,22),Vector2i(105,23),Vector2i(106,23),
+				Vector2i(108,20),Vector2i(109,20),Vector2i(110,20),
+				Vector2i(111,20),Vector2i(112,20),Vector2i(113,20),
+				Vector2i(113,21),Vector2i(114,21),Vector2i(115,21),
+				Vector2i(110,23),Vector2i(110,24),Vector2i(111,24)]:
+			terra.erase(c)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
 	var trilha := Servico.trilha_lago(L)

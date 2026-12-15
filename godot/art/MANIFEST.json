@@ -27825,6 +27825,235 @@
    "status": "rejeitado",
    "note": "Low long vanilla sun drying table on two stubby feet. Shallow rectangular golden raffia mesh bed seen from slightly abov",
    "selecao_oficios": "A frente lisa e o tampo sem trama não comunicam a secagem."
+  },
+  "rejeitados/oficios_exclusivos/oficio_encosta_botao": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_encosta_botao.png",
+   "w": 17,
+   "h": 24,
+   "sha256": "5cbbe2a5d5ac38dfe247c6d4448e23d1790fd97f642e36a64afbcafb0b3aaa63",
+   "pixellab_job": "H3_oficio_encosta_botao:sync",
+   "ledger_id": "H3_oficio_encosta_botao",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single small vanilla orchid closing into a pointed cream bud, folded petals with apricot coral tips, short curved green ",
+   "selecao_oficios": "A corola ainda parece aberta após o gesto."
+  },
+  "rejeitados/oficios_exclusivos/oficio_encosta_franja": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_encosta_franja.png",
+   "w": 22,
+   "h": 17,
+   "sha256": "e4f89fbf2c5c023adbcb79b20f5650584c0af7121f09e5721007b09bd0325e82",
+   "pixellab_job": "H3_oficio_encosta_franja:sync",
+   "ledger_id": "H3_oficio_encosta_franja",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Very low uneven fringe of fine short grass tufts on a flat irregular patch of green turf, seen from above. Broken tapere",
+   "selecao_oficios": "Forma de losango sem leitura de capim."
+  },
+  "rejeitados/oficios_exclusivos/oficio_encosta_gres": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_encosta_gres.png",
+   "w": 64,
+   "h": 64,
+   "sha256": "06f44eeb52d6a58493b6d71005b11397a109a1ea660bb1d33059c6b9d1e3e801",
+   "pixellab_job": "H3_oficio_encosta_gres:sync",
+   "ledger_id": "H3_oficio_encosta_gres",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Seamless tile texture seen directly overhead, faded honey ochre and muted cinnamon clay handmade square pavers with subt",
+   "selecao_oficios": "Grade quadrada uniforme, sem desgaste."
+  },
+  "sprites/oficio_encosta_pendao": {
+   "file": "godot/art/sprites/oficio_encosta_pendao.png",
+   "w": 22,
+   "h": 26,
+   "sha256": "c306cf1d3ec435640f4ce8faf430f23242726d9be50d81b45a62387dcb734643",
+   "pixellab_job": "H3_oficio_encosta_pendao:sync",
+   "ledger_id": "H3_oficio_encosta_pendao",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A hanging fan of three long fresh vanilla bean pods dangling down from ONE tiny bent stem, gracefully splayed apart, une",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_trave": {
+   "file": "godot/art/sprites/oficio_encosta_trave.png",
+   "w": 34,
+   "h": 30,
+   "sha256": "5f17ba246b0bb08dee8d3420b9826084197c32a7460cf27a96ca650efe59a942",
+   "pixellab_job": "H3_oficio_encosta_trave:sync",
+   "ledger_id": "H3_oficio_encosta_trave",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Narrow simple horizontal bamboo crossbar on two vertical redwood posts, raffia lashings at corners. Empty open gap benea",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_frescas": {
+   "file": "godot/art/sprites/oficio_encosta_frescas.png",
+   "w": 32,
+   "h": 22,
+   "sha256": "215ff690f68e7fff07776380263ea80e25c87fc039510cf359f82394f197ea7b",
+   "pixellab_job": "H3_oficio_encosta_frescas:sync",
+   "ledger_id": "H3_oficio_encosta_frescas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Four bright lime green long vanilla pods with amber tips spread on a single short horizontal raffia loop across the top.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_curadas": {
+   "file": "godot/art/sprites/oficio_encosta_curadas.png",
+   "w": 18,
+   "h": 26,
+   "sha256": "7ca0868c42fbf5b83d59cfa1a7ee123769384df9246a9c8f7b7597b26ca11b4d",
+   "pixellab_job": "H3_oficio_encosta_curadas:sync",
+   "ledger_id": "H3_oficio_encosta_curadas",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A compact single large bundle of cured near-black violet brown thin vanilla sticks tied tightly around middle with thick",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_peneira": {
+   "file": "godot/art/sprites/oficio_encosta_peneira.png",
+   "w": 28,
+   "h": 23,
+   "sha256": "613e870f6e77f504fd9316108d0735fabbd276e07a3d0024c87eee54a3277d56",
+   "pixellab_job": "H3_oficio_encosta_peneira:sync",
+   "ledger_id": "H3_oficio_encosta_peneira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wall hanging small round golden woven cane sieve with short handle, next to slim turquoise wooden spatula hanging on a p",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_arenito": {
+   "file": "godot/art/sprites/oficio_encosta_arenito.png",
+   "w": 64,
+   "h": 64,
+   "sha256": "95b14c3e03483cab29d363db9dfff300146990af385d8638753213a1f6194a8c",
+   "pixellab_job": "H3_oficio_encosta_arenito:sync",
+   "ledger_id": "H3_oficio_encosta_arenito",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Top down seamless texture of irregular small handmade honey terracotta hexagonal tiles with narrow burnt sienna grout in",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_rebentos": {
+   "file": "godot/art/sprites/oficio_encosta_rebentos.png",
+   "w": 37,
+   "h": 21,
+   "sha256": "18a820442d37e0ddb401b46c1f0c4ffa009e2f10ed268a3651e89cea715cb975",
+   "pixellab_job": "H3_oficio_encosta_rebentos:sync",
+   "ledger_id": "H3_oficio_encosta_rebentos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A low clump of several tufts of short meadow grass blades scattered in one horizontal row, varied heights, fine spiky le",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_pegamento": {
+   "file": "godot/art/sprites/oficio_encosta_pegamento.png",
+   "w": 14,
+   "h": 25,
+   "sha256": "55ed525a717da36195f3a1b23803a79bec2e5f5b53cd93aa9f48ff6b3295e456",
+   "pixellab_job": "H3_oficio_encosta_pegamento:sync",
+   "ledger_id": "H3_oficio_encosta_pegamento",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Tiny newly formed vanilla fruit on a curved hanging stem, ONE short tapered green pod with a wilted apricot petal dangli",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_hastes": {
+   "file": "godot/art/sprites/oficio_encosta_hastes.png",
+   "w": 20,
+   "h": 17,
+   "sha256": "2495029b28b524a3c632f291704be4710bbd5c30e2fbaef9929d539467e6320a",
+   "pixellab_job": "H3_oficio_encosta_hastes:sync",
+   "ledger_id": "H3_oficio_encosta_hastes",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Tiny airy tuft of only five narrow blades of wild grass, slightly curved tips and green seed heads, bright young leaf ti",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_piso_ceramico": {
+   "file": "godot/art/sprites/oficio_encosta_piso_ceramico.png",
+   "w": 64,
+   "h": 64,
+   "sha256": "2ff1658753971ea8681f2591b5a37236c3b006b2cfebff02d25b8b3bbb9471bc",
+   "pixellab_job": "H3_oficio_encosta_piso_ceramico:sync",
+   "ledger_id": "H3_oficio_encosta_piso_ceramico",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless texture filling the whole image edge to edge seen directly from overhead. Many hand made irregular clay stone p",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 13 e 24 para a sala, 18/30/46/50/77 para a clareira e os tutores. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {

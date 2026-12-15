@@ -16810,6 +16810,110 @@
     "tutor sombreado da orquídea do leste",
     "Lush living shade tree for vanilla cultivation in tropical Madagascar. A stout low forked tree with a thick vanilla orchid vine spiraling up the trunk. Drooping glossy oval leaves, a low asymmetric crown in deep emerald, turquoise cool shadow, lime edges. Exposed short roots. No ground or backdrop. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
     832320
+   ],
+   [
+    "pendao",
+    32,
+    32,
+    "cacho de vagens verdes no ponto de colheita, contra copa úmida",
+    "A hanging fan of three long fresh vanilla bean pods dangling down from ONE tiny bent stem, gracefully splayed apart, uneven lengths, lime yellow-green with pale lemon-gold sunlit outlines, dark plum underside. Strong readable silhouette. No leaves or soil. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832321
+   ],
+   [
+    "botao",
+    32,
+    32,
+    "orquídea fechada depois da polinização",
+    "Single small vanilla orchid closing into a pointed cream bud, folded petals with apricot coral tips, short curved green stem, dark plum outline. No leaves or soil. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832322
+   ],
+   [
+    "trave",
+    42,
+    36,
+    "travessa acima da esteira para prender o molho em cura",
+    "Narrow simple horizontal bamboo crossbar on two vertical redwood posts, raffia lashings at corners. Empty open gap beneath rail. One lightweight perfectly level wooden drying frame without any load or floor. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832323
+   ],
+   [
+    "frescas",
+    34,
+    32,
+    "vagens em leque na barra, secagem iniciada",
+    "Four bright lime green long vanilla pods with amber tips spread on a single short horizontal raffia loop across the top. Hanging vertically, tapered separated ends. Dark cool contour, no other objects. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832324
+   ],
+   [
+    "curadas",
+    32,
+    32,
+    "molho escuro atado em palha clara, próprio para recolher",
+    "A compact single large bundle of cured near-black violet brown thin vanilla sticks tied tightly around middle with thick pale ivory raffia bow. Curled uneven tips, flared silhouette. Front view. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832325
+   ],
+   [
+    "peneira",
+    32,
+    38,
+    "peneira de bambu e espátula penduradas na sala da arca",
+    "Wall hanging small round golden woven cane sieve with short handle, next to slim turquoise wooden spatula hanging on a pair of dark pegs. Clear basket weave and rim. No wall or backing. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832326
+   ],
+   [
+    "franja",
+    48,
+    32,
+    "borda curta e rarefeita de capim entre o terreiro e a trilha",
+    "Very low uneven fringe of fine short grass tufts on a flat irregular patch of green turf, seen from above. Broken tapered ends, dark cool central blades with fresh lemon tips, sparse. No soil or rocks. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832327
+   ],
+   [
+    "arenito",
+    64,
+    64,
+    "lajotas pequenas no setor de cura úmida",
+    "Top down seamless texture of irregular small handmade honey terracotta hexagonal tiles with narrow burnt sienna grout in staggered rows. Subtle warm earthen hue variations with slight speckled wear. Flat evenly lit floor edge to edge. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832328
+   ],
+   [
+    "rebentos",
+    40,
+    32,
+    "capim curto recortado na orla da terra batida",
+    "A low clump of several tufts of short meadow grass blades scattered in one horizontal row, varied heights, fine spiky leaves swept slightly right, uneven gaps between blades, muted fresh mid-green with light green tips and dark forest green lower leaves. No flowers, no soil, no rock. Small transparent game sprite. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832329
+   ],
+   [
+    "pegamento",
+    32,
+    32,
+    "ovário em formação, polinização confirmada",
+    "Tiny newly formed vanilla fruit on a curved hanging stem, ONE short tapered green pod with a wilted apricot petal dangling from the bottom. Strong bright jade and mint, dark aubergine contour. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832330
+   ],
+   [
+    "gres",
+    64,
+    64,
+    "lajotas de barro patinado no setor de passagem",
+    "Seamless tile texture seen directly overhead, faded honey ochre and muted cinnamon clay handmade square pavers with subtle specks, matte dull narrow joints and softly irregular bevels. Flat, edge to edge, warm yet desaturated terracotta. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832331
+   ],
+   [
+    "hastes",
+    32,
+    32,
+    "erva rente ao caminho sem solo anexado",
+    "Tiny airy tuft of only five narrow blades of wild grass, slightly curved tips and green seed heads, bright young leaf tips, olive shadows, rooted together at bottom, asymmetrical, no ground, no dirt, no pot. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832332
+   ],
+   [
+    "piso_ceramico",
+    64,
+    64,
+    "terra cozida com pátina suave para circulação em volta da tina",
+    "Seamless texture filling the whole image edge to edge seen directly from overhead. Many hand made irregular clay stone pavers of mixed sizes set in a warm muted umber earth floor. Low contrast soft terracotta edges and subtle small lighter specks, worn surfaces. Uniform brightness. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832333
    ]
   ],
   "categorias": {
@@ -16833,7 +16937,20 @@
    "varanda": "arquitetura",
    "broa": "objetos_ui",
    "esteira": "arquitetura",
-   "sombreiro": "vegetacao_terreno"
+   "sombreiro": "vegetacao_terreno",
+   "pendao": "vegetacao_terreno",
+   "botao": "vegetacao_terreno",
+   "trave": "arquitetura",
+   "frescas": "objetos_ui",
+   "curadas": "objetos_ui",
+   "peneira": "arquitetura",
+   "franja": "vegetacao_terreno",
+   "arenito": "arquitetura",
+   "rebentos": "vegetacao_terreno",
+   "pegamento": "vegetacao_terreno",
+   "gres": "arquitetura",
+   "hastes": "vegetacao_terreno",
+   "piso_ceramico": "arquitetura"
   },
   "forca": {
    "esteio": 97,
@@ -16856,7 +16973,20 @@
    "varanda": 18,
    "broa": 55,
    "esteira": 41,
-   "sombreiro": 30
+   "sombreiro": 30,
+   "pendao": 62,
+   "botao": 58,
+   "trave": 105,
+   "frescas": 65,
+   "curadas": 63,
+   "peneira": 48,
+   "franja": 48,
+   "arenito": 35,
+   "rebentos": 30,
+   "pegamento": 77,
+   "gres": 104,
+   "hastes": 57,
+   "piso_ceramico": 45
   },
   "guias": {
    "esteio": [
@@ -18267,7 +18397,652 @@
      ]
     ]
    ],
-   "sombreiro": []
+   "sombreiro": [],
+   "pendao": [
+    [
+     "#423035",
+     [
+      13,
+      5,
+      18,
+      7
+     ]
+    ],
+    [
+     "#bcd83f",
+     [
+      8,
+      10,
+      11,
+      22
+     ]
+    ],
+    [
+     "#e3ea55",
+     [
+      14,
+      8,
+      17,
+      26
+     ]
+    ],
+    [
+     "#badc46",
+     [
+      20,
+      10,
+      23,
+      22
+     ]
+    ]
+   ],
+   "botao": [
+    [
+     "#7c6730",
+     [
+      11,
+      17,
+      16,
+      22
+     ]
+    ],
+    [
+     "#ffa157",
+     [
+      14,
+      10,
+      20,
+      18
+     ]
+    ]
+   ],
+   "trave": [
+    [
+     "#672f28",
+     [
+      5,
+      5,
+      8,
+      31
+     ]
+    ],
+    [
+     "#672f28",
+     [
+      33,
+      5,
+      36,
+      31
+     ]
+    ],
+    [
+     "#96552e",
+     [
+      3,
+      4,
+      38,
+      7
+     ]
+    ],
+    [
+     "#d98c42",
+     [
+      4,
+      4,
+      37,
+      5
+     ]
+    ]
+   ],
+   "frescas": [
+    [
+     "#90482c",
+     [
+      6,
+      7,
+      27,
+      9
+     ]
+    ],
+    [
+     "#c3d447",
+     [
+      7,
+      10,
+      9,
+      21
+     ]
+    ],
+    [
+     "#c3d447",
+     [
+      12,
+      10,
+      14,
+      24
+     ]
+    ],
+    [
+     "#c3d447",
+     [
+      17,
+      10,
+      19,
+      23
+     ]
+    ],
+    [
+     "#c3d447",
+     [
+      22,
+      10,
+      24,
+      22
+     ]
+    ]
+   ],
+   "curadas": [
+    [
+     "#482335",
+     [
+      9,
+      5,
+      22,
+      26
+     ]
+    ],
+    [
+     "#ffe289",
+     [
+      7,
+      13,
+      24,
+      17
+     ]
+    ]
+   ],
+   "peneira": [
+    [
+     "#70462d",
+     [
+      9,
+      7,
+      11,
+      19
+     ]
+    ],
+    [
+     "#ce8841",
+     [
+      4,
+      15,
+      17,
+      28
+     ]
+    ],
+    [
+     "#1d8080",
+     [
+      23,
+      8,
+      26,
+      28
+     ]
+    ]
+   ],
+   "franja": [
+    [
+     "#548239",
+     [
+      5,
+      16,
+      26,
+      20
+     ]
+    ],
+    [
+     "#689c43",
+     [
+      17,
+      13,
+      40,
+      18
+     ]
+    ],
+    [
+     "#96ba55",
+     [
+      29,
+      14,
+      31,
+      23
+     ]
+    ]
+   ],
+   "arenito": [],
+   "rebentos": [],
+   "pegamento": [
+    [
+     "#45431f",
+     [
+      10,
+      7,
+      17,
+      8
+     ]
+    ],
+    [
+     "#29612d",
+     [
+      13,
+      9,
+      20,
+      20
+     ]
+    ],
+    [
+     "#65c445",
+     [
+      14,
+      9,
+      18,
+      18
+     ]
+    ],
+    [
+     "#ff9b40",
+     [
+      15,
+      20,
+      19,
+      24
+     ]
+    ]
+   ],
+   "gres": [
+    [
+     "#96533c",
+     [
+      0,
+      0,
+      63,
+      63
+     ]
+    ],
+    [
+     "#c88058",
+     [
+      1,
+      1,
+      15,
+      15
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      1,
+      17,
+      15,
+      31
+     ]
+    ],
+    [
+     "#c27f56",
+     [
+      1,
+      33,
+      15,
+      47
+     ]
+    ],
+    [
+     "#c57d53",
+     [
+      1,
+      49,
+      15,
+      63
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      17,
+      1,
+      31,
+      15
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      17,
+      17,
+      31,
+      31
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      17,
+      33,
+      31,
+      47
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      17,
+      49,
+      31,
+      63
+     ]
+    ],
+    [
+     "#c27f56",
+     [
+      33,
+      1,
+      47,
+      15
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      33,
+      17,
+      47,
+      31
+     ]
+    ],
+    [
+     "#c88058",
+     [
+      33,
+      33,
+      47,
+      47
+     ]
+    ],
+    [
+     "#c57d53",
+     [
+      33,
+      49,
+      47,
+      63
+     ]
+    ],
+    [
+     "#c57d53",
+     [
+      49,
+      1,
+      63,
+      15
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      49,
+      17,
+      63,
+      31
+     ]
+    ],
+    [
+     "#c57d53",
+     [
+      49,
+      33,
+      63,
+      47
+     ]
+    ],
+    [
+     "#b9704e",
+     [
+      49,
+      49,
+      63,
+      63
+     ]
+    ]
+   ],
+   "hastes": [
+    [
+     "#436f2a",
+     [
+      10,
+      19,
+      21,
+      21
+     ]
+    ],
+    [
+     "#6c9634",
+     [
+      13,
+      13,
+      15,
+      20
+     ]
+    ],
+    [
+     "#85ae3d",
+     [
+      18,
+      11,
+      19,
+      21
+     ]
+    ],
+    [
+     "#557f33",
+     [
+      9,
+      16,
+      11,
+      20
+     ]
+    ]
+   ],
+   "piso_ceramico": [
+    [
+     "#aa6848",
+     [
+      0,
+      0,
+      63,
+      63
+     ]
+    ],
+    [
+     "#bb7752",
+     [
+      0,
+      0,
+      16,
+      10
+     ]
+    ],
+    [
+     "#bf7650",
+     [
+      18,
+      0,
+      28,
+      10
+     ]
+    ],
+    [
+     "#c07c50",
+     [
+      30,
+      0,
+      42,
+      10
+     ]
+    ],
+    [
+     "#b47150",
+     [
+      44,
+      0,
+      62,
+      10
+     ]
+    ],
+    [
+     "#bf7650",
+     [
+      0,
+      12,
+      9,
+      26
+     ]
+    ],
+    [
+     "#c07c50",
+     [
+      11,
+      12,
+      29,
+      26
+     ]
+    ],
+    [
+     "#b47150",
+     [
+      31,
+      12,
+      42,
+      26
+     ]
+    ],
+    [
+     "#bb7752",
+     [
+      44,
+      12,
+      62,
+      26
+     ]
+    ],
+    [
+     "#b47150",
+     [
+      0,
+      28,
+      19,
+      36
+     ]
+    ],
+    [
+     "#bb7752",
+     [
+      21,
+      28,
+      31,
+      36
+     ]
+    ],
+    [
+     "#bf7650",
+     [
+      33,
+      28,
+      49,
+      36
+     ]
+    ],
+    [
+     "#c07c50",
+     [
+      51,
+      28,
+      62,
+      36
+     ]
+    ],
+    [
+     "#bb7752",
+     [
+      0,
+      38,
+      14,
+      50
+     ]
+    ],
+    [
+     "#bf7650",
+     [
+      16,
+      38,
+      38,
+      50
+     ]
+    ],
+    [
+     "#c07c50",
+     [
+      40,
+      38,
+      48,
+      50
+     ]
+    ],
+    [
+     "#b47150",
+     [
+      50,
+      38,
+      62,
+      50
+     ]
+    ],
+    [
+     "#bf7650",
+     [
+      0,
+      52,
+      6,
+      62
+     ]
+    ],
+    [
+     "#c07c50",
+     [
+      8,
+      52,
+      28,
+      62
+     ]
+    ],
+    [
+     "#b47150",
+     [
+      30,
+      52,
+      45,
+      62
+     ]
+    ],
+    [
+     "#bb7752",
+     [
+      47,
+      52,
+      62,
+      62
+     ]
+    ]
+   ]
   }
  }
 ]
