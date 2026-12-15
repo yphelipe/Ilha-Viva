@@ -1,4 +1,4 @@
-"""Restaura a planta anterior à fornada, somente para as provas históricas. Hash atualizado em 15/12/2026: a pegada do galinheiro passou a bloquear dy=-4 (Casa das Poedeiras)."""
+"""Restaura a planta anterior à fornada, somente para as provas históricas."""
 import hashlib
 import json
 from pathlib import Path
@@ -20,5 +20,5 @@ enseada_fibras.desfazer(d)
 enseada_fibras.montar(d)
 caminho_pescadores.montar(d)
 txt=json.dumps(d,sort_keys=True,separators=(',',':'))
-assert hashlib.sha256(txt.encode()).hexdigest()=='cb7f25ad1c06d818bb538b170c8585d7906ee813966b3de27b099c673b6ce1fd'
+assert hashlib.sha256(txt.encode()).hexdigest()=='1e3c371fd2ba6db139478a1e6e5d33d05e246f41017e5ae7af162f70c2c4e3ec'
 Path(sys.argv[1]).write_text(json.dumps(d))

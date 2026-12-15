@@ -46,6 +46,7 @@ var _se_moveu: bool = false
 var _avisos_missao: int = 0
 
 func _ready() -> void:
+	_registrar_atalhos_slots()
 	fonte = _carregar_fonte()
 	_carregar_cfg()
 	sim = FarmSim.new()
@@ -340,10 +341,24 @@ func _process(dt: float) -> void:
 		_abrir_menu()
 	_mapa_antes = Input.is_key_pressed(KEY_M)
 	_esc_antes = Input.is_key_pressed(KEY_ESCAPE)
+	# Os números impressos nos slots (1 a 7) também escolhem a ferramenta, como em qualquer jogo de fazenda no teclado.
+	for i in Defs.TOOLS.size():
+		if Input.is_action_just_pressed("slot_%d" % (i + 1)) and not tela_aberta and cena == null:
+			_selecionar_ferramenta(i)
 	if Input.is_action_just_pressed("ferramenta_prox"):
 		_trocar_ferramenta()
 
 var _mapa_antes: bool = false
+
+## Teclas 1 a 7 = slots da barra. Registradas em código para não mexer no mapa de entrada do projeto.
+func _registrar_atalhos_slots() -> void:
+	for i in Defs.TOOLS.size():
+		var nome := "slot_%d" % (i + 1)
+		if not InputMap.has_action(nome):
+			InputMap.add_action(nome)
+			var ev := InputEventKey.new()
+			ev.physical_keycode = (KEY_1 + i) as Key
+			InputMap.action_add_event(nome, ev)
 var _esc_antes: bool = false
 
 func _trocar_ferramenta() -> void:
@@ -581,15 +596,23 @@ func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> voi
 		var msg := "Use A para adubar" if ctx.tipo == "adubar" else "Espaço ocupado"
 		hud.retorno_campo(msg)
 		return
+	hud.retorno_campo(_dica_solo(c, ctx))
+
+## Motivo curto quando a ferramenta não pode agir na célula à frente. Vale para
+## o toque na célula e para A/Espaço: sem isso o jogador não sabe se errou o
+## alvo, a ferramenta ou o tipo de chão.
+func _dica_solo(c: Vector2i, ctx: Dictionary) -> String:
 	var estado: Dictionary = sim.soil.get(c, {})
 	var dica := "Use a enxada primeiro"
 	if estado.get("lavrado", false):
 		dica = "Solo já lavrado" if sim.tool_name() == "enxada" else "Já está plantado"
 		if sim.tool_name() == "regador":
 			dica = ctx.rotulo if ctx.rotulo != "" else "Solo já úmido"
+	elif sim.tool_name() == "regador":
+		dica = "Nada para regar aqui"
 	elif sim.tool_name() == "enxada":
-		dica = "Espaço ocupado"
-	hud.retorno_campo(dica)
+		dica = "Só a terra marrom da roça pode ser lavrada" if sim.lay.terreno(c) != "f" else "Espaço ocupado"
+	return dica
 
 func _agir() -> void:
 	trajeto.pontos.clear()
@@ -611,6 +634,9 @@ func _agir() -> void:
 			_pendente = _alvo_acao(ctx,anim)
 			acao_bloqueio = duracao
 			return
+	if ctx.tipo == "nada" and ctx.rotulo == "" and sim.loc == "fazenda" and sim.tool_name() in ["enxada", "sementes", "regador"]:
+		hud.retorno_campo(_dica_solo(sim.alvo(), ctx))
+		return
 	_aplicar(ctx)
 
 func _alvo_acao(ctx: Dictionary, anim: String) -> Dictionary:

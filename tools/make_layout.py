@@ -65,8 +65,9 @@ bl = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1) if not (dy == 0 and 
 obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx": 4, "dy": 0, "tipo": "entrar_casa"}])
 # galinheiro G8 (90x69 px = 5,6 celulas de largura, base na linha 7): a PORTA desenhada ocupa px 14..32 da arte = celula dx=1 (MM08-B, medido); a portinhola das aves px 58..76 = dx=4.
 # Pegada como a da casa: corpo inteiro (telhado+parede) bloqueado dx 0..5, dy -3..0 (a linha dy=-4 tem so 5 px de beiral), exceto a soleira da porta (1,0), que e o gatilho.
-# 15/12/2026 Casa das Poedeiras (94x78, telhado alto com lucarna): a faixa dy=-4 passa a ter 14 px de telhado e tambem bloqueia.
-bl = [[dx, dy] for dx in range(0, 6) for dy in range(-4, 1) if not (dy == 0 and dx == 1)]
+# 15/12/2026 Casa das Poedeiras PixelLab pro-flash (92x67, empena frontal, ox=2): pegada medida por pixels (base 128, topo 61):
+# dy=-4 tem 20 e 12 px (<8 %: livre); dy=-3 so dx 1..4 (39 %, 94 %, 89 %, 32 %); dx 0 e 5 tem 0 px (livres); dy=-2..0 dx 0..5 (>=56 %). Soleira da porta (1,0).
+bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1) and not (dy == -3 and dx in (0, 5))]
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
 # floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)

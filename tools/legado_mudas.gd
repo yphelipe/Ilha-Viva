@@ -32,7 +32,7 @@ func _init():
 			assert(s.Mares.alta(s)==(hora==830))
 			var guia:=G.new()
 			guia.marcar(s,Vector2i(7,9))
-			assert(guia.distancias.size()==5419 and s.lay.mundo.destinos.size()==50)
+			assert(guia.distancias.size()==5427 and s.lay.mundo.destinos.size()==50)
 			for xy in s.lay.mundo.destinos.values():
 				assert(guia.distancias.has(Vector2i(xy[0],xy[1])),str(xy))
 			for x in range(25,37):

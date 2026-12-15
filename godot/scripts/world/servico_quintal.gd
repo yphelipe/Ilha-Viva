@@ -37,19 +37,19 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	cocho=Sprite2D.new()
 	cocho.texture=_madeira_cocho()
 	cocho.centered=false
-	cocho.position=Vector2(319,129)
+	cocho.position=Vector2(316,129)   # 3 px a esquerda: nao cobre mais o primeiro degrau da rampa da portinhola
 	cocho.offset=Vector2(-16,-14)
+	cocho.modulate=Color(0.86,0.76,0.66)   # madeira/feno no tom das tabuas da casa_d
 	mundo.add_child(cocho)
 	fixas.append(cocho)
 	var miolo:=Rect2i(142,65,28,4)
 	var tx:=Art.tex("sprites/interior_celeiro_f1")
 	_parte(cocho,tx,miolo,Vector2(-14,-12)).self_modulate=Color(0.19,0.15,0.14)
 	racao_servida=_parte(cocho,tx,miolo,Vector2(-14,-12))
-	racao_servida.self_modulate=Color(1.26,1.07,0.62)
+	racao_servida.self_modulate=Color(1.0,0.86,0.58)   # feno/racao na paleta da casa_d (antes 1.26,1.07,0.62: amarelo saturado destoava)
 	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
 	# continua visível e a palha não avança sobre a trilha da esquerda.
-	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-29))
-	fardo.self_modulate = Color(0.82,0.72,0.56)
+	fardo = abrigo.get_child(0)   # os fardos de palha fazem parte da arte do abrigo (PixelLab)
 	terreiro.montar(self,mundo)
 	# Terra batida entre a pedra da coleta e a saída das aves. Passar
 	# apenas pelo chão existente e deixar livres pastagem e canteiros.
@@ -134,7 +134,8 @@ func atualizar(s: Object) -> void:
 	if fardo != null:
 		terreiro.atualizar(s,exterior)
 		fardo.visible = exterior and s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
-		abrigo.visible = fardo.visible
+		# Um estado de fachada por vez: obra > conjunto abrigo+alpendre > abrigo.
+		abrigo.visible = fardo.visible and not (terreiro.obra_ninho.visible or terreiro.obra_saida.visible or terreiro.alpendre.visible)
 		racao_servida.visible = exterior and s.galinhas + s.pintos.size() > 0 and s.racao_pendente_aves() == 0
 		nabos.visible = exterior and s.prog.stats.has("nabos_lucia")
 		if _aberta != s.lay.porteira_aberta:
@@ -214,20 +215,13 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var frente := _grupo(mundo,Vector2(272,128))
 	fixas.append(frente)
 	# A cobertura e a janela são as do original. Só a folha baixa se move.
-	# 15/12/2026: o vao do postigo da Casa das Poedeiras (arte 94x78, origem no canto de (17,7)+2px) fica em x 62..73, y 60..68 da arte.
-	# Aberto, o proprio vao escurece com tom quente; fechado, vale o desenho. Nada de retangulo preto sobre a rampa.
+	# 15/12/2026: Casa das Poedeiras PixelLab pro-flash (arte 92x67, origem no canto de (17,7)+2px, topo em y=-67 da base). O vao da portinhola das aves fica em x 62..67, y 49..55 da arte.
+	# Aberto, o proprio vao escurece com tom quente; fechado, vale o desenho. A rampa e a soleira ja sao do desenho (as tiras de tabua antigas foram removidas).
 	var casa := Art.tex("sprites/galinheiro_casa_poedeiras")
-	abertura = _parte(frente,casa,Rect2i(62,60,11,8),Vector2(64,-18))
+	abertura = _parte(frente,casa,Rect2i(62,49,6,7),Vector2(64,-19))
 	abertura.self_modulate = Color(0.34,0.24,0.21)
-	_parte(frente,tabuas,Rect2i(81,120,20,6),Vector2(14,0))
-	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(65,0)).self_modulate = Color(0.82,0.77,0.70)
-	# A ampliação cobre a baia da esquerda, dentro da pegada já reservada.
+	# Ampliacao (15/12/2026): estados completos da Casa das Poedeiras gerados por edicao PixelLab da propria fachada (96x68, mesmo canvas de H3_galinheiro_pf_c5; origem no canto (17,7)-2px, topo em y=-68 da base).
+	# O abrigo (1a ampliacao) e o conjunto abrigo+alpendre (2a) substituem a fachada inteira; nada das pecas antigas do G8 e usado.
 	abrigo = _grupo(mundo,Vector2(272,129))
-	# Dois pilares nos lados do vão. A frente acima da porta é uma
-	# água mais baixa, com beiral contínuo e sombra sobre as tábuas.
-	for x in [0,33]:
-		_parte(abrigo,g,Rect2i(6,36,5,32),Vector2(x,-32))
-	_parte(abrigo,g,Rect2i(0,17,21,18),Vector2(-2,-49)).self_modulate = Color(1.33,1.21,1.07)
-	_parte(abrigo,g,Rect2i(69,17,21,18),Vector2(19,-49)).self_modulate = Color(1.33,1.21,1.07)
-	_parte(abrigo,g,Rect2i(7,38,38,3),Vector2(0,-32)).self_modulate = Color(0.73,0.61,0.48)
+	_parte(abrigo,Art.tex("sprites/galinheiro_casa_amp_abrigo"),Rect2i(0,0,96,68),Vector2(0,-68))
 	nabos = _parte(_grupo(mundo,Vector2(712,289)),Art.tex("sprites/cultura_nabo_3"),Rect2i(0,0,16,16),Vector2(-8,-27))

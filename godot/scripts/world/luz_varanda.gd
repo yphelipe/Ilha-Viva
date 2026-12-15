@@ -4,7 +4,7 @@ extends RefCounted
 const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
-	"galinheiro": [Vector2i(94,78),Vector2(23,76),58.0,0.60,1],
+	"galinheiro": [Vector2i(92,67),Vector2(65,52),30.0,0.35,1],
 	"casa_teo": [Vector2i(103,98),Vector2(32,95),68.0,0.72,2],
 	"mercearia": [Vector2i(126,113),Vector2(93,111),80.0,0.72,3],
 }

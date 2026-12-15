@@ -1,4 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 15/12 · Produção Claude P1e · galinheiro PixelLab + playtest #14 · branch `claude/producao-ilha-viva` (PR #40)
+
+Galinheiro refeito com pro-flash PixelLab a partir de recortes de `casa_d` (sem gabarito de código), mais quatro estados de ampliação; candidato aguardando aceite de Yan. Créditos: rodada 89,0, saldo 357,6, CONC_001 neutro. Playtest em carreiras separadas com entrada real (teclado/mouse, Godot gráfico em Xvfb): [relatório](QA_JOGADOR_NOVATO_VETERANO_PRODUCAO.md). Corrigidos F-N1 (retorno em alvo inválido) e F-N2 (teclas 1–7). Separação: simulação Godot verde, APK de CI de `2bd3bb40` verde (sem a arte nova), humano/aparelho físico/toque NÃO EXECUTADOS. Detalhes em `STATUS_PRODUCAO.md` §2c.
+
 ## 15/12 · Produção Claude P1c · revisão intermediária · branch `claude/producao-ilha-viva` (PR #40)
 
 Galinheiro **provisório** (gabarito de código, não aprovado como init_image nem referência; referência única `casa_d`). Seis células de telhado coincidem com a pegada física (60–79 % opacos); acesso lateral, entrada, saída e circulação testados (`tools/galinheiro_acesso_p1.gd`, no CI). Créditos PixelLab: rodada 13,0, saldo 433,6; CONC_001 (9,0) com origem não determinada. Painéis em `producao/revisao_*.png`. APK: não construído nesta branch; aparelho físico não testado. Detalhes em `STATUS_PRODUCAO.md` §2b.

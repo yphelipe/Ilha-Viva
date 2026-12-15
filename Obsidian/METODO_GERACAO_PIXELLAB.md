@@ -145,3 +145,11 @@ Lote C encerrou com 12/12 e categoria Teo excedida por cobrança desconhecida. N
 - "a bundle of four pale boards tied with a rope" gerou fardo de feno (rejeitado); "a small stack of three sawn planks" gerou pilha listrada legível porém fraca (candidata com limitação). Madeira serrada pede um sujeito mais distintivo (ex.: tábua com serra ou viga com entalhe) em próxima tentativa.
 - Ícones de itens: sacos de pano (farinha/fubá), vidro com rolha (achard) e blocos de pedra funcionaram de primeira em pixflux 32×32 com "inventory item icon, centered" (1 crédito cada, custo observado).
 - Resposta bruta de rejeitados deve ser preservada em `art_rejeitados/` com manifesto `rejeitado` (sha do arquivo arquivado).
+
+## P1e (15/12/2026) — pro-flash com estilo da `casa_d` (único método que entregou frontal + traço da casa_d)
+- Endpoints `/create-image-pro-flash` (style_image) e `/edit-image-pro-flash`; custo pela API gratuita `GET /pro-flash/cost` e observado: **5 a 6 gerações por chamada** (registrado em `pl_metodo.CUSTOS`; `tools/arte_proflash.py` faz dry-run validado antes de pagar e `--executar` só com saldo conferido).
+- Referência de estilo: **recorte de `casa_d`** (origem PixelLab comprovada), nunca gabarito de código. O frontão da referência cheia contaminava a forma; o recorte (telhas/tábuas) transferiu traço sem copiar a casa.
+- Altura de entrada **múltipla de 4**; prompt com "Empty building only: no animals, no people, no props, no plants in front" e "filling the whole canvas"; mesma seed por família para os estados de ampliação.
+- Variantes c1–c4 e `e1` (edição) servem de histórico; `c5` venceu e foi recortada para a fachada. As quatro peças de ampliação (`abrigo`, `completo`, `obra1`, `obra2`) saem de chamadas separadas do mesmo método (`H3_galinheiro_pf_amp_*`; `obra2b`, `*_g_*` ficaram como candidatas descartadas).
+- Resultado é sempre CANDIDATO: cada chamada tem ID, resposta em `godot/art/_respostas/`, hash e conciliação do saldo. Aceite é de Yan; testes e CI não aprovam arte.
+- Métodos que continuam reprovados para este fim: pixen ×3 (isométrico), bitforge ×2 (ruído), pixflux init=casa_d (repete a casa), pixflux puro com contorno preto (vista de canto).

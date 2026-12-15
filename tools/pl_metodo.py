@@ -616,6 +616,8 @@ CUSTOS = {
     "estado_personagem": {"valor": 10.0, "fonte": "ledger", "endpoint": "/create-character-state", "base": "OBSERVADO 10.0 (MM07, C_char_teo_d): o estado regenera a linhagem da base (giros + animacoes); NAO e 2.0 como a estimativa supunha"},
     "pixflux": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixflux", "base": "OBSERVADO 1.0 em 19 chamadas (<=128x128, com/sem color_image)"},
     "pixen": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixen", "base": "OBSERVADO 1.0 em 44 chamadas"},
+    "proflash_create": {"valor": 6.0, "fonte": "doc", "endpoint": "/create-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=create (15/12/2026): 96x96=5, 128x128=6, 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
+    "proflash_edit": {"valor": 6.0, "fonte": "doc", "endpoint": "/edit-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=edit (15/12/2026): 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
     "bitforge": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-bitforge", "base": "OBSERVADO 1.0 em 1 chamada (D_galinheiro_f5, MM08, 96x104); pixen/pixflux tambem 1.0"},
 }
 
