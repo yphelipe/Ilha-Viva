@@ -388,6 +388,22 @@ func _mover_eixo(delta: Vector2, corpos: Variant = null) -> bool:
 	pos += delta * lo
 	return true
 
+## Só no contato frontal com a quina. O deslocamento lateral gasta o
+## subpasso bloqueado, com a mesma pegada e a mesma lista de obstáculos.
+func _alinhar_vao(dy:float, corpos:Array) -> bool:
+	if loc!="fazenda" or dy==0: return false
+	var c:=celula()
+	var rumo:=Vector2i.UP if dy<0 else Vector2i.DOWN
+	var entrada:=c+rumo
+	var escada:bool=dy<0 and lay.gatilho(entrada).get("tipo")=="entrar_casa"
+	var cerca:bool=entrada.y==18 and entrada.x in [19,20] and not lay.bloqueada(entrada)
+	var ponte:bool=c.x in [24,37] and c.y in [51,53,56,57] and lay.terreno(entrada)=="p" \
+		and lay.terreno(entrada+Vector2i.LEFT)=="w" and lay.terreno(entrada+Vector2i.RIGHT)=="w"
+	if not (escada or cerca or ponte): return false
+	var dx:=_centro(c).x-pos.x
+	if absf(dx)<=3.0: return false
+	return _mover_eixo(Vector2(signf(dx)*minf(absf(dx),absf(dy)),0),corpos)
+
 func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 	if not dir.is_finite() or not is_finite(dt) or not is_finite(vel) or dir == Vector2.ZERO or dt <= 0.0 or vel <= 0.0:
 		return false
@@ -409,7 +425,7 @@ func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0), corpos)
 		var my: bool = _mover_eixo(Vector2(0.0, delta.y), corpos)
 		if not mx and not my:
-			break
+			if delta.x!=0 or not _alinhar_vao(delta.y,corpos): break
 		_gatilhos_de_passo(antes)
 		movido = movido or pos != antes or loc != local_inicial
 		if loc != local_inicial:

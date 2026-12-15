@@ -203,6 +203,7 @@ func rodar():
 	s.minute=1070
 	s.tick_mundo(0.1)
 	teste(not s.vizinhos.presente("bento"),"Bento na oficina")
+	await tela("praca")
 	for etapa in [1110,1200,1220]:
 		s.minute=etapa
 		for i in 60:
@@ -221,6 +222,9 @@ func rodar():
 				await foto("caminho_"+str(etapa))
 	teste(s.vizinhos.residente("oficina").is_empty(),"sem Bento duplicado")
 	await foto("encontro")
+	w.foco_camera=s.vizinhos.estado.lucia.pos
+	w.atualizar(0.1)
+	await foto("visitas")
 	s.clima="chuva"
 	teste(not H.encontro(s,"lucia"),"sem caldo na chuva")
 	s.clima="sol"
@@ -263,6 +267,7 @@ func rodar():
 	s.tool_idx=F.Defs.TOOLS.find("mao")
 	var ctx: Dictionary=s.contexto()
 	teste(ctx.tipo=="escovar_zebu" and hud.estado_manejo(ctx)!="","estado físico "+str(ctx))
+	await tela("porte")
 	hud.atualizar(ctx,Vector2(240,136))
 	await tela("manejo")
 	teste(s.manejar_zebu(0).ok and not s.manejar_zebu(0).ok,"limite escovação")

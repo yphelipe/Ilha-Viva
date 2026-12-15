@@ -142,6 +142,7 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
             time.sleep(1)
             foto(pasta, quadro+"_retirada")
             print(f"::notice title=Natureza Android::{quadro} em modo avião, RGB {erro:.2f}, interação por A")
+            return
         elif vila:
             from PIL import Image
             atual = foto(pasta, vila)

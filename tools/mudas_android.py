@@ -48,7 +48,8 @@ def salvar(pasta, nome, inicial, pago):
         raise RuntimeError(nome + " sem save novo")
     adb("shell", "am", "force-stop", PKG)
     (pasta / (nome + ".json")).write_text(json.dumps(dado))
-    chaves = ("dia", "avatar", "loc")
+    chaves = ("dia", "loc")
+    condicao(inicial.get("avatar","feminino") == dado.get("avatar","feminino"), nome + " mudou de avatar")
     condicao(all(inicial[k] == dado[k] for k in chaves), nome + " mudou de dia, avatar ou sala")
     inv = inicial["inv"].copy()
     inv["nabo"] = 1 - int(pago)
@@ -67,7 +68,7 @@ def duplo(x, y):
 def visita(act, slots, pasta, avatar):
     origem = slots / (avatar + "_longe.json")
     inicial = json.loads(origem.read_bytes())
-    condicao(inicial["loc"]=="entreposto" and inicial["avatar"]==avatar and inicial["inv"]["nabo"]==1,
+    condicao(inicial["loc"]=="entreposto" and inicial.get("avatar","feminino")==avatar and inicial["inv"]["nabo"]==1,
              "Sem nabo da horta")
     x,y,porta_x,porta_y = [int(i)*2 for i in origem.with_suffix(".xy").read_text().split()]
     instalar(origem)

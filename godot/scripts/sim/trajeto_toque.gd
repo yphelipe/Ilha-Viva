@@ -6,7 +6,7 @@ const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
 var desvios := 0
 var origem := ""
-const ALAS = ["mercearia","teo","oficina","cura","estufim","entreposto"]
+const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto"]
 
 static func bloqueada(s:Object,c:Vector2i)->bool:
 	return s.lay.bloqueada(c) if s.loc=="fazenda" else s.lay.sala_bloqueada(c,s.loc)
@@ -42,6 +42,22 @@ static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	if trecho(s,s.pos,curva,corpos) and trecho(s,curva,fim,corpos):
 		return curva
 	return null
+
+## Um toque explícito na escada ou no capacho percorre o último passo.
+## Nunca considerar uma porta como atalho na busca por chão livre.
+func soleira(s:Object, porta:Vector2i) -> void:
+	pontos.clear()
+	if s.tool_name()!="mao" or not _porta(s,porta): return
+	if s.loc=="fazenda":
+		if s.lay.gatilho(porta).get("tipo")!="entrar_casa": return
+	elif s.loc!="casa": return
+	var frente:=porta+(Vector2i.DOWN if s.loc=="fazenda" else Vector2i.UP)
+	planejar(s,frente)
+	if pontos.is_empty():
+		if s.celula()!=frente or not trecho(s,s.pos,s._centro(frente),s._corpos_locais()): return
+		pontos.append(s._centro(frente))
+	if trecho(s,s._centro(frente),s._centro(porta),s._corpos_locais()):
+		pontos.append(s._centro(porta))
 
 func planejar(s: Object, destino: Vector2i) -> void:
 	origem = s.loc

@@ -294,6 +294,8 @@ func _process(dt: float) -> void:
 	var aproximando:=not trajeto.pontos.is_empty() and v==Vector2.ZERO
 	var se_moveu: bool = trajeto.avancar(sim, v, dt)
 	# Chegar pelo chão orienta a mão para o móvel; não existe fila de ações.
+	if aproximando and trajeto.pontos.is_empty() and sim.loc=="casa" and sim.lay.sala_cama(sim.celula()+Vector2i.UP):
+		sim.facing="cima"
 	if aproximando and trajeto.pontos.is_empty() and sim.loc in sim.Natureza.R.SALAS:
 		if not sim.Natureza.R.contexto(sim,sim.celula()+Vector2i.UP).is_empty():
 			sim.facing="cima"
@@ -372,6 +374,17 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 
 func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
 	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		if sala=="casa":
+			if sim.lay.sala_saida(c):
+				trajeto.soleira(sim,c)
+				return
+			if sim.lay.sala_cama(c) or sim.lay.sala_cama(c+Vector2i.DOWN):
+				# Mirar a colcha só orienta os pés. Dormir exige A.
+				if sim.lay.sala_cama(origem+Vector2i.UP):
+					trajeto.pontos.clear()
+					sim.facing="cima"
+					return
+				c=Vector2i(c.x,int(sim.lay.interior.cama_pe[1]))
 		trajeto.planejar(sim,c)
 
 func _pode_andar_na_sala()->bool:
@@ -407,18 +420,20 @@ func _mirar_solo(p: Vector2) -> Callable:
 						frente=pe
 				return _tocar_cura.bind(frente,true,sim.day,pe,sim.loc)
 		return _tocar_cura.bind(Vector2i((pos/Defs.TILE).floor()),false,sim.day,sim.celula(),sim.loc)
-	if _pode_andar_na_sala():
-		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
-		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
 	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
 		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
 		if Rect2(106,10,44,40).has_point(ponto):
 			return _tocar_janela.bind(sim.celula(),sim.day)
+	if _pode_andar_na_sala():
+		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
+		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
 	if not _pode_mirar_solo():
 		return Callable()
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
+	if sim.tool_name()=="mao" and sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+		return _ir_ate.bind(c,sim.day)
 	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
 		return _abrir_porteira.bind(sim.celula(),sim.day)
 	# A mão alcança a arte do objeto vizinho. A copa pode ficar várias
@@ -531,7 +546,10 @@ func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 
 func _ir_ate(c: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.day == dia:
-		trajeto.planejar(sim,c)
+		if sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+			trajeto.soleira(sim,c)
+		else:
+			trajeto.planejar(sim,c)
 
 func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> void:
 	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):

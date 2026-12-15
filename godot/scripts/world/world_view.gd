@@ -671,6 +671,9 @@ func _acabamentos() -> Dictionary:
 
 func _assa_materiais(L: Object, base: Image) -> void:
 	var familias: Dictionary = _acabamentos()
+	var desgaste:=FastNoiseLite.new()
+	desgaste.frequency=0.067
+	desgaste.seed=3618
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
 		var upper: Callable = func(c: Vector2i) -> bool:
@@ -685,6 +688,8 @@ func _assa_materiais(L: Object, base: Image) -> void:
 				if k == "llll":
 					continue
 				var im: Image = mats[k]
+				if classe=="servico" and i>=72 and i<=77 and j>=13 and j<=21:
+					im=VilaAcostamento.carga(im,Vector2i(i,j),desgaste)
 				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(i*T-T/2,j*T-T/2))
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
@@ -732,7 +737,11 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 			terra.erase(c)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
-	var trilha := Servico.trilha_lago(L)
+	var trilha := Servico.trilha_lago(L).duplicate()
+	# A pedra segue a curva entre as estacas e reaparece na estrada sul.
+	for c in [Vector2i(19,16),Vector2i(19,17),Vector2i(20,17),Vector2i(20,18),Vector2i(20,19),Vector2i(21,19),Vector2i(22,20)]:
+		if L.terreno(c)=="p" and not L.bloqueada(c):
+			trilha[c]=true
 	var vertices := {}
 	for c in trilha:
 		terra[c] = true
@@ -1617,14 +1626,14 @@ func _no_sala(loc: String) -> Node2D:
 	no.add_child(fundo)
 	var sdm: Dictionary = sim.lay.sala_dados(loc)
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
-	var exclusiva:=sdm.has("alas") or loc in ["oficina","mercearia"]
+	var exclusiva:=sdm.has("alas")
 	var tx: Texture2D
 	if loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
 	elif loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
 	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)
-	if loc in ["teo","oficina","mercearia"]: _cria_moveis(loc,sdm)
+	if exclusiva and loc in ["teo","oficina","mercearia"]: _cria_moveis(loc,sdm)
 	if sdm.has("modular"):
 		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
 		var casca: Image = SalaModular.compor(sdm, Art.tex)

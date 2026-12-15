@@ -979,6 +979,16 @@ jobs:
           grep -qx "PARADAS_MM47_OK 36" gesto.log
           grep -qx "TINTURA_PARADAS_OK 180" gesto.log
           if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
+      - name: Acessos da casa, cerca leste e travessia do Pomar
+        run: |
+          set -euo pipefail
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$PWD/qa_out/mm45/acessos-$ROTA_AVATAR" XDG_DATA_HOME="$(mktemp -d)"
+            mkdir -p "$COSTA_OUT"
+            timeout 150 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/acessos36.gd" 2>&1 | tee "$COSTA_OUT/prova.log"
+            grep -q "^ACESSOS36_OK .* $ROTA_AVATAR " "$COSTA_OUT/prova.log"
+            if grep -q 'ERROR:' "$COSTA_OUT/prova.log"; then exit 1; fi
+          done
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
         run: |
           if ! xvfb-run -a bash tools/qa_mm45.sh; then
