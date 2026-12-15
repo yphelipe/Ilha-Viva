@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 15/12 · Pedra e fogo na Casa de Cura
+
+[PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) aberta em rascunho, sem merge. Código de jogo 1081a760 em `novo-rpg/encosta-baunilha`. [Oito pares de capturas, vídeo e resultados](ENCOSTA_BAUNILHA.md#pedra-e-fogo-na-casa-de-cura) a partir de 5f5c9cd1. O jogador caminha até a arca por toque e confirma na chegada. As brasas acompanham o banho. A revisão mantém vagens, esteira, caminho e colisões. PixelLab consultado antes e depois, 505,6 → 505,6. Nenhum pedido.
+
+[CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444272948) e [Android emulado](ENCOSTA_BAUNILHA.md#android-da-casa-de-cura) passaram no código de 1081a760. ARM64 0.1.71-debug em modo avião, 41.441.453 → 41.441.453 bytes (+0,000000 MB), 48 → 48 destinos. As duas noites de deslocamento e sono usaram o mesmo save no Godot desktop. O executor publicou os artefatos. Download local dos ZIPs bloqueado por HTTP 403. Sem prova em aparelho físico ou aceite visual definitivo.
+
 ## 15/12 · Revisão da Encosta da Baunilha
 
 [PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) em `novo-rpg/encosta-baunilha` sobre acf02925. Trabalho da vila #33 preservado. 20097559 apoiou a passarela e equipou a melaria. 06d44689 introduziu a cura e a encomenda. Código final de jogo em `9fe7f774`. [Revisão 1× e 2×](ENCOSTA_BAUNILHA.md#revisão-da-encosta) em 189ddffc e [vídeo com a chegada e retirada](encosta/revisao/baunilha.mp4) em 9a03b795.

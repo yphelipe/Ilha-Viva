@@ -1,0 +1,12 @@
+CHEGADA_HZ masculino 4 Hz 8 quadros 2.0 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ masculino 10 Hz 23 quadros 2.3 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ masculino 24 Hz 46 quadros 1.917 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ masculino 30 Hz 53 quadros 1.767 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ masculino 60 Hz 106 quadros 1.767 s 121.0 px (216.0, 110.0)
+CANCELAR_OK masculino
+CHEGADA_HZ feminino 4 Hz 8 quadros 2.0 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ feminino 10 Hz 23 quadros 2.3 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ feminino 24 Hz 46 quadros 1.917 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ feminino 30 Hz 53 quadros 1.767 s 121.0 px (216.0, 110.0)
+CHEGADA_HZ feminino 60 Hz 106 quadros 1.767 s 121.0 px (216.0, 110.0)
+CANCELAR_OK feminino

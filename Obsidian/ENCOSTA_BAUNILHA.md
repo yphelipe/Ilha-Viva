@@ -220,3 +220,24 @@ Com a mão selecionada, tocar a arca de longe aproxima o jogador sem consumir o 
 * [Prova de toque](../tools/toque_cura.gd) nos dois avatares. O alvo da arca em 1170 × 540 fica em (745, 254). O pé chegou à célula (13, 6), com a vagem ainda na tina. A prova conferiu o pé livre durante a caminhada, o segundo toque, a recarga, a volta pelo piso e a parede bloqueada.
 * O mesmo lote no desktop chegou ao terreiro no terceiro dia, foi estendido e recolhido no quarto. Após pausar, reabrir e repetir o toque, a mochila e o contador de beneficiamento continuaram em uma unidade. O teste de migração cobriu 24 posições em cada carreira e a virada para o dia 113.
 * Na rota completa, cada protagonista chegou ao dia 7 com 1.130 moedas após a encomenda. Permanecem as duas receitas. O chapéu não encobre os 433 pixels de fibra exposta na secagem nem os 248 da retirada. O mapa conserva 48 destinos e 50 alvos de guia.
+
+[Passagem em cinco frequências de simulação](encosta/banho/cadencia.txt). Ambos os avatares caminharam 121 px até o mesmo ponto e o analógico cancelou a rota sem abafar. O movimento levou 2,00 s a 4 Hz, 2,30 s a 10 Hz, 1,917 s a 24 Hz e 1,767 s a 30 e 60 Hz. São tempos simulados no desktop, sem equivalência direta com o desempenho de um celular.
+
+## Android da Casa de Cura
+
+[CI 49444272948](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444272948) e [boot 49444273089](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444273089) passaram no código 1081a760. A exportação da CI é separada do APK instalado no emulador. Os commits de evidências posteriores só alteram Obsidian.
+
+* [APK ARM64 validado no boot](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444273089/artifacts/16836745377) · [Evidências do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444273089/artifacts/16835930767) · [Anotações do executor](encosta/banho/android.txt) · [Teste](../tools/cura_android.py)
+* Android API 35, emulador x86_64 com suporte a ARM64, paisagem 1170 × 540, modo avião e manifesto sem INTERNET. A prova de continuidade usou a fazendeira em vida livre, com a vagem colhida no percurso do Godot. O controle anterior de imagem na arca também passou com erro médio RGB de 0,17.
+* No APK, A escalda a vagem. O toque em (745, 254) percorre o vão até a célula (13, 6). A prova exige que nenhum abafamento tenha ocorrido durante a caminhada. O segundo toque confirma. Ao pausar e reabrir, a posição permanece em (216, 110) e a arca guarda um único lote do dia 2.
+* Entre as sessões Android, o [Godot desktop](../tools/noite_cura.gd) recebeu o save do aparelho virtual, caminhou para casa, dormiu e voltou ao terreiro duas vezes, sem editar o inventário nem adiantar o relógio. No APK, o dia 3 registrou o lote estendido e o dia 4 registrou a coleta de uma baunilha. O teste exige que a repetição, inclusive após reabrir, conserve o estoque e o contador em uma unidade.
+* O executor publicou o pacote e as capturas, incluindo `cura_fogo.png`, `cura_chegada.png`, `cura_retomada.png`, `cura_recolher.png` e `cura_sem_duplicar.png`. O download local dos dois artefatos devolveu HTTP 403. Medidas e resultados Android vêm do executor. Os pares acima e o vídeo foram inspecionados no desktop. Sem verificação em telefone físico ou aceite visual definitivo.
+
+|Versão ARM64 de teste|APK assinado em bytes|Δ MB|Destinos / alvos|Scripts comprimidos|
+|---|---:|---:|---:|---:|
+|0.1.70 · 9fe7f774|41.441.453|+0,022800|48 / 50|1.142.631|
+|0.1.71 · 1081a760|41.441.453|+0,000000|48 / 50|1.145.128|
+
+SHA-256 do APK instalado segundo o executor · `1a2073c15d48b7bb6a0138e2901d2d1bfe920c880cf773d8f2d4481e2de081d9`. O tamanho do pacote permaneceu igual com +2.497 bytes de scripts comprimidos. Arte, áudio e dados sem variação. Mantidas as 161 texturas de ofícios com 86.940 bytes comprimidos.
+
+Meta parcial. Frente à MM48 de 40.660.407 bytes, +0,781046 MB físicos. Faltam 19.218.954 bytes físicos para 60.660.407 e 358.558.547 para 400.000.000. A estimativa de conteúdo útil sobre a MM48 foi de +445.541 bytes. Faltam pelo menos 19.554.459 bytes úteis para o primeiro incremento de 20 MB.

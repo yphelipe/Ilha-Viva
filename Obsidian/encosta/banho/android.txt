@@ -1,0 +1,16 @@
+GitHub Actions · anotações selecionadas do job 152201244632 (1081a760)
+https://github.com/yphelipe/Ilha-Viva/actions/runs/49444273089/job/152201244632
+
+APK atual · bytes=41441453 faltam=358558547 destinos=48 guia=50 pedidos=49 tecnicas=30 cancoes46=6 faltam40=0 internet=False sha256=1a2073c15d48b7bb6a0138e2901d2d1bfe920c880cf773d8f2d4481e2de081d9 arte=672375 audio=10285193 dados=59383 scripts=1145128 arte_sha=33cfa1a6b192208912c7309c72e44abe508ba5e5c1a14a3fa46da8a7ca1fab8d audio_sha=62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe
+Texturas dos oito interiores · OFICIOS_APK 161 texturas 86940 bytes ZIP
+Expansão parcial · APK 41441453 bytes, diferença física +781046, estimativa de conteúdo +445541, faltam pelo menos 19554459 bytes. O tamanho não comprova a jogabilidade.
+MM49 sobre MM48 · 40,660407 MB → 41,441453 MB (+0,781046 MB) delta_bytes=+781046 faltam40=0 faltam400=358558547 destinos=28→48 arte=+137786 audio=+0 dados=+13372 scripts=+296634 alvo49=60660407 faltam49_fisicos=19218954 uso_em_jogo=não_certificado delta_teto_provisorio=+447792 lacuna_util_minima=19552208
+Natureza Android · raizes em modo avião, RGB 0.35, interação por A
+Natureza Android · envase em modo avião, RGB 0.20, interação por A
+Natureza Android · arca em modo avião, RGB 0.17, interação por A
+Cura Android · arca dia 2 posição [216.000015258789, 110.0] {'vagem_abafada': 2} baunilha=0
+Cura Android · retomada dia 2 posição [216.000015258789, 110.0] {'vagem_abafada': 2} baunilha=0
+Cura Android · Godot desktop  3 estender 739
+Cura Android · estender dia 3 posição [1816.0, 302.0] {'vagem_estendida': 3} baunilha=0
+Cura Android · Godot desktop  4 recolher 754
+Cura Android · recolher dia 4 posição [1816.0, 302.0] {} baunilha=1
