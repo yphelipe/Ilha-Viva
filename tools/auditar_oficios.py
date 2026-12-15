@@ -48,7 +48,7 @@ def verificar():
                 assert e["job_id"]==chave+":http502" and resposta==json.loads(e["error"])
                 assert "You were not charged." in resposta["detail"]
             else:
-                assert chave=="H3_oficio_remendos_piso" and resposta=={"raw":"Internal Server Error"}
+                assert chave in ("H3_oficio_remendos_piso","H3_oficio_pesqueiro_piso") and e["job_id"]==chave+":http500" and resposta=={"raw":"Internal Server Error"}
             continue
         assert e["status"] == "settled" and e["category"] == categoria
         assert resposta["usage"]["generations"] == e["actual"] == 1
@@ -98,7 +98,7 @@ def pacote(arquivo):
     m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
     fontes = {"res://art/"+k+".png" for k, a in m.items()
               if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
-    assert len(fontes) == 182
+    assert len(fontes) == 202
     resumo = {}
     with ZipFile(arquivo) as z:
         imports = {"res://" + k[7:-7] for k in z.namelist()
@@ -113,6 +113,9 @@ def pacote(arquivo):
     rota = [n for res, n in resumo.values() if "/oficio_rota_" in res]
     assert len(rota) == 21
     print("OFICIOS_ROTA", len(rota), "texturas", sum(rota), "bytes ZIP")
+    pesqueiro = [n for res, n in resumo.values() if "/oficio_pesqueiro_" in res]
+    assert len(pesqueiro) == 20
+    print("OFICIOS_PESQUEIRO", len(pesqueiro), "texturas", sum(pesqueiro), "bytes ZIP")
     return resumo
 
 

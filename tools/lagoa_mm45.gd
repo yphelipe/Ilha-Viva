@@ -32,7 +32,23 @@ func rodar():
 	assert(m._escolher_titulo(true))
 	s=m.sim
 	var margem=m.world.margem_lagoa
-	assert(margem.tufos.size()==2 and margem.claros.size()==2)
+	# A lista controla visibilidade de toda a margem. Conferir os dois
+	# juncos originais e cada peça adicional por textura, sem contar luzes.
+	var juncos:=[Vector2(446,209),Vector2(514,285)]
+	var cais:=["trapiche","seixos","canico","papiro","nenufar","truta"]
+	assert(margem.tufos.size()==8 and margem.claros.size()==2)
+	for grupo in margem.tufos:
+		var sp:Sprite2D=grupo.get_child(-1)
+		var recurso:String=sp.texture.resource_path.get_file().get_basename()
+		if recurso=="junco_b":
+			assert(grupo.position in juncos)
+			juncos.erase(grupo.position)
+		else:
+			assert(recurso.begins_with("oficio_pesqueiro_"))
+			var id:=recurso.trim_prefix("oficio_pesqueiro_")
+			assert(id in cais)
+			cais.erase(id)
+	assert(juncos.is_empty() and cais.is_empty())
 	for nivel in [0,1,2,0]:
 		s.lay.aplicar_expansoes(nivel)
 		var pe:=Vector2i(26,15 if nivel==0 else 16)

@@ -24,6 +24,7 @@ const Gradacao = preload("res://scripts/world/gradacao.gd")
 const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
 const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
 var varanda := LuzVaranda.new()
+var aviario:=preload("res://scripts/world/aviario_view.gd").new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
 var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const Habitats=preload("res://scripts/world/habitats.gd")
@@ -153,7 +154,7 @@ const SPRITES := {
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
 	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
+	"galinheiro": {"arte": "sprites/oficio_pesqueiro_capoeira", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pomar": {"arte": "sprites/arvore_fruta_f1", "ancora": "pe"},       # MM13: laranjeira colhivel (estado f1 com fruta / f2 sem fruta)
@@ -385,6 +386,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		if o.id=="padaria": tx=fornada.telhas(tx)
 		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
+		if o.id=="galinheiro": tx=ImageTexture.create_from_image(preload("res://scripts/world/aviario_view.gd").fachada(tx))
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
@@ -402,6 +404,9 @@ func iniciar(s: Object) -> void:
 		sp.y_sort_enabled = false
 		if not capim_pomar:
 			_variar(sp, o, w)
+		if o.id in ["flor2_1","flor5_1"]:
+			# As flores baixas ficam atrás da prancha, na margem seca.
+			sp.position+=Vector2(9,-14)
 		if o.id=="vtaboa4":
 			# Junco sem bloqueio, no remanso ao sul do eixo.
 			sp.position+=Vector2(-17,14)
@@ -949,6 +954,7 @@ func _desenha_ninfeias() -> void:
 			if perto:
 				continue
 			postas.append(c)
+			if c==Vector2i(31,12): continue # Água aberta para a cortiça do trapiche.
 			var tx: Texture2D = txs[0] if _hash01(x, y, 17) < 0.6 else txs[1]   # flor e so folhas, alternadas
 			var h1: float = _hash01(x, y, 5)
 			var ox: int = int(h1 * 5.0) - 2
@@ -1385,6 +1391,8 @@ func atualizar(dt: float) -> void:
 	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
 	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)
+	aviario.atualizar(sim,dt)
+	if sim.loc=="fazenda": margem_lagoa.nadar(sim,_hen_t)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
 	_refugios()
@@ -1628,7 +1636,8 @@ func _no_sala(loc: String) -> Node2D:
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var exclusiva:=sdm.has("alas")
 	var tx: Texture2D
-	if loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
+	if loc=="aviario": tx=ImageTexture.create_from_image(aviario.sala())
+	elif loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
 	elif loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
 	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
@@ -1647,6 +1656,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
 		if exclusiva: fornada.iluminar(loc,sp)
+		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
 		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
@@ -1777,7 +1787,7 @@ func mostrar_local(loc: String) -> void:
 			camera.limit_bottom = sim.lay.h * T
 
 ## A visão usa o bando de circulação e o número real de galinhas da FarmSim.
-## Sprite estático reaproveitado; caminhada e bicar com frames próprios ficam pendentes.
+## A passada recorta as patas do sprite de origem somente em movimento.
 var _galinhas: Array = []
 var _bando: RefCounted
 var _falha_bando_reportada: bool = false
@@ -1797,7 +1807,13 @@ func _inicia_galinhas() -> void:
 		no.add_child(Sombra.new(5.0, 2.0, 0.2))
 		no.add_child(sp)
 		mundo.add_child(no)
-		_galinhas.append({"no": no, "sp": sp})
+		var patas:=Sprite2D.new()
+		patas.centered=false
+		patas.texture=tx
+		patas.region_enabled=true
+		patas.hide()
+		no.add_child(patas)
+		_galinhas.append({"no": no, "sp": sp,"patas":patas,"andou":0.0,"anterior":Vector2.ZERO})
 
 var _hen_t: float = 0.0
 func _atualiza_galinhas(dt: float) -> void:
@@ -1820,10 +1836,15 @@ func _atualiza_galinhas(dt: float) -> void:
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
-		# Sem quadros próprios de caminhada/bicar: manter contato com solo.
-		# Não simular salto de 1px para esconder ausência de animação.
+		var pousada:bool=ave.abrigada and sim.loc=="aviario"
+		g.no.z_index=1 if pousada else 0
+		if pousada:
+			g.no.visible=true
+			g.no.position=Vector2(169+15*i,35) if i<4 else Vector2(99+15*(i-4),19)
 		var tx_g: Texture2D = g.sp.texture
 		g.sp.position = Apoio.deslocamento(tx_g)
+		if g.no.visible:
+			aviario.animar(g,ave,pousada,_hen_t)
 
 ## MM14-C | Zebus da campina: quadros PixelLab reais (repouso + caminhada de 8 quadros por direcao), 48x48 com o pe na linha 44. Quadro da caminhada = distancia percorrida / CICLO_PX.
 var _zebus: Array = []

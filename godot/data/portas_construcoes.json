@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "nota": "MM08-B (adendo Jarbas): posicoes REAIS (px na arte) da porta humana e da portinhola, medidas sobre a grade de 16 px do PNG (Obsidian/evidencias/mm08/galinheiro_g8_grade.png). Mudar a arte exige remedir e rodar arquitetura_tests.gd.",
+ "nota": "Medidas na composição de 96 × 78 px com batente e respiro, ver Obsidian/PESCA_E_POLEIRO.md. Revalidar arquitetura_tests.gd ao mudar a arte.",
  "galinheiro": {
-  "arte": "sprites/galinheiro_g8",
-  "porta_px": [13, 32],
-  "portinhola_px": [58, 76],
+  "arte": "sprites/oficio_pesqueiro_capoeira",
+  "porta_px": [13, 34],
+  "portinhola_px": [64, 80],
   "fonte": "medicao manual sobre a grade; porta = moldura externa"
  }
 }

@@ -14,6 +14,7 @@ func montar(mundo: Node2D, lay: Object, objetos: Dictionary, folhas: Material) -
 	if lay.terreno(AGUA)!="w" or not objetos.has("taboa3"):
 		return
 	taboa=objetos.taboa3
+	trapiche(mundo,folhas)
 	# Na grama, junto da raiz de uma taboa existente. Manter a entrada
 	# oeste livre, os dois acessos pelo sul e as pedras recolhíveis.
 	for dado in [[Vector2i(27,12),6,1],[Vector2i(32,17),-6,-3]]:
@@ -66,3 +67,34 @@ func atualizar(s: Object, exterior: bool) -> void:
 	for luz in claros:
 		luz.enabled=exterior and energia>0.001
 		luz.energy=energia
+
+var cardume:Sprite2D
+
+func trapiche(mundo:Node2D,folhas:Material):
+	for v in [["trapiche",504,183],["seixos",476,187],["canico",458,161],["papiro",553,187],["nenufar",537,232],["truta",492,203]]:
+		var no:=Node2D.new()
+		no.position=Vector2(v[1],v[2])
+		var sp:=Sprite2D.new()
+		sp.centered=false
+		sp.texture=Art.tex("sprites/oficio_pesqueiro_"+v[0])
+		sp.offset=Vector2(-floorf(sp.texture.get_width()*0.5),-sp.texture.get_height())
+		no.add_child(sp)
+		if v[0]=="papiro": sp.material=folhas
+		if v[0] in ["trapiche","seixos","nenufar","truta"]: no.z_index=-1
+		if v[0]=="trapiche":
+			for x in [-17,17]:
+				var contato:=Sombra.new(6,2,0.36)
+				contato.position=Vector2(x,-1)
+				no.add_child(contato)
+				no.move_child(contato,0)
+		if v[0]=="truta": cardume=sp
+		mundo.add_child(no)
+		tufos.append(no)
+
+func nadar(s:Object,tempo:float):
+	if not is_instance_valid(cardume): return
+	cardume.visible=s.estacao()!=3 and s.lagoa_peixes("truta")>0
+	var fase:=tempo*0.83
+	cardume.position=Vector2(roundf(24*sin(fase)),roundf(6*cos(fase)))
+	cardume.flip_h=cos(fase)<0
+	cardume.modulate.a=0.28+0.22*sin(fase*2)

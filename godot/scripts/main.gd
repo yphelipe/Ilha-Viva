@@ -328,7 +328,7 @@ func _process(dt: float) -> void:
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
-	hud.atualizar(ctx, tela)
+	hud.atualizar(ctx if pesca==null else {}, tela)
 	hud.ler_manha(dt, tela)
 	if pesca != null:
 		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
@@ -374,6 +374,20 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 
 func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
 	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		if sala=="aviario":
+			if sim.lay.sala_saida(c,sala):
+				trajeto.soleira(sim,c)
+				return
+			for i in sim.Primeiros.SALA.objetos.size():
+				var o:Dictionary=sim.Primeiros.SALA.objetos[i]
+				if c.y in [o.y,o.y-1] and c.x>=o.x and c.x<o.x+o.bloqueia.size():
+					var pe:=Vector2i(c.x,o.y+1)
+					if origem.y==pe.y and origem.x>=o.x and origem.x<o.x+o.bloqueia.size():
+						trajeto.pontos.clear()
+						sim.facing="cima"
+						_agir()
+					else: trajeto.planejar(sim,pe)
+					return
 		if sala=="casa":
 			if sim.lay.sala_saida(c):
 				trajeto.soleira(sim,c)
@@ -432,6 +446,9 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
+	# A parte alta da porta é a entrada. A soleira mantém a coleta.
+	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (local.y<108.0 or sim.celula()!=Vector2i(18,8)):
+		return _ir_ate.bind(Vector2i(18,7),sim.day)
 	if sim.tool_name()=="mao" and sim.lay.gatilho(c).get("tipo")=="entrar_casa":
 		return _ir_ate.bind(c,sim.day)
 	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
@@ -546,7 +563,7 @@ func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 
 func _ir_ate(c: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.day == dia:
-		if sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+		if sim.lay.gatilho(c).get("tipo") in ["entrar_casa","galinheiro"]:
 			trajeto.soleira(sim,c)
 		else:
 			trajeto.planejar(sim,c)
@@ -582,7 +599,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if ctx.tipo=="ler" and (sim.loc in ["padaria","moinho","apiario","cura","estufim","entreposto"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
+	if ctx.tipo=="ler" and (sim.loc in ["aviario","padaria","moinho","apiario","cura","estufim","entreposto"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
 	if (ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","natureza","reparo","fibras","tinturaria","oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
@@ -722,10 +739,12 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg = "%s · vínculo fortalecido" % String(ctx.nome_ave)
 		elif r.tipo == "ovos":
 			msg = "+1 ovo" if ovos == 1 else "+%d ovos" % ovos
+			world.aviario.ovos=0.9
 		elif r.tipo == "colher_fruta":
 			msg = "+%d laranjas" % (int(sim.inv.laranja) - laranjas)
 		elif r.tipo=="alimentar":
 			msg="Ração · %d galinhas e %d pintinhos" % [sim.alimentadas-adultas,sim.pintos_alimentados-crias]
+			world.aviario.impulso=1.8
 		elif r.tipo=="alimentar_zebu":
 			msg=ctx.nome_zebu+" · ração servida"
 		elif r.tipo=="escovar_zebu":
@@ -739,9 +758,15 @@ func _aplicar(ctx: Dictionary) -> void:
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
 			_novo_dia()
+	elif r.motivo=="sem_vara":
+		sim.prog.stats[sim.Primeiros.PISTA]=sim.day
+		if sim.guia.destino=="": sim.Primeiros.guiar(sim)
+		hud.retorno_campo(sim.Primeiros.onde(sim)+" · Mapa")
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
 		var erro := String(ctx.rotulo) if ctx.tipo in ["bombear","porteira","viveiro_info","mares_info","redes_info","vigia_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		if ctx.tipo in ["ovos","alimentar"] and sim.galinhas+sim.pintos.size()==0:
+			erro=sim.Primeiros.aves(sim)
 		if ctx.tipo in RETORNO_CAMPO or ctx.tipo=="vigia_info" or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_"):
 			hud.retorno_campo(erro)
 		else:
@@ -1001,6 +1026,10 @@ func _abrir_cozinha() -> void:
 func _iniciar_pesca() -> void:
 	var c: Vector2i = sim.alvo()
 	var alvo: Vector2 = Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE * 0.5)
+	# Projetar a cortiça para a água aberta quando há espaço para a linha.
+	var rumo:Vector2i=c-sim.celula()
+	if sim.lay.terreno(c+rumo)=="w" and sim.lay.habitat(c+rumo)==sim.lay.habitat(c):
+		alvo+=Vector2(rumo*Defs.TILE)
 	pesca = PescaView.new()
 	add_child(pesca)
 	pesca.abrir(sim, fonte, alvo)

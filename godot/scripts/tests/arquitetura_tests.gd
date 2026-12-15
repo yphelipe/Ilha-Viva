@@ -22,7 +22,7 @@ func _init() -> void:
 	var spec: Dictionary = WorldView.SPRITES["galinheiro"]
 	var d: Dictionary = dados["galinheiro"]
 	check(String(spec.arte) == String(d.arte), "world_view usa a arte medida (%s)" % spec.arte)
-	var img: Image = (load("res://art/%s.png" % String(spec.arte)) as Texture2D).get_image()
+	var img: Image = preload("res://scripts/world/aviario_view.gd").fachada(load("res://art/%s.png" % String(spec.arte)))
 	var w: int = img.get_width()
 	var h: int = img.get_height()
 	var o: Dictionary = {}

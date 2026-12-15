@@ -422,7 +422,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		var perto := Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 		var aviso := Rect2(perto, rotulo_ctx.size)
 		var atalhos := Rect2(raiz.size.x - Toque.COLUNA, Toque.MARGEM, Toque.COLUNA, Toque.ALTURA)
-		if _sala_avisos!="" or ctx.get("faixa",false) or ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","natureza","reparo","fibras","tinturaria","oficio_flores"] or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
+		if sim.loc=="aviario" or _sala_avisos!="" or ctx.get("faixa",false) or ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","natureza","reparo","fibras","tinturaria","oficio_flores"] or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
 			rotulo_ctx.position = _posicao_faixa(rotulo_ctx)
 		else:
 			rotulo_ctx.position = perto

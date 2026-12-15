@@ -26,6 +26,7 @@ const Receitas = preload("res://scripts/sim/receitas.gd")
 const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 const Profissoes = preload("res://scripts/sim/profissoes.gd")
 const Correio = preload("res://scripts/sim/correio.gd")
+const Primeiros = preload("res://scripts/sim/primeiros_oficios.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
 const EstoquesLojas = preload("res://scripts/sim/estoques_lojas.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
@@ -504,6 +505,12 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 	if loc == "fazenda":
 		var g: Dictionary = lay.gatilho(c)
 		var tipo: String = String(g.get("tipo", ""))
+		if tipo=="galinheiro" and pos.y<antes.y:
+			var abrigo:Dictionary=lay.portal_sala("aviario")
+			if not abrigo.is_empty() and _transicao_separada("aviario",_centro(abrigo.entrada),antes):
+				facing="cima"
+				_ev("entrou_aviario")
+			return
 		if tipo == "entrar_casa":
 			var portal: Dictionary = lay.portal_sala("casa")
 			if portal.is_empty():
@@ -957,6 +964,7 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc=="aviario": return Primeiros.contexto(self,c)
 	if loc in ["cura","apiario","padaria","estufim","entreposto"] or (loc=="fazenda" and Natureza.alvo(c)):
 		var regional:=Natureza.contexto(self,c)
 		if not regional.is_empty(): return regional
@@ -1573,6 +1581,7 @@ func usar() -> Dictionary:
 		"ovos":
 			if not _receber("ovo", ovos_prontos):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
+			if not carreira.is_empty() and not prog.stats.has(Primeiros.OVO): prog.stats[Primeiros.OVO]=day
 			ovos_prontos = 0
 		"alimentar":
 			var por: int = Defs.RACAO_POR_GALINHA
@@ -1939,6 +1948,9 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		prog.stats[Mares.PESCA]=day
 		log.append("aviso:Peixe para a feira · confira as mudas do viveiro")
 	ganha_xp("pesca", 4)
+	if not carreira.is_empty() and not prog.stats.has(Primeiros.LANCE):
+		prog.stats[Primeiros.LANCE]=day
+		log.append("aviso:Primeiro peixe! Venda na remessa ao lado de casa.")
 	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
 
@@ -2073,6 +2085,7 @@ func _atualiza_pedido() -> void:
 				log.append("pedido_novo")
 				log.append("aviso:Lúcia quer quatro nabos na mercearia")
 				return
+	if (pedido.is_empty() or ((day-1)%7==0 and (pedido.feito or day>pedido.prazo))) and Primeiros.encomenda(self): return
 	var conhecidos: Array = []
 	for id in MORADORES_PEDIDOS:
 		if vizinhos.amizades.has(id) and int(vizinhos.amizades[id].pontos) >= 100:
@@ -2496,6 +2509,10 @@ func conversar_com(id: String) -> Dictionary:
 			r.frutos=true
 	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
 		r.texto = MemoriaPresentes.reencontro(prog.stats, id, day, texto_base)
+	if id=="bento" and r.texto==texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id) and prog.stats.has(Primeiros.OVO) and not prog.stats.has("bento_postura"):
+		r.texto="Saiu o primeiro ovo? Eu guardava o meu na serragem pra não trincar no caminho até a feira."
+		r.expressao="feliz"
+		prog.stats["bento_postura"]=day
 	SemanaVila.comentar(self,id,r,texto_base)
 	if id=="lucia" and (loc=="mercearia" or vizinhos.estado[id].get("tipo_rotina")=="oficio") and _perto_do_morador(id) and not feira_aberta() and not r.get("mesa",false) and r.texto==texto_base:
 		var encomenda:=Oficio.fala(self)
@@ -2817,6 +2834,8 @@ func dormir(tarde: bool) -> void:
 	for k in vendidos.keys():
 		var v_item: int = _valor_lotes(k, int(remessa[k]), selecionados_em("remessa", k))
 		venda += v_item
+		if v_item > 0 and prog.stats.has(Primeiros.LANCE) and k in ["carpa","truta","bagre"]:
+			prog.stats["venda_cais_"+k]=day
 		prog.somar("receita_" + String(Defs.ITENS.get(k, {}).get("tipo", "outro")), v_item)
 		extra_feira += maxi(0, valor_item(k, int(remessa[k])) - int(remessa[k]) * preco_base_venda(String(k)))   # bonus de feira real (a saturacao nunca vira "bonus")
 	if not carreira.is_empty():

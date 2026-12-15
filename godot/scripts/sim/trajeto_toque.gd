@@ -6,7 +6,7 @@ const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
 var desvios := 0
 var origem := ""
-const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto"]
+const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario"]
 
 static func bloqueada(s:Object,c:Vector2i)->bool:
 	return s.lay.bloqueada(c) if s.loc=="fazenda" else s.lay.sala_bloqueada(c,s.loc)
@@ -29,7 +29,7 @@ static func _porta(s: Object, c: Vector2i) -> bool:
 	if s.loc=="teo" and c==Vector2i(1,3): return true
 	if s.loc in ALAS: return s.lay.sala_saida(c,s.loc)
 	var tipo := String(s.lay.gatilho(c).get("tipo",""))
-	return tipo == "entrar_casa" or tipo.begins_with("sala:")
+	return tipo in ["entrar_casa","galinheiro"] or tipo.begins_with("sala:")
 
 static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	var c: Vector2i = s.celula()
@@ -49,8 +49,8 @@ func soleira(s:Object, porta:Vector2i) -> void:
 	pontos.clear()
 	if s.tool_name()!="mao" or not _porta(s,porta): return
 	if s.loc=="fazenda":
-		if s.lay.gatilho(porta).get("tipo")!="entrar_casa": return
-	elif s.loc!="casa": return
+		if s.lay.gatilho(porta).get("tipo") not in ["entrar_casa","galinheiro"]: return
+	elif s.loc not in ["aviario","casa"]: return
 	var frente:=porta+(Vector2i.DOWN if s.loc=="fazenda" else Vector2i.UP)
 	planejar(s,frente)
 	if pontos.is_empty():

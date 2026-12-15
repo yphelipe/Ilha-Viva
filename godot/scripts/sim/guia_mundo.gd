@@ -75,6 +75,12 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 func indicar(s: Object, considerar_atores: bool = true) -> String:
 	if destino == "" or s.loc != "fazenda":
 		return ""
+	if caderno=="primeira_vara":
+		if s.pesca_liberada():
+			definir(s,"")
+			return ""
+		if dia!=s.day or marca!=s.Primeiros.local_teo(s):
+			s.Primeiros.guiar(s)
 	if dia != s.day:
 		if caderno=="semana":
 			preload("res://scripts/sim/roteiro_semana.gd").avancar(s)

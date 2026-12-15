@@ -965,3 +965,13 @@ No dia seguinte à primeira entrega, Lúcia expõe a salicórnia ao lado da merc
 Com a mão livre, toque na escada para entrar, na colcha para ir até a cama e na soleira interna para sair. Só A ao alcance da cama confirma o sono. O analógico interrompe o trajeto. Uma rota de chão comum não abre a casa. A janela continua com atendimento próprio.
 
 Na aproximação frontal às quinas da escada, da abertura leste e dos tabuleiros, os pés usam o passo que ficou obstruído para se alinhar dentro da abertura. A colisão da sola de 10 × 5 px e a velocidade continuam valendo. Fora do vão permanecem bloqueadas as laterais. As pedras que passam entre os mourões continuam no caminho sul. O pátio de carga da oficina mantém o serviço, com terra mais exposta onde os passos encontram a estrada. [Provas de circulação](ROTA_DAS_MUDAS.md#passagens-e-pátio).
+
+## Primeira pescaria e vida no galinheiro · PR #38
+
+A abertura continua definida pela carreira. A mão na margem sem vara dá a pista e habilita **Teo** no mapa. **Diário → Achar Teo** acompanha a posição atual do morador ou leva à casa quando ele se recolhe. A partir do dia 2, conversar entrega a vara pelo evento existente. No trapiche (31,10), vire para a água, lance com A, fisgue quando a cortiça afundar e controle a linha. Cada espécie conserva seu movimento e estoque. Venda a captura na remessa. Ao amanhecer, se a vaga estiver livre, Teo pede um exemplar da espécie capturada e vendida. Valem o prazo, o pagamento e o vínculo das encomendas da vila. Contratos ativos e a primeira oferta da Lúcia têm precedência.
+
+No início padrão, a ave custa 300 e seis porções custam 24. Com 250, faltam 74. O diário consulta o catálogo, a mochila, as entregas e o dinheiro. Plantar e vender nabos permite chegar ao primeiro ovo sem vara. A ave chega no dia seguinte à compra. Passe pela porteira do terreiro, em (19,10), e suba no vão esquerdo (18,7) ou toque na parte alta da porta. A portinhola direita leva ao pátio das aves. A coleta pelo lado de fora permanece na parte baixa.
+
+Dentro da Casa das Poedeiras, o cocho central serve o bando, o poleiro informa vagas, abrigo e incubação e o ninho à esquerda permite retirar os ovos após alimentar e dormir. A ampliação abre a segunda travessa e cobre a baia. O primeiro ovo pode ir para a remessa. Bento comenta a postura quando houver espaço na conversa. O mesmo estoque vale para os dois lados da porta.
+
+Antes de cada lote e revisão, consultar o catálogo MM40B e a régua visual, abrir os originais pertinentes das 83 referências, registrar IDs e confrontar câmera, hora e HUD iguais a 1×. [Prancha, vídeo, custos e provas](PESCA_E_POLEIRO.md).

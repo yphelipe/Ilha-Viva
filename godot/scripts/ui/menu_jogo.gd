@@ -332,6 +332,18 @@ func _diario() -> void:
 	lista.size.x=corpo.size.x-14
 	painel.add_child(lista)
 	y=0
+	if not sim.carreira.is_empty():
+		var fio:String=sim.Primeiros.pesca(sim)
+		if fio!="":
+			Estilo.rotulo(lista,fonte,Vector2(0,y),fio,Color("a7e6ef"))
+			if not sim.pesca_liberada():
+				Estilo.botao(lista,fonte,Vector2(315,y),Vector2(80,20),"Achar Teo",func():
+					sim.Primeiros.guiar(sim)
+					fechar_menu(),false).name="achar_teo"
+			y+=22
+		if not sim.prog.stats.has(sim.Primeiros.OVO) or sim.ovos_prontos:
+			Estilo.rotulo(lista,fonte,Vector2(0,y),sim.Primeiros.aves(sim),Color("f5d892"))
+			y+=16
 	var rede:int=sim.RedesTeo.fase(sim)
 	if rede>0 and rede<sim.RedesTeo.FEITO:
 		Estilo.rotulo(lista,fonte,Vector2(0,y),"Rede do Teo · "+sim.RedesTeo.PASSOS[rede],Color(1,0.86,0.45))
@@ -377,6 +389,7 @@ func _diario() -> void:
 	Estilo.botao(corpo,fonte,Vector2(266,143),Vector2(148,22),chamada,_ir.bind("semana"),false,true).name="abrir_semana_diario"
 	var mel: Array = []
 	for id in Defs.MELHORIAS.keys():
+		if id=="vara" and not sim.pesca_liberada(): continue
 		mel.append(String(Defs.MELHORIAS[id].niveis[sim.prog.nivel_mel(id)].nome))
 	var pf: Dictionary = sim.proxima_feira()
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])

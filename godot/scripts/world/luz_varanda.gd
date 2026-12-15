@@ -4,7 +4,7 @@ extends RefCounted
 const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
-	"galinheiro": [Vector2i(90,69),Vector2(23,68),58.0,0.60,1],
+	"galinheiro": [Vector2i(96,78),Vector2(24,76),58.0,0.60,1],
 	"casa_teo": [Vector2i(103,98),Vector2(32,95),68.0,0.72,2],
 	"mercearia": [Vector2i(126,113),Vector2(93,111),80.0,0.72,3],
 }
@@ -27,8 +27,8 @@ void fragment(){
 		janela=lado && p.x!=35. && p.x!=93. && p.y!=67. && base.r<0.16;
 		alto=(74.-p.y)/12.;
 	}else if(casa==1){
-		janela=dentro(p,vec4(41.,46.,50.,55.)) && base.b>0.55;
-		alto=(55.-p.y)/9.;
+		janela=dentro(p,vec4(41.,50.,56.,61.)) && p.x!=48. && p.y!=55. && base.b>0.55;
+		alto=(61.-p.y)/11.;
 	}else if(casa==4){
 		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
 		alto=(59.-p.y)/9.;

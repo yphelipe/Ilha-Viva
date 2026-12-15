@@ -418,6 +418,9 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log
           grep -q SIM_TESTES_OK sim.log
+          "$GODOT" --headless --path godot -s "$PWD/tools/limites_pesqueiro.gd" 2>&1 | tee limites.log
+          grep -qx LIMITES_PESQUEIRO_OK limites.log
+          if grep -q "ERROR:" limites.log; then exit 1; fi
       - name: Integridade do mapa e da sala (alcance, portas, colisoes)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/layout_tests.gd | tee layout.log
