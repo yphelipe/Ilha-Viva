@@ -51,7 +51,12 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if regiao=="mel":
+    if regiao=="baunilha":
+        stats=dados["progresso"]["stats"]
+        condicao(dados["loc"]=="cura" and dados["facing"]=="cima"
+                 and stats["vagem_escaldada"]==dados["dia"] and "vagem_abafada" not in stats,
+                 "A arca não está livre ou falta a vagem")
+    elif regiao=="mel":
         condicao(dados["loc"]=="apiario" and dados["facing"]=="cima" and
                  0 < dados["progresso"]["stats"]["mel_filtrado"] <= dados["dia"]*1440+dados["minuto"]
                  and not dados["inv"].get("mel_serra"), "Envase ainda indisponível")
@@ -117,19 +122,22 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
         if regiao:
             from PIL import Image
             apiario = regiao=="mel"
-            quadro = "envase" if apiario else "raizes"
+            quadro = {"baunilha":"arca","mel":"envase","mangue":"raizes"}[regiao]
             ref = Image.open(f"boot_out/{regiao}/{quadro}_2x.png").convert("RGB")
             antes = foto(pasta, quadro)
             area = (382,120,767,330)
-            dx = 9 if apiario else 0
+            dx = 9 if regiao in ("baunilha","mel") else 0
             erro = min(diferenca(ref.crop(area), antes.crop((382+x,120+y,767+x,330+y)))
                        for x in range(dx-3,dx+4) for y in range(-3,4))
             condicao(erro < 22, f"{quadro} divergente no emulador, {erro:.2f}")
             adb("shell", "input", "tap", 1090, 460)
-            esperar("ILHA_VIVA_NATUREZA "+("envasar 0 1" if apiario else "cortar 1 0"))
+            if regiao=="baunilha":
+                esperar("ILHA_VIVA_BAUNILHA abafar")
+            else:
+                esperar("ILHA_VIVA_NATUREZA "+("envasar 0 1" if apiario else "cortar 1 0"))
             time.sleep(1)
             foto(pasta, quadro+"_retirada")
-            print(f"::notice title=Natureza Android::{quadro} em modo avião, RGB {erro:.2f}, retirada por A")
+            print(f"::notice title=Natureza Android::{quadro} em modo avião, RGB {erro:.2f}, interação por A")
             return
         if broa:
             from PIL import Image
@@ -142,7 +150,7 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
             adb("shell", "input", "tap", 1090, 460)
             esperar("ILHA_VIVA_BROA tirar 1")
             foto(pasta,"broa_retirada")
-            print(f"::notice title=Broa Android::Modo avião, padaria RGB {erro:.2f}, retirada por A")
+            print(f"::notice title=Broa Android::Modo avião, padaria RGB {erro:.2f}, interação por A")
             return
         if rede:
             from PIL import Image
@@ -242,4 +250,4 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
 
 if __name__ == "__main__":
     ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv, "--rede" in sys.argv, "--broa" in sys.argv,
-            "mel" if "--mel" in sys.argv else "mangue" if "--mangue" in sys.argv else "")
+            "baunilha" if "--baunilha" in sys.argv else "mel" if "--mel" in sys.argv else "mangue" if "--mangue" in sys.argv else "")

@@ -27452,7 +27452,7 @@
    "note": "Short stout vertical pile of old dark tropical hardwood with a flat cut top, two tight loops of pale hemp cord midway, d",
    "comparacao_stardew": {
     "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
     "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
    },
@@ -27471,7 +27471,7 @@
    "note": "Small wall mounted beekeeper rack of empty wooden honeycomb frames hanging from hooks, one with amber hexagonal wax, dar",
    "comparacao_stardew": {
     "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
     "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
    },
@@ -27490,7 +27490,7 @@
    "note": "Small single oak wall shelf with three round honey jars of different sizes, amber glass, honey inside, blue and ivory cl",
    "comparacao_stardew": {
     "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
     "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
    },
@@ -27509,11 +27509,322 @@
    "note": "Very shallow blue grey tin drip pan seen from above, thin lip and small scattered crumbs of golden beeswax, a few honey ",
    "comparacao_stardew": {
     "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
     "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
    },
    "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_arca": {
+   "file": "godot/art/sprites/oficio_encosta_arca.png",
+   "w": 43,
+   "h": 35,
+   "sha256": "6c4fd095a419acfdf4b6478db38440450fff5d1a43198e65fe4025e10192b9a0",
+   "pixellab_job": "H3_oficio_encosta_arca:sync",
+   "ledger_id": "H3_oficio_encosta_arca",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low open lidded wooden curing chest with brass studded straps and a thick folded deep indigo quilt over the side. Dark w",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_broa": {
+   "file": "godot/art/sprites/oficio_encosta_broa.png",
+   "w": 24,
+   "h": 23,
+   "sha256": "9d2a5552a34d80a6dc1929306b50e7e9d6b2e08813ce3b8421a3e02bd7398505",
+   "pixellab_job": "H3_oficio_encosta_broa:sync",
+   "ledger_id": "H3_oficio_encosta_broa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single small round golden corn bread with cross cut cracked crust glazed in honey, two slender dark vanilla beans to the",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_cura": {
+   "file": "godot/art/sprites/oficio_encosta_cura.png",
+   "w": 16,
+   "h": 26,
+   "sha256": "cc0bf091c3daa03dae78d43307b984c92bcc68e3b498c0a6154ee3b581470378",
+   "pixellab_job": "H3_oficio_encosta_cura:sync",
+   "ledger_id": "H3_oficio_encosta_cura",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A small bundle of long thin dark chocolate cured vanilla pods tied with a gold raffia band in the middle. Crisp warm hig",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_escalda": {
+   "file": "godot/art/sprites/oficio_encosta_escalda.png",
+   "w": 34,
+   "h": 40,
+   "sha256": "aaae5ed9ca4e2bafed26867d9182be8e97a8ebf23354f9ab4091984c6a4d152a",
+   "pixellab_job": "H3_oficio_encosta_escalda:sync",
+   "ledger_id": "H3_oficio_encosta_escalda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A wide round burnished copper steaming kettle with two iron handles and open lip over a small stone hearth with glowing ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_esteira": {
+   "file": "godot/art/sprites/oficio_encosta_esteira.png",
+   "w": 33,
+   "h": 22,
+   "sha256": "d5ff72802562882e9b1f975ee0343abb6f974dde078ccac7f1a8b445a06fde19",
+   "pixellab_job": "H3_oficio_encosta_esteira:sync",
+   "ledger_id": "H3_oficio_encosta_esteira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A low rectangular sun drying rack in a Madagascar garden. Detailed woven warm tan raffia mat with diamond motifs and fra",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_feixes": {
+   "file": "godot/art/sprites/oficio_encosta_feixes.png",
+   "w": 34,
+   "h": 23,
+   "sha256": "ae817adc85d8d724ba29ba9ef39d3f93b36c94977a0fd75992c5ee34cbc6e791",
+   "pixellab_job": "H3_oficio_encosta_feixes:sync",
+   "ledger_id": "H3_oficio_encosta_feixes",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Short horizontal rail with three small hanging dark vanilla sheaves each tied by yellow raffia, long slender curved pods",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_florada": {
+   "file": "godot/art/sprites/oficio_encosta_florada.png",
+   "w": 20,
+   "h": 18,
+   "sha256": "319c6ae6216f4771cdbbaacf3e8733e4220737612076d1ab9d6621e73471605b",
+   "pixellab_job": "H3_oficio_encosta_florada:sync",
+   "ledger_id": "H3_oficio_encosta_florada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Tiny cluster of two open vanilla orchid blossoms, pale ivory star petals with a golden trumpet lip and a small green bud",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_janela": {
+   "file": "godot/art/sprites/oficio_encosta_janela.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "4dd2dc41a311a375e2d31bddad676439cb279cc1d3038fee0210a6f0737a46f7",
+   "pixellab_job": "H3_oficio_encosta_janela:sync",
+   "ledger_id": "H3_oficio_encosta_janela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small sunlit rectangular window, divided pale gold glass panes, two open blue louvered shutters and a carved wooden ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_latada": {
+   "file": "godot/art/sprites/oficio_encosta_latada.png",
+   "w": 36,
+   "h": 57,
+   "sha256": "efa25a757c7180df447314179787c9d56aa67d1c644e1f530a9da307aafb9b59",
+   "pixellab_job": "H3_oficio_encosta_latada:sync",
+   "ledger_id": "H3_oficio_encosta_latada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A vanilla orchid vine winding around one rustic vertical hardwood support under a small spreading tropical shade tree, d",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_parede": {
+   "file": "godot/art/sprites/oficio_encosta_parede.png",
+   "w": 82,
+   "h": 46,
+   "sha256": "50280ebedfad8472ada66b75c43e9a121b0a16d6bb8f8175750c2d56b69f28bd",
+   "pixellab_job": "H3_oficio_encosta_parede:sync",
+   "ledger_id": "H3_oficio_encosta_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Solid seamless rectangular wall. Muted pale celadon limewash plaster. Chestnut horizontal plank cornice with traditional",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_piso": {
+   "file": "godot/art/sprites/oficio_encosta_piso.png",
+   "w": 66,
+   "h": 66,
+   "sha256": "bcfb6d931481e4ad3d5b6bf0c04d5826d22cb343b166e15596983dd2e152713a",
+   "pixellab_job": "H3_oficio_encosta_piso:sync",
+   "ledger_id": "H3_oficio_encosta_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Full seamless floor texture of small dusty rose clay tiles laid in staggered courses, muted earthy reds, very subtle sea",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_sombreiro": {
+   "file": "godot/art/sprites/oficio_encosta_sombreiro.png",
+   "w": 46,
+   "h": 59,
+   "sha256": "15267f4e727adb0d5457da6c7f9618c7b6dabb03eedb771866018338530235a2",
+   "pixellab_job": "H3_oficio_encosta_sombreiro:sync",
+   "ledger_id": "H3_oficio_encosta_sombreiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Lush living shade tree for vanilla cultivation in tropical Madagascar. A stout low forked tree with a thick vanilla orch",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_varanda": {
+   "file": "godot/art/sprites/oficio_encosta_varanda.png",
+   "w": 92,
+   "h": 90,
+   "sha256": "7d6e9e231d3c2416e3a5877b68051214694e36d515f88f66cb7f5b228fd794b0",
+   "pixellab_job": "H3_oficio_encosta_varanda:sync",
+   "ledger_id": "H3_oficio_encosta_varanda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Richly detailed cozy Madagascar vanilla drying lodge for a premium 16-bit farming RPG. Raised vented roof with a small w",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_verde": {
+   "file": "godot/art/sprites/oficio_encosta_verde.png",
+   "w": 15,
+   "h": 26,
+   "sha256": "efabe41f5828e1817b953dd120cd1b992d69b27cc4dad157733d322cad92225b",
+   "pixellab_job": "H3_oficio_encosta_verde:sync",
+   "ledger_id": "H3_oficio_encosta_verde",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small bunch of three slender dangling fresh green vanilla bean pods joined at the top, slightly curved elongated pointed",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_encosta_viga": {
+   "file": "godot/art/sprites/oficio_encosta_viga.png",
+   "w": 16,
+   "h": 46,
+   "sha256": "4992a754e021914d308cc3ef869f255bc119650cf44ec7ec258ed0468fccc354",
+   "pixellab_job": "H3_oficio_encosta_viga:sync",
+   "ledger_id": "H3_oficio_encosta_viga",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A vertical carved pillar of rich dark rosewood with a warm highlight and stone base. Long uninterrupted vertical grain, ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/62/64/70 passarelas, 18/30/46/50/77 trilha, 13/24 fluxo. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ENCOSTA_BAUNILHA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "rejeitados/oficios_exclusivos/oficio_encosta_casa": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_encosta_casa.png",
+   "w": 97,
+   "h": 89,
+   "sha256": "089c6a008a567678acfbaee66203142753a9675ad8fcc13901a623441b05103d",
+   "pixellab_job": "H3_oficio_encosta_casa:sync",
+   "ledger_id": "H3_oficio_encosta_casa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A solitary vanilla curing house from the misty hills of Madagascar. Rich aubergine red clay tile pitched roof with a rai",
+   "selecao_oficios": "Volume plano, porta sem profundidade e janelas sem venezianas."
+  },
+  "rejeitados/oficios_exclusivos/oficio_encosta_terreiro": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_encosta_terreiro.png",
+   "w": 48,
+   "h": 25,
+   "sha256": "f4f64bea2ec6b56482fa5213864fbfbd1902602cf29a1ff5545c5aba68349c3f",
+   "pixellab_job": "H3_oficio_encosta_terreiro:sync",
+   "ledger_id": "H3_oficio_encosta_terreiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Low long vanilla sun drying table on two stubby feet. Shallow rectangular golden raffia mesh bed seen from slightly abov",
+   "selecao_oficios": "A frente lisa e o tampo sem trama não comunicam a secagem."
   }
  },
  "verificacao_mm27": {

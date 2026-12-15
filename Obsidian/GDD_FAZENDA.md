@@ -921,3 +921,13 @@ Na estrada da Mata, subir pelos degraus ao norte de (89,17). Com a mão, observa
 A Casa de Apicultura abre das 6h até antes das 22h em (98,10). De frente para a centrífuga, entregar os dois favos. Trinta minutos depois, atravessar a passagem até a ala de envase e recolher um mel. A bancada à direita do forno da Padaria da Praça aceita um pote antes de assar. Os mesmos dois fubás rendem duas broas em uma hora. A retirada é integral. A falta de espaço preserva a fornada e o mel. Sem mel, a receita tradicional rende uma broa. O diário dá a próxima pista e o mapa oferece três paradas.
 
 O sítio aproveita a clareira existente. As 25 novas bases sólidas e o portal saem da malha de passagem externa. Quem salvou sobre uma base ocupada volta ao piso livre próximo, sem alteração do inventário. O interior acrescenta 66 células livres alcançáveis. [Percurso e recibos](RAIZES_E_MEL.md).
+
+### Missão #34 · Encosta da Baunilha
+
+A sudeste da Casa de Apicultura, o caminho dobra para duas orquídeas sob sombra (101,17 e 104,17). A trilha encontra a casa de venezianas (109,19), passa pelo terreiro (113,18) e desemboca na estrada. Três destinos novos, com a mão como ferramenta. Cada flor polinizada dá uma vagem a partir da manhã seguinte. Depois da colheita o tutor repousa até o dia seguinte. Não há perda por atraso.
+
+Na Casa de Cura, das 6h às 22h, escalde uma vagem na tina de cobre. Atravesse o vão à direita e abafe na arca de linho. Na manhã seguinte, estenda no terreiro ao lado da casa. A esteira protege da chuva. Recolha a baunilha curada depois de outra noite. É possível ter várias vagens na mochila, mas só um lote em cura. O Diário indica a próxima operação e a mochila mostra o produto. As datas atravessam a mudança de estação.
+
+Na padaria, dois fubás continuam rendendo uma broa de milho ou duas com mel. Para a encomenda, misture o mel à direita do forno, acrescente uma baunilha na bancada esquerda e asse os dois fubás. Entregue o par na extremidade esquerda do balcão por 900 moedas, no máximo uma vez por dia. A remessa comum vale 375 por broa aromática antes dos modificadores. A encomenda paga 150 a mais pelo par. O pagamento da primeira venda do tutorial é independente.
+
+Em saves de acf02925, a clareira ganha 24 bases sólidas e uma porta. A posição sobre nova base migra para piso livre. As pontes da Foz conservam as colisões e recebem estacas com linha de maré. Os suportes, potes e restos de cera da melaria deixam o miolo e a passagem livres. [Pranchas, provas e recibos da missão](ENCOSTA_BAUNILHA.md).

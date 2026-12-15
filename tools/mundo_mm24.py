@@ -95,6 +95,9 @@ def compilar(d):
     if "apiario" in d.get("salas",{}):
         from rotas_natureza import SERRA
         destinos.update(SERRA)
+    if "cura" in d.get("salas",{}):
+        from rotas_natureza import ENCOSTA
+        destinos.update(ENCOSTA)
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

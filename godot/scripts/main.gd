@@ -510,7 +510,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if ctx.tipo=="ler" and (sim.loc in ["padaria","moinho","apiario"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
+	if ctx.tipo=="ler" and (sim.loc in ["padaria","moinho","apiario","cura"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
 	if (ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","natureza","reparo","fibras","tinturaria","oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")

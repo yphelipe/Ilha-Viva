@@ -94,7 +94,7 @@ def pacote(arquivo):
     m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
     fontes = {"res://art/"+k+".png" for k, a in m.items()
               if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
-    assert len(fontes) == 136
+    assert len(fontes) == 151
     resumo = {}
     with ZipFile(arquivo) as z:
         imports = {"res://" + k[7:-7] for k in z.namelist()
