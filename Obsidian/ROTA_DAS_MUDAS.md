@@ -87,3 +87,7 @@ Uma prova adicional percorre oito dias desde o plantio de duas sementes, com col
 O teste MM21 de ida e volta passou a considerar as portas como transições para outra sala, como já faz o guia. No primeiro ensaio o algoritmo escolhia cruzar os gatilhos da Casa das Mudas e do Entreposto para encurtar a volta. O teste exige caminhar todo o trecho exterior sem entrar em salas, inclusive na chuva e na neve. A prova de portas intencional permanece na rota de cada carreira.
 
 A mangueira 118 ficou na célula (80,17) da Mata. Em (79,15) invadia a região vizinha e em (80,15) escondia a janela da balança. [Fachada a 1×](rota36/depois/entreposto_1x.png). O ensaio histórico confere as 31 células convertidas de água em terra no viveiro, oito ao norte da divisão da MM45, o canal de 12 células bloqueadas e os quatro totais históricos. [706 verificações, migração e marés](rota36/mata.txt). [444 estados do mapa](rota36/mundo.txt).
+
+### Inventário e confirmação em cena
+
+A lista de regressão da mochila ainda tinha 43 entradas. O item muda_salina já tinha textura e descrição no jogo. O teste agora cobra também a 44ª entrada, quantidade, tamanho nativo 16 × 26, sigla na grade compacta e dica individual. [458 verificações locais](rota36/mochila.txt), com um aviso de âncoras no controle de teste. [Mais 20 suítes locais](rota36/adicional.txt) incluindo as estações, a cooperativa e a agenda. Repeti os dois percursos da reserva em bc65d76d. Os registros foram idênticos aos de r9 e r10. Regravei o vídeo de 619 quadros com a mangueira na posição final.
