@@ -1,0 +1,156 @@
+Godot 4.6.3 qa45c
+base_costa_mm39-ilha.log
+BASE_COSTA_FIM falhas=0
+cafe_ano_mm49-ilha.log
+SEQUENCIA_OK vida_livre dias=112
+SEQUENCIA_OK historia dias=112
+SEQUENCIA_OK legado dias=112
+PERSISTENCIA_OK 24
+cafe_feira_mm49-ilha.log
+CAFE_FEIRA_MM49_OK rotas=14 consumos=13 recusas=208 recargas=35
+cafe_vitrine_mm49-ilha.log
+CAFE_VITRINE_MM49_OK antes meio_dia consumo recarga varejo
+cancoes.log
+CANCOES_MM46 checks=1312 falhas=0
+CANCOES_MM46_OK
+capim_mm49-feminino.log
+CAPIM_MM49_OK feminino racao=1 rebrota=6
+capim_mm49-masculino.log
+CAPIM_MM49_OK masculino racao=1 rebrota=6
+comparar_costa_mm45-ilha.log
+MARCO_MM45_OK
+costa_mm45-feminino.log
+BARRA_OK (292.5, 241.0)
+COSTA_MM45_OK feminino semente_nabo toques=4
+costa_mm45-masculino.log
+BARRA_OK (292.5, 241.0)
+COSTA_MM45_OK masculino adubo toques=4
+estado_frutos_mm49-ilha.log
+ESTADO_FRUTOS_MM49_OK recusas=37 recargas=18 migrados=8
+feira_vila_mm49-ilha.log
+FEIRA_VILA_MM49_OK
+fibra_redes_mm48-ilha.log
+FIBRA_REDES_MM48_OK
+guia_mm47-ilha.log
+GUIA_SECADOR_OK
+PANELA_MM47_OK
+GUIA_MM47_OK
+guia_mm48-ilha.log
+GUIA_MM48_OK
+ilhas_guia_mm39-ilha.log
+REGRESSO_APOS_REBROTA ok=true
+legado_mm47-ilha.log
+LEGADO_MM47_OK
+legado_mm48-ilha.log
+LEGADO_MM48_OK
+mares_estado_mm47-ilha.log
+MARES_ESTADO_MM47_OK
+passagem_redes_mm48-ilha.log
+PASSAGEM_REDES_MM48_OK
+redes_estado_mm48-ilha.log
+REDES_ESTADO_MM48_OK recusas=27
+rota_baunilha-feminino.log
+BAUNILHA_OK feminino vida_livre passos=5524 dia=7 ouro=1130
+rota_baunilha-masculino.log
+BAUNILHA_OK masculino historia passos=5524 dia=7 ouro=1130
+rota_cafe_mm49-feminino.log
+ROTA_CAFE_MM49_OK feminino lucia saldo=694 energia=98 provas=6
+rota_cafe_mm49-masculino.log
+ROTA_CAFE_MM49_OK masculino bento saldo=724 energia=100 provas=6
+rota_feira_mm49-feminino.log
+ROTA_FEIRA_MM49_OK feminino pedido=true vendas=64 saldo=84 dias=2 vagas=6 quadros=980
+rota_feira_mm49-masculino.log
+ROTA_FEIRA_MM49_OK masculino pedido=false vendas=72 saldo=92 dias=2 vagas=6 quadros=1007
+rota_mangue-feminino.log
+MANGUE_OK feminino passos=1128 ouro=346 15:40
+rota_mangue-masculino.log
+MANGUE_OK masculino passos=1128 ouro=346 15:40
+rota_mel-feminino.log
+SERRA_OK feminino passos=1464 broas=2 16:30
+rota_mel-masculino.log
+SERRA_OK masculino passos=1464 broas=2 16:30
+rota_mm47-feminino.log
+MARES_PESCA_OK bagre enseada
+ROTA_MM47_OK feminino casa travessias=4
+rota_mm47-masculino.log
+MARES_PESCA_OK bagre enseada
+ROTA_MM47_OK masculino feira travessias=4
+rota_mm48-feminino.log
+ROTA_MM48_OK feminino visitas=5 acoes=8 ouro=102 quadros=510
+rota_mm48-masculino.log
+ROTA_MM48_OK masculino visitas=5 acoes=8 ouro=102 quadros=510
+rotina_mares_mm47-ilha.log
+ROTINA_MARES_MM47_OK
+terreiro_mm49-ilha.log
+RESPIGA_MM49_OK feminino
+BAIAS_MM49_OK feminino
+RESPIGA_MM49_OK masculino
+BAIAS_MM49_OK masculino
+TERREIRO_MM49_OK
+vistas_fazenda_mm49-ilha.log
+VISTAS_FAZENDA_MM49_OK
+vistas_mm45-ilha.log
+VISTAS_MM45_OK
+vistas_mm47-ilha.log
+VISTAS_MM47_OK
+vistas_redes_mm48-ilha.log
+VISTAS_REDES_MM48_OK
+volta_mm45-feminino.log
+COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado
+OVOS_MM43_OK feminino
+PESCA_MM45_OK feminino peixe=truta agua=16 quadro=871
+RETOMADA_MM42_OK feminino dia=68 agua=16
+AMANHECER_MM42_OK feminino dia=69 ovos=2
+FILME_OK quadros=1088
+volta_mm45-masculino.log
+COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado
+OVOS_MM43_OK masculino
+PESCA_MM45_OK masculino peixe=truta agua=16 quadro=871
+RETOMADA_MM42_OK masculino dia=68 agua=16
+AMANHECER_MM42_OK masculino dia=69 ovos=2
+FILME_OK quadros=1088
+Godot 4.6.3 ci-post
+arquitetura.log
+OK   pegada sem buracos: celulas >=50% opacas bloqueadas, falhas=[]
+OK   pegada sem parede fantasma: celulas <25% opacas livres, falhas=[]
+ARQUITETURA_OK
+crias.log
+CRIAS checks=34 falhas=0
+CRIAS_OK
+economia_mm23.log
+ECONOMIA_MM23 ms=50326 falhas=0
+ECONOMIA_MM23_OK
+flow_touch.log
+FLUXO_CONTROLES checks=137 falhas=0
+FLUXO_CONTROLES_OK
+inicio_carreira.log
+INICIO_CARREIRA checks=110 falhas=0
+INICIO_CARREIRA_OK
+layout.log
+LAYOUT_TESTES_OK
+legado_mudas.log
+LEGADO_MUDAS_OK historia bases=32 mares=2 destinos=50
+LEGADO_MUDAS_OK vida_livre bases=32 mares=2 destinos=50
+mm14.log
+MM14_TESTS checks=384 falhas=0
+MM14_OK
+plantas_mm27.log
+PLANTAS_MM27_OK
+portal.log
+PORTAIS checks=156 falhas=0
+PORTAIS_OK
+residencia.log
+RESIDENCIA checks=193 falhas=0
+RESIDENCIA_OK
+sala_modular.log
+sala_modular TOTAL: celulas de piso=609, falhas=0
+sala_save.log
+SALA_SAVE checks=211 falhas=0
+SALA_SAVE_OK
+servicos_povoado.log
+SERVICOS_POVOADO checks=34 falhas=0
+SERVICOS_POVOADO_OK
+sim.log
+SIM_TESTES_OK
+terreno.log
+TERRENO_OK

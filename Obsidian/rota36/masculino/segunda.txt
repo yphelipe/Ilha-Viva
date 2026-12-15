@@ -1,0 +1,104 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 06:10
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "nada", "rotulo": "", "ok": false } 06:40
+COSTA_TRECHO (14, 56) alvo=(14, 56) sol
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 } 08:40
+SERRA (14, 56) { "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 }
+COSTA_TRECHO (37, 58) alvo=(37, 58) sol
+ALVO fazenda(37, 58){ "tipo": "viveiro_abrir", "ok": true, "rotulo": "Abrir o viveiro comunitário" } 09:30
+MAPA_CABO estufim passos=8
+COSTA_TRECHO (30, 59) alvo=(30, 59) sol
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "estaquia", "rotulo": "Plantar 1 salicórnia", "ok": true, "alvo": (4, 6), "dia": 1 } 10:10
+POSTO estufim (4, 7) estaquia 10:10
+ALVO estufim(13, 6){ "tipo": "natureza", "op": "irrigar", "rotulo": "Regar a estaca", "ok": true, "alvo": (13, 5), "dia": 1 } 10:30
+POSTO estufim (13, 6) irrigar 10:30
+EIXO estufim(13, 8)(216.0, 136.0001){  }
+EIXO estufim(8, 8)(135.5, 136.0001){  }
+EIXO estufim(8, 10)(135.5, 167.5001){  }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=2
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 3 noite(s) · Úmido", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) chuva
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 3 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (30, 59) alvo=(30, 59) chuva
+EIXO estufim(4, 10)(73.0, 174.0){  }
+EIXO estufim(4, 7)(73.0, 118.0){  }
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 2 } 08:30
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 2 } 08:40
+SERRA (4, 7) { "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 2 }
+MAPA_CABO entreposto passos=95
+COSTA_TRECHO (82, 16) alvo=(82, 16) chuva
+EIXO entreposto(5, 5)(88.0, 88.0){  }
+ALVO entreposto(5, 5){ "tipo": "natureza", "op": "pesar", "rotulo": "Reservar 1 muda para a vila", "ok": true, "alvo": (5, 4), "dia": 2 } 11:40
+POSTO entreposto (5, 5) pesar 11:40
+ALVO entreposto(15, 8){ "tipo": "ler", "rotulo": "Balcão de despacho", "texto": "Despacho à direita · leve 1 nabo por 165 moedas.", "ok": true, "faixa": true } 12:20
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=3
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 2 noite(s) · Regue hoje", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 2 noite(s) · Regue hoje", "ok": false } 06:30
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=4
+COSTA_TRECHO (9, 14) alvo=(9, 14) nublado
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 1 noite(s) · Regue hoje", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) nublado
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 1 noite(s) · Regue hoje", "ok": false } 06:30
+COSTA_TRECHO (7, 9) alvo=(7, 9) nublado
+COSTA_SONO masculino dia=5
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "nabo" } 06:20
+COSTA_TRECHO (82, 16) alvo=(82, 16) chuva
+ALVO entreposto(15, 8){ "tipo": "natureza", "op": "expedir", "rotulo": "Muda + 1 nabo · +165 moedas", "ok": true, "alvo": (15, 7), "dia": 5 } 09:00
+POSTO entreposto (15, 8) expedir 09:00
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=6
+COSTA_TRECHO (14, 56) alvo=(14, 56) chuva
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 6 } 08:00
+SERRA (14, 56) { "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 6 }
+COSTA_TRECHO (30, 59) alvo=(30, 59) chuva
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "estaquia", "rotulo": "Plantar 1 salicórnia", "ok": true, "alvo": (4, 6), "dia": 6 } 08:50
+POSTO estufim (4, 7) estaquia 08:50
+ALVO estufim(13, 6){ "tipo": "natureza", "op": "irrigar", "rotulo": "Regar a estaca", "ok": true, "alvo": (13, 5), "dia": 6 } 09:20
+POSTO estufim (13, 6) irrigar 09:20
+EIXO estufim(13, 8)(216.0, 136.0001){  }
+EIXO estufim(8, 8)(135.5, 136.0001){  }
+EIXO estufim(8, 10)(135.5, 167.5001){  }
+COSTA_TRECHO (50, 18) alvo=(50, 18) chuva
+VASO (300.5, 75.0) 6
+EIXO mercearia(4, 8)(73.0, 142.5){  }
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 11:30
+EIXO mercearia(8, 8)(136.0, 142.5){  }
+VASO_OK masculino conversa e remessa únicas
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=7
+COSTA_TRECHO (30, 59) alvo=(30, 59) sol
+EIXO estufim(4, 10)(73.0, 174.0){  }
+EIXO estufim(4, 7)(73.0, 118.0){  }
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 7 } 08:20
+ALVO estufim(4, 7){ "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 7 } 08:30
+SERRA (4, 7) { "tipo": "natureza", "op": "enraizada", "rotulo": "Levar muda de salicórnia", "ok": true, "alvo": (4, 6), "dia": 7 }
+MAPA_CABO entreposto passos=95
+COSTA_TRECHO (82, 16) alvo=(82, 16) sol
+EIXO entreposto(5, 5)(88.0, 88.0){  }
+ALVO entreposto(5, 5){ "tipo": "natureza", "op": "pesar", "rotulo": "Reservar 1 muda para a vila", "ok": true, "alvo": (5, 4), "dia": 7 } 12:00
+POSTO entreposto (5, 5) pesar 12:00
+ALVO entreposto(15, 8){ "tipo": "ler", "rotulo": "Balcão de despacho", "texto": "Despacho à direita · leve 1 nabo por 165 moedas.", "ok": true, "faixa": true } 12:30
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "nabo" } 15:00
+COSTA_TRECHO (82, 16) alvo=(82, 16) sol
+ALVO entreposto(15, 8){ "tipo": "natureza", "op": "expedir", "rotulo": "Muda + 1 nabo · +165 moedas", "ok": true, "alvo": (15, 7), "dia": 7 } 17:50
+POSTO entreposto (15, 8) expedir 17:50
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=8
+COSTA_TRECHO (50, 18) alvo=(50, 18) sol
+EIXO mercearia(4, 8)(73.0, 142.5){  }
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 08:10
+SEGUNDA_OK masculino vasos=1 saldo=600 nabo=0

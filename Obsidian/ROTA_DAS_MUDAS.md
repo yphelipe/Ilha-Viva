@@ -69,3 +69,15 @@ A reserva do dia 2 continua no slot do dia 5. [Dentro do salão](rota36/diario/s
 ![Reserva depois de sair](rota36/diario/fora_576.png)
 
 A regressão histórica da MM35 ainda deduzia os destinos só até a Encosta. Agora exige primeiro Casa das Mudas e Entreposto nas coordenadas corretas, confere os 48 anteriores e todas as contagens históricas. [Resultado local](rota36/mapa.txt) com 6.506 verificações do mapa, 205 da circulação, 153 de história e teste da enxada.
+
+### Controle da segunda remessa
+
+[Entreposto em movimento](rota36/balcao.mp4) · [registro de cliques e arrastos](rota36/balcao.txt). Captura de janela a 1170 × 540 e 12 fps. O vídeo começa no segundo 86 do registro. Carreguei no Godot desktop o mesmo slot distante fornecido ao ensaio Android. Clique no balcão, interrupção no analógico, volta à porta, rua, nova aproximação, dois cliques no balcão e A. Saldo final 435. A gravação não foi feita no emulador.
+
+Uma prova adicional percorre oito dias desde o plantio de duas sementes, com colheitas nos dias 5 e 7. O [segundo ciclo](../tools/segunda_muda.gd) exige duas mudas produzidas em dias diferentes, dois nabos e duas entregas. O primeiro ensaio automatizado terminou uma coluna à direita da saída. O retorno agora usa o piso tocável antes de descer pelo analógico, sem alterar a porta. No dia 8, após carregar o save, o saldo é 600 (270 + 165 + 165) e resta um único vaso. Primeira remessa no dia 5, fala no dia 6, última remessa no dia 7. O aviso que ainda aparece na captura acelerada é a confirmação do segundo pagamento, cujo tempo de exibição corre em segundos reais.
+
+|Vida livre · [registro](rota36/feminino/segunda.txt)|História · [registro](rota36/masculino/segunda.txt)|
+|---|---|
+|![Após duas remessas](rota36/feminino/segunda_1x.png)|![Após duas remessas](rota36/masculino/segunda_1x.png)|
+
+[Controles, legado e economia locais](rota36/regressoes.txt). [Avaliação de primeira experiência e primeira semana da base, incluindo os limites do exercício](QA_JOGADOR_NOVATO_VETERANO.md).
