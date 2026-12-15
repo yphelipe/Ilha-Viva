@@ -3,7 +3,7 @@ extends RefCounted
 const Art = preload("res://scripts/art.gd")
 # Retângulos em pixels do mundo. A borda do cocho cruza a linha do chão.
 var porta_ovos := Rect2(285,102,19,29)
-var rampa := Rect2(333,115,15,23)
+var rampa := Rect2(336,115,16,23)
 var cocho: Sprite2D
 var racao_servida: Sprite2D
 var fardo: Sprite2D
@@ -214,10 +214,10 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var frente := _grupo(mundo,Vector2(272,128))
 	fixas.append(frente)
 	# A cobertura e a janela são as do original. Só a folha baixa se move.
-	abertura = _parte(frente,g,Rect2i(61,56,13,12),Vector2(61,-12))
+	abertura = _parte(frente,g,Rect2i(61,56,13,12),Vector2(66,-12))
 	abertura.self_modulate = Color(0.24,0.22,0.28)
 	_parte(frente,tabuas,Rect2i(81,120,20,6),Vector2(14,0))
-	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(61,0)).self_modulate = Color(0.82,0.77,0.70)
+	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(65,0)).self_modulate = Color(0.82,0.77,0.70)
 	# A ampliação cobre a baia da esquerda, dentro da pegada já reservada.
 	abrigo = _grupo(mundo,Vector2(272,129))
 	# Dois pilares nos lados do vão. A frente acima da porta é uma

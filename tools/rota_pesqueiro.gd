@@ -6,7 +6,11 @@ const PORTA=Vector2i(18,8)
 func abrigo(servir:=false,retirar:=false):
 	await trecho(PORTA)
 	await mirar()
-	await entrar("aviario",9)
+	if s.day==1:
+		tocar_abrigo(296,101)
+		await transpor("aviario",Vector2i(7,9))
+	else:
+		await entrar("aviario",9)
 	assert(s.lay.sala_bloqueada(Vector2i(6,6),s.loc))
 	reabrir()
 	await create_timer(1.3).timeout
@@ -42,7 +46,11 @@ func abrigo(servir:=false,retirar:=false):
 		reabrir()
 		assert(s.prog.stats.has(s.Primeiros.OVO))
 	await caminhar(Vector2i(7,9),true)
-	await rua()
+	if s.day==1:
+		tocar_abrigo(120,166)
+		await transpor("fazenda",PORTA)
+	else:
+		await rua()
 	assert(s.celula()==PORTA)
 	print("ABRIGO_OK ",s.day," ",s.alimentadas," ",s.inv.get("ovo",0))
 
@@ -288,3 +296,12 @@ func segundo_lance():
 	if s.loc=="teo":
 		await caminhar(Vector2i(4,7))
 		await rua()
+
+func transpor(destino:String,chegada:Vector2i):
+	for i in 40:
+		await quadros(1)
+		if s.loc==destino: break
+	await quadros(5)
+	assert(s.loc==destino and s.celula()==chegada and s._pe_livre(s.pos),str([s.loc,s.pos]))
+	assert(m.trajeto.pontos.is_empty())
+	print("PORTA_TOQUE ",s.avatar," ",destino," ",s.pos)

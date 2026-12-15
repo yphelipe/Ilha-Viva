@@ -10,6 +10,12 @@ func _init():
 		assert(s.de_dict(antigo.para_dict())=="")
 		assert(not s.prog.stats.has(F.Primeiros.PISTA) and s.lay.mundo.destinos.size()==50)
 		assert(F.Primeiros.orcamento(s).falta==74)
+		# A soleira segue alcançável na malha original e nunca encurta o caminho.
+		var porta=Vector2i(18,7)
+		var guia=preload("res://scripts/sim/guia_mundo.gd").new()
+		guia.marcar(s,Vector2i(7,9))
+		assert(guia.distancias[porta]==guia.distancias[porta+Vector2i.DOWN]+1)
+		for d in [Vector2i.LEFT,Vector2i.UP,Vector2i.RIGHT]: assert(s.lay.bloqueada(porta+d))
 		s.loc="aviario"
 		s.pos=F._centro(Vector2i(3,4))
 		s.facing="cima"

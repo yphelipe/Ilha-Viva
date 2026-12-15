@@ -34,4 +34,4 @@ PixelLab síncrono, registro local H3_oficio_pesqueiro_ seguido da chave da peç
 | 5 | batente, respiro, bagre, carpa | feno em caixa diagonal | 5 | 458,6 |
 | 6 | milheto, seixos | cama com silhueta de casa | 3 | 455,6 |
 
-24 originais gerados, 20 incorporados, 4 descartados. Aves existentes animadas por apoio das patas e postura. A cumeeira diferencia a silhueta da oficina. A distância mínima passou de 0,077 para 0,094 na régua MM12. A avaliação em jogo é técnica e visual do executor.
+24 originais gerados, 20 incorporados, 4 descartados. Aves existentes animadas por apoio das patas e postura. A cumeeira diferencia a silhueta da oficina. A distância mínima passou de 0,077 para 0,094 no primeiro ajuste. O respiro final ocupa 18 × 17 px, com distância 0,088 na régua MM12, sem exceder a pegada no teste de opacidade. A avaliação em jogo é técnica e visual do executor.

@@ -84,7 +84,20 @@ jobs:
             export ROTA_AVATAR COSTA_OUT="$PWD/boot_out/poleiro/$ROTA_AVATAR" XDG_DATA_HOME="$RUNNER_TEMP/ave-$ROTA_AVATAR"
             mkdir -p "$SLOTS38" "$COSTA_OUT" "$XDG_DATA_HOME"
             timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_pesqueiro.gd" 2>&1 | tee "$COSTA_OUT/log"
-            grep -q '^PRIMEIROS_OK ' "$COSTA_OUT/log"
+            grep -q "^PRIMEIROS_OK $ROTA_AVATAR .* 9 395$" "$COSTA_OUT/log"
+            if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+          done
+      - name: "Ração antes da ave e primeiro ovo sem vara"
+        if: github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
+        run: |
+          set -euo pipefail
+          export SEM_PESCA=1
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$PWD/boot_out/sequeiro/$ROTA_AVATAR" XDG_DATA_HOME="$RUNNER_TEMP/terra-$ROTA_AVATAR"
+            mkdir -p "$COSTA_OUT" "$XDG_DATA_HOME"
+            timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_pesqueiro.gd" 2>&1 | tee "$COSTA_OUT/log"
+            grep -q '^RACAO_ANTES 226 ' "$COSTA_OUT/log"
+            grep -q "^PRIMEIROS_OK $ROTA_AVATAR .* 9 298$" "$COSTA_OUT/log"
             if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
           done
       - name: Colher, moer, assar, vender e guardar o slot da retirada

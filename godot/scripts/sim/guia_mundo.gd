@@ -58,7 +58,7 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 		if not s.lay.ativo(o.id):
 			continue
 		for g in o.get("gatilhos",[]):
-			if g.tipo in ["entrar_casa","galinheiro"] or g.tipo.begins_with("sala:"):
+			if g.tipo == "entrar_casa" or g.tipo.begins_with("sala:"):
 				portas[Vector2i(o.x+g.dx,o.y+g.dy)] = true
 	var fila: Array[Vector2i] = [fim]
 	distancias[fim] = 0

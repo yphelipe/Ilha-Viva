@@ -447,7 +447,7 @@ func _mirar_solo(p: Vector2) -> Callable:
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
 	# A parte alta da porta é a entrada. A soleira mantém a coleta.
-	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (sim.celula()!=Vector2i(18,8) or (sim.ovos_prontos==0 and sim.racao_pendente_aves()==0 and not sim.inv.get("ovo",0))):
+	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (local.y<108.0 or sim.celula()!=Vector2i(18,8)):
 		return _ir_ate.bind(Vector2i(18,7),sim.day)
 	if sim.tool_name()=="mao" and sim.lay.gatilho(c).get("tipo")=="entrar_casa":
 		return _ir_ate.bind(c,sim.day)

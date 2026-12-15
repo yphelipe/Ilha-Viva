@@ -55,7 +55,10 @@ static func orcamento(s:Object)->Dictionary:
 static func aves(s:Object)->String:
 	if s.ovos_prontos: return "Ninho à esquerda · venda os ovos na remessa."
 	if s.galinhas+s.pintos.size()==0:
-		if s.entregas.get("galinha",0): return "A ave chega amanhã. Compre ração na mercearia."
+		if s.entregas.get("galinha",0):
+			var pendente:=orcamento(s)
+			if not pendente.racao: return "A ave chega amanhã · ração em estoque."
+			return "Ave amanhã · ração %d na mercearia"%pendente.racao+(" · faltam %d"%pendente.falta if pendente.falta else "")
 		if not s.chocando.is_empty(): return "Ovo chocando · compre ração com Lúcia."
 		var o:=orcamento(s)
 		var itens:String="Galinha %d + ração %d = %d"%[o.ave,o.racao,o.total] if o.racao else "Galinha %d · ração em estoque"%o.ave

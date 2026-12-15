@@ -115,9 +115,9 @@ static func fachada(base:Texture2D)->Image:
 	casa.convert(Image.FORMAT_RGBA8)
 	var respiro:Image=kit.carregar("respiro")
 	var porta:Image=kit.carregar("batente")
-	var im:=Image.create(96,84,false,Image.FORMAT_RGBA8)
-	im.blit_rect(casa,Rect2i(0,0,96,75),Vector2i(0,9))
+	var im:=Image.create(96,78,false,Image.FORMAT_RGBA8)
+	im.blit_rect(casa,Rect2i(0,0,96,75),Vector2i(0,3))
 	# Cumeeira com abertura vazada, cortada antes dos painéis da parte inferior.
-	im.blend_rect(respiro,Rect2i(0,0,22,22),Vector2i(35,0))
-	im.blend_rect(porta,Rect2i(0,0,22,34),Vector2i(13,50))
+	im.blend_rect(respiro,Rect2i(2,0,18,17),Vector2i(39,0))
+	im.blend_rect(porta,Rect2i(0,0,22,34),Vector2i(13,44))
 	return im

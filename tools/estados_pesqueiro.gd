@@ -36,11 +36,16 @@ func rodar():
 	await comparar_hud("ampliado")
 	esperar(1190)
 	for i in 200: passo()
+	assert(m.world.varanda.pontos.galinheiro.janela.is_visible_in_tree())
 	await comparar_hud("noite")
 	await entrar("aviario",9)
 	await quadros(20)
 	print("POLEIRO ",s.bando.birds)
 	for ave in s.bando.birds: assert(ave.abrigada)
+	for i in s.galinhas:
+		var corpo:Node2D=m.world._galinhas[i].no
+		assert(corpo.is_visible_in_tree() and corpo.z_index>0)
+	assert(m.world.varanda.pontos.has("galinheiro"))
 	await comparar_hud("repouso")
 	await rua()
 	print("ESTADOS_OK")

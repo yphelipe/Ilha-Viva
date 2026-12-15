@@ -154,7 +154,7 @@ const SPRITES := {
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
 	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/oficio_pesqueiro_capoeira", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
+	"galinheiro": {"arte": "sprites/oficio_pesqueiro_capoeira", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pomar": {"arte": "sprites/arvore_fruta_f1", "ancora": "pe"},       # MM13: laranjeira colhivel (estado f1 com fruta / f2 sem fruta)
@@ -954,6 +954,7 @@ func _desenha_ninfeias() -> void:
 			if perto:
 				continue
 			postas.append(c)
+			if c==Vector2i(31,12): continue # Água aberta para a cortiça do trapiche.
 			var tx: Texture2D = txs[0] if _hash01(x, y, 17) < 0.6 else txs[1]   # flor e so folhas, alternadas
 			var h1: float = _hash01(x, y, 5)
 			var ox: int = int(h1 * 5.0) - 2
@@ -1786,7 +1787,7 @@ func mostrar_local(loc: String) -> void:
 			camera.limit_bottom = sim.lay.h * T
 
 ## A visão usa o bando de circulação e o número real de galinhas da FarmSim.
-## Sprite estático reaproveitado; caminhada e bicar com frames próprios ficam pendentes.
+## A passada recorta as patas do sprite de origem somente em movimento.
 var _galinhas: Array = []
 var _bando: RefCounted
 var _falha_bando_reportada: bool = false
@@ -1836,9 +1837,10 @@ func _atualiza_galinhas(dt: float) -> void:
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
 		var pousada:bool=ave.abrigada and sim.loc=="aviario"
+		g.no.z_index=1 if pousada else 0
 		if pousada:
 			g.no.visible=true
-			g.no.position=Vector2(169+15*i,38) if i<4 else Vector2(99+15*(i-4),22)
+			g.no.position=Vector2(169+15*i,35) if i<4 else Vector2(99+15*(i-4),19)
 		var tx_g: Texture2D = g.sp.texture
 		g.sp.position = Apoio.deslocamento(tx_g)
 		if g.no.visible:
