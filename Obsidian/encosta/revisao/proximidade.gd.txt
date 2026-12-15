@@ -1,0 +1,44 @@
+extends "rota_baunilha.gd"
+
+func amanhecer():
+	await dormir()
+	await sair()
+
+func comparar(nome:String):
+	if nome not in ["secando","curada"]: return
+	var antes:Dictionary=s.prog.stats.duplicate(true)
+	for x in [113,114]:
+		await trecho(Vector2i(x,18))
+		await limite()
+		print("BORDA ",s.avatar," ",nome," ",s.pos)
+		sinal(nome)
+		var clima:String=s.clima
+		s.clima="chuva"
+		await quadros(4)
+		await comparar_hud(nome+str(x))
+		s.clima=clima
+		assert(s._pe_livre(s.pos) and not s._pe_livre(F._centro(Vector2i(x,17))))
+		reabrir()
+	await trecho(Vector2i(114,16))
+	await quadros(5)
+	assert(m.world.encosta_view.trave.modulate.a<0.5)
+	await comparar_hud(nome+"_atras")
+	await trecho(Vector2i(113,18))
+	await mirar()
+	assert(antes==s.prog.stats)
+	sinal(nome)
+
+func rodar():
+	s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
+	s.avatar=OS.get_environment("ROTA_AVATAR")
+	arquivo="user://lados_"+s.avatar+".json"
+	assert(s.salvar(arquivo))
+	await continuar_slot()
+	await create_timer(0.55).timeout
+	if s.loc=="casa": await sair()
+	await encosta()
+	await trecho(CASA)
+	reabrir()
+	print("LADOS_OK ",s.avatar," ",s.pos)
+	await encerrar()
+	quit()

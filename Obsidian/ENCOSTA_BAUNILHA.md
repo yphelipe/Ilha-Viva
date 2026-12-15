@@ -143,3 +143,20 @@ A missão soma 34 respostas pagas, 29 usos e cinco descartes. Saldo consultado 5
 * [Colheita](encosta/revisao/masculino_vagens_1x.png), [secagem](encosta/revisao/masculino_secando_1x.png) e [retirada](encosta/revisao/masculino_curada_1x.png) com o segundo protagonista.
 * [205 verificações de circulação, 6.283 de mapa, 153 de história e a sequência da enxada](encosta/revisao/mm35.txt). A falha da primeira CI veio da busca da pista entre filhos diretos após a introdução da rolagem. A prova percorre os rótulos da lista e confere unicidade, altura, visibilidade e largura.
 * [Auditoria de procedência](encosta/revisao/originais.txt). O teste reabre o PNG de cada resposta, confere o recorte alfa, o hash, o débito e as duas pontas de saldo.
+
+### Até encostar no suporte
+
+[Vídeo em movimento](encosta/revisao/baunilha.mp4) · 485 quadros da revisão no Godot desktop, 1170 × 540, HUD ativo, 24,25 s. Quatro trechos do mesmo save, com cortes entre os dias. O teste alterna o modo de registro da câmera durante o percurso.
+
+Aproximei os pés até y=293, em x=1816 e x=1832. Os troncos do suporte barraram o movimento nas duas células. A visibilidade do produto foi medida novamente nessa posição. Oito medições de frente, nenhuma sobreposição de pixels opacos. Por trás, a armação e o molho reduzem a opacidade para 38%. Os dois retornaram à fazenda, reabriram o save e conservaram uma unidade. Para repetir a [prova suplementar](encosta/revisao/proximidade.gd.txt), salve-a como GD junto a tools/rota_baunilha.gd e use a mesma chamada da rota com ROTA_AVATAR e COSTA_OUT em diretórios isolados.
+
+|Prova|Secando|Pronto|Passagem atrás|Save real de acf02925|
+|---|---|---|---|---|
+|[Feminino](encosta/revisao/lados_feminino.txt)|[Esquerda](encosta/revisao/feminino_secando113.png) · [Direita](encosta/revisao/feminino_secando114.png)|[Esquerda](encosta/revisao/feminino_curada113.png) · [Direita](encosta/revisao/feminino_curada114.png)|[Caminho](encosta/revisao/feminino_curada_atras.png)|[Retomada](encosta/revisao/retomada_feminino.txt)|
+|[Masculino](encosta/revisao/lados_masculino.txt)|[Esquerda](encosta/revisao/masculino_secando113.png) · [Direita](encosta/revisao/masculino_secando114.png)|[Esquerda](encosta/revisao/masculino_curada113.png) · [Direita](encosta/revisao/masculino_curada114.png)|[Caminho](encosta/revisao/masculino_curada_atras.png)|[Retomada](encosta/revisao/retomada_masculino.txt)|
+
+### Custo da cena
+
+[Seis corridas intercaladas](encosta/revisao/tempos.txt) em 1170 × 540, Godot 4.6.3, renderização por software Mesa llvmpipe. Cada uma percorreu 240 quadros após aquecimento e terminou em (1766,5 / 318). O log usa base para 06d44689 e encosta para 9fe7f774. A mediana das três medianas por versão passou de 23,374 a 23,764 ms por quadro (+0,390 ms). A mediana dos três percentis 95 passou de 33,837 a 33,244 ms. Foram 11 nós adicionais e a textura do chão permaneceu única em todas as corridas. São medições do desktop, sem extrapolação para aparelho físico.
+
+[Regressões locais](encosta/revisao/regressoes.txt). 79 suítes sem janela e uma ferramenta de inspeção da sala. A ferramenta precisou das variáveis de sala, piloto e destino da CI, com as quais produziu a imagem esperada. Entre as verificações estão 137 de controles, 156 de portais, 451 de interface e 498 de animações. O teste de UI ainda registra um aviso de âncoras do painel de pesca.

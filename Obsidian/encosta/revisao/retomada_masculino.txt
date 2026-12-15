@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CONTEUDO ["masculino", "masculino", 1, 1.0, { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0 }, { "nabo": 0.0, "ovo": 0.0, "racao": 0.0, "semente_nabo": 12.0 }, 250, 250.0]
+VOLTA masculino antigo=[1752.0, 286.0] novo=(1736.0, 302.0)
+COSTA_TRECHO (109, 19) alvo=(109, 19) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+LEGADO_REAL_OK masculino 1 250

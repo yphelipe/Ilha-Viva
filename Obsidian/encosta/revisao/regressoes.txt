@@ -1,0 +1,81 @@
+Godot 4.6.3 · 9fe7f774 · scripts sem janela e saves isolados
+agenda_povoado_tests · AGENDA_POVOADO checks=190 falhas=0 AGENDA_POVOADO_OK
+animacoes_tests · ANIMACOES checks=498 falhas=0 ANIMACOES_OK
+arquitetura_tests · OK   pegada sem parede fantasma: celulas <25% opacas livres, falhas=[] ARQUITETURA_OK
+audio_tests · AUDIO_CHECKS=33 AUDIO_TESTES_OK
+aves_tests · AVES checks=150 falhas=0 AVES_OK
+balanco_rural_tests · BALANCO_RURAL_OK
+batata_doce_tests · BATATA_DOCE checks=15 falhas=0 BATATA_DOCE_OK
+beneficio_misto_tests · BENEFICIO_MISTO checks=56 falhas=0 BENEFICIO_MISTO_OK
+bento_tests · BENTO_TESTS checks=10 falhas=0 BENTO_OK
+caderno_tests · CADERNO checks=55 falhas=0
+calendario_vila_tests · CALENDARIO_VILA checks=258 falhas=0 CALENDARIO_VILA_OK
+carreira_integracao_tests · CARREIRA_INTEGRACAO checks=164 falhas=0 CARREIRA_INTEGRACAO_OK
+cena_dirigida_tests · cena_dirigida: falhas=0
+cena_social_tests · CENA_SOCIAL_OK
+colisoes_atores_tests · COLISOES_ATORES checks=9 falhas=0 COLISOES_ATORES_OK
+compostagem_tests · COMPOSTAGEM checks=46 falhas=0 COMPOSTAGEM_OK
+conservacao_tests · CONSERVACAO checks=120 falhas=0 CONSERVACAO_OK
+continuity_tests · CONTINUIDADE checks=16 falhas=0 CONTINUIDADE_OK
+cooperativa_vila_tests · COOPERATIVA_VILA checks=31 falhas=0 COOPERATIVA_VILA_OK
+correio_tests · CORREIO checks=43 falhas=0 CORREIO_OK
+crias_tests · CRIAS checks=34 falhas=0 CRIAS_OK
+culinaria_economia_tests · CULINARIA_ECONOMIA checks=3367 falhas=0 CULINARIA_ECONOMIA_OK
+dump_sala exige SALA, PILOTO e OUT. Primeira execução local sem sala falhou. Com as três variáveis da CI, DUMP_OK casa (256, 288).
+economia_mm23_tests · ECONOMIA_MM23 ms=35747 falhas=0 ECONOMIA_MM23_OK
+economy_tests · ECONOMIA_TESTES checks=221 falhas=0 ECONOMIA_TESTES_OK
+estacoes_mundo_tests · ESTACOES_MUNDO_OK
+estoques_lojas_tests · ESTOQUES_LOJAS checks=32 falhas=0 ESTOQUES_LOJAS_OK
+feira_evento_tests · FEIRA_EVENTO_TESTES checks=64 falhas=0 FEIRA_EVENTO_TESTES_OK
+feira_tests · FEIRA_TESTES checks=46 falhas=0 FEIRA_TESTES_OK
+ferramentas_melhoria_tests · FERRAMENTAS_MELHORIA checks=30 falhas=0 FERRAMENTAS_MELHORIA_OK
+ferramentas_recurso_tests · FERRAMENTAS_RECURSO checks=113 falhas=0 FERRAMENTAS_RECURSO_OK
+flow_touch_tests · FLUXO_CONTROLES checks=137 falhas=0 FLUXO_CONTROLES_OK
+gado_bem_estar_tests · GADO_BEM_ESTAR checks=203 falhas=0 GADO_BEM_ESTAR_OK
+gado_tests · GADO checks=51 falhas=0 GADO_OK
+inicio_carreira_tests · INICIO_CARREIRA checks=110 falhas=0 INICIO_CARREIRA_OK
+irrigacao_tests · IRRIGACAO checks=34 falhas=0 IRRIGACAO_OK
+lagoa_estoque_tests · lagoa_estoque: falhas=0
+layout_tests · LAYOUT_TESTES_OK
+longrun_tests · LONGRUN checks=94 falhas=0 LONGRUN_OK
+lucia_rotina_tests · LUCIA_ROTINA_OK
+manejo_solo_tests · MANEJO_SOLO checks=47 falhas=0 MANEJO_SOLO_OK
+mata_baobas_tests · MATA_BAOBAS checks=662 falhas=0 MATA_BAOBAS_OK
+memoria_presentes_tests · MEMORIA_PRESENTES checks=21 falhas=0 MEMORIA_PRESENTES_OK
+memorias_lugar_tests · MEMORIAS_LUGAR checks=130 falhas=0 MEMORIAS_LUGAR_OK
+mesa_praca_tests · MESA_PRACA checks=718 falhas=0 MESA_PRACA_OK
+mm03_tests · MM03_CHECKS=217 MM03_TESTES_OK
+mm04_tests · MM04 checks=2037 falhas=0 MM04_TESTES_OK
+mm05_tests · MM05_TESTS checks=370 falhas=0 MM05_OK
+mm06_tests · MM06_TESTES checks=21 falhas=0 MM06_TESTES_OK
+mm11_tests · MM11 checks=157 falhas=0 MM11_OK
+mm12_id_tests · MM12-ID checks=171 falhas=0 MM12_ID_OK
+mm12_tests · MM12 checks=33 falhas=0 MM12_OK
+mm14_tests · MM14_TESTS checks=384 falhas=0 MM14_OK
+mm17_carreira_tests · MM17_CARREIRA checks=150 falhas=0 MM17_CARREIRA_OK
+mm29_tests · MM29 erros=0
+mm30_tests · MM30 checks=1102 falhas=0
+mutirao_tests · MUTIRAO checks=186 falhas=0 MUTIRAO_OK
+obras_prop_tests · OBRAS_PROP checks=154 falhas=0 OBRAS_PROP_OK
+pedidos_dados_tests · PEDIDOS_DADOS checks=77 falhas=0 PEDIDOS_DADOS_OK
+perfis_carreira_tests · PERFIS_CARREIRA checks=85 falhas=0 PERFIS_CARREIRA_OK
+plantas_mm27_tests · PLANTAS_MM27_OK
+ponta_costa_tests · PONTA_COSTA checks=24 falhas=0 PONTA_COSTA_OK
+portal_tests · PORTAIS checks=156 falhas=0 PORTAIS_OK
+profissoes_tests · PROFISSOES checks=306 falhas=0 PROFISSOES_OK
+qualidade_tests · QUALIDADE checks=272 falhas=0 QUALIDADE_OK
+rebanho_tests · REBANHO_TESTS checks=51 falhas=0 REBANHO_OK
+receitas_flexiveis_tests · RECEITAS_FLEXIVEIS checks=4037 falhas=0 RECEITAS_FLEXIVEIS_OK
+receitas_lotes_tests · RECEITAS_LOTES checks=273 falhas=0 RECEITAS_LOTES_OK
+residencia_tests · RESIDENCIA checks=172 falhas=0 RESIDENCIA_OK
+rotina_animais_tests · ROTINA_ANIMAIS checks=22 falhas=0 ROTINA_ANIMAIS_OK
+rural_state_tests · MANEJO_TESTES checks=20 falhas=0 distancia=5360.25393676758 MANEJO_TESTES_OK
+sala_modular_tests · sala_modular casa_casad_modular: celulas de piso=242, comodos=2, falhas=0 sala_modular TOTAL: celulas de piso=609, falhas=0
+sala_save_tests · SALA_SAVE checks=211 falhas=0 SALA_SAVE_OK
+servico_ferramenta_tests · SERVICO_FERRAMENTA checks=43 falhas=0 SERVICO_FERRAMENTA_OK
+servicos_povoado_tests · SERVICOS_POVOADO checks=34 falhas=0 SERVICOS_POVOADO_OK
+sim_tests · SIM_TESTES_OK
+storage_tests · DESPENSA_TESTES checks=38 falhas=0 DESPENSA_TESTES_OK
+terreno_tests · TERRENO_OK
+topicos_vila_tests · TOPICOS_VILA checks=75 falhas=0 TOPICOS_VILA_OK
+ui_tests · UI_CHECKS=451 UI_TESTES_OK
