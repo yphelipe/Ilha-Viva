@@ -105,6 +105,10 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	afastar=_botao("menos","−",Vector2(388,32),Vector2(28,28),zoom.bind(0.5))
 	_botao("aqui","Eu",Vector2(388,68),Vector2(28,28),centrar)
 	_botao("texto","Aa",Vector2(388,100),Vector2(28,28),alternar_nomes)
+	if not s.pesca_liberada() and s.prog.stats.has(s.Primeiros.PISTA):
+		_botao("teo","Teo",Vector2(388,105),Vector2(28,28),func():
+			escolher(s.Primeiros.local_teo(s),"",false,"Teo","Fale com Teo")
+			menu.status.text=s.Primeiros.onde(s))
 	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
 	pistas_capitulo = Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else Origens.continuacao(s).get("alvos",[])
 	if not pistas_capitulo.is_empty():
@@ -384,7 +388,9 @@ func _atualizar() -> void:
 func guiar() -> void:
 	if caminho.is_empty():
 		return
-	if previa.destino==Guia.MARCA:
+	if previa.destino==Guia.MARCA and previa.nome_marca=="Teo":
+		s.Primeiros.guiar(s)
+	elif previa.destino==Guia.MARCA:
 		s.guia.marcar(s,alvo,previa.nome_marca,previa.ao_chegar)
 	else:
 		s.guia.definir(s,previa.destino,previa.caderno=="horta")

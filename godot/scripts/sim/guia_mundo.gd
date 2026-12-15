@@ -58,7 +58,7 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 		if not s.lay.ativo(o.id):
 			continue
 		for g in o.get("gatilhos",[]):
-			if g.tipo == "entrar_casa" or g.tipo.begins_with("sala:"):
+			if g.tipo in ["entrar_casa","galinheiro"] or g.tipo.begins_with("sala:"):
 				portas[Vector2i(o.x+g.dx,o.y+g.dy)] = true
 	var fila: Array[Vector2i] = [fim]
 	distancias[fim] = 0
@@ -75,6 +75,12 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 func indicar(s: Object, considerar_atores: bool = true) -> String:
 	if destino == "" or s.loc != "fazenda":
 		return ""
+	if caderno=="primeira_vara":
+		if s.pesca_liberada():
+			definir(s,"")
+			return ""
+		if dia!=s.day or marca!=s.Primeiros.local_teo(s):
+			s.Primeiros.guiar(s)
 	if dia != s.day:
 		if caderno=="semana":
 			preload("res://scripts/sim/roteiro_semana.gd").avancar(s)

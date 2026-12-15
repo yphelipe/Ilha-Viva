@@ -3102,6 +3102,226 @@
     40
    ],
    "exemplo": "rota · volume no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_bagre": {
+   "h": [
+    16,
+    16
+   ],
+   "w": [
+    29,
+    29
+   ],
+   "exemplo": "pesqueiro · bagre no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_batente": {
+   "h": [
+    34,
+    34
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "pesqueiro · batente no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_canico": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "pesqueiro · canico no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_capoeira": {
+   "h": [
+    75,
+    75
+   ],
+   "w": [
+    96,
+    96
+   ],
+   "exemplo": "pesqueiro · capoeira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_carpa": {
+   "h": [
+    16,
+    16
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "pesqueiro · carpa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_conves": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "pesqueiro · conves no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_cortica": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    12,
+    12
+   ],
+   "exemplo": "pesqueiro · cortica no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_graos": {
+   "h": [
+    18,
+    18
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "pesqueiro · graos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_milheto": {
+   "h": [
+    28,
+    28
+   ],
+   "w": [
+    21,
+    21
+   ],
+   "exemplo": "pesqueiro · milheto no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_nenufar": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "pesqueiro · nenufar no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_palhada": {
+   "h": [
+    29,
+    29
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "pesqueiro · palhada no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_papiro": {
+   "h": [
+    37,
+    37
+   ],
+   "w": [
+    33,
+    33
+   ],
+   "exemplo": "pesqueiro · papiro no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_parede": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "pesqueiro · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_poleiro": {
+   "h": [
+    31,
+    31
+   ],
+   "w": [
+    66,
+    66
+   ],
+   "exemplo": "pesqueiro · poleiro no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_postura": {
+   "h": [
+    12,
+    12
+   ],
+   "w": [
+    17,
+    17
+   ],
+   "exemplo": "pesqueiro · postura no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_respiro": {
+   "h": [
+    28,
+    28
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "pesqueiro · respiro no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_seixos": {
+   "h": [
+    20,
+    20
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "pesqueiro · seixos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_trapiche": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "pesqueiro · trapiche no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_truta": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    31,
+    31
+   ],
+   "exemplo": "pesqueiro · truta no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_pesqueiro_veneziana": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "pesqueiro · veneziana no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -3613,7 +3833,27 @@
   "sprites/oficio_rota_regador": "oficio_rota_regador",
   "sprites/oficio_rota_remessa": "oficio_rota_remessa",
   "sprites/oficio_rota_samambaia": "oficio_rota_samambaia",
-  "sprites/oficio_rota_volume": "oficio_rota_volume"
+  "sprites/oficio_rota_volume": "oficio_rota_volume",
+  "sprites/oficio_pesqueiro_bagre": "oficio_pesqueiro_bagre",
+  "sprites/oficio_pesqueiro_batente": "oficio_pesqueiro_batente",
+  "sprites/oficio_pesqueiro_canico": "oficio_pesqueiro_canico",
+  "sprites/oficio_pesqueiro_capoeira": "oficio_pesqueiro_capoeira",
+  "sprites/oficio_pesqueiro_carpa": "oficio_pesqueiro_carpa",
+  "sprites/oficio_pesqueiro_conves": "oficio_pesqueiro_conves",
+  "sprites/oficio_pesqueiro_cortica": "oficio_pesqueiro_cortica",
+  "sprites/oficio_pesqueiro_graos": "oficio_pesqueiro_graos",
+  "sprites/oficio_pesqueiro_milheto": "oficio_pesqueiro_milheto",
+  "sprites/oficio_pesqueiro_nenufar": "oficio_pesqueiro_nenufar",
+  "sprites/oficio_pesqueiro_palhada": "oficio_pesqueiro_palhada",
+  "sprites/oficio_pesqueiro_papiro": "oficio_pesqueiro_papiro",
+  "sprites/oficio_pesqueiro_parede": "oficio_pesqueiro_parede",
+  "sprites/oficio_pesqueiro_poleiro": "oficio_pesqueiro_poleiro",
+  "sprites/oficio_pesqueiro_postura": "oficio_pesqueiro_postura",
+  "sprites/oficio_pesqueiro_respiro": "oficio_pesqueiro_respiro",
+  "sprites/oficio_pesqueiro_seixos": "oficio_pesqueiro_seixos",
+  "sprites/oficio_pesqueiro_trapiche": "oficio_pesqueiro_trapiche",
+  "sprites/oficio_pesqueiro_truta": "oficio_pesqueiro_truta",
+  "sprites/oficio_pesqueiro_veneziana": "oficio_pesqueiro_veneziana"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -111,13 +111,13 @@ func _desenha() -> void:
 	for i in range(2):
 		var r: float = 3.0 + fmod(tt * 6.0 + i * 4.0, 8.0)
 		ctl.draw_arc(tela + Vector2(0, 2), r, 0, TAU, 20, Color(0.9, 0.97, 1.0, 0.55 * (1.0 - r / 11.0)), 1.0)
-	# boia: topo vermelho/base branca (primitivas; arte final pendente)
-	var b: Vector2 = (tela + Vector2(0, bob)).round()
-	ctl.draw_rect(Rect2(b + Vector2(-2, -3), Vector2(4, 3)), Color(0.88, 0.2, 0.16))
-	ctl.draw_rect(Rect2(b + Vector2(-2, 0), Vector2(4, 2)), Color(0.96, 0.95, 0.9))
+	# A haste afunda no pique. Manter o topo acima da linha de água.
+	var b: Vector2 = (tela + Vector2(0, bob+ (4.0 if mord else 0.0))).round()
+	var boia:=Art.tex("sprites/oficio_pesqueiro_cortica")
+	ctl.draw_texture(boia,b-Vector2(6,18))
 	if mord:
 		var l: float = clampf(1.0 - t / janela, 0.0, 1.0)
-		_texto_legivel(b + Vector2(-6,-12), "!", 12, 14, Color(1,0.9,0.3))
+		_texto_legivel(b + Vector2(-6,-34), "!", 12, 14, Color(1,0.9,0.3))
 		ctl.draw_rect(Rect2(b + Vector2(-14, 8), Vector2(28, 3)), Color(0.17, 0.10, 0.06))
 		ctl.draw_rect(Rect2(b + Vector2(-13, 9), Vector2(26.0 * l, 1)), Color(1, 0.9, 0.3))
 	var vp: Vector2 = ctl.size
@@ -151,6 +151,10 @@ func _desenha_duelo(tela: Vector2) -> void:
 	var py: float = y + altura - duelo.peixe * k
 	ctl.draw_rect(Rect2(x + 3, py - 2, 8, 4), Color(0.98, 0.62, 0.2))
 	ctl.draw_rect(Rect2(x + 10, py - 1, 2, 2), Color(0.98, 0.62, 0.2))
+	# A silhueta nada junto do marcador sem esconder a faixa de acerto.
+	var especie:=Art.tex("sprites/oficio_pesqueiro_"+duelo.especie)
+	var margem:float=x+29 if x+30+especie.get_width()<vp.x else x-5-especie.get_width()
+	ctl.draw_texture(especie,Vector2(margem,py-especie.get_height()/2).round())
 	var bx: float = x + 17.0
 	ctl.draw_rect(Rect2(bx, y, 6, altura), Color(0.1, 0.06, 0.04))
 	var h: float = altura * clampf(duelo.progresso, 0.0, 1.0)

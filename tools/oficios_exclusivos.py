@@ -86,7 +86,8 @@ def main():
                       and e.get("job_id")==e["id"]+":http502"
                       and e.get("request_sha256")==falhas_sem_imagem[e["id"]]
                       and "You were not charged." in e.get("error",""))
-        return ((e.get("job_id")=="H3_oficio_remendos_piso:http500" or sem_imagem)
+        piso = (e.get("job_id")=="H3_oficio_pesqueiro_piso:http500" and e.get("request_sha256")=="fbfd02d43338acc4d38dc0829e3da5a40caed324aa83f96ff3d4a3f19aca470e" and e.get("error")=='{"raw": "Internal Server Error"}')
+        return ((e.get("job_id")=="H3_oficio_remendos_piso:http500" or sem_imagem or piso)
                 and e["status"]=="failed" and e.get("actual")==0
                 and e["balance_before"]==e["balance_after"])
     if not all(conciliada(e) for e in entradas):

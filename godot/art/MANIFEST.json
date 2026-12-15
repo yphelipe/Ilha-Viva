@@ -28518,6 +28518,438 @@
    "status": "rejeitado",
    "note": "A small low ragged grassy fringe of five uneven moss tufts, three dark grass blades left. Thin arc along bottom of a pat",
    "selecao_oficios": "Floreira diagonal sem encaixe na bancada."
+  },
+  "sprites/oficio_pesqueiro_bagre": {
+   "file": "godot/art/sprites/oficio_pesqueiro_bagre.png",
+   "w": 29,
+   "h": 16,
+   "sha256": "7e6ffa626b60e657dcee4368b2622a49e76b9a07b925d6466f857643bbe3b7c9",
+   "pixellab_job": "H3_oficio_pesqueiro_bagre:sync",
+   "ledger_id": "H3_oficio_pesqueiro_bagre",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One little river catfish in profile facing right. Wide flat head with a pair of long pale whiskers, rounded blue-black b",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_batente": {
+   "file": "godot/art/sprites/oficio_pesqueiro_batente.png",
+   "w": 22,
+   "h": 34,
+   "sha256": "a6cbef46aa6f0eeac9ef70ba7ab0b318d684eff6c49cea324202fa2521040131",
+   "pixellab_job": "H3_oficio_pesqueiro_batente:sync",
+   "ledger_id": "H3_oficio_pesqueiro_batente",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "An isolated wooden chicken house door. Narrow upright barn door with three vertical chestnut planks, ochre diagonal cros",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_canico": {
+   "file": "godot/art/sprites/oficio_pesqueiro_canico.png",
+   "w": 34,
+   "h": 38,
+   "sha256": "8c2c1162b97fed9f53bc4e842916dcecf133972c887fcd65cda2c42e27f4f4ec",
+   "pixellab_job": "H3_oficio_pesqueiro_canico:sync",
+   "ledger_id": "H3_oficio_pesqueiro_canico",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A short roll of fishing line with three long slender bamboo fishing rods leaning out of a squat woven dark willow fishin",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_capoeira": {
+   "file": "godot/art/sprites/oficio_pesqueiro_capoeira.png",
+   "w": 96,
+   "h": 75,
+   "sha256": "c499b496654a097c28c7889057746d06a011cd81e8f8b32fe12910b20d326482",
+   "pixellab_job": "H3_oficio_pesqueiro_capoeira:sync",
+   "ledger_id": "H3_oficio_pesqueiro_capoeira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single wide chicken coop with TWO separate entrances. Front view from slightly above. Reddish tiled broad pitched roof",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_carpa": {
+   "file": "godot/art/sprites/oficio_pesqueiro_carpa.png",
+   "w": 28,
+   "h": 16,
+   "sha256": "e93215e243c3ecb370c4a21521a7ec8464dae67739672f6eeecf3c19ea5b75e4",
+   "pixellab_job": "H3_oficio_pesqueiro_carpa:sync",
+   "ledger_id": "H3_oficio_pesqueiro_carpa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One common carp in profile swimming right. A plump rounded golden belly, bronze overlapping scales and small flame red f",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_conves": {
+   "file": "godot/art/sprites/oficio_pesqueiro_conves.png",
+   "w": 48,
+   "h": 48,
+   "sha256": "403673390b9f8fa53266152b50a5a2bb42e026a818da101d5ae56231ea303be5",
+   "pixellab_job": "H3_oficio_pesqueiro_conves:sync",
+   "ledger_id": "H3_oficio_pesqueiro_conves",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Top down low contrast even oak flooring, narrow matte golden brown horizontal boards with tiny nail heads, softly worn. ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_cortica": {
+   "file": "godot/art/sprites/oficio_pesqueiro_cortica.png",
+   "w": 12,
+   "h": 22,
+   "sha256": "89eae2607a0874602bc8e4400b19fd5702dcba3a1e83c96b89e2b818b45e1a7e",
+   "pixellab_job": "H3_oficio_pesqueiro_cortica:sync",
+   "ledger_id": "H3_oficio_pesqueiro_cortica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A tiny fishing bobber. Slim upright scarlet pin above a small spherical cork float, red upper half and ivory lower half.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_graos": {
+   "file": "godot/art/sprites/oficio_pesqueiro_graos.png",
+   "w": 42,
+   "h": 18,
+   "sha256": "d539df4bdb7ec30a8f41e68b9927da9e81c8d6821b1c37327a14fd3d4ab00656",
+   "pixellab_job": "H3_oficio_pesqueiro_graos:sync",
+   "ledger_id": "H3_oficio_pesqueiro_graos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One straight low poultry feed trough, long level ochre front plank, two vertical end blocks, narrow strip of grain acros",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_milheto": {
+   "file": "godot/art/sprites/oficio_pesqueiro_milheto.png",
+   "w": 21,
+   "h": 28,
+   "sha256": "eabea2b156cd5fddad62212300e1785d7ab453e6befaaf90151b5fd6c51b4543",
+   "pixellab_job": "H3_oficio_pesqueiro_milheto:sync",
+   "ledger_id": "H3_oficio_pesqueiro_milheto",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single small standing open green linen grain sack full of gold millet seeds visible over rolled rim, little knotted co",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_nenufar": {
+   "file": "godot/art/sprites/oficio_pesqueiro_nenufar.png",
+   "w": 32,
+   "h": 26,
+   "sha256": "5171efcc8ef04f2b8ee84dae0b27c90e89376104064d658e3d5fd5f4071c986b",
+   "pixellab_job": "H3_oficio_pesqueiro_nenufar:sync",
+   "ledger_id": "H3_oficio_pesqueiro_nenufar",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small cluster of two emerald lotus pads and one pale pink water lily tucked in the gap. Seen from high above. No stems, ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_palhada": {
+   "file": "godot/art/sprites/oficio_pesqueiro_palhada.png",
+   "w": 46,
+   "h": 29,
+   "sha256": "ff4c76b06060eeb74356e6987debe4351e363e55aa9ff6868e01e8f087b1cecf",
+   "pixellab_job": "H3_oficio_pesqueiro_palhada:sync",
+   "ledger_id": "H3_oficio_pesqueiro_palhada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Two deep hollow compartments of a wooden nesting box. Empty dark openings over deep russet straw, warm pale yellow straw",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_papiro": {
+   "file": "godot/art/sprites/oficio_pesqueiro_papiro.png",
+   "w": 33,
+   "h": 37,
+   "sha256": "0e9268df5e198bbf12d231893bbc62c107ae47203cb0829080eaf7415d33a4c0",
+   "pixellab_job": "H3_oficio_pesqueiro_papiro:sync",
+   "ledger_id": "H3_oficio_pesqueiro_papiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Graceful clump of Malagasy small papyrus sedge, thin curved green stems ending in feathery umbrella fans of different he",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_parede": {
+   "file": "godot/art/sprites/oficio_pesqueiro_parede.png",
+   "w": 64,
+   "h": 48,
+   "sha256": "0f26895f4a0cd2998b69db027859ec478b6ca46fba46c2348e65077caae84ef9",
+   "pixellab_job": "H3_oficio_pesqueiro_parede:sync",
+   "ledger_id": "H3_oficio_pesqueiro_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless farmhouse interior wall elevation. Pale butter cream plaster, rich dark teal painted lower timber wainscot, dar",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_poleiro": {
+   "file": "godot/art/sprites/oficio_pesqueiro_poleiro.png",
+   "w": 66,
+   "h": 31,
+   "sha256": "860416e4f0c6c112ad88c280536c0afb5ffb0f31b8a76e8fecd296d90cfb8ae1",
+   "pixellab_job": "H3_oficio_pesqueiro_poleiro:sync",
+   "ledger_id": "H3_oficio_pesqueiro_poleiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Freestanding chicken roost. Straight wide rounded horizontal golden wood resting rail carried by two vertical notched sq",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_postura": {
+   "file": "godot/art/sprites/oficio_pesqueiro_postura.png",
+   "w": 17,
+   "h": 12,
+   "sha256": "f68aa235fee480fa33a21587f7d2e7e51525c79996fc77e278ab1cad1b84e55b",
+   "pixellab_job": "H3_oficio_pesqueiro_postura:sync",
+   "ledger_id": "H3_oficio_pesqueiro_postura",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Tiny clutch of two small cream chicken eggs side by side in perspective resting on the ground. One pale ivory and one oc",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_respiro": {
+   "file": "godot/art/sprites/oficio_pesqueiro_respiro.png",
+   "w": 22,
+   "h": 28,
+   "sha256": "10a17c63e737cae1c24742c4dd45c24d7c79f8bc8115c41c7103269b43d451f4",
+   "pixellab_job": "H3_oficio_pesqueiro_respiro:sync",
+   "ledger_id": "H3_oficio_pesqueiro_respiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small wooden roof dormer with a pitched terracotta tile gable and deep dark brown timber framed air vent with four horiz",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_seixos": {
+   "file": "godot/art/sprites/oficio_pesqueiro_seixos.png",
+   "w": 28,
+   "h": 20,
+   "sha256": "6007191bd1991506355ced1981d316ee2ed2825ced922f2d4f3306746d2a9b09",
+   "pixellab_job": "H3_oficio_pesqueiro_seixos:sync",
+   "ledger_id": "H3_oficio_pesqueiro_seixos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low wet shoreline pebbles in a broken asymmetric line seen from above. Two flat dark slate rocks, one tiny ochre pebble,",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_trapiche": {
+   "file": "godot/art/sprites/oficio_pesqueiro_trapiche.png",
+   "w": 48,
+   "h": 23,
+   "sha256": "8e45fcee424c70b4c0db3cee21714f39fd53c95b3e13be24ca004e0123c900cc",
+   "pixellab_job": "H3_oficio_pesqueiro_trapiche:sync",
+   "ledger_id": "H3_oficio_pesqueiro_trapiche",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single very low, wide flat fishing jetty deck seen from high above. Horizontal rectangular slab of six weathered honey",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_truta": {
+   "file": "godot/art/sprites/oficio_pesqueiro_truta.png",
+   "w": 31,
+   "h": 14,
+   "sha256": "54140e1415c2444046c5de3e52cba0a1e9ff304af198b51ae384a565e1abb6a1",
+   "pixellab_job": "H3_oficio_pesqueiro_truta:sync",
+   "ledger_id": "H3_oficio_pesqueiro_truta",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single little rainbow trout fish swimming right in side profile. Spotted silver blue back with coral pink stripe, whit",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_pesqueiro_veneziana": {
+   "file": "godot/art/sprites/oficio_pesqueiro_veneziana.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "5f64b6e2a5a1674463e3958ab78bcd0abe09f38d0f14d534a456b9375f6711fe",
+   "pixellab_job": "H3_oficio_pesqueiro_veneziana:sync",
+   "ledger_id": "H3_oficio_pesqueiro_veneziana",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Farmhouse small square open window with teal louvered shutters at the sides. Warm bright light through golden checked pa",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03,52,67 terreiro e 10,62,70 lagoa. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/PESCA_E_POLEIRO.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a pesqueiro"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "rejeitados/oficios_exclusivos/oficio_pesqueiro_poedeira": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_pesqueiro_poedeira.png",
+   "w": 90,
+   "h": 69,
+   "sha256": "8a85bbb954248be21a93ab7620538b91f710e8e6428704b7832f39fc059b3069",
+   "pixellab_job": "H3_oficio_pesqueiro_poedeira:sync",
+   "ledger_id": "H3_oficio_pesqueiro_poedeira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Distinctive cozy Malagasy chicken coop with a warm red tiled roof, offset short vent dormer, stout teal shutters and och",
+   "selecao_oficios": "Sem portinhola independente."
+  },
+  "rejeitados/oficios_exclusivos/oficio_pesqueiro_ninhada": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_pesqueiro_ninhada.png",
+   "w": 48,
+   "h": 30,
+   "sha256": "c2decdec696122adbb90ddaca34b747bac017e9868fc56aea79444d65345a293",
+   "pixellab_job": "H3_oficio_pesqueiro_ninhada:sync",
+   "ledger_id": "H3_oficio_pesqueiro_ninhada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Three open dark wood nest boxes in one horizontal row, short flat roof of teal painted planks, thick vertical partitions",
+   "selecao_oficios": "Aves permanentes nos ninhos vazios."
+  },
+  "rejeitados/oficios_exclusivos/oficio_pesqueiro_feno": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_pesqueiro_feno.png",
+   "w": 39,
+   "h": 34,
+   "sha256": "810590498a4fdf34f5ce6d57f39fd99110d75cbbfadbf5ba7ef6c5d73ae3c23b",
+   "pixellab_job": "H3_oficio_pesqueiro_feno:sync",
+   "ledger_id": "H3_oficio_pesqueiro_feno",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Small tightly bound block of dry golden hay tied twice with rough dark twine, a few bent straw ends. Horizontal cuboid s",
+   "selecao_oficios": "Caixa diagonal."
+  },
+  "rejeitados/oficios_exclusivos/oficio_pesqueiro_cama": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_pesqueiro_cama.png",
+   "w": 24,
+   "h": 15,
+   "sha256": "98c570b9f35f18a82d5c1f25357f171459efab83b8c4b70964188339e988ea82",
+   "pixellab_job": "H3_oficio_pesqueiro_cama:sync",
+   "ledger_id": "H3_oficio_pesqueiro_cama",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A low flat scatter of loose straw, isolated thin horizontal bent stalks of straw on a coop floor. Several pale golden st",
+   "selecao_oficios": "Silhueta de uma casinha."
   }
  },
  "verificacao_mm27": {

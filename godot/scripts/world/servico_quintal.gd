@@ -213,23 +213,7 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var tabuas := Art.tex("sprites/interior_celeiro_f1")
 	var frente := _grupo(mundo,Vector2(272,128))
 	fixas.append(frente)
-	# A própria telha do G8 recebe luz no plano superior. Sem mudar
-	# o tamanho, a janela ou a área de circulação. Cumeeira com veneziana.
-	_parte(frente,g,Rect2i(5,8,79,22),Vector2(5,-61)).self_modulate = Color(1.54,1.40,1.26)
-	_parte(frente,g,Rect2i(5,30,79,2),Vector2(5,-39)).self_modulate = Color(1.22,1.11,1.03)
-	_parte(frente,g,Rect2i(6,38,78,2),Vector2(6,-37)).self_modulate = Color(0.89,0.81,0.70)
-	# Respiro com moldura de madeira, ripas e pingadeira em tamanho nativo.
-	_parte(frente,g,Rect2i(36,41,18,17),Vector2(36,-74))
-	_parte(frente,g,Rect2i(16,46,12,11),Vector2(39,-71)).self_modulate = Color(0.47,0.42,0.44)
-	for y in [-70,-67,-64]:
-		_parte(frente,g,Rect2i(14,38,10,2),Vector2(40,y)).self_modulate = Color(0.85,0.75,0.62)
-	_parte(frente,g,Rect2i(0,0,12,5),Vector2(33,-77))
-	_parte(frente,g,Rect2i(78,0,12,5),Vector2(45,-77))
-	# Sombra de beiral e travessa de madeira sobre a abertura baixa.
-	_parte(frente,g,Rect2i(7,38,76,4),Vector2(7,-31)).self_modulate = Color(0.59,0.54,0.53)
-	_parte(frente,g,Rect2i(12,36,21,8),Vector2(57,-25))
-	_parte(frente,g,Rect2i(12,36,21,4),Vector2(57,-17))
-	_parte(frente,g,Rect2i(36,29,21,4),Vector2(57,-16))
+	# A cobertura e a janela são as do original. Só a folha baixa se move.
 	abertura = _parte(frente,g,Rect2i(61,56,13,12),Vector2(61,-12))
 	abertura.self_modulate = Color(0.24,0.22,0.28)
 	_parte(frente,tabuas,Rect2i(81,120,20,6),Vector2(14,0))
