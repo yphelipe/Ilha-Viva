@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 455.5999999999999,
- "balance_verified_at": "2026-12-15T12:44:11.279821+00:00",
+ "balance_verified": 446.5999999999999,
+ "balance_verified_at": "2026-12-15T19:43:27.103744+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -13829,6 +13829,20 @@
    "job_id": "H3_oficio_pesqueiro_seixos:sync",
    "actual": 1.0,
    "balance_after": 455.5999999999999
+  },
+  {
+   "id": "CONC_001",
+   "lot": "CONC",
+   "category": "conciliacao",
+   "estimate": 0,
+   "status": "settled",
+   "endpoint": "conciliacao_externa",
+   "note": "15/12/2026: o saldo real da API era 446,6 e o ledger (HEAD 1e88eb3f, ultimo job H3_oficio_pesqueiro_seixos 12:43) indicava 455,6. Nenhuma entrada pendente e nenhuma branch remota com entrada posterior; os 9,0 creditos foram debitados fora de qualquer ledger publicado (provavel execucao local do Codex nao publicada). Sem job identificavel; registrado como debito externo para fechar a conciliacao. Pendencia: Yan/Codex confirmarem a origem.",
+   "balance_before": 455.5999999999999,
+   "balance_after": 446.5999999999999,
+   "actual": 9.0,
+   "created": "2026-12-15T19:43:27.103727+00:00",
+   "job_id": "CONC_001:api_balance"
   }
  ],
  "verificacao_mm27": {
