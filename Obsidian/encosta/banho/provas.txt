@@ -1,0 +1,126 @@
+antes_feminino
+COSTA_SONO feminino dia=2
+LUZ antes_banho feminino 2 586.25 chuva (104.0, 101.0)
+LUZ banho feminino 2 600.25 chuva (104.0, 101.0)
+LUZ na_arca feminino 2 619.75 chuva (216.0, 101.0)
+LUZ abafada feminino 2 633.75 chuva (216.0, 101.0)
+COSTA_SONO feminino dia=3
+CARGA feminino secando sobrepostos=0 de 433
+COSTA_SONO feminino dia=4
+CARGA feminino curada sobrepostos=0 de 248
+LUZ_OK feminino
+
+depois_feminino
+COSTA_SONO feminino dia=2
+LUZ antes_banho feminino 2 586.25 chuva (104.0, 101.0)
+LUZ banho feminino 2 600.25 chuva (104.0, 101.0)
+LUZ na_arca feminino 2 619.75 chuva (216.0, 101.0)
+LUZ abafada feminino 2 633.75 chuva (216.0, 101.0)
+COSTA_SONO feminino dia=3
+CARGA feminino secando sobrepostos=0 de 433
+COSTA_SONO feminino dia=4
+CARGA feminino curada sobrepostos=0 de 248
+LUZ_OK feminino
+
+toque2f
+CHEGADA (216.0, 110.0) dir
+TOQUE_CURA_OK feminino
+
+dia4f
+COSTA_SONO feminino dia=3
+NOITE_CURA_OK 3 estender 739
+CONTINUIDADE_OK estender feminino 3 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "semente_milho": 2, "vagem_verde": 0 } (1816.0, 302.0)
+COSTA_SONO feminino dia=4
+NOITE_CURA_OK 4 recolher 754
+CONTINUIDADE_OK recolher feminino 4 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "semente_milho": 2, "vagem_verde": 0, "baunilha": 1 } (1816.0, 302.0)
+CONTINUIDADE_OK repetir feminino 4 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "baunilha": 1, "semente_milho": 2, "vagem_verde": 0 } (1816.0, 302.0)
+
+filmef
+FILME_OK feminino 267
+
+rota_feminino
+COSTA_SONO feminino dia=2
+COSTA_SONO feminino dia=3
+CARGA feminino secando sobrepostos=0 de 433
+COSTA_SONO feminino dia=4
+CARGA feminino curada sobrepostos=0 de 248
+COSTA_SONO feminino dia=5
+COSTA_SONO feminino dia=6
+COSTA_SONO feminino dia=7
+MEL_VENDIDO feminino valor=720
+BAUNILHA_OK feminino vida_livre passos=5512 dia=7 ouro=1130
+
+antes_masculino
+COSTA_SONO masculino dia=2
+LUZ antes_banho masculino 2 586.25 chuva (104.0, 101.0)
+LUZ banho masculino 2 600.25 chuva (104.0, 101.0)
+LUZ na_arca masculino 2 619.75 chuva (216.0, 101.0)
+LUZ abafada masculino 2 633.75 chuva (216.0, 101.0)
+COSTA_SONO masculino dia=3
+CARGA masculino secando sobrepostos=0 de 433
+COSTA_SONO masculino dia=4
+CARGA masculino curada sobrepostos=0 de 248
+LUZ_OK masculino
+
+depois_masculino
+COSTA_SONO masculino dia=2
+LUZ antes_banho masculino 2 586.25 chuva (104.0, 101.0)
+LUZ banho masculino 2 600.25 chuva (104.0, 101.0)
+LUZ na_arca masculino 2 619.75 chuva (216.0, 101.0)
+LUZ abafada masculino 2 633.75 chuva (216.0, 101.0)
+COSTA_SONO masculino dia=3
+CARGA masculino secando sobrepostos=0 de 433
+COSTA_SONO masculino dia=4
+CARGA masculino curada sobrepostos=0 de 248
+LUZ_OK masculino
+
+toque2m
+CHEGADA (216.0, 110.0) dir
+TOQUE_CURA_OK masculino
+
+dia4m
+COSTA_SONO masculino dia=3
+NOITE_CURA_OK 3 estender 739
+CONTINUIDADE_OK estender masculino 3 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "semente_milho": 2, "vagem_verde": 0 } (1816.0, 302.0)
+COSTA_SONO masculino dia=4
+NOITE_CURA_OK 4 recolher 754
+CONTINUIDADE_OK recolher masculino 4 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "semente_milho": 2, "vagem_verde": 0, "baunilha": 1 } (1816.0, 302.0)
+CONTINUIDADE_OK repetir masculino 4 { "semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 0, "baunilha": 1, "semente_milho": 2, "vagem_verde": 0 } (1816.0, 302.0)
+
+filmem
+FILME_OK masculino 267
+
+rota_masculino
+COSTA_SONO masculino dia=2
+COSTA_SONO masculino dia=3
+CARGA masculino secando sobrepostos=0 de 433
+COSTA_SONO masculino dia=4
+CARGA masculino curada sobrepostos=0 de 248
+COSTA_SONO masculino dia=5
+COSTA_SONO masculino dia=6
+COSTA_SONO masculino dia=7
+MEL_VENDIDO masculino valor=720
+BAUNILHA_OK masculino historia passos=5512 dia=7 ouro=1130
+
+legado e auditorias
+LEGADO_BAUNILHA_OK historia migrados=24 dia=113
+LEGADO_BAUNILHA_OK vida_livre migrados=24 dia=113
+PENDENCIA_VISUAL: icone SVG legado, substituir por PixelLab aprovado
+MANIFESTO 2205 ativos, 1293 png, ledger 796 entradas, saldo 505.5999999999999
+DIRETRIZ_STARDEW pendentes: eliminatorios=0 inferiores=4 nao_verificados=1
+ARTE_PROCEDENCIA_OK
+ESCALA_OK
+PERSONAGENS_ESCALA_OK
+IMPLANTACAO_OK: 1038 objetos, rede ativa/inativa, 3 mutacoes detectadas
+MUNDO_MM24_OK 444 estados 48 destinos 4 corpos
+OFICIOS_OK 215 PNGs {'padaria': 25, 'moinho': 17, 'mercearia': 20, 'remendos': 8, 'teo': 16, 'oficina': 20, 'trancado': 9, 'secagem': 9, 'rua': 29, 'mangue': 10, 'serra': 18, 'encosta': 34} {'H2': 88.0, 'H3': 70.0, 'H4': 50.0, 'H1': 7.0} saldo após lote 505.6
+
+1x, area alterada (fim exclusivo), antes e depois (delta Y vizinhos, desvio de Y)
+feminino antes_banho (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+feminino banho (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+feminino na_arca (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+feminino abafada (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+masculino antes_banho (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+masculino banho (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+masculino na_arca (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)
+masculino abafada (576, 270) (224, 111, 330, 159) (29.77, 42.32) (11.59, 16.82)

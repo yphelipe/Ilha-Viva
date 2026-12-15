@@ -180,3 +180,43 @@ Da base acf02925 à revisão houve +68.439 bytes físicos (+0,068439 MB). Nas en
 Meta parcial. Sobre a MM48 de 40.660.407 bytes, +0,781046 MB físicos. Faltam 19.218.954 bytes físicos para 60.660.407 e 358.558.547 para 400.000.000. A auditoria de conteúdo útil estima +443.042 bytes sobre a MM48 e pelo menos 19.556.958 ainda faltantes no primeiro marco.
 
 A [CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755096) de 9fe7f774 passou nas rotas, testes gerais e exportação ARM64. A exportação da CI é separada do artefato instalado pelo fluxo de boot. Os commits 189ddffc e 9a03b795 registram as comparações e o vídeo. A inspeção técnica e visual do Codex não atribui à direção o aceite da revisão. A [PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) segue sem merge.
+
+## Pedra e fogo na Casa de Cura
+
+[PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) · [código 1081a760](https://github.com/yphelipe/Ilha-Viva/commit/1081a760) · [vídeo dos dois protagonistas](encosta/banho/toque.mp4) · [resultados no Godot](encosta/banho/provas.txt)
+
+A vagem acende a tina quando o jogador a escalda. Ao passar o lote à arca, o carvão perde a luz. Em 9fe7f774 a chama permanecia acesa até com a tina vazia. Mantivemos a silhueta do cobre e a sombra de contato desenhada em camada separada. A junta escura do arenito e os reflexos claros agora se aproximam do tom do barro. Duas fiadas com comprimentos diferentes atravessam o vão da ala seca, sem a faixa retangular sobre a soleira. A mudança preserva a planta, os colisores, as vagens, o suporte de secagem e a trilha.
+
+**Referências e custo.** No ZIP das 17h12, usei a cozinha 26 para comparar o contraste entre pés, fogo e chão, o estoque 29 para a separação de materiais e o corredor 33 para a leitura das passagens. Numeração do [catálogo MM40B](MM40B_83_REFERENCIAS.md). A composição em cache usa os próprios originais PixelLab de [arenito](../ledger/oficios_exclusivos/H3_oficio_encosta_arenito.json) e [tina](../ledger/oficios_exclusivos/H3_oficio_encosta_escalda.json). Nenhuma alteração dos PNGs, transferência de referências ou geração. Saldo consultado de 505,6 créditos, custo adicional zero.
+
+### Mesma câmera e HUD
+
+Godot 4.6.3, segundo dia, chuva. [Roteiro de captura](../tools/luz_cura.gd) executado no jogo de 9fe7f774 e na revisão. Ambos os lados foram capturados no mesmo instante simulado, inclusive o HUD. 1× em 576 × 270 e 2× em 1152 × 540, diretamente do viewport. O vídeo é do desktop em 1170 × 540, com toques simulados no mesmo ponto que o roteiro do emulador.
+
+#### Fazendeira
+
+|9fe7f774 · 1×|1081a760 · 1×|
+|---|---|
+|09h40 · tina vazia · [2×](encosta/banho/antes_feminino_antes_banho_2x.png)<br>![09h40 · tina vazia antes](encosta/banho/antes_feminino_antes_banho_1x.png)|09h40 · tina vazia · [2×](encosta/banho/depois_feminino_antes_banho_2x.png)<br>![09h40 · tina vazia depois](encosta/banho/depois_feminino_antes_banho_1x.png)|
+|10h00 · banho · [2×](encosta/banho/antes_feminino_banho_2x.png)<br>![10h00 · banho antes](encosta/banho/antes_feminino_banho_1x.png)|10h00 · banho · [2×](encosta/banho/depois_feminino_banho_2x.png)<br>![10h00 · banho depois](encosta/banho/depois_feminino_banho_1x.png)|
+|10h20 · antes de abafar · [2×](encosta/banho/antes_feminino_na_arca_2x.png)<br>![10h20 · antes de abafar antes](encosta/banho/antes_feminino_na_arca_1x.png)|10h20 · antes de abafar · [2×](encosta/banho/depois_feminino_na_arca_2x.png)<br>![10h20 · antes de abafar depois](encosta/banho/depois_feminino_na_arca_1x.png)|
+|10h30 · lote na arca · [2×](encosta/banho/antes_feminino_abafada_2x.png)<br>![10h30 · lote na arca antes](encosta/banho/antes_feminino_abafada_1x.png)|10h30 · lote na arca · [2×](encosta/banho/depois_feminino_abafada_2x.png)<br>![10h30 · lote na arca depois](encosta/banho/depois_feminino_abafada_1x.png)|
+
+#### Fazendeiro
+
+|9fe7f774 · 1×|1081a760 · 1×|
+|---|---|
+|09h40 · tina vazia · [2×](encosta/banho/antes_masculino_antes_banho_2x.png)<br>![09h40 · tina vazia antes](encosta/banho/antes_masculino_antes_banho_1x.png)|09h40 · tina vazia · [2×](encosta/banho/depois_masculino_antes_banho_2x.png)<br>![09h40 · tina vazia depois](encosta/banho/depois_masculino_antes_banho_1x.png)|
+|10h00 · banho · [2×](encosta/banho/antes_masculino_banho_2x.png)<br>![10h00 · banho antes](encosta/banho/antes_masculino_banho_1x.png)|10h00 · banho · [2×](encosta/banho/depois_masculino_banho_2x.png)<br>![10h00 · banho depois](encosta/banho/depois_masculino_banho_1x.png)|
+|10h20 · antes de abafar · [2×](encosta/banho/antes_masculino_na_arca_2x.png)<br>![10h20 · antes de abafar antes](encosta/banho/antes_masculino_na_arca_1x.png)|10h20 · antes de abafar · [2×](encosta/banho/depois_masculino_na_arca_2x.png)<br>![10h20 · antes de abafar depois](encosta/banho/depois_masculino_na_arca_1x.png)|
+|10h30 · lote na arca · [2×](encosta/banho/antes_masculino_abafada_2x.png)<br>![10h30 · lote na arca antes](encosta/banho/antes_masculino_abafada_1x.png)|10h30 · lote na arca · [2×](encosta/banho/depois_masculino_abafada_2x.png)<br>![10h30 · lote na arca depois](encosta/banho/depois_masculino_abafada_1x.png)|
+
+**Medição.** Nas oito comparações 1×, só mudaram pixels dentro de x=224…329, y=111…158. Para isolar o chão dos personagens, amostrei as duas faixas laterais de arenito em x=228…236 e 275…283, y=114…149. A diferença absoluta média de luminância entre cada pixel e seus vizinhos da direita e de baixo caiu de 29,77 para 11,59 em 255. A medição confirma a mudança local. A leitura visual continua sujeita à revisão da direção.
+
+### Da tina à arca por toque
+
+Com a mão selecionada, tocar a arca de longe aproxima o jogador sem consumir o lote. Um novo toque na arca ou A de frente confirma. O trajeto usa os mesmos pés e colisores do analógico. A parede e a saída não são atalhos. O jogador também pode tocar o piso ou interromper a caminhada pelo analógico.
+
+* [Prova de toque](../tools/toque_cura.gd) nos dois avatares. O alvo da arca em 1170 × 540 fica em (745, 254). O pé chegou à célula (13, 6), com a vagem ainda na tina. A prova conferiu o pé livre durante a caminhada, o segundo toque, a recarga, a volta pelo piso e a parede bloqueada.
+* O mesmo lote no desktop chegou ao terreiro no terceiro dia, foi estendido e recolhido no quarto. Após pausar, reabrir e repetir o toque, a mochila e o contador de beneficiamento continuaram em uma unidade. O teste de migração cobriu 24 posições em cada carreira e a virada para o dia 113.
+* Na rota completa, cada protagonista chegou ao dia 7 com 1.130 moedas após a encomenda. Permanecem as duas receitas. O chapéu não encobre os 433 pixels de fibra exposta na secagem nem os 248 da retirada. O mapa conserva 48 destinos e 50 alvos de guia.

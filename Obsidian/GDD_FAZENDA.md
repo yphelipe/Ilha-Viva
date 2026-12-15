@@ -935,3 +935,9 @@ Em saves de acf02925, a clareira ganha 24 bases sólidas e uma porta. A posiçã
 ### Leitura da Encosta em 1× · revisão da PR #35
 
 O jogador identifica flor aberta, formação do fruto e colheita pelo contorno. A flor dupla fecha em um ovário curto. Três vagens compridas sinalizam a hora de colher mesmo na chuva. No terreiro, o travessão vazio recebe vagens em leque e o lote curado aparece atado. O chapéu deixa os dois sinais visíveis. As duas áreas da Casa de Cura distinguem o banho da etapa seca pelo piso e pelos utensílios. Na trilha, as entradas de capim são só de chão. Os espaços de toque, as receitas e a persistência permanecem os mesmos. [Pares na mesma câmera e recibos](ENCOSTA_BAUNILHA.md#revisão-da-encosta).
+
+### Casa de Cura · passagem por toque
+
+Um lote acompanha o jogador por três dias. Escaldar a vagem acende as brasas da tina. Abafar apaga a brasa e desloca a vagem para a arca. No dia seguinte, estenda o lote no terreiro. Na manhã posterior recolha uma baunilha. A simulação é a única fonte dos estados visuais, inclusive ao carregar a partida.
+
+Com a mão livre, toque o piso ou uma estação distante para se aproximar. Na frente da estação, toque novamente para trabalhar. O analógico interrompe a aproximação. A parede, a saída e as máquinas não podem ser atravessadas pelo caminho automático. O arenito com juntas suaves preserva o contraste do fogo e dos pés, e a paginação da ala da arca continua em duas fiadas pelo vão. [Comparações com os dois avatares](ENCOSTA_BAUNILHA.md#pedra-e-fogo-na-casa-de-cura).
