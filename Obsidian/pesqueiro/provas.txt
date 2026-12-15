@@ -117,3 +117,15 @@ MARGEM_MM45_OK 1
 MARGEM_MM45_OK 2
 MARGEM_MM45_OK 0
 LAGOA_MM45_OK
+ROTA36_OK vida_livre feminino 435 passos=2283
+MARES_PESCA_OK bagre enseada
+PESCA_MM45_OK feminino peixe=truta agua=16 quadro=871
+COSTA_MM45_OK feminino semente_nabo toques=4
+ROTA36_OK historia masculino 435 passos=2283
+MARES_PESCA_OK bagre enseada
+PESCA_MM45_OK masculino peixe=truta agua=16 quadro=871
+COSTA_MM45_OK masculino adubo toques=4
+CANCOES_MM46 checks=1312 falhas=0
+["PSS em KiB","623313"]
+["Trapiche e ninho","OFICIOS_PESQUEIRO 20 texturas 8816 bytes ZIP"]
+["APK atual","bytes=41554095 faltam=358445905 destinos=50 guia=52 pedidos=49 tecnicas=30 cancoes46=6 faltam40=0 internet=False sha256=b860e1b01f9d3902ab120928d20f36a7bc7d3e01aa642c17c34038f6218d8e6c arte=696679 audio=10285193 dados=62790 scripts=1174907 arte_sha=3280e9bb1a6784255bd92f52a2695d6ca14799f4ff1b2e181ea3c82c41e1950d audio_sha=62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe"]

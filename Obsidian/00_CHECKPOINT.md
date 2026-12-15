@@ -1,7 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 ## 15/12 · Primeira pescaria e vida no galinheiro · [PR #38](https://github.com/yphelipe/Ilha-Viva/pull/38)
 
-Branch `novo-rpg/primeira-pescaria-galinheiro` derivada de 0d03af1b. Sem merge. Primeiro checkpoint bbe32353. Revisão de jogo 12f540ec. [Placas comparativas, percursos, vídeo e comprovantes](PESCA_E_POLEIRO.md). Godot 4.6.3 confirmou 50 destinos, rota da Lúcia e as duas carreiras com pesca e aves juntas ou independentes. PixelLab de 479,6 para 455,6, com 20 PNGs integrados e quatro descartes. A confirmação Android e a CI são registradas separadamente.
+Branch `novo-rpg/primeira-pescaria-galinheiro` derivada de 0d03af1b. Sem merge. Primeiro checkpoint bbe32353. Revisão de jogo 12f540ec. [Placas comparativas, percursos, vídeo e comprovantes](PESCA_E_POLEIRO.md). Godot 4.6.3 confirmou 50 destinos, rota da Lúcia e as duas carreiras com pesca e aves juntas ou independentes. PixelLab de 479,6 para 455,6, com 20 PNGs integrados e quatro descartes. [CI fdfbb8d5](https://github.com/yphelipe/Ilha-Viva/actions/runs/49547815794) e [Android 12f540ec](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078) aprovados na mesma árvore de jogo. [APK de teste ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078/artifacts/16885423573) de 41.504.009 → 41.554.095 bytes, +0,050086 MB (+0,1207%). Emulador API 35 offline. Parecer de direção e aparelho físico pendentes.
 
 ## 15/12 · Rota das Mudas · #36 e PR #37
 

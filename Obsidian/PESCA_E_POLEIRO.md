@@ -81,3 +81,26 @@ godot --headless --path godot -s "$PWD/tools/limites_pesqueiro.gd"
 ~~~
 
 O ensaio MM45 esperava só os dois juncos da margem na lista de visibilidade. Agora verifica os dois nos pontos antigos, duas luzes e cada uma das seis texturas adicionais uma única vez. Mantém cancelamento, energia, pesca e reabastecimento com sol, chuva, noite e gelo nos lotes 0, 1, 2 e novamente 0. O ajuste é restrito ao ensaio.
+
+## Entrega e limites da prova
+
+[CI completa de fdfbb8d5](https://github.com/yphelipe/Ilha-Viva/actions/runs/49547815794) aprovada, incluindo as duas rotas da costa, controles, partida em cena, desempenho, exportação e assinatura. [Android de 12f540ec](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078) aprovado. Ambos têm a mesma árvore de jogo `c29c55c2c70560c23c16049afb899c48dab71f9e`. Os commits seguintes só trazem ensaios e documentação.
+
+[Baixar APK ARM64 de teste validado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078/artifacts/16885423573) · [Provas Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49546639078/artifacts/16885428642) · [Capturas da CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49547815794/artifacts/16884462346) · [Percursos e retornos](https://github.com/yphelipe/Ilha-Viva/actions/runs/49547815794/artifacts/16884276140)
+
+| Medida | Base da rota da Lúcia | Jogo 12f540ec | Diferença |
+|---|---:|---:|---:|
+| APK assinado em bytes físicos | 41.504.009 | 41.554.095 | +50.086 |
+| Arte comprimida no ZIP | 687.863 | 696.679 | +8.816 |
+| Áudio | 10.285.193 | 10.285.193 | 0 |
+| Dados | 62.295 | 62.790 | +495 |
+| Scripts | 1.161.226 | 1.174.907 | +13.681 |
+| Destinos | 50 | 50 | 0 |
+
+O aumento físico foi **+0,050086 MB (+0,1207%)**. Os 20 recursos do lote ocupam 8.816 bytes comprimidos. A diferença física inclui estrutura do pacote e não equivale a bytes úteis. Faltam 358.445.905 bytes físicos para 400 MB. Não se adicionou enchimento. O executor registrou o seguinte SHA-256 do APK.
+
+`b860e1b01f9d3902ab120928d20f36a7bc7d3e01aa642c17c34038f6218d8e6c`
+
+O APK foi aberto em paisagem no emulador Android API 35 x86_64 com suporte ARM64, modo avião e sem permissão de internet. PSS registrado no ensaio de boot de 623.313 KiB. A sequência de nove dias usa Godot desktop. No Android, o [ensaio do ninho](../tools/poleiro_android.py) começa com os saves do dia 8 obtidos na partida. Para cada avatar há dois toques em A, salvamento, interrupção do processo, reabertura, mais dois toques e nova leitura. A prova exige um ovo na mochila, zero no ninho e mesmo saldo. As primeiras execuções falharam no verificador de perfil porque o formato omite a chave do avatar feminino padrão. O teste agora respeita a convenção do jogo. A versão válida é a de 12f540ec.
+
+O runner publicou os artefatos. O proxy negou o download local das provas. As imagens desta página foram revistas no Godot desktop. A validação Android é automatizada, sem revisão visual individual das capturas do emulador nem teste em telefone físico. Falta o parecer visual da direção sobre a composição.
