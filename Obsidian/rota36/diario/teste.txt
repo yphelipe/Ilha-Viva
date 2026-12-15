@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PISTA sala (1170, 540) Mudas · Despacho à direita · leve 1 nabo por 165 moedas. [P: (85.0, 53.0), S: (221.0, 12.0)] [P: (85.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_1170 (1170, 540) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (85.0, 53.0), S: (287.0, 12.0)] [P: (85.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_960 (960, 540) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (32.0, 53.0), S: (287.0, 12.0)] [P: (32.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_576 (576, 270) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (80.0, 53.0), S: (287.0, 12.0)] [P: (80.0, 53.0), S: (416.0, 125.0)]
+DIARIO36_OK feminino
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PISTA sala (1170, 540) Mudas · Despacho à direita · leve 1 nabo por 165 moedas. [P: (85.0, 53.0), S: (221.0, 12.0)] [P: (85.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_1170 (1170, 540) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (85.0, 53.0), S: (287.0, 12.0)] [P: (85.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_960 (960, 540) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (32.0, 53.0), S: (287.0, 12.0)] [P: (32.0, 53.0), S: (416.0, 125.0)]
+PISTA fora_576 (576, 270) Mudas · Reserva no Entreposto da Mata · 6h–22h · 1 nabo por 165 moedas. [P: (80.0, 53.0), S: (287.0, 12.0)] [P: (80.0, 53.0), S: (416.0, 125.0)]
+DIARIO36_OK masculino

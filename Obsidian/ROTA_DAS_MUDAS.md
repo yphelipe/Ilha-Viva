@@ -61,3 +61,11 @@ O diário mantém a reserva depois de dormir e recarregar. Fora do salão mostra
 Mesmo ponto e chuva em ambos os dias, às 11h20 e 8h. A fala sobre a salicórnia entra na próxima conversa presencial comum. O registro impede a repetição mesmo após carregar. As duas rotas em Godot 4.6.3 deram 2.283 passos de simulação exterior cada, saldo 435. O jogo usa o vaso do lote, sem nova geração.
 
 Primeira exportação de dc50cbbb, 41.504.009 bytes. A prova 49502876160 confirmou cultivo, padaria e Foz. Falhou antes de confirmar o envase. A nova prova mantém as asserções e guarda os resultados de cada região mesmo se outra falhar. O teste de retorno ao limiar recebe do Godot a posição do centro do piso, antes estimada uma linha acima.
+
+### Diário no aparelho em paisagem simulada
+
+A reserva do dia 2 continua no slot do dia 5. [Dentro do salão](rota36/diario/sala.png) e fora, em [16:9](rota36/diario/fora_960.png) e [19,5:9](rota36/diario/fora_1170.png). [História](rota36/diario/historia.png) e [Vida livre](rota36/diario/fora_576.png). O teste [diario_rota36.gd](../tools/diario_rota36.gd) abre os arquivos de SLOTS36 gerados no percurso. [Rótulo inteiro](rota36/diario/teste.txt), 287 px em 416 de largura lógica. Godot desktop, renderização real.
+
+![Reserva depois de sair](rota36/diario/fora_576.png)
+
+A regressão histórica da MM35 ainda deduzia os destinos só até a Encosta. Agora exige primeiro Casa das Mudas e Entreposto nas coordenadas corretas, confere os 48 anteriores e todas as contagens históricas. [Resultado local](rota36/mapa.txt) com 6.506 verificações do mapa, 205 da circulação, 153 de história e teste da enxada.
