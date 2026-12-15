@@ -1,7 +1,7 @@
 name: Fazenda YNOVIQ - CI
 on:
   push:
-    branches: ['claude/novo-rpg-**', 'novo-rpg/**']
+    branches: ['claude/novo-rpg-**', 'claude/producao-**', 'novo-rpg/**']
   workflow_dispatch:
 permissions:
   contents: read
