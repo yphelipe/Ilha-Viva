@@ -2,13 +2,13 @@
  "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
  "aprovados": [
   "godot/art/characters/fazendeira_b/",
+  "godot/art/sprites/casa_d.png",
   "tools/guias/"
  ],
  "reprovados": {
   "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
   "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
   "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",
-  "godot/art/sprites/casa_d": "casa: candidata a eliminatoria, nao auditada",
   "godot/art/sprites/fachada_casad_p5": "REPROVADA MM17 (H1_fachada_casad_p5): gabarito (init 300) so repete o gabarito: cores chapadas, ignora paleta e descricao; pior que casa_teo_v2",
   "godot/art/sprites/fachada_casad_p6": "REPROVADA MM17 (H1_fachada_casad_p6): gabarito (init 110) ainda chapado, telhado cinza e paredes lisas; nao herda o acabamento da casa_d"
  },

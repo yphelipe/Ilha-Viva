@@ -484,6 +484,9 @@ def perfil(img):
 
 
 LIMITES = {"borda_preta_max": 0.35, "altura_protagonista": (26, 30), "cores_max": 64}
+# 15/12/2026, decisao do Yan: a casa_d (borda preta 72%, 90 cores) e a REFERENCIA DE TRACO do jogo. Fachadas aceitam o perfil dela (contorno escuro fechado, ate 128 cores);
+# personagens e demais familias seguem os limites acima. Ver Obsidian/GUIA_TRACO_CASA_D.md.
+LIMITES_CONSTRUCAO = {"borda_preta_max": 1.0, "cores_max": 128}
 # paleta: modos que FORCAM cores (target_palette em v3, color_image+force_colors em template) = exata a menos de quantizacao/borda semitransparente;
 # color_image so como guia (bitforge) = tolerante. Valores NAO calibrados com saida real ate a 1a chamada autorizada (ver METODO_GERACAO_PIXELLAB.md).
 PALETA_FORCADA = {"tol": 6, "frac_max": 0.02}
@@ -509,8 +512,9 @@ def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None
     if p is None:
         return ["imagem vazia"]
     f = []
-    if p["borda_preta"] > LIMITES["borda_preta_max"]:
-        f.append(f"contorno preto fechado: {p['borda_preta']:.0%} da borda e preto (limite {LIMITES['borda_preta_max']:.0%}); a familia usa contorno escuro-tingido")
+    lim = dict(LIMITES, **LIMITES_CONSTRUCAO) if familia == "construcao" else LIMITES
+    if p["borda_preta"] > lim["borda_preta_max"]:
+        f.append(f"contorno preto fechado: {p['borda_preta']:.0%} da borda e preto (limite {lim['borda_preta_max']:.0%}); a familia usa contorno escuro-tingido")
     if familia == "personagem":
         lo, hi = altura_banda or LIMITES["altura_protagonista"]
         if altura_banda is None and ref_altura is not None:
@@ -519,8 +523,8 @@ def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None
             f.append(f"altura util {p['altura']} px fora da banda {lo}-{hi} da protagonista (escala errada)")
         if pe_banda is not None and not pe_banda[0] <= p["pe_y"] <= pe_banda[1]:
             f.append(f"pe (linha {p['pe_y']}) fora da banda {pe_banda[0]}-{pe_banda[1]} da protagonista (pe deslocado/escorregando)")
-    if p["cores"] > LIMITES["cores_max"]:
-        f.append(f"{p['cores']} cores unicas (> {LIMITES['cores_max']}): ruido; use paleta forcada")
+    if p["cores"] > lim["cores_max"]:
+        f.append(f"{p['cores']} cores unicas (> {lim['cores_max']}): ruido; use paleta forcada")
     if palette_hex:
         cfg = paleta or {"tol": 0, "frac_max": 0.0}
         fr = fracao_fora_da_paleta(img, palette_hex, cfg["tol"])

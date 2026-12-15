@@ -10,7 +10,9 @@ const SALA = {
 	"objetos":[
 		{"id":"ninhos","x":2,"y":3,"bloqueia":[[0,0],[1,0],[2,0]]},
 		{"id":"poleiro","x":10,"y":3,"bloqueia":[[0,0],[1,0],[2,0],[3,0]]},
-		{"id":"graos","x":6,"y":6,"bloqueia":[[0,0],[1,0],[2,0]]}]
+		{"id":"graos","x":6,"y":6,"bloqueia":[[0,0],[1,0],[2,0]]},
+		{"id":"sacos","x":5,"y":3,"bloqueia":[[0,0]]},
+		{"id":"barril","x":7,"y":3,"bloqueia":[[0,0]]}]
 }
 const PECAS = ["ninhos","poleiro","graos"]
 const PISTA = "pedi_vara"

@@ -43,6 +43,22 @@ func rodar() -> void:
 	main.sim.clima_forcado = clima
 	main.sim.minute = hora
 	print("PAUSADO ", main.pausado)
+	if "--interiores" in OS.get_cmdline_user_args():
+		var ids: Array = main.sim.lay.salas.keys()
+		ids.append_array(["casa", "aviario"])
+		for id in ids:
+			var portal: Dictionary = main.sim.lay.portal_sala(String(id))
+			if portal.is_empty():
+				print("SEM_PORTAL ", id)
+				continue
+			main.sim.loc = String(id)
+			main.sim.pos = main.sim._centro(portal.entrada)
+			main.sim.facing = "cima"
+			for i in range(40):
+				await process_frame
+			await foto("int_" + String(id))
+		quit(0)
+		return
 	for item in lista.split(","):
 		var p: PackedStringArray = item.split(":")
 		if p.size() < 3:
