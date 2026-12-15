@@ -23,7 +23,7 @@ def visita(act, slots, pasta, avatar):
     origem = slots / (avatar + ".json")
     inicial = json.loads(origem.read_bytes())
     condicao(inicial["loc"] == "aviario" and inicial["dia"] == 8 and inicial["ovos"] == 1, "Ninho inicial")
-    condicao(inicial["inv"]["ovo"] == 0 and inicial["avatar"] == avatar, "Slot divergente")
+    condicao(inicial["inv"]["ovo"] == 0 and inicial.get("avatar", "feminino") == avatar, "Slot divergente")
     instalar(origem)
     for i in range(2):
         nome = avatar + ("_coleta" if not i else "_retomada")
@@ -46,7 +46,8 @@ def visita(act, slots, pasta, avatar):
             raise RuntimeError(nome + " sem save novo")
         adb("shell", "am", "force-stop", PKG)
         (pasta / (nome + ".json")).write_text(json.dumps(dado))
-        condicao(all(inicial[k] == dado[k] for k in ("avatar", "loc", "ouro", "dia", "galinhas")), nome)
+        condicao(dado.get("avatar", "feminino") == avatar, nome + " avatar")
+        condicao(all(inicial[k] == dado[k] for k in ("loc", "ouro", "dia", "galinhas")), nome)
         condicao(dado["ovos"] == 0 and dado["inv"]["ovo"] == 1, nome + " ovo perdido ou duplicado")
         aviso(nome + " · dois toques · ninho 0 · mochila 1 · dia 8")
         inicial = dado

@@ -148,6 +148,7 @@ func rodar():
 		assert(s.prog.stats.has(s.Primeiros.PISTA))
 		reabrir()
 		await comparar_hud("pista")
+		await mapa_vara()
 		m._abrir_menu("diario")
 		await process_frame
 		var menu=m.get_child(-1)
@@ -305,3 +306,22 @@ func transpor(destino:String,chegada:Vector2i):
 	assert(s.loc==destino and s.celula()==chegada and s._pe_livre(s.pos),str([s.loc,s.pos]))
 	assert(m.trajeto.pontos.is_empty())
 	print("PORTA_TOQUE ",s.avatar," ",destino," ",s.pos)
+
+func mapa_vara():
+	m._abrir_menu("mapa")
+	await create_timer(0.3).timeout
+	var menu=m.get_child(-1)
+	var mapa_ui=menu.corpo.get_node("MapaIlha")
+	var ocupados:Array[Rect2]=[]
+	for id in ["mais","menos","aqui","texto","teo","lista"]:
+		var b:Button=menu.corpo.get_node("mapa_"+id)
+		assert(b.is_visible_in_tree() and b.size.y>=28)
+		for outro in ocupados: assert(not b.get_rect().intersects(outro),id)
+		ocupados.append(b.get_rect())
+	menu.corpo.get_node("mapa_teo").pressed.emit()
+	assert(mapa_ui.alvo==s.Primeiros.local_teo(s) and not mapa_ui.caminho.is_empty())
+	await gravar("procurar")
+	mapa_ui.selecionar.pressed.emit()
+	await quadros(8)
+	assert(s.guia.caderno=="primeira_vara" and s.guia.marca==s.Primeiros.local_teo(s))
+	print("MAPA_TEO_OK ",s.avatar)

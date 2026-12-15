@@ -29,6 +29,7 @@ func _init():
 		s.inv.ovo=0
 		assert(s.usar().ok and s.inv.ovo==1 and s.ovos_prontos==0)
 		assert(s.usar().tipo=="ler" and s.inv.ovo==1)
+		bento(s)
 		s.loc="fazenda"
 		s.pos=F._centro(Vector2i(31,10))
 		s.facing="baixo"
@@ -53,3 +54,15 @@ func _init():
 		print("LIMITES ",modo)
 	print("LIMITES_PESQUEIRO_OK")
 	quit()
+
+func bento(s:Object):
+	s.loc="oficina"
+	s.minute=630
+	s.facing="cima"
+	s.pos=F._centro(Vector2i(8,7))
+	assert(s._perto_do_morador("bento"))
+	var falas:=[]
+	for i in 3:
+		var fala:String=s.conversar_com("bento").texto
+		if "serragem" in fala: falas.append(fala)
+	assert(falas.size()==1 and s.prog.stats.has("bento_postura"))

@@ -101,13 +101,15 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 				fachadas.append({"rect":Rect2(pos,tam),"id":id,"c":acesso,"nome":ANEXOS.get(o.tipo,"")})
 		marcos.append([tex,pos,tam,sede])
 	marcos.sort_custom(func(a,b):return a[1].y+a[2].y < b[1].y+b[2].y)
+	# Seis controles completos na faixa lateral de 168 px quando há pista.
+	var buscar_teo:bool=not s.pesca_liberada() and s.prog.stats.has(s.Primeiros.PISTA)
 	aproximar=_botao("mais","+",Vector2(388,0),Vector2(28,28),zoom.bind(2.0))
-	afastar=_botao("menos","−",Vector2(388,32),Vector2(28,28),zoom.bind(0.5))
-	_botao("aqui","Eu",Vector2(388,68),Vector2(28,28),centrar)
-	_botao("texto","Aa",Vector2(388,100),Vector2(28,28),alternar_nomes)
-	if not s.pesca_liberada() and s.prog.stats.has(s.Primeiros.PISTA):
-		_botao("teo","Teo",Vector2(388,105),Vector2(28,28),func():
-			escolher(s.Primeiros.local_teo(s),"",false,"Teo","Fale com Teo")
+	afastar=_botao("menos","−",Vector2(388,28 if buscar_teo else 32),Vector2(28,28),zoom.bind(0.5))
+	_botao("aqui","Eu",Vector2(388,56 if buscar_teo else 68),Vector2(28,28),centrar)
+	_botao("texto","Aa",Vector2(388,84 if buscar_teo else 100),Vector2(28,28),alternar_nomes)
+	if buscar_teo:
+		_botao("teo","Teo",Vector2(388,112),Vector2(28,28),func():
+			escolher(s.Primeiros.local_teo(s),"",false,"Teo","Fale com Teo" if s.vizinhos.presente("teo") else "Entre na casa de Teo")
 			menu.status.text=s.Primeiros.onde(s))
 	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
 	pistas_capitulo = Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else Origens.continuacao(s).get("alvos",[])
