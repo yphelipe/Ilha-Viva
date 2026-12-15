@@ -1,0 +1,167 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+TERRA_FIRME acessiveis=5497 ilhotas=[(100, 33), (101, 32)]
+CIRCULACAO_VILA checks=205 travessias=46 portas=7 falhas=0
+CIRCULACAO_VILA_OK
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/ilha.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: ilha
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/rota.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: rota
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/detalhe.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: detalhe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/lista.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: lista
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/pista_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: pista_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: Can't save PNG at path: '/qa_out/mm35/mapa/pista_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+ERROR: pista_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] conferir (res://scripts/tests/mapa_ilha_tests.gd:18)
+       [1] foto (res://scripts/tests/mapa_ilha_tests.gd:24)
+MAPA_ILHA checks=6506 falhas=6
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/seletor_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: seletor_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/seletor_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: seletor_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/abertura_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: abertura_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/chegada_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: chegada_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/epilogo_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: epilogo_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/diario_feminino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: diario_feminino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/abertura_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: abertura_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/chegada_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: chegada_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/epilogo_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: epilogo_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: Can't save PNG at path: '/qa_out/mm35/historia/diario_masculino.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] foto (res://scripts/tests/historia_origens_tests.gd:31)
+ERROR: diario_masculino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] teste (res://scripts/tests/historia_origens_tests.gd:23)
+       [1] foto (res://scripts/tests/historia_origens_tests.gd:31)
+HISTORIA_ORIGENS checks=153 falhas=10
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+ENXADA_SOLO_OK

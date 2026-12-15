@@ -1,0 +1,378 @@
+{
+  "width": 128,
+  "height": 72,
+  "tiles": {
+    "g": 5279,
+    "w": 2643,
+    "p": 1234,
+    "f": 60
+  },
+  "objects": 1040,
+  "active": 1009,
+  "active_east": 403,
+  "walkable": 5293,
+  "reachable": 5279,
+  "isolated": 14,
+  "ratio": 0.9973549971660683,
+  "points": [
+    {
+      "id": "casa",
+      "tile_distance": 1,
+      "ideal_seconds": 0.2
+    },
+    {
+      "id": "galinheiro",
+      "tile_distance": 12,
+      "ideal_seconds": 2.7
+    },
+    {
+      "id": "mercearia",
+      "tile_distance": 53,
+      "ideal_seconds": 12.1
+    },
+    {
+      "id": "casa_teo",
+      "tile_distance": 66,
+      "ideal_seconds": 15.1
+    },
+    {
+      "id": "oficina",
+      "tile_distance": 74,
+      "ideal_seconds": 16.9
+    },
+    {
+      "id": "ruina",
+      "tile_distance": 60,
+      "ideal_seconds": 13.7
+    },
+    {
+      "id": "vmesa",
+      "tile_distance": 59,
+      "ideal_seconds": 13.5
+    },
+    {
+      "id": "vbarco",
+      "tile_distance": 74,
+      "ideal_seconds": 16.9
+    },
+    {
+      "id": "mb_barril_213",
+      "tile_distance": 122,
+      "ideal_seconds": 27.9
+    },
+    {
+      "id": "mb_placa_218",
+      "tile_distance": 84,
+      "ideal_seconds": 19.2
+    },
+    {
+      "id": "mb_placa_220",
+      "tile_distance": 106,
+      "ideal_seconds": 24.2
+    },
+    {
+      "id": "mb_placa_221",
+      "tile_distance": 99,
+      "ideal_seconds": 22.6
+    },
+    {
+      "id": "mb_placa_222",
+      "tile_distance": 131,
+      "ideal_seconds": 29.9
+    },
+    {
+      "id": "vs_posto",
+      "tile_distance": 71,
+      "ideal_seconds": 16.2
+    },
+    {
+      "id": "vs_nascente",
+      "tile_distance": 42,
+      "ideal_seconds": 9.6
+    },
+    {
+      "id": "vs_curva",
+      "tile_distance": 50,
+      "ideal_seconds": 11.4
+    },
+    {
+      "id": "vs_foz",
+      "tile_distance": 60,
+      "ideal_seconds": 13.7
+    }
+  ],
+  "waters": [
+    {
+      "size": 2418,
+      "bounds": [
+        0,
+        27,
+        127,
+        71
+      ],
+      "habitats": {
+        "enseada": 2418
+      }
+    },
+    {
+      "size": 85,
+      "bounds": [
+        109,
+        3,
+        127,
+        12
+      ],
+      "habitats": {
+        "mata": 85
+      }
+    },
+    {
+      "size": 43,
+      "bounds": [
+        27,
+        11,
+        36,
+        16
+      ],
+      "habitats": {
+        "lagoa": 43
+      }
+    },
+    {
+      "size": 37,
+      "bounds": [
+        65,
+        1,
+        71,
+        8
+      ],
+      "habitats": {
+        "lagoa": 37
+      }
+    },
+    {
+      "size": 31,
+      "bounds": [
+        25,
+        52,
+        36,
+        56
+      ],
+      "habitats": {
+        "enseada": 31
+      }
+    },
+    {
+      "size": 18,
+      "bounds": [
+        19,
+        54,
+        23,
+        57
+      ],
+      "habitats": {
+        "enseada": 18
+      }
+    },
+    {
+      "size": 11,
+      "bounds": [
+        51,
+        63,
+        56,
+        65
+      ],
+      "habitats": {
+        "enseada": 11
+      }
+    }
+  ],
+  "east_interaction_counts": 20,
+  "east_interaction_types": [
+    "ler",
+    "sala:apiario",
+    "sala:cura",
+    "sala:secagem",
+    "sala:tinturaria"
+  ],
+  "east_resource_objects": 37,
+  "east_types": {
+    "palmeira_rafia": 19,
+    "tamarindo": 9,
+    "bananeira": 12,
+    "mangueira": 17,
+    "pandano": 25,
+    "ravenala": 15,
+    "bambu": 9,
+    "arbusto": 36,
+    "jacaranda": 3,
+    "hibisco": 5,
+    "baoba": 4,
+    "acacia": 23,
+    "pedra": 23,
+    "capim_alto": 13,
+    "coqueiro": 12,
+    "pedra_grande": 2,
+    "lenha": 1,
+    "barril": 1,
+    "banco": 2,
+    "varal": 1,
+    "caixote": 1,
+    "toco": 1,
+    "placa": 9,
+    "aloe": 12,
+    "samambaia": 19,
+    "taboa": 16,
+    "junco": 16,
+    "galhada": 11,
+    "flor": 19,
+    "flor2": 11,
+    "girassol": 5,
+    "casa_redes": 1,
+    "pervinca": 14,
+    "frangipani": 5,
+    "duna": 9,
+    "salina": 9,
+    "flamboyant": 2,
+    "tinturaria": 1,
+    "secagem": 1,
+    "junco_fibras": 1,
+    "apiario": 1,
+    "caixa_mel": 2,
+    "cume": 1,
+    "cura": 1,
+    "tutor": 2,
+    "terreiro_cura": 1
+  },
+  "rooms": [
+    {
+      "id": "casa",
+      "width": 16,
+      "height": 12,
+      "objects": 6,
+      "declared_structure": false,
+      "conditional": false
+    },
+    {
+      "id": "mercearia",
+      "width": 26,
+      "height": 14,
+      "objects": 11,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "teo",
+      "width": 18,
+      "height": 14,
+      "objects": 8,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "oficina",
+      "width": 26,
+      "height": 14,
+      "objects": 10,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "estufa",
+      "width": 14,
+      "height": 10,
+      "objects": 4,
+      "declared_structure": false,
+      "conditional": true
+    },
+    {
+      "id": "celeiro",
+      "width": 15,
+      "height": 10,
+      "objects": 7,
+      "declared_structure": false,
+      "conditional": true
+    },
+    {
+      "id": "tinturaria",
+      "width": 19,
+      "height": 10,
+      "objects": 6,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "trancado",
+      "width": 21,
+      "height": 10,
+      "objects": 3,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "secagem",
+      "width": 18,
+      "height": 10,
+      "objects": 2,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "remendos",
+      "width": 19,
+      "height": 12,
+      "objects": 3,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "padaria",
+      "width": 20,
+      "height": 15,
+      "objects": 5,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "moinho",
+      "width": 23,
+      "height": 11,
+      "objects": 4,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "apiario",
+      "width": 16,
+      "height": 11,
+      "objects": 2,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "cura",
+      "width": 17,
+      "height": 11,
+      "objects": 2,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "estufim",
+      "width": 18,
+      "height": 12,
+      "objects": 2,
+      "declared_structure": true,
+      "conditional": false
+    },
+    {
+      "id": "entreposto",
+      "width": 20,
+      "height": 12,
+      "objects": 2,
+      "declared_structure": true,
+      "conditional": false
+    }
+  ],
+  "base_model": "sem obras, irrigacao 0, recursos nao coletados; BFS cardinal, sem atores dinamicos; distancias ideais de acesso geometrico, nao prova de interacao ou caminhada Godot"
+}

@@ -11,7 +11,11 @@ OK: Teo tem retrato PixelLab
 OK: Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)
 OK: catalogo de retratos distingue os moradores
 OK: expressao ainda sem arte usa o neutro da propria Lucia
-OK: nenhum placeholder ou retrato de outro ator
+OK: Bento tem retrato exclusivo
+OK: nenhum substituto ou retrato de outro ator
+OK: Bento tem retrato próprio em escala nativa
+OK: Bento usa o próprio neutro quando faltam expressões
+OK: nenhum retrato inventado ou de outro ator
 OK: antes da chegada do Teo a cena social nao toca (a intro nao e atropelada)
 OK: com a chegada vista e a Lucia parada perto: toca
 OK: jogadora longe (12 celulas): nao toca
@@ -24,5 +28,5 @@ OK: depois de vista, nunca mais dispara
 OK: save carrega sem erro ()
 OK: save/load preserva a cena vista e a amizade
 OK: e continua sem disparar de novo
-24 checks, 0 falhas
+28 checks, 0 falhas
 CENA_SOCIAL_OK

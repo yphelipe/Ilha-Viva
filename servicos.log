@@ -1,0 +1,38 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+OK: poco acessivel pelo sul, lado 56
+OK: poco enche regador, custo igual ao da lagoa
+OK: regador cheio: sem mutacao
+OK: poco acessivel pelo sul, lado 57
+OK: poco enche regador, custo igual ao da lagoa
+OK: regador cheio: sem mutacao
+OK: poco continua observavel, nao pesca
+OK: nao enche de longe
+OK: Bento continua conversavel na bancada
+OK: mesa de encomendas tem acesso fisico
+OK: mesa abre encomendas
+OK: lista de obras distinta do comercio (Bento vende obras, madeira, pedra e as ferramentas de lavoura e de recurso; a vara e do Teo)
+OK: sem moedas: recusa atomica
+OK: produto alheio ao oficio recusado
+OK: oficina fecha as 18h, inclusive compra direta
+OK: oficina nao vende antes das 7h
+OK: na sala, mas longe da mesa, nao compra
+OK: fora da oficina nao compra
+OK: UI mostra obras, nao sementes
+OK: botao encomenda cobra uma vez, entrega amanha
+OK: encomenda pendente some da lista
+OK: recusa encomenda duplicada
+OK: save v9 preserva pedido e local
+OK: obra aplicada na manha seguinte, sem cobranca dupla
+OK: enxada nao se compra longe do balcao do Bento
+OK: enxada reforcada: servico do Bento cobra 340 (15% menos), com prazo
+OK: regador de cobre: servico cobra 298
+OK: no dia seguinte estao prontas, mas so valem apos a retirada
+OK: retirada no balcao
+OK: ferramentas melhoradas depois da retirada (detalhes em servico_ferramenta_tests)
+OK: vara continua fora do balcao do Bento (e do Teo)
+OK: mercearia fechada as 20h
+OK: sem compras fora do horario
+OK: mercearia aberta as 8h, compra normal
+SERVICOS_POVOADO checks=34 falhas=0
+SERVICOS_POVOADO_OK

@@ -29115,6 +29115,19 @@
    "status": "rejeitado",
    "note": "small hen house with a wide low gabled roof of dark outlined slate blue shingles, a hay loft hatch with a pulley in the ",
    "revisao": "REJEITADO 15/12: pixflux init=casa_d reproduz a mesma casa com ruido (nao e galinheiro); nao integrado."
+  },
+  "candidatos/galinheiro_puro/galinheiro_puro_p1": {
+   "file": "art_candidatos/galinheiro_puro/galinheiro_puro_p1.png",
+   "w": 94,
+   "h": 71,
+   "sha256": "cfebb2b4c67eece4173aaf4566649678330b37be39ac0ef2bfe916bff591f654",
+   "pixellab_job": "H3_galinheiro_puro_p1:sync",
+   "ledger_id": "H3_galinheiro_puro_p1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic wooden hen house, long wall facing the viewer straight on in orthographic front elevation, roof ridge runni",
+   "revisao": "15/12/2026: pixflux puro (sem init), contorno preto unico + sombreado/detalhe altos: traco mais rico, mas saiu em vista de canto/obliqua (nao frontal) e vermelho. Nao integrado. Conclusao: sem gabarito o PixelLab nao entrega a elevacao frontal; com gabarito feito por codigo o traco sai liso."
   }
  },
  "verificacao_mm27": {

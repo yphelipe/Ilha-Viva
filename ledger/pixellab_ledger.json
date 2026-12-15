@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 434.5999999999999,
- "balance_verified_at": "2026-12-15T20:06:36.137369+00:00",
+ "balance_verified": 433.5999999999999,
+ "balance_verified_at": "2026-12-15T20:14:51.646081+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -14063,6 +14063,23 @@
    "job_id": "H3_galinheiro_deriva_a:sync",
    "actual": 1.0,
    "balance_after": 434.5999999999999
+  },
+  {
+   "id": "H3_galinheiro_puro_p1",
+   "lot": "H3",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small rustic wooden hen house, long wall facing the viewer straight on in orthographic front elevation, roof ridge runni",
+   "balance_before": 434.5999999999999,
+   "request_sha256": "a8a0a44d2b8fde6410849ff0bbede9ab35bc279a0d8cfa1f5aa1245d9514985f",
+   "created": "2026-12-15T20:14:25.491909+00:00",
+   "job_id": "H3_galinheiro_puro_p1:sync",
+   "actual": 1.0,
+   "balance_after": 433.5999999999999
   }
  ],
  "verificacao_mm27": {
