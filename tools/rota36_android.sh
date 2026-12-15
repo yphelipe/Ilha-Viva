@@ -18,4 +18,7 @@ for regiao in broa mangue mel baunilha; do
 done
 provar_regiao cura tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android
 provar_regiao vila tools/quadra_android_g2b.py boot_out/vila boot_out/android --vila
+if [ "${GITHUB_REF_NAME:-}" = "novo-rpg/primeira-pescaria-galinheiro" ]; then
+    provar_regiao poleiro tools/poleiro_android.py "$RUNNER_TEMP/poleiro" boot_out/android/poleiro
+fi
 exit "$falhou"

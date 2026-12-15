@@ -328,7 +328,7 @@ func _process(dt: float) -> void:
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
-	hud.atualizar(ctx, tela)
+	hud.atualizar(ctx if pesca==null else {}, tela)
 	hud.ler_manha(dt, tela)
 	if pesca != null:
 		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
