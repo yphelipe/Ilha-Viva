@@ -67,3 +67,9 @@ Escala de 0 a 5, julgamento do executor. Clareza 3 pela indicação de ferrament
 |P2|Trocar para masculino mantendo o nome padrão|Nome sugerido não acompanha a escolha|Baixo|
 
 Cinco propostas para testar com pessoas futuras. Mostrar a área de uso ao tocar na cama. Antecipar o vão na cerca pela trilha. Oferecer uma primeira caminhada guiada até Teo. Aproximar o enquadramento da primeira colheita sem travar o controle. Ligar a carta de agradecimento ao local do vaso. São hipóteses de melhoria. O [vídeo do balcão](rota36/balcao.mp4) e o [vaso após dormir](ROTA_DAS_MUDAS.md#o-que-chegou-à-vila) demonstram uma transformação jogável em outra revisão. Ainda faltam testes humanos consentidos com novatos e fãs em celular, sem instruções nos primeiros minutos.
+
+## Reteste dos quatro P0 no PR #37
+
+As sessões acima continuam sendo o registro das carreiras anteriores à expansão. No mapa de cad1124f, um toque na colcha não tirava a personagem da entrada. Com o pé deslocado 7 px em relação ao eixo da célula, encontrei travamentos nas duas bordas da escada e nas duas margens da ponte do Pomar. A passagem leste existia. A pedra acabava antes da cerca e, também ali, o pé descentralizado batia no último mourão.
+
+Em 1e1c19a0, [o percurso com controles de tela](rota36/acessos/percurso.txt) inclui Vida livre e História. A dupla seleção da cama não avançou o dia. O caminho de volta terminou com descanso confirmado por A, gravação e reabertura no dia 2. [Câmeras e descrição do reteste](ROTA_DAS_MUDAS.md#passagens-e-pátio). É uma regressão de controle no Godot. A facilidade de localizar a abertura para um jogador que nunca viu a cerca ainda pede observação humana.

@@ -91,3 +91,26 @@ A mangueira 118 ficou na célula (80,17) da Mata. Em (79,15) invadia a região v
 ### Inventário e confirmação em cena
 
 A lista de regressão da mochila ainda tinha 43 entradas. O item muda_salina já tinha textura e descrição no jogo. O teste agora cobra também a 44ª entrada, quantidade, tamanho nativo 16 × 26, sigla na grade compacta e dica individual. [458 verificações locais](rota36/mochila.txt), com um aviso de âncoras no controle de teste. [Mais 20 suítes locais](rota36/adicional.txt) incluindo as estações, a cooperativa e a agenda. Repeti os dois percursos da reserva em bc65d76d. Os registros foram idênticos aos de r9 e r10. Regravei o vídeo de 619 quadros com a mangueira na posição final.
+
+## Passagens e pátio
+
+Revisão jogável [1e1c19a0](https://github.com/yphelipe/Ilha-Viva/commit/1e1c19a0) sobre cad1124f. A faixa junto aos barris é o acabamento de serviço da marcenaria, com 22 células no mapa. O piso de carga perde cobertura nas extremidades e acompanha uma curva de largura variável. O desgaste usa a textura PixelLab do piso sobre a própria terra da rua, calculado na montagem do mapa. Nenhuma nova colisão, mudança de terreno lógico ou geração paga. Mesmos pontos de câmera e HUD, sol às 10h10.
+
+|Cena|Antes 1×|Depois 1×|2×|
+|---|---|---|---|
+|Curva e barris|![Antes](rota36/depois/entreposto_1x.png)|![Depois](rota36/acessos/entreposto_1x.png)|[Antes](rota36/depois/entreposto_2x.png) · [Depois](rota36/acessos/entreposto_2x.png)|
+|Vila|![Antes](rota36/depois/vila_1x.png)|![Depois](rota36/acessos/vila_1x.png)|[Antes](rota36/depois/vila_2x.png) · [Depois](rota36/acessos/vila_2x.png)|
+
+|Acesso|Antes|Depois|
+|---|---|---|
+|Trilha leste, sol às 6h|![Cerca](rota36/acessos/cerca_antes.png)|![Pedra atravessa a cerca](rota36/acessos/cerca_depois.png)|
+|Toque na colcha|![Partida da entrada](rota36/acessos/cama_antes.png)|![Chegada sem dormir](rota36/acessos/cama_depois.png)|
+
+A linha da cama mostra partida e chegada, em momentos distintos. [História](rota36/acessos/cama_historia.png) também alcança a cama. A comanda o descanso. O caminho comum mantém as portas fora da busca. Para atravessar, o toque explícito na escada ou soleira inclui o último passo da rota. O teste de janela continua separado.
+
+### Como reproduzir
+
+* [Diagnóstico de bordas](../tools/diagnostico_acesso36.gd) usa posições fixas. Com 7 px de erro na aproximação por baixo, o pé antes parava em y=917 na ponte e y=133 na escada. O passo agora pode deslizar para dentro do vão se o centro do pé já estiver alinhado à abertura. Cada subpasso mantém a verificação da pegada. [Medições](rota36/acessos/percurso.txt).
+* [Percurso real](../tools/acessos36.gd) sai do início da carreira. Em ambas as partidas percorre a casa, a cerca e o tabuleiro do Pomar com eventos de toque e arrasto. Nos trechos de ligação usa o planejador normal do jogo. Não escreve na posição. Testa o retorno, a confirmação do sono e a retomada.
+* [Teste de contato](../tools/contorno36.gd) usa posições controladas a 10, 30 e 60 Hz. Por perfil, cinco acessos, dois lados e oito desvios de 0 a 7 px totalizam 240 entradas. Outros 18 casos tentam atravessar paredes, água e cerca. Um gesto manual cancela o toque antes de chegar à escada. [Resultados dos dois perfis, migração, canal e cadência](rota36/acessos/limites.txt).
+* [Filme da revisão](rota36/percurso.mp4) com 619 quadros, 1170 × 540, 10 quadros/s. É a captura no Godot desktop de uma rota contínua da segunda manhã. A prova Android usa o APK instalado no emulador e os slots gerados ao jogar.

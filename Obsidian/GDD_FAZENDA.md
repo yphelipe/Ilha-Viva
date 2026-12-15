@@ -959,3 +959,9 @@ Por decisão permanente de Yan, toda arte visível de Ilha Viva exige origem Pix
 A [rota](ROTA_DAS_MUDAS.md) liga os serviços da vila, a Foz e o caminho da Encosta. A Casa das Mudas (30,59) usa a travessia comunitária já aberta. Na maré baixa, colha salicórnia. Plante na mesa e regue na cisterna. A estaca vira muda depois da noite. Pese a muda no Entreposto da Mata (82,16) para reservar o pedido. Os dois salões recebem das 6h às 22h. A reserva atravessa noites e recargas, sem prazo de perda. Entregue 1 nabo à direita por 165 moedas, no máximo uma vez por dia. Um toque distante só aproxima. De perto, mão ou toque no balcão confirmam. O diário troca a direção local pelo nome do posto e o horário ao sair.
 
 No dia seguinte à primeira entrega, Lúcia expõe a salicórnia ao lado da mercearia e comenta a origem uma vez em conversa comum. Novos pedidos mantêm o mesmo vaso. A data da primeira entrega fica separada da última e o save legado aceita a data conhecida. Nenhum destino adicional para o vaso. Permanecem 50 destinos nas duas marés.
+
+#### Chegar em casa e encontrar a estrada
+
+Com a mão livre, toque na escada para entrar, na colcha para ir até a cama e na soleira interna para sair. Só A ao alcance da cama confirma o sono. O analógico interrompe o trajeto. Uma rota de chão comum não abre a casa. A janela continua com atendimento próprio.
+
+Na aproximação frontal às quinas da escada, da abertura leste e dos tabuleiros, os pés usam o passo que ficou obstruído para se alinhar dentro da abertura. A colisão da sola de 10 × 5 px e a velocidade continuam valendo. Fora do vão permanecem bloqueadas as laterais. As pedras que passam entre os mourões continuam no caminho sul. O pátio de carga da oficina mantém o serviço, com terra mais exposta onde os passos encontram a estrada. [Provas de circulação](ROTA_DAS_MUDAS.md#passagens-e-pátio).
