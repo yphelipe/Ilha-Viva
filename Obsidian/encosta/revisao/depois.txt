@@ -1,0 +1,67 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+MAPA_CABO orquideas passos=108
+COSTA_TRECHO (98, 10) alvo=(98, 10) sol
+COSTA_TRECHO (101, 17) alvo=(101, 17) sol
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 } 09:40
+VISTA tutores sol (1624.0, 286.0) 1 593.75
+VISTA tutores chuva (1624.0, 286.0) 1 599.5
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 } 10:00
+SERRA (101, 17) { "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 }
+VISTA polen sol (1624.0, 277.0001) 1 613.5
+VISTA polen chuva (1624.0, 277.0001) 1 619.25
+COSTA_TRECHO (104, 17) alvo=(104, 17) sol
+ALVO fazenda(104, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (104, 16), "dia": 1 } 10:30
+SERRA (104, 17) { "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (104, 16), "dia": 1 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO feminino dia=2
+COSTA_TRECHO (101, 17) alvo=(101, 17) chuva
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 } 09:00
+VISTA vagens sol (1624.0, 286.0) 2 551.0
+VISTA vagens chuva (1624.0, 286.0) 2 556.75
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 } 09:20
+SERRA (101, 17) { "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 }
+MAPA_CABO cura passos=10
+COSTA_TRECHO (109, 19) alvo=(109, 19) chuva
+VISTA casa_cura sol (1752.0, 318.0) 2 591.25
+VISTA casa_cura chuva (1752.0, 318.0) 2 597.0
+EIXO cura(6, 6)(104.0, 102.0){  }
+ALVO cura(6, 6){ "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 } 10:00
+VISTA tina sol (104.0, 101.0) 2 614.5
+VISTA tina chuva (104.0, 101.0) 2 620.25
+ALVO cura(6, 6){ "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 } 10:20
+SERRA (6, 6) { "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 }
+EIXO cura(13, 6)(216.0, 101.0){  }
+ALVO cura(13, 6){ "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 } 10:40
+VISTA arca sol (216.0, 101.0) 2 647.0
+VISTA arca chuva (216.0, 101.0) 2 652.75
+ALVO cura(13, 6){ "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 } 10:50
+SERRA (13, 6) { "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 }
+EIXO cura(6, 6)(104.0, 101.0){  }
+MAPA_CABO terreiro_cura passos=5
+COSTA_TRECHO (113, 18) alvo=(113, 18) chuva
+ALVO fazenda(113, 18){ "tipo": "ler", "ok": true, "rotulo": "Terreiro coberto", "texto": "Aguarde uma noite na arca.", "faixa": true } 11:20
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO feminino dia=3
+COSTA_TRECHO (113, 18) alvo=(113, 18) sol
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "estender", "rotulo": "Estender sob a esteira", "ok": true, "alvo": (113, 17), "dia": 3 } 09:20
+VISTA vazia sol (1816.0, 302.0) 3 568.5
+VISTA vazia chuva (1816.0, 302.0) 3 574.25
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "estender", "rotulo": "Estender sob a esteira", "ok": true, "alvo": (113, 17), "dia": 3 } 09:30
+SERRA (113, 18) { "tipo": "natureza", "op": "estender", "rotulo": "Estender sob a esteira", "ok": true, "alvo": (113, 17), "dia": 3 }
+VISTA secando sol (1816.0, 293.0001) 3 588.25
+VISTA secando chuva (1816.0, 293.0001) 3 594.0
+CARGA feminino secando sobrepostos=0 de 433
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO feminino dia=4
+COSTA_TRECHO (113, 18) alvo=(113, 18) nublado
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 } 09:20
+VISTA curada sol (1816.0, 302.0) 4 568.5
+VISTA curada chuva (1816.0, 302.0) 4 574.25
+CARGA feminino curada sobrepostos=0 de 248
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 } 09:30
+SERRA (113, 18) { "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 }
+VISTAS_CURA_OK feminino

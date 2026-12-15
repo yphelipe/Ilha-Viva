@@ -8,7 +8,7 @@ const ORDEM_TIPO: Array[String] = ["semente", "racao", "insumo", "cultura", "ani
 const NOMES_TIPO := {"semente": "Semente", "racao": "Ração", "insumo": "Insumo", "cultura": "Cultura", "animal": "Produto animal", "coleta": "Coleta", "material": "Material", "processado": "Beneficiado", "peixe": "Peixe", "prato": "Prato"}
 const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.50, 0.30), "insumo": Color(0.48, 0.42, 0.36), "cultura": Color(0.78, 0.48, 0.22),
 	"animal": Color(0.86, 0.80, 0.62), "coleta": Color(0.74, 0.40, 0.55), "material": Color(0.55, 0.42, 0.28), "processado": Color(0.80, 0.66, 0.38), "peixe": Color(0.30, 0.50, 0.68), "prato": Color(0.66, 0.30, 0.24)}
-const SIGLAS := {"salicornia":"Slc", "favo_serra":"Fav", "mel_serra":"Mel",
+const SIGLAS := {"vagem_verde":"Vag","baunilha":"Bau","broa_flor":"BrV","salicornia":"Slc", "favo_serra":"Fav", "mel_serra":"Mel",
 	"semente_nabo": "SNb", "semente_tomate": "STm", "racao": "Raç", "nabo": "Nab", "tomate": "Tom", "ovo": "Ovo", "leite": "Lei", "flor": "Flr", "semente_milho": "SMl", "semente_abobora": "SAb", "semente_mandioca": "SMd", "semente_batata_doce": "SBd", "batata_doce": "Bat", "mandioca": "Mnd", "milho": "Mil", "abobora": "Abo", "laranja": "Lrj", "aloe": "Alo", "carpa": "Crp", "truta": "Trt",
 	"bagre": "Bag", "omelete": "Oml", "ensopado": "Ens", "salada": "Sal", "truta_ervas": "TrE", "caldo_peixe": "Cld", "bolinho_bagre": "Bol", "sopa_tomate": "Sop",
 	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "broa":"Bro", "fuba": "Fub", "achard": "Ach", "queijo_fresco": "Qjo"}
@@ -55,6 +55,9 @@ static func cor(id: String) -> Color:
 
 static func icone(id: String) -> Texture2D:
 	if id=="favo_serra": return Art.tex("sprites/oficio_serra_favo")
+	if id=="vagem_verde": return Art.tex("sprites/oficio_encosta_verde")
+	if id=="baunilha": return Art.tex("sprites/oficio_encosta_cura")
+	if id=="broa_flor": return Art.tex("sprites/oficio_encosta_broa")
 	if id=="mel_serra": return Art.tex("sprites/oficio_serra_pote")
 	if id=="salicornia": return Art.tex("sprites/oficio_mangue_ramo")
 	if id=="broa":
@@ -79,6 +82,9 @@ static func descricao(id: String) -> String:
 		return "Na vazante, colha dois ramos para Lúcia."
 	if id == "favo_serra":
 		return "Leve dois à centrífuga da Casa de Apicultura."
+	if id=="vagem_verde": return "Escalde na tina da Casa de Cura."
+	if id=="baunilha": return "Na padaria, junte à massa com mel."
+	if id=="broa_flor": return "Entregue duas no balcão da padaria."
 	if id == "mel_serra":
 		return "Misture na padaria para dobrar a fornada."
 	if id == "leite":

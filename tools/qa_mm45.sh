@@ -171,6 +171,10 @@ for pessoa in feminino masculino; do
     mkdir -p "$COSTA_OUT"
     provar rota_mangue "MANGUE_OK $pessoa " 1170x540
     provar rota_mel "SERRA_OK $pessoa " 1170x540
+    export COSTA_OUT="$out/baunilha/$pessoa"
+    mkdir -p "$COSTA_OUT"
+    provar rota_baunilha "BAUNILHA_OK $pessoa " 1170x540
+    grep -q "^MEL_VENDIDO $pessoa " "$out/rota_baunilha-$pessoa.log"
     export COSTA_OUT="$out/costa"
     provar rota_mm48 "ROTA_MM48_OK $pessoa " 1170x540
     provar rota_mm47 "ROTA_MM47_OK $pessoa " 1170x540

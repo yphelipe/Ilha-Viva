@@ -2552,6 +2552,325 @@
     13
    ],
    "exemplo": "serra · viga no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_esteio": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    8,
+    8
+   ],
+   "exemplo": "encosta · esteio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_quadros": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "encosta · quadros no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_prateleira": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "encosta · prateleira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_cera": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "encosta · cera no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_arca": {
+   "h": [
+    35,
+    35
+   ],
+   "w": [
+    43,
+    43
+   ],
+   "exemplo": "encosta · arca no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_broa": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "encosta · broa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_cura": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "encosta · cura no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_escalda": {
+   "h": [
+    40,
+    40
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "encosta · escalda no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_esteira": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    33,
+    33
+   ],
+   "exemplo": "encosta · esteira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_feixes": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "encosta · feixes no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_florada": {
+   "h": [
+    18,
+    18
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "encosta · florada no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_janela": {
+   "h": [
+    28,
+    28
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "encosta · janela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_latada": {
+   "h": [
+    57,
+    57
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "encosta · latada no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_parede": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    82,
+    82
+   ],
+   "exemplo": "encosta · parede no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_piso": {
+   "h": [
+    66,
+    66
+   ],
+   "w": [
+    66,
+    66
+   ],
+   "exemplo": "encosta · piso no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_sombreiro": {
+   "h": [
+    59,
+    59
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "encosta · sombreiro no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_varanda": {
+   "h": [
+    90,
+    90
+   ],
+   "w": [
+    92,
+    92
+   ],
+   "exemplo": "encosta · varanda no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_verde": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    15,
+    15
+   ],
+   "exemplo": "encosta · verde no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_viga": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "encosta · viga no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_pendao": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "encosta · pendao no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_trave": {
+   "h": [
+    30,
+    30
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "encosta · trave no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_frescas": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "encosta · frescas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_curadas": {
+   "h": [
+    26,
+    26
+   ],
+   "w": [
+    18,
+    18
+   ],
+   "exemplo": "encosta · curadas no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_peneira": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "encosta · peneira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_arenito": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "encosta · arenito no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_rebentos": {
+   "h": [
+    21,
+    21
+   ],
+   "w": [
+    37,
+    37
+   ],
+   "exemplo": "encosta · rebentos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_pegamento": {
+   "h": [
+    25,
+    25
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "encosta · pegamento no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_hastes": {
+   "h": [
+    17,
+    17
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "encosta · hastes no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_encosta_piso_ceramico": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "encosta · piso_ceramico no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -3013,7 +3332,36 @@
   "sprites/oficio_serra_quartzito": "oficio_serra_quartzito",
   "sprites/oficio_serra_roselha": "oficio_serra_roselha",
   "sprites/oficio_serra_urze": "oficio_serra_urze",
-  "sprites/oficio_serra_viga": "oficio_serra_viga"
+  "sprites/oficio_serra_viga": "oficio_serra_viga",
+  "sprites/oficio_encosta_esteio": "oficio_encosta_esteio",
+  "sprites/oficio_encosta_quadros": "oficio_encosta_quadros",
+  "sprites/oficio_encosta_prateleira": "oficio_encosta_prateleira",
+  "sprites/oficio_encosta_cera": "oficio_encosta_cera",
+  "sprites/oficio_encosta_arca": "oficio_encosta_arca",
+  "sprites/oficio_encosta_broa": "oficio_encosta_broa",
+  "sprites/oficio_encosta_cura": "oficio_encosta_cura",
+  "sprites/oficio_encosta_escalda": "oficio_encosta_escalda",
+  "sprites/oficio_encosta_esteira": "oficio_encosta_esteira",
+  "sprites/oficio_encosta_feixes": "oficio_encosta_feixes",
+  "sprites/oficio_encosta_florada": "oficio_encosta_florada",
+  "sprites/oficio_encosta_janela": "oficio_encosta_janela",
+  "sprites/oficio_encosta_latada": "oficio_encosta_latada",
+  "sprites/oficio_encosta_parede": "oficio_encosta_parede",
+  "sprites/oficio_encosta_piso": "oficio_encosta_piso",
+  "sprites/oficio_encosta_sombreiro": "oficio_encosta_sombreiro",
+  "sprites/oficio_encosta_varanda": "oficio_encosta_varanda",
+  "sprites/oficio_encosta_verde": "oficio_encosta_verde",
+  "sprites/oficio_encosta_viga": "oficio_encosta_viga",
+  "sprites/oficio_encosta_pendao": "oficio_encosta_pendao",
+  "sprites/oficio_encosta_trave": "oficio_encosta_trave",
+  "sprites/oficio_encosta_frescas": "oficio_encosta_frescas",
+  "sprites/oficio_encosta_curadas": "oficio_encosta_curadas",
+  "sprites/oficio_encosta_peneira": "oficio_encosta_peneira",
+  "sprites/oficio_encosta_arenito": "oficio_encosta_arenito",
+  "sprites/oficio_encosta_rebentos": "oficio_encosta_rebentos",
+  "sprites/oficio_encosta_pegamento": "oficio_encosta_pegamento",
+  "sprites/oficio_encosta_hastes": "oficio_encosta_hastes",
+  "sprites/oficio_encosta_piso_ceramico": "oficio_encosta_piso_ceramico"
  },
  "regras": {
   "crescimento_monotonico": [

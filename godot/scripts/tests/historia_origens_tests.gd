@@ -120,9 +120,10 @@ func explorar_antes(avatar: String) -> void:
 	menu._ir("diario")
 	await process_frame
 	var dicas := 0
-	for l in menu.corpo.get_children():
+	for l in menu.corpo.find_children("*","Label",true,false):
 		if l is Label and l.text == O.trilha(t).texto:
 			dicas += 1
+			teste(l.is_visible_in_tree() and l.size.x>0, "Pista pessoal visível na lista do Diário")
 			teste(l.get_line_count()*l.get_line_height() <= 24, "Instrução da trilha cabe no Diário")
 	teste(dicas == 1, "Diário mostra a instrução pessoal uma vez")
 	await foto("diario_"+avatar)

@@ -41,6 +41,7 @@ var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
 var oficios:=preload("res://scripts/world/oficios_view.gd").new()
 var feira_vila:=preload("res://scripts/world/feira_vila_view.gd").new()
 var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
+var encosta_view:=preload("res://scripts/world/encosta_view.gd").new()
 var serra_view:=preload("res://scripts/world/serra_view.gd").new()
 var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
@@ -126,6 +127,9 @@ const SPRITES := {
 	"quartzito":{"arte":"sprites/oficio_serra_quartzito","ancora":"pe"},
 	"roselha":{"arte":"sprites/oficio_serra_roselha","ancora":"pe"},
 	"urze":{"arte":"sprites/oficio_serra_urze","ancora":"pe"},
+	"cura":{"arte":"sprites/oficio_encosta_varanda","ancora":"canto","ox":10},
+	"tutor":{"arte":"sprites/oficio_encosta_latada","ancora":"canto","ox":-2},
+	"terreiro_cura":{"arte":"sprites/oficio_encosta_esteira","ancora":"canto","ox":0},
 	"apiario":{"arte":"sprites/oficio_serra_melaria","ancora":"canto","ox":8},
 	"caixa_mel":{"arte":"sprites/oficio_serra_caixa","ancora":"canto","ox":1},
 	"cume":{"arte":"sprites/oficio_serra_mirante","ancora":"canto","ox":-4},
@@ -237,6 +241,9 @@ const SOMBRAS := {
 	"quartzito":{"rx":11,"ry":3,"a":0.30,"dy":0.0},
 	"roselha":{"rx":8,"ry":2,"a":0.25,"dy":0.0},
 	"urze":{"rx":13,"ry":3,"a":0.25,"dy":0.0},
+	"cura":{"rx":42.0,"ry":5.0,"a":0.30,"dy":0.0},
+	"tutor":{"rx":16.0,"ry":4.0,"a":0.28,"dy":0.0},
+	"terreiro_cura":{"rx":24.0,"ry":4.0,"a":0.31,"dy":0.0},
 	"apiario":{"rx":40.0,"ry":4.0,"a":0.24,"dy":0.0},
 	"caixa_mel":{"rx":15.0,"ry":3.0,"a":0.29,"dy":0.0},
 	"cume":{"rx":26.0,"ry":3.0,"a":0.26,"dy":0.0},
@@ -369,6 +376,7 @@ func iniciar(s: Object) -> void:
 			tx=Art.tex("sprites/oficio_mercearia_feirinha")
 		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
+		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		if o.id=="padaria": tx=fornada.telhas(tx)
 		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
 		if capim_pomar:
@@ -413,6 +421,10 @@ func iniciar(s: Object) -> void:
 		sp.position -= no.position
 		if o.id in ["secagem","trancado"]: fibras.fachada(sp,o.id)
 		if o.id=="moinho": fornada.instalar_roda(sp)
+		if o.tipo in ["tutor","terreiro_cura"]:
+			sp.position.x=o.x*T+16-w/2
+			encosta_view.detalhe(sp,o.id)
+			if o.id=="terreiro_cura": encosta_view.orla(terreno,materiais_regionais[1])
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:
@@ -697,6 +709,15 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					terra[c] = true
 			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
+	# Línguas de grama no pátio da cura. O piso lógico continua caminhável.
+	if L.salas.has("cura"):
+		for c in [Vector2i(99,19),Vector2i(103,20),Vector2i(104,20),
+				Vector2i(105,22),Vector2i(105,23),Vector2i(106,23),
+				Vector2i(108,20),Vector2i(109,20),Vector2i(110,20),
+				Vector2i(111,20),Vector2i(112,20),Vector2i(113,20),
+				Vector2i(113,21),Vector2i(114,21),Vector2i(115,21),
+				Vector2i(110,23),Vector2i(110,24),Vector2i(111,24)]:
+			terra.erase(c)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
 	var trilha := Servico.trilha_lago(L)
@@ -1302,6 +1323,7 @@ func atualizar(dt: float) -> void:
 	_local_pe = sim.loc
 	fornada.atualizar(sim,dt)
 	serra_view.atualizar(sim,dt)
+	encosta_view.atualizar(sim)
 	gesto_horta.atualizar(sim,dt)
 	if sim.loc=="casa":
 		janela.atualizar(sim,dt)
@@ -1584,7 +1606,8 @@ func _no_sala(loc: String) -> Node2D:
 	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var exclusiva:=sdm.has("alas") or loc in ["oficina","mercearia"]
 	var tx: Texture2D
-	if loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
+	if loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
+	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)
 	if sdm.has("modular"):
@@ -1600,6 +1623,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
 		if exclusiva: fornada.iluminar(loc,sp)
+		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
 		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
 		if loc=="tinturaria": tintura.montar(no,mundo)

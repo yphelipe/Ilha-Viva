@@ -2248,6 +2248,70 @@
      ]
     }
    ]
+  },
+  "cura": {
+   "funcao": "Casa de Cura",
+   "implantacao": "Entre os tutores e o terreiro [109, 19]",
+   "relacao_fachada": "Porta de duas folhas alinhada à tina [6, 9]",
+   "expansao": "Preservar a passagem para a arca de cura.",
+   "evidencia_projeto": "tools/rota_baunilha.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "banho",
+      "uso": "Banho de água quente",
+      "seed": [
+       1,
+       4
+      ]
+     },
+     {
+      "id": "abafamento",
+      "uso": "Abafamento no linho",
+      "seed": [
+       11,
+       3
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "banho",
+       "abafamento"
+      ],
+      "cells": [
+       [
+        10,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "banho",
+     "uso": "Banho de água quente",
+     "acessos": [
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "abafamento",
+     "uso": "Abafamento no linho",
+     "acessos": [
+      [
+       13,
+       6
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

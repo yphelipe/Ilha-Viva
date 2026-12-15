@@ -1,0 +1,48 @@
+encosta
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.833 p95_ms=2.714 texturas_chao=1 nos=3907
+MARCHA n=240 mediana_ms=23.764 p95_ms=35.555 tela=(1170, 540) pos=(1766.5, 318.0)
+base
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.842 p95_ms=2.792 texturas_chao=1 nos=3896
+MARCHA n=240 mediana_ms=23.132 p95_ms=33.837 tela=(1170, 540) pos=(1766.5, 318.0)
+base
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.886 p95_ms=2.695 texturas_chao=1 nos=3896
+MARCHA n=240 mediana_ms=23.374 p95_ms=34.532 tela=(1170, 540) pos=(1766.5, 318.0)
+encosta
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.886 p95_ms=2.739 texturas_chao=1 nos=3907
+MARCHA n=240 mediana_ms=24.027 p95_ms=33.244 tela=(1170, 540) pos=(1766.5, 318.0)
+encosta
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.855 p95_ms=3.128 texturas_chao=1 nos=3907
+MARCHA n=240 mediana_ms=23.731 p95_ms=32.519 tela=(1170, 540) pos=(1766.5, 318.0)
+base
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PROCESSO mediana_ms=1.914 p95_ms=2.848 texturas_chao=1 nos=3896
+MARCHA n=240 mediana_ms=23.472 p95_ms=29.336 tela=(1170, 540) pos=(1766.5, 318.0)

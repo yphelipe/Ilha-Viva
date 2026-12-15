@@ -321,35 +321,52 @@ func _diario() -> void:
 	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,16),"Calendário",_abrir_calendario,false).name = "abrir_calendario"
 	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
+	# O rodapé permanece tocável, mesmo com quatro rotas em andamento.
+	var painel:=ScrollContainer.new()
+	painel.name="PistasEObjetivos"
+	painel.position=Vector2(0,y)
+	painel.size=Vector2(corpo.size.x,143-y)
+	painel.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	corpo.add_child(painel)
+	var lista:=Control.new()
+	lista.size.x=corpo.size.x-14
+	painel.add_child(lista)
+	y=0
 	var rede:int=sim.RedesTeo.fase(sim)
 	if rede>0 and rede<sim.RedesTeo.FEITO:
-		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Rede do Teo · "+sim.RedesTeo.PASSOS[rede],Color(1,0.86,0.45))
+		Estilo.rotulo(lista,fonte,Vector2(0,y),"Rede do Teo · "+sim.RedesTeo.PASSOS[rede],Color(1,0.86,0.45))
 		y+=16
 	if sim.prog.stats.has(sim.Natureza.VISTA):
-		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Serra · "+sim.Natureza.trilha(sim),Color("ffda80"))
+		Estilo.rotulo(lista,fonte,Vector2(0,y),"Serra · "+sim.Natureza.trilha(sim),Color("ffda80"))
+		y+=16
+	if sim.prog.stats.has(sim.Natureza.VISTA) or sim.prog.stats.has("orquidea_poente") or sim.prog.stats.has("orquidea_leste") or sim.inv.get("vagem_verde",0)>0 or sim.prog.stats.has("corte_poente") or sim.prog.stats.has("corte_leste"):
+		Estilo.rotulo(lista,fonte,Vector2(0,y),"Baunilha · "+sim.Natureza.V.pista(sim),Color("b8e9bc"))
 		y+=16
 	if sim.inv.get("salicornia",0)>0 or sim.prog.stats.get(sim.Natureza.ENTREGA,0)==sim.day:
-		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Foz · "+sim.Natureza.pedido(sim),Color("abe7cc"))
+		Estilo.rotulo(lista,fonte,Vector2(0,y),"Foz · "+sim.Natureza.pedido(sim),Color("abe7cc"))
 		y+=16
-	if ativas.is_empty() and y<=18:
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
+	if ativas.is_empty() and y==0:
+		Estilo.rotulo(lista, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
 		y += 14.0
 	for a in ativas:
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s   %d/%d" % [a.titulo, int(a.atual), int(a.meta)])
+		Estilo.rotulo(lista, fonte, Vector2(0, y), "%s   %d/%d" % [a.titulo, int(a.atual), int(a.meta)])
 		y += 11.0
 		var barra: ColorRect = ColorRect.new()
 		barra.position = Vector2(0, y)
-		barra.size = Vector2(corpo.size.x, 4)
+		barra.size = Vector2(lista.size.x, 4)
 		barra.color = Color(0.17, 0.10, 0.06)
-		corpo.add_child(barra)
+		lista.add_child(barra)
 		var cheia: ColorRect = ColorRect.new()
 		cheia.position = Vector2(1, y + 1)
-		cheia.size = Vector2((corpo.size.x - 2) * float(a.atual) / float(maxi(1, a.meta)), 2)
+		cheia.size = Vector2((lista.size.x - 2) * float(a.atual) / float(maxi(1, a.meta)), 2)
 		cheia.color = Color(0.85, 0.7, 0.25)
-		corpo.add_child(cheia)
+		lista.add_child(cheia)
 		y += 6.0
-		_dica(Vector2(0, y), String(a.texto))
+		var dica:=Estilo.rotulo(lista,fonte,Vector2(0,y),String(a.texto),Color(0.8,0.74,0.6))
+		dica.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		dica.size=Vector2(lista.size.x,24)
 		y += 24.0
+	lista.custom_minimum_size=Vector2(corpo.size.x-14,y)
 	if Progresso.Origens.guiada(sim):
 		Estilo.botao(corpo,fonte,Vector2(0,143),Vector2(100,22),"Minha história",_ir.bind("origem"),false).name="abrir_origem"
 		Estilo.rotulo(corpo,fonte,Vector2(109,149),Progresso.Origens.TITULOS[sim.avatar],Color("ffdf90"))
@@ -537,10 +554,10 @@ func _colecoes() -> void:
 		nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		Estilo.rotulo(corpo, fonte, p + Vector2(39, 16), "Registrado" if e.visto else "Não registrado", Color(0.73, 0.92, 0.59) if e.visto else Color(0.8, 0.74, 0.6))
 	if paginas > 1:
-		var ant: Button = Estilo.botao(corpo, fonte, Vector2(0, 193), Vector2(74, 16), "Anterior", func() -> void: _pagina_colecao(-1), false)
+		var ant: Button = Estilo.botao(corpo, fonte, Vector2(0, 195), Vector2(74, 16), "Anterior", func() -> void: _pagina_colecao(-1), false)
 		ant.name = "colecoes_anterior"
 		ant.disabled = colecao_pagina == 0
-		var prox: Button = Estilo.botao(corpo, fonte, Vector2(340, 193), Vector2(74, 16), "Próxima", func() -> void: _pagina_colecao(1), false)
+		var prox: Button = Estilo.botao(corpo, fonte, Vector2(340, 195), Vector2(74, 16), "Próxima", func() -> void: _pagina_colecao(1), false)
 		prox.name = "colecoes_proxima"
 		prox.disabled = colecao_pagina + 1 >= paginas
 		Estilo.rotulo(corpo, fonte, Vector2(175, 196), "%d/%d" % [colecao_pagina + 1, paginas])

@@ -1,6 +1,7 @@
 extends RefCounted
 ## A planta de sal volta na próxima vazante de outro dia. Nem o relógio
 ## nem as animações retiram a ponte do mapa.
+const V=preload("res://scripts/sim/baunilha.gd")
 const Tx=preload("res://scripts/sim/estoque_tx.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 const VISTA="vista_urze"
@@ -13,6 +14,7 @@ const CORTES=["salina_leste","salina_oeste"]
 const PAGA=96
 
 static func validar(st:Dictionary,dia:int)->bool:
+	if not V.validar(st,dia): return false
 	if st.has(FILTRO) and (not Tx.quantidade_valida(st[FILTRO]) or st[FILTRO]<=0 or st[FILTRO]>(dia+2)*1440): return false
 	if not st.has(VISTA) and (st.has(FILTRO) or st.has(CAIXAS[0]) or st.has(CAIXAS[1])): return false
 	for k in CORTES+CAIXAS+[ENTREGA,VISTA,Broa.MEL]:
@@ -34,6 +36,8 @@ static func pedido(s:Object)->String:
 
 static func contexto(s:Object,c:Vector2i)->Dictionary:
 	if s.tool_name()!="mao": return {}
+	var encosta:=V.contexto(s,c)
+	if not encosta.is_empty(): return encosta
 	if s.loc=="fazenda":
 		var caixa:=indice(c)
 		if c.y==14 and c.x in [87,88,89]:
@@ -77,7 +81,7 @@ static func indice(c:Vector2i)->int:
 	return -1
 
 static func alvo(c:Vector2i)->bool:
-	return c==LOJA or c in RAMOS or indice(c)>=0 or (c.y==14 and c.x in [87,88,89])
+	return V.tutor(c)>=0 or V.mesa(c) or c==LOJA or c in RAMOS or indice(c)>=0 or (c.y==14 and c.x in [87,88,89])
 
 static func fase(s:Object,i:int)->int:
 	var dia:int=s.prog.stats.get(CAIXAS[i],0)
@@ -140,7 +144,7 @@ static func usar(s:Object,ctx:Dictionary)->Dictionary:
 			st[ENTREGA]=s.day
 			s.gold+=PAGA
 			msg="Lúcia · Uma pitada de mar! +96 moedas"
-		_: return erro
+		_: return V.aplicar(s,ctx)
 	if OS.has_feature("android") and OS.is_debug_build():
 		print("ILHA_VIVA_NATUREZA ",ctx.op," ",s.inv.get("salicornia",0)," ",s.inv.get("mel_serra",0))
 	return {"tipo":"natureza","ok":true,"msg":msg}

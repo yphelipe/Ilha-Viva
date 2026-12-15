@@ -1,0 +1,2 @@
+FIBRAS_CELULAS 5068 5320
+MUNDO_MM24_OK 444 estados 48 destinos 4 corpos

@@ -31,7 +31,7 @@ const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao", "machado",
 ## Ferramentas de recurso: o que cada uma pode colher (nenhuma ataca; so toco de arvore ja caida, afloramento solto, capim que rebrota).
 const FERRAMENTAS_RECURSO := {"machado": "toco", "picareta": "pedra_grande", "foice": "capim_alto"}
 const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0, "machado": 4, "picareta": 5, "foice": 2}
-const SALAS_EXTRAS := ["mercearia", "teo", "oficina", "estufa", "celeiro", "tinturaria", "secagem", "trancado", "remendos", "padaria", "moinho", "apiario"]    # MM12-1: ids de salas alem da casa (validacao de save; os dados vem de farm_layout.json -> salas)
+const SALAS_EXTRAS := ["mercearia", "teo", "oficina", "estufa", "celeiro", "tinturaria", "secagem", "trancado", "remendos", "padaria", "moinho", "apiario", "cura"]    # MM12-1: ids de salas alem da casa (validacao de save; os dados vem de farm_layout.json -> salas)
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
 ## culturas: dias para amadurecer (estágios 0..dias), preço de venda, preço da semente
 ## estacoes: indices em ESTACOES onde a cultura pode ser plantada; ao virar para uma estacao fora da lista as plantas morrem (geada/calor).
@@ -157,6 +157,9 @@ const ITENS := {
 	"pedra": {"nome": "Pedra", "tipo": "material"},          # MM17-H1: pedras soltas do terreno (removidas para sempre) ou cantaria do Bento; sem venda
 	"farinha": {"nome": "Farinha de mandioca", "tipo": "processado", "venda": 190},   # MM17-H1: Casa de Beneficiamento (ver data/projetos_propriedade.json)
 	"favo_serra": {"nome":"Favo de urze","tipo":"coleta","venda":28},
+	"vagem_verde": {"nome":"Vagem verde","tipo":"coleta","venda":14},
+	"baunilha": {"nome":"Baunilha curada","tipo":"processado","venda":70},
+	"broa_flor": {"nome":"Broa de baunilha","tipo":"processado","venda":375},
 	"mel_serra": {"nome":"Mel de urze","tipo":"processado","venda":92},
 	"salicornia": {"nome":"Salicórnia","tipo":"coleta","venda":26},
 	"broa": {"nome": "Broa de milho", "tipo": "prato", "venda": 360, "comer": 48},

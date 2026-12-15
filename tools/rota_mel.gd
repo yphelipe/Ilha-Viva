@@ -15,7 +15,7 @@ func manejar(op:String):
 	var ctx:Dictionary=s.contexto()
 	print("SERRA ",s.celula()," ",ctx)
 	assert(ctx.get("op")==op,str(ctx))
-	var item:String={"envasar":"mel_serra","favo":"favo_serra"}.get(op,"")
+	var item:String={"envasar":"mel_serra","favo":"favo_serra","colher_vagem":"vagem_verde","recolher":"baunilha"}.get(op,"")
 	if item!="":
 		var inv:Dictionary=s.inv.duplicate()
 		var stats:Dictionary=s.prog.stats.duplicate()
