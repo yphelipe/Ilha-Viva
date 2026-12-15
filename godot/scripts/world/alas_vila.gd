@@ -61,6 +61,8 @@ static func compor(f,loc:String,sd:Dictionary,vazia:bool)->Image:
 			f.colar(a,"malha_pendente_mm48",0,0,43,33,45,7)
 			f.colar(a,"interior_teo_f1",46,70,53,35,46,77)
 			f.colar(a,"flor_c",0,0,10,12,212,32)
+			f.colar(a,"oficio_teo_leme",0,0,31,32,176,6)
+			f.colar(a,"oficio_teo_candeia",0,0,14,24,209,48)
 			f.colar(a,"malha_pendente_mm48",0,0,43,33,225,136)
 			f.colar(a,"boias_pescadores",0,0,66,36,112,137)
 		"oficina":

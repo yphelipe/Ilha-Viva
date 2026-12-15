@@ -2514,6 +2514,138 @@
      ]
     }
    ]
+  },
+  "estufim": {
+   "funcao": "Casa das Mudas",
+   "implantacao": "No ramal [30, 59]",
+   "relacao_fachada": "Entrada central pelo vão [8, 10]",
+   "expansao": "Manter livre a ligação com a ala de serviço",
+   "evidencia_projeto": "tools/rota36.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "estufa",
+      "uso": "Mesa de estaquia",
+      "seed": [
+       1,
+       5
+      ]
+     },
+     {
+      "id": "umido",
+      "uso": "Rega e enraizamento",
+      "seed": [
+       12,
+       3
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "estufa",
+       "umido"
+      ],
+      "cells": [
+       [
+        11,
+        7
+       ],
+       [
+        11,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "estufa",
+     "uso": "Mesa de estaquia",
+     "acessos": [
+      [
+       4,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "umido",
+     "uso": "Rega e enraizamento",
+     "acessos": [
+      [
+       13,
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  "entreposto": {
+   "funcao": "Entreposto da Mata",
+   "implantacao": "No ramal [82, 16]",
+   "relacao_fachada": "Entrada central pelo vão [5, 9]",
+   "expansao": "Manter livre a ligação com a ala de serviço",
+   "evidencia_projeto": "tools/rota36.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "peso",
+      "uso": "Pesagem",
+      "seed": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "armazem",
+      "uso": "Expedição",
+      "seed": [
+       10,
+       6
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "peso",
+       "armazem"
+      ],
+      "cells": [
+       [
+        9,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "peso",
+     "uso": "Pesagem",
+     "acessos": [
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "armazem",
+     "uso": "Expedição",
+     "acessos": [
+      [
+       15,
+       8
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

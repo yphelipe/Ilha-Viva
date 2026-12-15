@@ -28054,6 +28054,470 @@
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a encosta"
    },
    "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_alfandega": {
+   "file": "godot/art/sprites/oficio_rota_alfandega.png",
+   "w": 108,
+   "h": 71,
+   "sha256": "669bbad1ac1c80f33630a7f54e3df83cd51252962644c6d19778ba899fd88be4",
+   "pixellab_job": "H3_oficio_rota_alfandega:sync",
+   "ledger_id": "H3_oficio_rota_alfandega",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Highly detailed straight SOUTH-facing facade of a spice weigh house, flat frontal elevation. Wide level horizontal red s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_balanca": {
+   "file": "godot/art/sprites/oficio_rota_balanca.png",
+   "w": 44,
+   "h": 42,
+   "sha256": "d080436e1db5370deb6e61141f65139ab96d9fc09aab0947adebdb6e26ab3fc3",
+   "pixellab_job": "H3_oficio_rota_balanca:sync",
+   "ledger_id": "H3_oficio_rota_balanca",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Traditional standing brass balance scale with two shallow brass pans hanging at equal heights, on a heavy navy enamelled",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_bancada": {
+   "file": "godot/art/sprites/oficio_rota_bancada.png",
+   "w": 46,
+   "h": 26,
+   "sha256": "41f7374321ef6dcd9a2b3c31fd958e34590896e1a4bb1a94e1cadc2a1cf85395",
+   "pixellab_job": "H3_oficio_rota_bancada:sync",
+   "ledger_id": "H3_oficio_rota_bancada",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight front potting bench, two parallel dark green trestle legs and broad honey timber worktop with tray of fresh bla",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_brotos": {
+   "file": "godot/art/sprites/oficio_rota_brotos.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "91e56ec75949819dba38f618202e93da02cf857f9dfd4298de2ee3c5af671b90",
+   "pixellab_job": "H3_oficio_rota_brotos:sync",
+   "ledger_id": "H3_oficio_rota_brotos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Shallow wooden nursery tray with three tiny red ceramic seed pots, fresh rounded leaves and two pale plant tags. Straigh",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_caixilho": {
+   "file": "godot/art/sprites/oficio_rota_caixilho.png",
+   "w": 20,
+   "h": 49,
+   "sha256": "244c8a864388d43568a58c112b8be3038e7b78da209b79ff318841fa719b7f00",
+   "pixellab_job": "H3_oficio_rota_caixilho:sync",
+   "ledger_id": "H3_oficio_rota_caixilho",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single tall straight timber post with bamboo binding and broad brass foot plate, thin jade enamel collars. Narrow center",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_cestos": {
+   "file": "godot/art/sprites/oficio_rota_cestos.png",
+   "w": 36,
+   "h": 28,
+   "sha256": "2d7e5deb59f3d22bfc0bb7c2bf35c94fd31fef9f32222872b4b3509f31873496",
+   "pixellab_job": "H3_oficio_rota_cestos:sync",
+   "ledger_id": "H3_oficio_rota_cestos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A short wooden bar with three small hanging propagation pots with green trailing leaves. Wall mounting rail. No wall or ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_claraboia": {
+   "file": "godot/art/sprites/oficio_rota_claraboia.png",
+   "w": 38,
+   "h": 34,
+   "sha256": "f362ba7adf705ef7ca733e371873d59d54a903a0d643f5c8e0c2d6c429f10978",
+   "pixellab_job": "H3_oficio_rota_claraboia:sync",
+   "ledger_id": "H3_oficio_rota_claraboia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Isolated front arched wooden casement window, warm afternoon glass, two open indigo louver shutters, horizontal carved w",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_conves": {
+   "file": "godot/art/sprites/oficio_rota_conves.png",
+   "w": 64,
+   "h": 64,
+   "sha256": "946fd6cde811329939991ef5bf3f229c4837a4dcf3b0bdcfe929ca9952722db6",
+   "pixellab_job": "H3_oficio_rota_conves:sync",
+   "ledger_id": "H3_oficio_rota_conves",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless flat floor texture. Warm honey bamboo slat flooring seen directly overhead. Thin soft seams, long level horizon",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_junco": {
+   "file": "godot/art/sprites/oficio_rota_junco.png",
+   "w": 36,
+   "h": 31,
+   "sha256": "868420c5494cd9ab93d9e73b55a798ba0bf2a329238a4c8098593315eee7c31c",
+   "pixellab_job": "H3_oficio_rota_junco:sync",
+   "ledger_id": "H3_oficio_rota_junco",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wetland cluster of slim curved blue green rushes with two small brown cattail heads, several short yellow stems to one s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_lambril": {
+   "file": "godot/art/sprites/oficio_rota_lambril.png",
+   "w": 80,
+   "h": 48,
+   "sha256": "04262efe16cb35e3d787ba9db071c08fa7226e7e17c677b86ea8c62981c8fc0a",
+   "pixellab_job": "H3_oficio_rota_lambril:sync",
+   "ledger_id": "H3_oficio_rota_lambril",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight on repeating wall texture. Warm creamy ochre lime plaster over lower third of dark walnut plank wainscoting, th",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_manjelica": {
+   "file": "godot/art/sprites/oficio_rota_manjelica.png",
+   "w": 34,
+   "h": 24,
+   "sha256": "7662cff53bc2bad836af820ea9ae9185ab89e30ab6da5829eafb03e5cd55e270",
+   "pixellab_job": "H3_oficio_rota_manjelica:sync",
+   "ledger_id": "H3_oficio_rota_manjelica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small irregular rounded clump of fresh Malagasy periwinkles, glossy oval leaf clusters, five pink star flowers of differ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_muda": {
+   "file": "godot/art/sprites/oficio_rota_muda.png",
+   "w": 16,
+   "h": 26,
+   "sha256": "bb11d079e010aa1cf15d5f1a4e1098041bad7f6ff453133a60125bf7b3d384c2",
+   "pixellab_job": "H3_oficio_rota_muda:sync",
+   "ledger_id": "H3_oficio_rota_muda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small ochre nursery pot with upright lime green saltwort cuttings with coral red tips. Dark soil. Strong iconic silh",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_orquidario": {
+   "file": "godot/art/sprites/oficio_rota_orquidario.png",
+   "w": 106,
+   "h": 84,
+   "sha256": "e278f8c8bcaa9aa981600b4e8a13b9edf5efa83c9bcd2f070632d9dea6ed609b",
+   "pixellab_job": "H3_oficio_rota_orquidario:sync",
+   "ledger_id": "H3_oficio_rota_orquidario",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Richly detailed Madagascar conservatory lodge, elegant raised central dormer over wide arched dark doorway. Stepped deep",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_parede": {
+   "file": "godot/art/sprites/oficio_rota_parede.png",
+   "w": 80,
+   "h": 48,
+   "sha256": "ca6a6c10d735cc298693485ce487956363e3c6e5bab2dcf3959ff0f134034fd3",
+   "pixellab_job": "H3_oficio_rota_parede:sync",
+   "ledger_id": "H3_oficio_rota_parede",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless rectangular straight on wall texture. Aquamarine frosted glass panels divided by thin dark teal muntins, dark t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_pilar": {
+   "file": "godot/art/sprites/oficio_rota_pilar.png",
+   "w": 9,
+   "h": 44,
+   "sha256": "64106dfb37bd9008edbbcc60d94f40079b83efeccc6973e0ad4f6cb1c2bd289d",
+   "pixellab_job": "H3_oficio_rota_pilar:sync",
+   "ledger_id": "H3_oficio_rota_pilar",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single narrow vertical squared mahogany beam with cast iron brackets at top and bottom, golden nail heads. Centered vert",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_piso": {
+   "file": "godot/art/sprites/oficio_rota_piso.png",
+   "w": 64,
+   "h": 64,
+   "sha256": "e1b0d222d0c74233095b8827c551eaece019418368897cf3b7bd5be783b89323",
+   "pixellab_job": "H3_oficio_rota_piso:sync",
+   "ledger_id": "H3_oficio_rota_piso",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Seamless texture of large worn warm grey slate stone flagstones, offset shallow fine muted mortar, blue grey shade, spar",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_ramagem": {
+   "file": "godot/art/sprites/oficio_rota_ramagem.png",
+   "w": 41,
+   "h": 52,
+   "sha256": "4b182afc52e2a8c3e2f4a3f2f430f2710fa4e35f755688b70c6c8da5cec6a285",
+   "pixellab_job": "H3_oficio_rota_ramagem:sync",
+   "ledger_id": "H3_oficio_rota_ramagem",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small tropical tree. Dense asymmetrical broad domed foliage canopy with two tiers of emerald leaf clusters in teal shado",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_regador": {
+   "file": "godot/art/sprites/oficio_rota_regador.png",
+   "w": 22,
+   "h": 32,
+   "sha256": "56dcbfc538c02e6c8f67810a9b51562fcf0d10455a0f01e4d6a0bf108858ec19",
+   "pixellab_job": "H3_oficio_rota_regador:sync",
+   "ledger_id": "H3_oficio_rota_regador",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A blue glazed ceramic rain barrel with thick pale brass rim, still water visible from above, copper tap near foot. No pl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_remessa": {
+   "file": "godot/art/sprites/oficio_rota_remessa.png",
+   "w": 38,
+   "h": 35,
+   "sha256": "89f416b3de130e7c406a6a8985bc99c82437ff4cc6c7e0161730f2a443a7dd55",
+   "pixellab_job": "H3_oficio_rota_remessa:sync",
+   "ledger_id": "H3_oficio_rota_remessa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight rustic dispatch counter, horizontal worn timber top, dark blue painted chest with brass hinges, open shipping l",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_samambaia": {
+   "file": "godot/art/sprites/oficio_rota_samambaia.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "9d0d68e04c738cf151baae2e94d90ee63346beda8550323a008082c8dbfd4ac5",
+   "pixellab_job": "H3_oficio_rota_samambaia:sync",
+   "ledger_id": "H3_oficio_rota_samambaia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Low spreading crown of lush deep forest fern, asymmetric feathery arching fronds, two curled pale green fiddleheads poki",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rota_volume": {
+   "file": "godot/art/sprites/oficio_rota_volume.png",
+   "w": 40,
+   "h": 38,
+   "sha256": "1cb4535dabda63cb66c33b55e997d8227a81cfb45ee5b57ac91a248b41804001",
+   "pixellab_job": "H3_oficio_rota_volume:sync",
+   "ledger_id": "H3_oficio_rota_volume",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wide level horizontal merchant packing counter, teak panel front, dark iron corner strapping and golden brass key hole. ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 26 e 33 para balcões, 03 e 07 para volumes, 24 e 46 para bordas. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ROTA_DAS_MUDAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rota"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "rejeitados/oficios_exclusivos/oficio_rota_sombrite": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_rota_sombrite.png",
+   "w": 92,
+   "h": 72,
+   "sha256": "781174d54f1f1780732bd6540802c10e9a6cb49a80ddcabc3036b319ab22a8af",
+   "pixellab_job": "H3_oficio_rota_sombrite:sync",
+   "ledger_id": "H3_oficio_rota_sombrite",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A small rural Madagascar plant nursery house. Broad half-round jade glasshouse roof with raised ivory bamboo hoops, gree",
+   "selecao_oficios": "Fachada plana sem profundidade de cobertura."
+  },
+  "rejeitados/oficios_exclusivos/oficio_rota_deposito": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_rota_deposito.png",
+   "w": 101,
+   "h": 87,
+   "sha256": "e9fabdaaea0c87e226c2b5f154e6b6e16b000bbcbe02d6de18ee6fd062dd751a",
+   "pixellab_job": "H3_oficio_rota_deposito:sync",
+   "ledger_id": "H3_oficio_rota_deposito",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Intricate Malagasy growers trading post building. Asymmetric tall granary loft on the LEFT with louvered cross-braced ga",
+   "selecao_oficios": "Rotação diagonal."
+  },
+  "rejeitados/oficios_exclusivos/oficio_rota_embondeiro": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_rota_embondeiro.png",
+   "w": 36,
+   "h": 52,
+   "sha256": "66569c8ebcdf944782ac4f9133954847e1d1b34393177d401ce928a99d16763c",
+   "pixellab_job": "H3_oficio_rota_embondeiro:sync",
+   "ledger_id": "H3_oficio_rota_embondeiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Small coastal Madagascar screw pine. Curved pale stilt roots, two unequal whorls of long narrow cascading blades, blue g",
+   "selecao_oficios": "Porte de conífera."
+  },
+  "rejeitados/oficios_exclusivos/oficio_rota_vereda": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_rota_vereda.png",
+   "w": 22,
+   "h": 16,
+   "sha256": "cb1fc639559e54bf5daa87fe5ae96bcec4364aa5e6a49709fff4d971d1d020b8",
+   "pixellab_job": "H3_oficio_rota_vereda:sync",
+   "ledger_id": "H3_oficio_rota_vereda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Very low ragged patch of warm ochre worn earth with a thin crescent of bristly short olive grass and three pebbles at on",
+   "selecao_oficios": "Parece um pacote, sem transição natural."
+  },
+  "rejeitados/oficios_exclusivos/oficio_rota_musgo": {
+   "file": "art_rejeitados/oficios_exclusivos/oficio_rota_musgo.png",
+   "w": 25,
+   "h": 19,
+   "sha256": "285f7115571df23444be64ae91fbdddc4dd01b07510a495a12619d28cc4b9f57",
+   "pixellab_job": "H3_oficio_rota_musgo:sync",
+   "ledger_id": "H3_oficio_rota_musgo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A small low ragged grassy fringe of five uneven moss tufts, three dark grass blades left. Thin arc along bottom of a pat",
+   "selecao_oficios": "Floreira diagonal sem encaixe na bancada."
   }
  },
  "verificacao_mm27": {

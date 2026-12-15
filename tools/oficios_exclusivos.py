@@ -76,9 +76,17 @@ def main():
     def conciliada(e):
         if e['status']=="settled" and e.get("actual")==1:
             return True
-        # Única falha HTTP confirmada pelo GET de saldo. Mantém o ID gasto
+        # Falhas HTTP confirmadas pelo GET de saldo. Mantém o ID gasto
         # bloqueado mesmo sem débito e não dá exceção a outras falhas.
-        return (e.get("job_id")=="H3_oficio_remendos_piso:http500"
+        falhas_sem_imagem = {
+            "H3_oficio_rota_saibro":"38ef152dd1d2d915f6633c3950d2c14f8e56e4f6b64ed6eaa9585872ca8c8ea4",
+            "H3_oficio_rota_parque":"fe9f02692d6c0163d6f9552d3ddc0c82a25eff4195142400344d9c2dd146ecce",
+        }
+        sem_imagem = (e["id"] in falhas_sem_imagem
+                      and e.get("job_id")==e["id"]+":http502"
+                      and e.get("request_sha256")==falhas_sem_imagem[e["id"]]
+                      and "You were not charged." in e.get("error",""))
+        return ((e.get("job_id")=="H3_oficio_remendos_piso:http500" or sem_imagem)
                 and e["status"]=="failed" and e.get("actual")==0
                 and e["balance_before"]==e["balance_after"])
     if not all(conciliada(e) for e in entradas):

@@ -1,4 +1,5 @@
 extends RefCounted
+const R=preload("res://scripts/sim/rota_mudas.gd")
 ## A planta de sal volta na próxima vazante de outro dia. Nem o relógio
 ## nem as animações retiram a ponte do mapa.
 const V=preload("res://scripts/sim/baunilha.gd")
@@ -14,7 +15,7 @@ const CORTES=["salina_leste","salina_oeste"]
 const PAGA=96
 
 static func validar(st:Dictionary,dia:int)->bool:
-	if not V.validar(st,dia): return false
+	if not R.validar(st,dia) or not V.validar(st,dia): return false
 	if st.has(FILTRO) and (not Tx.quantidade_valida(st[FILTRO]) or st[FILTRO]<=0 or st[FILTRO]>(dia+2)*1440): return false
 	if not st.has(VISTA) and (st.has(FILTRO) or st.has(CAIXAS[0]) or st.has(CAIXAS[1])): return false
 	for k in CORTES+CAIXAS+[ENTREGA,VISTA,Broa.MEL]:
@@ -36,6 +37,7 @@ static func pedido(s:Object)->String:
 
 static func contexto(s:Object,c:Vector2i)->Dictionary:
 	if s.tool_name()!="mao": return {}
+	if s.loc in R.SALAS: return R.contexto(s,c)
 	var encosta:=V.contexto(s,c)
 	if not encosta.is_empty(): return encosta
 	if s.loc=="fazenda":
@@ -108,6 +110,7 @@ static func acao(s:Object,op:String,titulo:String)->Dictionary:
 static func usar(s:Object,ctx:Dictionary)->Dictionary:
 	var erro:={"tipo":"natureza","ok":false,"motivo":"nada_aqui"}
 	if ctx.get("tipo")!="natureza" or ctx!=s.contexto() or not s._pe_livre(s.pos): return erro
+	if s.loc in R.SALAS: return R.aplicar(s,ctx)
 	var st:Dictionary=s.prog.stats
 	var msg:=""
 	var cheio:={"tipo":"natureza","ok":false,"motivo":"limite_quantidade"}

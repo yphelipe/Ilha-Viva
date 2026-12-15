@@ -39,11 +39,17 @@ def conferir(d):
     from padaria_moinho import montar as montar_broa, desfazer as desfazer_broa, SEDES
     novo = d
     d = json.loads(json.dumps(novo))
+    import rota_mudas
+    rota_mudas.desfazer(d)
+    encosta=json.loads(json.dumps(d))
+    assert len(encosta["mundo"]["destinos"])==48
     from rotas_natureza import desfazer, montar as ampliar, MANGUE, ILHAS, PONTES
     desfazer(d)
     assert len(d['mundo']['destinos'])==40
     copia=json.loads(json.dumps(d))
     ampliar(copia)
+    assert json.loads(json.dumps(copia))==encosta
+    rota_mudas.montar(copia)
     assert json.loads(json.dumps(copia))==novo
     import arquitetura_vila
     arquitetura_vila.desfazer(d["salas"])
@@ -113,6 +119,7 @@ def conferir(d):
     from rotas_natureza import montar as recompor
     recompor(copia)
     arquitetura_vila.montar(copia["salas"])
+    rota_mudas.montar(copia)
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
@@ -184,7 +191,7 @@ def conferir(d):
     assert len(atual['mundo']['destinos']) == 34+len(fibras)
     d = novo
     m = d['mundo']
-    assert len(m['destinos']) == 34+len(fibras)+len(SEDES)+len(MANGUE)+3+3 and m['destinos']['cabo']==[120,48]
+    assert len(m['destinos']) == 34+len(fibras)+len(SEDES)+len(MANGUE)+3+3+len(rota_mudas.PORTAS) and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0

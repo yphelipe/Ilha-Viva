@@ -342,6 +342,9 @@ func _diario() -> void:
 	if sim.prog.stats.has(sim.Natureza.VISTA) or sim.prog.stats.has("orquidea_poente") or sim.prog.stats.has("orquidea_leste") or sim.inv.get("vagem_verde",0)>0 or sim.prog.stats.has("corte_poente") or sim.prog.stats.has("corte_leste"):
 		Estilo.rotulo(lista,fonte,Vector2(0,y),"Baunilha · "+sim.Natureza.V.pista(sim),Color("b8e9bc"))
 		y+=16
+	if sim.prog.stats.has(sim.Viveiro.ABERTURA) or sim.inv.get("salicornia",0)>0:
+		Estilo.rotulo(lista,fonte,Vector2(0,y),"Mudas · "+sim.Natureza.R.pista(sim),Color("b8e9bc"))
+		y+=16
 	if sim.inv.get("salicornia",0)>0 or sim.prog.stats.get(sim.Natureza.ENTREGA,0)==sim.day:
 		Estilo.rotulo(lista,fonte,Vector2(0,y),"Foz · "+sim.Natureza.pedido(sim),Color("abe7cc"))
 		y+=16

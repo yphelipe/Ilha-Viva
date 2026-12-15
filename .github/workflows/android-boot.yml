@@ -63,6 +63,18 @@ jobs:
           timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_arquitetura.gd" 2>&1 | tee "$COSTA_OUT/log"
           grep -q '^ARQUITETURA_OK' "$COSTA_OUT/log"
           if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+      - name: "Rota das Mudas | quatro pontos físicos por protagonista"
+        if: github.ref_name == 'novo-rpg/rota-vila-foz-encosta'
+        run: |
+          set -euo pipefail
+          export SLOTS36="$RUNNER_TEMP/mudas"
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$PWD/boot_out/mudas/$ROTA_AVATAR" XDG_DATA_HOME="$RUNNER_TEMP/dados-$ROTA_AVATAR"
+            mkdir -p "$SLOTS36" "$COSTA_OUT" "$XDG_DATA_HOME"
+            timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota36.gd" 2>&1 | tee "$COSTA_OUT/log"
+            grep -q '^ROTA36_OK ' "$COSTA_OUT/log"
+            if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+          done
       - name: Colher, moer, assar, vender e guardar o slot da retirada
         if: github.ref_name == 'novo-rpg/padaria-moinho' || github.ref_name == 'novo-rpg/encosta-baunilha' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta'
         shell: bash
@@ -226,6 +238,7 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/baunilha.json" boot_out/android --baunilha; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/mudas_android.py "$RUNNER_TEMP/mudas" boot_out/android/mudas; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/alas-vila-revisao" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then python3 -B tools/quadra_android_g2b.py boot_out/vila boot_out/android --vila; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi

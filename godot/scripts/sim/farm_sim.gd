@@ -941,7 +941,7 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
-	if loc in ["cura","apiario","padaria"] or (loc=="fazenda" and Natureza.alvo(c)):
+	if loc in ["cura","apiario","padaria","estufim","entreposto"] or (loc=="fazenda" and Natureza.alvo(c)):
 		var regional:=Natureza.contexto(self,c)
 		if not regional.is_empty(): return regional
 	if loc in ["padaria","moinho"] or (loc=="fazenda" and c==Broa.FEIRA):
@@ -3492,7 +3492,7 @@ func de_dict(d: Variant) -> String:
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["cura","tutor_poente","tutor_leste","terreiro_cura","apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
+			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["estufim","entreposto","mb_mangueira_080","mb_jacaranda_115","mb_mangueira_117","mb_mangueira_118","cura","tutor_poente","tutor_leste","terreiro_cura","apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

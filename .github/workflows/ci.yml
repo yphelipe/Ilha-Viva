@@ -222,11 +222,12 @@ jobs:
       - name: "Alas, circulação, estoque e virada da fornada"
         run: |
           set -eo pipefail
-          for prova in alas_broa virada_broa legado_serra legado_baunilha; do
+          for prova in alas_broa virada_broa legado_serra legado_baunilha legado_mudas; do
             timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$prova.gd" 2>&1 | tee "$prova.log"
             if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$prova.log"; then exit 1; fi
           done
           grep -q '^ALAS_RESULTADO movimentos=1696 migrados=0 falhas=0$' alas_broa.log
+          for modo in historia vida_livre; do grep -q "^LEGADO_MUDAS_OK $modo bases=32 mares=2 destinos=50$" legado_mudas.log; done
           for modo in historia vida_livre; do grep -q "^VIRADA_BROA_OK $modo dia=113 receita=360$" virada_broa.log; done
           for modo in historia vida_livre; do grep -q "^LEGADO_SERRA_OK $modo migrados=25 dia=113$" legado_serra.log; done
           for modo in historia vida_livre; do grep -q "^LEGADO_BAUNILHA_OK $modo migrados=24 dia=113$" legado_baunilha.log; done
