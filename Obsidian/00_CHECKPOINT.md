@@ -1,4 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 15/12 · Rota das Mudas · #36 e PR #37
+
+Branch `novo-rpg/rota-vila-foz-encosta`, integração isolada das origens #33 e #35 sobre acf02925. [PR #37 em rascunho](https://github.com/yphelipe/Ilha-Viva/pull/37). Jogo 1e1c19a0 e prova consolidada a22e37b4, sem merge. [Pátio, passagens, vídeo e resultados](ROTA_DAS_MUDAS.md#passagens-e-pátio). Casa das Mudas e Entreposto da Mata, encomenda persistente, vaso e fala única de Lúcia. 50 destinos nas duas marés. PixelLab 505,6 → 479,6, 21 peças ativas. [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983591) e [emulador API 35 offline](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574) aprovados. [APK ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574/artifacts/16869151458) de 41.504.009 bytes, +0,130995 MB sobre a base, +0,062556 MB sobre #35. Pendentes aparelho físico, revisão de direção visual e avaliação de descoberta da trilha por jogadores novos.
+
 ## Alas da vila · revisão isolada #33
 
 Base 893a40c2 de padaria-moinho, jogo 51da1dd7, QA 72a175d5 e 4a857a15. Integra a iluminação paralela e isola a leitura da carta no HUD. Casa de Teo, oficina de Bento e mercearia de Lúcia remontadas. Porta de serviço para o galpão, juncos ocultos em interiores, toque local e revisão de saves. [Evidências, limites e comparação 01–10](evidencias/arquitetura_vila/README.md).

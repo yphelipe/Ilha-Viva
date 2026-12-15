@@ -4,7 +4,7 @@ Integração experimental de #33 e #35 sobre acf02925, sem alterar as origens. A
 
 O ZIP das 17h12 foi conferido localmente, com o catálogo MM40B e a régua de 83 referências. 03, 07 e 83 orientaram o volume frontal. 26 e 33 orientaram a separação de balcões e vitrines. 24, 46, 50, 77 e as margens 62, 64 e 70 orientaram o caminho e a vegetação. Nenhum pixel externo foi incluído no jogo nem enviado como guia.
 
-Primeiro ensaio da integração em Godot 4.6.3 com ambos os avatares. Em cada ramo independente da mesma colheita a mão e o toque lançaram um pagamento único de 165 moedas. As três colunas ao sul do balcão são válidas. O ensaio Android tem sua própria matriz, com saves gerados pela caminhada. Aguardando CI.
+Primeiro ensaio da integração em Godot 4.6.3 com ambos os avatares. Em cada ramo independente da mesma colheita a mão e o toque lançaram um pagamento único de 165 moedas. As três colunas ao sul do balcão são válidas. O ensaio Android tem sua própria matriz, com saves gerados pela caminhada. Resultado ao final desta página.
 
 PixelLab de 505,6 para 479,6. 26 PNGs, 21 usados, cinco descartes e dois retornos transparentes sem débito. Originais e respostas em ledger/oficios_exclusivos. Aprovação em cena significa triagem técnica pelo executor sob delegação. Não atribui aprovação pessoal a Yan.
 
@@ -114,3 +114,25 @@ A linha da cama mostra partida e chegada, em momentos distintos. [História](rot
 * [Percurso real](../tools/acessos36.gd) sai do início da carreira. Em ambas as partidas percorre a casa, a cerca e o tabuleiro do Pomar com eventos de toque e arrasto. Nos trechos de ligação usa o planejador normal do jogo. Não escreve na posição. Testa o retorno, a confirmação do sono e a retomada.
 * [Teste de contato](../tools/contorno36.gd) usa posições controladas a 10, 30 e 60 Hz. Por perfil, cinco acessos, dois lados e oito desvios de 0 a 7 px totalizam 240 entradas. Outros 18 casos tentam atravessar paredes, água e cerca. Um gesto manual cancela o toque antes de chegar à escada. [Resultados dos dois perfis, migração, canal e cadência](rota36/acessos/limites.txt).
 * [Filme da revisão](rota36/percurso.mp4) com 619 quadros, 1170 × 540, 10 quadros/s. É a captura no Godot desktop de uma rota contínua da segunda manhã. A prova Android usa o APK instalado no emulador e os slots gerados ao jogar.
+
+## Validação da revisão a22e37b4
+
+[CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983591) e [Android em modo avião](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574) passaram. Código de jogo de 1e1c19a0, verificações e evidências em a22e37b4. O PR #37 segue em rascunho. As versões de origem foram preservadas.
+
+* [APK ARM64 de teste, 0.1.72-debug](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574/artifacts/16869151458) e [evidências do Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574/artifacts/16869306149). APK assinado instalado no emulador API 35, perfil Pixel 5 x86_64 com suporte a ARM64, 1170 × 540, sem permissão de internet. PSS registrado de 624.186 KiB. Sem ensaio em aparelho físico. Os links são do GitHub Actions. O armazenamento recusou o download local com HTTP 403. A medição e o hash abaixo vêm do executor.
+* A primeira tentativa de 1e1c19a0 abriu o jogo, mas não confirmou o toque em Vida livre. No emulador, a seleção do perfil agora usa um único contato de 120 ms sem movimento e verifica o quadro confirmado pelo Godot. Continuam obrigatórias as três seleções. A prova anterior também apontou duas falhas de teste. O perfil feminino é o valor padrão quando faltava a chave no save. O ensaio de uma região concluída continuava indevidamente para a prova do quadro da praça.
+* O [ensaio Android do balcão](../tools/mudas_android.py) usa os saves da rota do Godot desktop em quatro posições por perfil. Nas duas carreiras o emulador aprova a aproximação sem consumir, cancelamento pelo analógico, saída e reentrada, retomadas antes e depois da entrega, centro e duas laterais com A e toque, inclusive toque duplo. Doze ramificações independentes. Cada entrega reduz 1 nabo a 0 e leva 270 moedas a 435 uma vez. A prova dos quatro atritos P0 foi executada no Godot desktop e na CI. Não há gravação de um jogador físico percorrendo esses quatro pontos no celular.
+* A jogada local em paralelo a outras cenas falhou no critério de mais de 60 quadros de Teo com 33 observações e máximo de 4,01 px. O [teste de frequência](rota36/acessos/limites.txt) deu 112 px em 3,3 s em todas as taxas. Com o mesmo limite, [30 Hz simulados](rota36/acessos/qa30.txt) deram 96 quadros e máximo 1,13 px. Em [cadência livre isolada](rota36/acessos/qasolo.txt), 77 e 2,80 px. Ambas as jogadas locais passaram em 288 verificações, sem arte faltando. [A CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983591/job/152442639235) registrou 92 quadros, máximo 1,42 px e QA_FIM falhas=0, incluindo desempenho e verificação de nós em etapa separada.
+* A montagem de interiores legados usa a estrutura modular quando não há alas. A prova MM34 voltou a registrar praça, visitas e porte no jogo. Foram 630 verificações locais sem erro.
+
+### Tamanho assinado
+
+|Base comparável|Antes em bytes|Depois em bytes|Δ MB decimal|Δ %|Destinos|
+|---|---:|---:|---:|---:|---:|
+|acf02925|41.373.014|41.504.009|+0,130995|+0,3166%|45 → 50|
+|#35 · 1081a760|41.441.453|41.504.009|+0,062556|+0,1510%|48 → 50|
+|MM48 · bafea32|40.660.407|41.504.009|+0,843602|+2,0748%|28 → 50|
+
+SHA-256 do APK segundo o executor `95af1e9db49e945fdd34b22928f1a97139d2d16459a1d949d53b0e7466a591ca`. A auditoria identificou 21 texturas da rota em 15.488 bytes compactados, incluídas nas 182 de ofícios. O áudio permanece com 10.285.193 bytes. A diferença física inclui o empacotamento. Crescimento útil estimado de 479.876 bytes sobre MM48, faltando pelo menos 19.520.124 para o marco útil e 358.495.991 bytes físicos até 400 MB. Expansão parcial nessa métrica. Nenhum arquivo de prova foi adicionado como recurso para aumentar o peso.
+
+Consulta final gratuita de saldo em 15/12, 479,6 créditos, ledger conciliado e nenhuma pendência local. [Recibos, originais, tamanhos e descartes](rota36/recibos.md). Sem novo débito para o pátio, acessos ou regressões.

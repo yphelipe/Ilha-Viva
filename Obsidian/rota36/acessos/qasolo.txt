@@ -1,0 +1,290 @@
+PASS apoio no plano físico da cena: 01_inicio
+PASS apoio no plano físico da cena: 00_mapa_geral
+PASS cena inedita (Teo presente no inicio: true)
+PASS cena iniciou e congelou o jogo ()
+PASS nao inicia duas cenas ao mesmo tempo
+PASS Teo aparece na cena
+PASS HUD e controles escondidos durante a cena (cinema)
+PASS apoio no plano físico da cena: c5_01_inicio
+PASS H1: Teo fala com o retrato PixelLab ao lado da caixa
+PASS apoio no plano físico da cena: c5_02_fala
+PASS H1: a jogadora fala sem retrato (sem arte, sem placeholder)
+PASS a cena terminou e devolveu o jogo (HUD de volta)
+PASS 3 falas exibidas e confirmadas (3)
+PASS H1: cada fala tocou o som 'fala' (3)
+PASS atores andam sem teleporte (maior passo por quadro 8.1 px)
+PASS Teo andou ate perto do jogador (x 168) e a camera acompanhou (64 px)
+PASS cena marcada como vista: nao repete
+PASS estado restaurado (jogador (120.0, 158.0)/(120.0, 158.0), Teo (981.3798, 190.0)/(981.3798, 190.0) presente true/true, camera <null>)
+PASS reproducao forcada inicia
+PASS pular encerra na hora e restaura o estado (jogador (120.0, 158.0)/(120.0, 158.0), Teo (987.713, 190.0)/(984.2471, 190.0))
+PASS apoio no plano físico da cena: c5_03_depois
+PASS anda ate (10, 11) para enxada
+PASS enxada em (10, 12) (ctx lavrar)
+PASS anda ate (10, 14) para enxada
+PASS enxada em (10, 13) (ctx lavrar)
+PASS anda ate (11, 11) para enxada
+PASS enxada em (11, 12) (ctx lavrar)
+PASS anda ate (11, 14) para enxada
+PASS enxada em (11, 13) (ctx lavrar)
+PASS anda ate (12, 11) para enxada
+PASS enxada em (12, 12) (ctx lavrar)
+PASS anda ate (12, 14) para enxada
+PASS enxada em (12, 13) (ctx lavrar)
+PASS anda ate (10, 11) para sementes
+PASS sementes em (10, 12) (ctx plantar)
+PASS anda ate (10, 14) para sementes
+PASS sementes em (10, 13) (ctx plantar)
+PASS anda ate (11, 11) para sementes
+PASS sementes em (11, 12) (ctx plantar)
+PASS anda ate (11, 14) para sementes
+PASS sementes em (11, 13) (ctx plantar)
+PASS anda ate (12, 11) para sementes
+PASS sementes em (12, 12) (ctx plantar)
+PASS anda ate (12, 14) para sementes
+PASS sementes em (12, 13) (ctx plantar)
+PASS anda ate (10, 11) para regador
+PASS regador em (10, 12) (ctx regar)
+PASS anda ate (10, 14) para regador
+PASS regador em (10, 13) (ctx regar)
+PASS anda ate (11, 11) para regador
+PASS regador em (11, 12) (ctx regar)
+PASS anda ate (11, 14) para regador
+PASS regador em (11, 13) (ctx regar)
+PASS anda ate (12, 11) para regador
+PASS regador em (12, 12) (ctx regar)
+PASS anda ate (12, 14) para regador
+PASS regador em (12, 13) (ctx regar)
+PASS lavrou 6/6 celulas
+PASS caminhada real: 526 quadros, 1050 px
+PASS apoio no plano físico da cena: 02_campo
+PASS entra na casa pela porta
+PASS apoio no plano físico da cena: 05_interior
+PASS anda ate a despensa
+PASS contexto despensa no móvel
+PASS despensa abre e pausa
+PASS guardou semente por toque
+PASS apoio no plano físico da cena: 05b_despensa
+PASS retirou sem perder itens
+PASS chega ao pe da cama
+PASS dormiu: dia 2 (Primavera 2)
+PASS sai pela porta
+PASS cultura (10, 12) cresceu 1 dia
+PASS cultura (10, 13) cresceu 1 dia
+PASS cultura (11, 12) cresceu 1 dia
+PASS cultura (11, 13) cresceu 1 dia
+PASS cultura (12, 12) cresceu 1 dia
+PASS cultura (12, 13) cresceu 1 dia
+PASS anda ate a porta do galinheiro
+PASS apoio no plano físico da cena: 04_galinheiro
+PASS pegou 2 ovos (ctx ovos)
+PASS deu racao as 2 galinhas (6 + 4 da missao Bom dia, galinhas - 2)
+PASS anda pela porteira e pela estrada ate a placa
+PASS trajeto longo percorrido: 527 px
+PASS de frente para a placa: catalogo
+PASS menu do catalogo abriu e pausou o jogo
+PASS apoio no plano físico da cena: 20_catalogo
+PASS catalogo dinamico mostra a primeira pagina (5 de 24 entradas)
+PASS toque comprou racao: -24 moedas, entrega pendente
+PASS apoio no plano físico da cena: 21_catalogo_compra
+PASS fechar devolve o jogo
+PASS volta para casa andando
+PASS pe da cama
+PASS dia 3: racao entregue (inv 14)
+PASS sai de casa
+PASS Teo ainda nao esta no mapa antes de a rotina comecar
+PASS Teo apareceu e chegou ao ponto da manha (lagoa do povoado) ((65, 9))
+PASS chegada continua: maior passo 2.80 px/quadro (VEL x dt do quadro, <12; um teleporte passaria de 16 px), 77 quadros andando
+PASS apoio no plano físico da cena: 30_teo_chega
+PASS ha celula livre ao lado do Teo
+PASS anda ate o Teo
+PASS de frente para o Teo: ofereceu Conversar (Conversar com Teo)
+PASS dialogo abriu e pausou o jogo
+PASS dialogo do Teo mostra o retrato PixelLab
+PASS apoio no plano físico da cena: 31_dialogo_teo
+PASS primeira conversa rendeu +20
+PASS apoio no plano físico da cena: 32_dialogo_presentes_vazio
+PASS fechar o dialogo devolve o jogo
+PASS ha flor alcancavel (vflor0_2)
+PASS anda ate a flor
+PASS apoio no plano físico da cena: 33_flor_antes
+PASS colheu a flor (ctx colher_flor)
+PASS a flor colhida sumiu da cena
+PASS apoio no plano físico da cena: 34_flor_depois
+PASS ha margem de lagoa alcancavel
+PASS anda ate a margem da lagoa
+PASS de frente para a agua com a mao: pescar
+PASS mini-jogo de pesca abriu e custou energia
+PASS apoio no plano físico da cena: 35_pesca_espera
+PASS o peixe mordeu depois da espera
+PASS apoio no plano físico da cena: 36_pesca_mordida
+PASS fisgou: o duelo da linha comeca
+PASS apoio no plano físico da cena: 36b_pesca_duelo
+PASS venceu o duelo da linha (267 quadros)
+PASS fisgou: +1 peixe no inventario
+PASS apoio no plano físico da cena: 37_pesca_resultado
+PASS mini-jogo terminou e rendeu xp de pesca (4)
+PASS sai do corredor da lagoa para a estrada (nao bloquear o Teo)
+PASS Teo chegou ao almoco na praca e parou
+PASS Teo continua no mapa durante o dia ((58, 21))
+PASS anda ate o Teo com o peixe
+PASS dialogo de novo
+PASS apoio no plano físico da cena: 38_presentear
+PASS presenteou bagre: +20 amizade (reacao neutro)
+PASS apoio no plano físico da cena: 39_presente_reacao
+PASS entra em casa para cozinhar
+PASS anda ate o fogao
+PASS de frente para o fogao: cozinhar
+PASS tela de cozinha abriu
+PASS apoio no plano físico da cena: 40_cozinha
+PASS cozinhou omelete com os ovos do galinheiro
+PASS apoio no plano físico da cena: 41_cozinha_pronto
+PASS toque no botao de menu abriu o menu e pausou
+PASS apoio no plano físico da cena: 42_menu_mochila
+PASS mochila: omelete aparece como slot da grade
+PASS botao comer omelete disponivel
+PASS comer pelo menu recupera energia (45)
+PASS apoio no plano físico da cena: 43_menu_comeu
+PASS apoio no plano físico da cena: 44_menu_pericias
+PASS apoio no plano físico da cena: 45_menu_amigos
+PASS apoio no plano físico da cena: 46_menu_opcoes
+PASS fechar o menu devolve o jogo
+PASS salvou o estado MM03
+PASS recarregou amizade e perícias
+PASS sai de casa de novo
+PASS apoio no plano físico da cena: 03_colheita
+PASS apoio no plano físico da cena: 10_primavera_sol
+PASS apoio no plano físico da cena: 11_primavera_chuva
+PASS apoio no plano físico da cena: 12_verao
+PASS apoio no plano físico da cena: 13_outono
+PASS apoio no plano físico da cena: 14_inverno_neve
+PASS apoio no plano físico da cena: 15_inverno_sol
+PASS apoio no plano físico da cena: anim_hoe_baixo
+PASS apoio no plano físico da cena: anim_hoe_cima
+PASS apoio no plano físico da cena: anim_hoe_dir
+PASS apoio no plano físico da cena: anim_hoe_esq
+PASS apoio no plano físico da cena: anim_water_baixo
+PASS apoio no plano físico da cena: anim_water_cima
+PASS apoio no plano físico da cena: anim_water_dir
+PASS apoio no plano físico da cena: anim_water_esq
+PASS apoio no plano físico da cena: anim_harvest_baixo
+PASS apoio no plano físico da cena: anim_harvest_cima
+PASS apoio no plano físico da cena: anim_harvest_dir
+PASS apoio no plano físico da cena: anim_harvest_esq
+PASS ha pedra coletavel alcancavel andando
+PASS caminha ate a pedra solta
+PASS mao junta a pedra e ela some do mapa
+PASS caminha ate a ruina
+PASS contexto da ruina oferece a reforma (obra)
+PASS tela da obra abriu e pausou o jogo
+PASS apoio no plano físico da cena: h1_obra_dialogo_cabana
+PASS botao Construir cobra e registra a obra
+PASS fechar a tela devolve o jogo
+PASS apoio no plano físico da cena: h1_canteiro_cabana
+PASS reforma concluida apos o prazo (dormindo)
+PASS apoio no plano físico da cena: h1_cabana_pronta
+PASS caminha ate a Casa de Beneficiamento
+PASS tela do beneficiamento abriu
+PASS apoio no plano físico da cena: h1_beneficiamento
+PASS botao Processar inicia a farinha
+PASS com produto pronto o contexto da mao e recolher (ben_recolher)
+PASS mao recolhe a farinha pronta direto, sem abrir a tela
+PASS caminha ate a placa do lote da Nascente
+PASS tela da obra do lote abriu
+PASS lote livre oferece escolha celeiro/estufa
+PASS apoio no plano físico da cena: h1_obra_dialogo_lote
+PASS Construir encomenda o celeiro no lote
+PASS apoio no plano físico da cena: h1_canteiro_celeiro
+PASS celeiro pronto apos o prazo
+PASS apoio no plano físico da cena: h1_celeiro_pronto
+PASS entra no celeiro andando pela porta
+PASS apoio no plano físico da cena: h1_celeiro_interior
+PASS caminha ate o cocho de racao
+PASS mao abastece o silo dentro do celeiro (20)
+PASS apoio no plano físico da cena: h1_celeiro_cocho
+PASS sai do celeiro pelo portao
+PASS caminha ate a placa do lote do Meio
+PASS tela da obra da estufa abriu (lote livre)
+PASS ha botao Construir
+PASS celeiro ja construido: so a estufa resta neste lote
+PASS apoio no plano físico da cena: h1_obra_dialogo_estufa
+PASS Construir encomenda a estufa (1400)
+PASS estufa pronta apos o prazo
+PASS apoio no plano físico da cena: h1_estufa_pronta
+PASS inverno: tomate fora de epoca no campo
+PASS entra na estufa andando pela porta
+PASS apoio no plano físico da cena: h1_estufa_interior_vazia
+PASS caminha ate o canteiro esquerdo
+PASS tela da estufa abriu
+PASS botao Plantar planta o tomate no vaso
+PASS apoio no plano físico da cena: h1_estufa_vasos
+PASS 6 vasos plantados em pleno inverno (6)
+PASS apoio no plano físico da cena: h1_estufa_vasos_prontos
+PASS mao colhe os tomates de inverno da estufa
+PASS sai da estufa pela porta
+PASS salva com obras prontas (v12)
+PASS recarrega obras, silo e cena reconstruida
+PASS machado: ha alvo alcancavel andando
+PASS machado: caminha ate o alvo
+PASS machado: o contexto oferece a acao (Arrancar toco (+madeira))
+PASS machado: toca a animacao chop
+PASS apoio no plano físico da cena: h1_ferr_machado_acao
+PASS machado: rende madeira, gasta energia e o alvo some do mapa
+PASS apoio no plano físico da cena: h1_ferr_machado_depois
+PASS picareta: ha alvo alcancavel andando
+PASS picareta: caminha ate o alvo
+PASS picareta: o contexto oferece a acao (Quebrar afloramento (+pedra))
+PASS picareta: toca a animacao mine
+PASS apoio no plano físico da cena: h1_ferr_picareta_acao
+PASS picareta: rende pedra, gasta energia e o alvo some do mapa
+PASS apoio no plano físico da cena: h1_ferr_picareta_depois
+PASS foice: ha alvo alcancavel andando
+PASS foice: caminha ate o alvo
+PASS foice: o contexto oferece a acao (Ceifar capim (+ração))
+PASS foice: toca a animacao scythe
+PASS apoio no plano físico da cena: h1_ferr_foice_acao
+PASS foice: rende racao, gasta energia e o alvo some do mapa
+PASS apoio no plano físico da cena: h1_ferr_foice_depois
+PASS Lucia: jogadora chega a praca
+PASS Lucia: com a loja aberta (16:40) ela esta no balcao, nao na rua
+PASS apoio no plano físico da cena: h1_lucia_andando
+PASS Lucia: sai e anda pela rua apos o fechamento (5.0 s)
+PASS Lucia: usa os quadros PixelLab characters/lucia/anim_walk
+PASS Lucia: chega ao destino na praca
+PASS apoio no plano físico da cena: h1_lucia_na_praca
+PASS Lucia: parou numa celula livre
+PASS cena social inedita
+PASS regra: Lucia parada perto da jogadora dispara a cena (lucia_praca)
+PASS cena social iniciou ()
+PASS ninguem teleportou ao iniciar (jogadora (968.0, 350.0), Lucia (936.0, 318.0))
+PASS apoio no plano físico da cena: h1_lucia_cena_fala
+PASS 4 falas confirmadas e o jogo voltou (4)
+PASS H1: so a Lucia fala com o retrato PixelLab (H1_retrato_lucia_b); a jogadora segue sem retrato, sem placeholder (3 de 4 falas)
+PASS a jogadora termina onde comecou
+PASS cena marcada e amizade +15 (0 -> 15)
+PASS nao dispara de novo
+PASS balcao da oficina abriu o catalogo
+PASS rotulo nao colide com o preco: 'Ampliar galinheiro (+2 vagas)' (124 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Colchão novo (dormir tarde restaura 70% da energia)' (217 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Roça do leste (+10 canteiros a leste da trilha) (exige agricultura 2)' (263 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Rede de gotejo (até 8 regas por dia) (exige agricultura 3)' (227 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Bancada de pedra (pratos +10% de energia) (exige culinaria 2)' (250 de 234 px uteis)
+PASS apoio no plano físico da cena: h1_oficina_pag1
+PASS rotulo nao colide com o preco: 'Enxada reforçada (-1 de energia ao lavrar) - 1 dia' (199 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Regador de cobre (cabe 24 de água) - 1 dia' (175 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Machado afiado (-1 energia/golpe) - 1 dia' (169 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Picareta reforçada (-1 energia/golpe) - 1 dia' (179 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Foice amolada (-1 energia/golpe) - 1 dia' (163 de 234 px uteis)
+PASS apoio no plano físico da cena: h1_oficina_pag2
+PASS rotulo nao colide com o preco: 'Madeira serrada x4' (87 de 234 px uteis)
+PASS rotulo nao colide com o preco: 'Pedra de cantaria x3' (92 de 234 px uteis)
+PASS apoio no plano físico da cena: h1_oficina_pag3
+PASS as tres melhorias aparecem nas paginas do balcao (3/3; 3 paginas)
+PASS pedido do machado pelo balcao: -255 e servico em curso
+PASS fechar devolve o jogo
+PASS salvou
+PASS recarregou
+PASS estado identico apos recarregar
+ARTE_FALTANDO 0 []
+PASS nenhuma arte faltando
+QA_FIM falhas=0
