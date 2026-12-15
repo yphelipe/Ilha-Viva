@@ -76,6 +76,12 @@ jobs:
           grep -q '^MANGUE_OK feminino' boot_out/mangue/log
           grep -q '^SERRA_OK feminino' boot_out/mel/log
           grep -q '^BAUNILHA_OK feminino' boot_out/baunilha/log
+          if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then
+            test -s "$NATUREZA_SLOT.tina"
+            timeout 130 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/toque_cura.gd" 2>&1 | tee "$COSTA_OUT/toque.log"
+            grep -q '^TOQUE_CURA_OK feminino' "$COSTA_OUT/toque.log"
+            if grep -q 'ERROR:' "$COSTA_OUT/toque.log"; then exit 1; fi
+          fi
       - name: Auditar a rede de Teo contra o pacote assinado da Enseada
         if: github.ref_name == 'novo-rpg/caminho-dos-pescadores'
         env:
@@ -209,6 +215,7 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/baunilha.json" boot_out/android --baunilha; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()

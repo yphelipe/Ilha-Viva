@@ -103,6 +103,9 @@ func encosta():
 	await eixo(Vector2.UP,6)
 	await limite()
 	await comparar("tina")
+	if OS.has_environment("NATUREZA_SLOT"):
+		conferir_save()
+		assert(DirAccess.copy_absolute(ProjectSettings.globalize_path(arquivo),OS.get_environment("NATUREZA_SLOT")+".tina")==OK)
 	await manejar("escaldar")
 	assert(not s.inv.get("vagem_verde",0) and s.prog.stats.has(Orquidea.TINA))
 	await eixo(Vector2.RIGHT,13)

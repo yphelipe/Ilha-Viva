@@ -12,6 +12,8 @@ var seca:Sprite2D
 var trave:Sprite2D
 var escaldada:Sprite2D
 var abafada:Sprite2D
+var brasa:Texture2D
+var fria:Texture2D
 var maquinas:Array[Sprite2D]=[]
 
 func peca(pai:Node2D,id:String,x:int,y:int,apoio:=false)->Sprite2D:
@@ -71,6 +73,7 @@ func atualizar(s:Object):
 		seca.visible=dia>0 and dia<s.day
 	elif s.loc=="cura" and is_instance_valid(escaldada):
 		escaldada.visible=s.prog.stats.has(V.TINA)
+		maquinas[0].texture=brasa if escaldada.visible else fria
 		abafada.visible=s.prog.stats.has(V.ARCA)
 		for sp in maquinas:
 			var d:Vector2=sp.position-s.pos
@@ -78,9 +81,35 @@ func atualizar(s:Object):
 
 func instalar(mundo:Node2D)->Array:
 	maquinas=[peca(mundo,"escalda",104,96,true),peca(mundo,"arca",216,96,true)]
+	# A luz vem do próprio original PixelLab. Só o carvão perde a
+	# incandescência fora do banho, sem alterar cobre, pés ou sombra.
+	brasa=maquinas[0].texture
+	var im:=brasa.get_image()
+	if im.is_compressed(): im.decompress()
+	for y in range(28,im.get_height()):
+		for x in range(9,25):
+			var c:=im.get_pixel(x,y)
+			if c.a>0 and c.r8>108:
+				im.set_pixel(x,y,Color(c.r*0.36,c.g*0.42,c.b*0.51,c.a))
+	fria=ImageTexture.create_from_image(im)
 	escaldada=peca(maquinas[0],"verde",5,-23)
 	abafada=peca(maquinas[1],"verde",-10,-9)
 	return maquinas
+
+# Preparação local no cache do interior, antes das sombras e da iluminação.
+# Preserva os degraus e a textura nativa, aproximando só os extremos da
+# pedra do tom do barro. A faixa do vão herda peças da ala seca.
+func resguardo(a:Image,kit:RefCounted):
+	var pedra:Image=kit.carregar("arenito")
+	for y in 43:
+		for x in 64:
+			var c:=pedra.get_pixel(x,y+2)
+			var borda:=mini(mini(x,63-x),42-y)
+			var tom:=c.lerp(Color("a46851"),0.62)
+			var ponto:=Vector2i(72+x,64+y)
+			if borda<4:
+				tom=tom.lerp(a.get_pixelv(ponto),0.12*(4-borda))
+			a.set_pixelv(ponto,tom)
 
 func sala()->Image:
 	var kit=preload("res://scripts/world/oficios_art.gd").new()
@@ -107,12 +136,15 @@ func sala()->Image:
 			kit.por(a,"viga",x+5,r.position.y+1)
 		kit.pavimentar(a,travessa,Rect2i(r.position.x-10,r.end.y,r.size.x+20,7),Vector2i(6,3),Vector2i(24,7))
 	# Uma única base de barro poroso sob a tina de banho.
-	kit.pavimentar(a,kit.carregar("arenito"),Rect2i(72,64,64,43),Vector2i(0,2))
+	resguardo(a,kit)
 	for c in [Vector2i(40,58),Vector2i(135,58),Vector2i(232,41)]:
 		kit.por(a,"janela",c.x,c.y)
 	kit.por(a,"feixes",81,51)
 	kit.por(a,"peneira",196,41)
-	kit.pavimentar(a,piso,Rect2i(158,96,20,16))
+	# Encaixe em duas fiadas até a primeira junta do barro. Mesma fase
+	# vertical do piso iniciado em (176,48), inclusive sob os batentes.
+	a.blit_rect(piso,Rect2i(34,48,32,7),Vector2i(144,96))
+	a.blit_rect(piso,Rect2i(42,55,24,9),Vector2i(152,103))
 	kit.pavimentar(a,piso,Rect2i(96,160,16,16))
 	for x in [88,112]:
 		kit.pavimentar(a,viga,Rect2i(x,156,8,18),Vector2i(3,9),Vector2i(8,18))

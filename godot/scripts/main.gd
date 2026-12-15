@@ -260,6 +260,8 @@ func _medir_marcha(movendo: bool) -> void:
 			# Só no Android de depuração. A prova lê o fim da marcha,
 			# sem escrever na posição, na mira ou na partida.
 			print("ILHA_VIVA_PARADA t=%d y=%.3f alvo=%d,%d" % [agora,sim.pos.y,sim.alvo().x,sim.alvo().y])
+		if _ultimo_passo_us>0 and sim.loc=="cura" and trajeto.pontos.is_empty():
+			print("ILHA_VIVA_CURA_PARADA ",sim.celula())
 		_ultimo_passo_us = 0
 	if not _marcha_ms.is_empty() and (not movendo or _marcha_ms.size() >= 120):
 		_marcha_ms.sort()
@@ -272,7 +274,7 @@ func _process(dt: float) -> void:
 		_manejo_recente.tempo -= dt
 		if _manejo_recente.tempo <= 0.0:
 			_manejo_recente.clear()
-	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
+	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or not trajeto.permite(sim.loc) or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
 	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
 		audio.atualizar_abertura(dt, sim)
@@ -355,7 +357,29 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 		sim.facing="cima"
 		_agir()
 
+func _cura_livre()->bool:
+	return _sessao_pronta and sim.loc=="cura" and not pausado and not tela_aberta and cena==null and pesca==null \
+		and acao_bloqueio<=0 and _entrada_dir()==Vector2.ZERO and sim.tool_name()=="mao"
+
+func _tocar_cura(destino:Vector2i,movel:bool,dia:int,origem:Vector2i):
+	if not _cura_livre() or sim.day!=dia or sim.celula()!=origem: return
+	if movel and origem==destino:
+		trajeto.pontos.clear()
+		sim.facing="cima"
+		_agir()
+	else:
+		trajeto.planejar(sim,destino)
+
 func _mirar_solo(p: Vector2) -> Callable:
+	if _cura_livre():
+		var pos:=world.get_global_transform_with_canvas().affine_inverse()*p
+		# Um toque à distância só aproxima. A ação exige novo gesto junto
+		# à peça. Usar a textura da máquina, sem ampliar o alvo na parede.
+		for maquina in world.encosta_view.maquinas:
+			if maquina.get_rect().has_point(maquina.to_local(world.to_global(pos))):
+				var frente:=Vector2i(int(maquina.position.x/Defs.TILE),6)
+				return _tocar_cura.bind(frente,true,sim.day,sim.celula())
+		return _tocar_cura.bind(Vector2i((pos/Defs.TILE).floor()),false,sim.day,sim.celula())
 	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
 		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
 		if Rect2(106,10,44,40).has_point(ponto):
