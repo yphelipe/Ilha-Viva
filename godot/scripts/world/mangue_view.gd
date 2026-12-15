@@ -7,6 +7,7 @@ var plantas:Array[Sprite2D]=[]
 var bancos:Array[Sprite2D]=[]
 var copas:Array[Sprite2D]=[]
 var caranguejo:Sprite2D
+var estacas:Array[Sprite2D]=[]
 var tempo:=0.0
 
 static func plantar(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
@@ -22,10 +23,28 @@ static func plantar(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
 	pai.add_child(sp)
 	return sp
 
+func encontro(chao:Node2D,x:int,y:int):
+	# Fundo da estaca submerso na cheia. O topo e a cota do piso não mudam.
+	var sp:=Sprite2D.new()
+	sp.texture=Art.tex("sprites/oficio_encosta_esteio")
+	sp.centered=false
+	sp.position=Vector2(x-4,y-22)
+	sp.region_enabled=true
+	sp.region_rect=Rect2(0,0,8,22)
+	var sombra:=preload("res://scripts/world/sombra.gd").new(9,3,0.38)
+	sombra.position=Vector2(5,21)
+	sp.add_child(sombra)
+	chao.add_child(sp)
+	estacas.append(sp)
+
 func montar(w:Object):
 	var chao:Node2D=w.terreno
 	var mundo:Node2D=w.mundo
 	# Tabuleiro com encontros apoiados em terra nas duas pontas.
+	for c in [Vector2i(184,928),Vector2i(280,928),Vector2i(136,993),Vector2i(295,886)]:
+		var base:=preload("res://scripts/world/sombra.gd").new(27 if c.y==928 else 20,6,0.34)
+		base.position=c
+		chao.add_child(base)
 	for pos in [Vector2i(18,56),Vector2i(8,60)]:
 		var piso:=plantar(chao,"passarela",pos.x*16,pos.y*16+8)
 		piso.offset=Vector2(-26,-12)
@@ -35,6 +54,9 @@ func montar(w:Object):
 		bordo.rotation=PI/2
 	plantar(chao,"passarela",17*16+8,58*16)
 	plantar(chao,"passarela",11*16+8,58*16)
+	for c in [Vector2i(161,933),Vector2i(205,933),Vector2i(258,933),Vector2i(306,933),
+			Vector2i(279,891),Vector2i(307,891),Vector2i(119,956),Vector2i(120,997),Vector2i(146,997)]:
+		encontro(chao,c.x,c.y)
 	for xy in [Vector2i(270,897),Vector2i(188,923),Vector2i(149,969)]:
 		plantar(mundo,"pontal",xy.x,xy.y)
 	for xy in [Vector2i(80,935),Vector2i(192,989),Vector2i(61,1069),Vector2i(192,894),Vector2i(259,963)]:
@@ -53,6 +75,9 @@ func montar(w:Object):
 func atualizar(s:Object,delta:float):
 	if not is_instance_valid(caranguejo): return
 	var cheia:bool=s.Mares.alta(s)
+	for e in estacas:
+		e.region_rect.size.y=19 if cheia else 22
+		e.get_child(0).position.y=e.region_rect.size.y-1
 	for i in plantas.size():
 		plantas[i].visible=not cheia and N.livre(s,i)
 		bancos[i].visible=not cheia

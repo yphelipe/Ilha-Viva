@@ -127,6 +127,11 @@ class Parada(TestCase):
             with self.assertRaisesRegex(AssertionError, "Caminhos"):
                 rota.conferir_antes_da_pausa([7, 13])
 
+    def test_contato_do_perfil_tem_duracao_sem_deslocar(self):
+        with patch.object(rota, "adb") as comando, patch.object(rota.time, "sleep"):
+            rota.contato_perfil(905, 124)
+            comando.assert_called_once_with("shell", "input", "swipe", 905, 124, 905, 124, 120)
+
     def test_perfil_tres_quadros_distintos(self):
         toques, respostas = [], []
         for i, estado in enumerate(["historia_assistir", "vida_livre_assistir", "vida_livre_pular"]):

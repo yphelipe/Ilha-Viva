@@ -1,6 +1,7 @@
 extends RefCounted
 ## Um lote por posto, entregue por inteiro. O prazo atravessa o sono e a virada do ano.
 const Tx=preload("res://scripts/sim/estoque_tx.gd")
+const AROMA="massa_baunilha"
 const MEL="broa_com_mel"
 const FORNO="fornada_praca"
 const MOAGEM="moagem_ribeirao"
@@ -37,6 +38,7 @@ static func contexto(s:Object,c:Vector2i)->Dictionary:
 				if s.inv.get("fuba",0)<2: return dica("Forno frio","Leve 3 milhos ao Moinho do Ribeirão.")
 				op="assar"
 				rotulo="Assar com mel · 2 fubás" if st.has(MEL) else "Assar broa · 2 fubás"
+				if st.has(AROMA): rotulo="Assar com baunilha · 2 fubás"
 			1:
 				return dica("Assando · %d min"%(int(st[FORNO])-agora(s)),"Volte quando a broa dourar.")
 			2:
@@ -85,10 +87,14 @@ static func usar(s:Object,ctx:Dictionary)->Dictionary:
 			msg="Broa no forno · volte em uma hora"
 		"tirar":
 			var qtd:=2 if st.has(MEL) else 1
-			if not s._receber("broa",qtd): return limite
+			var perfumada:=st.has(AROMA)
+			if not s._receber("broa_flor" if perfumada else "broa",qtd): return limite
+			st.erase(AROMA)
+			if perfumada: s.prog.somar("beneficiou_broa_flor",qtd)
 			st.erase(MEL)
 			st.erase(FORNO)
 			msg="Duas broas com mel!" if qtd==2 else "Broa quente · venda à esquerda da banca"
+			if perfumada: msg="Duas broas · entregue à esquerda do balcão"
 		"vender":
 			var valor:int=ctx.preco
 			if valor<=0 or not s._cabe_ouro(valor) or int(st.get("ouro_vendido",0))>s.MAX_OURO-valor: return limite

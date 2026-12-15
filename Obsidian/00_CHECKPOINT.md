@@ -1,4 +1,27 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 15/12 · Rota das Mudas · #36 e PR #37
+
+Branch `novo-rpg/rota-vila-foz-encosta`, integração isolada das origens #33 e #35 sobre acf02925. [PR #37 em rascunho](https://github.com/yphelipe/Ilha-Viva/pull/37). Jogo 1e1c19a0 e prova consolidada a22e37b4, sem merge. [Pátio, passagens, vídeo e resultados](ROTA_DAS_MUDAS.md#passagens-e-pátio). Casa das Mudas e Entreposto da Mata, encomenda persistente, vaso e fala única de Lúcia. 50 destinos nas duas marés. PixelLab 505,6 → 479,6, 21 peças ativas. [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983591) e [emulador API 35 offline](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574) aprovados. [APK ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49515983574/artifacts/16869151458) de 41.504.009 bytes, +0,130995 MB sobre a base, +0,062556 MB sobre #35. Pendentes aparelho físico, revisão de direção visual e avaliação de descoberta da trilha por jogadores novos.
+
+## Alas da vila · revisão isolada #33
+
+Base 893a40c2 de padaria-moinho, jogo 51da1dd7, QA 72a175d5 e 4a857a15. Integra a iluminação paralela e isola a leitura da carta no HUD. Casa de Teo, oficina de Bento e mercearia de Lúcia remontadas. Porta de serviço para o galpão, juncos ocultos em interiores, toque local e revisão de saves. [Evidências, limites e comparação 01–10](evidencias/arquitetura_vila/README.md).
+
+Regra permanente de Yan para o jogo inteiro, inclusive HUD e efeitos. Somente peças PixelLab comprovadas, sem veto e coerentes no jogo. Sem desenho procedural, substitutos, extração de referência ou outro gerador. QA em tools/check_origem_vila.py. Procedência global e aprovação estética pendentes. Zero geração ou gasto nesta revisão. Sem merge ou promoção.
+
+## 15/12 · Pedra e fogo na Casa de Cura
+
+[PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) aberta em rascunho, sem merge. Código de jogo 1081a760 em `novo-rpg/encosta-baunilha`. [Oito pares de capturas, vídeo e resultados](ENCOSTA_BAUNILHA.md#pedra-e-fogo-na-casa-de-cura) a partir de 5f5c9cd1. O jogador caminha até a arca por toque e confirma na chegada. As brasas acompanham o banho. A revisão mantém vagens, esteira, caminho e colisões. PixelLab consultado antes e depois, 505,6 → 505,6. Nenhum pedido.
+
+[CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49444272948) e [Android emulado](ENCOSTA_BAUNILHA.md#android-da-casa-de-cura) passaram no código de 1081a760. ARM64 0.1.71-debug em modo avião, 41.441.453 → 41.441.453 bytes (+0,000000 MB), 48 → 48 destinos. As duas noites de deslocamento e sono usaram o mesmo save no Godot desktop. O executor publicou os artefatos. Download local dos ZIPs bloqueado por HTTP 403. Sem prova em aparelho físico ou aceite visual definitivo.
+
+## 15/12 · Revisão da Encosta da Baunilha
+
+[PR #35](https://github.com/yphelipe/Ilha-Viva/pull/35) em `novo-rpg/encosta-baunilha` sobre acf02925. Trabalho da vila #33 preservado. 20097559 apoiou a passarela e equipou a melaria. 06d44689 introduziu a cura e a encomenda. Código final de jogo em `9fe7f774`. [Revisão 1× e 2×](ENCOSTA_BAUNILHA.md#revisão-da-encosta) em 189ddffc e [vídeo com a chegada e retirada](encosta/revisao/baunilha.mp4) em 9a03b795.
+
+[CI completa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49439755096) e [Android emulado em modo avião](ENCOSTA_BAUNILHA.md#android-da-revisão) passaram. APK de teste 0.1.70-debug ARM64, 41.373.014 → 41.441.453 bytes (+0,068439 MB), parcial. Destinos 45 → 48. Dois protagonistas, sete dias, duas vendas alternativas e retomada de saves anteriores. Inspeção de implementação em cena pelo Codex. Revisão de direção e aparelho físico ainda pendentes.
+
+PixelLab 539,6 → 505,6 créditos, 29 originais em uso e cinco descartados. Não repetir os 34 pedidos H3_oficio_encosta. A armação da esteira e os tufos da borda são visuais, preservam as duas células de trabalho e a navegação.
 
 ## 14/12 · Foz, apicultura e quatro fachadas
 

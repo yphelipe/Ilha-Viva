@@ -1,0 +1,42 @@
+pre36
+BORDA [24, 57, -7] livre=true (385.0, 926.0) -> fazenda(385.0, 917.0001)
+BORDA [24, 57, 7] livre=true (399.0, 926.0) -> fazenda(399.0, 917.0001)
+BORDA [24, 53, -7] livre=true (385.0, 862.0) -> fazenda(385.0, 864.0009)
+BORDA [7, 8, -7] livre=true (113.0, 142.0) -> fazenda(113.0, 133.0)
+BORDA [8, 8, 7] livre=true (143.0, 142.0) -> fazenda(143.0, 133.0)
+CAMA (216.0, 111.0) casa(136.0, 158.0)nada 1
+pos2
+BORDA [24, 57, -7] livre=true (385.0, 926.0) -> fazenda(389.6666, 841.3988)
+BORDA [24, 57, 7] livre=true (399.0, 926.0) -> fazenda(394.3334, 841.3988)
+BORDA [24, 53, -7] livre=true (385.0, 862.0) -> fazenda(389.6666, 946.1357)
+BORDA [7, 8, -7] livre=true (113.0, 142.0) -> casa(136.0, 158.0)
+BORDA [8, 8, 7] livre=true (143.0, 142.0) -> casa(136.0, 158.0)
+CAMA (216.0, 111.0) casa(56.0, 110.0)dormir 1
+ac5
+TOQUE (8, 7) -> casa(8, 9)nada
+TOQUE (3, 4) -> casa(3, 6)dormir
+TOQUE (3, 4) -> casa(3, 6)dormir
+TOQUE (8, 11) -> fazenda(7, 9)nada
+TOQUE (19, 20) -> fazenda(19, 20)nada
+TOQUE (19, 16) -> fazenda(19, 16)nada
+MARCHA fazenda(309.375, 335.2509)(19, 20)
+MARCHA fazenda(309.375, 268.7509)(19, 16)
+TOQUE (24, 57) -> fazenda(24, 57)nada
+TOQUE (24, 53) -> fazenda(24, 53)nada
+MARCHA fazenda(389.375, 927.001)(24, 57)
+MARCHA fazenda(394.625, 859.25)(24, 53)
+ACESSOS36_OK vida_livre feminino toque e analógico, sono confirmado e retorno
+ac6
+TOQUE (8, 7) -> casa(8, 9)nada
+TOQUE (3, 4) -> casa(3, 6)dormir
+TOQUE (3, 4) -> casa(3, 6)dormir
+TOQUE (8, 11) -> fazenda(7, 9)nada
+TOQUE (19, 20) -> fazenda(19, 20)nada
+TOQUE (19, 16) -> fazenda(19, 16)nada
+MARCHA fazenda(309.375, 335.2509)(19, 20)
+MARCHA fazenda(309.375, 268.7509)(19, 16)
+TOQUE (24, 57) -> fazenda(24, 57)nada
+TOQUE (24, 53) -> fazenda(24, 53)nada
+MARCHA fazenda(389.375, 927.001)(24, 57)
+MARCHA fazenda(394.625, 859.25)(24, 53)
+ACESSOS36_OK historia masculino toque e analógico, sono confirmado e retorno

@@ -222,13 +222,16 @@ jobs:
       - name: "Alas, circulação, estoque e virada da fornada"
         run: |
           set -eo pipefail
-          for prova in alas_broa virada_broa legado_serra; do
+          for prova in alas_broa virada_broa legado_serra legado_baunilha legado_mudas contorno36; do
             timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$prova.gd" 2>&1 | tee "$prova.log"
             if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$prova.log"; then exit 1; fi
           done
           grep -q '^ALAS_RESULTADO movimentos=1696 migrados=0 falhas=0$' alas_broa.log
+          for modo in historia vida_livre; do grep -q "^LEGADO_MUDAS_OK $modo bases=32 mares=2 destinos=50$" legado_mudas.log; done
+          for modo in historia vida_livre; do grep -qx "CONTORNO_OK $modo acessos=240 negativos=18 cancelamento=1" contorno36.log; done
           for modo in historia vida_livre; do grep -q "^VIRADA_BROA_OK $modo dia=113 receita=360$" virada_broa.log; done
           for modo in historia vida_livre; do grep -q "^LEGADO_SERRA_OK $modo migrados=25 dia=113$" legado_serra.log; done
+          for modo in historia vida_livre; do grep -q "^LEGADO_BAUNILHA_OK $modo migrados=24 dia=113$" legado_baunilha.log; done
           export COSTA_OUT="$RUNNER_TEMP/hud-oficios"
           mkdir -p "$COSTA_OUT"
           timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/hud_oficios.gd" 2>&1 | tee hud-oficios.log
@@ -977,6 +980,16 @@ jobs:
           grep -qx "PARADAS_MM47_OK 36" gesto.log
           grep -qx "TINTURA_PARADAS_OK 180" gesto.log
           if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
+      - name: Acessos da casa, cerca leste e travessia do Pomar
+        run: |
+          set -euo pipefail
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$PWD/qa_out/mm45/acessos-$ROTA_AVATAR" XDG_DATA_HOME="$(mktemp -d)"
+            mkdir -p "$COSTA_OUT"
+            timeout 150 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/acessos36.gd" 2>&1 | tee "$COSTA_OUT/prova.log"
+            grep -q "^ACESSOS36_OK .* $ROTA_AVATAR " "$COSTA_OUT/prova.log"
+            if grep -q 'ERROR:' "$COSTA_OUT/prova.log"; then exit 1; fi
+          done
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
         run: |
           if ! xvfb-run -a bash tools/qa_mm45.sh; then

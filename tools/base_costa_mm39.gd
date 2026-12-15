@@ -24,8 +24,50 @@ func _nova() -> RefCounted:
 	return s
 
 ## Retirar em ordem inversa só a camada da broa, sem tocar no mapa da partida.
-func _foz() -> RefCounted:
+func _encosta() -> RefCounted:
 	var s:=_nova()
+	for nome in ["entreposto","estufim"]:
+		assert(s.lay.mundo.destinos.erase(nome) and s.lay.salas.erase(nome))
+		var obj:Dictionary=s.lay.objects.pop_back()
+		assert(obj.id==nome)
+	# Uma margem sem corte no canal. As duas marés preservam o escoamento.
+	for x in range(25,37): assert(s.lay.rows[54][x]=="w" and s.lay.mundo.agua[54][x]=="S")
+	var arvores:={'mb_mangueira_080': [83, 13], 'mb_jacaranda_115': [81, 13], 'mb_mangueira_117': [84, 15], 'mb_mangueira_118': [80, 16]}
+	for obj in s.lay.objects:
+		if arvores.has(obj.id):
+			obj.x=arvores[obj.id][0]
+			obj.y=arvores[obj.id][1]
+	for faixa in [[58, 30, 30, 'p', 'g'], [59, 29, 30, 'p', 'g'], [60, 25, 29, 'p', 'g'], [60, 30, 34, 'p', 'g'], [61, 28, 29, 'p', 'g'], [62, 27, 28, 'p', 'g'], [63, 27, 27, 'p', 'g'], [15, 82, 82, 'p', 'g'], [16, 81, 83, 'p', 'g'], [17, 81, 83, 'p', 'g'], [55, 26, 33, 'g', 'w'], [56, 26, 33, 'g', 'w'], [57, 26, 33, 'g', 'w'], [58, 28, 32, 'g', 'w'], [59, 29, 30, 'g', 'w']]:
+		var y:int=faixa[0]
+		var linha:String=s.lay.rows[y]
+		for x in range(faixa[1],faixa[2]+1):
+			assert(linha[x]==faixa[3])
+			linha=linha.left(x)+faixa[4]+linha.substr(x+1)
+		s.lay.rows[y]=linha
+		s.lay._rows_base[y]=linha
+	s.lay._indexar()
+	return s
+
+func _serra() -> RefCounted:
+	var s:=_encosta()
+	assert(s.lay.mundo.destinos.size()==48 and s.lay.salas.erase("cura"))
+	for id in ["orquideas","cura","terreiro_cura"]: assert(s.lay.mundo.destinos.erase(id))
+	for id in ["terreiro_cura","tutor_leste","tutor_poente","cura"]:
+		var obj:Dictionary=s.lay.objects.pop_back()
+		assert(obj.id==id)
+	for faixa in [[15,99,100],[16,100,100],[17,100,105],[18,105,106],[18,109,109],[18,112,113],[19,101,101],[19,106,112]]:
+		var y:int=faixa[0]
+		var linha:String=s.lay.rows[y]
+		for x in range(faixa[1],faixa[2]+1):
+			assert(linha[x]=="p")
+			linha=linha.left(x)+"g"+linha.substr(x+1)
+		s.lay.rows[y]=linha
+		s.lay._rows_base[y]=linha
+	s.lay._indexar()
+	return s
+
+func _foz() -> RefCounted:
+	var s:=_serra()
 	assert(s.lay.mundo.destinos.size()==45 and s.lay.salas.erase("apiario"))
 	for id in ["cume","colmeias","apiario"]: assert(s.lay.mundo.destinos.erase(id))
 	for id in ["cume","caixa_nascente","caixa_poente","apiario"]:
@@ -394,7 +436,7 @@ func _init() -> void:
 			var ponto:Array=s.lay.mundo.destinos[id]
 			if not g.distancias.has(Vector2i(ponto[0],ponto[1])): falhas+=1
 	var antes_serra:=g
-	s=atual
+	s=_serra()
 	g=G.new()
 	g.marcar(s,inicio)
 	print("MALHA_SERRA antes=",antes_serra.distancias.size()," atual=",g.distancias.size())
@@ -403,9 +445,33 @@ func _init() -> void:
 			if g.distancias.has(c): continue
 			if not s.lay.bloqueada(c) and c!=Vector2i(98,9): falhas+=1
 		if g.distancias.size()!=5449 or s.lay.mundo.destinos.size()!=45: falhas+=1
+	var antes_cura:=g
+	s=_encosta()
+	g=G.new()
+	g.marcar(s,inicio)
+	print("MALHA_ENCOSTA antes=",antes_cura.distancias.size()," atual=",g.distancias.size())
+	if OS.get_environment("COSTA_MM40").is_empty():
+		for c in antes_cura.distancias:
+			if not g.distancias.has(c) and not s.lay.bloqueada(c) and c!=Vector2i(109,18): falhas+=1
+		if g.distancias.size()!=5449-24-1 or s.lay.mundo.destinos.size()!=48: falhas+=1
+		for xy in s.lay.mundo.destinos.values():
+			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
+	var anterior:=g
+	s=atual
+	g=G.new()
+	g.marcar(s,inicio)
+	print("MALHA_MUDAS antes=",anterior.distancias.size()," atual=",g.distancias.size())
+	if OS.get_environment("COSTA_MM40").is_empty():
+		if g.distancias.size()!=5425 or s.lay.mundo.destinos.size()!=50: falhas+=1
+		for xy in s.lay.mundo.destinos.values():
+			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
+		for c in anterior.distancias:
+			if not g.distancias.has(c) and not s.lay.bloqueada(c) and c!=Vector2i(82,15):
+				print("PERDA ",c)
+				falhas+=1
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
-	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal","moinho","padaria","mangue","salina","colmeias","cume","apiario"]:
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal","moinho","padaria","mangue","salina","colmeias","cume","apiario","orquideas","cura","terreiro_cura","estufim","entreposto"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:

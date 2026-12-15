@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (20, 52) alvo=(20, 52) sol
+COSTA_TRECHO (17, 54) alvo=(17, 54) sol
+COSTA_TRECHO (14, 56) alvo=(14, 56) sol
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 } 08:00
+ALVO fazenda(14, 56){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (14, 55), "dia": 1 } 08:00
+COSTA_TRECHO (8, 57) alvo=(8, 57) sol
+COSTA_TRECHO (6, 61) alvo=(6, 61) sol
+ALVO fazenda(6, 61){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (6, 60), "dia": 1 } 08:20
+ALVO fazenda(6, 61){ "tipo": "natureza", "op": "cortar", "rotulo": "Cortar salicórnia", "ok": true, "alvo": (6, 60), "dia": 1 } 08:30
+COSTA_TRECHO (8, 57) alvo=(8, 57) sol
+COSTA_TRECHO (17, 54) alvo=(17, 54) sol
+COSTA_TRECHO (20, 52) alvo=(20, 52) sol
+COSTA_TRECHO (47, 17) alvo=(47, 17) sol
+ALVO fazenda(47, 17){ "tipo": "natureza", "op": "entregar", "rotulo": "2 ramos · 96 moedas", "ok": true, "alvo": (47, 16), "dia": 1 } 14:20
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+MANGUE_OK masculino passos=1128 ouro=346 15:40

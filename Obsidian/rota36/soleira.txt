@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+VISTA 960_entrada.png mercearia (136.0, 174.0) 723.5 (240.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+EIXO mercearia(8, 8)(136.0, 135.5){  }
+EIXO mercearia(8, 10)(136.0, 167.0){  }
+VISTA 960_saida.png mercearia (136.0, 167.0) 729.5 (240.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 960_rua.png fazenda (808.0, 302.0) 732.25 (808.0, 302.0) rotulo=[P: (229.0, 214.0), S: (23.0, 12.0)]
+VISTA 960_cesto.png teo (72.0, 126.0) 542.5 (144.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 960_passo.png teo (72.0, 126.0) 602.25 (144.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:10
+VISTA 1170_entrada.png mercearia (136.0, 174.0) 723.5 (240.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+EIXO mercearia(8, 8)(136.0, 135.5){  }
+EIXO mercearia(8, 10)(136.0, 167.0){  }
+VISTA 1170_saida.png mercearia (136.0, 167.0) 729.5 (240.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 1170_rua.png fazenda (808.0, 302.0) 732.25 (808.0, 302.0) rotulo=[P: (281.0, 214.0), S: (23.0, 12.0)]
+VISTA 1170_cesto.png teo (72.0, 126.0) 542.5 (144.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 1170_passo.png teo (72.0, 126.0) 602.25 (144.0, 128.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:10
+SOLEIRA_OK feminino contato=0 amostras=98 folga=6.0

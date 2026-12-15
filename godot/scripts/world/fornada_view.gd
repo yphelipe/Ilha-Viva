@@ -16,10 +16,15 @@ var candeia:Sprite2D
 func iluminar(loc:String,fundo:Sprite2D):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
 	var posto:Vector2=Oficios.POSTO.get(loc,Vector2(144,68))
+	if loc=="estufim": pontos=[[50,73],[138,73],[230,43]]
+	if loc=="entreposto": pontos=[[92,42],[197,92],[275,92]]
+	if loc=="cura":
+		pontos=[[40,58],[135,58],[232,41]]
+		posto=Vector2(104,89)
 	if loc=="apiario":
 		pontos=[[42,43],[104,43],[168,76]]
 		posto=Vector2(72,80)
-	if loc=="mercearia": pontos=[[150,61]]
+	if loc=="mercearia": pontos=[[109,62],[312,32]]
 	if loc=="secagem": pontos=[[72,44],[184,44]]
 	if loc=="padaria": pontos=[[54,54],[198,54]]
 	var material:=ShaderMaterial.new()
@@ -43,6 +48,20 @@ func iluminar(loc:String,fundo:Sprite2D):
 
 # Os canais de barro vêm da água esquerda da peça cerâmica. Só
 # preencher as fiadas lisas atrás da chaminé e da empena originais.
+var fontes:Dictionary={}
+func colar(dst:Image,nome:String,x:int,y:int,w:int,h:int,u:int,v:int):
+	if not fontes.has(nome):
+		var img:=Art.tex("sprites/"+nome).get_image()
+		if img.is_compressed(): img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		fontes[nome]=img
+	dst.blend_rect(fontes[nome],Rect2i(x,y,w,h),Vector2i(u,v))
+
+func recorte(origem:String,r:Rect2i)->Texture2D:
+	var parte:=Image.create(r.size.x,r.size.y,false,Image.FORMAT_RGBA8)
+	colar(parte,origem,r.position.x,r.position.y,r.size.x,r.size.y,0,0)
+	return ImageTexture.create_from_image(parte)
+
 func telhas(base:Texture2D)->Texture2D:
 	var a:=base.get_image()
 	var telha:=Art.tex("sprites/oficio_rua_ceramica").get_image()
@@ -56,6 +75,8 @@ func telhas(base:Texture2D)->Texture2D:
 	return ImageTexture.create_from_image(a)
 
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
+	if loc in ["teo","oficina","mercearia"]:
+		return preload("res://scripts/world/alas_vila.gd").compor(self,loc,sd,sem_moveis)
 	var arte=Oficios.new()
 	var imagem:=arte.montar(loc,sd,sem_moveis)
 	if loc=="padaria" and not sem_moveis: fases=arte.fases()

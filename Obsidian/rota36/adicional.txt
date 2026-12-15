@@ -1,0 +1,80 @@
+Começo percurso_mm33
+percurso_mm33 resultado=0
+85 passos acumulados 996 falhas 0
+PERCURSO_MM33_OK
+Começo rebanho
+rebanho resultado=0
+REBANHO_TESTS checks=51 falhas=0
+REBANHO_OK
+Começo bento
+bento resultado=0
+BENTO_TESTS checks=10 falhas=0
+BENTO_OK
+Começo lucia_rotina
+lucia_rotina resultado=0
+41 checks, 0 falhas
+LUCIA_ROTINA_OK
+Começo cena_social
+cena_social resultado=0
+28 checks, 0 falhas
+CENA_SOCIAL_OK
+Começo continuity
+continuity resultado=0
+CONTINUIDADE checks=16 falhas=0
+CONTINUIDADE_OK
+Começo rural_state
+rural_state resultado=0
+MANEJO_TESTES checks=20 falhas=0 distancia=5360.25393676758
+MANEJO_TESTES_OK
+Começo mm04
+mm04 resultado=0
+MM04 checks=2037 falhas=0
+MM04_TESTES_OK
+Começo manejo_solo
+manejo_solo resultado=0
+MANEJO_SOLO checks=47 falhas=0
+MANEJO_SOLO_OK
+Começo mm17_carreira
+mm17_carreira resultado=0
+MM17_CARREIRA checks=150 falhas=0
+MM17_CARREIRA_OK
+Começo agenda_povoado
+agenda_povoado resultado=0
+AGENDA_POVOADO checks=190 falhas=0
+AGENDA_POVOADO_OK
+Começo ponta_costa
+ponta_costa resultado=0
+PONTA_COSTA checks=24 falhas=0
+PONTA_COSTA_OK
+Começo receitas_flexiveis
+receitas_flexiveis resultado=0
+RECEITAS_FLEXIVEIS checks=4037 falhas=0
+RECEITAS_FLEXIVEIS_OK
+Começo mesa_praca
+mesa_praca resultado=0
+MESA_PRACA checks=718 falhas=0
+MESA_PRACA_OK
+Começo mm29
+mm29 resultado=0
+
+MM29 erros=0
+Começo mm30
+mm30 resultado=0
+PRIMAVERA oficina mínimo=110 caixa=869 dias sem ações=7
+MM30 checks=1102 falhas=0
+Começo calendario_vila
+calendario_vila resultado=0
+CALENDARIO_VILA checks=258 falhas=0
+CALENDARIO_VILA_OK
+Começo memorias_lugar
+memorias_lugar resultado=0
+MEMORIAS_LUGAR checks=130 falhas=0
+MEMORIAS_LUGAR_OK
+Começo cooperativa_vila
+cooperativa_vila resultado=0
+COOPERATIVA_VILA checks=31 falhas=0
+COOPERATIVA_VILA_OK
+Começo estacoes_mundo
+estacoes_mundo resultado=0
+Gelo 111 margens { "lagoa": (68, 0), "mata": (123, 2), "enseada": (96, 26) }
+ESTACOES_MUNDO_OK

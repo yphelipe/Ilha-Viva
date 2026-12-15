@@ -1,0 +1,43 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CELULA (125, 15) centro_livre=true
+  Norte (125, 14) terreno=g objeto=mb_acacia_211 bloqueada=true
+  Sul (125, 16) terreno=g objeto=mb_pedra_grande_206 bloqueada=true
+  Oeste (124, 15) terreno=g objeto=mb_pedra_grande_206 bloqueada=true
+  Leste (126, 15) terreno=g objeto=mb_pedra_199 bloqueada=true
+  ISOLADA posicoes=84 celulas=[(125, 15)]
+  RETIRADA mb_pedra_199 de=(126, 14) ok=true passos_apos=136 rebrota=0.0
+CELULA (28, 17) centro_livre=true
+  Norte (28, 16) terreno=w objeto= bloqueada=true
+  Sul (28, 18) terreno=g objeto=cerca_28 bloqueada=true
+  Oeste (27, 17) terreno=g objeto=bambu_a1 bloqueada=true
+  Leste (29, 17) terreno=g objeto=pedra2 bloqueada=true
+  ISOLADA posicoes=84 celulas=[(28, 17)]
+  RETIRADA pedra2 de=(30, 17) ok=true passos_apos=57 rebrota=0.0
+CELULA (103, 29) centro_livre=true
+  Norte (103, 28) terreno=g objeto=mb_acacia_135 bloqueada=true
+  Sul (103, 30) terreno=g objeto=mb_coqueiro_191 bloqueada=true
+  Oeste (102, 29) terreno=g objeto=mb_pedra_156 bloqueada=true
+  Leste (104, 29) terreno=g objeto=mb_aloe_227 bloqueada=true
+  ISOLADA posicoes=84 celulas=[(103, 29)]
+  RETIRADA mb_aloe_227 de=(104, 28) ok=true passos_apos=118 rebrota=7.0
+CELULA (101, 32) centro_livre=true
+  Norte (101, 31) terreno=w objeto= bloqueada=true
+  Sul (101, 33) terreno=w objeto= bloqueada=true
+  Oeste (100, 32) terreno=w objeto= bloqueada=true
+  Leste (102, 32) terreno=w objeto= bloqueada=true
+  ISOLADA posicoes=84 celulas=[(101, 32)]
+CELULA (100, 33) centro_livre=true
+  Norte (100, 32) terreno=w objeto= bloqueada=true
+  Sul (100, 34) terreno=w objeto= bloqueada=true
+  Oeste (99, 33) terreno=w objeto= bloqueada=true
+  Leste (101, 33) terreno=w objeto= bloqueada=true
+  ISOLADA posicoes=84 celulas=[(100, 33)]
+ILHAS_GUIA total=5
+DIA_7 interior=(103, 29) guia=118
+DIA_8 loc=casa livre=true planta=mb_aloe_227 guia=-1
+REABERTA dia=8 guia=118
+REGRESSO_APOS_REBROTA ok=true

@@ -86,7 +86,7 @@ def compilar(d):
     if d["rows"][42][95]=="p":
         from enseada_fibras import DESTINOS as fibras
         destinos.update(fibras)
-    for sede in ("padaria","moinho"):
+    for sede in ("padaria","moinho","estufim","entreposto"):
         if sede in d.get("salas",{}):
             destinos[sede]=d["salas"][sede]["fora"]
     if sul and d["rows"][57][11]=="p":
@@ -95,6 +95,9 @@ def compilar(d):
     if "apiario" in d.get("salas",{}):
         from rotas_natureza import SERRA
         destinos.update(SERRA)
+    if "cura" in d.get("salas",{}):
+        from rotas_natureza import ENCOSTA
+        destinos.update(ENCOSTA)
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

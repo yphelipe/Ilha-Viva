@@ -71,3 +71,25 @@ static func compor(lay:Object,base:Image)->int:
 					base.set_pixelv(p,cor)
 					alterados+=1
 	return alterados
+
+## Terra compactada pelas cargas, com a curva gasta na saída da oficina.
+## Só controla a cobertura do atlas de serviço sobre a rua já assada.
+static func carga(tile:Image,v:Vector2i,ruido:FastNoiseLite)->Image:
+	var im:Image=tile.duplicate()
+	for y in T:
+		for x in T:
+			var cor:=tile.get_pixel(x,y)
+			if cor.a==0: continue
+			var p:=Vector2(v*T+Vector2i(x-8,y-8))
+			var f:=ruido.get_noise_2dv(p)
+			var g:=ruido.get_noise_2dv(p*3.1)
+			var eixo:=1213.0+3.0*sin(p.y*0.09)
+			var trecho:=Vector2(eixo,clampf(p.y,221,299))
+			var curva:=Vector2(clampf(p.x,1164,1201),317.0+3*sin(p.x*0.16))
+			var cotovelo:=Geometry2D.get_closest_point_to_segment(p,Vector2(eixo,299),Vector2(1201,317))
+			var d:=minf(p.distance_to(curva),minf(p.distance_to(trecho),p.distance_to(cotovelo)))
+			var borda:=d+f*8.5+g*3.5
+			var peso:=1.0-smoothstep(3,17,borda)
+			cor.a*=clampf((0.42+g*0.19+f*0.21)*peso,0,0.66)
+			im.set_pixel(x,y,cor)
+	return im

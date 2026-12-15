@@ -52,6 +52,10 @@ func sala()->Image:
 	kit.pavimentar(a,piso,Rect2i(64,160,16,16))
 	for x in [56,80]:
 		kit.pavimentar(a,viga,Rect2i(x,156,8,18),Vector2i(2,9),Vector2i(8,18))
+	kit.ambiente="encosta"
+	kit.por(a,"quadros",73,40)
+	kit.por(a,"prateleira",208,68)
+	kit.por(a,"cera",219,101)
 	return a
 
 func instalar(mundo:Node2D)->Array:

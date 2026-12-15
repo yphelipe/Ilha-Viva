@@ -43,8 +43,12 @@ def verificar():
         assert math.isclose(e["balance_before"] - anterior, e["actual"])
         associados = [v for v in manifesto.values() if v.get("ledger_id") == chave]
         if e["status"] == "failed":
-            assert chave == "H3_oficio_remendos_piso" and not associados
-            assert e["actual"] == 0 and resposta == {"raw": "Internal Server Error"}
+            assert not associados and e["actual"] == 0 and anterior == e["balance_before"]
+            if chave in ("H3_oficio_rota_saibro","H3_oficio_rota_parque"):
+                assert e["job_id"]==chave+":http502" and resposta==json.loads(e["error"])
+                assert "You were not charged." in resposta["detail"]
+            else:
+                assert chave=="H3_oficio_remendos_piso" and resposta=={"raw":"Internal Server Error"}
             continue
         assert e["status"] == "settled" and e["category"] == categoria
         assert resposta["usage"]["generations"] == e["actual"] == 1
@@ -94,7 +98,7 @@ def pacote(arquivo):
     m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
     fontes = {"res://art/"+k+".png" for k, a in m.items()
               if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
-    assert len(fontes) == 132
+    assert len(fontes) == 182
     resumo = {}
     with ZipFile(arquivo) as z:
         imports = {"res://" + k[7:-7] for k in z.namelist()
@@ -106,6 +110,9 @@ def pacote(arquivo):
                 assert sha256((ROOT/"godot"/nome[7:]).read_bytes()).hexdigest() == digest
                 resumo[digest] = (res, z.getinfo(nome).compress_size)
     print("OFICIOS_APK", len(fontes), "texturas", sum(x[1] for x in resumo.values()), "bytes ZIP")
+    rota = [n for res, n in resumo.values() if "/oficio_rota_" in res]
+    assert len(rota) == 21
+    print("OFICIOS_ROTA", len(rota), "texturas", sum(rota), "bytes ZIP")
     return resumo
 
 

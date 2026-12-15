@@ -388,6 +388,22 @@ func _mover_eixo(delta: Vector2, corpos: Variant = null) -> bool:
 	pos += delta * lo
 	return true
 
+## Só no contato frontal com a quina. O deslocamento lateral gasta o
+## subpasso bloqueado, com a mesma pegada e a mesma lista de obstáculos.
+func _alinhar_vao(dy:float, corpos:Array) -> bool:
+	if loc!="fazenda" or dy==0: return false
+	var c:=celula()
+	var rumo:=Vector2i.UP if dy<0 else Vector2i.DOWN
+	var entrada:=c+rumo
+	var escada:bool=dy<0 and lay.gatilho(entrada).get("tipo")=="entrar_casa"
+	var cerca:bool=entrada.y==18 and entrada.x in [19,20] and not lay.bloqueada(entrada)
+	var ponte:bool=c.x in [24,37] and c.y in [51,53,56,57] and lay.terreno(entrada)=="p" \
+		and lay.terreno(entrada+Vector2i.LEFT)=="w" and lay.terreno(entrada+Vector2i.RIGHT)=="w"
+	if not (escada or cerca or ponte): return false
+	var dx:=_centro(c).x-pos.x
+	if absf(dx)<=3.0: return false
+	return _mover_eixo(Vector2(signf(dx)*minf(absf(dx),absf(dy)),0),corpos)
+
 func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 	if not dir.is_finite() or not is_finite(dt) or not is_finite(vel) or dir == Vector2.ZERO or dt <= 0.0 or vel <= 0.0:
 		return false
@@ -409,7 +425,7 @@ func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0), corpos)
 		var my: bool = _mover_eixo(Vector2(0.0, delta.y), corpos)
 		if not mx and not my:
-			break
+			if delta.x!=0 or not _alinhar_vao(delta.y,corpos): break
 		_gatilhos_de_passo(antes)
 		movido = movido or pos != antes or loc != local_inicial
 		if loc != local_inicial:
@@ -941,7 +957,7 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
-	if loc in ["apiario","padaria"] or (loc=="fazenda" and Natureza.alvo(c)):
+	if loc in ["cura","apiario","padaria","estufim","entreposto"] or (loc=="fazenda" and Natureza.alvo(c)):
 		var regional:=Natureza.contexto(self,c)
 		if not regional.is_empty(): return regional
 	if loc in ["padaria","moinho"] or (loc=="fazenda" and c==Broa.FEIRA):
@@ -2435,7 +2451,11 @@ func conversar_com(id: String) -> Dictionary:
 			r.expressao = "feliz"
 			r.ponta = true
 	if id == "lucia" and _perto_do_morador(id) and not feira_aberta() and r.texto == texto_base and not r.get("mesa",false):
-		if prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
+		if Natureza.R.vaso(self) and not prog.stats.has(Natureza.R.COMENTARIO):
+			r.texto = "Viu o vaso lá fora? É a sua salicórnia da Foz. Veio pelo Entreposto e já soltou uma folha!"
+			r.expressao = "feliz"
+			prog.stats[Natureza.R.COMENTARIO] = day
+		elif prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
 			r.texto = "Viu a caixa na entrada? Os seus nabos vão na sopa de hoje. Guardei as folhas para o caldo."
 			prog.stats["fala_nabos"] = 1
 	# Só substituir a primeira fala normal, presencial, sem encobrir eventos ou serviços.
@@ -3492,7 +3512,7 @@ func de_dict(d: Variant) -> String:
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
+			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["estufim","entreposto","mb_mangueira_080","mb_jacaranda_115","mb_mangueira_117","mb_mangueira_118","cura","tutor_poente","tutor_leste","terreiro_cura","apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

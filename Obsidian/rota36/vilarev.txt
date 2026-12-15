@@ -1,0 +1,44 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (50, 18) alvo=(50, 18) sol
+INTERIOR mercearia (8, 8) 08:00
+EIXO mercearia(4, 8)(73.0, 142.5){  }
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 08:10
+EIXO mercearia(7, 8)(122.0, 142.5){  }
+ALVO mercearia(7, 8){ "tipo": "catalogo", "rotulo": "Catálogo", "ok": true } 08:20
+TOQUE mercearia [14, 9]
+TOQUE mercearia [19, 11]
+TOQUE mercearia [14, 9]
+TOQUE mercearia [8, 9]
+TOQUE mercearia [1, 8]
+ALVO mercearia(1, 8){ "tipo": "nada", "rotulo": "Acesso de serviço", "ok": false } 09:30
+TOQUE mercearia [8, 9]
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+INTERIOR teo (4, 7) 10:20
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:20
+EIXO teo(1, 7)(23.0, 126.0){  }
+INTERIOR remendos (7, 8) 10:40
+EIXO teo(1, 7)(24.0, 120.0){  }
+TOQUE teo [8, 7]
+TOQUE teo [12, 6]
+TOQUE teo [9, 7]
+TOQUE teo [9, 11]
+TOQUE teo [13, 11]
+TOQUE teo [9, 11]
+TOQUE teo [9, 7]
+TOQUE teo [4, 7]
+COSTA_TRECHO (69, 19) alvo=(69, 19) sol
+INTERIOR oficina (11, 7) 12:20
+EIXO oficina(8, 7)(135.0, 128.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 12:30
+EIXO oficina(11, 7)(184.0, 128.0){ "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+TOQUE oficina [15, 5]
+TOQUE oficina [20, 6]
+TOQUE oficina [20, 11]
+TOQUE oficina [20, 6]
+TOQUE oficina [15, 5]
+TOQUE oficina [11, 7]
+ARQUITETURA_OK

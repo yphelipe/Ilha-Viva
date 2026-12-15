@@ -24,10 +24,12 @@ def montar(d):
     trocar(d, ILHAS, 'w','g')
     trocar(d, PONTES, 'w','p')
     alto(d)
+    encosta(d)
     d['mundo']=compilar(d)
 
 
 def desfazer(d):
+    sem_encosta(d)
     sem_alto(d)
     trocar(d, PONTES, 'p','w')
     trocar(d, ILHAS, 'g','w')
@@ -82,3 +84,33 @@ def sem_alto(d):
     flores(d,True)
     trocar(d,SUBIDA,'p','g')
     d['mundo']=compilar(d)
+
+# Faixa livre entre o lago da Mata e a estrada. Nenhum replantio.
+ENCOSTA = {"orquideas":[101,17],"cura":[109,19],"terreiro_cura":[113,18]}
+TRILHA = {15:[(99,100)],16:[(100,100)],17:[(100,105)],
+          18:[(105,106),(109,109),(112,113)],19:[(101,101),(106,112)]}
+OFICIOS = [("cura","cura",106,17,6,3),("tutor_poente","tutor",101,16,2,1),
+           ("tutor_leste","tutor",104,16,2,1),("terreiro_cura","terreiro_cura",113,17,2,1)]
+
+
+def encosta(d):
+    from padaria_moinho import movel, planta
+    trocar(d,TRILHA,'g','p')
+    for nome,tipo,x,y,w,h in OFICIOS:
+        d["objects"].append(dict(id=nome,tipo=tipo,x=x,y=y,
+            bloqueia=[[i,j] for i in range(w) for j in range(1-h,1)],
+            gatilhos=[dict(dx=3,dy=1,tipo="sala:cura")] if nome=="cura" else []))
+    s=dict(nome="Casa de Cura",fora=ENCOSTA["cura"],abre=360,fecha=1320,
+           spawn=[6,9],saida=[[6,10]],arte="sprites/oficio_encosta_parede",
+           objetos=[movel("tina","bancada",5,4,3,2),movel("arca","estante",12,4,3,2)])
+    planta(s,dict(banho=(1,4,9,9,"Banho de água quente"),abafamento=(11,3,15,7,"Abafamento no linho")),
+           [("banho","abafamento",[[10,6]])])
+    d["salas"]["cura"]=s
+
+
+def sem_encosta(d):
+    for nome,*_ in reversed(OFICIOS):
+        assert d['objects'][-1]['id']==nome
+        d['objects'].pop()
+    del d['salas']['cura']
+    trocar(d,TRILHA,'p','g')

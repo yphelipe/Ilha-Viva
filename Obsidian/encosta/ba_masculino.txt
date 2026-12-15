@@ -1,0 +1,184 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+COSTA_TRECHO (47, 17) alvo=(47, 17) sol
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 09:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "nada", "rotulo": "", "ok": false } 09:40
+COSTA_TRECHO (11, 14) alvo=(11, 14) sol
+ALVO fazenda(11, 14){ "tipo": "nada", "rotulo": "", "ok": false } 10:10
+MAPA_CABO orquideas passos=99
+COSTA_TRECHO (98, 10) alvo=(98, 10) sol
+COSTA_TRECHO (101, 17) alvo=(101, 17) sol
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 } 13:40
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 } 13:50
+SERRA (101, 17) { "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (101, 16), "dia": 1 }
+COSTA_TRECHO (104, 17) alvo=(104, 17) sol
+ALVO fazenda(104, 17){ "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (104, 16), "dia": 1 } 14:00
+SERRA (104, 17) { "tipo": "natureza", "op": "polinizar", "rotulo": "Polinizar à mão", "ok": true, "alvo": (104, 16), "dia": 1 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=2
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) chuva
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (11, 14) alvo=(11, 14) chuva
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (101, 17) alvo=(101, 17) chuva
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 } 09:10
+ALVO fazenda(101, 17){ "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 } 09:20
+SERRA (101, 17) { "tipo": "natureza", "op": "colher_vagem", "rotulo": "Colher vagem verde", "ok": true, "alvo": (101, 16), "dia": 2 }
+MAPA_CABO cura passos=10
+COSTA_TRECHO (109, 19) alvo=(109, 19) chuva
+EIXO cura(6, 6)(104.0, 102.0){  }
+ALVO cura(6, 6){ "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 } 10:00
+ALVO cura(6, 6){ "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 } 10:10
+SERRA (6, 6) { "tipo": "natureza", "op": "escaldar", "rotulo": "Escaldar 1 vagem", "ok": true, "alvo": (6, 5), "dia": 2 }
+EIXO cura(13, 6)(216.0, 101.0){  }
+ALVO cura(13, 6){ "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 } 10:20
+ALVO cura(13, 6){ "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 } 10:30
+SERRA (13, 6) { "tipo": "natureza", "op": "abafar", "rotulo": "Abafar por uma noite", "ok": true, "alvo": (13, 5), "dia": 2 }
+EIXO cura(6, 6)(104.0, 101.0){  }
+MAPA_CABO terreiro_cura passos=5
+COSTA_TRECHO (113, 18) alvo=(113, 18) chuva
+ALVO fazenda(113, 18){ "tipo": "ler", "ok": true, "rotulo": "Terreiro coberto", "texto": "Aguarde uma noite na arca.", "faixa": true } 11:00
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=3
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:30
+COSTA_TRECHO (11, 14) alvo=(11, 14) sol
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:50
+COSTA_TRECHO (113, 18) alvo=(113, 18) sol
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "estender", "rotulo": "Estender sob a esteira", "ok": true, "alvo": (113, 17), "dia": 3 } 09:50
+SERRA (113, 18) { "tipo": "natureza", "op": "estender", "rotulo": "Estender sob a esteira", "ok": true, "alvo": (113, 17), "dia": 3 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=4
+COSTA_TRECHO (9, 14) alvo=(9, 14) nublado
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) nublado
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:30
+COSTA_TRECHO (11, 14) alvo=(11, 14) nublado
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:50
+COSTA_TRECHO (113, 18) alvo=(113, 18) nublado
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 } 09:50
+ALVO fazenda(113, 18){ "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 } 10:00
+SERRA (113, 18) { "tipo": "natureza", "op": "recolher", "rotulo": "Recolher baunilha", "ok": true, "alvo": (113, 17), "dia": 4 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) nublado
+COSTA_SONO masculino dia=5
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) chuva
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (11, 14) alvo=(11, 14) chuva
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (89, 17) alvo=(89, 17) chuva
+COSTA_TRECHO (88, 15) alvo=(88, 15) chuva
+COSTA_TRECHO (89, 15) alvo=(89, 15) chuva
+ALVO fazenda(89, 15){ "tipo": "natureza", "op": "vista", "rotulo": "Observar a florada", "ok": true, "alvo": (89, 14), "dia": 5 } 09:00
+SERRA (89, 15) { "tipo": "natureza", "op": "vista", "rotulo": "Observar a florada", "ok": true, "alvo": (89, 14), "dia": 5 }
+MAPA_CABO colmeias passos=5
+COSTA_TRECHO (89, 12) alvo=(89, 12) chuva
+ALVO fazenda(89, 12){ "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (89, 11), "dia": 5 } 09:30
+SERRA (89, 12) { "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (89, 11), "dia": 5 }
+COSTA_TRECHO (92, 12) alvo=(92, 12) chuva
+ALVO fazenda(92, 12){ "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (92, 11), "dia": 5 } 09:40
+SERRA (92, 12) { "tipo": "natureza", "op": "quadro", "rotulo": "Instalar quadro", "ok": true, "alvo": (92, 11), "dia": 5 }
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=6
+COSTA_TRECHO (9, 14) alvo=(9, 14) chuva
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) chuva
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (11, 14) alvo=(11, 14) chuva
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:30
+COSTA_TRECHO (89, 12) alvo=(89, 12) chuva
+ALVO fazenda(89, 12){ "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (89, 11), "dia": 6 } 09:00
+ALVO fazenda(89, 12){ "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (89, 11), "dia": 6 } 09:10
+SERRA (89, 12) { "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (89, 11), "dia": 6 }
+COSTA_TRECHO (92, 12) alvo=(92, 12) chuva
+ALVO fazenda(92, 12){ "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (92, 11), "dia": 6 } 09:20
+SERRA (92, 12) { "tipo": "natureza", "op": "favo", "rotulo": "Colher favo", "ok": true, "alvo": (92, 11), "dia": 6 }
+MAPA_CABO apiario passos=10
+COSTA_TRECHO (98, 10) alvo=(98, 10) chuva
+ALVO fazenda(98, 10){ "tipo": "nada", "rotulo": "", "ok": false } 09:50
+EIXO apiario(4, 6)(72.0, 102.0){  }
+ALVO apiario(4, 6){ "tipo": "natureza", "op": "extrair", "rotulo": "Extrair · 2 favos", "ok": true, "alvo": (4, 5), "dia": 6 } 10:00
+SERRA (4, 6) { "tipo": "natureza", "op": "extrair", "rotulo": "Extrair · 2 favos", "ok": true, "alvo": (4, 5), "dia": 6 }
+EIXO apiario(4, 7)(72.0, 122.0){  }
+EIXO apiario(12, 7)(201.5, 122.0){  }
+EIXO apiario(12, 6)(201.5, 104.5){  }
+ALVO apiario(12, 6){ "tipo": "natureza", "op": "envasar", "rotulo": "Envasar mel", "ok": true, "alvo": (12, 5), "dia": 6 } 10:30
+ALVO apiario(12, 6){ "tipo": "natureza", "op": "envasar", "rotulo": "Envasar mel", "ok": true, "alvo": (12, 5), "dia": 6 } 10:40
+SERRA (12, 6) { "tipo": "natureza", "op": "envasar", "rotulo": "Envasar mel", "ok": true, "alvo": (12, 5), "dia": 6 }
+EIXO apiario(12, 7)(201.5, 122.0){  }
+EIXO apiario(4, 7)(72.0, 122.0){  }
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=7
+COSTA_TRECHO (9, 14) alvo=(9, 14) sol
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:20
+COSTA_TRECHO (10, 14) alvo=(10, 14) sol
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:40
+COSTA_TRECHO (11, 14) alvo=(11, 14) sol
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:50
+COSTA_TRECHO (75, 8) alvo=(75, 8) sol
+EIXO moinho(3, 7)(56.0, 119.5){  }
+EIXO moinho(10, 7)(168.0, 119.5){  }
+ALVO moinho(10, 7){ "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 } 09:20
+OCLUSAO masculino (168.0, 117.0002) (-100.0, -100.0)
+LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
+EIXO moinho(14, 7)(231.0, 117.0002){  }
+EIXO moinho(14, 6)(231.0, 103.0002){  }
+EIXO moinho(19, 6)(311.5, 103.0002){  }
+ALVO moinho(19, 6){ "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 } 10:00
+LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
+EIXO moinho(14, 6)(231.0, 101.0){  }
+EIXO moinho(14, 4)(231.0, 69.50003){  }
+EIXO moinho(10, 4)(168.0, 69.50003){  }
+OCLUSAO masculino (168.0, 69.50003) (19.0, 1.500031)
+EIXO moinho(8, 4)(136.5, 69.50003){  }
+EIXO moinho(8, 7)(136.5, 122.0){  }
+EIXO moinho(3, 7)(56.0, 122.0){  }
+COSTA_TRECHO (58, 28) alvo=(58, 28) sol
+EIXO padaria(16, 10)(264.0, 166.0){  }
+EIXO padaria(12, 10)(201.0, 166.0){  }
+EIXO padaria(12, 5)(201.0, 89.0){  }
+ALVO padaria(12, 5){ "tipo": "natureza", "op": "adoçar", "rotulo": "1 mel · assar em dobro", "ok": true, "alvo": (12, 4), "dia": 7 } 12:00
+SERRA (12, 5) { "tipo": "natureza", "op": "adoçar", "rotulo": "1 mel · assar em dobro", "ok": true, "alvo": (12, 4), "dia": 7 }
+EIXO padaria(12, 6)(201.0, 106.0001){  }
+EIXO padaria(9, 6)(152.0, 106.0001){  }
+ALVO padaria(9, 6){ "tipo": "broa", "op": "assar", "rotulo": "Assar com mel · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 } 12:10
+LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar com mel · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+EIXO padaria(12, 6)(201.0, 101.0001){  }
+EIXO padaria(12, 10)(201.0, 167.5001){  }
+EIXO padaria(15, 10)(250.0, 167.5001){  }
+EIXO padaria(15, 12)(250.0, 199.0001){  }
+EIXO padaria(16, 12)(264.0, 199.0001){  }
+COSTA_TRECHO (52, 18) alvo=(52, 18) sol
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 2 }
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
+MEL_VENDIDO masculino valor=720
+EIXO padaria(6, 6)(103.0, 106.0001){  }
+EIXO padaria(2, 6)(40.0, 106.0001){  }
+EIXO padaria(2, 5)(40.0, 88.50012){  }
+ALVO padaria(2, 5){ "tipo": "natureza", "op": "perfumar", "rotulo": "Misturar 1 baunilha", "ok": true, "alvo": (2, 4), "dia": 7 } 12:30
+SERRA (2, 5) { "tipo": "natureza", "op": "perfumar", "rotulo": "Misturar 1 baunilha", "ok": true, "alvo": (2, 4), "dia": 7 }
+EIXO padaria(2, 6)(40.0, 106.0001){  }
+EIXO padaria(9, 6)(152.0, 106.0001){  }
+ALVO padaria(9, 6){ "tipo": "broa", "op": "assar", "rotulo": "Assar com baunilha · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 } 12:40
+LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar com baunilha · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+EIXO padaria(12, 6)(201.0, 101.0001){  }
+EIXO padaria(12, 10)(201.0, 167.5001){  }
+EIXO padaria(15, 10)(250.0, 167.5001){  }
+EIXO padaria(15, 12)(250.0, 199.0001){  }
+EIXO padaria(9, 12)(152.0, 199.0001){  }
+ALVO padaria(9, 12){ "tipo": "natureza", "op": "encomenda", "rotulo": "2 broas de baunilha · 900", "ok": true, "alvo": (9, 11), "dia": 7 } 14:20
+ALVO padaria(9, 12){ "tipo": "natureza", "op": "encomenda", "rotulo": "2 broas de baunilha · 900", "ok": true, "alvo": (9, 11), "dia": 7 } 14:30
+SERRA (9, 12) { "tipo": "natureza", "op": "encomenda", "rotulo": "2 broas de baunilha · 900", "ok": true, "alvo": (9, 11), "dia": 7 }
+EIXO padaria(16, 12)(264.0, 197.0001){  }
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+BAUNILHA_OK masculino historia passos=5512 dia=7 ouro=1130

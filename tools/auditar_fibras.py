@@ -75,8 +75,9 @@ def apk(rel, arquivo, base):
         layout=json.loads(z.read("assets/data/farm_layout.json"))
         assert all(k in layout["salas"] for k in ["trancado","secagem","tinturaria"])
         destinos=layout["mundo"]["destinos"]
-        assert {"mangue","salina","cume","colmeias","apiario"}<=destinos.keys()
-        assert len(destinos.keys()-{"padaria","moinho","mangue","salina","cume","colmeias","apiario"})==38
+        assert {"mangue","salina","cume","colmeias","apiario","orquideas","cura","terreiro_cura"}<=destinos.keys()
+        assert len(destinos.keys()-{"padaria","moinho","mangue","salina","cume","colmeias","apiario","orquideas","cura","terreiro_cura","estufim","entreposto"})==38
+        assert len(destinos)==50
         assert destinos["padaria"]==[58,28] and destinos["moinho"]==[75,8]
         for res, item in rel["fontes"].items():
             item["ctex"]=resolver(z,res)

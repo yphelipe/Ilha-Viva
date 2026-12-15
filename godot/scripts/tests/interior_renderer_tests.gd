@@ -262,7 +262,7 @@ func _prova_luz_local() -> void:
 	vp.queue_free()
 	await process_frame
 
-## MM16-A: mapa PUBLICADO (Teo separado, rev 3): so a sala aparece, fade curto de entrada/saida, sem chuva dentro, sem nos vazados.
+## MM16-A: mapa PUBLICADO (Teo separado, rev 4): so a sala aparece, fade curto de entrada/saida, sem chuva dentro, sem nos vazados.
 func _sala_separada() -> void:
 	var s = FarmSim.new()
 	check(s.lay.portal_continuo("teo").is_empty() and not s.lay.sala_dados("teo").has("arte_continua"), "publicado: Teo e sala separada")
@@ -283,9 +283,10 @@ func _sala_separada() -> void:
 	check(w._veu != null and w._veu.modulate.a > 0.9, "entrada: comeca no preto")
 	check(not w.terreno.visible and not w.objetos_nodes.casa_teo.visible and w._salas_nodes.teo.visible, "so a sala aparece (terreno e fachada ocultos)")
 	var planta: Dictionary = s.lay.sala_dados("teo")
-	check(planta.w == 17 and planta.h == 9 and planta.alas.alcova == [11.0,4.0,15.0,7.0], "sala 11x9 ampliada com alcova a leste")
-	check(w.camera.limit_left == -104 and w.camera.limit_right == 376, "camera fixa centraliza a largura de 272 px")
-	check(w.camera.limit_top == -63 and w.camera.limit_bottom == 207, "camera fixa centraliza a altura de 144 px")
+	check(planta.w == 18 and planta.h == 14 and planta.alas.alcova == [11.0,3.0,15.0,7.0], "alcova leste e trabalho em ala baixa")
+	check(w.camera.limit_left == -96 and w.camera.limit_right == 384, "camera centraliza a largura de 288 px")
+	check(w.camera.limit_top == -7 and w.camera.limit_bottom == 263, "camera deixa espaço para a barra sob a ala de redes")
+	for tufo in w.margem_lagoa.tufos: check(not tufo.visible,"junco da lagoa visível na sala")
 	w.atualizar(0.0)
 	check(w.clima_view.modo != "chuva", "sem chuva dentro da sala separada")
 	s.minute = 720.0
@@ -305,6 +306,7 @@ func _sala_separada() -> void:
 	await create_timer(0.3).timeout
 	check(w._veu.modulate.a < 0.01, "entrada: fade termina em <= 0.3 s")
 	w.mostrar_local("fazenda")
+	for tufo in w.margem_lagoa.tufos: check(tufo.visible,"junco não voltou à margem")
 	check(w._veu.modulate.a > 0.9 and w.terreno.visible and w.objetos_nodes.casa_teo.visible, "saida: preto e exterior de volta")
 	check(not w._luzes_locais.teo_fogao.no.enabled, "transição desliga a fonte da sala")
 	await create_timer(0.3).timeout

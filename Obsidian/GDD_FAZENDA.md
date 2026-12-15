@@ -921,3 +921,47 @@ Na estrada da Mata, subir pelos degraus ao norte de (89,17). Com a mão, observa
 A Casa de Apicultura abre das 6h até antes das 22h em (98,10). De frente para a centrífuga, entregar os dois favos. Trinta minutos depois, atravessar a passagem até a ala de envase e recolher um mel. A bancada à direita do forno da Padaria da Praça aceita um pote antes de assar. Os mesmos dois fubás rendem duas broas em uma hora. A retirada é integral. A falta de espaço preserva a fornada e o mel. Sem mel, a receita tradicional rende uma broa. O diário dá a próxima pista e o mapa oferece três paradas.
 
 O sítio aproveita a clareira existente. As 25 novas bases sólidas e o portal saem da malha de passagem externa. Quem salvou sobre uma base ocupada volta ao piso livre próximo, sem alteração do inventário. O interior acrescenta 66 células livres alcançáveis. [Percurso e recibos](RAIZES_E_MEL.md).
+
+### Missão #34 · Encosta da Baunilha
+
+A sudeste da Casa de Apicultura, o caminho dobra para duas orquídeas sob sombra (101,17 e 104,17). A trilha encontra a casa de venezianas (109,19), passa pelo terreiro (113,18) e desemboca na estrada. Três destinos novos, com a mão como ferramenta. Cada flor polinizada dá uma vagem a partir da manhã seguinte. Depois da colheita o tutor repousa até o dia seguinte. Não há perda por atraso.
+
+Na Casa de Cura, das 6h às 22h, escalde uma vagem na tina de cobre. Atravesse o vão à direita e abafe na arca de linho. Na manhã seguinte, estenda no terreiro ao lado da casa. A esteira protege da chuva. Recolha a baunilha curada depois de outra noite. É possível ter várias vagens na mochila, mas só um lote em cura. O Diário indica a próxima operação e a mochila mostra o produto. As datas atravessam a mudança de estação.
+
+Na padaria, dois fubás continuam rendendo uma broa de milho ou duas com mel. Para a encomenda, misture o mel à direita do forno, acrescente uma baunilha na bancada esquerda e asse os dois fubás. Entregue o par na extremidade esquerda do balcão por 900 moedas, no máximo uma vez por dia. A remessa comum vale 375 por broa aromática antes dos modificadores. A encomenda paga 150 a mais pelo par. O pagamento da primeira venda do tutorial é independente.
+
+Em saves de acf02925, a clareira ganha 24 bases sólidas e uma porta. A posição sobre nova base migra para piso livre. As pontes da Foz conservam as colisões e recebem estacas com linha de maré. Os suportes, potes e restos de cera da melaria deixam o miolo e a passagem livres. [Pranchas, provas e recibos da missão](ENCOSTA_BAUNILHA.md).
+
+### Leitura da Encosta em 1× · revisão da PR #35
+
+O jogador identifica flor aberta, formação do fruto e colheita pelo contorno. A flor dupla fecha em um ovário curto. Três vagens compridas sinalizam a hora de colher mesmo na chuva. No terreiro, o travessão vazio recebe vagens em leque e o lote curado aparece atado. O chapéu deixa os dois sinais visíveis. As duas áreas da Casa de Cura distinguem o banho da etapa seca pelo piso e pelos utensílios. Na trilha, as entradas de capim são só de chão. Os espaços de toque, as receitas e a persistência permanecem os mesmos. [Pares na mesma câmera e recibos](ENCOSTA_BAUNILHA.md#revisão-da-encosta).
+
+### Casa de Cura · passagem por toque
+
+Um lote acompanha o jogador por três dias. Escaldar a vagem acende as brasas da tina. Abafar apaga a brasa e desloca a vagem para a arca. No dia seguinte, estenda o lote no terreiro. Na manhã posterior recolha uma baunilha. A simulação é a única fonte dos estados visuais, inclusive ao carregar a partida.
+
+Com a mão livre, toque o piso ou uma estação distante para se aproximar. Na frente da estação, toque novamente para trabalhar. O analógico interrompe a aproximação. A parede, a saída e as máquinas não podem ser atravessadas pelo caminho automático. O arenito com juntas suaves preserva o contraste do fogo e dos pés, e a paginação da ala da arca continua em duas fiadas pelo vão. [Comparações com os dois avatares](ENCOSTA_BAUNILHA.md#pedra-e-fogo-na-casa-de-cura).
+
+## Arquitetura da vila e procedência das imagens · PR #33
+
+A silhueta vazia identifica o imóvel. Uma porta exterior continua levando a uma cena fechada, com os mesmos endereços no mundo. Dentro de cada imóvel, atravessar os vãos e degraus sem corte de câmera. O analógico atravessa as soleiras. O toque com a mão livre traça caminhos locais, respeita corpos e áreas de serviço e não dispara transições. Um gesto manual interrompe o caminho.
+
+- Teo recebe pelo setor de cartas. A porta à esquerda leva ao galpão de remendos. O quarto fica recuado a leste, acima da ala de secagem ligada por degraus. A posição de repouso muda às 21h.
+- Bento trabalha em um vão de pé-direito alto com alvenaria aparente. O corredor lateral muda da pedra para o assoalho da cozinha. O leito fica além de uma segunda passagem, fora da linha de trabalho. Às 18h o posto passa à cozinha.
+- Lúcia vende no salão comprido. O corredor de clientes segue para a galeria de sementes. A passagem esquerda do balcão serve ao estoque, ligado à copa e ao dormitório. A restrição do balcão continua válida. O visitante não atravessa a ala da família.
+
+Por decisão permanente de Yan, toda arte visível de Ilha Viva exige origem PixelLab comprovada, inclusive cada frame, piso, parede, planta, efeito, ícone, menu, botão e elemento de HUD. Conferir arquivo, hash, registro, vetos e coerência no jogo antes de integrar. Nenhuma referência, captura, arte de outro gerador, desenho procedural ou peça provisória serve de ativo. Código pode recortar, montar, animar e posicionar peças verificadas. Conservar originais e registrar pendências de legado. Testes técnicos não concedem aprovação visual.
+
+[Conferência das dez referências, vistas sem móveis, percurso e limites](evidencias/arquitetura_vila/README.md). Comparar escala, perspectiva, luz, sombra, contorno e paleta em 1× e 2×. Material de análise permanece fora do APK.
+
+### #36 · Rota das Mudas
+
+A [rota](ROTA_DAS_MUDAS.md) liga os serviços da vila, a Foz e o caminho da Encosta. A Casa das Mudas (30,59) usa a travessia comunitária já aberta. Na maré baixa, colha salicórnia. Plante na mesa e regue na cisterna. A estaca vira muda depois da noite. Pese a muda no Entreposto da Mata (82,16) para reservar o pedido. Os dois salões recebem das 6h às 22h. A reserva atravessa noites e recargas, sem prazo de perda. Entregue 1 nabo à direita por 165 moedas, no máximo uma vez por dia. Um toque distante só aproxima. De perto, mão ou toque no balcão confirmam. O diário troca a direção local pelo nome do posto e o horário ao sair.
+
+No dia seguinte à primeira entrega, Lúcia expõe a salicórnia ao lado da mercearia e comenta a origem uma vez em conversa comum. Novos pedidos mantêm o mesmo vaso. A data da primeira entrega fica separada da última e o save legado aceita a data conhecida. Nenhum destino adicional para o vaso. Permanecem 50 destinos nas duas marés.
+
+#### Chegar em casa e encontrar a estrada
+
+Com a mão livre, toque na escada para entrar, na colcha para ir até a cama e na soleira interna para sair. Só A ao alcance da cama confirma o sono. O analógico interrompe o trajeto. Uma rota de chão comum não abre a casa. A janela continua com atendimento próprio.
+
+Na aproximação frontal às quinas da escada, da abertura leste e dos tabuleiros, os pés usam o passo que ficou obstruído para se alinhar dentro da abertura. A colisão da sola de 10 × 5 px e a velocidade continuam valendo. Fora do vão permanecem bloqueadas as laterais. As pedras que passam entre os mourões continuam no caminho sul. O pátio de carga da oficina mantém o serviço, com terra mais exposta onde os passos encontram a estrada. [Provas de circulação](ROTA_DAS_MUDAS.md#passagens-e-pátio).

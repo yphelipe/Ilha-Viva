@@ -41,6 +41,14 @@ func rodar():
 	await create_timer(0.25).timeout
 	var anteriores: Dictionary=m.alvos.duplicate()
 	var costa: Dictionary=s.lay.mundo.destinos.duplicate()
+	var mudas:={"estufim":Vector2i(30,59),"entreposto":Vector2i(82,16)}
+	for id in mudas:
+		conferir(m.alvos.get(id)==mudas[id] and anteriores.erase(id) and costa.erase(id),"Mudas "+id)
+	conferir(anteriores.size()==50 and costa.size()==48,"Encosta antes da Rota das Mudas")
+	var encosta:={"orquideas":Vector2i(101,17),"cura":Vector2i(109,19),"terreiro_cura":Vector2i(113,18)}
+	for id in encosta:
+		conferir(m.alvos.get(id)==encosta[id] and anteriores.erase(id) and costa.erase(id),"Baunilha "+id)
+	conferir(anteriores.size()==47 and costa.size()==45,"Serra antes da encosta")
 	var alto:={"cume":Vector2i(88,15),"colmeias":Vector2i(89,12),"apiario":Vector2i(98,10)}
 	for id in alto:
 		conferir(m.alvos.get(id)==alto[id] and anteriores.erase(id) and costa.erase(id),"Serra "+id)
@@ -70,7 +78,7 @@ func rodar():
 	for novo in ["travessia","viveiro","entregas"]:
 		conferir(anteriores.erase(novo), "destino da costa "+novo)
 	conferir(anteriores.size()==23 and anteriores.has_all(G.PARADAS.keys()),"21 destinos e as duas paradas de leitura")
-	conferir(s.lay.mundo.destinos.size()==40+2+3 and m.alvos.size()==42+2+3 and m.alvos.size()==G.NOMES.size(),"40 destinos, dois do mangue, três da serra e as duas paradas de leitura")
+	conferir(s.lay.mundo.destinos.size()==40+2+3+3+2 and m.alvos.size()==42+2+3+3+2 and m.alvos.size()==G.NOMES.size(),"40 destinos, dois do mangue, três da serra, três da encosta, dois da rota das mudas e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:

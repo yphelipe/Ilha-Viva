@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","cume":"Mirante","colmeias":"Colmeias","apiario":"Apiário","mangue":"Mangue","salina":"Salicórnia","moinho":"Moinho","padaria":"Padaria","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","estufim":"Mudas","entreposto":"Posto","orquideas":"Baunilha","cura":"Casa de Cura","terreiro_cura":"Terreiro","cume":"Mirante","colmeias":"Colmeias","apiario":"Apiário","mangue":"Mangue","salina":"Salicórnia","moinho":"Moinho","padaria":"Padaria","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -239,6 +239,13 @@ func _draw() -> void:
 					Vector2(x,p.y-20-tam.y),Vector2(p.x-4-tam.x,p.y-2),Vector2(p.x+4,p.y-2),Vector2(x,p.y-28-tam.y),
 					Vector2(p.x+8,p.y-18-tam.y), Vector2(p.x-8-tam.x,p.y-18-tam.y),
 					Vector2(p.x+12,p.y-26-tam.y), Vector2(p.x-12-tam.x,p.y-26-tam.y)]
+			# No panorama, a crista concentra quatro marcos em 33 px.
+			# Empilhar as faixas sem invadir os círculos de toque.
+			if escala<6:
+				match id:
+					"entreposto": opcoes.push_front(Vector2(p.x-37,p.y-13))
+					"colmeias": opcoes.push_front(Vector2(p.x-30,0))
+					"cume": opcoes.push_front(Vector2(p.x-23,13))
 			# Entre o Juncal e a ponte sobra uma faixa menor que os saltos fixos.
 			# Procura só quando as posições usuais se esgotam e mantém os hitboxes.
 			for indice in range(opcoes.size()+1):

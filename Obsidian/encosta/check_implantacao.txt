@@ -1,0 +1,1 @@
+IMPLANTACAO_OK: 1038 objetos, rede ativa/inativa, 3 mutacoes detectadas

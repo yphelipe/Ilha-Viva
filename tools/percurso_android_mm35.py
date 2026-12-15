@@ -103,6 +103,13 @@ def toque_confirmado(tocar, evento, valor):
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
 
 
+def contato_perfil(x, y):
+    # DOWN e UP com o mesmo timestamp de input tap podem cair no mesmo
+    # quadro no ARM traduzido. Um dedo imóvel por 120 ms, sem retentativa.
+    adb("shell", "input", "swipe", x, y, x, y, 120)
+    time.sleep(0.65)
+
+
 def escolher_perfil(centro, toque):
     # Provar cada escolha renderizada antes de tocar no botão seguinte.
     toque_confirmado(lambda: toque(centro - 52, 195), "PERFIL", "masculino_historia_assistir")
@@ -181,7 +188,11 @@ def ensaiar(pasta):
     # Painéis centralizados, área útil expandida horizontalmente.
     vigia = os.getenv("MM60_VIGIA") == "1"
     if vigia:
-        escolher_perfil(centro, toque)
+        try:
+            escolher_perfil(centro, lambda x, y: contato_perfil(round(k*x), round(k*y)))
+        except AssertionError:
+            tela("perfil_sem_confirmacao")
+            raise
     else:
         toque(centro - 52, 195)
         toque(centro + 160, 62)

@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras', 'novo-rpg/caminho-dos-pescadores', 'novo-rpg/padaria-moinho']
+    branches: ['novo-rpg/rota-vila-foz-encosta', 'novo-rpg/alas-vila-revisao', 'novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras', 'novo-rpg/caminho-dos-pescadores', 'novo-rpg/padaria-moinho', 'novo-rpg/encosta-baunilha']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,12 +53,35 @@ jobs:
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: Arquitetura da vila em carreira livre
+        if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta'
+        run: |
+          set -euo pipefail
+          export COSTA_OUT="$PWD/boot_out/vila"
+          mkdir -p "$COSTA_OUT"
+          python3 -B tools/check_origem_vila.py --json "$COSTA_OUT/procedencia.json"
+          timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_arquitetura.gd" 2>&1 | tee "$COSTA_OUT/log"
+          grep -q '^ARQUITETURA_OK' "$COSTA_OUT/log"
+          if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+      - name: "Rota das Mudas | quatro pontos físicos por protagonista"
+        if: github.ref_name == 'novo-rpg/rota-vila-foz-encosta'
+        run: |
+          set -euo pipefail
+          export SLOTS36="$RUNNER_TEMP/mudas"
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$PWD/boot_out/mudas/$ROTA_AVATAR" XDG_DATA_HOME="$RUNNER_TEMP/dados-$ROTA_AVATAR"
+            mkdir -p "$SLOTS36" "$COSTA_OUT" "$XDG_DATA_HOME"
+            timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota36.gd" 2>&1 | tee "$COSTA_OUT/log"
+            grep -q '^ROTA36_OK ' "$COSTA_OUT/log"
+            if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
+          done
       - name: Colher, moer, assar, vender e guardar o slot da retirada
-        if: github.ref_name == 'novo-rpg/padaria-moinho'
+        if: github.ref_name == 'novo-rpg/padaria-moinho' || github.ref_name == 'novo-rpg/encosta-baunilha' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta'
         shell: bash
         run: |
           set -euo pipefail
           python -B tools/auditar_oficios.py dist/Fazenda.apk | tee boot_out/oficios.txt
+          grep '^OFICIOS_ROTA ' boot_out/oficios.txt | sed 's/^/::notice title=Rota das Mudas::/'
           grep '^OFICIOS_APK ' boot_out/oficios.txt | sed 's/^/::notice title=Texturas dos oito interiores::/'
           echo "::notice title=SHA-256 dos ofícios::$(sha256sum dist/Fazenda.apk | cut -d' ' -f1)"
           export ROTA_AVATAR=feminino BROA_SLOT="$RUNNER_TEMP/broa.json" COSTA_OUT="$PWD/boot_out/broa"
@@ -66,7 +89,7 @@ jobs:
           timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_broa.gd" 2>&1 | tee "$COSTA_OUT/log"
           grep -q '^BROA_OK feminino' "$COSTA_OUT/log"
           if grep -q 'ERROR:' "$COSTA_OUT/log"; then exit 1; fi
-          for regiao in mangue mel; do
+          for regiao in mangue mel baunilha; do
             export NATUREZA_SLOT="$RUNNER_TEMP/$regiao.json" COSTA_OUT="$PWD/boot_out/$regiao"
             mkdir -p "$COSTA_OUT"
             timeout 300 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/rota_$regiao.gd" 2>&1 | tee "$COSTA_OUT/log"
@@ -75,6 +98,13 @@ jobs:
           done
           grep -q '^MANGUE_OK feminino' boot_out/mangue/log
           grep -q '^SERRA_OK feminino' boot_out/mel/log
+          grep -q '^BAUNILHA_OK feminino' boot_out/baunilha/log
+          if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then
+            test -s "$NATUREZA_SLOT.tina"
+            timeout 130 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/toque_cura.gd" 2>&1 | tee "$COSTA_OUT/toque.log"
+            grep -q '^TOQUE_CURA_OK feminino' "$COSTA_OUT/toque.log"
+            if grep -q 'ERROR:' "$COSTA_OUT/toque.log"; then exit 1; fi
+          fi
       - name: Auditar a rede de Teo contra o pacote assinado da Enseada
         if: github.ref_name == 'novo-rpg/caminho-dos-pescadores'
         env:
@@ -204,9 +234,14 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/tmp-integracao-cabo-30" ]; then TINTURA_REFERENCIA=boot_out/carreira/tinturaria_feminino/fase5_2x.png python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json boot_out/android --fibras; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json.bako.json boot_out/android --bako; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/baunilha.json" boot_out/android --baunilha; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/encosta-baunilha" ]; then python3 -B tools/cura_android.py "$RUNNER_TEMP/baunilha.json.tina" boot_out/android; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/rota-vila-foz-encosta" ]; then bash tools/rota36_android.sh; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/alas-vila-revisao" ]; then python3 -B tools/quadra_android_g2b.py boot_out/vila boot_out/android --vila; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/broa.json" boot_out/android --broa; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mangue.json" boot_out/android --mangue; fi
-            if [ "$GITHUB_REF_NAME" = "novo-rpg/padaria-moinho" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/mel.json" boot_out/android --mel; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()

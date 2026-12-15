@@ -1,0 +1,1 @@
+OFICIOS_OK 202 PNGs {'padaria': 25, 'moinho': 17, 'mercearia': 20, 'remendos': 8, 'teo': 16, 'oficina': 20, 'trancado': 9, 'secagem': 9, 'rua': 29, 'mangue': 10, 'serra': 18, 'encosta': 21} {'H2': 88.0, 'H3': 57.0, 'H4': 50.0, 'H1': 7.0} saldo após lote 518.6

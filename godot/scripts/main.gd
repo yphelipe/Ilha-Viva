@@ -260,6 +260,8 @@ func _medir_marcha(movendo: bool) -> void:
 			# Só no Android de depuração. A prova lê o fim da marcha,
 			# sem escrever na posição, na mira ou na partida.
 			print("ILHA_VIVA_PARADA t=%d y=%.3f alvo=%d,%d" % [agora,sim.pos.y,sim.alvo().x,sim.alvo().y])
+		if _ultimo_passo_us>0 and sim.loc in ["cura","estufim","entreposto"] and trajeto.pontos.is_empty():
+			print("ILHA_VIVA_CURA_PARADA " if sim.loc=="cura" else "ILHA_VIVA_MUDAS_PARADA ",sim.celula())
 		_ultimo_passo_us = 0
 	if not _marcha_ms.is_empty() and (not movendo or _marcha_ms.size() >= 120):
 		_marcha_ms.sort()
@@ -272,7 +274,7 @@ func _process(dt: float) -> void:
 		_manejo_recente.tempo -= dt
 		if _manejo_recente.tempo <= 0.0:
 			_manejo_recente.clear()
-	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
+	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or (sim.loc != "fazenda" and sim.loc not in trajeto.ALAS) or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
 	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
 		audio.atualizar_abertura(dt, sim)
@@ -287,7 +289,16 @@ func _process(dt: float) -> void:
 		_cancelar_acao()
 	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 and pesca == null else Vector2.ZERO
 	var dia_antes: int = sim.day
+	if OS.has_feature("android") and OS.is_debug_build() and sim.loc=="entreposto" and not trajeto.pontos.is_empty() and v!=Vector2.ZERO:
+		print("ILHA_VIVA_MUDAS_CANCELAR ",sim.celula())
+	var aproximando:=not trajeto.pontos.is_empty() and v==Vector2.ZERO
 	var se_moveu: bool = trajeto.avancar(sim, v, dt)
+	# Chegar pelo chão orienta a mão para o móvel; não existe fila de ações.
+	if aproximando and trajeto.pontos.is_empty() and sim.loc=="casa" and sim.lay.sala_cama(sim.celula()+Vector2i.UP):
+		sim.facing="cima"
+	if aproximando and trajeto.pontos.is_empty() and sim.loc in sim.Natureza.R.SALAS:
+		if not sim.Natureza.R.contexto(sim,sim.celula()+Vector2i.UP).is_empty():
+			sim.facing="cima"
 	_se_moveu = se_moveu
 	if OS.has_feature("android") and OS.is_debug_build():
 		_medir_marcha(se_moveu)
@@ -299,8 +310,14 @@ func _process(dt: float) -> void:
 		trajeto.pontos.clear()
 		_novo_dia()
 	if sim.loc != _loc_vista:
+		if OS.has_feature("android") and OS.is_debug_build() and "entreposto" in [_loc_vista,sim.loc]:
+			print("ILHA_VIVA_MUDAS_PORTA ",sim.loc)
+		if _loc_vista in trajeto.ALAS:
+			hud.fechar_leitura()
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
+		if OS.has_feature("android") and OS.is_debug_build():
+			print("ILHA_VIVA_CENA ",sim.loc," ",sim.celula())
 	world.atualizar(dt)
 	if acao_bloqueio > 0.0:
 		acao_bloqueio = maxf(0.0,acao_bloqueio-dt) if world.acao_ativa() else 0.0
@@ -355,16 +372,68 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 		sim.facing="cima"
 		_agir()
 
+func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
+	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		if sala=="casa":
+			if sim.lay.sala_saida(c):
+				trajeto.soleira(sim,c)
+				return
+			if sim.lay.sala_cama(c) or sim.lay.sala_cama(c+Vector2i.DOWN):
+				# Mirar a colcha só orienta os pés. Dormir exige A.
+				if sim.lay.sala_cama(origem+Vector2i.UP):
+					trajeto.pontos.clear()
+					sim.facing="cima"
+					return
+				c=Vector2i(c.x,int(sim.lay.interior.cama_pe[1]))
+		trajeto.planejar(sim,c)
+
+func _pode_andar_na_sala()->bool:
+	return _sessao_pronta and not pausado and not tela_aberta and cena==null and pesca==null and acao_bloqueio<=0.0 and _entrada_dir()==Vector2.ZERO and sim.loc in trajeto.ALAS and sim.tool_name()=="mao"
+
+func _cura_livre()->bool:
+	return _sessao_pronta and sim.loc in ["cura","estufim","entreposto"] and not pausado and not tela_aberta and cena==null and pesca==null \
+		and acao_bloqueio<=0 and _entrada_dir()==Vector2.ZERO and sim.tool_name()=="mao"
+
+func _tocar_cura(destino:Vector2i,movel:bool,dia:int,origem:Vector2i,local:String):
+	if sim.loc!=local or not _cura_livre() or sim.day!=dia or sim.celula()!=origem: return
+	if movel and origem==destino:
+		if sim.loc in sim.Natureza.R.SALAS and not trajeto.pontos.is_empty(): return
+		trajeto.pontos.clear()
+		sim.facing="cima"
+		_agir()
+	else:
+		trajeto.planejar(sim,destino)
+
 func _mirar_solo(p: Vector2) -> Callable:
+	if _cura_livre():
+		var pos:=world.get_global_transform_with_canvas().affine_inverse()*p
+		# Um toque à distância só aproxima. A ação exige novo gesto junto
+		# à peça. Usar a textura da máquina, sem ampliar o alvo na parede.
+		var maquinas:Array=world.encosta_view.maquinas if sim.loc=="cura" else world.rota.maquinas.get(sim.loc,[])
+		for maquina in maquinas:
+			if maquina.get_rect().has_point(maquina.to_local(world.to_global(pos))):
+				var frente:=Vector2i(int(maquina.position.x/Defs.TILE),int(maquina.position.y/Defs.TILE))
+				# Conferir a linha inteira da frente na própria planta.
+				var pe:Vector2i=sim.celula()
+				if sim.loc in sim.Natureza.R.SALAS and pe.y==frente.y:
+					if not sim.Natureza.R.contexto(sim,pe+Vector2i.UP).is_empty():
+						frente=pe
+				return _tocar_cura.bind(frente,true,sim.day,pe,sim.loc)
+		return _tocar_cura.bind(Vector2i((pos/Defs.TILE).floor()),false,sim.day,sim.celula(),sim.loc)
 	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
 		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
 		if Rect2(106,10,44,40).has_point(ponto):
 			return _tocar_janela.bind(sim.celula(),sim.day)
+	if _pode_andar_na_sala():
+		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
+		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
 	if not _pode_mirar_solo():
 		return Callable()
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
+	if sim.tool_name()=="mao" and sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+		return _ir_ate.bind(c,sim.day)
 	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
 		return _abrir_porteira.bind(sim.celula(),sim.day)
 	# A mão alcança a arte do objeto vizinho. A copa pode ficar várias
@@ -477,7 +546,10 @@ func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 
 func _ir_ate(c: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.day == dia:
-		trajeto.planejar(sim,c)
+		if sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+			trajeto.soleira(sim,c)
+		else:
+			trajeto.planejar(sim,c)
 
 func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> void:
 	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):
@@ -510,7 +582,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if ctx.tipo=="ler" and (sim.loc in ["padaria","moinho","apiario"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
+	if ctx.tipo=="ler" and (sim.loc in ["padaria","moinho","apiario","cura","estufim","entreposto"] or sim.Natureza.alvo(sim.alvo())) and _manejo_protegido(sim.alvo()): return
 	if (ctx.tipo in ["bilhete_kanto","falar_kanto","falar_bako","broa","natureza","reparo","fibras","tinturaria","oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
@@ -975,7 +1047,11 @@ func _eventos_do_log() -> void:
 			hud.aviso("Objetivo cumprido: %s" % Progresso.titulo_missao(sim,m), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e.begins_with("aviso:"):
-			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
+			# Cartas e descrições longas usam a área que já evita o corpo e o relógio.
+			if sim.loc in trajeto.ALAS and e.substr(6).length() > 32:
+				hud.ler_placa(e.substr(6))
+			else:
+				hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
 			hud.recado("Um pintinho nasceu!")
 		elif e == "pinto_cresceu":

@@ -23,10 +23,10 @@ func _init() -> void:
 	var L = s.lay
 	var m: Dictionary = L.salas.get("mercearia", {})
 	check(not m.is_empty(), "sala da mercearia existe no layout")
-	check(int(m.w) == 16 and int(m.h) == 12 and m.rows.size() == 12, "sala 16x12 celulas")
+	check(int(m.w) == 26 and int(m.h) == 14 and m.rows.size() == 14, "sala 26x14 celulas")
 	check(Defs.SALAS_EXTRAS.has("mercearia") and L.eh_sala("mercearia") and L.eh_sala("casa") and not L.eh_sala("fazenda"), "ids de sala coerentes (Defs.SALAS_EXTRAS = layout.salas)")
 	var tx: Texture2D = load("res://art/" + String(m.arte) + ".png")
-	check(tx != null and tx.get_width() == int(m.w) * 16 and tx.get_height() == int(m.h) * 16, "arte do interior 1:1 com a grade (256x192)")
+	check(tx != null and tx.get_size()==Vector2(256,192) and preload("res://scripts/world/fornada_view.gd").new().sala("mercearia",m).get_size()==Vector2i(416,224),"fonte nativa e grade da mercearia")
 	# MM12-1: arte propria e anexos (sprite/colisao): mercearia 8x6 celulas, casa do Teo 6x5, Teo mora na casa propria
 	check(load("res://art/sprites/mercearia_f1.png") != null and load("res://art/sprites/casa_teo_f1.png") != null, "arte propria da mercearia e da casa do Teo presente")
 	# porta: gatilhos da fazenda levam a sala; a celula de retorno e livre

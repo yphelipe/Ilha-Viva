@@ -660,8 +660,8 @@ func _itens_e_slots() -> void:
 	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
-	var com_icone: Array = ["salicornia","favo_serra","mel_serra","broa", "milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce", "leite", "aloe", "semente_nabo", "queijo_fresco"]
-	var natureza:={"salicornia":Vector2(20,20),"favo_serra":Vector2(20,26),"mel_serra":Vector2(24,24)}
+	var com_icone: Array = ["muda_salina","vagem_verde","baunilha","broa_flor","salicornia","favo_serra","mel_serra","broa", "milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce", "leite", "aloe", "semente_nabo", "queijo_fresco"]
+	var natureza:={"muda_salina":Vector2(16,26),"vagem_verde":Vector2(15,26),"baunilha":Vector2(16,26),"broa_flor":Vector2(24,23),"salicornia":Vector2(20,20),"favo_serra":Vector2(20,26),"mel_serra":Vector2(24,24)}
 	for iid in natureza:
 		var recurso:Dictionary=ItensUi.dados_slot(iid,2,true)
 		check(recurso.qtd==2 and recurso.icone!=null and recurso.icone.get_size()==natureza[iid],"dimensão nativa de "+iid)
