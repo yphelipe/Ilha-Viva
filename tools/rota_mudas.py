@@ -11,7 +11,7 @@ RAMAL={58:[(30,30)],59:[(29,30)],60:[(25,29),(30,34)],61:[(28,29)],
 TRANSPLANTES={"mb_mangueira_080":((83,13),(86,16)),
               "mb_jacaranda_115":((81,13),(80,8)),
               "mb_mangueira_117":((84,15),(85,16)),
-              "mb_mangueira_118":((80,16),(79,15))}
+              "mb_mangueira_118":((80,16),(80,17))}
 def mover(d,voltar=False):
     for o in d['objects']:
         if o['id'] in TRANSPLANTES:

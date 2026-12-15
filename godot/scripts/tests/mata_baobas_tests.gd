@@ -55,6 +55,10 @@ func caminho(s: Object, de: Vector2i, para: Vector2i) -> Array:
 			var n: Vector2i = c + d
 			if prev.has(n) or not s.lay.dentro(n) or s.lay.terreno(n) == "w" or s.lay.bloqueada(n):
 				continue
+			# A soleira muda de sala. Travessias externas, como as do guia,
+			# devem contorná-la mesmo que o piso dessa célula seja livre.
+			var gatilho:=String(s.lay.gatilho(n).get("tipo",""))
+			if gatilho=="entrar_casa" or gatilho.begins_with("sala:"): continue
 			prev[n] = c
 			fila.append(n)
 	if not prev.has(para):
@@ -386,22 +390,37 @@ func mundo() -> void:
 					anterior[corpo.id] = anterior.get(corpo.id,0)+1
 			if not corpo.is_empty():
 				contagem[corpo.id] = contagem.get(corpo.id,0)+1
+	# A Casa das Mudas avança sobre 31 células do estuário, oito
+	# delas na parte anterior à costa. Medição independente do gerador.
+	var ilha:=0
+	var norte_ilha:=0
+	for faixa in [Rect2i(26,55,8,3),Rect2i(28,58,5,1),Rect2i(29,59,2,1)]:
+		for y in range(faixa.position.y,faixa.end.y):
+			for x in range(faixa.position.x,faixa.end.x):
+				var c:=Vector2i(x,y)
+				check(s.lay.terreno(c) in ["g","p"] and s.lay.corpo_agua(c).is_empty(),"Casa das Mudas "+str(c))
+				ilha+=1
+				if y<56: norte_ilha+=1
+	check(ilha==31 and norte_ilha==8,"Pegada da ilha sem fechar o canal")
+	for x in range(25,37):
+		var c:=Vector2i(x,54)
+		check(s.lay.corpo_agua(c).get("id")=="mar_sul" and s.lay.bloqueada(c),"Canal "+str(c))
 	# Reconstituir os numeros de MM45-48 descontando apenas a conversao
 	# conhecida de agua em terra. Pontes e habitats antigos sao mantidos.
 	# Cabo das Flores converte mais 183 casas ao norte e 6 ao sul.
-	anterior.mar_sul += mangue_norte + pontes + retiradas_antigas + 183 + enseada + fibras
+	anterior.mar_sul += norte_ilha + mangue_norte + pontes + retiradas_antigas + 183 + enseada + fibras
 	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},
 		"hidrografia original com as seis aguas anteriores as pontes")
 	var costa := contagem.duplicate()
-	costa.mar_sul += mangue + secos_feira + retiradas_antigas + 183 + enseada + fibras
+	costa.mar_sul += ilha + mangue + secos_feira + retiradas_antigas + 183 + enseada + fibras
 	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},
 		"mascaras da hidrografia do viveiro, descontada a Ponta")
 	var feira := contagem.duplicate()
-	feira.mar_sul += mangue + secos_redes + retiradas_antigas + 183 + enseada + fibras
+	feira.mar_sul += ilha + mangue + secos_redes + retiradas_antigas + 183 + enseada + fibras
 	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},
 		"mascaras da hidrografia da feira, descontada a Ponta")
 	var agua_anterior := contagem.duplicate()
-	agua_anterior.mar_sul += mangue + retiradas_antigas + retiradas_sul + 189 + enseada + fibras
+	agua_anterior.mar_sul += ilha + mangue + retiradas_antigas + retiradas_sul + 189 + enseada + fibras
 	check(secos_redes == 117 + retiradas_sul + 6 and secos_feira == 348 + retiradas_sul + 6
 		and agua_anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},
 		"ramal da Casa das Redes e mar original preservados; MM56 converte 322 celulas")

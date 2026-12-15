@@ -81,3 +81,9 @@ Uma prova adicional percorre oito dias desde o plantio de duas sementes, com col
 |![Após duas remessas](rota36/feminino/segunda_1x.png)|![Após duas remessas](rota36/masculino/segunda_1x.png)|
 
 [Controles, legado e economia locais](rota36/regressoes.txt). [Avaliação de primeira experiência e primeira semana da base, incluindo os limites do exercício](QA_JOGADOR_NOVATO_VETERANO.md).
+
+### Acesso pela Mata
+
+O teste MM21 de ida e volta passou a considerar as portas como transições para outra sala, como já faz o guia. No primeiro ensaio o algoritmo escolhia cruzar os gatilhos da Casa das Mudas e do Entreposto para encurtar a volta. O teste exige caminhar todo o trecho exterior sem entrar em salas, inclusive na chuva e na neve. A prova de portas intencional permanece na rota de cada carreira.
+
+A mangueira 118 ficou na célula (80,17) da Mata. Em (79,15) invadia a região vizinha e em (80,15) escondia a janela da balança. [Fachada a 1×](rota36/depois/entreposto_1x.png). O ensaio histórico confere as 31 células convertidas de água em terra no viveiro, oito ao norte da divisão da MM45, o canal de 12 células bloqueadas e os quatro totais históricos. [706 verificações, migração e marés](rota36/mata.txt). [444 estados do mapa](rota36/mundo.txt).
