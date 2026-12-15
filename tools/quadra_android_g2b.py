@@ -45,7 +45,7 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False, rede=False, broa=False, regiao=""):
+def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False, rede=False, broa=False, regiao="", vila=""):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
@@ -63,6 +63,8 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
     elif regiao=="mangue":
         condicao(dados["loc"]=="fazenda" and dados["facing"]=="cima" and dados["minuto"]<720
                  and not dados["inv"].get("salicornia"), "Fora da vazante ou recurso já colhido")
+    elif vila:
+        condicao(dados["loc"]==vila and dados["ouro"]==(250 if vila=="mercearia" else 160), "Slot da vila divergente")
     elif broa:
         condicao(dados["loc"]=="padaria" and dados["facing"]=="cima"
                  and dados["progresso"]["stats"]["fornada_praca"]>0 and not dados["inv"].get("broa"),
@@ -138,6 +140,16 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
             time.sleep(1)
             foto(pasta, quadro+"_retirada")
             print(f"::notice title=Natureza Android::{quadro} em modo avião, RGB {erro:.2f}, interação por A")
+        elif vila:
+            from PIL import Image
+            atual = foto(pasta, vila)
+            ref = Image.open(f"boot_out/vila/{vila}_2x.png").convert("RGB")
+            caixa = (326,35,830,387) if vila=="teo" else (135,35,875,390)
+            a,b,c,d = caixa
+            erro = min(diferenca(ref.crop(caixa), atual.crop((a+x,b+y,c+x,d+y)))
+                       for x in range(6,13) for y in range(-2,3))
+            condicao(erro<18, f"{vila} divergente no Android {erro:.2f}")
+            print(f"::notice title=Interior Android::{vila} offline RGB {erro:.2f}")
             return
         if broa:
             from PIL import Image
@@ -249,5 +261,9 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
 
 
 if __name__ == "__main__":
+    if "--vila" in sys.argv:
+        for nome in ("mercearia","teo","oficina"):
+            ensaiar((Path(sys.argv[1]) / (nome+".json")).read_bytes(), Path(sys.argv[2]), vila=nome)
+        sys.exit(0)
     ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv, "--rede" in sys.argv, "--broa" in sys.argv,
             "baunilha" if "--baunilha" in sys.argv else "mel" if "--mel" in sys.argv else "mangue" if "--mangue" in sys.argv else "")

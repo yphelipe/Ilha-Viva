@@ -274,7 +274,7 @@ func _process(dt: float) -> void:
 		_manejo_recente.tempo -= dt
 		if _manejo_recente.tempo <= 0.0:
 			_manejo_recente.clear()
-	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or not trajeto.permite(sim.loc) or sim.tool_name() != "mao":
+	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or (sim.loc != "fazenda" and sim.loc not in trajeto.ALAS) or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
 	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
 		audio.atualizar_abertura(dt, sim)
@@ -301,6 +301,8 @@ func _process(dt: float) -> void:
 		trajeto.pontos.clear()
 		_novo_dia()
 	if sim.loc != _loc_vista:
+		if _loc_vista in trajeto.ALAS:
+			hud.fechar_leitura()
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
@@ -357,6 +359,13 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 		sim.facing="cima"
 		_agir()
 
+func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
+	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		trajeto.planejar(sim,c)
+
+func _pode_andar_na_sala()->bool:
+	return _sessao_pronta and not pausado and not tela_aberta and cena==null and pesca==null and acao_bloqueio<=0.0 and _entrada_dir()==Vector2.ZERO and sim.loc in trajeto.ALAS and sim.tool_name()=="mao"
+
 func _cura_livre()->bool:
 	return _sessao_pronta and sim.loc=="cura" and not pausado and not tela_aberta and cena==null and pesca==null \
 		and acao_bloqueio<=0 and _entrada_dir()==Vector2.ZERO and sim.tool_name()=="mao"
@@ -380,6 +389,9 @@ func _mirar_solo(p: Vector2) -> Callable:
 				var frente:=Vector2i(int(maquina.position.x/Defs.TILE),6)
 				return _tocar_cura.bind(frente,true,sim.day,sim.celula())
 		return _tocar_cura.bind(Vector2i((pos/Defs.TILE).floor()),false,sim.day,sim.celula())
+	if _pode_andar_na_sala():
+		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
+		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
 	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
 		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
 		if Rect2(106,10,44,40).has_point(ponto):
@@ -999,7 +1011,11 @@ func _eventos_do_log() -> void:
 			hud.aviso("Objetivo cumprido: %s" % Progresso.titulo_missao(sim,m), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e.begins_with("aviso:"):
-			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
+			# Cartas e descrições longas usam a área que já evita o corpo e o relógio.
+			if sim.loc in trajeto.ALAS and e.substr(6).length() > 32:
+				hud.ler_placa(e.substr(6))
+			else:
+				hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
 			hud.recado("Um pintinho nasceu!")
 		elif e == "pinto_cresceu":

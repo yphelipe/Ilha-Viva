@@ -1290,106 +1290,150 @@
  },
  "contratos": {
   "mercearia": {
-   "funcao": "Comercio da Lucia: exposicao e balcao publicos, corredor de trabalho atras do balcao e estoque; atendimento diurno (abre 08h, fecha 20h).",
-   "implantacao": "Fachada para a praca do povoado (porta em 50,18); cliente entra pelo tapete, fica na linha 8 de frente para o balcao; a lojista circula nas linhas 4-5 atras do balcao, com acesso lateral pelas colunas 1 e 14.",
-   "relacao_fachada": "Toldo e vitrine da fachada correspondem a area de exposicao; a porta unica da fachada leva ao tapete da sala. A residencia da Lucia (andar superior) continua fora de cena: nenhuma porta interna decorativa foi criada.",
-   "expansao": "Estoque ampliavel pelas colunas 8-13 da linha 4; futura porta de servico/residencia a leste so entra com planta e arte novas.",
-   "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/mercearia.png",
-   "zonas": [
-    {
-     "id": "entrada",
-     "uso": "circulacao publica pelo tapete",
-     "acessos": [
-      [
-       8,
-       10
-      ]
-     ]
-    },
-    {
-     "id": "cliente",
-     "uso": "atendimento: cliente de frente para o balcao",
-     "acessos": [
-      [
-       4,
-       8
-      ],
-      [
-       10,
-       8
-      ]
-     ]
-    },
-    {
-     "id": "posto_lucia",
-     "uso": "posto de trabalho da lojista atras do balcao",
-     "acessos": [
-      [
-       4,
-       5
-      ]
-     ]
-    },
-    {
-     "id": "estoque",
-     "uso": "corredor de estoque (sacos e prateleiras)",
-     "acessos": [
-      [
-       11,
-       4
-      ]
-     ]
-    },
-    {
-     "id": "acesso_servico",
-     "uso": "passagem lateral ao corredor de trabalho",
-     "acessos": [
-      [
-       1,
-       5
-      ]
-     ]
-    }
-   ],
+   "funcao": "Comércio e moradia",
+   "implantacao": "Salão paralelo à praça, serviço à esquerda",
+   "relacao_fachada": "Salão paralelo à praça, serviço à esquerda",
+   "expansao": "Alas internas sem deslocar o retorno da rua",
+   "evidencia_projeto": "Obsidian/evidencias/arquitetura_vila",
    "estrutura": {
     "comodos": [
      {
       "id": "loja",
-      "uso": "venda e atendimento publico (clientes na frente do balcao)",
+      "uso": "Salão e balcão de vendas",
       "seed": [
-       8,
-       10
+       1,
+       8
       ]
      },
      {
-      "id": "servico",
-      "uso": "corredor de servico da lojista, sacos e estoque atras do balcao",
+      "id": "estoque",
+      "uso": "Estoque de serviço",
       "seed": [
-       4,
-       5
+       1,
+       4
+      ]
+     },
+     {
+      "id": "familia",
+      "uso": "Copa e quarto da família",
+      "seed": [
+       17,
+       2
+      ]
+     },
+     {
+      "id": "galeria",
+      "uso": "Galeria de sementes",
+      "seed": [
+       16,
+       8
       ]
      }
     ],
     "portas_internas": [
      {
-      "id": "loja_servico",
+      "acesso": "servico",
       "liga": [
        "loja",
-       "servico"
+       "estoque"
       ],
       "cells": [
        [
         1,
-        6
+        7
        ],
        [
         1,
-        7
+        6
+       ]
+      ],
+      "frente": [
+       1,
+       8
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "estoque",
+       "familia"
+      ],
+      "cells": [
+       [
+        15,
+        5
+       ],
+       [
+        16,
+        5
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "loja",
+       "galeria"
+      ],
+      "cells": [
+       [
+        15,
+        8
+       ],
+       [
+        15,
+        9
+       ],
+       [
+        15,
+        10
        ]
       ]
      }
     ]
-   }
+   },
+   "zonas": [
+    {
+     "id": "loja",
+     "uso": "Salão e balcão de vendas",
+     "acessos": [
+      [
+       8,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "estoque",
+     "uso": "Estoque de serviço",
+     "acessos": [
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "familia",
+     "uso": "Copa e quarto da família",
+     "acessos": [
+      [
+       19,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "galeria",
+     "uso": "Galeria de sementes",
+     "acessos": [
+      [
+       19,
+       10
+      ]
+     ]
+    }
+   ]
   },
   "casa": {
    "funcao": "Moradia inicial simples da fazendeira: repouso, cozinha, refeicao e armazenamento num ambiente integrado.",
@@ -2027,16 +2071,16 @@
    ]
   },
   "teo": {
-   "funcao": "Casa do Teo",
-   "implantacao": "Conexão da sala com [60, 12]",
-   "relacao_fachada": "Chegada por [4, 7]",
-   "expansao": "Manter livres as passagens e os setores de uso.",
-   "evidencia_projeto": "tools/rota_broa.gd",
+   "funcao": "Pesca e moradia",
+   "implantacao": "Entrada do cais e redes abaixo do patamar",
+   "relacao_fachada": "Entrada do cais e redes abaixo do patamar",
+   "expansao": "Alas internas sem deslocar o retorno da rua",
+   "evidencia_projeto": "Obsidian/evidencias/arquitetura_vila",
    "estrutura": {
     "comodos": [
      {
       "id": "cartas",
-      "uso": "Cartas e fogão",
+      "uso": "Entrada de serviço e cartas",
       "seed": [
        1,
        3
@@ -2044,10 +2088,18 @@
      },
      {
       "id": "alcova",
-      "uso": "Repouso do pescador",
+      "uso": "Alcova recuada",
       "seed": [
        11,
-       4
+       3
+      ]
+     },
+     {
+      "id": "redes",
+      "uso": "Montagem e secagem das redes",
+      "seed": [
+       7,
+       10
       ]
      }
     ],
@@ -2061,7 +2113,36 @@
       "cells": [
        [
         10,
+        5
+       ],
+       [
+        10,
         6
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "cartas",
+       "redes"
+      ],
+      "cells": [
+       [
+        8,
+        8
+       ],
+       [
+        9,
+        8
+       ],
+       [
+        8,
+        9
+       ],
+       [
+        9,
+        9
        ]
       ]
      }
@@ -2070,7 +2151,7 @@
    "zonas": [
     {
      "id": "cartas",
-     "uso": "Cartas e fogão",
+     "uso": "Entrada de serviço e cartas",
      "acessos": [
       [
        4,
@@ -2080,11 +2161,21 @@
     },
     {
      "id": "alcova",
-     "uso": "Repouso do pescador",
+     "uso": "Alcova recuada",
      "acessos": [
       [
-       13,
+       12,
        6
+      ]
+     ]
+    },
+    {
+     "id": "redes",
+     "uso": "Montagem e secagem das redes",
+     "acessos": [
+      [
+       10,
+       11
       ]
      ]
     }
@@ -2308,6 +2399,117 @@
       [
        13,
        6
+      ]
+     ]
+    }
+   ]
+  },
+  "oficina": {
+   "funcao": "Marcenaria e residência",
+   "implantacao": "Vão do pátio e passagem a leste",
+   "relacao_fachada": "Vão do pátio e passagem a leste",
+   "expansao": "Alas internas sem deslocar o retorno da rua",
+   "evidencia_projeto": "Obsidian/evidencias/arquitetura_vila",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "vao",
+      "uso": "Vão da serra e bancada de pedra",
+      "seed": [
+       1,
+       4
+      ]
+     },
+     {
+      "id": "casa",
+      "uso": "Cozinha de madeira sobre o pátio",
+      "seed": [
+       17,
+       3
+      ]
+     },
+     {
+      "id": "quarto",
+      "uso": "Quarto de Bento",
+      "seed": [
+       19,
+       10
+      ]
+     }
+    ],
+    "portas_internas": [
+     {
+      "acesso": "livre",
+      "liga": [
+       "vao",
+       "casa"
+      ],
+      "cells": [
+       [
+        15,
+        5
+       ],
+       [
+        16,
+        5
+       ]
+      ]
+     },
+     {
+      "acesso": "livre",
+      "liga": [
+       "casa",
+       "quarto"
+      ],
+      "cells": [
+       [
+        19,
+        8
+       ],
+       [
+        20,
+        8
+       ],
+       [
+        19,
+        9
+       ],
+       [
+        20,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "zonas": [
+    {
+     "id": "vao",
+     "uso": "Vão da serra e bancada de pedra",
+     "acessos": [
+      [
+       8,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "casa",
+     "uso": "Cozinha de madeira sobre o pátio",
+     "acessos": [
+      [
+       20,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "quarto",
+     "uso": "Quarto de Bento",
+     "acessos": [
+      [
+       20,
+       12
       ]
      ]
     }

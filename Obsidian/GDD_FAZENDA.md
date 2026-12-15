@@ -941,3 +941,15 @@ O jogador identifica flor aberta, formação do fruto e colheita pelo contorno. 
 Um lote acompanha o jogador por três dias. Escaldar a vagem acende as brasas da tina. Abafar apaga a brasa e desloca a vagem para a arca. No dia seguinte, estenda o lote no terreiro. Na manhã posterior recolha uma baunilha. A simulação é a única fonte dos estados visuais, inclusive ao carregar a partida.
 
 Com a mão livre, toque o piso ou uma estação distante para se aproximar. Na frente da estação, toque novamente para trabalhar. O analógico interrompe a aproximação. A parede, a saída e as máquinas não podem ser atravessadas pelo caminho automático. O arenito com juntas suaves preserva o contraste do fogo e dos pés, e a paginação da ala da arca continua em duas fiadas pelo vão. [Comparações com os dois avatares](ENCOSTA_BAUNILHA.md#pedra-e-fogo-na-casa-de-cura).
+
+## Arquitetura da vila e procedência das imagens · PR #33
+
+A silhueta vazia identifica o imóvel. Uma porta exterior continua levando a uma cena fechada, com os mesmos endereços no mundo. Dentro de cada imóvel, atravessar os vãos e degraus sem corte de câmera. O analógico atravessa as soleiras. O toque com a mão livre traça caminhos locais, respeita corpos e áreas de serviço e não dispara transições. Um gesto manual interrompe o caminho.
+
+- Teo recebe pelo setor de cartas. A porta à esquerda leva ao galpão de remendos. O quarto fica recuado a leste, acima da ala de secagem ligada por degraus. A posição de repouso muda às 21h.
+- Bento trabalha em um vão de pé-direito alto com alvenaria aparente. O corredor lateral muda da pedra para o assoalho da cozinha. O leito fica além de uma segunda passagem, fora da linha de trabalho. Às 18h o posto passa à cozinha.
+- Lúcia vende no salão comprido. O corredor de clientes segue para a galeria de sementes. A passagem esquerda do balcão serve ao estoque, ligado à copa e ao dormitório. A restrição do balcão continua válida. O visitante não atravessa a ala da família.
+
+Por decisão permanente de Yan, toda arte visível de Ilha Viva exige origem PixelLab comprovada, inclusive cada frame, piso, parede, planta, efeito, ícone, menu, botão e elemento de HUD. Conferir arquivo, hash, registro, vetos e coerência no jogo antes de integrar. Nenhuma referência, captura, arte de outro gerador, desenho procedural ou peça provisória serve de ativo. Código pode recortar, montar, animar e posicionar peças verificadas. Conservar originais e registrar pendências de legado. Testes técnicos não concedem aprovação visual.
+
+[Conferência das dez referências, vistas sem móveis, percurso e limites](evidencias/arquitetura_vila/README.md). Comparar escala, perspectiva, luz, sombra, contorno e paleta em 1× e 2×. Material de análise permanece fora do APK.

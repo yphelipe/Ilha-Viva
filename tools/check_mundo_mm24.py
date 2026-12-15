@@ -45,6 +45,8 @@ def conferir(d):
     copia=json.loads(json.dumps(d))
     ampliar(copia)
     assert json.loads(json.dumps(copia))==novo
+    import arquitetura_vila
+    arquitetura_vila.desfazer(d["salas"])
     desfazer_broa(d)
     d = json.loads(json.dumps(d))
     originais = jardins(d['objects'][:769], desfazer=True)
@@ -110,6 +112,7 @@ def conferir(d):
     montar_broa(copia)
     from rotas_natureza import montar as recompor
     recompor(copia)
+    arquitetura_vila.montar(copia["salas"])
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])

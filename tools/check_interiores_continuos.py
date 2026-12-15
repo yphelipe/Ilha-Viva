@@ -74,7 +74,9 @@ def auditar(sala, ativos, medir):
         elif sala.get("alas"):
             # As imagens recortadas mantêm sua dimensão nativa. A planta é maior
             # que a peça fonte. Conferir também a extensão e cada célula composta.
-            fontes={"sprites/interior_teo_f1":(176,144),"sprites/abrigo_pescadores":(240,160),
+            # Fontes dos recortes técnicos do salão e do vão da oficina.
+            fontes={"sprites/interior_mercearia_f1":(256,192),"sprites/interior_oficina_f1":(240,159),
+                    "sprites/interior_teo_f1":(176,144),"sprites/abrigo_pescadores":(240,160),
                     "sprites/ventilado_enseada_fibras":(240,160)}
             piso={(x,y) for x0,y0,x1,y1 in sala["alas"].values()
                   for y in range(y0,y1+1) for x in range(x0,x1+1)}

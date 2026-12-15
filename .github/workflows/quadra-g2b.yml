@@ -2,6 +2,7 @@ name: G2-B | Quadra e regressão da costa
 on:
   push:
     branches:
+      - novo-rpg/alas-vila-revisao
       - novo-rpg/g2b-quadra-vila
       - novo-rpg/g2-integracao-vila
       - novo-rpg/experimento-cestos-da-mare
