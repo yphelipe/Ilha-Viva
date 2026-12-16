@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M05 · Arquitetura restante**
+**Próxima na fila: M08 · Mapa e interface móvel**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -20,8 +20,19 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 - M02 · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
 - M04 · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
+- M05 · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
+- M06 · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
+- M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-16T19:36-03:00 · 9eab04ed
+
+Preparação M07. ZIP 27/38/56/83 e Jornada 01:30:15. Season_images devolveu 403. Manter as cores locais e a previsão, conferir alternativa de pesca em vez de mandar o jogador ao gelo. Vistas da varanda e da água em quatro estações, teste da previsão contra o amanhecer.
+
+### 2026-12-16T19:36-03:00 · 9eab04ed
+
+M06. Jornada 09:15 e 45:15, ZIP 10/34/62/64/70. Consultas a Location_images e Fishing_images na Wiki bloqueadas pelo proxy 403. Preservar curral e ligação do canal, abrir leitura da água entre as plantas, conferir apoios e comparar margens livres e lançamentos nas duas marés.
 
 ### 2026-12-16T19:26-03:00 · 350d81b9
 
@@ -64,6 +75,54 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-16 · M07 · Estações, clima e luz · PARCIAL
+
+Revisão PR #42 · 8d98a2a5 e inspeção da agenda
+
+- A. [Quatro estações, acessos e gelo](M06_M07_MARGENS_E_CLIMA.md). Varanda, água, porta e alcova com o mesmo morador. Aviso conforme uso, vara, cota e estoque.
+- B. 112 previsões confirmadas, 25 chuvas, vento, quatro viradas com recarga, boia e gelo. Nas quatro segundas de sol, Teo voltou à porta às 19h20 e às 21h30 estava em casa.
+- Faltou na entrega: Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
+
+### 2026-12-16 · M05 · Arquitetura restante · PARCIAL
+
+Revisão PR #42 · 9eab04ed, 8d98a2a5 e prova final dos anexos
+
+- A. [Casa e ofícios](M05_ARQUITETURA.md). Três capacidades do galinheiro, moinho, padaria, casas e nove anexos nas duas luzes. 28 interseções do HUD com a saída caíram a zero.
+- B. Quatro rotas do milho à venda, quatro na vila. 144 passagens, 6 recusas, 558 células conectadas, 26 ações, 18 recargas dos anexos e três estados da ruína.
+- Faltou na entrega: Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
+
+### 2026-12-16 · M07 · Estações, clima e luz · PARCIAL
+
+Revisão Da varanda ao gelo · PR #42
+
+- A. [Quatro estações com HUD](M06_M07_MARGENS_E_CLIMA.md). Lagoa sem flor sobre o gelo. A mão indica onde pescar e o regador orienta para água aberta.
+- B. 112 previsões contra o amanhecer, 25 chuvas, 4 viradas com recarga, vento, boia à noite, porta iluminada e bloqueio de duplo A sobre o gelo.
+- Faltou na entrega: Comparar o mesmo morador à noite nas quatro estações, revisar a transição visual no aparelho e confirmar o aceite.
+
+### 2026-12-16 · M06 · Terreno e regiões · PARCIAL
+
+Revisão Rota das margens · PR #42
+
+- A. [10 pares da Lagoa à Foz](M06_M07_MARGENS_E_CLIMA.md). Trilha até o trapiche, beira oeste, desembarques e vegetação salina, sem alterar a malha caminhável.
+- B. Quatro voltas pelos dois avatares nas duas marés. 5.052 quadros, 8 lances, 9 apoios e 4 tabuleiros. Varredura isolada de 927 e 928 pares de pesca.
+- Faltou na entrega: Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
+
+### 2026-12-16 · M05 · Arquitetura restante · PARCIAL
+
+Revisão 9eab04ed e ensaio de anexos · PR #42
+
+- A. [Comparações de arquitetura e uso](M05_ARQUITETURA.md). Casa, três capacidades do galinheiro, moinho e padaria. Luz, apoios e sinais de produção.
+- B. Quatro rotas desde o plantio, quatro da vila, 144 passagens e 6 recusas. Nove anexos com 558 células ligadas, 26 interações e 18 recargas em cenários preparados. Ruína em três estados.
+- Faltou na entrega: Revisão visual e prova física no S23. Concluir comparação visual de todos os anexos nas duas luzes e rever Wiki direta, bloqueada nesta sessão.
+
+### 2026-12-16 · M05 · Arquitetura restante · PARCIAL
+
+Revisão 9eab04ed · PR #42
+
+- A. M05_ARQUITETURA.md, casa, 4/6/8 vagas, moinho e padaria. Novos sinais por etapa e luz, cocho visível após ampliar. Vídeo separado das poses.
+- B. Godot 4.6.3, quatro percursos de sete dias até vender broa, quatro visitas à vila, 144 transições e seis recusas. Ensaios de ocupação e recarga.
+- Faltou na entrega: Aceite visual das fachadas, prova no S23, revisar tinturaria e demais anexos em uso. Wiki direta indisponível.
 
 ### 2026-12-16 · M04 · Circulação e comandos · PARCIAL
 

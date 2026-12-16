@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 16/12/2026 · Codex · PR 42
+
+A partir de 350d81b9, sobre c97ece33. Jogo em 9eab04ed, margens e previsão em 8d98a2a5 e correção das sobreposições dos anexos no commit deste registro. [Trajeto e 36 pares dos anexos](M05_ARQUITETURA.md) · [Estações e Foz](M06_M07_MARGENS_E_CLIMA.md). Godot 4.6.3 em Linux com vídeo de desktop e toque simulado. Consultar [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para os resultados assíncronos da CI, o tamanho físico e a prova do emulador do SHA final. S23 sem prova. M02 e M04 permanecem parciais. A fila aponta à M08. Sem merge, compra ou débito.
+
 [Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.

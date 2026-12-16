@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M05 · Arquitetura restante**
+**Próxima missão: M08 · Mapa e interface móvel**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 2 parcial · 28 a fazer · 32 no total
+2 OK · 5 parcial · 25 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -14,6 +14,9 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 
 - **M02 · Vila de Lúcia, Bento e Teo** · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
 - **M04 · Circulação e comandos** · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
+- **M06 · Terreno e regiões** · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
+- **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
+- **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 
 ## Direção e diagnóstico
 
@@ -60,20 +63,35 @@ Registro de 2026-12-16 · a3d36350+adendo2 (CI 7782b194 verde)
 - A. Rotas por avatar e controle (simulação): M04_ROTA_OK x4 (feminino/masculino x analógico 2224 quadros / toque 2604) em vila, ruína, costa e fazenda nos dois sentidos; portas com moradores em posições distintas (543 casos), cancelamento/retomada do toque, troca de comando, saída e recarga (447 casos); saída ocupada por morador libera em 0,05 a 0,30 s, ave/zebu 4,10 s, após recarga 0,05 a 0,10 s sem teleporte; bugs reproduzidos e corrigidos na causa (porta muda, paredes invisíveis nos cantos de telhado, saída bloqueada por animal); pés flutuantes: 608 quadros, <=1 px, nenhum encontrado. Adendo 2: casa do Teo assentada no chão (derivado de arte PixelLab, candidato), reserva de lenha do Bento na lateral livre, antes/depois com interface móvel visível ao meio-dia e à noite nos dois avatares. CI 7782b194 verde; espelho local do CI 86 passos OK.
 - B. Falta, sem prova: teste físico em aparelho Android com toque real (issue #14), aceite visual do Yan nas fachadas do Teo e da oficina, classificação do toque corretivo e células inalcançáveis da tinturaria. Tudo acima é simulação em Godot sem cabeça, não teste físico. Gasto PixelLab: 0.
 
-### M05 · Arquitetura restante · A FAZER
+### M05 · Arquitetura restante · PARCIAL
 
 - A. Diferenciar casa inicial, padaria, moinho e demais serviços por silhueta e função. Da varanda localizar canteiro, trilha e galinheiro. Demonstrar a função de cada prédio por fora e por dentro, inclusive roda do moinho e forno da padaria.
 - B. Conferir plantas, escadas, anexos, quintais, portões e acesso em cena. Nos dois avatares, levar milho ao moinho e fubá à padaria, contornar balcões e voltar. Comparar entrada, volume e piso a 1× de dia e à noite. [Referência](REFERENCIA_JORNADA.md#vila)
 
-### M06 · Terreno e regiões · A FAZER
+Registro de 2026-12-16 · PR #42 · 9eab04ed, 8d98a2a5 e prova final dos anexos
+
+- A. [Casa e ofícios](M05_ARQUITETURA.md). Três capacidades do galinheiro, moinho, padaria, casas e nove anexos nas duas luzes. 28 interseções do HUD com a saída caíram a zero.
+- B. Quatro rotas do milho à venda, quatro na vila. 144 passagens, 6 recusas, 558 células conectadas, 26 ações, 18 recargas dos anexos e três estados da ruína.
+
+### M06 · Terreno e regiões · PARCIAL
 
 - A. Revisar trilhas, relevo, rio, cachoeira, praia, lagoa e áreas abertas por habitat. Orientar pela abertura da mata até a Lagoa e pela mudança de vegetação até a Foz.
 - B. Verificar margens, transições, repetição e rotas sem obstáculos invisíveis. Ir e voltar nas duas marés, verificar apoios das passarelas e lançar a linha em cada margem pescável sem atravessar juncos. [Referência](REFERENCIA_JORNADA.md#paisagem)
 
-### M07 · Estações, clima e luz · A FAZER
+Registro de 2026-12-16 · Rota das margens · PR #42
+
+- A. [10 pares da Lagoa à Foz](M06_M07_MARGENS_E_CLIMA.md). Trilha até o trapiche, beira oeste, desembarques e vegetação salina, sem alterar a malha caminhável.
+- B. Quatro voltas pelos dois avatares nas duas marés. 5.052 quadros, 8 lances, 9 apoios e 4 tabuleiros. Varredura isolada de 927 e 928 pares de pesca.
+
+### M07 · Estações, clima e luz · PARCIAL
 
 - A. Mostrar quatro estações, outono alaranjado e lago congelado no inverno. Repetir a vista da varanda e da água em cada estação com a mesma câmera.
 - B. Validar previsão, chuva, vento, transição dia/noite e leitura das interações. Comparar previsão com o amanhecer, rega e pesca disponíveis. Conferir porta iluminada, morador, boia e indicação de gelo. [Referência](REFERENCIA_JORNADA.md#paisagem)
+
+Registro de 2026-12-16 · PR #42 · 8d98a2a5 e inspeção da agenda
+
+- A. [Quatro estações, acessos e gelo](M06_M07_MARGENS_E_CLIMA.md). Varanda, água, porta e alcova com o mesmo morador. Aviso conforme uso, vara, cota e estoque.
+- B. 112 previsões confirmadas, 25 chuvas, vento, quatro viradas com recarga, boia e gelo. Nas quatro segundas de sol, Teo voltou à porta às 19h20 e às 21h30 estava em casa.
 
 ### M08 · Mapa e interface móvel · A FAZER
 

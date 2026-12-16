@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## M05 a M07 · Arquitetura, travessia e estação
+
+[Da varanda à venda](M05_ARQUITETURA.md) · [Lagoa, Foz e gelo](M06_M07_MARGENS_E_CLIMA.md). A mão atravessa uma porta escolhida e nunca usa outra porta para cortar caminho. Em sala separada, a faixa de ação preserva a soleira. Só um gesto já ao alcance opera moega, ensaque ou forno. A medida no moinho e a candeia da padaria indicam trabalho em andamento. Saca e cesto anunciam a retirada. A ampliação do galinheiro acompanha as vagas entregues, com alimento à vista em todas elas.
+
+As rotas de terra terminam no trapiche e nas cabeceiras do mangue. O degelo devolve o nenúfar. Com gelo, indicar a Nascente pelo nome do mapa e distinguir rega de pesca, cota diária e disponibilidade por margem. Manter o estoque compartilhado entre a Nascente e a Lagoa. Preservar os 50 destinos, a progressão, os moradores e o estado de cada obra sem novos campos no save.
+
 [Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.

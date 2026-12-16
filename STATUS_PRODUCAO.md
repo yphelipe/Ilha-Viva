@@ -1,5 +1,11 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## PR 42 · Codex · 16/12/2026
+
+[M05, rota e arquitetura](Obsidian/M05_ARQUITETURA.md) e [M06–M07, água e clima](Obsidian/M06_M07_MARGENS_E_CLIMA.md). Quatro partidas até a venda, quatro percursos da vila, 17 interiores separados, 28 interseções do HUD com as saídas eliminadas em 36 pares. Quatro idas e voltas a partir da fazenda nas duas marés. Previsão conferida em 112 amanheceres. Registro feito na entrega para CI. Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado da revisão final, inclusive pacote e emulador. Sem teste no S23 ou aceite visual definitivo. M08 é a próxima da fila.
+
+O saldo consultado foi 156,6. Nenhuma chamada paga. A diferença histórica de 9 créditos em CONC_001 está explicada no [arquivo de recibos](ledger/ensaio_rocal/README.md). O ledger permanece com um único lançamento. Os saldos anteriores abaixo pertencem a outras datas.
+
 [Diário de bordo e retomada](Obsidian/00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
 [Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
@@ -118,7 +124,7 @@ Godot 4.6.3 (xvfb, 1170×540, HUD, mesma câmera e hora): `Obsidian/producao/ant
 1. Aceite artístico de Yan/direção para cada arte nova (CI verde não equivale a aceite).
 2. Integrar `arquitetura-vila-3` e `jarbas/plantas-vila-dez14` (plantas distintas de Teo/Bento/Lúcia, alcova/galeria) após conferir conflitos de `farm_layout.json`/`make_layout.py`.
 3. Teste em aparelho físico Android: não realizado.
-4. **CONC_001:** 9,0 créditos de diferença (ledger herdado 455,6 × API 446,6 no início). Origem **não determinada**; não atribuída a ninguém; aguarda confirmação de Yan/Codex (nenhuma chamada desta produção a explica: cada chamada liquidada baixou exatamente 1,0).
+4. **CONC_001 resolvida no PR 42.** [Nove recibos conferidos](ledger/ensaio_rocal/README.md), sem novo débito.
 5. Galinheiro: candidato PixelLab novo aguardando aceite (§2c); `tools/guias/` ainda em `aprovados` (conflito com regra PixelLab); 26 artes divergentes do traço da casa_d (`check_traco.py`), interiores esparsos/repetidos, mato alto em blocos, harmonização de cor por hora, movimento sutil de água/folhas, extensão do critério a vegetação/terreno/personagens/animais/UI.
 6. Passo MM34-H do CI não reproduzido localmente (variáveis de ambiente do espelho); `rota_cabo` (workflow android-boot) não rodado localmente.
 7. Playtest #14 (§2c): abertos F-N3 (1º clique ignorado, hipótese), F-N4 (introdução longa), F-N5 (bolsão de arbusto junto à porta; mexer no layout dispara os hashes), F-N6, F-N7, F-N8, F-N11; NÃO EXECUTADOS: toque real/tap-to-walk, conversa com NPC, galinhas vivas, semana de veterano, aparelho físico.

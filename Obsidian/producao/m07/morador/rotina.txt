@@ -1,0 +1,15 @@
+M07_TEO_LAGOA 8 (30, 17) util
+M07_TEO porta_primavera dia=8 minuto=1165.5 rotina=util pe_tela=(265.0, 103.0) luz_externa=true centro=(968.0, 222.0)
+M07_TEO alcova_primavera dia=8 minuto=1290.0 rotina=util pe_tela=(344.0, 117.0) luz_externa=false centro=(144.0, 128.0)
+M07_TEO_LAGOA 36 (30, 17) util
+M07_TEO porta_verao dia=36 minuto=1165.5 rotina=util pe_tela=(265.0, 103.0) luz_externa=true centro=(968.0, 222.0)
+M07_TEO alcova_verao dia=36 minuto=1290.0 rotina=util pe_tela=(344.0, 117.0) luz_externa=false centro=(144.0, 128.0)
+M07_TEO_LAGOA 64 (30, 17) util
+M07_TEO porta_outono dia=64 minuto=1165.5 rotina=util pe_tela=(265.0, 103.0) luz_externa=true centro=(968.0, 222.0)
+M07_TEO alcova_outono dia=64 minuto=1290.0 rotina=util pe_tela=(344.0, 117.0) luz_externa=false centro=(144.0, 128.0)
+M07_TEO_LAGOA 92 (30, 17) util
+M07_TEO porta_inverno dia=92 minuto=1165.5 rotina=util pe_tela=(265.0, 103.0) luz_externa=true centro=(968.0, 222.0)
+M07_TEO alcova_inverno dia=92 minuto=1290.0 rotina=util pe_tela=(344.0, 117.0) luz_externa=false centro=(144.0, 128.0)
+M07_TEO_ABRIGO 67 chuva
+M07_TEO_ABRIGO 95 neve
+ANO_MORADOR_M07_OK feminino
