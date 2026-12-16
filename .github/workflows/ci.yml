@@ -1,7 +1,7 @@
 name: Fazenda YNOVIQ - CI
 on:
   push:
-    branches: ['claude/novo-rpg-**', 'claude/producao-**', 'novo-rpg/**']
+    branches: ['codex/producao-ilha-viva', 'claude/novo-rpg-**', 'claude/producao-**', 'novo-rpg/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -309,6 +309,30 @@ jobs:
           path: |
             qa_out/mm36/
             mm36.log
+      - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
+        run: |
+          python3 tools/missoes.py --check
+          python3 -B ledger/ensaio_rocal/verificar.py
+          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/soleiras_m05.gd" 2>&1 | tee soleiras05.log
+          grep -qx SOLEIRAS_M05_OK soleiras05.log
+          if grep -E 'SCRIPT ERROR|ERROR:' soleiras05.log; then exit 1; fi
+          for ROTA_AVATAR in feminino masculino; do
+            for ROTA_CONTROLE in analogico toque; do
+              export ROTA_AVATAR ROTA_CONTROLE
+              for roteiro in percurso_m05 vila_m05; do
+                base="$RUNNER_TEMP/$roteiro-$ROTA_AVATAR-$ROTA_CONTROLE"
+                export XDG_DATA_HOME="$base/save" M04_OUT="$base/registros"
+                mkdir -p "$XDG_DATA_HOME" "$M04_OUT"
+                timeout 280 "$GODOT" --headless --resolution 1170x540 --path godot -s "$PWD/tools/$roteiro.gd" 2>&1 | tee "$base/rota.log"
+                if grep -E 'SCRIPT ERROR|ERROR:' "$base/rota.log"; then exit 1; fi
+                if [ "$roteiro" = percurso_m05 ]; then
+                  grep -q "^M05_ROTA_OK $ROTA_AVATAR .* $ROTA_CONTROLE " "$base/rota.log"
+                else
+                  grep -q "^VILA_M05_OK $ROTA_AVATAR $ROTA_CONTROLE " "$base/rota.log"
+                fi
+              done
+            done
+          done
       - name: "M04 | Circulação, comandos, portas com moradores, bloqueios e apoio dos pés"
         run: |
           set -eo pipefail

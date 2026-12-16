@@ -387,12 +387,28 @@ func _tocar_janela(pe:Vector2i,dia:int) -> void:
 		sim.facing="cima"
 		_agir()
 
+# Frente de trabalho da planta física. Aproximar nunca enfileira produção.
+func _tocar_producao(c:Vector2i,pe:Vector2i)->bool:
+	var postos:Array=sim.Broa.PADARIA if sim.loc=="padaria" else sim.Broa.MOINHO
+	for posto:Rect2i in postos:
+		if not posto.has_point(c): continue
+		if posto.has_point(pe+Vector2i.UP) and pe.y==posto.end.y:
+			if trajeto.pontos.is_empty():
+				sim.facing="cima"
+				_agir()
+		else:
+			trajeto.planejar(sim,Vector2i(c.x,posto.end.y))
+		return true
+	return false
+
 func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
 	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
+		if trajeto._porta(sim,c):
+			trajeto.soleira(sim,c)
+			return
+		if sala in ["padaria","moinho"] and _tocar_producao(c,origem):
+			return
 		if sala=="aviario":
-			if sim.lay.sala_saida(c,sala):
-				trajeto.soleira(sim,c)
-				return
 			for i in sim.Primeiros.SALA.objetos.size():
 				var o:Dictionary=sim.Primeiros.SALA.objetos[i]
 				if c.y in [o.y,o.y-1] and c.x>=o.x and c.x<o.x+o.bloqueia.size():
@@ -404,9 +420,6 @@ func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
 					else: trajeto.planejar(sim,pe)
 					return
 		if sala=="casa":
-			if sim.lay.sala_saida(c):
-				trajeto.soleira(sim,c)
-				return
 			if sim.lay.sala_cama(c) or sim.lay.sala_cama(c+Vector2i.DOWN):
 				# Mirar a colcha só orienta os pés. Dormir exige A.
 				if sim.lay.sala_cama(origem+Vector2i.UP):
@@ -430,6 +443,8 @@ func _tocar_cura(destino:Vector2i,movel:bool,dia:int,origem:Vector2i,local:Strin
 		trajeto.pontos.clear()
 		sim.facing="cima"
 		_agir()
+	elif not movel and sim.lay.sala_saida(destino,local):
+		trajeto.soleira(sim,destino)
 	else:
 		trajeto.planejar(sim,destino)
 
@@ -464,7 +479,7 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# A parte alta da porta é a entrada. A soleira mantém a coleta.
 	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (local.y<108.0 or sim.celula()!=Vector2i(18,8)):
 		return _ir_ate.bind(Vector2i(18,7),sim.day)
-	if sim.tool_name()=="mao" and sim.lay.gatilho(c).get("tipo")=="entrar_casa":
+	if sim.tool_name()=="mao" and trajeto._porta(sim,c) and c!=Vector2i(18,7):
 		return _ir_ate.bind(c,sim.day)
 	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
 		return _abrir_porteira.bind(sim.celula(),sim.day)
@@ -505,7 +520,7 @@ func _mirar_solo(p: Vector2) -> Callable:
 		if alvo != sim.celula():
 			return _manejar_perto.bind(alvo, sim.celula(), sim.day)
 	if not sim.alvo_agricola(c):
-		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p"] and not sim.lay.bloqueada(c):
+		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p","f"] and not sim.lay.bloqueada(c):
 			return _ir_ate.bind(c,sim.day)
 		return Callable()
 	world.previa = c
@@ -578,7 +593,7 @@ func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 
 func _ir_ate(c: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.day == dia:
-		if sim.lay.gatilho(c).get("tipo") in ["entrar_casa","galinheiro"]:
+		if trajeto._porta(sim,c):
 			trajeto.soleira(sim,c)
 		else:
 			trajeto.planejar(sim,c)

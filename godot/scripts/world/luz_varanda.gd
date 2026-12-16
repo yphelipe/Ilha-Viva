@@ -4,7 +4,11 @@ extends RefCounted
 const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
-	"galinheiro": [Vector2i(92,67),Vector2(65,52),30.0,0.35,1],
+	"galinheiro": [Vector2i(92,67),Vector2(21,59),42.0,0.42,1],
+	"abrigo": [Vector2i(96,68),Vector2(23,59),42.0,0.42,1],
+	"alpendre": [Vector2i(96,68),Vector2(23,59),42.0,0.42,1],
+	"padaria": [Vector2i(118,98),Vector2(81,92),71.0,0.62,5],
+	"moinho": [Vector2i(96,88),Vector2(58,83),61.0,0.54,6],
 	"casa_teo": [Vector2i(108,76),Vector2(36,66),68.0,0.72,2],
 	"mercearia": [Vector2i(120,97),Vector2(74,86),80.0,0.72,3],
 }
@@ -21,14 +25,28 @@ void fragment(){
 	vec4 base=texture(TEXTURE,UV);
 	bool janela=false;
 	float alto=0.0;
+	float intensidade=1.0;
 	if(casa==0){
 		// Vãos da casa_d, sem iluminar marco, travessas, vasos e persianas.
 		bool lado=dentro(p,vec4(30.,62.,40.,74.))||dentro(p,vec4(88.,62.,98.,74.));
 		janela=lado && p.x!=35. && p.x!=93. && p.y!=67. && base.r<0.16;
 		alto=(74.-p.y)/12.;
 	}else if(casa==1){
-		janela=dentro(p,vec4(41.,50.,56.,61.)) && p.x!=48. && p.y!=55. && base.b>0.55;
-		alto=(61.-p.y)/11.;
+		// As poedeiras têm ripas. O abrigo ampliado acrescenta 2 px
+		// à esquerda. A soleira quente é a da porta humana, nunca a rampa.
+		vec2 q=p-vec2(TEXTURE_PIXEL_SIZE.x<1./94. ? 2. : 0.,0.);
+		bool respiro=dentro(q,vec4(40.,10.,49.,12.)) && base.r<0.12;
+		bool fresta=dentro(q,vec4(15.,58.,27.,59.)) && base.r<0.27;
+		janela=respiro || fresta;
+		intensidade=respiro ? 0.51 : 0.66;
+		alto=respiro ? 0.55 : 0.2;
+	}else if(casa==5){
+		// O montante e as travessas recortam o vidro em arco.
+		janela=dentro(p,vec4(82.,20.,89.,34.)) && base.r<0.18;
+		alto=(34.-p.y)/14.;
+	}else if(casa==6){
+		janela=dentro(p,vec4(55.,25.,63.,38.)) && base.r>0.72;
+		alto=(38.-p.y)/13.;
 	}else if(casa==4){
 		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
 		alto=(59.-p.y)/9.;
@@ -42,10 +60,12 @@ void fragment(){
 		alto=(76.-p.y)/16.;
 	}
 	vec3 calor=mix(vec3(0.94,0.49,0.19),vec3(1.0,0.87,0.53),clamp(alto,0.,1.));
-	COLOR=vec4(calor,janela ? COLOR.a*forca : 0.0);
+	COLOR=vec4(calor,janela ? COLOR.a*forca*intensidade : 0.0);
 }
 """
 var pontos := {}
+var _aviarios := {}
+var _fase := ""
 var _shader: Shader
 var _perfil: GradientTexture2D
 var _brilho: CanvasItemMaterial
@@ -54,7 +74,7 @@ var _fora := false
 var _ligada := true
 
 func incluir(id: String, base: Sprite2D) -> void:
-	if not CASAS.has(id) or pontos.has(id):
+	if not CASAS.has(id) or pontos.has(id) or _aviarios.has(id):
 		return
 	var dados: Array = CASAS[id]
 	if base.texture.get_size() != Vector2(dados[0]) or base.flip_h:
@@ -87,13 +107,32 @@ func incluir(id: String, base: Sprite2D) -> void:
 	luz.material = _brilho
 	luz.self_modulate = Color(0.51,0.238,0.063,0.0)
 	base.add_child(luz)
-	pontos[id] = {"luz":luz,"janela":janela,"energia":dados[3],"material":vidro}
+	var ponto := {"luz":luz,"janela":janela,"energia":dados[3],"material":vidro}
+	if id in ["galinheiro","abrigo","alpendre"]:
+		_aviarios[id]=ponto
+		if id!="galinheiro":
+			return
+	pontos[id]=ponto
 
 func atualizar(s: Object, exterior: bool, ligada: bool = true) -> void:
-	# Nem alocação nem atualização dos materiais se o relógio não avançou.
+	# Só a fachada entregue em uso emite luz. Reavaliar a troca de fase
+	# mesmo sem avanço do relógio (compra, entrega ou troca de partida).
+	var fase:="galinheiro"
+	if s.entregas.get("ampliacao",0)>0:
+		fase="obra"
+	elif s.vagas_galinheiro>=s.Defs.VAGAS_GALINHEIRO_MAX:
+		fase="alpendre"
+	elif s.vagas_galinheiro>s.Defs.VAGAS_GALINHEIRO_BASE:
+		fase="abrigo"
 	var t := int(s.minute)
-	if t == _tempo and exterior == _fora and ligada == _ligada:
+	if t == _tempo and exterior == _fora and ligada == _ligada and fase==_fase:
 		return
+	if fase!=_fase and pontos.has("galinheiro"):
+		pontos.galinheiro.luz.visible=false
+		pontos.galinheiro.janela.visible=false
+		if _aviarios.has(fase):
+			pontos.galinheiro=_aviarios[fase]
+	_fase=fase
 	_tempo = t
 	_fora = exterior
 	_ligada = ligada
@@ -102,7 +141,9 @@ func atualizar(s: Object, exterior: bool, ligada: bool = true) -> void:
 		var p: Dictionary = pontos[id]
 		var lampada: Sprite2D = p.luz
 		var luz := f
-		if id == "mercearia" and not s.lay.sala_aberta("mercearia",s.minute):
+		if id=="galinheiro" and not _aviarios.has(fase):
+			luz=0.0
+		if id in ["mercearia","padaria","moinho"] and not s.lay.sala_aberta(id,s.minute):
 			luz = 0.0
 		if luz < 0.002 and not lampada.visible:
 			continue

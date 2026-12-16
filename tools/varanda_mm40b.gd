@@ -42,7 +42,7 @@ func rodar() -> void:
 	w.iniciar(s)
 	w.foco_camera=Vector2(288,162)
 	var luzes: Dictionary = w.varanda.pontos
-	testar(luzes.size()==4,"Quatro fachadas registradas")
+	testar(luzes.size()==6,"Seis fachadas registradas")
 	testar(luzes.casa.luz.texture == luzes.galinheiro.luz.texture and luzes.casa.luz.material == luzes.mercearia.luz.material,"Perfil e material compartilhados")
 	var original: Dictionary = s.para_dict()
 	await foto("dia")
@@ -56,6 +56,12 @@ func rodar() -> void:
 	s.minute=1200
 	w.atualizar(0.0)
 	testar(not luzes.mercearia.luz.visible and not luzes.mercearia.janela.visible,"Fechamento da loja")
+	for id in ["padaria","moinho"]:
+		testar(luzes[id].luz.visible and luzes[id].janela.visible,"Atendimento até 22h "+id)
+	s.minute=1320
+	w.atualizar(0.0)
+	for id in ["padaria","moinho"]:
+		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Posto fechado "+id)
 	s.minute=1350
 	var antes := await foto("noite_sem_luz",false)
 	var depois := await foto("noite")
@@ -66,6 +72,22 @@ func rodar() -> void:
 		testar(depois.get_pixelv(p).is_equal_approx(antes.get_pixelv(p)),"Mata distante sem clarão")
 		testar(depois.get_pixelv(q).r>antes.get_pixelv(q).r,"Soleira iluminada")
 		testar(depois.get_pixel(190,177).r>antes.get_pixel(190,177).r+0.25,"Vidro aceso")
+	# Mesma hora e luz ao trocar de camada: sem reflexo perdido ou duplicado.
+	var base:Dictionary=luzes.galinheiro
+	s.entregas.ampliacao=1
+	w.atualizar(0.0)
+	testar(not base.janela.visible and not base.luz.visible,"Obra sem iluminação da camada anterior")
+	s.entregas.erase("ampliacao")
+	s.vagas_galinheiro=6
+	await foto("abrigo")
+	var abrigo:Dictionary=luzes.galinheiro
+	testar(abrigo.janela.get_parent()==w._servico.fardo and abrigo.janela.is_visible_in_tree() and not base.luz.visible,"Só o abrigo ampliado")
+	s.vagas_galinheiro=8
+	await foto("alpendre")
+	testar(luzes.galinheiro.luz.is_visible_in_tree() and luzes.galinheiro.luz.get_parent()==w._servico.terreiro.alpendre.get_child(0) and not abrigo.luz.visible,"Só o alpendre")
+	s.vagas_galinheiro=4
+	w.atualizar(0.0)
+	testar(base.luz.is_visible_in_tree() and not abrigo.luz.visible,"Restaura a porta humana original")
 	s.clima="chuva"
 	await foto("chuva_noite")
 	s.minute=1500

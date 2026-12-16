@@ -35,7 +35,7 @@ func montar(servico: Object, mundo: Node2D) -> void:
 	var piso := Art.tex("sprites/interior_celeiro_f1")
 	# Uma parte da ração pode ter sido servida antes de faltar estoque.
 	# A travessa integral continua reservada ao bando todo alimentado.
-	porcao = servico._parte(servico.cocho,piso,Rect2i(142,65,28,4),Vector2(-14,-12))
+	porcao = servico._parte(servico.cocho,piso,Rect2i(142,65,28,4),Vector2(-14,-13))
 	porcao.self_modulate = servico.racao_servida.self_modulate
 	var sombra := Sombra.new(9,3,0.31)
 	sombra.position = Vector2(7,-2)

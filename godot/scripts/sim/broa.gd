@@ -5,6 +5,8 @@ const AROMA="massa_baunilha"
 const MEL="broa_com_mel"
 const FORNO="fornada_praca"
 const MOAGEM="moagem_ribeirao"
+const PADARIA=[Rect2i(7,4,4,2)]
+const MOINHO=[Rect2i(9,5,4,2),Rect2i(18,5,3,1)]
 const FEIRA=Vector2i(53,18)
 
 static func agora(s:Object)->int:
@@ -32,7 +34,7 @@ static func contexto(s:Object,c:Vector2i)->Dictionary:
 			return dica("Receita de broa","Passe pelo vão. Asse 2 fubás e venda na lateral oeste da feira.")
 		if Rect2i(1,4,2,1).has_point(c) or Rect2i(11,4,3,1).has_point(c):
 			return dica("Bancada de massa","A moega do Ribeirão transforma 3 milhos em 2 fubás.")
-		if not Rect2i(7,4,4,2).has_point(c): return {}
+		if not PADARIA[0].has_point(c): return {}
 		match estado(s,FORNO):
 			0:
 				if s.inv.get("fuba",0)<2: return dica("Forno frio","Leve 3 milhos ao Moinho do Ribeirão.")
@@ -45,12 +47,12 @@ static func contexto(s:Object,c:Vector2i)->Dictionary:
 				op="tirar"
 				rotulo="Retirar 2 broas" if st.has(MEL) else "Retirar broa"
 	elif s.loc=="moinho":
-		if Rect2i(9,5,4,2).has_point(c):
+		if MOINHO[0].has_point(c):
 			if st.has(MOAGEM): return dica("Moega ocupada","Retire os dois sacos de fubá à direita.")
 			if s.inv.get("milho",0)<3: return dica("Moega · 3 milhos","Semeie milho na primavera ou verão. A colheita rende fubá.")
 			op="moer"
 			rotulo="Moer 3 milhos"
-		elif Rect2i(18,5,3,1).has_point(c):
+		elif MOINHO[1].has_point(c):
 			if not st.has(MOAGEM): return dica("Saída de fubá","Coloque 3 milhos na moega no centro.")
 			var faltam:int=int(st[MOAGEM])-agora(s)
 			if faltam>0: return dica("Moendo · %d min"%faltam,"A roda continua girando mesmo se você sair.")

@@ -16,6 +16,12 @@ var candeia:Sprite2D
 func iluminar(loc:String,fundo:Sprite2D):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
 	var posto:Vector2=Oficios.POSTO.get(loc,Vector2(144,68))
+	if loc=="aviario":
+		pontos=[[88,40],[156,40]]
+		posto=Vector2(120,92)
+	if loc=="casa":
+		pontos=[[128,40]]
+		posto=Vector2(207,71)
 	if loc=="estufim": pontos=[[50,73],[138,73],[230,43]]
 	if loc=="entreposto": pontos=[[92,42],[197,92],[275,92]]
 	if loc=="cura":
@@ -153,12 +159,35 @@ func atualizar(s:Object,dt:float):
 var velocidade:=0.48
 var roda:Sprite2D
 
+# O moinho tem uma água opaca sem telhas e duas folhas lisas de carga.
+# Assentar a telha verde da serra e a madeira do próprio moinho, a 1:1,
+# somente nos planos chapados. Cumeeira, contorno e travessas ficam intactos.
+func revestir_moinho(base:Texture2D)->Texture2D:
+	var a:=base.get_image()
+	var telha:=Art.tex("sprites/oficio_serra_melaria").get_image()
+	var viga:=Art.tex("sprites/oficio_moinho_esteio").get_image()
+	a.convert(Image.FORMAT_RGBA8)
+	for y in range(5,39):
+		for x in range(1,55):
+			if a.get_pixel(x,y).to_rgba32()==0x322f34ff:
+				a.set_pixel(x,y,telha.get_pixel(16+(x+4*(y/6))%16,16+y%12))
+	for y in range(50,86):
+		for x in range(41,77):
+			if a.get_pixel(x,y).to_rgba32()==0x66402eff:
+				a.set_pixel(x,y,viga.get_pixel(5+(x-41)%7,12+y-50))
+	return ImageTexture.create_from_image(a)
+
 func instalar_roda(fachada:Sprite2D):
+	fachada.texture=revestir_moinho(fachada.texture)
 	var centro:=Vector2(-17,fachada.texture.get_height()-23)
 	var veio:=Sprite2D.new()
 	veio.texture=Art.tex("sprites/oficio_rua_veio")
 	veio.position=centro+Vector2(22,0)
 	fachada.add_child(veio)
+	# A sombra toca a lâmina de água e não gira junto com as pás.
+	var apoio:=preload("res://scripts/world/sombra.gd").new(16,4,0.30)
+	apoio.position=centro+Vector2(0,22)
+	fachada.add_child(apoio)
 	roda=Sprite2D.new()
 	roda.name="Roda"
 	roda.texture=Art.tex("sprites/oficio_rua_palhetas")

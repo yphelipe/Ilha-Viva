@@ -722,7 +722,8 @@ func tick_mundo(dt: float) -> void:
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
 	vizinhos.visita_oficio=prog.stats.has(Oficio.BANHO) and not prog.stats.has(Oficio.TELA)
 	vizinhos.visita_mares=Mares.estado(self) in ["espera","premio","fim"]
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day)
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day,
+		Pegada.humano(pos) if loc == "fazenda" else Rect2())
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	var humanos: Array = _ocupadas_humanos_exterior()
 	var evitar_aves: Array = humanos + _ocupadas_zebus()

@@ -17,16 +17,34 @@ func sala()->Image:
 	var parede:Image=kit.carregar("parede")
 	var esteio:Image=kit.carregar("poleiro")
 	kit.pavimentar(base,parede,Rect2i(16,0,224,48))
-	for x in [82,146]:
+	for x in [88,156]:
 		kit.por(base,"veneziana",x,39)
 	for faixa in [Rect2i(16,48,224,80),Rect2i(48,128,160,32),Rect2i(112,160,16,16)]:
-		kit.pavimentar(base,piso,faixa)
+		# As pranchas continuam entre o salão e o recuo. Alternar a
+		# origem por fiada quebra as colunas de nós a cada 48 pixels.
+		for y in range(faixa.position.y,faixa.end.y,16):
+			var fiada:=int(y/16)
+			var x:int=faixa.position.x
+			while x<faixa.end.x:
+				var u:=posmod(x+fiada*17,piso.get_width())
+				var w:=mini(piso.get_width()-u,faixa.end.x-x)
+				base.blit_rect(piso,Rect2i(u,(fiada%3)*16,w,16),Vector2i(x,y))
+				x+=w
 		for x in [faixa.position.x-6,faixa.end.x]:
 			kit.pavimentar(base,esteio,Rect2i(x,faixa.position.y,6,faixa.size.y),Vector2i(3,9),Vector2i(6,14))
 	for x in [10,234]:
 		kit.pavimentar(base,esteio,Rect2i(x,0,6,48),Vector2i(3,9),Vector2i(6,14))
 	for t in [[10,128,38],[208,128,38],[42,160,70],[128,160,86]]:
 		kit.pavimentar(base,parede,Rect2i(t[0],t[1],t[2],6),Vector2i(0,42),Vector2i(64,6))
+	# Reforços da travessa entre os setores. Não projetam postes
+	# fictícios sobre os 3 corredores livres da planta.
+	for x in [60,122,182]:
+		kit.pavimentar(base,esteio,Rect2i(x,4,5,43),Vector2i(3,9),Vector2i(5,14))
+	for x in [16,76,136,196]:
+		var largura:=mini(60,240-x)
+		base.blend_rect(esteio,Rect2i(3,0,largura,7),Vector2i(x,0))
+	# A faixa de 16 px termina exatamente na célula de transição.
+	base.blit_rect(esteio,Rect2i(15,0,16,7),Vector2i(112,167))
 	return base
 
 func peca(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
@@ -63,9 +81,11 @@ func montar(mundo:Node2D)->Array:
 		nos.append(dec)
 	# A reserva fica sobre a travessa no topo do ninho. Nenhum objeto no chão livre.
 	saco=peca(nos[0],"milheto",-14,-25)
-	for x in [122]:
+	# Prateleiras adicionais no espaço vertical das baias, uma
+	# por melhoria. Antes a segunda entrega não mudava o interior.
+	for x in [48,202]:
 		var no:=Node2D.new()
-		no.position=Vector2(x,48)
+		no.position=Vector2(x,37)
 		var sp:=peca(no,"poleiro",0,0)
 		extensoes.append(sp)
 		mundo.add_child(no)

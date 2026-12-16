@@ -23,6 +23,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-16T19:26-03:00 · 350d81b9
+
+M05 · Codex PR #42 | Jornada 02:45, 12:15 e 20:15, ZIP 03/05/51/52/67. A varanda aponta à terra útil e as divisórias separam os trabalhos. Índices https://stardewvalleywiki.com/Category:Building_images e https://stardewvalleywiki.com/Category:Interior_images bloqueados por HTTP 403, usar registro da M04 sem alegar inspeção atual. Preservar Teo térreo, lenha sólida de Bento, portas das aves. Hoje moinho e padaria ficam fora das salas com trajeto por toque. Ligar as alas do milho ao percurso, tratar equipamentos e saídas e comparar o galinheiro com ensaio local. Provar ida, atividade, recarga e volta com ambos avatares, HUD 1× e luz pareada. Saldo vivo 156,6. Conciliar os nove pedidos de CONC_001 sem nova cobrança.
+
 ### 2026-12-16T19:16-03:00 · c97ece33 · passagem ao Codex
 
 Codex · Retomada a pedido de Yan | Partir da ponta de codex/producao-ilha-viva que contém c97ece33 e o trabalho publicado do PR 40. Conferir primeiro a árvore local da sessão Configurar Ilha-Viva, o saldo real, recibos e tarefas pendentes do PixelLab | Preservar as duas portas e alvos de toque do galinheiro e os ajustes de M04 | [M05, arquitetura e percurso](REFERENCIA_JORNADA.md#vila) · Da varanda reconhecer trilha e canteiro, percorrer galinheiro, moinho, padaria e demais serviços. Revisar estruturas e interiores distintos e corrigir em jogo | Comparar as duas origens de dia e à noite, a 1× com HUD. Provar ida e volta, colisões, ações e recarga. M02 e M04 parciais. Encaminhamento sem baixa, geração paga ou comprovação em aparelho.

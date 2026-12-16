@@ -41,12 +41,16 @@ func rodar():
 	var receita=q.Broa
 	await vista("postigo","fazenda",F._centro(Vector2i(58,27)),1320,"sol")
 	assert(q.postigo.visible and not q.fornada.visible and not q.ferramentas.visible)
-	s.prog.stats[receita.FORNO]=s.day*1440+710
+	assert(not q.forno_aceso.visible and not q.medida.visible and not q.fuba.visible)
+	s.prog.stats[receita.FORNO]=s.day*1440+745
+	await vista("assando","fazenda",F._centro(Vector2i(58,27)),720,"sol")
+	assert(not q.postigo.visible and not q.fornada.visible and q.forno_aceso.visible)
+	s.prog.stats[receita.FORNO]=s.day*1440+720
 	await vista("fornada","fazenda",F._centro(Vector2i(58,27)),720,"sol")
-	assert(not q.postigo.visible and q.fornada.visible and q.ferramentas.visible)
+	assert(not q.postigo.visible and q.fornada.visible and q.ferramentas.visible and not q.forno_aceso.visible)
 	s.prog.stats[receita.MOAGEM]=s.day*1440+765
 	await vista("giro","fazenda",F._centro(Vector2i(75,7)),755,"sol")
-	assert(not q.fuba.visible)
+	assert(not q.fuba.visible and q.medida.visible)
 	if OS.get_environment("RODA_FILME")=="1":
 		var pasta:=saida.path_join("filme")
 		DirAccess.make_dir_recursive_absolute(pasta)
@@ -57,7 +61,22 @@ func rodar():
 			assert(angulo!=m.world.fornada.roda.rotation and m.touch.visible and m.hud.visible)
 			assert(root.get_texture().get_image().save_png(pasta.path_join("%04d.png"%i))==OK)
 	await vista("descarga","fazenda",F._centro(Vector2i(75,7)),765,"sol")
-	assert(q.fuba.visible)
+	assert(q.fuba.visible and not q.medida.visible)
+	s.prog.stats.erase(receita.MOAGEM)
+	s.prog.stats.erase(receita.FORNO)
+	m._process(0)
+	assert(not q.fuba.visible and not q.medida.visible and not q.fornada.visible and not q.forno_aceso.visible)
+	# Conferir também as peças ocultas no momento, que voltam ao iniciar
+	# uma carga. O vão corresponde à coluna do gatilho e à altura do corpo.
+	for id in ["moinho","padaria"]:
+		var fachada:Sprite2D=q.corpo(m.world,id)
+		var onde:=Vector2i(75,7) if id=="moinho" else Vector2i(58,27)
+		assert(s.lay.gatilho(onde).tipo=="sala:"+id)
+		var porta:=Rect2(Vector2(onde*16)-Vector2(0,30),Vector2(16,30))
+		for parte in fachada.find_children("*","Sprite2D",true,false):
+			if parte.name in ["Vidro","LuzDaEntrada"]: continue
+			var desenho:Rect2=parte.global_transform*parte.get_rect()
+			assert(not desenho.intersects(porta),str([id,parte,desenho,porta]))
 	var cruzamentos:=0
 	for base in q.bancadas:
 		var pos:Vector2=base.position+base.get_parent().position
@@ -65,8 +84,13 @@ func rodar():
 		var pe:=F._centro(Vector2i(roundi((pos.x+base.texture.get_width()/2)/16),y))
 		if base==q.bancadas[0] or base==q.bancadas[1]:
 			pe.x=F._centro(Vector2i(60 if base==q.bancadas[0] else 68,y)).x
-			# Casa e oficina ocupam seis fileiras, inclusive atrás da porta.
-			for j in 6:
+			# A empena de Teo atinge seis fiadas em x59. Sobre a porta (x60)
+			# a encosta do telhado deixa cinco sólidas. Verificar as duas.
+			if base==q.bancadas[0]:
+				for j in 6:
+					assert(not s._pe_livre(pe+Vector2(-16,16*(j-2))))
+				assert(s._pe_livre(pe+Vector2(0,-32)))
+			for j in range(1 if base==q.bancadas[0] else 0,6):
 				assert(not s._pe_livre(pe+Vector2(0,16*(j-2))))
 			pe.y-=48
 		assert(s._pe_livre(pe),str(pe))

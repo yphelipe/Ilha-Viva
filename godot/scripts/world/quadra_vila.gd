@@ -13,6 +13,8 @@ var cofo: Sprite2D
 var rede: Sprite2D
 var postigo: Sprite2D
 var fornada: Sprite2D
+var forno_aceso: Sprite2D
+var medida: Sprite2D
 var fuba: Sprite2D
 var ferramentas: Sprite2D
 var bancadas:Array[Sprite2D]=[]
@@ -160,6 +162,10 @@ func montar(w:Object):
 	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
 	var padaria:=corpo(w,"padaria")
 	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
+	# Pá em repouso no gancho da direita. Durante a fornada, a luz
+	# pendurada sob o beiral sinaliza o trabalho antes de sair o cesto.
+	anexar(padaria,"oficio_padaria_pas",100,-45,Rect2(0,0,12,33))
+	forno_aceso=anexar(padaria,"oficio_rua_luzeiro",61,-46)
 	# O balcão da fornada avança cinco pixels a partir do rodapé.
 	# A sombra cai sobre a pedra, separada das fatias na vitrine.
 	fornada=anexar(padaria,"oficio_rua_fornada",50,-15)
@@ -171,7 +177,12 @@ func montar(w:Object):
 	var moinho:=corpo(w,"moinho")
 	anexar(moinho,"oficio_rua_tina",75,-32)
 	anexar(moinho,"oficio_rua_despejo",10,-28)
+	# A medida de milho no alto da bica distingue o moinho sob carga.
+	medida=anexar(moinho,"oficio_moinho_medida",8,-44)
 	fuba=anexar(moinho,"oficio_rua_saca",13,-18)
+	var apoio:=preload("res://scripts/world/sombra.gd").new(12,3,0.34)
+	apoio.position=Vector2(10,22)
+	fuba.add_child(apoio)
 	for fila in [12,14,16,18]:
 		estrado(w.terreno,Vector2i(73*16,(fila+1)*16-7),2,"oficina",10)
 	var paiol:=corpo(w,"vlenha2")
@@ -203,8 +214,12 @@ func atualizar(s:Object):
 	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
 	cofo.visible=not s.vizinhos.em_casal and not s.vizinhos.presente("teo")
 	postigo.visible=not s.lay.sala_aberta("padaria",s.minute)
-	fornada.visible=Broa.estado(s,Broa.FORNO)==2
-	fuba.visible=Broa.estado(s,Broa.MOAGEM)==2
+	var forno:=Broa.estado(s,Broa.FORNO)
+	var moagem:=Broa.estado(s,Broa.MOAGEM)
+	forno_aceso.visible=forno==1
+	fornada.visible=forno==2
+	medida.visible=moagem==1
+	fuba.visible=moagem==2
 	ferramentas.visible=s.lay.sala_aberta("oficina",s.minute)
 	# A peça do pai só volta ao varal depois da entrega. As redes da
 	# casa seguem no varal até a leitura da carta de Teo.

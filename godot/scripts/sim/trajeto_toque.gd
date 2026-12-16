@@ -6,7 +6,8 @@ const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
 var desvios := 0
 var origem := ""
-const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario"]
+const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario",
+	"estufa","celeiro","tinturaria","trancado","secagem","remendos","padaria","moinho","apiario"]
 
 static func bloqueada(s:Object,c:Vector2i)->bool:
 	return s.lay.bloqueada(c) if s.loc=="fazenda" else s.lay.sala_bloqueada(c,s.loc)
@@ -48,10 +49,10 @@ static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 func soleira(s:Object, porta:Vector2i) -> void:
 	pontos.clear()
 	if s.tool_name()!="mao" or not _porta(s,porta): return
-	if s.loc=="fazenda":
-		if s.lay.gatilho(porta).get("tipo") not in ["entrar_casa","galinheiro"]: return
-	elif s.loc not in ["aviario","casa"]: return
-	var frente:=porta+(Vector2i.DOWN if s.loc=="fazenda" else Vector2i.UP)
+	if s.loc!="fazenda" and s.loc not in ALAS: return
+	# O galpão tem acesso pelo norte da alcova de Teo.
+	var norte:bool=s.loc=="fazenda" or (s.loc=="teo" and porta==Vector2i(1,3))
+	var frente:=porta+(Vector2i.DOWN if norte else Vector2i.UP)
 	planejar(s,frente)
 	if pontos.is_empty():
 		if s.celula()!=frente or not trecho(s,s.pos,s._centro(frente),s._corpos_locais()): return
@@ -90,7 +91,9 @@ func _tracar(s: Object, destino: Vector2i) -> void:
 	var inicio: Vector2i = s.celula()
 	if inicio == destino or (s.loc != "fazenda" and s.loc not in ALAS) or s.tool_name() != "mao" or bloqueada(s,destino):
 		return
-	if _porta(s, inicio) or _porta(s, destino):
+	# Uma loja fechada ou uma chegada ocupada pode deixar o pé na
+	# soleira. É permitido sair dela, mas nunca usá-la como atalho.
+	if _porta(s, destino):
 		return
 	var fila: Array[Vector2i] = [inicio]
 	var pais := {inicio:inicio}

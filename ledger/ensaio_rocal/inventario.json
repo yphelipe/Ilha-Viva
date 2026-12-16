@@ -1,0 +1,284 @@
+{
+  "conciliacao": "CONC_001",
+  "pedidos": [
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_cumeeira",
+        "lot": "H3",
+        "category": "arquitetura",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Narrow horizontal ridge cap of six overlapping rounded terracotta roof tiles, sunlit clay rims, dark underside, tiny chi",
+        "balance_before": 455.5999999999999,
+        "request_sha256": "bc141e58f05f67d6328372dfe4532e37c458b2a0fe896f14689c81ef33c73914",
+        "created": "2026-12-15T19:29:41.477687+00:00",
+        "job_id": "H3_oficio_rocal_cumeeira:sync",
+        "actual": 1.0,
+        "balance_after": 454.5999999999999
+      },
+      "uso_planejado": "topo do telhado da poedeira",
+      "original": [
+        64,
+        32
+      ],
+      "original_sha256": "1aad4b9210e9b9dbeb88a89886f25ee844804526c843bc87d06cc5840e09f655",
+      "recibo_sha256": "78e8f1769f622c8b98e3df0a7e0c9334318f96764126fc50aebe2325b0745b38",
+      "recorte": [
+        60,
+        18
+      ],
+      "recorte_sha256": "6b52d1a5b2ed6a5d5f07537aef0db071971caa031557e32e5f3f24d2357815d7"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_aveia",
+        "lot": "H3",
+        "category": "vegetacao_terreno",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Flat small scattering of dry ochre oat stalks on floor, irregular wispy ends, loose thin wisps of golden hay. Ground lit",
+        "balance_before": 454.5999999999999,
+        "request_sha256": "b0756efb479aabab37eb8f6fd11347b6a46ffdd65478a154f15df9c326a31b2a",
+        "created": "2026-12-15T19:30:00.903655+00:00",
+        "job_id": "H3_oficio_rocal_aveia:sync",
+        "actual": 1.0,
+        "balance_after": 453.5999999999999
+      },
+      "uso_planejado": "assoalho do aviário",
+      "original": [
+        36,
+        32
+      ],
+      "original_sha256": "57a9c11bc2f98ad2a75ef5501e8bc34d05107489c067fc500992965dcdb86413",
+      "recibo_sha256": "0386df819e5281a593f427af8daa2b90d41c7ac915347789b549a3d772096dc8",
+      "recorte": [
+        34,
+        29
+      ],
+      "recorte_sha256": "7bb5b2f5cc865cac540d7272349de4c3d81c03c008fe9ad092909e13e9935601"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_peneira",
+        "lot": "H3",
+        "category": "objetos_ui",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Small round shallow woven rattan winnowing sieve on wall, warm amber rim, tight dark wicker mesh center. No surface. Cri",
+        "balance_before": 453.5999999999999,
+        "request_sha256": "dc6c86c98f11d6fdabc2b13daad2400df909f2a5ac9b1a817f17a79561c526e4",
+        "created": "2026-12-15T19:30:25.293753+00:00",
+        "job_id": "H3_oficio_rocal_peneira:sync",
+        "actual": 1.0,
+        "balance_after": 452.5999999999999
+      },
+      "uso_planejado": "parede do cocho",
+      "original": [
+        32,
+        32
+      ],
+      "original_sha256": "de4817e8027809c0250523c450a6fc9fee96cf8c607096a5dfd72cf2227d10b5",
+      "recibo_sha256": "aaee068123b179d03600bff66330a49dd40efbc5b88744a04efc022adc161dc6",
+      "recorte": [
+        20,
+        20
+      ],
+      "recorte_sha256": "f51c0f8c2a208992578106784d9334ff7ea8e50e8c9ec894c2506b79cf2ad0d5"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_cuidado",
+        "lot": "H3",
+        "category": "objetos_ui",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Sprite sheet of six DIFFERENT individual small objects, 3 columns and 2 rows with wide transparent gaps. First row left ",
+        "balance_before": 452.5999999999999,
+        "request_sha256": "6ac0227899bd834d3aceb40e74e4089296f54bfef781038cd7dc925e4a37eb2b",
+        "created": "2026-12-15T19:31:12.025019+00:00",
+        "job_id": "H3_oficio_rocal_cuidado:sync",
+        "actual": 1.0,
+        "balance_after": 451.5999999999999
+      },
+      "uso_planejado": "utensílios de manejo nos painéis e áreas do galinheiro",
+      "original": [
+        96,
+        64
+      ],
+      "original_sha256": "91a51c9cf73951a282a3cfce99ac75cedc507c845da4edb207f9eb2263a04d4c",
+      "recibo_sha256": "cfd8dc1249ba62d54cc4a013e3bd16a8789f02e245e9a94bff3104ed0e466ace",
+      "recorte": [
+        79,
+        52
+      ],
+      "recorte_sha256": "73aaba46796a3a03db107703af4a11706ab04e7536b5421fa2ab909488c09091"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_granja",
+        "lot": "H3",
+        "category": "objetos_ui",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Sprite sheet of six DIFFERENT individual small objects, 3 columns and 2 rows with wide transparent gaps. First row left ",
+        "balance_before": 451.5999999999999,
+        "request_sha256": "5b21d5cdd5df0089b57d8e23e7c4ecadc14003500c0ced5d69a90e390399bb51",
+        "created": "2026-12-15T19:32:42.433308+00:00",
+        "job_id": "H3_oficio_rocal_granja:sync",
+        "actual": 1.0,
+        "balance_after": 450.5999999999999
+      },
+      "uso_planejado": "materiais do curral, galinheiro e ordenha",
+      "original": [
+        96,
+        64
+      ],
+      "original_sha256": "ea5de459d2edd9d2e7776f63969e213d41a98c0766a45b84867b52d034c7f131",
+      "recibo_sha256": "c6e955d9673ba6c30a6a0c0c31efce62e9586c5a0548943b4025344ff0c6af8f",
+      "recorte": [
+        87,
+        52
+      ],
+      "recorte_sha256": "fd6b01cf9ae2989882b84aa5bfe910ff8f7628cc2a073e928c9a6b2ced9d3dd2"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_lavagem",
+        "lot": "H3",
+        "category": "objetos_ui",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Sprite sheet of six DIFFERENT individual small objects, 3 columns and 2 rows with wide transparent gaps. First row left ",
+        "balance_before": 450.5999999999999,
+        "request_sha256": "0e65f1fa1e4bba240bea9118a84aae054d2ec0d567c63feb7b67d28e10418b90",
+        "created": "2026-12-15T19:33:04.068174+00:00",
+        "job_id": "H3_oficio_rocal_lavagem:sync",
+        "actual": 1.0,
+        "balance_after": 449.5999999999999
+      },
+      "uso_planejado": "parede de serviço, cuidados e benfeitorias",
+      "original": [
+        96,
+        64
+      ],
+      "original_sha256": "65eef04423af46cf1a7980beec6dbea2436de989fe7b4e8c6eefce30bcf55483",
+      "recibo_sha256": "37135c55b6b24228b58acb72d5b4ade36c495ad527f6c6ce2c76ae6610fbf80f",
+      "recorte": [
+        88,
+        52
+      ],
+      "recorte_sha256": "8c830b16ae95c7b37d3ee1bb330a006bcc042d895bdb59aecfe6a109bf5ea934"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_colonos",
+        "lot": "H3",
+        "category": "objetos_ui",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Sprite sheet of six DIFFERENT individual small objects, 3 columns and 2 rows with wide transparent gaps. First row left ",
+        "balance_before": 449.5999999999999,
+        "request_sha256": "2bac9b4ad227ce616f69d160e50196960a54d15bb9b219fcf4e3f774450d67a1",
+        "created": "2026-12-15T19:33:30.097251+00:00",
+        "job_id": "H3_oficio_rocal_colonos:sync",
+        "actual": 1.0,
+        "balance_after": 448.5999999999999
+      },
+      "uso_planejado": "utensílios de trabalho na casa e abrigo de gado",
+      "original": [
+        96,
+        64
+      ],
+      "original_sha256": "873ab607c43c55c38e26024487a9988c094c49204f06b511788b2061aadb5bff",
+      "recibo_sha256": "7b6cb9a1b419c8b6bc37c1ee102ee507c8a53ae66c79dae80daccc87ff148cbc",
+      "recorte": [
+        83,
+        54
+      ],
+      "recorte_sha256": "130bac6e09af643c0ffad4de1651bf985a6cd48598852ab0696b52279c2f9dca"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_canteiros",
+        "lot": "H3",
+        "category": "vegetacao_terreno",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "Sprite sheet of six DIFFERENT individual small objects, 3 columns and 2 rows with wide transparent gaps. First row left ",
+        "balance_before": 448.5999999999999,
+        "request_sha256": "cea0895802d4c2f8322d72a7a40794724bfd7c5b9997c903d36a913576ee5956",
+        "created": "2026-12-15T19:33:53.721106+00:00",
+        "job_id": "H3_oficio_rocal_canteiros:sync",
+        "actual": 1.0,
+        "balance_after": 447.5999999999999
+      },
+      "uso_planejado": "relva baixa entre soleiras e cerca, junto ao celeiro",
+      "original": [
+        96,
+        64
+      ],
+      "original_sha256": "29c3646d513184dd66b6f490eeca2fb7c84cf3c440f5416066329bec3743e678",
+      "recibo_sha256": "0dd3cd0b36baaba156e78e522e08e7db39cc3863d9400b7bc3f54983f8d736de",
+      "recorte": [
+        80,
+        53
+      ],
+      "recorte_sha256": "c859a8ccceda67fbaff555b6488be1774d11855a50d293f0a5fa8f2b7a1d2447"
+    },
+    {
+      "ledger_local": {
+        "id": "H3_oficio_rocal_poente",
+        "lot": "H3",
+        "category": "arquitetura",
+        "estimate": 1.0,
+        "estimate_nominal": 1.0,
+        "custo_chave": "pixflux",
+        "status": "settled",
+        "endpoint": "/create-image-pixflux",
+        "note": "A charming complete artisan Malagasy hen house, wide, front elevation. A warm weathered golden oak timber framed hen hou",
+        "balance_before": 447.5999999999999,
+        "request_sha256": "fe3276f3d0bff007dc590f3717052359dd724be21b461e9447b859359afc733f",
+        "created": "2026-12-15T19:34:21.196452+00:00",
+        "job_id": "H3_oficio_rocal_poente:sync",
+        "actual": 1.0,
+        "balance_after": 446.5999999999999
+      },
+      "uso_planejado": "fachada inteira de poedeiras, porta à esquerda e portinhola à direita",
+      "original": [
+        102,
+        84
+      ],
+      "original_sha256": "53565e8ae8357918f00b9fa6c9e4f062c18641b6ac2eaba5514e8fae1664ffb1",
+      "recibo_sha256": "c24cd7bdefeded4628977581b6ed2a99054758353b6e31a3bfbf828c188b7dcc",
+      "recorte": [
+        94,
+        72
+      ],
+      "recorte_sha256": "903512a70ef9ccebcf34c9b8f868911ed97de393ba86aff7239aa37191abfaac"
+    }
+  ]
+}

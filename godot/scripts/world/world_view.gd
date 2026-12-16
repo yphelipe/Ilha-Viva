@@ -494,6 +494,9 @@ func iniciar(s: Object) -> void:
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
+	if is_instance_valid(_servico.fardo):
+		varanda.incluir("abrigo",_servico.fardo)
+		varanda.incluir("alpendre",_servico.terreiro.alpendre.get_child(0))
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
 	if sim.lay.mundo.destinos.has("apiario"): serra_view.montar(self)
@@ -1669,7 +1672,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if exclusiva: fornada.iluminar(loc,sp)
+		if exclusiva or loc in ["casa","aviario"]: fornada.iluminar(loc,sp)
 		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
