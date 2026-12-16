@@ -111,7 +111,10 @@ def croma_ref(mats):
 
 # --------------------------------------------------------------------------- conjuntos
 VEG = r"(arvore|bananeira|sementeira|arbusto|acacia|aloe|bambu|banana|baoba|buganvilia|cafeeiro|capim|coqueiro|flamboyant|flor_|frangipani|girassol|graminea|hibisco|jacaranda|junco|mangueira|moita|ninfeia|palmeira|pandano|pervinca|pinheiro|ravenala|samambaia|taboa|tamarindo|tulipa|pomar1|toco|galhada|lenha|broto)"
-FACHADA = r"(casa_|fachada_|mercearia_f|oficina_f|galinheiro|celeiro_f|estufa_f|ruina_|kanto_|bako_|palhoca|galpao|saleta|alpendre|abrigo|cobertura|trancaria|ventilado|veneziana_enseada|portico|beiral|tendal|ponte_enseada|poco_f1|bento_oficina|cuba_|bancadas?_|mostruario|urdidura|tecido_tinturaria|lenco|faixa_enseada|cessia_enseada)"
+# 16/12/2026 (revisao visual do lote 21): so ARQUITETURA entra em fachadas_construcoes. Personagem (bento_oficina), poco, cubas, bancadas,
+# mostruarios, tecidos e lencos eram amostrados como "fachada" e puxavam o croma; agora ficam em personagens/objetos/aderecos.
+FACHADA = r"(casa_|fachada_|mercearia_f|oficina_f|galinheiro|celeiro_f|estufa_f|ruina_|kanto_|bako_|palhoca|galpao|saleta|alpendre|abrigo|cobertura|trancaria|ventilado|veneziana_enseada|portico|beiral|tendal|ponte_enseada)"
+ADERECO = r"(cuba_|bancadas?_|mostruario|urdidura|tecido_tinturaria|lenco|faixa_enseada|cessia_enseada)"
 
 CONJUNTOS = {
     # nome: (regex sobre caminho relativo a godot/art, materiais esperados na paleta, descricao)
@@ -120,12 +123,13 @@ CONJUNTOS = {
     "vegetacao": (r"^sprites/" + VEG, ["folhagem", "grama"], "arvores, arbustos, flores, juncos"),
     "culturas": (r"^sprites/cultura_", ["folhagem", "solo_arado", "solo_terra", "grama"], "estagios das culturas"),
     "fachadas_construcoes": (r"^sprites/" + FACHADA, ["telha", "parede_madeira", "madeira", "pedra", "piso_madeira"], "fachadas e construcoes exteriores"),
+    "aderecos_oficio": (r"^sprites/" + ADERECO, ["madeira", "movel_madeira", "tecido_tapete"], "aderecos e mostruarios de oficio (cubas, bancadas, tecidos)"),
     "interiores_salas": (r"^sprites/(interior_|teo_int_|assoalho|kit_[a-z]+_piso|kit_[a-z]+_rosto)", ["piso_madeira", "parede_papel", "parede_tijolo", "piso_ceramico", "tecido_tapete", "movel_madeira"], "salas de interior e kits de piso/parede"),
     "mobiliario": (r"^sprites/(mov_|lojista_balcao)", ["movel_madeira", "madeira", "tecido_tapete", "tecido_sofa"], "moveis"),
     "pecas_de_ambiente": (r"^sprites/(kit_|oficio_)", ["madeira", "movel_madeira", "pedra", "tecido_tapete", "parede_madeira"], "portas, soleiras, adereços de oficio"),
-    "objetos_exteriores": (r"^sprites/(cerca|banco_|barco|caixa_|pedra_|placa|rack|remessa|reservatorio|composteira|varal|remendo|boias|carta|vigia|moirao|cofo|fibra|malha|mesa_feira|molho|bomba|calibrador|estandarte|respiga|servico_)", ["madeira", "pedra", "lenha"], "cercas, bancos, objetos de rua e servico"),
+    "objetos_exteriores": (r"^sprites/(poco_|cerca|banco_|barco|caixa_|pedra_|placa|rack|remessa|reservatorio|composteira|varal|remendo|boias|carta|vigia|moirao|cofo|fibra|malha|mesa_feira|molho|bomba|calibrador|estandarte|respiga|servico_)", ["madeira", "pedra", "lenha"], "cercas, bancos, objetos de rua e servico"),
     "animais": (r"^(animals/|sprites/(galinha|pato|lemure))", [], "animais"),
-    "personagens": (r"^(characters/|teo_a/)", [], "personagens animados"),
+    "personagens": (r"^(characters/|teo_a/|sprites/(bento|lucia|teo)_oficina|sprites/(bento|lucia)_[a-z]*(frente|costas|perfil|idle))", [], "personagens animados"),
     "retratos": (r"^sprites/retrato_", [], "retratos de dialogo"),
     "icones_itens": (r"^(sprites/icone32_|ui/)", [], "icones de itens e UI"),
 }
@@ -135,7 +139,8 @@ ESTADO = {
     "agua": ("triado: revisar", "Lagoa mais clara/cinza que as aguas medidas (turquesa `#0cb2cc`/azul `#1863ac`); comparar em cena, bordas e reflexo; refazer por PixelLab se confirmado."),
     "vegetacao": ("triado: divergente (croma 0,5x)", "Folhagem menos saturada que a medida (`#298127`/`#63b426`); incluir `arvore_a` recem-integrada. Refazer por habitat/estacao via PixelLab com HEX no prompt, sem filtro."),
     "culturas": ("triado: divergente (croma 0,5x)", "Culturas devem ter verdes vivos e frutos em acento; refazer estagios mais frios/fracos (nabo, tomate)."),
-    "fachadas_construcoes": ("triado: divergente (croma 0,46x; marrom/laranja 35 %)", "Telhados/paredes precisam de cor em grande superficie (verde-folha, ardosia-azulada, terracota) alem de madeira; planejado nas tres fachadas da vila e depois galinheiro/casa/celeiro/estufa."),
+    "fachadas_construcoes": ("triado: divergente (croma 0,45x apos separar personagem, poco e aderecos em 16/12/2026; antes 0,44x: a contaminacao nao explicava a divergencia)", "As tres fachadas p21 ja entram no conjunto; as piores continuam casa_d, fachada_casad_p2, galinheiro e as fachadas p21 (parede creme nao tem material equivalente na paleta medida). Telhados/paredes precisam de cor em grande superficie (verde-folha, ardosia-azulada, terracota) alem de madeira; planejado nas tres fachadas da vila e depois galinheiro/casa/celeiro/estufa."),
+    "aderecos_oficio": ("sem triagem anterior", "Separado de fachadas em 16/12/2026: bancadas, cubas, mostruarios e tecidos de oficio; ver croma abaixo."),
     "interiores_salas": ("triado: revisar (croma 0,63x)", "Pisos/paredes mais dessaturados que as salas medidas; carregar cor da fachada para dentro; recompor mercearia, oficina, Teo."),
     "mobiliario": ("triado: compativel", "Conferir moveis de oficio individualmente em sala."),
     "pecas_de_ambiente": ("triado: revisar", "Pecas de oficio/kit de interior: piores arquivos listados abaixo."),

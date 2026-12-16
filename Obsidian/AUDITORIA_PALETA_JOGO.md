@@ -10,13 +10,14 @@ Metodo: distancia OKLab de cada pixel opaco ate a rampa sombra-base-luz (e acent
 | agua | 16 | **REVISAR** | 39.9 % | 1.13 | croma compativel | 43.0 | 1.6 | 0.1 | 53.8 | 0.0 |
 | vegetacao | 46 | **DIVERGENTE** | 50.6 % | 0.5 | mais dessaturado que a referencia | 33.1 | 19.8 | 1.4 | 8.3 | 14.7 |
 | culturas | 25 | **DIVERGENTE** | 59.8 % | 0.51 | mais dessaturado que a referencia | 27.9 | 19.6 | 0.6 | 5.2 | 18.8 |
-| fachadas_construcoes | 75 | **DIVERGENTE** | 64.7 % | 0.44 | mais dessaturado que a referencia | 2.5 | 28.5 | 3.0 | 8.1 | 26.1 |
+| fachadas_construcoes | 67 | **DIVERGENTE** | 64.1 % | 0.45 | mais dessaturado que a referencia | 2.6 | 29.8 | 3.3 | 8.0 | 26.0 |
+| aderecos_oficio | 9 | **CONFORME** | 65.1 % | 1.0 | croma compativel | 0.7 | 48.1 | 3.9 | 9.2 | 23.1 |
 | interiores_salas | 40 | **REVISAR** | 88.5 % | 0.63 | mais dessaturado que a referencia | 0.2 | 47.6 | 3.6 | 3.9 | 13.5 |
 | mobiliario | 56 | **CONFORME** | 65.7 % | 1.05 | croma compativel | 1.4 | 38.9 | 3.6 | 7.4 | 24.0 |
 | pecas_de_ambiente | 219 | **REVISAR** | 79.8 % | 0.72 | mais dessaturado que a referencia | 6.3 | 28.4 | 11.7 | 4.1 | 25.2 |
-| objetos_exteriores | 33 | **CONFORME** | 58.1 % | 0.87 | croma compativel | 5.9 | 37.1 | 5.8 | 9.3 | 22.0 |
+| objetos_exteriores | 34 | **CONFORME** | 58.6 % | 0.87 | croma compativel | 5.7 | 37.2 | 5.7 | 9.0 | 23.1 |
 | animais | 40 | **SEM_MEDICAO_POR_MATERIAL** | - % | 0.73 | croma abaixo da media geral das cenas de referencia | 0.0 | 52.3 | 0.7 | 1.2 | 22.0 |
-| personagens | 611 | **SEM_MEDICAO_POR_MATERIAL** | - % | 0.57 | croma abaixo da media geral das cenas de referencia | 7.2 | 22.3 | 4.4 | 14.5 | 19.6 |
+| personagens | 612 | **SEM_MEDICAO_POR_MATERIAL** | - % | 0.57 | croma abaixo da media geral das cenas de referencia | 7.2 | 22.3 | 4.4 | 14.5 | 19.6 |
 | retratos | 5 | **SEM_MEDICAO_POR_MATERIAL** | - % | 0.57 | croma abaixo da media geral das cenas de referencia | 7.3 | 26.7 | 5.5 | 6.9 | 24.6 |
 | icones_itens | 47 | **SEM_MEDICAO_POR_MATERIAL** | - % | 0.63 | croma abaixo da media geral das cenas de referencia | 3.6 | 32.7 | 5.3 | 2.3 | 26.9 |
 
@@ -28,7 +29,8 @@ Metodo: distancia OKLab de cada pixel opaco ate a rampa sombra-base-luz (e acent
 | agua | triado: revisar | `producao/paleta_stardew/conjuntos/agua.png` | Lagoa mais clara/cinza que as aguas medidas (turquesa `#0cb2cc`/azul `#1863ac`); comparar em cena, bordas e reflexo; refazer por PixelLab se confirmado. |
 | vegetacao | triado: divergente (croma 0,5x) | `producao/paleta_stardew/conjuntos/vegetacao.png` | Folhagem menos saturada que a medida (`#298127`/`#63b426`); incluir `arvore_a` recem-integrada. Refazer por habitat/estacao via PixelLab com HEX no prompt, sem filtro. |
 | culturas | triado: divergente (croma 0,5x) | `producao/paleta_stardew/conjuntos/culturas.png` | Culturas devem ter verdes vivos e frutos em acento; refazer estagios mais frios/fracos (nabo, tomate). |
-| fachadas_construcoes | triado: divergente (croma 0,46x; marrom/laranja 35 %) | `producao/paleta_stardew/conjuntos/fachadas_construcoes.png` | Telhados/paredes precisam de cor em grande superficie (verde-folha, ardosia-azulada, terracota) alem de madeira; planejado nas tres fachadas da vila e depois galinheiro/casa/celeiro/estufa. |
+| fachadas_construcoes | triado: divergente (croma 0,45x apos separar personagem, poco e aderecos em 16/12/2026; antes 0,44x: a contaminacao nao explicava a divergencia) | `producao/paleta_stardew/conjuntos/fachadas_construcoes.png` | As tres fachadas p21 ja entram no conjunto; as piores continuam casa_d, fachada_casad_p2, galinheiro e as fachadas p21 (parede creme nao tem material equivalente na paleta medida). Telhados/paredes precisam de cor em grande superficie (verde-folha, ardosia-azulada, terracota) alem de madeira; planejado nas tres fachadas da vila e depois galinheiro/casa/celeiro/estufa. |
+| aderecos_oficio | sem triagem anterior | `producao/paleta_stardew/conjuntos/aderecos_oficio.png` | Separado de fachadas em 16/12/2026: bancadas, cubas, mostruarios e tecidos de oficio; ver croma abaixo. |
 | interiores_salas | triado: revisar (croma 0,63x) | `producao/paleta_stardew/conjuntos/interiores_salas.png` | Pisos/paredes mais dessaturados que as salas medidas; carregar cor da fachada para dentro; recompor mercearia, oficina, Teo. |
 | mobiliario | triado: compativel | `producao/paleta_stardew/conjuntos/mobiliario.png` | Conferir moveis de oficio individualmente em sala. |
 | pecas_de_ambiente | triado: revisar | `producao/paleta_stardew/conjuntos/pecas_de_ambiente.png` | Pecas de oficio/kit de interior: piores arquivos listados abaixo. |
@@ -44,7 +46,8 @@ Metodo: distancia OKLab de cada pixel opaco ate a rampa sombra-base-luz (e acent
 - **agua**: `terrain/lagoa/llll.png` (0.169), `terrain/lagoa/ulll.png` (0.143), `terrain/lagoa/llul.png` (0.142), `terrain/lagoa/lull.png` (0.14), `terrain/lagoa/lllu.png` (0.135)
 - **vegetacao**: `sprites/jacaranda_f1.png` (0.094), `sprites/lenha_f1.png` (0.082), `sprites/capim_alto_f1.png` (0.08), `sprites/flor_b.png` (0.079), `sprites/sementeira_tinturaria_cabo.png` (0.072)
 - **culturas**: `sprites/cultura_nabo_0.png` (0.153), `sprites/cultura_tomate_2.png` (0.147), `sprites/cultura_nabo_2.png` (0.105), `sprites/cultura_tomate_3.png` (0.091), `sprites/cultura_mandioca_0.png` (0.059)
-- **fachadas_construcoes**: `sprites/casa_d.png` (0.1), `sprites/fachada_casad_p2.png` (0.095), `sprites/galinheiro_casa_amp_obra1.png` (0.094), `sprites/galinheiro_casa_poedeiras.png` (0.088), `sprites/galinheiro_casa_amp_obra2.png` (0.08)
+- **fachadas_construcoes**: `sprites/casa_d.png` (0.1), `sprites/fachada_casad_p2.png` (0.095), `sprites/galinheiro_casa_amp_obra1.png` (0.094), `sprites/fachada_mercearia_p21.png` (0.093), `sprites/galinheiro_casa_poedeiras.png` (0.088)
+- **aderecos_oficio**: `sprites/bancada_enseada_fibras.png` (0.108), `sprites/urdidura_tinturaria_cabo.png` (0.108), `sprites/mostruario_tinturaria_cabo.png` (0.08), `sprites/faixa_enseada_fibras.png` (0.064), `sprites/bancadas_tinturaria_cabo.png` (0.059)
 - **interiores_salas**: `sprites/kit_benef_rosto.png` (0.075), `sprites/kit_vidro_pisoA.png` (0.066), `sprites/kit_vidro_rosto.png` (0.061), `sprites/kit_casa_pisoB.png` (0.059), `sprites/teo_int_cama.png` (0.057)
 - **mobiliario**: `sprites/mov_casad_lareira.png` (0.118), `sprites/mov_casad_banqueta_a.png` (0.093), `sprites/mov_casad_prateleira_potes.png` (0.093), `sprites/mov_casad_banqueta_b.png` (0.093), `sprites/mov_loja_sacos.png` (0.086)
 - **pecas_de_ambiente**: `sprites/oficio_encosta_florada.png` (0.1), `sprites/oficio_rota_lambril.png` (0.09), `sprites/oficio_rota_piso.png` (0.08), `sprites/oficio_oficina_bascula.png` (0.078), `sprites/kit_vidro_porta.png` (0.071)

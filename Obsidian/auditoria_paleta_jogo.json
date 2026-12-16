@@ -210,20 +210,20 @@
  {
   "conjunto": "fachadas_construcoes",
   "descricao": "fachadas e construcoes exteriores",
-  "arquivos": 75,
+  "arquivos": 67,
   "amostrados": 60,
-  "pixels": 181435,
-  "croma_medio": 0.051,
-  "luminosidade_media": 0.462,
+  "pixels": 206704,
+  "croma_medio": 0.052,
+  "luminosidade_media": 0.456,
   "classes_pct": {
-   "verde": 2.5,
-   "marrom_laranja": 28.5,
-   "bege": 3.0,
-   "azul_turquesa": 8.1,
-   "vermelho_coral": 26.1,
+   "verde": 2.6,
+   "marrom_laranja": 29.8,
+   "bege": 3.3,
+   "azul_turquesa": 8.0,
+   "vermelho_coral": 26.0,
    "amarelo": 0.1,
    "roxo_rosa": 10.5,
-   "cinza": 21.3
+   "cinza": 19.6
   },
   "materiais": [
    "telha",
@@ -233,9 +233,9 @@
    "piso_madeira"
   ],
   "croma_referencia": 0.116,
-  "razao_croma": 0.44,
-  "dist_media": 0.062,
-  "dentro_tol_pct": 64.7,
+  "razao_croma": 0.45,
+  "dist_media": 0.063,
+  "dentro_tol_pct": 64.1,
   "piores": [
    {
     "arquivo": "sprites/casa_d.png",
@@ -250,16 +250,68 @@
     "dist": 0.094
    },
    {
-    "arquivo": "sprites/galinheiro_casa_poedeiras.png",
-    "dist": 0.088
+    "arquivo": "sprites/fachada_mercearia_p21.png",
+    "dist": 0.093
    },
    {
-    "arquivo": "sprites/galinheiro_casa_amp_obra2.png",
-    "dist": 0.08
+    "arquivo": "sprites/galinheiro_casa_poedeiras.png",
+    "dist": 0.088
    }
   ],
   "direcao": "mais dessaturado que a referencia",
   "veredito": "DIVERGENTE"
+ },
+ {
+  "conjunto": "aderecos_oficio",
+  "descricao": "aderecos e mostruarios de oficio (cubas, bancadas, tecidos)",
+  "arquivos": 9,
+  "amostrados": 9,
+  "pixels": 13604,
+  "croma_medio": 0.069,
+  "luminosidade_media": 0.554,
+  "classes_pct": {
+   "verde": 0.7,
+   "marrom_laranja": 48.1,
+   "bege": 3.9,
+   "azul_turquesa": 9.2,
+   "vermelho_coral": 23.1,
+   "amarelo": 0.0,
+   "roxo_rosa": 4.0,
+   "cinza": 11.0
+  },
+  "materiais": [
+   "madeira",
+   "movel_madeira",
+   "tecido_tapete"
+  ],
+  "croma_referencia": 0.069,
+  "razao_croma": 1.0,
+  "dist_media": 0.072,
+  "dentro_tol_pct": 65.1,
+  "piores": [
+   {
+    "arquivo": "sprites/bancada_enseada_fibras.png",
+    "dist": 0.108
+   },
+   {
+    "arquivo": "sprites/urdidura_tinturaria_cabo.png",
+    "dist": 0.108
+   },
+   {
+    "arquivo": "sprites/mostruario_tinturaria_cabo.png",
+    "dist": 0.08
+   },
+   {
+    "arquivo": "sprites/faixa_enseada_fibras.png",
+    "dist": 0.064
+   },
+   {
+    "arquivo": "sprites/bancadas_tinturaria_cabo.png",
+    "dist": 0.059
+   }
+  ],
+  "direcao": "croma compativel",
+  "veredito": "CONFORME"
  },
  {
   "conjunto": "interiores_salas",
@@ -426,20 +478,20 @@
  {
   "conjunto": "objetos_exteriores",
   "descricao": "cercas, bancos, objetos de rua e servico",
-  "arquivos": 33,
-  "amostrados": 33,
-  "pixels": 23196,
+  "arquivos": 34,
+  "amostrados": 34,
+  "pixels": 23881,
   "croma_medio": 0.067,
-  "luminosidade_media": 0.554,
+  "luminosidade_media": 0.552,
   "classes_pct": {
-   "verde": 5.9,
-   "marrom_laranja": 37.1,
-   "bege": 5.8,
-   "azul_turquesa": 9.3,
-   "vermelho_coral": 22.0,
+   "verde": 5.7,
+   "marrom_laranja": 37.2,
+   "bege": 5.7,
+   "azul_turquesa": 9.0,
+   "vermelho_coral": 23.1,
    "amarelo": 0.8,
-   "roxo_rosa": 7.8,
-   "cinza": 11.2
+   "roxo_rosa": 7.6,
+   "cinza": 10.8
   },
   "materiais": [
    "madeira",
@@ -448,8 +500,8 @@
   ],
   "croma_referencia": 0.077,
   "razao_croma": 0.87,
-  "dist_media": 0.062,
-  "dentro_tol_pct": 58.1,
+  "dist_media": 0.061,
+  "dentro_tol_pct": 58.6,
   "piores": [
    {
     "arquivo": "sprites/servico_cafe_mm49.png",
@@ -502,7 +554,7 @@
  {
   "conjunto": "personagens",
   "descricao": "personagens animados",
-  "arquivos": 611,
+  "arquivos": 612,
   "amostrados": 60,
   "pixels": 19928,
   "croma_medio": 0.061,
