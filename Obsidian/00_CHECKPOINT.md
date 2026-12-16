@@ -12,7 +12,7 @@
 
 [Revisão do lote 21 e procedimento permanente](REVISAO_VISUAL_EM_CENA.md) • comparar de novo a entrada da Lúcia e verificar a classificação das fachadas antes de aceitar as métricas.
 
-## 16/12 · Produção Claude P3b · revisão visual do lote 21 · branch `claude/producao-ilha-viva` (PR #40) · SHA conferido: ver STATUS_PRODUCAO §2g
+## 16/12 · Produção Claude P3b · revisão visual do lote 21 · branch `claude/producao-ilha-viva` (PR #40) · SHA `f879b2cd` com CI verde (run 49819681785: testes, MM49, apk; APK ARM64 debug 40,7 MB) · detalhes em STATUS_PRODUCAO §2g
 
 - **Integrado e provado em cena** • três fachadas p21 (mercearia, casa do Teo, oficina); soleira da Lúcia livre (sacaria deslocada, pilha de caixas removida) com teste de passagem no CI (`soleiras_lote21_tests`); interior da mercearia em terracota e verde-sálvia por tilesets PixelLab (piso e parede, 1 crédito cada); luz de vitrine e janelas das fachadas p21 restaurada (`luz_varanda.gd`, passo 36 da CI).
 - **Falhas de CI achadas e corrigidas** • passo 35 MM44 (copa de `v21_arv2`), passo 36 `lote_mm40b` (`v21_arv4` no contorno sul da trilha do lago), `varanda_mm40b` (a luz exigia a textura antiga: mercearia e casa do Teo ficaram sem luz noturna), `rua_lucia` (afirmava a arte antiga), `galinheiro_acesso_p1` (`v21_arv6` na lateral). `tools/ci_espelho.py` agora define `GITHUB_WORKSPACE` e `RUNNER_TEMP`.
