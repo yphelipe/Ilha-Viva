@@ -10,7 +10,7 @@ Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solu
 
 ## Retomada em outro chat ou por outra pessoa
 
-Repositório [yphelipe/Ilha-Viva](https://github.com/yphelipe/Ilha-Viva/tree/claude/producao-ilha-viva), branch `claude/producao-ilha-viva`, [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). Conferir alterações locais e remotas e o CI do mesmo commit antes de começar. Preservar trabalho paralelo. A fila indica prioridade, não quem está executando agora.
+Repositório [yphelipe/Ilha-Viva](https://github.com/yphelipe/Ilha-Viva/tree/codex/producao-ilha-viva), branch `codex/producao-ilha-viva`. Base preservada no [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40) até `c97ece33`. Conferir alterações locais e remotas e o CI do mesmo commit antes de começar. Preservar trabalho paralelo. A fila indica prioridade, não quem está executando agora.
 
 > Retome Ilha Viva pelo diário e pelo painel da branch de produção. Confira o que foi publicado depois da última nota e quem atua na missão. Trabalhe na próxima pendência disponível sem refazer entregas validadas. Ao terminar, registre versão, provas, resultado e próximos passos.
 
@@ -22,6 +22,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M04 · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-16T19:16-03:00 · c97ece33 · passagem ao Codex
+
+Codex · Retomada a pedido de Yan | Partir da ponta de codex/producao-ilha-viva que contém c97ece33 e o trabalho publicado do PR 40. Conferir primeiro a árvore local da sessão Configurar Ilha-Viva, o saldo real, recibos e tarefas pendentes do PixelLab | Preservar as duas portas e alvos de toque do galinheiro e os ajustes de M04 | [M05, arquitetura e percurso](REFERENCIA_JORNADA.md#vila) · Da varanda reconhecer trilha e canteiro, percorrer galinheiro, moinho, padaria e demais serviços. Revisar estruturas e interiores distintos e corrigir em jogo | Comparar as duas origens de dia e à noite, a 1× com HUD. Provar ida e volta, colisões, ações e recarga. M02 e M04 parciais. Encaminhamento sem baixa, geração paga ou comprovação em aparelho.
 
 ### 2026-12-16T19:09-03:00 · bed73de4 · critérios da jornada
 

@@ -4,10 +4,11 @@
 
 [Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 
-Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo resume as evidências técnicas de cada etapa publicada.
+Atualizado em 16/12/2026. Yan interrompeu a frente do Claude e direcionou a continuidade ao Codex, no mesmo repositório. [A M05](Obsidian/REFERENCIA_JORNADA.md#vila) abre a retomada. O estado de cada entrega permanece no painel.
 
 ## 1. Branch e commit de referência
-- **Branch de produção:** `claude/producao-ilha-viva` (PR de produção → base `novo-rpg/primeira-pescaria-galinheiro`, para o diff mostrar só o trabalho novo).
+- **Produção Codex** · [`codex/producao-ilha-viva`](https://github.com/yphelipe/Ilha-Viva/tree/codex/producao-ilha-viva) a partir de [c97ece33](https://github.com/yphelipe/Ilha-Viva/commit/c97ece33e46e9df7e12d7f1da2c3e09f6dcbd839) do [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). A branch `claude/producao-ilha-viva` preserva a etapa anterior. Conferir o trabalho local e eventuais mudanças posteriores antes de integrar. Sem merge automático.
+- **Revisões anteriores** · As bases, datas e medições abaixo registram o estado observado em cada etapa. Conferir saldo e pedidos diretamente no PixelLab antes de gastar.
 - **Base de continuidade:** `novo-rpg/primeira-pescaria-galinheiro` @ `1e88eb3f` (PR #38). Escolhida por ancestralidade: é descendente direta de `#37 rota-vila-foz-encosta` (0d03af1b), `#35 encosta-baunilha`, `padaria-moinho`, `#33 alas-vila-revisao`, da cadeia G1/G2/Cabo/Tinturaria (`tmp-integracao-cabo-30`, `qa-tinturaria-29`…) e da antiga `claude/novo-rpg-base-limpa` (9c188098, minha MM21-F). Nenhuma branch remota tem avanço posterior ao `1e88eb3f` (verificado com `git merge-base --is-ancestor` e `rev-list --count` em 12 branches).
 - **Plantas da vila** • Conforme seção 2e, as três plantas já evoluíram na produção. Evitar reaplicar 4a8b5877 e 541cf385. O modelo 14440468 conflita com a planta atual.
 - PRs abertas examinadas: #33 (alas da vila), #35 (Encosta da Baunilha, passarelas, apicultura), #37 (rota Foz→Encosta), #38 (primeira pescaria e galinheiro); #11–#32 são a cadeia experimental/QA empilhada (cada uma sobre a anterior).
