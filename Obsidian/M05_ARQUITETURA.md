@@ -104,3 +104,14 @@ A verificação final de `tools/vistas_anexos_m05.gd` compara as caixas visívei
 
 ![Saída da tinturaria antes](producao/m05/anexos/antes/tinturaria610.png)
 ![Saída da tinturaria depois](producao/m05/anexos/depois/tinturaria610.png)
+
+### Duas proporções de tela
+
+Em `tools/vistas_anexos_m05.gd`, use `M05_LARGURA=480` para 16:9 e `M05_LARGURA=585` para 19,5:9. A altura é de 270 pixels. O padrão é 576 × 270 para reproduzir a prancha anterior. Cada execução usa uma pasta própria em `COSTA_OUT`, com `ROTA_AVATAR=feminino` ou `masculino`. Nos nove anexos, em duas luzes, 72 inspeções adicionais com o Godot desktop ficaram sem interseção dos rótulos com as saídas ou o corpo. São quadros de inspeção, com personagens posicionados. As provas de deslocamento são as rotas separadas acima.
+
+| Local | 16:9 | 19,5:9 |
+|---|---|---|
+| Tinturaria · 10h10 | ![Tinturaria compacta](producao/m05/telas/tinturaria480.png) | ![Tinturaria larga](producao/m05/telas/tinturaria585.png) |
+| Entreposto · 21h | ![Entreposto compacto](producao/m05/telas/entreposto480.png) | ![Entreposto largo](producao/m05/telas/entreposto585.png) |
+
+[Log das medidas de tela](producao/m05/telas/verificacao.txt)

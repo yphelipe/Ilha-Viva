@@ -26,6 +26,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-16T19:58-03:00 · 3e4de7a7 · ajuste M06
+
+Correção da CI da M06, após as referências 10 e 62. Na entrada oeste da Lagoa, manter a abertura lateral para a linha sem alterar a profundidade da raiz. A ordenação física de taboa3 falhou por 3 px em 3e4de7a7. Corrigida na montagem do grupo com a sombra. Conferidos 3.677 casos de apoio, 4.273 de composição, ampliação e retorno ao lote inicial, quatro voltas e oito lançamentos. Ver o resultado remoto do commit corrigido no PR 42.
+
 ### 2026-12-16T19:36-03:00 · 9eab04ed
 
 Preparação M07. ZIP 27/38/56/83 e Jornada 01:30:15. Season_images devolveu 403. Manter as cores locais e a previsão, conferir alternativa de pesca em vez de mandar o jogador ao gelo. Vistas da varanda e da água em quatro estações, teste da previsão contra o amanhecer.

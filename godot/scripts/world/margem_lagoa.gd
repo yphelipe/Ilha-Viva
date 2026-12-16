@@ -22,8 +22,9 @@ func montar(mundo: Node2D, lay: Object, objetos: Dictionary, folhas: Material) -
 	if lay.terreno(AGUA)!="w" or not objetos.has("taboa3"):
 		return
 	taboa=objetos.taboa3
-	# Decorativa, sem colisão. Tirar o topo do eixo da linha no acesso oeste.
-	taboa.position+=Vector2(6,3)
+	# Deslocar corpo e sombra para o lado da linha de pesca. A base do
+	# grupo continua no limite da célula, inclusive após remontar o lote.
+	taboa.position.x=6.0
 	trapiche(mundo,folhas)
 	# Na grama, junto da raiz de uma taboa existente. Manter a entrada
 	# oeste livre, os dois acessos pelo sul e as pedras recolhíveis.

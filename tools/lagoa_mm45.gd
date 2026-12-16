@@ -72,6 +72,7 @@ func rodar():
 			assert(margem.claros[0].enabled==(clima in ["chuva","noite"]))
 			assert(margem.nenufar.visible==(clima!="gelo"))
 			assert(margem.taboa.visible==(nivel==0))
+			assert(margem.taboa.position==Vector2(6,17*16))
 			assert(nivel>0 or margem.taboa.modulate.a<0.3)
 			var ponto:Vector2=m.world.get_global_transform_with_canvas()*Farm._centro(s.alvo())
 			var energia:=s.energy

@@ -60,3 +60,9 @@ A inspeção `tools/ano_morador_m07.gd` fixa a câmera com o jogador na calçada
 | Verão | ![Chegada](producao/m07/morador/porta_verao.png) | ![Alcova](producao/m07/morador/alcova_verao.png) |
 | Outono | ![Chegada](producao/m07/morador/porta_outono.png) | ![Alcova](producao/m07/morador/alcova_outono.png) |
 | Inverno | ![Chegada](producao/m07/morador/porta_inverno.png) | ![Alcova](producao/m07/morador/alcova_inverno.png) |
+
+### Reteste da margem oeste
+
+A CI de [3e4de7a7](https://github.com/yphelipe/Ilha-Viva/actions/runs/49924375106) detectou a raiz de `taboa3` três pixels abaixo da linha de ordenação. O corpo e a sombra agora se afastam seis pixels para o lado, mantendo a base em y = 272. A abertura na margem segue os exemplos 10 e 62. A prova `lagoa_mm45.gd` mede também a posição após ampliar e voltar ao lote inicial. O teste de apoio original permaneceu intacto.
+
+No Godot 4.6.3, passaram os 3.677 casos de apoio, 393 de peças, 54 de soleiras e 4.273 de composição. Foram repetidas as quatro voltas do circuito, a inspeção dos três lotes e a comparação nas quatro estações. As vistas de Lagoa, trilha e varanda nesta página já mostram a correção. As vistas da Foz e do banco de coleta permaneceram iguais no código. Na prova de clima, o gelo manteve o aviso e a água aberta permitiu lançar a boia.

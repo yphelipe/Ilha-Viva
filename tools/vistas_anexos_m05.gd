@@ -4,7 +4,8 @@ extends SceneTree
 ## Para medir a referência antiga, execute com HUD_ANTES=1 sobre 350d81b9.
 const Farm = preload("res://scripts/sim/farm_sim.gd")
 const Main = preload("res://scripts/main.gd")
-const TELA = Vector2i(576,270)
+## M05_LARGURA=480 para 16:9, 585 para 19,5:9. O padrão repete a prancha.
+var tela := Vector2i(576,270)
 const POSTOS = {
 	"tinturaria":Vector2i(2,7),
 	"secagem":Vector2i(10,6),
@@ -63,7 +64,7 @@ func vista(id:String, hora:int):
 	if not centros.has(id): centros[id]=centro
 	assert(centro==centros[id] and m.world.camera.zoom==Vector2.ONE)
 	var foto:=root.get_texture().get_image()
-	assert(foto.get_size()==TELA)
+	assert(foto.get_size()==tela)
 	var contexto:Dictionary = s.contexto()
 	assert(contexto.tipo!="nada" and contexto.rotulo!="",id)
 	conferir_hud(id,hora)
@@ -74,7 +75,10 @@ func vista(id:String, hora:int):
 func rodar():
 	seed(505)
 	assert(not pasta.is_empty() and DirAccess.make_dir_recursive_absolute(pasta)==OK)
-	root.size = TELA
+	if OS.has_environment("M05_LARGURA"):
+		tela.x = OS.get_environment("M05_LARGURA").to_int()
+	assert(tela.x in [480,576,585])
+	root.size = tela
 	s.avatar = OS.get_environment("ROTA_AVATAR")
 	assert(s.avatar in ["feminino","masculino"])
 	s.day = 5
