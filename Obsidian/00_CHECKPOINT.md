@@ -4,6 +4,10 @@
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
+**16/12/2026 · Retomada da fila após o estudo da partida.** Na revisão de planejamento sobre `bed73de4`, M01 e M03 continuam OK, M02 e M04 parciais e a próxima era **M05, arquitetura restante**. Confirmar a ponta de [#40](https://github.com/yphelipe/Ilha-Viva/pull/40) e seguir o [painel atual](00_MISSOES.md). Começar pelo [percurso da varanda ao moinho e à padaria](REFERENCIA_JORNADA.md#vila), com entrada e volta nos dois avatares. Ler o adendo da M04 antes de rever Teo e Bento. A escada antiga de Teo já saiu da proposta em avaliação.
+
+As 30 missões abertas receberam critérios em `tools/escopo_ilha_viva.txt`. [Cenas, rotas e testes](REFERENCIA_JORNADA.md) ligam a primeira semana ao retorno após os créditos. O quadro consulta a encomenda de Teo após captura e venda. Preservar pedidos em curso e a rota sem vara. Mudança documental, sem gasto, alteração de partida ou novo APK. Os tamanhos, a prova física e o aceite visual pendentes continuam no painel.
+
 16/12/2026 · M03 OK (CI 49844621922 de 30bf9d0a verde; ressalva do critério chegada contínua no painel). M04 PARCIAL: circulação e comandos provados em simulação (rotas por avatar e controle, portas com moradores, liberação de saída bloqueada, pés sem flutuar), CI 7782b194 verde; adendo 2 visual (casa do Teo assentada no chão, reserva de lenha do Bento) com antes/depois em `producao/lote21/m04/visual_teo_oficina/`. Falta teste físico em aparelho e aceite visual do Yan. Detalhes: [M04](M04_CIRCULACAO_E_COMANDOS.md).
 
 **Diretriz permanente de Yan (desde a M04):** consultar a Stardew Valley Wiki junto das 83 referências em cada missão, citando link consultado, princípio, solução própria e validação. Registro: [DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md](DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md).

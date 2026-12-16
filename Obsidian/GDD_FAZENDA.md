@@ -4,6 +4,8 @@
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
+**16/12/2026 · Progressão da carreira.** O [guia da jornada](REFERENCIA_JORNADA.md) detalha critérios da [fila oficial](00_MISSOES.md). A saída de casa precisa orientar para cultivo, água ou aves. A primeira venda de peixe ensina remessa e permite a encomenda de Teo quando houver vaga. É possível seguir pela lavoura ou pelo galinheiro sem obter a vara. Reformas explicam custo, acesso e utilidade. As escolhas alteram um lugar e a rotina de quem o usa. O desfecho reconhece a origem e devolve o controle da mesma fazenda, com coleções opcionais ainda acessíveis. As propostas de [história e escolhas](HISTORIA_E_ESCOLHAS.md) continuam sujeitas à definição criativa. Esses são critérios a validar em carreira normal.
+
 [Fila oficial de missões](00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 
 [História e escolhas | 16/12/2026](HISTORIA_E_ESCOLHAS.md) • Estudo de referência e proposta para integrar animais, obras, cenas e consequências persistentes após a revisão da vila. Roteiro em avaliação, sem destinos fixados.
