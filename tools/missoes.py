@@ -11,6 +11,10 @@ LOG = ROOT / "Obsidian/missoes.jsonl"
 BOARD = ROOT / "Obsidian/00_MISSOES.md"
 
 
+MODEL = "Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso"
+GUIDE = "[A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado."
+
+
 def render(scope, events):
     state = {}
     for e in events:
@@ -32,7 +36,7 @@ def render(scope, events):
     queue = pending + partial
     label = lambda i: f"M{i:02} · {scope[i][1]}"
     nxt = label(queue[0]) if queue else "Escopo concluído"
-    rows = ["# Ilha Viva | Fila de produção", "", f"**Próxima missão: {nxt}**", "",
+    rows = ["# Ilha Viva | Fila de produção", "", f"**Próxima missão: {nxt}**", "", GUIDE, "", MODEL, "",
             f"{len(scope)-len(queue)} OK · {len(partial)} parcial · {len(pending)} a fazer · {len(scope)} no total", "",
             "A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.", "",
             "## Pendências preservadas", ""]
@@ -62,7 +66,7 @@ def diary(scope, events, notes):
     nxt, _ = render(scope, events)
     current = {e["id"]: e for e in events}
     partial = [f"M{i:02} · {e['falta']}" for i, e in sorted(current.items()) if e["estado"] == "PARCIAL"]
-    rows = ["# Ilha Viva | Diário de bordo", "", f"**Próxima na fila: {nxt}**", "",
+    rows = ["# Ilha Viva | Diário de bordo", "", f"**Próxima na fila: {nxt}**", "", GUIDE, "", MODEL, "",
             "[Missões e critérios](00_MISSOES.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Produção](../STATUS_PRODUCAO.md) · [Revisão visual](REVISAO_VISUAL_EM_CENA.md)", "",
             "## Retomada em outro chat ou por outra pessoa", "",
             "Repositório [yphelipe/Ilha-Viva](https://github.com/yphelipe/Ilha-Viva/tree/claude/producao-ilha-viva), branch `claude/producao-ilha-viva`, [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). Conferir alterações locais e remotas e o CI do mesmo commit antes de começar. Preservar trabalho paralelo. A fila indica prioridade, não quem está executando agora.", "",
@@ -135,6 +139,8 @@ def main():
         BOARD.write_text(board, encoding="utf8")
         DIARY.write_text(journal, encoding="utf8")
     print(nxt)
+    if not check and nxt != "Escopo concluído":
+        print(MODEL)
 
 
 if __name__ == "__main__":

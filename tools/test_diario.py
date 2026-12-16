@@ -24,6 +24,12 @@ class Diario(unittest.TestCase):
         self.assertEqual(r.returncode == 0, ok, r.stderr)
         return r.stdout
 
+    def test_direcao(self):
+        for out in (self.cmd(), self.cmd("1", "PARCIAL", "--revisao", "teste", "--a", "A", "--b", "B", "--falta", "provar")):
+            self.assertIn("Teste antes/depois", out)
+            for page in (self.board, self.journal):
+                self.assertIn("MENTE_DO_JOGO.md", page.read_text(encoding="utf8"))
+
     def test_nota(self):
         self.cmd()
         old = self.board.read_bytes()

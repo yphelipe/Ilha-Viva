@@ -2,6 +2,10 @@
 
 **Próxima na fila: M04 · Circulação e comandos**
 
+[A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
+
+Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
+
 [Missões e critérios](00_MISSOES.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Produção](../STATUS_PRODUCAO.md) · [Revisão visual](REVISAO_VISUAL_EM_CENA.md)
 
 ## Retomada em outro chat ou por outra pessoa
@@ -18,6 +22,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M03 · Conferir [CI 49808021027](https://github.com/yphelipe/Ilha-Viva/actions/runs/49808021027), em especial o passo 6 da MM49 com ambos os avatares e a recarga. Registrar OK somente com evidências completas.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-16T10:32-03:00 · 84ae2197 · direção da M04
+
+Yan e Jarbas · Regra permanente em [A mente do jogo](MENTE_DO_JOGO.md). M04: Stardew Valley mobile oferece toque e analógico. Preservar a liberdade de controle. Na loja da Lúcia, verificar soleira e transição entre comandos. Testar antes e depois com morador no caminho. Medir toques corretivos e exigir zero entrada involuntária após cancelar. Proposta em avaliação.
 
 ### 2026-12-16T10:30-03:00 · 211b87f5
 

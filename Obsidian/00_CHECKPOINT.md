@@ -1,5 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+[Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
+
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
 16/12/2026 · M03 parcial, correção 2824840a. O teste local do pátio passou após liberar a trilha. Verificar CI da mesma revisão. M04 iniciada, conferir os diagnósticos dos portais no diário.
