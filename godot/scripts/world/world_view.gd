@@ -202,7 +202,7 @@ const SOMBRAS := {
 	"mesa_mares": {"rx":14.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_canteiro": {"rx":21.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_entregas": {"rx":10.0,"ry":3.0,"a":0.30,"dy":1.0},
-	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
+	"arvore": {"rx": 16.0, "ry": 5.0, "a": 0.28, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
 	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.28, "dy": 1.0},
 	"bananeira": {"rx": 11.0, "ry": 3.5, "a": 0.2, "dy": 1.0},
@@ -237,9 +237,9 @@ const SOMBRAS := {
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
-	"mercearia": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"mercearia": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
+	"casa_teo": {"rx": 46.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
+	"oficina": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
 	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"barranco":{"rx":21,"ry":3,"a":0.30,"dy":0.0},
@@ -685,6 +685,10 @@ func _assa_materiais(L: Object, base: Image) -> void:
 				if not piso.is_empty():
 					return piso==classe
 			return L.material_terreno(c) == classe
+		# A praca assenta numa camada propria para a borda poder se desfiar
+		# sem tocar na terra e na grama ja assadas embaixo.
+		var camada: Image = Image.create(base.get_width(),base.get_height(),false,Image.FORMAT_RGBA8) if classe=="praca" else null
+		var blocos := {}
 		for j in range(L.h + 1):
 			for i in range(L.w + 1):
 				var k: String = _chave_tile({},i,j,upper)
@@ -693,7 +697,17 @@ func _assa_materiais(L: Object, base: Image) -> void:
 				var im: Image = mats[k]
 				if classe=="servico" and i>=72 and i<=77 and j>=13 and j<=21:
 					im=VilaAcostamento.carga(im,Vector2i(i,j),desgaste)
-				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(i*T-T/2,j*T-T/2))
+				var destino := Vector2i(i*T-T/2,j*T-T/2)
+				if camada != null:
+					camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+					for qy in 2:
+						for qx in 2:
+							blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
+				else:
+					base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+		if camada != null:
+			MateriaisTerreno.desfiar_borda(camada,blocos)
+			base.blend_rect(camada,Rect2i(Vector2i.ZERO,camada.get_size()),Vector2i.ZERO)
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:

@@ -1,0 +1,1 @@
+REJEITADO em 16/12/2026 (Missao 03B): geracao PixelLab /create-tileset (praca_f2), 1,0 credito. Nao integrado. Motivo: lajes viraram tijolo bege e a transicao trouxe filamentos azul-ardosia fora da paleta. A borda irregular da praca foi obtida por processamento dos pixels do praca_f1 (materiais_terreno.desfiar_borda), sem pixel novo.

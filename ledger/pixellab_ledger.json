@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 158.5999999999999,
- "balance_verified_at": "2026-12-16T13:27:13.581699+00:00",
+ "balance_verified": 156.5999999999999,
+ "balance_verified_at": "2026-12-16T14:56:16.636575+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -14982,6 +14982,40 @@
    "job_id": "f803b499-6c85-430d-a73b-5a9d3dda22e4",
    "actual": 1.0,
    "balance_after": 158.5999999999999
+  },
+  {
+   "id": "H4_tileset_praca_f2",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset packed warm brown village dirt with fine grain and tiny embedded pebbles, flat matte earth, basic two-tone light and shadow / village square cobblestone paving of tightly fitted rounded gray and warm tan stones with dark earthy joints, basic two-tone light and shadow 16px",
+   "balance_before": 158.5999999999999,
+   "request_sha256": "dd6a6670ad66a38faab46e7958807e776f1c80a41b7b25e5af6eea6b169f3650",
+   "created": "2026-12-16T14:54:52.395468+00:00",
+   "job_id": "935e2b5e-5517-44b6-b10b-0d999e3b6736",
+   "actual": 1.0,
+   "balance_after": 157.5999999999999
+  },
+  {
+   "id": "H4_tileset_praca_f3",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset packed warm brown village dirt path with subtle embedded pebbles, flat matte earth, basic two-tone light and shadow / village square cobblestone paving of tightly fitted rounded gray and warm tan stones with dark earthy mortar gaps, basic two-tone light and shadow 16px",
+   "balance_before": 157.5999999999999,
+   "request_sha256": "0caab9544ad730c187cb5b5af905466934fe1de4e84cd97abc6c6657bbce69ce",
+   "created": "2026-12-16T14:55:48.751957+00:00",
+   "job_id": "d1b61c14-8ec6-47a1-a15e-c1d455a7cef0",
+   "actual": 1.0,
+   "balance_after": 156.5999999999999
   }
  ],
  "verificacao_mm27": {

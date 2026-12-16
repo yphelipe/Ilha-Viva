@@ -2,6 +2,7 @@ extends RefCounted
 ## Marcenaria exterior. Tudo o que tem volume é filho de um sólido do mapa.
 ## O ponto de ordenação continua no pé, inclusive quando a câmera passa atrás.
 const Art = preload("res://scripts/art.gd")
+const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const ACESSO_LOJA = [Vector2i(47,17),Vector2i(48,17),Vector2i(48,18),Vector2i(49,17),Vector2i(50,17)]
 var veneziana: Sprite2D
 var reserva: Sprite2D
@@ -45,14 +46,54 @@ static func telheiro(base:Sprite2D, largura:int, topo:int):
 		telha.flip_h=lado==1
 
 static func estrado(chao:Node2D, origem:Vector2i, colunas:int, kit:String, altura:=16):
+	if kit=="naval":
+		# Base da escada: as tábuas de PixelLab perdem a borda reta e se
+		# assentam na terra (desgaste por coordenada, sem pixel novo).
+		var fonte:=Art.tex("sprites/teo_int_piso").get_image()
+		fonte.convert(Image.FORMAT_RGBA8)
+		var im:=Image.create(colunas*16,altura,false,Image.FORMAT_RGBA8)
+		var blocos:={}
+		for i in colunas:
+			im.blit_rect(fonte,Rect2i(16+(i%5)*16,80,16,altura),Vector2i(i*16,0))
+			for qx in 2:
+				for qy in (altura+7)/8:
+					blocos[Vector2i(i*2+qx,qy)]=true
+		MateriaisTerreno.desfiar_borda(im,blocos,origem.x/16+origem.y,0.55,false)
+		var sp:=Sprite2D.new()
+		sp.texture=ImageTexture.create_from_image(im)
+		sp.position=origem
+		sp.centered=false
+		chao.add_child(sp)
+		return
 	for i in colunas:
 		var sp:=Sprite2D.new()
-		sp.texture=Art.tex("sprites/teo_int_piso") if kit=="naval" else Art.tex("sprites/kit_"+kit+"_piso"+("A" if i%3!=1 else "B"))
+		sp.texture=Art.tex("sprites/kit_"+kit+"_piso"+("A" if i%3!=1 else "B"))
 		sp.position=origem+Vector2i(i*16,0)
 		sp.centered=false
 		sp.region_enabled=true
-		sp.region_rect=Rect2(16+(i%5)*16,80,16,altura) if kit=="naval" else Rect2(0,0,16,altura)
+		sp.region_rect=Rect2(0,0,16,altura)
 		chao.add_child(sp)
+
+# Saia de terra sob o estrado da escada do Teo: terra batida de bordas soltas,
+# feita só com o solo aprovado (grass_dirt). O estrado deixa de pousar reto
+# sobre a grama e sobre a trilha.
+static func saia_de_terra(chao:Node2D, area:Rect2i, semente:int):
+	var terra:Image=preload("res://scripts/world/piso_rural.gd").new().tile("uuuu",false,0)
+	var im:=Image.create(area.size.x,area.size.y,false,Image.FORMAT_RGBA8)
+	var blocos:={}
+	for y in range(0,area.size.y,12):
+		for x in range(0,area.size.x,12):
+			im.blit_rect(terra,Rect2i(0,0,12,12),Vector2i(x,y))
+	for qx in (area.size.x+7)/8:
+		for qy in (area.size.y+7)/8:
+			blocos[Vector2i(qx,qy)]=true
+	MateriaisTerreno.desfiar_borda(im,blocos,semente,1.5,true)
+	var sp:=Sprite2D.new()
+	sp.name="SaiaEstrado"
+	sp.texture=ImageTexture.create_from_image(im)
+	sp.centered=false
+	sp.position=area.position
+	chao.add_child(sp)
 
 static func corpo(w:Object, id:String) -> Sprite2D:
 	return w.objetos_nodes[id].get_child(-1)
@@ -103,6 +144,8 @@ func montar(w:Object):
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
 	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
 	# O estrado sob o peixe e a pequena varanda usam as mesmas tábuas lavadas.
+	saia_de_terra(w.terreno,Rect2i(54*16-10,9*16-10,3*16+22,16+10),71)
+	saia_de_terra(w.terreno,Rect2i(58*16-4,11*16-8,6*16+16,16+12),72)
 	estrado(w.terreno,Vector2i(54*16,9*16-6),3,"naval")
 	estrado(w.terreno,Vector2i(58*16+4,11*16-2),6,"naval")
 	var teo:=corpo(w,"casa_teo")
