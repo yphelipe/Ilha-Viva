@@ -1,0 +1,32 @@
+Direção e diagnóstico|Direção da ilha e paleta|Registrar universo fictício e diretrizes de arte original|Publicar amostra por material e inventário de divergências com limitações
+Direção e diagnóstico|Vila de Lúcia, Bento e Teo|Comparar fachadas e interiores mobiliados com câmera e luz equivalentes|Validar entradas, quintais, sombra e seis peças individualmente em cena
+Direção e diagnóstico|Estabilidade da partida|Reproduzir o passo 6 de caminhar, plantar e dormir, corrigir a causa ou demonstrar resolução|Passar a sequência após recarga e confirmar CI da revisão sem afrouxar testes
+Mundo e controles|Circulação e comandos|Percorrer vila, ruína, costa e fazenda nos dois sentidos com toque e analógico|Testar portas com moradores, cancelar toque e eliminar bloqueios e pés flutuantes
+Mundo e controles|Arquitetura restante|Diferenciar casa inicial, padaria, moinho e demais serviços por silhueta e função|Conferir plantas, escadas, anexos, quintais, portões e acesso em cena
+Mundo e controles|Terreno e regiões|Revisar trilhas, relevo, rio, cachoeira, praia, lagoa e áreas abertas por habitat|Verificar margens, transições, repetição e rotas sem obstáculos invisíveis
+Mundo e controles|Estações, clima e luz|Mostrar quatro estações, outono alaranjado e lago congelado no inverno|Validar previsão, chuva, vento, transição dia/noite e leitura das interações
+Mundo e controles|Mapa e interface móvel|Testar minimapa, zoom, mochila, diário e menus com textos longos|Conferir alcance dos botões e legibilidade com HUD no S23
+Fazenda e economia|Solo e plantio|Cavar, regar, plantar e colher com bordas contínuas e solo coerente|Recarregar canteiros e conferir crescimento e virada de estação
+Fazenda e economia|Compra de animais|Encomendar galinha e zebu em carreira normal com custo, prazo e vaga visíveis|Testar entrega, falta de vaga, saldo insuficiente e recarga sem duplicação
+Fazenda e economia|Criação e diversidade|Conferir espécies previstas no GDD, abrigo, alimentação, crescimento e vínculo|Validar produção, reprodução aplicável, venda, rotinas e animações por espécie
+Fazenda e economia|Casa e cozinha|Comprar cada reforma com efeito útil e mudança visível dentro e fora|Testar cama, fogão, portas, móveis e persistência por nível
+Fazenda e economia|Obras rurais|Conferir galinheiro, celeiro, silo, estufa e demais instalações previstas|Provar custo, construção, uso recorrente e capacidade após recarga
+Fazenda e economia|Ferramentas e ofícios|Validar progressão de ferramentas, irrigação e processamento|Comparar tempo de trabalho antes e depois e uso dos produtos
+Fazenda e economia|Pesca, coleta e exploração|Testar habitats, reposição da lagoa e rotas de coleta sem combate|Demonstrar alternativas sazonais para progresso sem especialização obrigatória
+Fazenda e economia|Comércio e equilíbrio|Validar estoques, entregas, preços, feira e encomendas|Simular iniciante e veterano por estações, corrigir travas e falta de objetivos tardios
+Moradores e narrativa|Elenco e rotinas|Diferenciar moradores por retratos, expressões, profissão e agenda|Verificar conversa, horários, chuva, trabalho e retorno para casa sem duplicação
+Moradores e narrativa|Origens e primeira semana|Jogar os dois inícios com pistas próprias, carta e diário|Concluir semana sem teleporte e verificar independência do modo livre
+Moradores e narrativa|Cenas e persistência|Validar câmera, caminhada, fala, retrato e devolução do controle|Pular cena sem escolher pelo jogador e recarregar sem repetir efeitos
+Moradores e narrativa|História principal|Definir capítulos originais, conflito, pistas, condições e desfechos no GDD|Jogar cada capítulo por ambas as origens com alternativa para quem não cria animais
+Moradores e narrativa|Escolhas e obras da vila|Provar duas decisões defensáveis e opção de adiar com efeitos diferentes|Conferir rotina, diálogo e serviço no dia seguinte, após sete dias e na festa
+Moradores e narrativa|Amizade e família|Validar amizade, romance, convivência, adoção e separação conforme GDD|Conservar agenda e projetos próprios após mudança e testar recarga
+Moradores e narrativa|Destinos dos moradores|Definir e testar permanência, partida, sobrevivência e perdas conforme roteiro aprovado|Sinalizar consequências irreversíveis e garantir sucessão de serviços e missões
+Moradores e narrativa|Festivais e calendário|Verificar festas sazonais e participação dos moradores conforme escolhas|Testar segundo ano, ausências, mudanças e retomada de eventos
+Moradores e narrativa|Desfechos e continuidade|Completar cada final previsto e mostrar efeitos da origem e decisões|Continuar jogando após os créditos com projetos de longo prazo
+Validação e lançamento|Revisão visual global|Revisar cada conjunto da auditoria por referência e cena com origem PixelLab|Fechar divergências de ambientes, elenco, animações, efeitos e interface com provas
+Validação e lançamento|Partidas e migração|Carregar partidas antigas e novas nos modos e dificuldades disponíveis|Testar interrupção, retomada, transição de ano e proteção contra perdas
+Validação e lançamento|Experiência completa|Executar roteiro da issue 14 como iniciante e veterano registrando limitações|Resolver ou retestar achados e concluir carreira normal de ponta a ponta
+Validação e lançamento|Android real|Instalar e abrir offline em S23 físico, validar toque, áudio e retomada|Medir desempenho, memória e falhas em sessão longa com clima e vila
+Validação e lançamento|Conteúdo e distribuição|Auditar origem, licenças, créditos, conteúdo útil e tamanho sem música frente à meta de 400 MB|Comparar APKs equivalentes e eliminar arquivos inúteis, segredos e recursos de teste
+Validação e lançamento|Candidato final|Conferir todas as pendências anteriores, CI e regressões na mesma revisão|Gerar pacote assinado, verificar hash, instalação, atualização e plano de recuperação
+Validação e lançamento|Encerramento do jogo|Conferir aceite final, versão, notas, documentação e evidências de todas as missões|Arquivar pacote validado e checkpoint recuperável. Publicação externa depende de autorização própria
