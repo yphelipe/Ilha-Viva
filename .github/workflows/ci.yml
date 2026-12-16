@@ -314,6 +314,9 @@ jobs:
           set -eo pipefail
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/portas_moradores_tests.gd 2>&1 | tee m04-portas.log
           grep -qx PORTAS_MORADORES_OK m04-portas.log
+          # Adendo: a saída ocupada se libera sozinha pela simulação normal (sem o teste mexer no bloqueador), direto e após salvar e recarregar.
+          timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/portas_liberacao_tests.gd 2>&1 | tee m04-liberacao.log
+          grep -qx PORTAS_LIBERACAO_OK m04-liberacao.log
           timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/auditar_bloqueios_m04.gd" 2>&1 | tee m04-bloqueios.log
           grep -qx BLOQUEIOS_M04_OK m04-bloqueios.log
           timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/auditar_apoio_m04.gd" 2>&1 | tee m04-apoio.log

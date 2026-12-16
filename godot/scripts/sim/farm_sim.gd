@@ -453,6 +453,10 @@ func alvo_agricola(c: Vector2i) -> bool:
 		return soil.has(c) and soil[c].cultura != ""
 	return ferramenta in ["enxada", "sementes", "regador"]
 
+## Espera acumulada na saída de um interior com a chegada ocupada: {retorno, espera, parado}; vazio quando não há espera.
+var _saida_ocupada: Dictionary = {}
+const ESPERA_SAIDA_ANIMAL_S := 4.0                     # depois disso, ave ou zebu parado na chegada volta ao próprio pasto (sem tocar no jogador)
+
 var _ultimo_gatilho: Vector2i = Vector2i(-99, -99)    # celula do ultimo aviso de porta (evita repetir o aviso a cada passo)
 
 ## Coordenada física da entidade, mesmo quando a sala usa coordenadas locais.
@@ -577,7 +581,10 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 				if c != _ultimo_gatilho:
 					_ultimo_gatilho = c
 					_ev("aviso:Aguarde a passagem: há alguém na saída.")  # M04: a porta ocupada nunca fica muda (contrato de portal_tests: o jogador espera dentro)
+				# M04 (adendo): o jogador segue empurrando a porta; tick_mundo conta a espera e libera a chegada de animal fora do seu pasto.
+				_saida_ocupada = {"retorno": portal.retorno, "espera": float(_saida_ocupada.get("espera", 0.0)), "parado": 0.0}
 				return
+			_saida_ocupada = {}
 			_ultimo_gatilho = Vector2i(-99, -99)
 			facing = "baixo"
 			_ev("saiu_casa" if de == "casa" else "saiu_" + de)
@@ -600,11 +607,110 @@ static func nome_valido(t: String) -> String:
 		return ""
 	return n
 
+## M04 (adendo): quem espera dentro de um interior não fica preso por um animal fora do pasto.
+## Morador sai sozinho pela rotina. Ave ou zebu na chegada, depois de ESPERA_SAIDA_ANIMAL_S, volta à célula livre mais próxima do
+## próprio pasto. O jogador nunca é movido: continua dentro, em posição livre, e atravessa na célula exata da porta.
+func _liberar_saida_ocupada(dt: float) -> void:
+	if _saida_ocupada.is_empty():
+		return
+	if loc == "fazenda":
+		_saida_ocupada = {}
+		return
+	_saida_ocupada.parado = float(_saida_ocupada.parado) + dt
+	if float(_saida_ocupada.parado) > 1.0:        # parou de empurrar a porta
+		_saida_ocupada = {}
+		return
+	_saida_ocupada.espera = float(_saida_ocupada.espera) + dt
+	if float(_saida_ocupada.espera) < ESPERA_SAIDA_ANIMAL_S:
+		return
+	if _afastar_animais_da_chegada(Vector2i(_saida_ocupada.retorno)) > 0:
+		_saida_ocupada.espera = 0.0
+		_ev("aviso:A passagem liberou.")
+
+## Devolve ao pasto os animais cujo corpo ocupa a chegada. Devolve quantos foram afastados.
+func _afastar_animais_da_chegada(retorno: Vector2i) -> int:
+	var alvo: Rect2 = Pegada.humano(_centro(retorno))
+	var outros: Array = []
+	for id in vizinhos.estado.keys():
+		if vizinhos.presente(id):
+			outros.append(Pegada.humano(Vector2(vizinhos.estado[id].pos)))
+	var n := 0
+	if bando != null:
+		for a in bando.birds:
+			if a.abrigada or not Pegada.ave(Vector2(a.pos)).intersects(alvo):
+				continue
+			var melhor: Vector2 = Vector2.ZERO
+			var dmin: float = INF
+			for c in bando.cells:
+				var q: Vector2 = bando.centro(c)
+				var d: float = q.distance_to(Vector2(a.pos))
+				if d >= dmin or not bando.pe_livre(q) or Pegada.ave(q).intersects(alvo) or not bando.separado(q, int(a.id)):
+					continue
+				var livre := true
+				for o in outros + _corpos_exteriores_sem_ave(int(a.id)):
+					if Pegada.ave(q).intersects(o):
+						livre = false
+						break
+				if livre:
+					melhor = q
+					dmin = d
+			if dmin < INF:
+				a.pos = melhor
+				a.rota.clear()
+				a.espera = 1.0
+				a.estado = "parada"
+				n += 1
+	if rebanho != null:
+		for a in rebanho.animais + rebanho.donos:
+			if not bool(a.get("ativo", true)) or not Pegada.zebu(Vector2(a.pos)).intersects(alvo):
+				continue
+			var melhor_z: Vector2 = Vector2.ZERO
+			var dz: float = INF
+			for c in rebanho.cells.keys():
+				var q: Vector2 = Vector2(Vector2i(c) * Defs.TILE) + Vector2(Defs.TILE / 2.0, Defs.TILE / 2.0)
+				var d: float = q.distance_to(Vector2(a.pos))
+				if d >= dz or not rebanho.pe_livre(q, bool(a.get("dono", false))) or Pegada.zebu(q).intersects(alvo):
+					continue
+				var livre_z := true
+				for o in outros + _corpos_exteriores_sem_animal(String(a.id)):
+					if Pegada.zebu(q).intersects(o):
+						livre_z = false
+						break
+				if livre_z:
+					melhor_z = q
+					dz = d
+			if dz < INF:
+				a.pos = melhor_z
+				n += 1
+	return n
+
+func _corpos_exteriores_sem_ave(id: int) -> Array:
+	var out: Array = []
+	for b in bando.birds:
+		if not b.abrigada and int(b.id) != id:
+			out.append(Pegada.ave(Vector2(b.pos)))
+	if rebanho != null:
+		for z in rebanho.animais + rebanho.donos:
+			if bool(z.get("ativo", true)):
+				out.append(Pegada.zebu(Vector2(z.pos)))
+	return out
+
+func _corpos_exteriores_sem_animal(id: String) -> Array:
+	var out: Array = []
+	for b in bando.birds:
+		if not b.abrigada:
+			out.append(Pegada.ave(Vector2(b.pos)))
+	for z in rebanho.animais + rebanho.donos:
+		if bool(z.get("ativo", true)) and String(z.id) != id:
+			out.append(Pegada.zebu(Vector2(z.pos)))
+	return out
+
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
 	if not is_finite(dt) or dt <= 0.0:
 		return
 	dt = minf(dt, 0.25)
+	_liberar_saida_ocupada(dt)
 	if loc=="trancado":
 		# Seleciona cestos de manhã. Concentra-se na aula ao meio-dia.
 		bako.pausa_dir=4.0 if minute<660 or minute>=1020 else 0.9

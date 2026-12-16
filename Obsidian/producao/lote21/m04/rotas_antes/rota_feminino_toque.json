@@ -1,0 +1,87 @@
+{
+	"arrastos": 38,
+	"bloqueios": [],
+	"cancelamentos": 1,
+	"maior_passo": 3.5000433921814,
+	"parada_guiada_max": 1,
+	"parada_max": 24,
+	"paredes_esperadas": 1,
+	"pe_erro": 0.5,
+	"portas": [
+		{
+			"entrada_de": "(50, 18)",
+			"hora": "08:20",
+			"local": "mercearia",
+			"morador": "fora: sem morador",
+			"saiu_em": "(50, 18)"
+		},
+		{
+			"entrada_de": "(60, 12)",
+			"hora": "11:50",
+			"local": "teo",
+			"morador": "fora: teo presente=true pos=(936.0, 350.0)",
+			"saiu_em": "(60, 12)"
+		},
+		{
+			"entrada_de": "(69, 19)",
+			"hora": "12:50",
+			"local": "oficina",
+			"morador": "(11, 4)",
+			"saiu_em": "(69, 19)"
+		}
+	],
+	"quadros": 2608,
+	"recargas": 3,
+	"taps": 50,
+	"trechos": [
+		{
+			"ate": "vila",
+			"celula": "(50, 18)",
+			"quadros": 299,
+			"sentido": "ida"
+		},
+		{
+			"ate": "ruina",
+			"celula": "(46, 9)",
+			"quadros": 101,
+			"sentido": "ida"
+		},
+		{
+			"ate": "costa",
+			"celula": "(59, 62)",
+			"quadros": 448,
+			"sentido": "ida"
+		},
+		{
+			"ate": "fazenda",
+			"celula": "(27, 65)",
+			"quadros": 187,
+			"sentido": "ida"
+		},
+		{
+			"ate": "fazenda",
+			"celula": "(27, 65)",
+			"quadros": 0,
+			"sentido": "volta"
+		},
+		{
+			"ate": "costa",
+			"celula": "(59, 62)",
+			"quadros": 187,
+			"sentido": "volta"
+		},
+		{
+			"ate": "ruina",
+			"celula": "(46, 9)",
+			"quadros": 447,
+			"sentido": "volta"
+		},
+		{
+			"ate": "vila",
+			"celula": "(50, 18)",
+			"quadros": 101,
+			"sentido": "volta"
+		}
+	],
+	"trocas": 1
+}
