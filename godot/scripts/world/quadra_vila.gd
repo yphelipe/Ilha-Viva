@@ -5,7 +5,6 @@ const Art = preload("res://scripts/art.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const ACESSO_LOJA = [Vector2i(47,17),Vector2i(48,17),Vector2i(48,18),Vector2i(49,17),Vector2i(50,17)]
 var veneziana: Sprite2D
-var reserva: Sprite2D
 var meada: Sprite2D
 var vaso: Sprite2D
 var sacaria: Sprite2D
@@ -143,21 +142,21 @@ func montar(w:Object):
 	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
 	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
-	# O estrado sob o peixe e a pequena varanda usam as mesmas tábuas lavadas.
+	# O estrado sob o peixe usa as tábuas lavadas. M04 (adendo 2): a casa do Teo foi assentada no chão
+	# (soleira no nível do caminho), então o estrado e a saia de terra da escada elevada saíram.
 	saia_de_terra(w.terreno,Rect2i(54*16-10,9*16-10,3*16+22,16+10),71)
-	saia_de_terra(w.terreno,Rect2i(58*16-4,11*16-8,6*16+16,16+12),72)
 	estrado(w.terreno,Vector2i(54*16,9*16-6),3,"naval")
-	estrado(w.terreno,Vector2i(58*16+4,11*16-2),6,"naval")
 	var teo:=corpo(w,"casa_teo")
-	rede=anexar(teo,"oficio_rua_arrasto",61,-39)
-	cofo=anexar(teo,"teo_int_cesto",53,-20)
+	# A arte assentada tem 76 px (a anterior, 95): os anexos baixam 19 px de referência e o cesto pousa no chão.
+	rede=anexar(teo,"oficio_rua_arrasto",61,-24)
+	cofo=anexar(teo,"teo_int_cesto",53,-19)
 	anexar(corpo(w,"vbarco"),"moirao_amarra_mm48",30,-32)
 	# Bento tem dois fluxos. Balcão junto à porta e pátio de carga a leste.
 	var oficina:=corpo(w,"oficina")
 	estrado(w.terreno,Vector2i(64*16+2,18*16-2),7,"oficina",11)
 	ferramentas=anexar(oficina,"oficio_rua_ferragens",8,-44)
 	anexar(oficina,"oficio_rua_tornos",7,-23)
-	reserva=anexar(oficina,"lenha_f1",34,-21)
+	# A reserva de toras (antes camada solta sobre a frente da oficina) agora e o objeto condicional v21_reserva_lenha, na lateral oeste.
 	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
 	var padaria:=corpo(w,"padaria")
 	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
@@ -168,7 +167,7 @@ func montar(w:Object):
 	sombra.position=Vector2(11,18)
 	fornada.add_child(sombra)
 	anexar(padaria,"oficio_rua_manjerona",0,-24)
-	anexar(teo,"oficio_rua_cordame",1,-28)
+	anexar(teo,"oficio_rua_cordame",-15,-23)   # vaso no chao, ao lado da parede esquerda (antes sobre a escada elevada)
 	var moinho:=corpo(w,"moinho")
 	anexar(moinho,"oficio_rua_tina",75,-32)
 	anexar(moinho,"oficio_rua_despejo",10,-28)
@@ -202,7 +201,6 @@ func atualizar(s:Object):
 	vaso.visible=s.Natureza.R.vaso(s)
 	sacaria.visible=not veneziana.visible
 	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
-	reserva.visible=int(s.entregas.get("ampliacao",0))==0
 	cofo.visible=not s.vizinhos.em_casal and not s.vizinhos.presente("teo")
 	postigo.visible=not s.lay.sala_aberta("padaria",s.minute)
 	fornada.visible=Broa.estado(s,Broa.FORNO)==2

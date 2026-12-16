@@ -3377,6 +3377,17 @@
     116
    ],
    "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_casa_teo_p21_chao": {
+   "h": [
+    76,
+    76
+   ],
+   "w": [
+    108,
+    108
+   ],
+   "exemplo": "derivada da fachada lote 21 (PixelLab) assentada no chao por recorte da base; protagonista de 28 px; candidata, aceite de Yan pendente."
   }
  },
  "ativos": {
@@ -3918,7 +3929,8 @@
   "sprites/fachada_oficina_p20": "fachada_oficina_p20",
   "sprites/fachada_mercearia_p21": "fachada_mercearia_p21",
   "sprites/fachada_casa_teo_p21": "fachada_casa_teo_p21",
-  "sprites/fachada_oficina_p21": "fachada_oficina_p21"
+  "sprites/fachada_oficina_p21": "fachada_oficina_p21",
+  "sprites/fachada_casa_teo_p21_chao": "fachada_casa_teo_p21_chao"
  },
  "regras": {
   "crescimento_monotonico": [

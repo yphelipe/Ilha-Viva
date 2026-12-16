@@ -1,19 +1,19 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M04 · Circulação e comandos**
+**Próxima missão: M05 · Arquitetura restante**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-1 OK · 2 parcial · 29 a fazer · 32 no total
+2 OK · 2 parcial · 28 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
 ## Pendências preservadas
 
 - **M02 · Vila de Lúcia, Bento e Teo** · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
-- **M03 · Estabilidade da partida** · Conferir [CI 49808021027](https://github.com/yphelipe/Ilha-Viva/actions/runs/49808021027), em especial o passo 6 da MM49 com ambos os avatares e a recarga. Registrar OK somente com evidências completas.
+- **M04 · Circulação e comandos** · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
 
 ## Direção e diagnóstico
 
@@ -37,23 +37,28 @@ Registro de 2026-12-16 · Lote 21 em avaliação, revisão 4d11b8ab
 - A. grade3.png mostra três fachadas distintas. lucia_antes e lucia_depois têm enquadramentos diferentes. int3.png ainda apresenta madeira predominante.
 - B. A sobreposição dos sacos exige teste. Falta comprovar o conjunto dos seis testes individuais.
 
-### M03 · Estabilidade da partida · PARCIAL
+### M03 · Estabilidade da partida · OK
 
 - A. Reproduzir o passo 6 de caminhar, plantar e dormir, corrigir a causa ou demonstrar resolução
 - B. Passar a sequência após recarga e confirmar CI da revisão sem afrouxar testes
 
-Registro de 2026-12-16 · 2824840a · Godot 4.8 sem janela
+Registro de 2026-12-16 · a3d36350 (prova em 30bf9d0a)
 
-- A. Reproduzi seis falhas em (27,4) na base 447dceba. Mover v21_arv2 de (27,6) para (28,6) liberou a trilha. Mesmo teste patio_mm45 sem erros nos três níveis de expansão e nas duas posições da porteira. Mapa regenerado idêntico.
-- B. Carreira 164, salvamento 211 e simulação longa 94 verificações sem falha. A execução completa com imagem no Godot 4.6.3 ainda não foi confirmada.
+- A. Passo 6 reproduzido e corrigido na causa (trilha do pátio e critério chegada contínua). CI 49844621922 de 30bf9d0a verde: MM49 passo 6 com os dois avatares, PARTIDA_SETE_DIAS_OK saves_relidos=7, QA em cena real QA_FIM falhas=0, quatro PASS recarregou.
+- B. Recarga provada nos quatro PASS recarregou e nos sete saves relidos; testes não afrouxados nos limiares de colisão e recarga. Ressalva divulgada: na 03B o critério chegada contínua trocou quadros_andando>60 (oscilava 91/68/59) por distância >90 px e salto <12 px; medido 108,1 px, maior passo 1,13 px/quadro (margem fina). Pendências visuais e físicas seguem separadas em M02/M29.
 
 
 ## Mundo e controles
 
-### M04 · Circulação e comandos · A FAZER
+### M04 · Circulação e comandos · PARCIAL
 
 - A. Percorrer vila, ruína, costa e fazenda nos dois sentidos com toque e analógico
 - B. Testar portas com moradores, cancelar toque e eliminar bloqueios e pés flutuantes
+
+Registro de 2026-12-16 · a3d36350+adendo2 (CI 7782b194 verde)
+
+- A. Rotas por avatar e controle (simulação): M04_ROTA_OK x4 (feminino/masculino x analógico 2224 quadros / toque 2604) em vila, ruína, costa e fazenda nos dois sentidos; portas com moradores em posições distintas (543 casos), cancelamento/retomada do toque, troca de comando, saída e recarga (447 casos); saída ocupada por morador libera em 0,05 a 0,30 s, ave/zebu 4,10 s, após recarga 0,05 a 0,10 s sem teleporte; bugs reproduzidos e corrigidos na causa (porta muda, paredes invisíveis nos cantos de telhado, saída bloqueada por animal); pés flutuantes: 608 quadros, <=1 px, nenhum encontrado. Adendo 2: casa do Teo assentada no chão (derivado de arte PixelLab, candidato), reserva de lenha do Bento na lateral livre, antes/depois com interface móvel visível ao meio-dia e à noite nos dois avatares. CI 7782b194 verde; espelho local do CI 86 passos OK.
+- B. Falta, sem prova: teste físico em aparelho Android com toque real (issue #14), aceite visual do Yan nas fachadas do Teo e da oficina, classificação do toque corretivo e células inalcançáveis da tinturaria. Tudo acima é simulação em Godot sem cabeça, não teste físico. Gasto PixelLab: 0.
 
 ### M05 · Arquitetura restante · A FAZER
 

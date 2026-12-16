@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
-F = {"casa_d": "casa_d", "mercearia": "fachada_mercearia_p21", "casa_teo": "fachada_casa_teo_p21", "oficina": "fachada_oficina_p21", "galinheiro": "galinheiro_casa_poedeiras",
+F = {"casa_d": "casa_d", "mercearia": "fachada_mercearia_p21", "casa_teo": "fachada_casa_teo_p21_chao", "oficina": "fachada_oficina_p21", "galinheiro": "galinheiro_casa_poedeiras",
      "celeiro": "celeiro_f3", "estufa": "estufa_f3", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "oficio_rua_pao_quente", "moinho": "oficio_rua_pedra",
      "entreposto": "oficio_rota_alfandega", "cura": "oficio_encosta_varanda", "apiario": "oficio_serra_melaria", "estufim": "oficio_rota_orquidario"}
 LIMIAR = 0.06

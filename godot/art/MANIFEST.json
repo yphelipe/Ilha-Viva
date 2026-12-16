@@ -30360,6 +30360,18 @@
    "source": "PixelLab /create-tileset tileset_id=ed8e92f7-41ee-4655-9b2d-b8fda6b28341",
    "status": "candidato",
    "note": ""
+  },
+  "sprites/fachada_casa_teo_p21_chao": {
+   "file": "godot/art/sprites/fachada_casa_teo_p21_chao.png",
+   "w": 108,
+   "h": 76,
+   "sha256": "201147841b56d23ee8e7462bd2b116d8ae8166f7f469acce81cf917f44d62c3d",
+   "pixellab_job": "d725f092-d030-4051-b1e7-bd7c008eb2a1",
+   "ledger_id": "H4_p21_teo_fachada",
+   "cost": 0.0,
+   "source": "derivado localmente por recorte/colagem de H4_p21_teo_fachada (arte PixelLab; custo ja registrado na origem; tools/assentar_casa_teo.py): remove palafitas, vao sob a casa, plataforma e escada elevada; nenhum pixel novo desenhado",
+   "status": "candidato",
+   "note": "M04 adendo 2 (Yan, captura da vila ao meio-dia): casa do Teo assentada no chao, soleira no nivel do caminho. Corte da base em 76 linhas e remocao do corrimao por repeticao de pixels da propria parede. Aceite artistico de Yan pendente."
   }
  },
  "verificacao_mm27": {

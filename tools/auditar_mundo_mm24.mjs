@@ -6,9 +6,9 @@ function auditarMapa(d){
   const w=d.w,h=d.h,dirs=[[1,0],[-1,0],[0,1],[0,-1]],key=(x,y)=>`${x},${y}`;
   if(d.rows.length!==h||d.rows.some(r=>r.length!==w)||new Set(d.objects.map(o=>o.id)).size!==d.objects.length)throw Error("layout inconsistente");
   // Condições verificadas em Layout.ativo, FarmSim._cond_layout e ObrasProp.cond.
-  // Somente cenário inicial, obras ausentes, irrigação 0, recursos não coletados.
-  const active=d.objects.filter(o=>!o.cond||o.cond==="!obra:reforma_cabana"||o.cond.startsWith("livre:")||o.cond.startsWith("recurso:"));
-  const unsupported=[...new Set(d.objects.filter(o=>o.cond).map(o=>o.cond))].filter(c=>c!=="irrigacao"&&c!=="!obra:reforma_cabana"&&!["livre:","recurso:","margem:","obra:","andamento:"].some(p=>c.startsWith(p)));
+  // Somente cenário inicial, obras ausentes, irrigação 0, recursos não coletados, ampliação do galinheiro ainda não entregue (reserva de toras do Bento, M04 adendo 2).
+  const active=d.objects.filter(o=>!o.cond||o.cond==="!obra:reforma_cabana"||o.cond==="ampliacao_pendente"||o.cond.startsWith("livre:")||o.cond.startsWith("recurso:"));
+  const unsupported=[...new Set(d.objects.filter(o=>o.cond).map(o=>o.cond))].filter(c=>c!=="irrigacao"&&c!=="!obra:reforma_cabana"&&c!=="ampliacao_pendente"&&!["livre:","recurso:","margem:","obra:","andamento:"].some(p=>c.startsWith(p)));
   if(unsupported.length)throw Error("Condição nova exige revisão: "+unsupported.join(", "));
   const block=new Set(active.flatMap(o=>(o.bloqueia||[]).map(([x,y])=>key(o.x+x,o.y+y))));
   const inside=(x,y)=>x>=0&&y>=0&&x<w&&y<h;

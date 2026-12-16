@@ -8,6 +8,10 @@
 
 Em cada lote visual, aplicar o procedimento de Obsidian/REVISAO_VISUAL_EM_CENA.md e encaminhar à produção as divergências verificadas com evidência.
 
+## Diretriz permanente de Yan | Stardew Valley Wiki + 83 referências (desde a M04)
+
+Usar a Stardew Valley Wiki, índice de imagens https://stardewvalleywiki.com/Category:Images, **junto das 83 referências**, para identificar lacunas do roteiro e orientar criações **originais** em construções, interiores, relevo, água, vegetação, estações, cultivos, animais, pesca, personagens, animações, itens, interface, economia e progressão. Em cada missão: consultar a referência pertinente e registrar no diário e no relatório o **link realmente consultado**, o **princípio observado**, a **solução própria da ilha** e **como validou**. Preservar a identidade de Madagascar e a arte própria 100% PixelLab; **não importar recursos da Wiki** (nem imagem, nem recorte, nem paleta por pixel, nem envio ao gerador). Se faltar acesso, registrar a limitação e não afirmar comparação não feita. Procedimento, modelo de registro, índice por tema e mapa de lacunas por missão em `Obsidian/DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md`. Já aplicada na revisão do Teo e do Bento (Category:Building_images e Category:Pelican_Town_images; base no chão, proporção e acessos, antes e depois com interface móvel visível).
+
 ## Continuidade de produção | 16/12/2026
 
 Ilha Viva se passa em uma ilha fictícia, com geografia, cultura e história próprias. Esta decisão prevalece sobre referências geográficas antigas. Consultar primeiro o início de Obsidian/GDD_FAZENDA.md e Obsidian/00_CHECKPOINT.md. Conferir a revisão remota e STATUS_PRODUCAO.md antes de retomar. Preservar avanços paralelos e retomar pela primeira pendência comprovada.

@@ -1,0 +1,99 @@
+ESPELHO_OK      5.3s Importar
+ESPELHO_OK     16.9s MM42 | Do terreiro à vila, receitas e retomada no dia seguinte
+ESPELHO_OK     52.8s MM40B | Luzes de entrada, lâmina da água, porteira e manejo
+ESPELHO_OK     12.5s MM39B | Caminhos, canteiros, leitura do HUD e margem da lagoa
+ESPELHO_OK     14.7s Alas, circulação, estoque e virada da fornada
+ESPELHO_OK     21.3s Lúcia e Teo | Soleira, cesto e continuidade em quatro frequências
+ESPELHO_OK     34.1s MM38 | Dois prólogos, escolhas, diário e seis músicas
+ESPELHO_OK      8.9s MM36 | Fachada, plantio e controles Android
+ESPELHO_OK     59.8s M04 | Circulação, comandos, portas com moradores, bloqueios e apoio dos pés
+ESPELHO_OK     22.6s MM35 | Passagens, mapa tátil, primeiras cartas e solo da fazenda
+ESPELHO_OK     10.3s MM34-H | Apoio, composição e comparação na mesma câmera
+ESPELHO_OK      3.1s MM17 - modos e dificuldades integrados, save v11 e criacao
+ESPELHO_OK      0.2s MM17 - perfis candidatos de carreira e dificuldade
+ESPELHO_OK      0.9s MM17-INT - casca modular (piloto candidato)
+ESPELHO_OK      1.1s MM17-H1 - estoque finito de peixes da lagoa (rebrota, esgotamento, save, saves antigos)
+ESPELHO_OK      0.9s MM17-H1 - cena dirigida por dados (passos, determinismo, pular, retomada, save de cenas vi
+ESPELHO_OK      1.2s MM17 - reprodução de animações, Bento e duração das ferramentas
+ESPELHO_OK      1.1s MM17 - contatos físicos e colisões de atores
+ESPELHO_OK      1.5s MM17-H1 - obras da propriedade: encomenda atomica, prazo, save v12, silo, beneficiamento, 
+ESPELHO_OK      0.9s MM32-J2 - planejamento e coleta seletiva do beneficiamento
+ESPELHO_OK      2.6s Testes da simulacao (positivos e negativos)
+ESPELHO_OK      3.2s Integridade do mapa e da sala (alcance, portas, colisoes)
+ESPELHO_OK      1.1s Arquitetura - porta desenhada, pegada por pixels, sombra, terreiro (MM08-B)
+ESPELHO_OK      0.9s Galinheiro - pegada fisica, acesso lateral, entrada, saida e circulacao (P1c)
+ESPELHO_OK      2.1s Terreno - mato alto (mascara segura, deterministica, tileset completo) (MM10-2)
+ESPELHO_OK      1.1s MM11 - presenca fisica: composteira, reservatorio, lagoa e povoado (layout, colisao, estad
+ESPELHO_OK      0.9s MM12 - salas interiores do povoado: mercearia (porta, horario, colisao, balcao, save)
+ESPELHO_OK      5.0s MM15 - migracao versionada de saves das plantas (legado, v10, rollback seguro)
+ESPELHO_OK      2.4s MM15 - contrato espacial dos portais (coordenadas, entradas, retornos, rejeicoes)
+ESPELHO_OK      1.7s MM14 - flora tropical por habitat, culturas milho/abobora (compra, epoca, crescimento, est
+ESPELHO_OK      0.9s MM17 - cultura batata-doce (arte H1 integrada): dados, mercearia, epoca, ciclo, colheita
+ESPELHO_OK      1.2s MM17 - pecuaria de zebus leiteiros: compra por encomenda, alimentar, escovar, ordenhar, af
+ESPELHO_FALHA   0.5s MM24 | Máscaras, rotas, água e planta técnica
+   ... apa)
+       ~~~~~~~~^^^^^^
+     File "/home/user/novo-rpg/tools/check_mundo_mm24.py", line 222, in conferir
+       dist = alcance(d,obras,irrigacao,recursos)
+     File "/home/user/novo-rpg/tools/check_mundo_mm24.py", line 17, in alcance
+       if ativo(o,obras,irrigacao,recursos):
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "/home/user/novo-rpg/tools/check_acessos_edificios.py", line 34, in ativo
+       else: raise ValueError("condição de implantação não modelada: "+c)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ValueError: condição de implantação não modelada: ampliacao_pendente
+   
+ESPELHO_OK      2.3s MM21 - Mata dos Baobas (regiao leste): mapa 128x72, trilhas, coleta, caminhada de entrada 
+ESPELHO_OK      2.8s MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte
+ESPELHO_OK      0.8s MM14 - Bento (oficina): caminhada PixelLab propria, rotina residente sem teletransporte
+ESPELHO_OK      1.0s H1 - Lucia: balcao no horario da loja, passeio pela praca ao fechar, sem teletransporte
+ESPELHO_OK      0.9s H1 - Melhoria de machado, picareta e foice no Bento: prazo, emprestimo, energia, rendiment
+ESPELHO_OK      0.9s H1 - Cena social da Lucia: gatilho, posicao exata, amizade uma vez, save
+ESPELHO_OK      1.1s MM12-ID - identidade do povoado: silhuetas, telhados, quintais, interiores, micro-historia
+ESPELHO_OK      0.8s Regressao de movimento e publicacao de save
+ESPELHO_OK      3.8s Fluxo rural integrado e controles nativos
+ESPELHO_OK      2.5s Manejo animal e regressao de culturas
+ESPELHO_OK      3.1s MM04 missoes, melhorias, catalogo dinamico e save v4
+ESPELHO_OK      2.8s MM09-A culinaria e incentivos (112 dias, 8 receitas, cotacao e pagamento)
+ESPELHO_OK      1.2s MM09-B manejo do solo, agua, rotacao e save v6
+ESPELHO_OK      1.6s MM09-C compostagem, integracao rural e save v7
+ESPELHO_OK      1.6s MM09-D irrigacao localizada, agua finita e save v8
+ESPELHO_OK      1.3s MM09-E aves individuais, cuidado e save v9
+ESPELHO_OK      6.6s Partida longa (3 anos, economia, bloqueios de progressao, save no meio)
+ESPELHO_OK     11.0s MM05 reformas da casa e da cozinha (sumidouro de ouro, efeitos, save)
+ESPELHO_OK      0.9s MM06 Roça do leste (expansão da propriedade por melhoria, mapa, save, missões)
+ESPELHO_OK      1.6s Feiras sazonais (calendario, precos por categoria, pagamento, missoes, save, UI da remessa
+ESPELHO_OK      1.9s Feira como acontecimento (Teo na praca no horario, barraca, concurso, premios, save, missa
+ESPELHO_OK      5.0s MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
+ESPELHO_OK     20.8s Audio (integridade, hash do manifesto, loops, eventos, passos, ambiencias, musica, volumes
+ESPELHO_OK      3.0s UI (menu, mochila, dialogo, cozinha, pesca, criacao, layout sem sobreposicao)
+ESPELHO_OK      5.3s MM22-C estratégias rurais e hipótese de rebrota
+ESPELHO_OK     23.9s MM23 | Comparar oito estratégias em três dificuldades
+ESPELHO_OK      1.2s MM22-C qualidade da colheita e lotes
+ESPELHO_OK      1.3s MM22-C conservação e retomada de prêmios
+ESPELHO_OK      1.5s MM04 economia, remessa seletiva e mochila completa
+ESPELHO_OK      0.9s MM05 despensa, estoque, migracao e toque nativo
+ESPELHO_OK      0.9s Servicos do povoado (poco, oficina, horario, compras e save)
+ESPELHO_OK      0.9s Servico fisico de ferramenta (prazo, emprestimo sem softlock, retirada, save)
+ESPELHO_OK      0.9s Ferramentas de recurso (machado, picareta, foice) - sem combate, rebrota, save
+ESPELHO_OK      4.9s Nova carreira MM16-E (abertura, saves antigos, comercio por oficio, primeira compra a pe)
+ESPELHO_OK      8.1s Carreira MM17 (modos, dificuldades, pesca pelo Teo, mercado, criacao em cena)
+ESPELHO_OK      0.9s Agenda e contratos comunitarios (rotacao, acesso e save)
+ESPELHO_OK      0.8s MM57 | Teo na Ponta: movimento, encontro e salvamento
+ESPELHO_OK      1.2s MM17 - condições de mundo e pedidos por dados
+ESPELHO_OK      1.4s Residencia e rotina interna (NPC, colisao, save e renderer)
+ESPELHO_OK      0.8s MM17 - estoque comercial, desbloqueios e save
+ESPELHO_OK      0.7s MM17 - comportamento animal por clima, horário e estação
+ESPELHO_OK      0.9s MM17 - bem-estar animal e produção de leite persistente
+ESPELHO_OK      0.9s MM17 - reprodução e crescimento de crias com ração
+ESPELHO_OK      1.5s MM18 - correspondência, condições, anexos e persistência
+ESPELHO_OK      2.3s MM18 - especializações, progressão e save
+ESPELHO_OK      2.1s MM18 - cozinha, despensa e produção por lote
+ESPELHO_OK      1.6s MM25 | Cozinha comunitária, divisória, contabilidade e 336 dias
+ESPELHO_OK     13.1s Caderno de família e receitas presenciais
+ESPELHO_OK      1.3s Gelo, coleta, agenda e degelo
+ESPELHO_OK    362.0s QA em cena real (jogada completa + capturas)
+ESPELHO_OK      0.2s MM17 - decoração: máscaras, instalação e circulação
+ESPELHO_OK      0.3s MM17 - iluminação por localização e ciclo sem saltos
+ESPELHO_OK     28.1s Migrar quatro partidas da MM45, percorrer as canções e testar o gesto da roça
+ESPELHO_FIM passos=86 falhas=1

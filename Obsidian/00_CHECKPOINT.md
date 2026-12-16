@@ -4,7 +4,9 @@
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
-16/12/2026 · M03 parcial, correção 2824840a. O teste local do pátio passou após liberar a trilha. Verificar CI da mesma revisão. M04 iniciada, conferir os diagnósticos dos portais no diário.
+16/12/2026 · M03 OK (CI 49844621922 de 30bf9d0a verde; ressalva do critério chegada contínua no painel). M04 PARCIAL: circulação e comandos provados em simulação (rotas por avatar e controle, portas com moradores, liberação de saída bloqueada, pés sem flutuar), CI 7782b194 verde; adendo 2 visual (casa do Teo assentada no chão, reserva de lenha do Bento) com antes/depois em `producao/lote21/m04/visual_teo_oficina/`. Falta teste físico em aparelho e aceite visual do Yan. Detalhes: [M04](M04_CIRCULACAO_E_COMANDOS.md).
+
+**Diretriz permanente de Yan (desde a M04):** consultar a Stardew Valley Wiki junto das 83 referências em cada missão, citando link consultado, princípio, solução própria e validação. Registro: [DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md](DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md).
 
 [Fila oficial de missões](00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 

@@ -39,11 +39,21 @@ Branch `claude/producao-ilha-viva`, [PR 40](https://github.com/yphelipe/Ilha-Viv
 | morador (5 de fora) | 0,05 a 0,30 s (rotina) | 21 | 0 |
 | ave | 4,10 s (4 s de espera + 1 passo) | 9 | 0 |
 | zebu | 4,10 s | 9 | 0 |
-| qualquer corpo, após salvar e recarregar | 0,05 a 0,10 s | 48 | 0 |
+| qualquer corpo, após salvar e recarregar | 0,05 a 0,10 s | 39 | 0 |
 
 Depois de recarregar o jogador continua dentro, em posição livre, e o bloqueador **não persiste** (a carga recoloca animais e moradores pela rotina), então a nova tentativa de saída passa sem espera. O tempo por caso está em `logs/portas_liberacao_tempos.json`. Resultado: 447 verificações, 0 falhas (antes 18). `portal_tests` 156/0, `portas_moradores_tests` 543/0, `colisoes_atores_tests` 9/0, `circulacao_vila_tests` 210/0, `flow_touch_tests` 146/0. Passo "M04" do espelho local passa com o teste novo.
 
 **Limite.** Simulação headless. Um zebu ou uma ave parada na porta nunca foi observado em jogo físico.
+
+## Adendo 2 | Casa do Teo e oficina do Bento (captura da vila ao meio-dia, Yan)
+
+Referências consultadas (diretriz permanente [Stardew Wiki + 83 referências](DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md)): <https://stardewvalleywiki.com/Category:Building_images> e <https://stardewvalleywiki.com/Category:Pelican_Town_images> (só listagens; imagens não abertas, limitação registrada).
+
+- **Teo.** Palafitas, vão, plataforma e escada estavam **na arte** (`fachada_casa_teo_p21.png`) **e** numa camada separada (estrado e saia de terra). Derivada `fachada_casa_teo_p21_chao.png` (108×76, `tools/assentar_casa_teo.py`, sem pixel novo, custo 0, candidato), estrado removido, terreiro reduzido ao capacho da soleira, sombra de contato curta, cesto e vaso no chão, pegada sem a fileira acima do telhado (célula da chaminé mantida, a 6 px).
+- **Bento.** A pilha de toras sobre a frente esquerda era a camada solta `reserva`. Agora é o objeto condicional `v21_reserva_lenha` na lateral oeste (coluna 62, linha 17), com colisão que some junto com o visual quando a ampliação é entregue. Bancada livre; corredores das colunas 61 e 63 preservados.
+- **Captura real**, mesmo enquadramento, meio-dia e noite, ambos os protagonistas, interface móvel visível: `producao/lote21/m04/visual_teo_oficina/` (`antes/`, `depois/`, `pranchas/`).
+- **Testes** (simulação): layout, composição da vila 4267/0, circulação da vila 210/0 (colunas 61 e 63 incluídas), portais 156/0, portas com moradores 543/0, liberação da saída 447/0, peças do lote 20 393/0, colisões 9/0, fluxo de controles 146/0, soleiras 54/0, MM12-ID 250/0, auditor de bloqueios sem invisível acima de 16 px.
+- **Limitação:** aceite visual de Yan pendente; comparação de base e proporção com as imagens da Wiki não feita (acesso só a texto).
 
 ## Antes e depois
 
@@ -76,4 +86,4 @@ O teste IV-21 e a regra da M04 em [A mente do jogo](MENTE_DO_JOGO.md) pedem que 
 - Morador parado na chegada: sai pela rotina em até 0,3 s nos casos testados; não foi forçado.
 - Toques corretivos: contar e classificar em aparelho.
 - Tinturaria com 16 células sem pixel, nenhuma alcançável.
-- Aprovação visual do lote 20 e 21 e das fachadas, que seguem com Yan.
+- Aprovação visual do lote 20 e 21 e das fachadas, que seguem com Yan (inclui Teo assentado e reserva do Bento).

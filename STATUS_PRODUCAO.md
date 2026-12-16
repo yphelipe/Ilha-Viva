@@ -14,6 +14,15 @@ Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude.
 
 ## 2. Etapa atual
 
+### M04 | 16/12/2026 | Circulação e comandos + adendos (saída ocupada, Teo e Bento) · simulação, não aparelho
+
+- **Commits:** `7782b194` (M04), `a3d36350` (adendo 1), adendo 2 e diretriz da Wiki no commit seguinte (ver PR #40). CI de `7782b194`: run 49870434352 verde.
+- **Rotas por avatar e controle (simulação):** feminino e masculino × analógico e toque, vila, ruína, costa e fazenda nos dois sentidos, 3 portas com moradores, cancelar/retomar toque, troca de comando, recargas: `M04_ROTA_OK` ×4, sem bloqueio. Evidência em `Obsidian/producao/lote21/m04/`.
+- **Corrigido:** porta de saída muda com a chegada ocupada (aviso agora), paredes invisíveis em cantos de telhado (3 células alcançáveis acima de 16 px → 0), saída presa por ave/zebu fora do pasto (18 casos → 0; libera em até 4,1 s, morador 0,05–0,30 s, após recarga 0,05–0,10 s). Pés flutuantes: nenhum encontrado (608 quadros, desvio máximo 1 px).
+- **Adendo 2 (Yan, captura ao meio-dia):** Teo assentado no chão (derivada `fachada_casa_teo_p21_chao`, sem pixel novo, custo 0, candidato) e toras do Bento na lateral oeste livre (objeto condicional com colisão que some com o visual). Antes/depois no mesmo enquadramento, meio-dia e noite, ambos os protagonistas, interface móvel visível: `Obsidian/producao/lote21/m04/visual_teo_oficina/`.
+- **Diretriz permanente de Yan:** Stardew Wiki (índice de imagens) + 83 referências em [DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS](Obsidian/DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md), com mapa de lacunas por missão.
+- **Pendências:** teste físico em Android, aceite visual de Yan, toques corretivos em aparelho, tinturaria com 16 células sem pixel (inalcançáveis), comparação de proporção com imagens da Wiki (acesso só a texto).
+
 ### P3a | 16/12/2026 | Base 261baaa8
 
 Ver [checkpoint](Obsidian/00_CHECKPOINT.md) e [GDD](Obsidian/GDD_FAZENDA.md). Cinco folhosas integradas e rota da ruína testada em cena. A [triagem de paleta](Obsidian/AUDITORIA_PALETA_JOGO.md) indica prioridades. Fachada e cavalete do lote 21 ainda eram candidatos nesta base. Último saldo documentado em P3a de 183,6 créditos. Próxima verificação nas três propriedades, com comparações e provas de circulação.

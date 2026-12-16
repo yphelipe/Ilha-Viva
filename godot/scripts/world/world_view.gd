@@ -122,7 +122,7 @@ const SPRITES := {
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
 	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
 	"mercearia": {"arte": "sprites/fachada_mercearia_p21", "ancora": "canto", "ox": 12},
-	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21", "ancora":"canto", "ox":2},
+	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
 	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
@@ -152,6 +152,7 @@ const SPRITES := {
 	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
 	"lenha": {"arte": "sprites/lenha_f1", "ancora": "canto"},
+	"reserva_lenha": {"arte": "sprites/lenha_f1", "ancora": "canto", "ox": -6},   # M04 adendo 2: reserva do Bento na lateral oeste do lote (centrada na coluna 62)
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
 	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
@@ -238,7 +239,7 @@ const SOMBRAS := {
 	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"mercearia": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
-	"casa_teo": {"rx": 46.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
+	"casa_teo": {"rx": 46.0, "ry": 2.5, "a": 0.22, "dy": 0.0},
 	"oficina": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
 	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
@@ -267,6 +268,7 @@ const SOMBRAS := {
 	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"barco": {"rx": 18.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"lenha": {"rx": 11.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
+	"reserva_lenha": {"rx": 11.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"varal": {"rx": 20.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
 	"mesa_feira": {"rx": 18.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"cerca_quebrada": {"rx": 17.0, "ry": 2.5, "a": 0.12, "dy": 1.0},

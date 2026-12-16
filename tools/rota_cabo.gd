@@ -83,7 +83,7 @@ func rodar():
 	assert(s.lay.mundo.destinos.size()==50)
 	var rede:=GUIA.new()
 	rede.marcar(s,CASA)
-	assert(rede.distancias.size()==5426)
+	assert(rede.distancias.size()==5434)
 	assert(not H.validar({H.POLEN:1,H.ORIGEM:3},1))
 	assert(not H.validar({H.CRUZA:1},1))
 	assert(not H.validar({H.COLHEITA:2,H.POLEN:4,H.ORIGEM:1},4))

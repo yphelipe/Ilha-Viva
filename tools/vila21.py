@@ -19,7 +19,9 @@ DECOR = [("v21_dec0", "flor2", 43, 14), ("v21_dec1", "flor", 43, 16), ("v21_dec2
 # isolada atras da fachada): sem efeito no jogo, mantida para nao criar ilhotas; o auditor mostra alcance.
 # Estas celulas (dx,dy a partir de x,y do objeto) deixam de bloquear; a base e as laterais visiveis continuam solidas.
 APARAR = {
-    "casa_teo": ((7, 6), [(5, -5), (6, -5)]),
+    # Adendo 2: a casa do Teo foi assentada no chao (arte 76 px, antes 95 sobre palafitas): a fileira -5 (acima do telhado) some, exceto a celula
+    # (1,-5) sobre a chamine (4 px do ultimo pixel): ela mantem o envelope 7x7 que a planta piloto continua (data/pilotos/teo_continuo.json) exige.
+    "casa_teo": ((7, 6), [(dx, -5) for dx in range(7) if dx != 1] + [(4, -4), (5, -4), (6, -4), (5, -3), (6, -3)]),
     "mercearia": ((8, 6), [(0, -5)]),
     "oficina": ((8, 6), [(0, -5)]),
 }
@@ -44,15 +46,24 @@ def _restaurar(d):
             o["bloqueia"] = _caixa(cols, linhas)
 
 
+# Adendo 2 (Bento): a pilha de toras "reserva" cobria a frente esquerda da oficina junto a bancada (camada solta do renderer,
+# sem colisao propria). Passa a ser objeto do layout na lateral oeste livre do lote, coluna 62 da linha 17, colada ao flanco da
+# oficina: a arte (28 px, `ox` -6 no tipo reserva_lenha) fica centrada na coluna 62 e as colunas 61 e 63, corredores N-S
+# da vila (circulacao_vila_tests), seguem livres; nao empilha sobre outras toras, nao cobre a fachada nem pisa no caminho. Existe so enquanto a ampliacao nao foi entregue
+# (mesma regra do visual antigo, `ampliacao_pendente` em farm_sim._cond_layout): visual e colisao somem juntos, sem parede fantasma.
+RESERVA = dict(id="v21_reserva_lenha", tipo="reserva_lenha", x=62, y=17, bloqueia=[[0, 0]], gatilhos=[], cond="ampliacao_pendente")
+
+
 def _novos():
     return [dict(id=i, tipo="arvore", x=x, y=y, bloqueia=[[0, 0]], gatilhos=[]) for i, x, y in ARVORES] + \
-           [dict(id=i, tipo=t, x=x, y=y, bloqueia=[], gatilhos=[]) for i, t, x, y in DECOR]
+           [dict(id=i, tipo=t, x=x, y=y, bloqueia=[], gatilhos=[]) for i, t, x, y in DECOR] + [dict(RESERVA)]
 
 
 def montar(d):
     ocupadas = {(o["x"] + b[0], o["y"] + b[1]) for o in d["objects"] for b in o["bloqueia"]} | {(o["x"], o["y"]) for o in d["objects"]}
     for i, o in enumerate(_novos()):
         assert d["rows"][o["y"]][o["x"]] == "g" and (o["x"], o["y"]) not in ocupadas, o["id"]
+        assert all((o["x"] + b[0], o["y"] + b[1]) not in ocupadas and d["rows"][o["y"] + b[1]][o["x"] + b[0]] == "g" for b in o["bloqueia"]), o["id"]
         d["objects"].insert(i, o)  # no INICIO da lista: as provas historicas desmontam o fim (pop_back) e esperam a cadeia intacta
     _aparar(d)
     d["mundo"] = compilar(d)

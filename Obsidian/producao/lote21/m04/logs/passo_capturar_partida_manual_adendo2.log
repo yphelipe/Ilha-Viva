@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+109 (18, 10) rumo (18, 10)
+149 (19, 8) rumo (19, 8)
+COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado
+187 (18, 8) rumo (18, 8)
+OVOS_MM43_OK masculino
+301 (27, 4) rumo (27, 4)
+441 (15, 13) rumo (15, 13)
+611 (26, 15) rumo (26, 15)
+PESCA_MM45_OK masculino peixe=truta agua=16 quadro=871
+RETOMADA_MM42_OK masculino dia=68 agua=16
+1024 (7, 9) rumo (7, 9)
+SOLEIRA (136.0, 158.0) (8, 9)
+CAMA (87.0, 102.0) (5, 6) { "tipo": "dormir", "rotulo": "Dormir", "ok": true }
+AMANHECER_MM42_OK masculino dia=69 ovos=2
+FILME_OK quadros=1088

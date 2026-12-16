@@ -191,6 +191,8 @@ func _cond_layout(c: String) -> bool:
 		return Vale.maduro(prog.stats,day,c.trim_prefix("margem:"))
 	if c == "irrigacao":
 		return prog.nivel_mel("irrigacao") > 0
+	if c == "ampliacao_pendente":
+		return int(entregas.get("ampliacao", 0)) == 0   # M04 adendo 2: reserva de toras do Bento, ate a ampliacao do galinheiro ser entregue
 	if c.begins_with("recurso:"):
 		return recurso_disponivel(c.substr(8))
 	return ObrasProp.cond(obras, c)
