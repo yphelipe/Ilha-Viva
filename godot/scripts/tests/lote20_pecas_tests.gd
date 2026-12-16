@@ -13,11 +13,11 @@ var falhas := 0
 var casos := 0
 
 # tipo de objeto do mundo -> arte do lote 20 que ele precisa desenhar.
-# arvore (arvore_a) nao tem instancia no mapa publicado: e conferida por texto/regra em rodar().
+# lote 21: arvore_a (folhosa) agora tem 5 instancias no campo e no pomar (tools/vila21.py).
 const OBJETOS := {
 	"mercearia": "mercearia_f5", "casa_teo": "fachada_casa_teo_p20", "oficina": "fachada_oficina_p20",
 	"poco": "poco_f1", "lenha": "lenha_f1", "banco": "banco_f1", "composteira": "composteira_vazia",
-	"pinheiro": "pinheiro_a", "arbusto": "arbusto_c", "junco": "junco_b", "coqueiro": "coqueiro_f1", "baoba": "baoba_f1",
+	"pinheiro": "pinheiro_a", "arvore": "arvore_a", "arbusto": "arbusto_c", "junco": "junco_b", "coqueiro": "coqueiro_f1", "baoba": "baoba_f1",
 	"viveiro_canteiro": "mov_rural_cocho",
 }
 const ARQUIVOS := ["mercearia_f5", "fachada_casa_teo_p20", "fachada_oficina_p20", "interior_mercearia_f1", "interior_teo_f1", "interior_oficina_f1",
@@ -131,12 +131,6 @@ func rodar() -> void:
 			if achou:
 				n += 1
 		exigir(n > 0, "%s: nenhum objeto do mundo desenha %s" % [tipo, OBJETOS[tipo]])
-	# arvore_a (folhosa generica): o mapa publicado substituiu "arvore" por especies de habitat (mangueira, acacia, tamarindo...), entao a peca
-	# esta ligada no renderer (tabela de tipos) mas NAO tem instancia visivel no mundo. Registrado como lacuna, nao como aprovacao.
-	var n_arvore := 0
-	for o in s.lay.objects:
-		n_arvore += 1 if o.tipo == "arvore" else 0
-	print("LOTE20_LACUNA arvore_a: %d instancias no mapa (ligada em world_view, sem uso visivel)" % n_arvore)
 	print("LOTE20_PECAS casos=%d falhas=%d" % [casos, falhas])
 	if falhas == 0:
 		print("LOTE20_PECAS_OK")

@@ -6,6 +6,7 @@ import sys
 import arquitetura_vila
 import padaria_moinho
 import rota_mudas
+import vila21
 import rotas_natureza
 
 d=json.loads(Path('godot/data/farm_layout.json').read_text())
@@ -13,6 +14,7 @@ d=json.loads(Path('godot/data/farm_layout.json').read_text())
 _v=[o for o in d["objects"] if o.get("id")=="vruped"]
 assert len(_v)==1 and (_v[0]["x"],_v[0]["y"])==(42,10)
 _v[0]["x"],_v[0]["y"]=47,10
+vila21.desfazer(d)   # lote 21
 rota_mudas.desfazer(d)
 rotas_natureza.desfazer(d)
 arquitetura_vila.desfazer(d['salas'])

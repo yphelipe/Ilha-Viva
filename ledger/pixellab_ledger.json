@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 194.5999999999999,
- "balance_verified_at": "2026-12-16T00:42:11.805580+00:00",
+ "balance_verified": 183.5999999999999,
+ "balance_verified_at": "2026-12-16T12:16:29.349513+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -14846,6 +14846,40 @@
    "job_id": "3b72e9f4-d5fe-4655-ae8a-19eb6d614683",
    "actual": 5.0,
    "balance_after": 194.5999999999999
+  },
+  {
+   "id": "H4_p21_of_fachada",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Front elevation of a carpenter's workshop built like a barn, filling the whole canvas: red painted board walls, a gambre",
+   "balance_before": 194.5999999999999,
+   "request_sha256": "208325e3fd3942e0a6e9e594dab8006c7dfb4c45fbf42efde407df20e578e50e",
+   "created": "2026-12-16T12:15:28.110873+00:00",
+   "job_id": "5d247f0f-ae8c-4fcb-89da-4af4977cde23",
+   "actual": 6.0,
+   "balance_after": 188.5999999999999
+  },
+  {
+   "id": "H4_p21_bento_cavalete",
+   "lot": "H4",
+   "category": "objetos_ui",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "A carpenter's sawhorse trestle in the open air with a long pine plank laid across it and a hand saw resting on the plank",
+   "balance_before": 188.5999999999999,
+   "request_sha256": "19cc7b08e585ee833a31761990c0557d7b667b8dab38e95d0b92371d47b4ca73",
+   "created": "2026-12-16T12:15:55.894314+00:00",
+   "job_id": "16d6d5e0-2e07-4c36-a922-542e37d78520",
+   "actual": 5.0,
+   "balance_after": 183.5999999999999
   }
  ],
  "verificacao_mm27": {
