@@ -408,13 +408,16 @@ def origem_status(ptr, arq, contexto=None):
     if regra is not None:
         ctx = contexto or {}
         lote = ctx.get("lote", "")
-        prefixos = [lote + "_" + x for x in ([regra["prefixo_id"]] + list(regra.get("prefixos_id_extra", [])))]
-        categorias = [regra["categoria"]] + list(regra.get("categorias_extra", []))
-        familias = [regra["familia"]] + list(regra.get("familias_extra", []))
+        # ID base exige categoria/familia originais; so os prefixos extras (ex.: p20_) liberam as extras.
+        ident = ctx.get("id", "")
+        base = ident.startswith(lote + "_" + regra["prefixo_id"])
+        extra = any(ident.startswith(lote + "_" + x) for x in regra.get("prefixos_id_extra", []))
+        categorias = ([regra["categoria"]] if base else []) + (list(regra.get("categorias_extra", [])) if extra else [])
+        familias = ([regra["familia"]] if base else []) + (list(regra.get("familias_extra", [])) if extra else [])
         if (not regra.get("autorizada_por") or lote not in regra["lotes"] or
                 ctx.get("categoria") not in categorias or ctx.get("familia") not in familias or
                 ctx.get("endpoint") not in regra["endpoints"] or ptr not in regra["campos"] or
-                not any(ctx.get("id", "").startswith(x) for x in prefixos)):
+                not (base or extra)):
             return False, f"{rel}: referencia restrita, finalidade/campo/ID/lote nao autorizado"
         arquivo = ROOT / rel
         if not arquivo.is_file() or hashlib.sha256(arquivo.read_bytes()).hexdigest() != regra["sha256"]:
