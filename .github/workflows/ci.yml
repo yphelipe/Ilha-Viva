@@ -339,6 +339,9 @@ jobs:
           grep -qx APOIO_CENARIO_OK apoio_cenario.log
           timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/lote20_pecas_tests.gd 2>&1 | tee lote20_pecas.log
           grep -qx LOTE20_PECAS_OK lote20_pecas.log
+          timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/soleiras_lote21_tests.gd 2>&1 | tee soleiras_lote21.log
+          grep -qx SOLEIRAS_LOTE21_OK soleiras_lote21.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' soleiras_lote21.log; then exit 1; fi
           for cena in res://scripts/tests/composicao_vila_tests.gd "$GITHUB_WORKSPACE/tools/visitas_mm34.gd"; do
             timeout 100 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "$cena" 2>&1 | tee -a vila.log
           done
