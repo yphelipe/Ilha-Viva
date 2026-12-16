@@ -26,6 +26,14 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-16T20:13-03:00 · PR 42 · estrada sul
+
+Ajuste sazonal no campo. Teste original de capturas passou no lago, lagoa, fonte e campo. Proporção outono/degelo de 1,97 para 2,11 no campo, com 163.523 pixels de verde para quente. Pares e inspeção a 1× em M06_M07_MARGENS_E_CLIMA. Repetir CI e emulador no SHA final.
+
+### 2026-12-16T20:11-03:00 · bae94242
+
+Revisão sazonal da M06 com 10, 16, 24 e 62. A trilha adicional reduziu a diferença de cor entre degelo e outono no campo. Preservar o corredor e o acesso às duas estacas do píer. Devolver trechos de borda à grama nas curvas da estrada e conferir as mesmas câmeras, sem mexer no limiar térmico ou nos lotes.
+
 ### 2026-12-16T19:58-03:00 · 3e4de7a7 · ajuste M06
 
 Correção da CI da M06, após as referências 10 e 62. Na entrada oeste da Lagoa, manter a abertura lateral para a linha sem alterar a profundidade da raiz. A ordenação física de taboa3 falhou por 3 px em 3e4de7a7. Corrigida na montagem do grupo com a sombra. Conferidos 3.677 casos de apoio, 4.273 de composição, ampliação e retorno ao lote inicial, quatro voltas e oito lançamentos. Ver o resultado remoto do commit corrigido no PR 42.

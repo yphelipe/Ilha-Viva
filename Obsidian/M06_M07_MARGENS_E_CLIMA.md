@@ -66,3 +66,16 @@ A inspeção `tools/ano_morador_m07.gd` fixa a câmera com o jogador na calçada
 A CI de [3e4de7a7](https://github.com/yphelipe/Ilha-Viva/actions/runs/49924375106) detectou a raiz de `taboa3` três pixels abaixo da linha de ordenação. O corpo e a sombra agora se afastam seis pixels para o lado, mantendo a base em y = 272. A abertura na margem segue os exemplos 10 e 62. A prova `lagoa_mm45.gd` mede também a posição após ampliar e voltar ao lote inicial. O teste de apoio original permaneceu intacto.
 
 No Godot 4.6.3, passaram os 3.677 casos de apoio, 393 de peças, 54 de soleiras e 4.273 de composição. Foram repetidas as quatro voltas do circuito, a inspeção dos três lotes e a comparação nas quatro estações. As vistas de Lagoa, trilha e varanda nesta página já mostram a correção. As vistas da Foz e do banco de coleta permaneceram iguais no código. Na prova de clima, o gelo manteve o aviso e a água aberta permitiu lançar a boia.
+
+### A estrada do campo no degelo
+
+Na [CI de bae94242](https://github.com/yphelipe/Ilha-Viva/actions/runs/49926633027/job/153879115432), a captura das estações terminou, mas a verificação seguinte falhou. A reprodução local mostrou o problema no campo. A terra exposta na entrada do lago ocupava uma área grande o bastante para reduzir a diferença entre a primavera e o outono. A verificação exige que os pixels quentes do cenário mais que dobrem no outono.
+
+Abertura da margem e espaços de plantio revistos com os originais 10, 16, 24 e 62. A trilha conserva as duas estacas no norte. Na curva sul, a grama volta a entrar em trechos da estrada junto à cerca, sem alterar células de plantio, sólidos ou o eixo de circulação. As quatro comparações de cor em `tools/check_capturas_mm26.py` passaram sem mudar os critérios. A prova usa a câmera do teste, 1170 × 540 às 10h, céu limpo, HUD ativo. A tabela no início desta página mostra o jogo a 1×.
+
+| Estação | Antes · bae94242 | Depois |
+|---|---|---|
+| Degelo | ![Degelo antes](producao/m07/estrada/antes_degelo.png) | ![Degelo depois](producao/m07/estrada/depois_degelo.png) |
+| Outono | ![Outono antes](producao/m07/estrada/antes_outono.png) | ![Outono depois](producao/m07/estrada/depois_outono.png) |
+
+No campo, o quociente entre pixels quentes de outono e degelo passou de 331.426 / 168.115 (1,97) para 330.713 / 156.836 (2,11). No mesmo ponto da imagem, 163.523 pixels mudaram de verde para tons quentes. As duas placas de madeira do HUD permanecem excluídas da medição, como na base.

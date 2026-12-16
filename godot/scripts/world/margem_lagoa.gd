@@ -14,9 +14,15 @@ var _ultimo: Array = []
 # A volta junto à lavoura continua sob a regra de expansão do lote.
 func trilha(terra:Dictionary,lay:Object):
 	for c in [Vector2i(28,8),Vector2i(29,8),Vector2i(30,8),Vector2i(30,9),
-			Vector2i(31,9),Vector2i(31,10),Vector2i(30,10),Vector2i(33,17),
-			Vector2i(34,17),Vector2i(35,17),Vector2i(35,16)]:
+			Vector2i(31,9),Vector2i(31,10),Vector2i(34,17),Vector2i(35,16)]:
 		if lay.terreno(c)=="g" and not lay.bloqueada(c): terra[c]=true
+	# Sob a cerca volta a crescer relva nas curvas menos pisadas.
+	# Conservar a faixa contínua da estrada (y=20), as passagens norte-sul
+	# e o canteiro ampliado. Os caminhos de pedra têm prioridade na montagem.
+	for c in [Vector2i(7,21),Vector2i(8,21),Vector2i(11,19),Vector2i(12,19),
+			Vector2i(13,19),Vector2i(17,21),Vector2i(18,21),Vector2i(23,19),
+			Vector2i(27,21),Vector2i(28,21),Vector2i(30,19),Vector2i(31,19)]:
+		if lay.terreno(c)=="p" and lay.gatilho(c).is_empty(): terra.erase(c)
 
 func montar(mundo: Node2D, lay: Object, objetos: Dictionary, folhas: Material) -> void:
 	if lay.terreno(AGUA)!="w" or not objetos.has("taboa3"):
