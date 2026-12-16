@@ -6,6 +6,16 @@
 
 O primeiro filme acompanha os dias 1 e 7 da protagonista em Vida livre. Gravação do Godot desktop com HUD, 1170 × 540, acelerada, 45,42 s. No segundo, os seis segundos de giro usam a máquina sob carga em uma pose preparada. As imagens de comparação também usam poses. As rotas de carreira abaixo testam a progressão.
 
+## Casa inicial · revisão visual pendente de M05 e M12
+
+Em 16/12, Yan reprovou o interior da casa inicial. O print 703355.png mostra uma divisória que estreita a faixa direita, piso alaranjado com pouco contraste entre tábuas e móveis e uma saída difícil de distinguir. Confirmar a versão do print reproduzindo a cena em carreira nova antes de alterar a planta.
+
+1. Registrar a entrada com o HUD visível. Sem mover o personagem, identificar a cama, a passagem para a área lateral e o ponto de saída. Registrar a primeira hesitação de um jogador sem roteiro.
+2. Comparar uma planta com divisória recuada e vão alinhado à área de circulação. Dar função ao espaço lateral com os móveis já desbloqueados. Preservar as diferenças entre casa inicial, quarto ampliado e cozinha da M12.
+3. Separar o piso da mobília pelo valor das cores, reduzir a repetição das tábuas e conferir sombras de contato nos pés dos móveis. Alinhar a soleira com o vão da fachada e o destino do toque. Usar arte original PixelLab conforme as diretrizes do projeto.
+4. Com os dois protagonistas, ir da varanda à cama e voltar por toque e analógico. Testar os cantos da divisória, dormir, recarregar e conferir a passagem em cada reforma. Verificar que o aviso de ação corresponde ao objeto ao alcance.
+5. Anexar antes e depois no mesmo enquadramento a 1×, de dia e à noite, em 16:9 e 19,5:9. Separar prova visual, teste de circulação e validação física no S23. A rota da broa não comprova a qualidade da casa.
+
 ## Como jogar
 
 1. Desça da varanda. A faixa de terra entre a pedra e a primeira fileira leva à horta. Com a mão livre, toque na terra fora de alcance para ir até lá. De perto prevalece a interação com o plantio.
