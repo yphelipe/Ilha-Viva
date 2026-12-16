@@ -27,5 +27,5 @@ Registro vigente para **todos os agentes** (Claude, Codex, Jarbas). Complementa 
 4. Mundo: atlas de relevo (`regioes`/`superficies` em `farm_layout.json`), rio com cachoeira e poço na base, áreas sem rio/montanha, transições por habitat; PixelLab para os tiles; testes de travessia e plantio.
 
 ## D. Integrado × planejado (neste commit)
-- **Integrado**: 3 fachadas com contorno próprio (mercearia de quatro águas e chaminé de tijolo; casa do Teo em palafita com telhado saltbox; oficina com telhado de uma água, porta de correr e baia de lenha). Defeito conhecido F-L20-1: a pedra decorativa `vruped` aparece acima do cume do telhado mais baixo da mercearia; deslocá-la quebra `layout_tests` e o hash de `check_mundo_mm24`, então ficou onde estava até decisão sobre atualizar os hashes.
+- **Integrado**: 3 fachadas com contorno próprio (mercearia de quatro águas e chaminé de tijolo; casa do Teo em palafita com telhado saltbox; oficina com telhado de uma água, porta de correr e baia de lenha). Defeito F-L20-1 (pedra `vruped` sobre o cume do telhado da mercearia) **resolvido**: pedra movida para 42,10, acesso à ruína preservado (`ruina_acesso_tests.gd`, ida e volta físicas), hashes históricos mantidos (o deslocamento é desfeito explicitamente nos verificadores).
 - **Planejado, não feito**: tudo em B marcado PENDENTE e todo o item C.

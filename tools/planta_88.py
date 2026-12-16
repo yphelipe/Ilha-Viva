@@ -9,6 +9,10 @@ import rota_mudas
 import rotas_natureza
 
 d=json.loads(Path('godot/data/farm_layout.json').read_text())
+# F-L20-1 (lote 20): desfazer o unico deslocamento posterior (pedra vruped 42,10 -> 47,10) antes da cadeia historica.
+_v=[o for o in d["objects"] if o.get("id")=="vruped"]
+assert len(_v)==1 and (_v[0]["x"],_v[0]["y"])==(42,10)
+_v[0]["x"],_v[0]["y"]=47,10
 rota_mudas.desfazer(d)
 rotas_natureza.desfazer(d)
 arquitetura_vila.desfazer(d['salas'])

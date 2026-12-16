@@ -252,7 +252,7 @@ _ler("vlenha2", "lenha", 66, 21, [[0, 0], [1, 0]], "Lenha cortada por tamanho; B
 _ler("vvaral", "varal", 52, 13, [[0, 0], [1, 0], [2, 0]], "Aventais e toalhas de balcao da Lucia, sempre limpos.", 1)
 # CABANA ABANDONADA: cerca caida, arbustos e pedras retomando o terreno
 _ler("vcerca", "cerca_quebrada", 43, 9, [[0, 0], [1, 0], [2, 0]], "Cerca caida: ninguem repoe tabua aqui ha anos.", 2)
-obj("vruarb1", "arbusto", 42, 9, [[0, 0]]); obj("vruarb2", "arbusto", 49, 9, [[0, 0]]); obj("vruped", "pedra", 47, 10, [[0, 0]])
+obj("vruarb1", "arbusto", 42, 9, [[0, 0]]); obj("vruarb2", "arbusto", 49, 9, [[0, 0]]); obj("vruped", "pedra", 42, 10, [[0, 0]])
 def _livre_v(x, y):
     if not (40 <= x < W and 0 <= y < H) or rows[y][x] != "g":
         return False

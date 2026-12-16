@@ -55,8 +55,14 @@ def conferir(d):
     arquitetura_vila.desfazer(d["salas"])
     desfazer_broa(d)
     d = json.loads(json.dumps(d))
-    originais = jardins(d['objects'][:769], desfazer=True)
-    assert jardins(originais) == d['objects'][:769]
+    # F-L20-1: restaurar a posicao historica da pedra vruped (47,10) so para as verificacoes por hash do legado.
+    objs0 = json.loads(json.dumps(d['objects']))
+    for o in objs0:
+        if o.get('id') == 'vruped':
+            assert (o['x'], o['y']) == (42, 10)
+            o['x'], o['y'] = 47, 10
+    originais = jardins(objs0[:769], desfazer=True)
+    assert jardins(originais) == objs0[:769]
     sala = d['salas']['mercearia']
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
@@ -79,12 +85,21 @@ def conferir(d):
     from caminho_pescadores import montar as montar_pescadores
     del historico["salas"]["remendos"]
     desfazer(historico)
+    # F-L20-1 (lote 20): a pedra decorativa vruped saiu de cima do telhado da mercearia (47,10 -> 42,10).
+    # O hash historico abaixo continua o mesmo: desfazer exatamente esse unico deslocamento e conferir.
+    for o in historico["objetos"] if "objetos" in historico else historico.get("objects", []):
+        if o.get("id") == "vruped":
+            assert (o["x"], o["y"]) == (42, 10), "vruped deve estar em 42,10 (F-L20-1)"
+            o["x"], o["y"] = 47, 10
     base = json.loads(json.dumps(historico))
     assert len(base["mundo"]["destinos"])==34
     assert hashlib.sha256(json.dumps(base,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()=="cd0740a01078f90c4e934c0aac98a51cc010e1e10687a72934d080261cd611e5"
     antes=set(alcance(base,{},False,True))
     depois=set(alcance(atual,{},False,True))
-    assert antes <= depois and len(depois-antes)==252
+    # F-L20-1: alem das 252 celulas de fibras, so a celula 47,10 (antiga pedra) passa a ser alcancavel.
+    # F-L20-1: a unica diferenca de alcance alem das 252 celulas de fibras e a troca 42,10 (pedra) <-> 47,10 (livre).
+    assert antes - depois == {(42, 10)} and depois - antes - {(47, 10)} and len(depois - antes - {(47, 10)}) == 252 and (47, 10) in depois - antes
+    assert {(47,10)} <= (depois-antes), "celula liberada pela pedra deve ser alcancavel"
     print("FIBRAS_CELULAS",len(antes),len(depois))
     assert all(tuple(c) in alcance(atual,{},False,True) for c in fibras.values())
     assert (85,42) not in alcance(atual,{},False,True,[(95,41),(95,42)])
@@ -120,6 +135,10 @@ def conferir(d):
     recompor(copia)
     arquitetura_vila.montar(copia["salas"])
     rota_mudas.montar(copia)
+    # F-L20-1: unica mudanca posterior ao historico reconstituido: pedra vruped 47,10 -> 42,10.
+    movidas = [o for o in copia["objects"] if o.get("id") == "vruped"]
+    assert len(movidas) == 1 and (movidas[0]["x"], movidas[0]["y"]) == (47, 10)
+    movidas[0]["x"], movidas[0]["y"] = 42, 10
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
