@@ -337,6 +337,8 @@ jobs:
           export VILA_OUT="$GITHUB_WORKSPACE/qa_out/vila" MM34_OUT="$GITHUB_WORKSPACE/qa_out/mm34" MM34_RAIZ="$GITHUB_WORKSPACE"
           timeout 60 "$GODOT" --headless --path godot -s res://scripts/tests/apoio_cenario_tests.gd 2>&1 | tee apoio_cenario.log
           grep -qx APOIO_CENARIO_OK apoio_cenario.log
+          timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/lote20_pecas_tests.gd 2>&1 | tee lote20_pecas.log
+          grep -qx LOTE20_PECAS_OK lote20_pecas.log
           for cena in res://scripts/tests/composicao_vila_tests.gd "$GITHUB_WORKSPACE/tools/visitas_mm34.gd"; do
             timeout 100 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "$cena" 2>&1 | tee -a vila.log
           done

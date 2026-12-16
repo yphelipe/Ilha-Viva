@@ -1,4 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 16/12 · Produção Claude P2c · espelho isolado, F-L20-1 e auditoria do lote 20 · branch `claude/producao-ilha-viva` (PR #40)
+
+Pedra da ruína movida para (42,10) sem tocar nenhum hash histórico; ida, ação A, painel de obra, Fechar e volta provados em partida renderizada (sem teleporte). CI `f5427b1d` verde (run 49699242867), APK ARM64 debug 40.659.534 bytes, boot de CI OK; **aparelho físico não testado**. Espelho do CI em worktree isolado: 123 etapas rc=0 (s029 = 403 do ambiente); s048 explicado (4201 headless × 4207 renderizado: +6 capturas das 3 câmeras). Auditoria peça a peça do lote 20 com teste novo `lote20_pecas_tests.gd`; lacuna: `arvore_a` sem instância no mapa. Detalhes em `STATUS_PRODUCAO.md` §2f e `Obsidian/producao/lote20/AUDITORIA_PECA_A_PECA.md`. Saldo PixelLab 194,6, nenhuma geração nova.
+
 ## 15/12 · Produção Claude P1e · galinheiro PixelLab + playtest #14 · branch `claude/producao-ilha-viva` (PR #40)
 
 Galinheiro refeito com pro-flash PixelLab a partir de recortes de `casa_d` (sem gabarito de código), mais quatro estados de ampliação; candidato aguardando aceite de Yan. Créditos: rodada 89,0, saldo 357,6, CONC_001 neutro. Playtest em carreiras separadas com entrada real (teclado/mouse, Godot gráfico em Xvfb): [relatório](QA_JOGADOR_NOVATO_VETERANO_PRODUCAO.md). Corrigidos F-N1 (retorno em alvo inválido) e F-N2 (teclas 1–7). Separação: simulação Godot verde, APK de CI de `2bd3bb40` verde (sem a arte nova), humano/aparelho físico/toque NÃO EXECUTADOS. Detalhes em `STATUS_PRODUCAO.md` §2c.
