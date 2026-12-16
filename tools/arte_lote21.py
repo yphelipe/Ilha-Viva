@@ -24,7 +24,22 @@ FINISH_FACHADA = ("Redraw in the exact pixel art finish of the reference house. 
 # crops da casa_d (nativos 128x104) usados como style/reference: (x0,y0,x1,y1)
 C_TORAS = (20, 62, 52, 94); C_BANCO = (78, 76, 110, 104); C_VEG = (92, 72, 128, 104); C_TELHADO = (8, 8, 100, 56)
 
+COR_FACHADA = ("Pixel art finish identical to the reference (one pixel dark outline, dense hand placed texture, soft shading on shaded sides), but with the rich saturated colors named here "
+               "instead of the reference's browns. Orthographic three quarter front view like a farm game. ONE building only, filling the canvas, transparent background, no ground plane, no people, no animals, no text, no letters.")
+
 PECAS = {
+    "lucia_fachada": dict(modo="create", canvas=(128, 112), ref=C_TELHADO, seed=9601, chave="proflash_create", cat="arquitetura", cores=True,
+        desc="Front elevation of a village grocery store with a crow-stepped gable: the front wall rises in two clear steps on each side up to a peaked roof of bright leaf green shingles "
+             "(base #298127, highlights #63b426, shadows #0e4e1a). Cream plaster walls, a wide covered porch on the left with a coral orange and cream striped canvas awning (#c45930) held by two wooden posts, "
+             "produce crates in front of the porch holding oranges, tomatoes and green cabbages, a wooden door with a glass pane on the right, a small blank hanging wooden sign, a red brick chimney, stone foundation. " + COR_FACHADA),
+    "teo_fachada": dict(modo="create", canvas=(112, 104), ref=C_TELHADO, seed=9611, chave="proflash_create", cat="arquitetura", cores=True,
+        desc="Front elevation of a fisherman's house with a tall narrow steep gable on stilts: a slate blue shingle roof (base #3865ad, shadows #234260, highlights #7cbbde), weathered grey brown plank walls, "
+             "turquoise painted window frames and door (#0cb2cc), a short wooden staircase, and on the right a recessed open net shed under a low lean-to roof where blue green fishing nets hang to dry from a beam, "
+             "red and white cork floats and a coil of rope on the stilts. " + COR_FACHADA),
+    "of_fachada2": dict(modo="create", canvas=(128, 96), ref=C_TELHADO, seed=9621, chave="proflash_create", cat="arquitetura", cores=True,
+        desc="Front elevation of a carpenter's workshop: a main volume with a gable roof of terracotta clay tiles (base #8f2919, highlights #c45930, shadows #631a11) and big double sliding barn doors with blue steel strap hinges "
+             "(blued steel #1863ac), plus a lower side volume on the left with exposed timber beams and rafters opening to a covered work area with a workbench, stacked planks and hanging saws, "
+             "a small gabled dormer window built into the roof, a stone foundation. " + COR_FACHADA),
     "of_fachada": dict(modo="create", canvas=(128, 96), ref=C_TELHADO, seed=9501, chave="proflash_create", cat="arquitetura",
         desc="Front elevation of a carpenter's workshop built like a barn, filling the whole canvas: red painted board walls, a gambrel roof of brown shingles with a small gabled dormer window "
              "built into the left side of the roof (same shingles, same outline, one single drawn building), big double sliding barn doors with dark iron hinges and a diagonal brace at the right, "
@@ -85,7 +100,7 @@ def corpo(pid):
         return "/edit-image-pro-flash", body, {"/image": [d["src"]], "/reference_image": [CASA_D]}
     body = {"description": d["desc"], "image_size": {"width": W, "height": H}, "no_background": True, "seed": d["seed"],
             "style_image": {"image": M.b64(ref), "size": {"width": rw, "height": rh}, "usage_description": "style reference: outline weight, wood texture, shading and warm palette"},
-            "style_options": {"color_palette": True, "outline": True, "detail": True, "shading": True}}
+            "style_options": {"color_palette": not d.get("cores"), "outline": True, "detail": True, "shading": True}}
     return "/create-image-pro-flash", body, {"/style_image/image": [CASA_D]}
 
 

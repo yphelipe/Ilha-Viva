@@ -3344,6 +3344,39 @@
     122
    ],
    "exemplo": "encaixes no recorte alfa nativo. Protagonista de 28 px. (lote 20, redesenho PixelLab com a mesma silhueta)"
+  },
+  "fachada_mercearia_p21": {
+   "h": [
+    97,
+    97
+   ],
+   "w": [
+    120,
+    120
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_casa_teo_p21": {
+   "h": [
+    95,
+    95
+   ],
+   "w": [
+    108,
+    108
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_oficina_p21": {
+   "h": [
+    77,
+    77
+   ],
+   "w": [
+    116,
+    116
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
   }
  },
  "ativos": {
@@ -3882,7 +3915,10 @@
   "sprites/oficio_pesqueiro_truta": "oficio_pesqueiro_truta",
   "sprites/oficio_pesqueiro_veneziana": "oficio_pesqueiro_veneziana",
   "sprites/fachada_casa_teo_p20": "fachada_casa_teo_p20",
-  "sprites/fachada_oficina_p20": "fachada_oficina_p20"
+  "sprites/fachada_oficina_p20": "fachada_oficina_p20",
+  "sprites/fachada_mercearia_p21": "fachada_mercearia_p21",
+  "sprites/fachada_casa_teo_p21": "fachada_casa_teo_p21",
+  "sprites/fachada_oficina_p21": "fachada_oficina_p21"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -120,9 +120,10 @@ const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
-	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
-	"casa_teo": {"arte":"sprites/fachada_casa_teo_p20", "ancora":"canto", "ox":5},
-	"oficina": {"arte":"sprites/fachada_oficina_p20", "ancora":"canto", "ox":8},
+	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
+	"mercearia": {"arte": "sprites/fachada_mercearia_p21", "ancora": "canto", "ox": 12},
+	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21", "ancora":"canto", "ox":2},
+	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
@@ -374,9 +375,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="bambu_v2":
 			# Mesmo pé de colisão. A touceira baixa abre a vista das pás.
 			tx=Art.tex("sprites/oficio_mangue_bambuzal")
-		if o.id=="mercearia":
-			tx=preload("res://scripts/world/oficios_art.gd").new().venda(tx)
-		elif o.id=="placa":
+		if o.id=="placa":
 			tx=Art.tex("sprites/oficio_mercearia_catalogo")
 		elif o.id=="placa_povoado":
 			tx=Art.tex("sprites/oficio_mercearia_feirinha")
@@ -385,7 +384,6 @@ func iniciar(s: Object) -> void:
 		if o.id in ["mb_mangueira_080","mb_mangueira_037","mb_mangueira_118"]: tx=Art.tex("sprites/oficio_rota_ramagem")
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		if o.id=="padaria": tx=fornada.telhas(tx)
-		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
 		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")

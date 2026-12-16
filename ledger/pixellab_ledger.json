@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 183.5999999999999,
- "balance_verified_at": "2026-12-16T12:16:29.349513+00:00",
+ "balance_verified": 165.5999999999999,
+ "balance_verified_at": "2026-12-16T13:06:21.402691+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -14880,6 +14880,57 @@
    "job_id": "16d6d5e0-2e07-4c36-a922-542e37d78520",
    "actual": 5.0,
    "balance_after": 183.5999999999999
+  },
+  {
+   "id": "H4_p21_lucia_fachada",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Front elevation of a village grocery store with a crow-stepped gable: the front wall rises in two clear steps on each si",
+   "balance_before": 183.5999999999999,
+   "request_sha256": "404086120d9f8514586e27efee3d0c56774be311d2e93300cccd93ea3ae4607b",
+   "created": "2026-12-16T13:04:27.012766+00:00",
+   "job_id": "f95a54c6-99e5-4f55-9ed8-6222d0f5b2f9",
+   "actual": 6.0,
+   "balance_after": 177.5999999999999
+  },
+  {
+   "id": "H4_p21_teo_fachada",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Front elevation of a fisherman's house with a tall narrow steep gable on stilts: a slate blue shingle roof (base #3865ad",
+   "balance_before": 177.5999999999999,
+   "request_sha256": "fa4088cd1ce531c011c43775160e1e1247ffaaffc77ae03cbc969779fdad7ab4",
+   "created": "2026-12-16T13:05:07.373744+00:00",
+   "job_id": "d725f092-d030-4051-b1e7-bd7c008eb2a1",
+   "actual": 6.0,
+   "balance_after": 171.5999999999999
+  },
+  {
+   "id": "H4_p21_of_fachada2",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Front elevation of a carpenter's workshop: a main volume with a gable roof of terracotta clay tiles (base #8f2919, highl",
+   "balance_before": 171.5999999999999,
+   "request_sha256": "09fa4f867c7f4128b3c55e38798c3dd504550eaa8cb52c35fe365df06fbd24b7",
+   "created": "2026-12-16T13:05:41.564803+00:00",
+   "job_id": "a3bfceab-2940-4a66-8456-51e0daded48d",
+   "actual": 6.0,
+   "balance_after": 165.5999999999999
   }
  ],
  "verificacao_mm27": {

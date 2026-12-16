@@ -29523,6 +29523,75 @@
    "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
    "status": "rejeitado",
    "note": "Deriva de paleta (verde -> amarelo-oliva) herdada da referencia quente: reduziu o contraste sazonal (check_capturas_mm26, lago 196127 < 2x98792). Substituida pela versao 2 com o verde preservado."
+  },
+  "sprites/fachada_mercearia_p21": {
+   "file": "godot/art/sprites/fachada_mercearia_p21.png",
+   "w": 120,
+   "h": 97,
+   "sha256": "f505f56b29017b3ce94b5978f8358da6f601f0c398c19b5112a0390d1b1619ae",
+   "pixellab_job": "f95a54c6-99e5-4f55-9ed8-6222d0f5b2f9",
+   "ledger_id": "H4_p21_lucia_fachada",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash (lote 21, style_image = recorte da casa_d, paleta medida em HEX no prompt)",
+   "status": "candidato",
+   "canvas_original": [
+    128,
+    112
+   ],
+   "recorte": [
+    4,
+    5,
+    124,
+    102
+   ],
+   "note": "Criacao pro-flash com style_image = recorte da casa_d (traco, sombreado e textura) sem herdar a paleta marrom (color_palette=false); cores pela paleta medida das referencias descritas em HEX no prompt (nenhum pixel de terceiros enviado). Recorte ao retangulo opaco (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Mercearia da Lucia: empena escalonada, toldo listrado coral, hortifruti na frente, telhado verde-folha. Aceite artistico pendente de Yan."
+  },
+  "sprites/fachada_casa_teo_p21": {
+   "file": "godot/art/sprites/fachada_casa_teo_p21.png",
+   "w": 108,
+   "h": 95,
+   "sha256": "8ef6f776cade1b92eb84eb03d8064de1971f634f14f207757df89f3f3c8f6151",
+   "pixellab_job": "d725f092-d030-4051-b1e7-bd7c008eb2a1",
+   "ledger_id": "H4_p21_teo_fachada",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash (lote 21, style_image = recorte da casa_d, paleta medida em HEX no prompt)",
+   "status": "candidato",
+   "canvas_original": [
+    112,
+    104
+   ],
+   "recorte": [
+    2,
+    3,
+    110,
+    98
+   ],
+   "note": "Criacao pro-flash com style_image = recorte da casa_d (traco, sombreado e textura) sem herdar a paleta marrom (color_palette=false); cores pela paleta medida das referencias descritas em HEX no prompt (nenhum pixel de terceiros enviado). Recorte ao retangulo opaco (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Casa do Teo: empena alta sobre palafitas, telhado azul-ardosia, esquadrias turquesa, galpao recuado das redes. Aceite artistico pendente de Yan."
+  },
+  "sprites/fachada_oficina_p21": {
+   "file": "godot/art/sprites/fachada_oficina_p21.png",
+   "w": 116,
+   "h": 77,
+   "sha256": "e8252ded83d9c9672927639c08771df82a289c9ec52a58a17922fed2167fd200",
+   "pixellab_job": "a3bfceab-2940-4a66-8456-51e0daded48d",
+   "ledger_id": "H4_p21_of_fachada2",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash (lote 21, style_image = recorte da casa_d, paleta medida em HEX no prompt)",
+   "status": "candidato",
+   "canvas_original": [
+    128,
+    96
+   ],
+   "recorte": [
+    4,
+    7,
+    120,
+    84
+   ],
+   "note": "Criacao pro-flash com style_image = recorte da casa_d (traco, sombreado e textura) sem herdar a paleta marrom (color_palette=false); cores pela paleta medida das referencias descritas em HEX no prompt (nenhum pixel de terceiros enviado). Recorte ao retangulo opaco (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Oficina do Bento: volume lateral baixo com vigas aparentes e area de trabalho coberta, telha terracota, ferragens de aco azulado, mansarda integrada. Aceite artistico pendente de Yan."
   }
  },
  "verificacao_mm27": {
