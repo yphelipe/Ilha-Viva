@@ -14,7 +14,7 @@ func check(c: bool, m: String) -> void:
 		push_error("FALHA: " + m)
 
 ## Construcoes e arte: tipo -> arquivo
-const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_casa_poedeiras", "mercearia": "mercearia_f5", "casa_teo": "oficio_rua_varanda", "oficina": "oficio_rua_encaixes", "ruina": "ruina_f2"}
+const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_casa_poedeiras", "mercearia": "mercearia_f5", "casa_teo": "fachada_casa_teo_p20", "oficina": "fachada_oficina_p20", "ruina": "ruina_f2"}
 const LOTES_POVO := ["mercearia", "casa_teo", "oficina", "ruina"]
 
 func _img(t: String) -> Image:

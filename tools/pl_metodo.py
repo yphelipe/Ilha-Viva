@@ -408,11 +408,13 @@ def origem_status(ptr, arq, contexto=None):
     if regra is not None:
         ctx = contexto or {}
         lote = ctx.get("lote", "")
-        prefixo = lote + "_" + regra["prefixo_id"]
+        prefixos = [lote + "_" + x for x in ([regra["prefixo_id"]] + list(regra.get("prefixos_id_extra", [])))]
+        categorias = [regra["categoria"]] + list(regra.get("categorias_extra", []))
+        familias = [regra["familia"]] + list(regra.get("familias_extra", []))
         if (not regra.get("autorizada_por") or lote not in regra["lotes"] or
-                ctx.get("categoria") != regra["categoria"] or ctx.get("familia") != regra["familia"] or
+                ctx.get("categoria") not in categorias or ctx.get("familia") not in familias or
                 ctx.get("endpoint") not in regra["endpoints"] or ptr not in regra["campos"] or
-                not ctx.get("id", "").startswith(prefixo)):
+                not any(ctx.get("id", "").startswith(x) for x in prefixos)):
             return False, f"{rel}: referencia restrita, finalidade/campo/ID/lote nao autorizado"
         arquivo = ROOT / rel
         if not arquivo.is_file() or hashlib.sha256(arquivo.read_bytes()).hexdigest() != regra["sha256"]:
@@ -617,6 +619,7 @@ CUSTOS = {
     "pixflux": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixflux", "base": "OBSERVADO 1.0 em 19 chamadas (<=128x128, com/sem color_image)"},
     "pixen": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixen", "base": "OBSERVADO 1.0 em 44 chamadas"},
     "proflash_create": {"valor": 6.0, "fonte": "doc", "endpoint": "/create-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=create (15/12/2026): 96x96=5, 128x128=6, 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
+    "proflash_edit_g": {"valor": 9.0, "fonte": "doc", "endpoint": "/edit-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=edit (15/12/2026): 256x192=9, 240x160=9 (provisional); o custo real e o delta de saldo no ledger"},
     "proflash_edit": {"valor": 6.0, "fonte": "doc", "endpoint": "/edit-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=edit (15/12/2026): 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
     "bitforge": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-bitforge", "base": "OBSERVADO 1.0 em 1 chamada (D_galinheiro_f5, MM08, 96x104); pixen/pixflux tambem 1.0"},
 }

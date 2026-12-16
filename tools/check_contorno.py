@@ -1,0 +1,32 @@
+"""Distincao por contorno (diretriz do Yan 15/12/2026): cada construcao deve ser reconhecivel so pela silhueta.
+Mede, entre todas as fachadas de predios do jogo, (a) a diferenca media do perfil de altura da linha de telhado (48 colunas, alturas relativas) e
+(b) a diferenca de proporcao. Informativo por padrao; com --exigir NOME... falha se a fachada tiver vizinho com perfil < LIMIAR (0,06) E proporcao < 0,10.
+  python tools/check_contorno.py [--exigir mercearia casa_teo oficina]"""
+import itertools, sys
+import numpy as np
+from PIL import Image
+from pathlib import Path
+R = Path(__file__).resolve().parents[1]
+F = {"casa_d": "casa_d", "mercearia": "mercearia_f5", "casa_teo": "fachada_casa_teo_p20", "oficina": "fachada_oficina_p20", "galinheiro": "galinheiro_casa_poedeiras",
+     "celeiro": "celeiro_f3", "estufa": "estufa_f3", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "oficio_rua_pao_quente", "moinho": "oficio_rua_pedra",
+     "entreposto": "oficio_rota_alfandega", "cura": "oficio_encosta_varanda", "apiario": "oficio_serra_melaria", "estufim": "oficio_rota_orquidario"}
+LIMIAR = 0.06
+P, A = {}, {}
+for k, v in F.items():
+    a = np.array(Image.open(R / f"godot/art/sprites/{v}.png").convert("RGBA"))[..., 3] > 25
+    ys, xs = np.where(a); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = a.shape
+    top = np.array([(np.argmax(a[:, x]) if a[:, x].any() else h) for x in range(w)], float)
+    P[k] = np.interp(np.linspace(0, w - 1, 48), np.arange(w), (h - top) / h); A[k] = w / h
+par = {(a, b): (float(np.abs(P[a] - P[b]).mean()), abs(A[a] - A[b])) for a, b in itertools.combinations(P, 2)}
+def viz(n):
+    return min(((par[(a, b)][0], par[(a, b)][1], b if a == n else a) for (a, b) in par if n in (a, b)), key=lambda t: t[0])
+exig = sys.argv[sys.argv.index("--exigir") + 1:] if "--exigir" in sys.argv else []
+falhas = []
+for n in F:
+    d, asp, o = viz(n)
+    marca = "!!" if (d < LIMIAR and asp < 0.10) else "ok"
+    print(f"{marca} {n:11s} vizinho mais parecido {o:11s} perfil {d:.3f} proporcao {asp:.2f}")
+    if n in exig and marca == "!!":
+        falhas.append(n)
+print("CONTORNO_OK" if not falhas else "CONTORNO_FALHA " + ",".join(falhas))
+sys.exit(1 if falhas else 0)

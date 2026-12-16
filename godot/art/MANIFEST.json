@@ -1313,13 +1313,14 @@
    "file": "godot/art/sprites/arvore_a.png",
    "w": 48,
    "h": 64,
-   "sha256": "006a31a60f60ffd210e65139bf0a571e89b68e7fba710badb73634be300f340a",
-   "pixellab_job": "A_arvore_a:sync",
-   "ledger_id": "A_arvore_a",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
+   "sha256": "e9298bdd40f94cf3809b22a551a5dd49af65c5d25bdd11f79e3b450773e81749",
+   "pixellab_job": "e07bd930-a51e-4548-abd9-f1047e04fe2c",
+   "ledger_id": "H3_p20_veg_arvore",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "front elevation view straight on, NOT isometric, NOT diamond-shaped, game object sprite, single leafy deciduous tree, ro"
+   "note": "Edicao pro-flash da peca anterior (arvore_a, ledger A_arvore_a) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Arvore folhosa (campo/pomar): redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/placa_a": {
    "file": "godot/art/sprites/placa_a.png",
@@ -2819,14 +2820,14 @@
    "file": "godot/art/sprites/arbusto_c.png",
    "w": 22,
    "h": 20,
-   "sha256": "9e0c88183590d9f78c46df8c3dbd459d46a8dfe4eb89cd15a5f23ba2c53d404a",
-   "pixellab_job": "A_arbusto_e:sync",
-   "ledger_id": "A_arbusto_e",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
+   "sha256": "8a96f140886c58628e3fa27e2df6887d2b20eecec43ee44fb24eb6bebb7182d0",
+   "pixellab_job": "3b72e9f4-d5fe-4655-ae8a-19eb6d614683",
+   "ledger_id": "H3_p20_veg_arbusto2",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "one low wide round leafy bush, wider than tall, mid green leaves with lighter green highlights on top, clean shapes, sid",
-   "historico_id": "arbusto_e"
+   "note": "Edicao pro-flash da peca anterior (arbusto_c, ledger H3_p20_veg_arbusto) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Arbusto (quintais e cercas), versao 2 com o verde preservado. Aceite artistico pendente de Yan."
   },
   "terrain/grama_b/luuu": {
    "file": "godot/art/terrain/grama_b/luuu.png",
@@ -3060,20 +3061,14 @@
    "file": "godot/art/sprites/pinheiro_a.png",
    "w": 35,
    "h": 65,
-   "sha256": "7780d98c0a6def009a47501c84a5097973a250d88790785a361b13c4ff0fad26",
-   "pixellab_job": "B_pinheiro_a:sync",
-   "ledger_id": "B_pinheiro_a",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
-   "status": "em_revisao_diretriz",
-   "note": "single tall conifer pine tree, flat orthographic front elevation, layered drooping dark green boughs in a narrow triangu",
-   "comparacao_stardew": {
-    "referencia": "arvores_vegetacao/Pine_Stage_5.png",
-    "veredito": "inferior",
-    "analise": "35x65 px, copa escura e rala; o pinheiro do Stardew e bem maior (~32x96), com folhagem volumosa e luz clara. Funciona como fundo mas e mais pobre.",
-    "plano": "Regerar maior/mais rico (vegetacao do lote B); ~1 a 2 creditos.",
-    "evidencia": "qa_local_stardew/vegetacao_stardew_vs_nosso.png"
-   }
+   "sha256": "5fd87a4e1bd32a2fff54c8a2b45e52e087591c82fb994479463fc2ef9d119824",
+   "pixellab_job": "d73b000f-69c9-4ac5-bea5-89b559915034",
+   "ledger_id": "H3_p20_veg_pinheiro",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
+   "status": "candidato",
+   "note": "Edicao pro-flash da peca anterior (pinheiro_a, ledger B_pinheiro_a) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Conifera (serra): redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/icone_carpa": {
    "file": "art_rejeitados/icone_carpa_a.png",
@@ -8358,13 +8353,14 @@
    "file": "godot/art/sprites/composteira_vazia.png",
    "w": 26,
    "h": 27,
-   "sha256": "9ee12391b850fb4ef59fa333431c483d9936956a53355d449228f87683f8576f",
-   "pixellab_job": "E_composteira_vazia:sync",
-   "ledger_id": "E_composteira_vazia",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "04b945a4c0fe29f2b087d1ac28e69df2767589743a56f766b082bfd323b43968",
+   "pixellab_job": "bdc1ad1b-4351-4b53-b499-6e05c33effe8",
+   "ledger_id": "H3_p20_obj_composteira",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "small compact wooden slatted compost bin made of weathered horizontal planks, open top showing flat dark soil inside, se"
+   "note": "Edicao pro-flash da peca anterior (composteira_vazia, ledger E_composteira_vazia) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Composteira vazia: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/composteira_ativa": {
    "file": "godot/art/sprites/composteira_ativa.png",
@@ -8466,13 +8462,14 @@
    "file": "godot/art/sprites/junco_b.png",
    "w": 26,
    "h": 26,
-   "sha256": "3c947246d40c95fb16be3615cb6eaaae7f5f578afce9ff50f2ef552b0b128c83",
-   "pixellab_job": "D_junco_b:sync",
-   "ledger_id": "D_junco_b",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "269d0145ba204cf73f3879145c254214ebcb91cec0866ec97700352027530d06",
+   "pixellab_job": "9a78dd64-291d-48c4-93bc-96b5dc466075",
+   "ledger_id": "H3_p20_veg_junco2",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "small low clump of green marsh sedge grass blades fanning out, no flowers, short wetland pond edge tuft, seen straight f"
+   "note": "Edicao pro-flash da peca anterior (junco_b, ledger H3_p20_veg_junco) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Junco (lagoa), versao 2 com o verde preservado. Aceite artistico pendente de Yan."
   },
   "sprites/ninfeia_b": {
    "file": "godot/art/sprites/ninfeia_b.png",
@@ -8586,13 +8583,14 @@
    "file": "godot/art/sprites/interior_mercearia_f1.png",
    "w": 256,
    "h": 192,
-   "sha256": "e637c3b8ced268e499ea677ccf246437b57694bed1c3c8e21fac348b2f3d8661",
-   "pixellab_job": "F_interior_mercearia_f1:sync",
-   "ledger_id": "F_interior_mercearia_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "5956a0a69edbfa7348fc2d977b38f0a966eca9d0984c39f1b9ae08a2b60f78a7",
+   "pixellab_job": "24eaec1b-dca2-4d11-8b82-b04d072f207f",
+   "ledger_id": "H3_p20_int_mercearia",
+   "cost": 9.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "interior of a cozy rustic village general store, cutaway room seen straight from the front, wooden plank floor, cream pl | MM12-1 interior integrado como candidato (nao aprovado); margem transparente = fundo escuro do motor"
+   "note": "Edicao pro-flash da peca anterior (interior_mercearia_f1, ledger F_interior_mercearia_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior (processamento, sem pixels desenhados).",
+   "uso": "Interior da Mercearia: redesenho no traco do interior da casa_d (mesma planta). Aceite artistico pendente de Yan."
   },
   "candidatos/lojista/Idle_rotations_south": {
    "file": "art_candidatos/lojista/Idle_rotations_south.png",
@@ -8898,25 +8896,27 @@
    "file": "godot/art/sprites/poco_f1.png",
    "w": 33,
    "h": 43,
-   "sha256": "097a693c1500443ea65cd8f5ed1e400249b645e27d15d9044097d76447227b17",
-   "pixellab_job": "F_poco_f1:sync",
-   "ledger_id": "F_poco_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "7620532a064290bf8a19fea1502f7417f28a13d8307685eb105c5619b6fc6c06",
+   "pixellab_job": "89633b0d-181d-4446-8a78-0da4defb0a66",
+   "ledger_id": "H3_p20_obj_poco",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "small village stone water well with a little wooden roof, a rope and a wooden bucket, front view, no people"
+   "note": "Edicao pro-flash da peca anterior (poco_f1, ledger F_poco_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Poco da praca: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/banco_f1": {
    "file": "godot/art/sprites/banco_f1.png",
    "w": 37,
    "h": 27,
-   "sha256": "cbe1915306fa68121f531e6e61433aefe374519572f09dcceea7e86119f46de7",
-   "pixellab_job": "F_banco_f1:sync",
-   "ledger_id": "F_banco_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "2e3310ab848003c7361ef9f4eeaca3518b5e6fca89b24b8c7d350d7698c5bf98",
+   "pixellab_job": "9db23898-f5c6-44af-a98d-035fcc3c46c8",
+   "ledger_id": "H3_p20_obj_banco",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "simple wooden park bench with a backrest, weathered planks, front view, no people"
+   "note": "Edicao pro-flash da peca anterior (banco_f1, ledger F_banco_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Banco de madeira: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/rack_peixe_f1": {
    "file": "godot/art/sprites/rack_peixe_f1.png",
@@ -8946,13 +8946,14 @@
    "file": "godot/art/sprites/lenha_f1.png",
    "w": 28,
    "h": 23,
-   "sha256": "f8fb18bbb189f8d5edb8f0791d61885445003a8df255178277c0e3bd4c21826a",
-   "pixellab_job": "F_lenha_f1:sync",
-   "ledger_id": "F_lenha_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "6ae4ca4464e9ee47b4ac53b98d0bd50f286cf83dc3cc1db4fc9b1f459990b0bc",
+   "pixellab_job": "28e7b46f-5e33-402f-bf45-1151f3e448df",
+   "ledger_id": "H3_p20_obj_lenha",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "neat stack of split firewood logs, front view"
+   "note": "Edicao pro-flash da peca anterior (lenha_f1, ledger F_lenha_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Pilha de lenha: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/remessa_f1": {
    "file": "godot/art/sprites/remessa_f1.png",
@@ -9126,13 +9127,14 @@
    "file": "godot/art/sprites/mercearia_f5.png",
    "w": 126,
    "h": 113,
-   "sha256": "16b77ada8fcee18b5291e57b9a8408b252e89b6e560da10791f96f3f573c271d",
-   "pixellab_job": "F_mercearia_f5:sync",
-   "ledger_id": "F_mercearia_f5",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "fda7aebdf2742b6f92d9aa041ec2dbdee50e73a82447d587f7c549382f802be3",
+   "pixellab_job": "4b296fe1-4a2f-4a61-88a7-b3585e9bd033",
+   "ledger_id": "H3_p20_fac_mercearia4",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "small rustic village general store seen straight on from the front, moss green wooden shingle roof with a raised central"
+   "note": "Edicao pro-flash da peca anterior (mercearia_f5, ledger H3_p20_fac_mercearia) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Mercearia (Lucia): telhado de quatro aguas baixo, chaminé de tijolo, vitrine e toldo. Aceite artistico pendente de Yan."
   },
   "sprites/ruina_f2": {
    "file": "godot/art/sprites/ruina_f2.png",
@@ -9150,36 +9152,42 @@
    "file": "godot/art/sprites/interior_teo_f1.png",
    "w": 176,
    "h": 144,
-   "sha256": "b4202288e651c01e4f8b2e93fc6a60d18c3efcab5bd4918127c64c660918945a",
-   "pixellab_job": "F_interior_teo_f1:sync",
-   "ledger_id": "F_interior_teo_f1",
-   "cost": 0.0,
-   "source": "derivado localmente de candidatos/povoado/interior_teo_f1 (custo ja registrado na origem)",
+   "sha256": "39e0e0623f4043ab94f6f109aa489a959379d8f2d33f5b90edcba47d4c9afe2b",
+   "pixellab_job": "6b3850ab-8416-420b-b021-378ad6e7bbb6",
+   "ledger_id": "H3_p20_int_teo",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "MM12-ID interior do Teo integrado como candidato (nao aprovado): recorte da margem transparente do candidato 176x152"
+   "note": "Edicao pro-flash da peca anterior (interior_teo_f1, ledger F_interior_teo_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior (processamento, sem pixels desenhados).",
+   "uso": "Interior da Casa do Teo: redesenho no traco do interior da casa_d (mesma planta). Aceite artistico pendente de Yan."
   },
   "sprites/interior_oficina_f1": {
    "file": "godot/art/sprites/interior_oficina_f1.png",
    "w": 240,
    "h": 159,
-   "sha256": "d5ee30cf787734b43230d27c848449e81c4027b254ab468c8fe056e46fef0f52",
-   "pixellab_job": "F_interior_oficina_f1:sync",
-   "ledger_id": "F_interior_oficina_f1",
-   "cost": 0.0,
-   "source": "composicao local reproduzivel de candidatos/povoado/interior_oficina_f1 (base PixelLab, job F_interior_oficina_f1:sync) + recortes de candidatos/povoado/interior_teo_f1 (piso/parede); custo ja registrado nas origens",
+   "sha256": "4c050f26f37ac40cea3c47a814d3111f0ed8fa1e45da772a76b869df62b92bf4",
+   "pixellab_job": "9ef29be7-614e-4eaa-ba08-cee3226b46a1",
+   "ledger_id": "H3_p20_int_oficina",
+   "cost": 9.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "MM12-ID interior da oficina integrado como candidato (NAO aprovado): composicao local (so preenche pixels transparentes internos de piso/parede com recortes do interior do Teo; nenhum pixel inventado). Corrigido em MM13: origem era f3 no manifesto, a base real e o f1. Aceitar ou regerar fica com o Yan",
-   "origens": {
-    "base": {
-     "file": "art_candidatos/povoado/interior_oficina_f1.png",
-     "sha256": "b9b618047381bdd3101019cb06d381fc2db000190a2dc2f5007e2d18cdbf3d90"
+   "note": "Edicao pro-flash da peca anterior (interior_oficina_f1, ledger F_interior_oficina_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior (processamento, sem pixels desenhados).",
+   "uso": "Interior da Oficina do Bento: redesenho no traco do interior da casa_d (mesma planta). Aceite artistico pendente de Yan.",
+   "cadeia_anterior": {
+    "ledger_id": "F_interior_oficina_f1",
+    "sha256_composicao": "d5ee30cf787734b43230d27c848449e81c4027b254ab468c8fe056e46fef0f52",
+    "origens": {
+     "base": {
+      "file": "art_candidatos/povoado/interior_oficina_f1.png",
+      "sha256": "b9b618047381bdd3101019cb06d381fc2db000190a2dc2f5007e2d18cdbf3d90"
+     },
+     "recortes": {
+      "file": "art_candidatos/povoado/interior_teo_f1.png",
+      "sha256": "e086d92f3e8b9b154fd8d7ce5f8b7349fedb82bc40cd438ca2b18ef304197309"
+     }
     },
-    "recortes": {
-     "file": "art_candidatos/povoado/interior_teo_f1.png",
-     "sha256": "e086d92f3e8b9b154fd8d7ce5f8b7349fedb82bc40cd438ca2b18ef304197309"
-    }
-   },
-   "reproducao": "python tools/compor_interior.py -> art_candidatos/povoado/interior_oficina_comp.png (sha256 identico ao deste arquivo; tools/check_composicao.py confere)"
+    "reproducao": "python tools/compor_interior.py -> art_candidatos/povoado/interior_oficina_comp.png (sha256 = sha256_composicao); a peca integrada hoje e a edicao pro-flash dessa composicao (H3_p20_int_oficina)"
+   }
   },
   "sprites/arvore_fruta_f1": {
    "file": "godot/art/sprites/arvore_fruta_f1.png",
@@ -9845,13 +9853,14 @@
    "file": "godot/art/sprites/baoba_f1.png",
    "w": 44,
    "h": 56,
-   "sha256": "e51367b73272c048baaeb46512c6722c716acf294cea348a751063dbea6be0eb",
-   "pixellab_job": "F_baoba_f1:sync",
-   "ledger_id": "F_baoba_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "c687bbfcf6aaa9213bd44a075d98c67b04e9a94f77c03192b7d986d58a6ed25f",
+   "pixellab_job": "4fd4d64d-d57d-4da8-8b91-27c5c403025e",
+   "ledger_id": "H3_p20_veg_baoba",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "orthogonal front 3/4 view, single baobab tree, very thick bottle shaped grey brown trunk with a base on the ground, shor"
+   "note": "Edicao pro-flash da peca anterior (baoba_f1, ledger F_baoba_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Baoba (savana): redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/bambu_f1": {
    "file": "godot/art/sprites/bambu_f1.png",
@@ -9917,13 +9926,14 @@
    "file": "godot/art/sprites/coqueiro_f1.png",
    "w": 36,
    "h": 56,
-   "sha256": "c6ca5c24296d9a210a1b04893bd57e957e2e251010db2a6e6cfaaf20bd941855",
-   "pixellab_job": "F_coqueiro_f1:sync",
-   "ledger_id": "F_coqueiro_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "sha256": "42a1c41f01e9fcceda24869438d2d359d7c5e37e426d3e41d9cb0d3496d3cf03",
+   "pixellab_job": "4b6ac33d-9a92-4000-b31b-27cdaa1440af",
+   "ledger_id": "H3_p20_veg_coqueiro2",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "orthogonal front 3/4 view, single coconut palm tree, tall slightly curved slender trunk with rings, crown of long droopi"
+   "note": "Edicao pro-flash da peca anterior (coqueiro_f1, ledger H3_p20_veg_coqueiro) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Coqueiro (costa), versao 2 com o verde preservado. Aceite artistico pendente de Yan."
   },
   "animals/zebu_f1/anim_walk/south_00": {
    "file": "godot/art/animals/zebu_f1/anim_walk/south_00.png",
@@ -11117,13 +11127,14 @@
    "file": "godot/art/sprites/teo_int_fogao.png",
    "w": 32,
    "h": 47,
-   "sha256": "98c1cd8aab184d86731c7e7626b731fe2db29f6863ff4614da7047da41a7cef5",
-   "pixellab_job": "F_teo_moveis_folha_f1:sync",
-   "ledger_id": "F_teo_moveis_folha_f1",
-   "cost": 0.0,
-   "source": "derivado localmente por recorte/colagem de F_teo_moveis_folha_f1 (custo ja registrado na origem; tools/integrar_teo_continuo.py)",
+   "sha256": "47d6438ff10259041d02058131a3fbda35c72e16f4f3035fc2be8872388f8729",
+   "pixellab_job": "44350549-2765-4b66-8e1a-94999ef2d440",
+   "ledger_id": "H3_p20_mov_fogao",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "fogao do Teo recortado da folha de moveis"
+   "note": "Edicao pro-flash da peca anterior (teo_int_fogao, ledger F_teo_moveis_folha_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Fogao do Teo: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/teo_int_cesto": {
    "file": "godot/art/sprites/teo_int_cesto.png",
@@ -11141,25 +11152,27 @@
    "file": "godot/art/sprites/teo_int_cama.png",
    "w": 21,
    "h": 52,
-   "sha256": "e27908af5483e67ed2faa0fd98f992643cff2fd33d1889c088b620fe578ab20d",
-   "pixellab_job": "F_teo_moveis_folha_f1:sync",
-   "ledger_id": "F_teo_moveis_folha_f1",
-   "cost": 0.0,
-   "source": "derivado localmente por recorte/colagem de F_teo_moveis_folha_f1 (custo ja registrado na origem; tools/integrar_teo_continuo.py)",
+   "sha256": "971cb77c4491596ac56380375f1cd778c6aec649f71097c4e6a7965e1f6553bb",
+   "pixellab_job": "8c272afa-f600-4dd2-b0be-a14b22cb8f77",
+   "ledger_id": "H3_p20_mov_cama",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "cama do Teo recortado da folha de moveis"
+   "note": "Edicao pro-flash da peca anterior (teo_int_cama, ledger F_teo_moveis_folha_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Cama do Teo (mobiliario do interior): redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/teo_int_mesa": {
    "file": "godot/art/sprites/teo_int_mesa.png",
    "w": 33,
    "h": 27,
-   "sha256": "56a2facc954d9f5aa6772461a78e03e7bf6db86d75dcdae9b9040835af6ca665",
-   "pixellab_job": "F_teo_moveis_folha_f1:sync",
-   "ledger_id": "F_teo_moveis_folha_f1",
-   "cost": 0.0,
-   "source": "derivado localmente por recorte/colagem de F_teo_moveis_folha_f1 (custo ja registrado na origem; tools/integrar_teo_continuo.py)",
+   "sha256": "e2f19ee7cf24c0d1513347d51671d8da6b0a89015e2142e6a801e7373ffe84c3",
+   "pixellab_job": "8910caea-1ba9-4c0d-9e76-594bb9408876",
+   "ledger_id": "H3_p20_mov_mesa",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "mesa do Teo recortado da folha de moveis"
+   "note": "Edicao pro-flash da peca anterior (teo_int_mesa, ledger F_teo_moveis_folha_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Mesa do Teo: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "rejeitados/teo_continuo/teo_casca_f1": {
    "file": "art_rejeitados/teo_continuo/teo_casca_f1.png",
@@ -13123,13 +13136,14 @@
    "file": "godot/art/sprites/mov_rural_cocho.png",
    "w": 45,
    "h": 23,
-   "sha256": "cc29c956d7570bce57d5fb64607a57dda08e517a5d58bad7cb96b9b4a69f44cd",
-   "pixellab_job": "H1_moveis_rural_f1:sync",
-   "ledger_id": "H1_moveis_rural_f1",
-   "cost": 0.0,
-   "source": "recorte por componente conexo de alfa da folha H1_moveis_rural_f1 (custo registrado na origem; tools/integrar_moveis_interior.py)",
+   "sha256": "73c46f366c11b6d57deafdf90ba0bb5a8f3162b229fd90f9b7536eebb0d57115",
+   "pixellab_job": "e40ea127-1321-4de5-8f76-17bb8ed8acce",
+   "ledger_id": "H3_p20_mov_cocho",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
    "status": "candidato",
-   "note": "movel independente 'cocho' da folha de moveis 'rural' | DECISAO YAN 2026-12-09: identidade grafica NAO autorizada; apenas candidato arquivado, nao multiplicar nem integrar ao jogo ate corrigir paleta/contorno/textura/iluminacao/perspectiva/acabamento (Obsidian/evidencias/mm17/interiores_modulares/COMPARATIVO.md)"
+   "note": "Edicao pro-flash da peca anterior (mov_rural_cocho, ledger H1_moveis_rural_f1) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Cocho rural / canteiro do viveiro: redesenho no traco e acabamento da casa_d. Aceite artistico pendente de Yan."
   },
   "sprites/mov_casad_cama": {
    "file": "godot/art/sprites/mov_casad_cama.png",
@@ -29375,6 +29389,140 @@
    "status": "candidato",
    "note": "original da API sem recorte",
    "uso": "Original 96x68 gerado pelo PixelLab (fonte do asset integrado)."
+  },
+  "sprites/fachada_casa_teo_p20": {
+   "file": "godot/art/sprites/fachada_casa_teo_p20.png",
+   "w": 103,
+   "h": 98,
+   "sha256": "baf8cc427ad131dd132ec23d78838af2f56dd61c4acd23f2ebf4d7078e2f0620",
+   "pixellab_job": "36b6b48d-4615-476a-92c1-41741cbd27fb",
+   "ledger_id": "H3_p20_fac_casa_teo3",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
+   "status": "candidato",
+   "note": "Edicao pro-flash da peca anterior (oficio_rua_varanda, ledger H2_oficio_rua_varanda) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Casa do Teo: palafita com telhado saltbox assimetrico e escada de acesso. Aceite artistico pendente de Yan."
+  },
+  "sprites/fachada_oficina_p20": {
+   "file": "godot/art/sprites/fachada_oficina_p20.png",
+   "w": 122,
+   "h": 85,
+   "sha256": "2e4344a1b06d92aa3ece4e0bd23187bb7d94ff8509f5893bbaaba23c81438636",
+   "pixellab_job": "9d8ee22b-6b69-42fc-975a-6779306cb179",
+   "ledger_id": "H3_p20_fac_oficina2",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20, casa_d como referencia de traco)",
+   "status": "candidato",
+   "note": "Edicao pro-flash da peca anterior (oficio_rua_encaixes, ledger H2_oficio_rua_encaixes) com reference_image = casa_d (fachada) ou interior_casa_d (interior); recorte ao tamanho original e mascara de silhueta pelo alfa da peca anterior quando aplicavel (processamento, sem pixels desenhados).",
+   "uso": "Fachada da Oficina do Bento: telhado de uma agua, chaminé de tijolo, porta de correr e baia de lenha. Aceite artistico pendente de Yan."
+  },
+  "candidatos/lote20/fac_casa_teo": {
+   "file": "art_candidatos/lote20/fac_casa_teo_corte.png",
+   "w": 103,
+   "h": 98,
+   "sha256": "f96a8980d046dc9249cc50bc3cadf44d3544a701e203deb75355dacc74650d1d",
+   "pixellab_job": "f367e6e7-8bff-4748-8ec0-628bb262a001",
+   "ledger_id": "H3_p20_fac_casa_teo",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Telhado azul dessaturado (ardosia): matiz medio do terco superior 355 graus x 222 do original; perde a identidade do Teo. Substituida por fac_casa_teo2."
+  },
+  "candidatos/lote20/fac_mercearia": {
+   "file": "art_candidatos/lote20/fac_mercearia_corte.png",
+   "w": 126,
+   "h": 113,
+   "sha256": "cdf0ee0f806b94e95f574af25c9cf80cda57270d8ccdcdf272c52a6ce4d55f33",
+   "pixellab_job": "e4fad998-fbc2-4c9d-a4a4-09338f9b851d",
+   "ledger_id": "H3_p20_fac_mercearia",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Fachada rodada 1 repete a silhueta antiga (telhado de duas aguas com letreiro) — rejeitada pela diretriz de projeto proprio (Yan 15/12)"
+  },
+  "candidatos/lote20/fac_casa_teo2": {
+   "file": "art_candidatos/lote20/fac_casa_teo2_corte.png",
+   "w": 103,
+   "h": 98,
+   "sha256": "563ea6fc53e46e3f55450d3c193cb34e454bb0a900d969ba88c6f99ff9310c71",
+   "pixellab_job": "fec112ff-dcdc-4e18-974a-d35ff1e86647",
+   "ledger_id": "H3_p20_fac_casa_teo2",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Rodada 1 preservou o contorno antigo (proximo do moinho, IoU de perfil 0.043) — rejeitada pela diretriz de projeto proprio"
+  },
+  "candidatos/lote20/fac_oficina": {
+   "file": "art_candidatos/lote20/fac_oficina_corte.png",
+   "w": 122,
+   "h": 85,
+   "sha256": "027aad276ce5058854745b9d2df5f99e4df7aad784aa64fcb0577fbeda2411fd",
+   "pixellab_job": "dafe0c0a-88ce-40eb-b233-44697c471c2f",
+   "ledger_id": "H3_p20_fac_oficina",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Rodada 1 preservou o contorno antigo (proximo da mercearia, 0.069) — rejeitada pela diretriz de projeto proprio"
+  },
+  "candidatos/lote20/fac_mercearia2": {
+   "file": "art_candidatos/lote20/fac_mercearia2_corte.png",
+   "w": 126,
+   "h": 113,
+   "sha256": "bca61eefb0f364e79aced96ce72a26f6d0ebf37c2642b282bcdc3fb602ee3b3e",
+   "pixellab_job": "4923e5f3-3413-4284-9e97-5d9794dcdee0",
+   "ledger_id": "H3_p20_fac_mercearia2",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Imagem cortada a esquerda, vitrine perdida; identidade perdida"
+  },
+  "candidatos/lote20/fac_mercearia3": {
+   "file": "art_candidatos/lote20/fac_mercearia3_corte.png",
+   "w": 126,
+   "h": 113,
+   "sha256": "6230f164918fccf0eb29bdb94fd45ac84f5ac26cf29908f595e39d4145a2e3a7",
+   "pixellab_job": "a0a649c6-f62b-4b36-b832-d8cb424c274b",
+   "ledger_id": "H3_p20_fac_mercearia3",
+   "cost": 6.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Saida e um fragmento ampliado do predio (escala errada), nao a fachada inteira"
+  },
+  "candidatos/lote20/veg_junco": {
+   "file": "art_candidatos/lote20/veg_junco_corte.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "d4381482e7f9a1d235f78ac3973ab3718be6b8ba4883ff22cf191f16d47d38cd",
+   "pixellab_job": "1fe67911-b21a-4b7d-b165-368a0cfac5fa",
+   "ledger_id": "H3_p20_veg_junco",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Deriva de paleta (verde -> amarelo-oliva) herdada da referencia quente: reduziu o contraste sazonal (check_capturas_mm26, lago 196127 < 2x98792). Substituida pela versao 2 com o verde preservado."
+  },
+  "candidatos/lote20/veg_coqueiro": {
+   "file": "art_candidatos/lote20/veg_coqueiro_corte.png",
+   "w": 36,
+   "h": 56,
+   "sha256": "ba6ffd0a45806d9759953d7785baecfce37b9a9af563ea3733ebdfdea91f0d9c",
+   "pixellab_job": "43702b1b-0811-485b-b01d-7659dcfe2ccd",
+   "ledger_id": "H3_p20_veg_coqueiro",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Deriva de paleta (verde -> amarelo-oliva) herdada da referencia quente: reduziu o contraste sazonal (check_capturas_mm26, lago 196127 < 2x98792). Substituida pela versao 2 com o verde preservado."
+  },
+  "candidatos/lote20/veg_arbusto": {
+   "file": "art_candidatos/lote20/veg_arbusto_corte.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "a599104c669366aeeb062165f352acf6fb1fd1c5125d90ac563434b6c1af6ee0",
+   "pixellab_job": "cc1286cf-3cfb-429f-9d30-2fb367ea4941",
+   "ledger_id": "H3_p20_veg_arbusto",
+   "cost": 5.0,
+   "source": "PixelLab /edit-image-pro-flash method=reference (lote 20)",
+   "status": "rejeitado",
+   "note": "Deriva de paleta (verde -> amarelo-oliva) herdada da referencia quente: reduziu o contraste sazonal (check_capturas_mm26, lago 196127 < 2x98792). Substituida pela versao 2 com o verde preservado."
   }
  },
  "verificacao_mm27": {

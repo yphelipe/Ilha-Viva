@@ -1127,3 +1127,7 @@ MM47, candidato 8ba331e. APK assinado 40.604.885 → 40.626.033 bytes (+0,021148
 ### Anexo de verificação · vitrine e alcova de fd739dec
 
 [Pacote e medições](VITRINE_E_ALCOVA.md#android-de-fd739decb59531c7cb1030d7e926369a49e05ee5). Android emulado offline aprovado. APK ARM64 com 41.267.728 bytes, sete texturas novas em uso e oito créditos liquidados. As evidências do desktop foram publicadas em fe6c3f8c.
+
+
+### Lote 20 e diretrizes de arquitetura (15–16/12/2026, branch `claude/producao-ilha-viva`)
+20 peças PixelLab redesenhadas e integradas (3 fachadas com contorno próprio, 3 interiores, 8 móveis/objetos, 6 vegetações), 163,0 créditos, saldo 194,6. Detalhes, rejeições, defeitos corrigidos e pendências em `STATUS_PRODUCAO.md` §2d; diretrizes do Yan (arquitetura própria por construção, interiores sem móveis reconhecíveis, sobrados, relevo/rio/cachoeira) em `DIRETRIZES_YAN_ARQUITETURA_GEOGRAFIA.md`. Aceite artístico de Yan pendente; plantas próprias, padaria/moinho e mundo ainda não executados.

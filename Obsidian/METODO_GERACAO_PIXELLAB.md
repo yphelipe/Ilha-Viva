@@ -153,3 +153,12 @@ Lote C encerrou com 12/12 e categoria Teo excedida por cobrança desconhecida. N
 - Variantes c1–c4 e `e1` (edição) servem de histórico; `c5` venceu e foi recortada para a fachada. As quatro peças de ampliação (`abrigo`, `completo`, `obra1`, `obra2`) saem de chamadas separadas do mesmo método (`H3_galinheiro_pf_amp_*`; `obra2b`, `*_g_*` ficaram como candidatas descartadas).
 - Resultado é sempre CANDIDATO: cada chamada tem ID, resposta em `godot/art/_respostas/`, hash e conciliação do saldo. Aceite é de Yan; testes e CI não aprovam arte.
 - Métodos que continuam reprovados para este fim: pixen ×3 (isométrico), bitforge ×2 (ruído), pixflux init=casa_d (repete a casa), pixflux puro com contorno preto (vista de canto).
+
+
+## Lições do lote 20 (15–16/12/2026, comprovadas)
+- `/edit-image-pro-flash method=reference`: `image` e `reference_image` com dimensões nativas ≤ canvas; canvas múltiplo de 4 (32–256); peça antiga centralizada na base do canvas e recorte de volta ao tamanho original. Custo: 5,0 (≤96 px), 6,0 (≈104–176 px), 9,0 (240×160 e 256×192).
+- Para **mudar a silhueta** (telhado), o prompt nomeia a forma e exige "mesmo bounding box, mesma porta"; pedir anexos novos amplia a escala e devolve um fragmento (2 rejeições). Medir contorno com `tools/check_contorno.py` antes de integrar.
+- Referência quente (casa_d) desloca verdes para amarelo-oliva em vegetação: acrescentar "manter exatamente o mesmo verde" ao prompt; conferir com `tools/check_capturas_mm26.py` (contraste sazonal) e contagem de pixels verdes/quentes.
+- Métrica de matiz do telhado em `mm12_id_tests` (média do terço superior, saturação > 0,12): telhado azul dessaturado dá ~355° e quebra "≥3 famílias de cor"; pedir "saturated cobalt blue".
+- Máscara de silhueta pelo alfa antigo só para fachadas/interiores com pegada fixa; formas orgânicas (copas) sem máscara. Guardar a fonte original em `art_candidatos/lote20/antes/` (o validador confere o sha da fonte restrita; sobrescrever o arquivo impede re-gerar).
+- Montagens por código que recortam regiões de uma arte (`mobiliario_vila.gd`) quebram quando a arte é redesenhada: remapear os recortes e rodar `composicao_vila_tests`.

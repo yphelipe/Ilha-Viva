@@ -121,8 +121,8 @@ const SPRITES := {
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
-	"casa_teo": {"arte":"sprites/oficio_rua_varanda", "ancora":"canto", "ox":5},
-	"oficina": {"arte":"sprites/oficio_rua_encaixes", "ancora":"canto", "ox":8},
+	"casa_teo": {"arte":"sprites/fachada_casa_teo_p20", "ancora":"canto", "ox":5},
+	"oficina": {"arte":"sprites/fachada_oficina_p20", "ancora":"canto", "ox":8},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},

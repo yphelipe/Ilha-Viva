@@ -84,3 +84,11 @@ Leitura: **somente a casa_d** tem contorno escuro (0,32 de pixels < 35; borda es
 - Pegada: as seis células do telhado (dy=−4) têm 60–79 % de pixels opacos; bloquear é correto. Verificar sempre a pegada por pixels **antes** de mexer em contagens esperadas.
 - Aprendizado de captura: a câmera precisa de ~150 quadros para assentar (`captura_predio.gd`, opção `--vagas=N` para testar estados de ampliação).
 - Próximo passo PixelLab (não executado): `/edit-image-pro-flash` ou `/create-image-pro-flash` com `casa_d` como estilo; custo 5–6 por chamada (consulta gratuita); máximo 2 tentativas.
+
+
+## 5. Arquitetura própria por construção (diretriz do Yan, 15/12/2026)
+Resumo operacional (texto completo, auditoria e plano em `DIRETRIZES_YAN_ARQUITETURA_GEOGRAFIA.md`):
+- Traço = casa_d; **estrutura = projeto próprio**. Variar silhueta, volumes, alturas, telhado (duas águas, quatro águas, uma água, saltbox, mansarda), vãos, materiais, varandas, anexos e implantação.
+- A fachada tem de bater com a planta, os andares e a porta jogável; sem andar fantasma.
+- Rejeitar "mesma estrutura, outra cor". Medir com `python tools/check_contorno.py --exigir <predios>` e confirmar a olho em capturas lado a lado, mesmo zoom, com o personagem.
+- Fluxo PixelLab que funcionou (lote 20): `edit-image-pro-flash method=reference`, `image` = peça antiga no canvas, `reference_image` = recorte da casa_d; para **mudar a silhueta** o prompt precisa nomear a forma do telhado e dizer "mesmo bounding box, mesma porta"; pedir anexos novos faz o modelo ampliar a escala e devolver um fragmento (rejeitado duas vezes). Peças com forma pequena (móveis/vegetação) funcionam sem máscara de silhueta.
