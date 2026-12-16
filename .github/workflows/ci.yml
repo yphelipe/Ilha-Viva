@@ -956,6 +956,10 @@ jobs:
           "$GODOT" --headless --path godot --import
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           test -s dist/Fazenda.apk
+          echo "APK_TAMANHO_REAL_BYTES=$(stat -c %s dist/Fazenda.apk) arquivo=dist/Fazenda.apk"
+          ls -l dist/Fazenda.apk
+          sha256sum dist/Fazenda.apk
+          echo "APK_TAMANHO_REAL_BYTES=$(stat -c %s dist/Fazenda.apk)" >> "$GITHUB_STEP_SUMMARY"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Fazenda.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml dist/Fazenda.apk | tee "$RUNNER_TEMP/manifest.txt" | grep -i screenOrientation
           grep -E "screenOrientation.*=((\(type 0x1[0-9a-f]\)0x(6|0|8|b))|(0|6|8|11))$" "$RUNNER_TEMP/manifest.txt"
