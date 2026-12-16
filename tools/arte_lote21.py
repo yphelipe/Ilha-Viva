@@ -28,30 +28,12 @@ COR_FACHADA = ("Pixel art finish identical to the reference (one pixel dark outl
                "instead of the reference's browns. Orthographic three quarter front view like a farm game. ONE building only, filling the canvas, transparent background, no ground plane, no people, no animals, no text, no letters.")
 
 PECAS = {
-    "lucia_fachada": dict(modo="create", canvas=(128, 112), ref=C_TELHADO, seed=9601, chave="proflash_create", cat="arquitetura", cores=True,
-        desc="Front elevation of a village grocery store with a crow-stepped gable: the front wall rises in two clear steps on each side up to a peaked roof of bright leaf green shingles "
-             "(base #298127, highlights #63b426, shadows #0e4e1a). Cream plaster walls, a wide covered porch on the left with a coral orange and cream striped canvas awning (#c45930) held by two wooden posts, "
-             "produce crates in front of the porch holding oranges, tomatoes and green cabbages, a wooden door with a glass pane on the right, a small blank hanging wooden sign, a red brick chimney, stone foundation. " + COR_FACHADA),
-    "teo_fachada": dict(modo="create", canvas=(112, 104), ref=C_TELHADO, seed=9611, chave="proflash_create", cat="arquitetura", cores=True,
-        desc="Front elevation of a fisherman's house with a tall narrow steep gable on stilts: a slate blue shingle roof (base #3865ad, shadows #234260, highlights #7cbbde), weathered grey brown plank walls, "
-             "turquoise painted window frames and door (#0cb2cc), a short wooden staircase, and on the right a recessed open net shed under a low lean-to roof where blue green fishing nets hang to dry from a beam, "
-             "red and white cork floats and a coil of rope on the stilts. " + COR_FACHADA),
-    "of_fachada2": dict(modo="create", canvas=(128, 96), ref=C_TELHADO, seed=9621, chave="proflash_create", cat="arquitetura", cores=True,
-        desc="Front elevation of a carpenter's workshop: a main volume with a gable roof of terracotta clay tiles (base #8f2919, highlights #c45930, shadows #631a11) and big double sliding barn doors with blue steel strap hinges "
-             "(blued steel #1863ac), plus a lower side volume on the left with exposed timber beams and rafters opening to a covered work area with a workbench, stacked planks and hanging saws, "
-             "a small gabled dormer window built into the roof, a stone foundation. " + COR_FACHADA),
-    "of_fachada": dict(modo="create", canvas=(128, 96), ref=C_TELHADO, seed=9501, chave="proflash_create", cat="arquitetura",
-        desc="Front elevation of a carpenter's workshop built like a barn, filling the whole canvas: red painted board walls, a gambrel roof of brown shingles with a small gabled dormer window "
-             "built into the left side of the roof (same shingles, same outline, one single drawn building), big double sliding barn doors with dark iron hinges and a diagonal brace at the right, "
-             "an open dark bay on the left under a low shed roof stacked with timber, a stone foundation. " + FINISH_FACHADA),
-    "bento_cavalete": dict(modo="create", canvas=(48, 40), ref=C_BANCO, seed=9511, chave="proflash_create", cat="objetos_ui",
-        desc="A carpenter's sawhorse trestle in the open air with a long pine plank laid across it and a hand saw resting on the plank, sawdust at its feet. " + ACABAMENTO),
-    "bento_rebolo": dict(modo="create", canvas=(48, 48), ref=C_BANCO, seed=9512, chave="proflash_create", cat="objetos_ui",
-        desc="A grindstone for sharpening tools: a round grey stone wheel on a wooden frame with a foot crank, a small wooden water trough underneath. " + ACABAMENTO),
-    "bento_tabuas": dict(modo="create", canvas=(48, 64), ref=C_TORAS, seed=9513, chave="proflash_create", cat="objetos_ui",
-        desc="A drying rack of freshly sawn planks: tall stack of pale wooden boards leaning against a simple timber frame with spacer sticks between layers. " + ACABAMENTO),
-    "bento_bancada": dict(modo="create", canvas=(64, 48), ref=C_BANCO, seed=9514, chave="proflash_create", cat="objetos_ui",
-        desc="A sturdy outdoor carpenter's workbench with a wooden vise on the left end, a mallet and a chisel on top, a wood shaving curl, thick legs with a low shelf. " + ACABAMENTO),
+    "lucia_piso": dict(modo="create", canvas=(64, 64), ref=C_BANCO, seed=9711, chave="proflash_create", cat="arquitetura", cores=True, fundo=True,
+        desc="A seamless repeating shop floor texture seen from above at a slight angle, filling the entire square: square terracotta ceramic floor tiles (base #b66b46, shadow #4e2a1e, light #d98e61) alternating with a few cream colored tiles (#e8d6a8), "
+             "thin dark grout lines, small chips and worn spots on a few tiles. The pattern must tile seamlessly on all four edges. No objects, no walls, no shadows, no people, no text."),
+    "lucia_parede": dict(modo="create", canvas=(64, 32), ref=C_BANCO, seed=9712, chave="proflash_create", cat="arquitetura", cores=True, fundo=True,
+        desc="A seamless repeating interior wall texture filling the entire rectangle: vertical sage green painted wooden boards (base #8d8e6f, light #aef2bb, shadow #4c2f26) with visible wood grain, nail dots and dark gaps between the boards, "
+             "a thin cream painted trim line along the bottom edge. The pattern must tile seamlessly left to right. No objects, no shelves, no people, no text."),
     "lucia_jardineira": dict(modo="create", canvas=(64, 40), ref=C_VEG, seed=9521, chave="proflash_create", cat="objetos_ui",
         desc="A long wooden herb planter box full of green herbs and a few small yellow and white flowers, plank sides with nail dots. " + ACABAMENTO),
     "lucia_cesta": dict(modo="create", canvas=(48, 48), ref=C_BANCO, seed=9522, chave="proflash_create", cat="objetos_ui",

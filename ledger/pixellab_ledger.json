@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 165.5999999999999,
- "balance_verified_at": "2026-12-16T13:06:21.402691+00:00",
+ "balance_verified": 158.5999999999999,
+ "balance_verified_at": "2026-12-16T13:27:13.581699+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -14931,6 +14931,57 @@
    "job_id": "a3bfceab-2940-4a66-8456-51e0daded48d",
    "actual": 6.0,
    "balance_after": 165.5999999999999
+  },
+  {
+   "id": "H4_p21_lucia_piso",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "A seamless repeating shop floor texture seen from above at a slight angle, filling the entire square: square terracotta ",
+   "balance_before": 165.5999999999999,
+   "request_sha256": "6f5a9e07070dbbb5007a7aaf2ca3ea1a248150dc2b38de2e4ea137ceb29c7955",
+   "created": "2026-12-16T13:24:36.097791+00:00",
+   "job_id": "5a7b555f-6047-4649-8dd4-fc089205fa4f",
+   "actual": 5.0,
+   "balance_after": 160.5999999999999
+  },
+  {
+   "id": "H4_tileset_loja_piso_p21",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset terracotta ceramic floor tiles, base #b66b46, shadow #4e2a1e, light #d98e61, thin cream grout lines, subtle wear / cream plaster colored ceramic floor tiles #e8d6a8 with sage green #8d8e6f diamond inlays 16px",
+   "balance_before": 160.5999999999999,
+   "request_sha256": "d7751a04c2414bc35d33efca73f1c6b30c168f793c24689a4d3fa50c3db21e33",
+   "created": "2026-12-16T13:25:59.942825+00:00",
+   "job_id": "7cc84160-30ce-4bc9-afaf-d8c35d1ae325",
+   "actual": 1.0,
+   "balance_after": 159.5999999999999
+  },
+  {
+   "id": "H4_tileset_loja_parede_p21",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset sage green painted vertical wooden plank panel texture, base #8d8e6f, light #aef2bb, shadow #4c2f26, visible grain and dark gaps between planks / coral orange #c45930 painted vertical wooden plank panel texture, shadow #631a11, cream trim 16px",
+   "balance_before": 159.5999999999999,
+   "request_sha256": "d5bbd7a55acd67a4fa779d6dfa498819fb6b448f0691c0585bb8050ab64b3a86",
+   "created": "2026-12-16T13:26:45.796228+00:00",
+   "job_id": "f803b499-6c85-430d-a73b-5a9d3dda22e4",
+   "actual": 1.0,
+   "balance_after": 158.5999999999999
   }
  ],
  "verificacao_mm27": {

@@ -10,8 +10,8 @@ const PISO={
 	"alcova":["kit_casad_pisoB",0,0,32,32],
 	"vao":["mov_casad_bancada_pedra",2,3,28,20],
 	"casa":["kit_casad_pisoA",0,0,32,32],"quarto":["kit_casad_pisoB",0,0,32,32],
-	"loja":[LOJA,44,129,144,40],"galeria":[COPA,16,68,160,59],
-	"estoque":[LOJA,44,129,144,40],"familia":["kit_casad_pisoA",0,0,32,32]}
+	"loja":["terrain/loja_piso_p21/uuuu",0,0,16,16],"galeria":[COPA,16,68,160,59],
+	"estoque":["terrain/loja_piso_p21/uuuu",0,0,16,16],"familia":["kit_casad_pisoA",0,0,32,32]}
 
 static func revestir(f,a:Image,r:Rect2i,p:Array):
 	for y in range(0,r.size.y,p[4]):
@@ -30,14 +30,14 @@ static func compor(f,loc:String,sd:Dictionary,vazia:bool)->Image:
 		var parede:Array=[CASA,76,12,14,27]
 		if setor in ["cartas","redes"]: parede=[MAR,76,14,71,44]
 		if setor=="vao": parede=[SERRA,120,36,62,19]
-		if setor in ["estoque","loja"]: parede=[LOJA,18,9,21,10]
+		if setor in ["estoque","loja"]: parede=["terrain/loja_parede_p21/llll",0,0,16,16]
 		if setor in ["galeria","familia"]: parede=[COPA,14,9,16,46]
 		revestir(f,a,Rect2i(x,y-alt,w,alt),parede)
 		revestir(f,a,Rect2i(x,y,w,h),PISO[setor])
 		for lado in [x-7,x+w]:
 			revestir(f,a,Rect2i(lado,y-alt,7,h+alt+6),[MAR,11,15,7,43])
 		for nivel in [y-alt,y-6,y+h]:
-			revestir(f,a,Rect2i(x-7,nivel,w+14,6),[MAR,75,6,80,6])
+			revestir(f,a,Rect2i(x-7,nivel,w+14,6),[MAR,75,6,44,6])
 	match loc:
 		"teo":
 			f.colar(a,"interior_teo_f1",8,20,34,40,14,11)
@@ -75,6 +75,9 @@ static func compor(f,loc:String,sd:Dictionary,vazia:bool)->Image:
 			f.colar(a,LOJA,16,8,83,49,17,9)
 			f.colar(a,LOJA,143,8,95,49,145,9)
 			f.colar(a,LOJA,32,81,192,46,32,82)
+			# Lote 21: frente dos dois balcoes em tabuas verde-sage (o piso e terracota) (tile PixelLab), mantendo o contorno e o tampo da peca original.
+			for frente in [Rect2i(40,106,84,13),Rect2i(148,106,68,13)]:
+				revestir(f,a,frente,["terrain/loja_parede_p21/llll",0,0,16,16])
 			f.colar(a,LOJA,41,94,16,28,224,99)
 			f.colar(a,"caixa_a",0,0,26,23,183,81)
 			f.colar(a,"mov_casad_quadro",0,0,31,27,277,5)

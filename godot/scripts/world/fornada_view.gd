@@ -51,7 +51,8 @@ func iluminar(loc:String,fundo:Sprite2D):
 var fontes:Dictionary={}
 func colar(dst:Image,nome:String,x:int,y:int,w:int,h:int,u:int,v:int):
 	if not fontes.has(nome):
-		var img:=Art.tex("sprites/"+nome).get_image()
+		# Nomes "terrain/..." leem direto os tiles PixelLab dos tilesets (piso e parede de ala), sem copia em sprites/.
+		var img:=Art.tex(nome if nome.begins_with("terrain/") else "sprites/"+nome).get_image()
 		if img.is_compressed(): img.decompress()
 		img.convert(Image.FORMAT_RGBA8)
 		fontes[nome]=img
