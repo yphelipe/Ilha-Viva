@@ -26,6 +26,12 @@ A revisão vale para conteúdo existente e futuro. Aplicar a [paleta medida](PAL
 
 Comparar fachadas e interiores lado a lado no zoom de jogo. Verificar silhueta, escala, janelas, soleiras, cercas, portões e circulação com moradores, toque e analógico. Corrigir e repetir os percursos que falharem. Aplicar o mesmo método às outras regiões com soluções próprias. Acompanhar execução no [checkpoint](00_CHECKPOINT.md).
 
+## 16/12 · Missão 03B | Praça, solo e vegetação por ambiente (candidato)
+
+- **Regra:** a borda da pedra da praça não é reta. Desgaste por coordenada de mundo sobre os pixels já aprovados do atlas de pedra (sem costura entre tiles, sem filtro global, sem pixel novo). Tilesets PixelLab de borda irregular (`praca_f2`, `praca_f3`) foram testados e rejeitados; uma futura geração só entra se ler como laje a 16 px.
+- **Escada do Teo:** o estrado naval pousa numa saia de terra batida de bordas soltas, com sombra de contato. Cada propriedade tem a sua vegetação: flores no flanco da mercearia, juncos e capim de beira d'água no Teo, capim de pátio de carga no Bento (sem colisão, sem bloquear porta nem passagem).
+- **Prova:** percurso ida e volta pelas três propriedades com os dois avatares (`ARQUITETURA_OK`), antes/depois em 1× e 0,5×, dia e noite. Sem aceite de Yan e sem aparelho físico.
+
 ## 14/12 · Continuidade visual dos oito ambientes
 
 [Revisão dos encaixes e soleiras](ACABAMENTO_OFICIOS.md). A partir de 3a600b04, manter a transmissão no plano posterior, cesto assentado no aparador, linho fosco, piso de baixa repetição, plaina e os perfis das portas na escala nativa. Preservar a largura física em todas as transições e nunca usar o móvel como novo obstáculo sem revisar a circulação. Quatro débitos adicionais, saldo de 610,6. A seleção no jogo passa de 72 a 75 originais dos ofícios.

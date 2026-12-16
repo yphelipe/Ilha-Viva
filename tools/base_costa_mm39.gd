@@ -102,7 +102,7 @@ func _rua() -> RefCounted:
 			linha=linha.left(x)+"w"+linha.substr(x+1)
 		s.lay.rows[y]=linha
 		s.lay._rows_base[y]=linha
-	assert(s.lay.objects.size()==1035 and s.lay.mundo.destinos.size()==40)  # +5: folhosas v21 (tools/vila21.py) ficam no inicio da lista
+	assert(s.lay.objects.size()==1047 and s.lay.mundo.destinos.size()==40)  # +17: 5 folhosas + 12 plantas decorativas sem colisao v21 (tools/vila21.py) ficam no inicio da lista
 	s.lay._indexar()
 	return s
 
@@ -152,7 +152,7 @@ func _retirar_fibras(s:RefCounted):
 	for i in 24:
 		var obj:Dictionary=s.lay.objects.pop_back()
 		assert(obj.id.begins_with("fibras_"))
-	assert(s.lay.objects.size()==1006)
+	assert(s.lay.objects.size()==1018)  # +12 plantas decorativas v21
 	for destino in ["secagem","trancado","juncal","ponte_fibras"]:
 		assert(s.lay.mundo.destinos.has(destino))
 		s.lay.mundo.destinos.erase(destino)
@@ -233,7 +233,7 @@ func _antes_da_ponta() -> RefCounted:
 		s.lay.objects.pop_back()
 		retirados += 1
 	assert(restituidas == 322+189+83 and retirados == 18)
-	assert(s.lay.objects.size() == 948 and s.lay.objects[-1].id == "triagem_pomar")
+	assert(s.lay.objects.size() == 960 and s.lay.objects[-1].id == "triagem_pomar")
 	s.lay._indexar()
 	return s
 
@@ -313,7 +313,7 @@ func _init() -> void:
 			quit(1)
 			return
 		var ultimo: Dictionary = mm48.lay.objects.pop_back()
-		if ultimo.id != "triagem_pomar" or mm48.lay.objects.size() != 947:
+		if ultimo.id != "triagem_pomar" or mm48.lay.objects.size() != 959:
 			falhas += 1
 		mm48.lay._indexar()
 		var anterior := G.new()

@@ -12,6 +12,15 @@
 
 [Revisão do lote 21 e procedimento permanente](REVISAO_VISUAL_EM_CENA.md) • comparar de novo a entrada da Lúcia e verificar a classificação das fachadas antes de aceitar as métricas.
 
+## 16/12 · Produção Claude P3c · Missão 03B · integração da praça e percurso · branch `claude/producao-ilha-viva` (PR #40) · código `7f36ed66` + correção do CI (ver STATUS_PRODUCAO §P3c)
+
+- **Entregue (candidato, sem aceite de Yan):** borda irregular da pedra da praça (processamento dos pixels do `praca_f1`; os dois tilesets PixelLab novos foram rejeitados, 2,0 créditos, saldo 156,6) · estrados navais da escada do Teo com borda solta e saia de terra · sombras de contato mais fortes nas três fachadas e na folhosa · 12 plantas decorativas sem colisão (Lúcia, Teo, Bento).
+- **Percurso por avatar:** `rota_arquitetura` em execuções separadas, feminino e masculino, `ARQUITETURA_OK` e 564 quadros cada; logs e vídeos em `Obsidian/producao/lote21/logs|video/`.
+- **Comparações:** antes (`c5e93beb`) × depois, 1× e 0,5×, dia 12:00 e noite 21:00, em `Obsidian/producao/lote21/antes_depois_03b/`.
+- **Croma reavaliado sem filtro** (`croma_fachadas_03b.json`): mercearia 0,73×, oficina 0,79×, casa_d 0,55× dentro de p10–p90 das referências; casa do Teo 0,34× abaixo do p10.
+- **CI:** o job `MM49` falhou em `base_costa_mm39.gd` (contagem fixada de objetos do layout) → atualizada (+12) e provada localmente; o espelho ganhou `--render` (passos `xvfb-run` do MM49), que antes escapavam. Resultado da CI remota e tamanho real do APK: registrados abaixo na revisão final.
+- **Pendências:** aceite de Yan; Teo abaixo do p10 de croma; tileset PixelLab de borda irregular da praça (hoje processado); aparelho físico, toque real, conversa com NPC, galinhas vivas, semana de veterano.
+
 ## 16/12 · Produção Claude P3b · revisão visual do lote 21 · branch `claude/producao-ilha-viva` (PR #40) · SHA `f879b2cd` com CI verde (run 49819681785: testes, MM49, apk; APK ARM64 debug 40,7 MB) · detalhes em STATUS_PRODUCAO §2g
 
 - **Integrado e provado em cena** • três fachadas p21 (mercearia, casa do Teo, oficina); soleira da Lúcia livre (sacaria deslocada, pilha de caixas removida) com teste de passagem no CI (`soleiras_lote21_tests`); interior da mercearia em terracota e verde-sálvia por tilesets PixelLab (piso e parede, 1 crédito cada); luz de vitrine e janelas das fachadas p21 restaurada (`luz_varanda.gd`, passo 36 da CI).

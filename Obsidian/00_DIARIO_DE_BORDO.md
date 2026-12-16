@@ -23,6 +23,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-16T12:53-03:00 · 7f36ed66+correção CI
+
+Claude, Missão 03B (M02/M03 seguem parciais; M04 é a próxima): praça com borda irregular por processamento do praca_f1 (tilesets praca_f2/f3 rejeitados, 2,0 créditos), saia de terra no estrado do Teo, sombras de contato, 12 plantas decorativas, rota por avatar (feminino e masculino ARQUITETURA_OK, 564 quadros), antes/depois 1x e 0,5x dia e noite, croma reavaliado (Teo 0,34x abaixo do p10). CI do MM49 falhou em base_costa_mm39 por contagem fixada de objetos, corrigida e provada local; espelho ganhou --render. Sem aceite de Yan, sem aparelho físico.
+
 ### 2026-12-16T10:32-03:00 · 84ae2197 · direção da M04
 
 Yan e Jarbas · Regra permanente em [A mente do jogo](MENTE_DO_JOGO.md). M04: Stardew Valley mobile oferece toque e analógico. Preservar a liberdade de controle. Na loja da Lúcia, verificar soleira e transição entre comandos. Testar antes e depois com morador no caminho. Medir toques corretivos e exigir zero entrada involuntária após cancelar. Proposta em avaliação.

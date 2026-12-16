@@ -21,13 +21,16 @@ except ImportError:
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-def passos_godot(filtros):
+def passos_godot(filtros, render=False):
     d = yaml.safe_load((RAIZ / ".github/workflows/ci.yml").read_text())
     out = []
     for jn, j in (d.get("jobs") or {}).items():
         for s in j.get("steps") or []:
             run = s.get("run") or ""
-            if "$GODOT" not in run or "--headless" not in run:
+            # Passos renderizados (xvfb-run) so entram com --render: o job MM49 roda neles a rota e o QA da costa.
+            if render and "xvfb-run" in run and "--export" not in run:
+                pass
+            elif "$GODOT" not in run or "--headless" not in run:
                 continue
             if "--export" in run:         # exportar APK exige keystore/templates que so a CI configura: fora do espelho (e verificado la)
                 continue
@@ -41,10 +44,11 @@ def passos_godot(filtros):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--filtro", action="append", default=[])
+    ap.add_argument("--render", action="store_true", help="inclui os passos renderizados com xvfb-run (job MM49)")
     ap.add_argument("--godot", default=os.environ.get("GODOT", "/tmp/claude-0/godot/Godot_v4.6.3-stable_linux.x86_64"))
     ap.add_argument("--limite", type=int, default=300)
     a = ap.parse_args()
-    passos = passos_godot(a.filtro)
+    passos = passos_godot(a.filtro, a.render)
     if not passos:
         print("ci_espelho: nenhum passo encontrado para o filtro", a.filtro)
         return 2
