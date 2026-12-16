@@ -1,5 +1,7 @@
 # GDD vivo — Fazenda YNOVIQ
 
+[História e escolhas | 16/12/2026](HISTORIA_E_ESCOLHAS.md) • Estudo de referência e proposta para integrar animais, obras, cenas e consequências persistentes após a revisão da vila. Roteiro em avaliação, sem destinos fixados.
+
 [Padrão obrigatório de comparação e validação](REVISAO_VISUAL_EM_CENA.md) para arte existente e futura.
 
 ## Direção vigente | 16/12/2026

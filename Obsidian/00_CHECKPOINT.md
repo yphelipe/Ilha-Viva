@@ -1,5 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+[História e escolhas | 16/12/2026](HISTORIA_E_ESCOLHAS.md) • Estudo de referência e proposta para integrar animais, obras, cenas e consequências persistentes após a revisão da vila. Roteiro em avaliação, sem destinos fixados.
+
 [Revisão do lote 21 e procedimento permanente](REVISAO_VISUAL_EM_CENA.md) • comparar de novo a entrada da Lúcia e verificar a classificação das fachadas antes de aceitar as métricas.
 
 ## Retomada de produção | 16/12/2026 | Base conferida em 261baaa8
