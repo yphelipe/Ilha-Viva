@@ -1,4 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## 16/12 · Produção Claude P3a · folhosas no mapa, paleta medida e revisão retroativa · branch `claude/producao-ilha-viva` (PR #40)
+
+- Commit `16828090`: cinco folhosas `arvore_a` no campo/pomar (`tools/vila21.py`, no início da lista de objetos; verificadores desfazem antes dos hashes), pins históricos do guia 5427→5422 (−5 células) justificados em `legado_mudas`, `base_costa_mm39`, `rota_cabo`; `lote20_pecas_tests` 401 casos, 0 falhas; `composicao_vila_tests` 4234, `apoio_cenario_tests` 3645, `layout_tests`, `check_mundo_mm24` e `planta_88` verdes; `rota_ruina` feminino e masculino OK renderizado. CI do commit ainda não consultada.
+- Paleta medida das referências: `Obsidian/PALETA_STARDEW_MEDIDA.md` + json + prancha; triagem retroativa por conjunto em `Obsidian/AUDITORIA_PALETA_JOGO.md`. Resultado da triagem: vegetação, culturas e fachadas divergentes (croma ≈ 0,5×); a medição tem 28/83 imagens e ruídos listados; luz/clima por código sem medição em cena.
+- Candidatas do lote 21 (não integradas, saldo PixelLab 183,6): `of_fachada` (celeiro gambrel com mansarda e anexo; ainda marrom/vermelho, não atende Adendo A) e `bento_cavalete`.
+- Pendências: aceite de Yan; integrar fachada da oficina sem `telheiro()`; refazer fachadas/interiores da vila com cor (Lúcia folha+coral, Bento terracota+aço azulado, Teo ardósia+turquesa); medir cor da cena antes/depois; interiores lado a lado; revisão retroativa em PixelLab por conjunto; luz/clima; dispositivo físico Android não testado.
+
 ## 16/12 · Produção Claude P2c · espelho isolado, F-L20-1 e auditoria do lote 20 · branch `claude/producao-ilha-viva` (PR #40)
 
 Pedra da ruína movida para (42,10) sem tocar nenhum hash histórico; ida, ação A, painel de obra, Fechar e volta provados em partida renderizada (sem teleporte). CI `f5427b1d` verde (run 49699242867), APK ARM64 debug 40.659.534 bytes, boot de CI OK; **aparelho físico não testado**. Espelho do CI em worktree isolado: 123 etapas rc=0 (s029 = 403 do ambiente); s048 explicado (4201 headless × 4207 renderizado: +6 capturas das 3 câmeras). Auditoria peça a peça do lote 20 com teste novo `lote20_pecas_tests.gd`; lacuna: `arvore_a` sem instância no mapa. Detalhes em `STATUS_PRODUCAO.md` §2f e `Obsidian/producao/lote20/AUDITORIA_PECA_A_PECA.md`. Saldo PixelLab 194,6, nenhuma geração nova.

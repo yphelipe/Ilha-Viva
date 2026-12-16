@@ -1,0 +1,574 @@
+[
+ {
+  "conjunto": "terreno_solo_grama",
+  "descricao": "tiles de terreno, solo, grama, praca",
+  "arquivos": 128,
+  "amostrados": 60,
+  "pixels": 15360,
+  "croma_medio": 0.116,
+  "luminosidade_media": 0.711,
+  "classes_pct": {
+   "verde": 70.0,
+   "marrom_laranja": 14.9,
+   "bege": 5.0,
+   "azul_turquesa": 0.0,
+   "vermelho_coral": 0.8,
+   "amarelo": 5.6,
+   "roxo_rosa": 0.0,
+   "cinza": 3.6
+  },
+  "materiais": [
+   "grama",
+   "solo_terra",
+   "solo_arado",
+   "barranco_musgo",
+   "barranco"
+  ],
+  "croma_referencia": 0.126,
+  "razao_croma": 0.92,
+  "dist_media": 0.047,
+  "dentro_tol_pct": 80.5,
+  "piores": [
+   {
+    "arquivo": "terrain/coral_mm60/llll.png",
+    "dist": 0.146
+   },
+   {
+    "arquivo": "terrain/coral_mm60/llul.png",
+    "dist": 0.118
+   },
+   {
+    "arquivo": "terrain/coral_mm60/lull.png",
+    "dist": 0.109
+   },
+   {
+    "arquivo": "terrain/coral_mm60/ulll.png",
+    "dist": 0.106
+   },
+   {
+    "arquivo": "terrain/coral_mm60/ulul.png",
+    "dist": 0.082
+   }
+  ],
+  "direcao": "croma compativel",
+  "veredito": "CONFORME"
+ },
+ {
+  "conjunto": "agua",
+  "descricao": "agua da lagoa",
+  "arquivos": 16,
+  "amostrados": 16,
+  "pixels": 4096,
+  "croma_medio": 0.095,
+  "luminosidade_media": 0.759,
+  "classes_pct": {
+   "verde": 43.0,
+   "marrom_laranja": 1.6,
+   "bege": 0.1,
+   "azul_turquesa": 53.8,
+   "vermelho_coral": 0.0,
+   "amarelo": 1.4,
+   "roxo_rosa": 0.0,
+   "cinza": 0.0
+  },
+  "materiais": [
+   "agua"
+  ],
+  "croma_referencia": 0.084,
+  "razao_croma": 1.13,
+  "dist_media": 0.103,
+  "dentro_tol_pct": 39.9,
+  "piores": [
+   {
+    "arquivo": "terrain/lagoa/llll.png",
+    "dist": 0.169
+   },
+   {
+    "arquivo": "terrain/lagoa/ulll.png",
+    "dist": 0.143
+   },
+   {
+    "arquivo": "terrain/lagoa/llul.png",
+    "dist": 0.142
+   },
+   {
+    "arquivo": "terrain/lagoa/lull.png",
+    "dist": 0.14
+   },
+   {
+    "arquivo": "terrain/lagoa/lllu.png",
+    "dist": 0.135
+   }
+  ],
+  "direcao": "croma compativel",
+  "veredito": "REVISAR"
+ },
+ {
+  "conjunto": "vegetacao",
+  "descricao": "arvores, arbustos, flores, juncos",
+  "arquivos": 46,
+  "amostrados": 46,
+  "pixels": 34517,
+  "croma_medio": 0.066,
+  "luminosidade_media": 0.47,
+  "classes_pct": {
+   "verde": 33.1,
+   "marrom_laranja": 19.8,
+   "bege": 1.4,
+   "azul_turquesa": 8.3,
+   "vermelho_coral": 14.7,
+   "amarelo": 2.3,
+   "roxo_rosa": 17.4,
+   "cinza": 3.1
+  },
+  "materiais": [
+   "folhagem",
+   "grama"
+  ],
+  "croma_referencia": 0.131,
+  "razao_croma": 0.5,
+  "dist_media": 0.062,
+  "dentro_tol_pct": 50.6,
+  "piores": [
+   {
+    "arquivo": "sprites/jacaranda_f1.png",
+    "dist": 0.094
+   },
+   {
+    "arquivo": "sprites/lenha_f1.png",
+    "dist": 0.082
+   },
+   {
+    "arquivo": "sprites/capim_alto_f1.png",
+    "dist": 0.08
+   },
+   {
+    "arquivo": "sprites/flor_b.png",
+    "dist": 0.079
+   },
+   {
+    "arquivo": "sprites/sementeira_tinturaria_cabo.png",
+    "dist": 0.072
+   }
+  ],
+  "direcao": "mais dessaturado que a referencia",
+  "veredito": "DIVERGENTE"
+ },
+ {
+  "conjunto": "culturas",
+  "descricao": "estagios das culturas",
+  "arquivos": 25,
+  "amostrados": 25,
+  "pixels": 6679,
+  "croma_medio": 0.068,
+  "luminosidade_media": 0.46,
+  "classes_pct": {
+   "verde": 27.9,
+   "marrom_laranja": 19.6,
+   "bege": 0.6,
+   "azul_turquesa": 5.2,
+   "vermelho_coral": 18.8,
+   "amarelo": 3.5,
+   "roxo_rosa": 17.8,
+   "cinza": 6.6
+  },
+  "materiais": [
+   "folhagem",
+   "solo_arado",
+   "solo_terra",
+   "grama"
+  ],
+  "croma_referencia": 0.132,
+  "razao_croma": 0.51,
+  "dist_media": 0.056,
+  "dentro_tol_pct": 59.8,
+  "piores": [
+   {
+    "arquivo": "sprites/cultura_nabo_0.png",
+    "dist": 0.153
+   },
+   {
+    "arquivo": "sprites/cultura_tomate_2.png",
+    "dist": 0.147
+   },
+   {
+    "arquivo": "sprites/cultura_nabo_2.png",
+    "dist": 0.105
+   },
+   {
+    "arquivo": "sprites/cultura_tomate_3.png",
+    "dist": 0.091
+   },
+   {
+    "arquivo": "sprites/cultura_mandioca_0.png",
+    "dist": 0.059
+   }
+  ],
+  "direcao": "mais dessaturado que a referencia",
+  "veredito": "DIVERGENTE"
+ },
+ {
+  "conjunto": "fachadas_construcoes",
+  "descricao": "fachadas e construcoes exteriores",
+  "arquivos": 75,
+  "amostrados": 60,
+  "pixels": 181435,
+  "croma_medio": 0.051,
+  "luminosidade_media": 0.462,
+  "classes_pct": {
+   "verde": 2.5,
+   "marrom_laranja": 28.5,
+   "bege": 3.0,
+   "azul_turquesa": 8.1,
+   "vermelho_coral": 26.1,
+   "amarelo": 0.1,
+   "roxo_rosa": 10.5,
+   "cinza": 21.3
+  },
+  "materiais": [
+   "telha",
+   "parede_madeira",
+   "madeira",
+   "pedra",
+   "piso_madeira"
+  ],
+  "croma_referencia": 0.116,
+  "razao_croma": 0.44,
+  "dist_media": 0.062,
+  "dentro_tol_pct": 64.7,
+  "piores": [
+   {
+    "arquivo": "sprites/casa_d.png",
+    "dist": 0.1
+   },
+   {
+    "arquivo": "sprites/fachada_casad_p2.png",
+    "dist": 0.095
+   },
+   {
+    "arquivo": "sprites/galinheiro_casa_amp_obra1.png",
+    "dist": 0.094
+   },
+   {
+    "arquivo": "sprites/galinheiro_casa_poedeiras.png",
+    "dist": 0.088
+   },
+   {
+    "arquivo": "sprites/galinheiro_casa_amp_obra2.png",
+    "dist": 0.08
+   }
+  ],
+  "direcao": "mais dessaturado que a referencia",
+  "veredito": "DIVERGENTE"
+ },
+ {
+  "conjunto": "interiores_salas",
+  "descricao": "salas de interior e kits de piso/parede",
+  "arquivos": 40,
+  "amostrados": 40,
+  "pixels": 88861,
+  "croma_medio": 0.054,
+  "luminosidade_media": 0.554,
+  "classes_pct": {
+   "verde": 0.2,
+   "marrom_laranja": 47.6,
+   "bege": 3.6,
+   "azul_turquesa": 3.9,
+   "vermelho_coral": 13.5,
+   "amarelo": 0.0,
+   "roxo_rosa": 6.6,
+   "cinza": 24.6
+  },
+  "materiais": [
+   "piso_madeira",
+   "parede_papel",
+   "parede_tijolo",
+   "piso_ceramico",
+   "tecido_tapete",
+   "movel_madeira"
+  ],
+  "croma_referencia": 0.085,
+  "razao_croma": 0.63,
+  "dist_media": 0.029,
+  "dentro_tol_pct": 88.5,
+  "piores": [
+   {
+    "arquivo": "sprites/kit_benef_rosto.png",
+    "dist": 0.075
+   },
+   {
+    "arquivo": "sprites/kit_vidro_pisoA.png",
+    "dist": 0.066
+   },
+   {
+    "arquivo": "sprites/kit_vidro_rosto.png",
+    "dist": 0.061
+   },
+   {
+    "arquivo": "sprites/kit_casa_pisoB.png",
+    "dist": 0.059
+   },
+   {
+    "arquivo": "sprites/teo_int_cama.png",
+    "dist": 0.057
+   }
+  ],
+  "direcao": "mais dessaturado que a referencia",
+  "veredito": "REVISAR"
+ },
+ {
+  "conjunto": "mobiliario",
+  "descricao": "moveis",
+  "arquivos": 56,
+  "amostrados": 56,
+  "pixels": 64125,
+  "croma_medio": 0.064,
+  "luminosidade_media": 0.589,
+  "classes_pct": {
+   "verde": 1.4,
+   "marrom_laranja": 38.9,
+   "bege": 3.6,
+   "azul_turquesa": 7.4,
+   "vermelho_coral": 24.0,
+   "amarelo": 0.0,
+   "roxo_rosa": 3.8,
+   "cinza": 20.8
+  },
+  "materiais": [
+   "movel_madeira",
+   "madeira",
+   "tecido_tapete",
+   "tecido_sofa"
+  ],
+  "croma_referencia": 0.061,
+  "razao_croma": 1.05,
+  "dist_media": 0.054,
+  "dentro_tol_pct": 65.7,
+  "piores": [
+   {
+    "arquivo": "sprites/mov_casad_lareira.png",
+    "dist": 0.118
+   },
+   {
+    "arquivo": "sprites/mov_casad_banqueta_a.png",
+    "dist": 0.093
+   },
+   {
+    "arquivo": "sprites/mov_casad_prateleira_potes.png",
+    "dist": 0.093
+   },
+   {
+    "arquivo": "sprites/mov_casad_banqueta_b.png",
+    "dist": 0.093
+   },
+   {
+    "arquivo": "sprites/mov_loja_sacos.png",
+    "dist": 0.086
+   }
+  ],
+  "direcao": "croma compativel",
+  "veredito": "CONFORME"
+ },
+ {
+  "conjunto": "pecas_de_ambiente",
+  "descricao": "portas, soleiras, adereços de oficio",
+  "arquivos": 219,
+  "amostrados": 60,
+  "pixels": 89208,
+  "croma_medio": 0.063,
+  "luminosidade_media": 0.553,
+  "classes_pct": {
+   "verde": 6.3,
+   "marrom_laranja": 28.4,
+   "bege": 11.7,
+   "azul_turquesa": 4.1,
+   "vermelho_coral": 25.2,
+   "amarelo": 0.0,
+   "roxo_rosa": 7.9,
+   "cinza": 16.3
+  },
+  "materiais": [
+   "madeira",
+   "movel_madeira",
+   "pedra",
+   "tecido_tapete",
+   "parede_madeira"
+  ],
+  "croma_referencia": 0.088,
+  "razao_croma": 0.72,
+  "dist_media": 0.045,
+  "dentro_tol_pct": 79.8,
+  "piores": [
+   {
+    "arquivo": "sprites/oficio_encosta_florada.png",
+    "dist": 0.1
+   },
+   {
+    "arquivo": "sprites/oficio_rota_lambril.png",
+    "dist": 0.09
+   },
+   {
+    "arquivo": "sprites/oficio_rota_piso.png",
+    "dist": 0.08
+   },
+   {
+    "arquivo": "sprites/oficio_oficina_bascula.png",
+    "dist": 0.078
+   },
+   {
+    "arquivo": "sprites/kit_vidro_porta.png",
+    "dist": 0.071
+   }
+  ],
+  "direcao": "mais dessaturado que a referencia",
+  "veredito": "REVISAR"
+ },
+ {
+  "conjunto": "objetos_exteriores",
+  "descricao": "cercas, bancos, objetos de rua e servico",
+  "arquivos": 33,
+  "amostrados": 33,
+  "pixels": 23196,
+  "croma_medio": 0.067,
+  "luminosidade_media": 0.554,
+  "classes_pct": {
+   "verde": 5.9,
+   "marrom_laranja": 37.1,
+   "bege": 5.8,
+   "azul_turquesa": 9.3,
+   "vermelho_coral": 22.0,
+   "amarelo": 0.8,
+   "roxo_rosa": 7.8,
+   "cinza": 11.2
+  },
+  "materiais": [
+   "madeira",
+   "pedra",
+   "lenha"
+  ],
+  "croma_referencia": 0.077,
+  "razao_croma": 0.87,
+  "dist_media": 0.062,
+  "dentro_tol_pct": 58.1,
+  "piores": [
+   {
+    "arquivo": "sprites/servico_cafe_mm49.png",
+    "dist": 0.099
+   },
+   {
+    "arquivo": "sprites/carta_pescadores.png",
+    "dist": 0.084
+   },
+   {
+    "arquivo": "sprites/estandarte_colheita_mm49.png",
+    "dist": 0.082
+   },
+   {
+    "arquivo": "sprites/mesa_feira_f1.png",
+    "dist": 0.078
+   },
+   {
+    "arquivo": "sprites/bomba_gotejo_mm49.png",
+    "dist": 0.077
+   }
+  ],
+  "direcao": "croma compativel",
+  "veredito": "CONFORME"
+ },
+ {
+  "conjunto": "animais",
+  "descricao": "animais",
+  "arquivos": 40,
+  "amostrados": 40,
+  "pixels": 16117,
+  "croma_medio": 0.078,
+  "luminosidade_media": 0.493,
+  "classes_pct": {
+   "verde": 0.0,
+   "marrom_laranja": 52.3,
+   "bege": 0.7,
+   "azul_turquesa": 1.2,
+   "vermelho_coral": 22.0,
+   "amarelo": 0.0,
+   "roxo_rosa": 19.9,
+   "cinza": 3.9
+  },
+  "veredito_nota": "sem material de referencia medido para este conjunto (personagens, retratos, animais, icones): so balanco de classes e croma geral",
+  "croma_referencia": 0.107,
+  "razao_croma": 0.73,
+  "direcao": "croma abaixo da media geral das cenas de referencia",
+  "veredito": "SEM_MEDICAO_POR_MATERIAL"
+ },
+ {
+  "conjunto": "personagens",
+  "descricao": "personagens animados",
+  "arquivos": 611,
+  "amostrados": 60,
+  "pixels": 19928,
+  "croma_medio": 0.061,
+  "luminosidade_media": 0.49,
+  "classes_pct": {
+   "verde": 7.2,
+   "marrom_laranja": 22.3,
+   "bege": 4.4,
+   "azul_turquesa": 14.5,
+   "vermelho_coral": 19.6,
+   "amarelo": 0.0,
+   "roxo_rosa": 0.1,
+   "cinza": 31.9
+  },
+  "veredito_nota": "sem material de referencia medido para este conjunto (personagens, retratos, animais, icones): so balanco de classes e croma geral",
+  "croma_referencia": 0.107,
+  "razao_croma": 0.57,
+  "direcao": "croma abaixo da media geral das cenas de referencia",
+  "veredito": "SEM_MEDICAO_POR_MATERIAL"
+ },
+ {
+  "conjunto": "retratos",
+  "descricao": "retratos de dialogo",
+  "arquivos": 5,
+  "amostrados": 5,
+  "pixels": 9552,
+  "croma_medio": 0.061,
+  "luminosidade_media": 0.515,
+  "classes_pct": {
+   "verde": 7.3,
+   "marrom_laranja": 26.7,
+   "bege": 5.5,
+   "azul_turquesa": 6.9,
+   "vermelho_coral": 24.6,
+   "amarelo": 0.0,
+   "roxo_rosa": 0.0,
+   "cinza": 29.0
+  },
+  "veredito_nota": "sem material de referencia medido para este conjunto (personagens, retratos, animais, icones): so balanco de classes e croma geral",
+  "croma_referencia": 0.107,
+  "razao_croma": 0.57,
+  "direcao": "croma abaixo da media geral das cenas de referencia",
+  "veredito": "SEM_MEDICAO_POR_MATERIAL"
+ },
+ {
+  "conjunto": "icones_itens",
+  "descricao": "icones de itens e UI",
+  "arquivos": 47,
+  "amostrados": 47,
+  "pixels": 15937,
+  "croma_medio": 0.067,
+  "luminosidade_media": 0.546,
+  "classes_pct": {
+   "verde": 3.6,
+   "marrom_laranja": 32.7,
+   "bege": 5.3,
+   "azul_turquesa": 2.3,
+   "vermelho_coral": 26.9,
+   "amarelo": 0.4,
+   "roxo_rosa": 8.5,
+   "cinza": 20.3
+  },
+  "veredito_nota": "sem material de referencia medido para este conjunto (personagens, retratos, animais, icones): so balanco de classes e croma geral",
+  "croma_referencia": 0.107,
+  "razao_croma": 0.63,
+  "direcao": "croma abaixo da media geral das cenas de referencia",
+  "veredito": "SEM_MEDICAO_POR_MATERIAL"
+ }
+]
