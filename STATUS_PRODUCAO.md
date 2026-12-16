@@ -1,6 +1,8 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
-Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo é a fonte única de acompanhamento externo: reescrever a cada etapa publicada.
+[Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
+
+Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo resume as evidências técnicas de cada etapa publicada.
 
 ## 1. Branch e commit de referência
 - **Branch de produção:** `claude/producao-ilha-viva` (PR de produção → base `novo-rpg/primeira-pescaria-galinheiro`, para o diff mostrar só o trabalho novo).

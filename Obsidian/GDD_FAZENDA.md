@@ -1,5 +1,7 @@
 # GDD vivo — Fazenda YNOVIQ
 
+[Fila oficial de missões](00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
+
 [História e escolhas | 16/12/2026](HISTORIA_E_ESCOLHAS.md) • Estudo de referência e proposta para integrar animais, obras, cenas e consequências persistentes após a revisão da vila. Roteiro em avaliação, sem destinos fixados.
 
 [Padrão obrigatório de comparação e validação](REVISAO_VISUAL_EM_CENA.md) para arte existente e futura.

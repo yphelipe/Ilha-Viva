@@ -1,5 +1,7 @@
 # Instruções permanentes do projeto
 
+[Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
+
 Em cada lote visual, aplicar o procedimento de Obsidian/REVISAO_VISUAL_EM_CENA.md e encaminhar à produção as divergências verificadas com evidência.
 
 ## Continuidade de produção | 16/12/2026
