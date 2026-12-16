@@ -19,6 +19,7 @@
 - **Comparações:** antes (`c5e93beb`) × depois, 1× e 0,5×, dia 12:00 e noite 21:00, em `Obsidian/producao/lote21/antes_depois_03b/`.
 - **Croma reavaliado sem filtro** (`croma_fachadas_03b.json`): mercearia 0,73×, oficina 0,79×, casa_d 0,55× dentro de p10–p90 das referências; casa do Teo 0,34× abaixo do p10.
 - **CI:** o job `MM49` falhou em `base_costa_mm39.gd` (contagem fixada de objetos do layout) → atualizada (+12) e provada localmente; o espelho ganhou `--render` (passos `xvfb-run` do MM49), que antes escapavam. Resultado da CI remota e tamanho real do APK: registrados abaixo na revisão final.
+- **Segunda falha da CI achada e corrigida:** `chegada continua` (`qa_play.gd`) contava quadros andando (>60), dependente do desempenho do runner (91/68/59); agora mede distância percorrida (>90 px) e passo <12 px. O resultado final da CI e o tamanho real do APK ficam registrados na nota seguinte do diário.
 - **Pendências:** aceite de Yan; Teo abaixo do p10 de croma; tileset PixelLab de borda irregular da praça (hoje processado); aparelho físico, toque real, conversa com NPC, galinhas vivas, semana de veterano.
 
 ## 16/12 · Produção Claude P3b · revisão visual do lote 21 · branch `claude/producao-ilha-viva` (PR #40) · SHA `f879b2cd` com CI verde (run 49819681785: testes, MM49, apk; APK ARM64 debug 40,7 MB) · detalhes em STATUS_PRODUCAO §2g
