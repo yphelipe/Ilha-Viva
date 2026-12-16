@@ -854,6 +854,16 @@ jobs:
           test -s qa_out/bancadas.png
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
+      - name: Ruina | ida, acao A, resposta do painel de obra, Fechar e volta (renderizado)
+        run: |
+          mkdir -p qa_out/ruina
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR RUINA_OUT="$GITHUB_WORKSPACE/qa_out/ruina"
+            timeout 280 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/rota_ruina.gd" 2>&1 | tee ruina_rota.log
+            grep -qx "RUINA_ROTA_OK $ROTA_AVATAR" ruina_rota.log
+            if grep -E 'SCRIPT ERROR|Parse Error' ruina_rota.log; then exit 1; fi
+          done
+          test -s qa_out/ruina/ruina_painel_feminino.png
       - name: Medição da chegada de Teo na jogada renderizada
         if: always()
         run: |
