@@ -1,5 +1,7 @@
 # Fazenda YNOVIQ (título provisório) — base limpa
 
+[Diário de bordo e retomada](Obsidian/00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
+
 RPG de fazenda da YNOVIQ Studios. Godot 4.6.3, Android paisagem offline, arte 100% PixelLab (nenhum asset de terceiros).
 Projeto **independente** do Ilha Viva (preservado integralmente em `claude/chatgpt-m18-continuidade`, base histórica `44b21ba`).
 Contrato de produção: `Ilha_Viva_Obsidian/docs/NOVO_JOGO_CONTRATO_PRODUCAO.md` (branch `planejamento/m18-retomada-claude-20261208`).

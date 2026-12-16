@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+[Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
+
+[Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
+
 [Fila oficial de missões](00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 
 [História e escolhas | 16/12/2026](HISTORIA_E_ESCOLHAS.md) • Estudo de referência e proposta para integrar animais, obras, cenas e consequências persistentes após a revisão da vila. Roteiro em avaliação, sem destinos fixados.

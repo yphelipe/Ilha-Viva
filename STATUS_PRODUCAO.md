@@ -1,5 +1,7 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+[Diário de bordo e retomada](Obsidian/00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
+
 [Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 
 Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo resume as evidências técnicas de cada etapa publicada.
