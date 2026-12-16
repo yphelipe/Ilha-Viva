@@ -1,0 +1,706 @@
+{
+	"falhas": 0,
+	"linhas": [
+		{
+			"acao": false,
+			"ator": "bento",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 5,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "bento",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 6
+		},
+		{
+			"acao": false,
+			"ator": "bento",
+			"clip": "walk",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "chop_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "chop_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "chop_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "chop_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "harvest_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "harvest_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "harvest_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "harvest_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "hoe_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "hoe_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "hoe_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "hoe_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "mine_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "mine_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "mine_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "mine_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "scythe_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "scythe_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "scythe_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "scythe_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "fazendeira_b",
+			"clip": "walk",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "fazendeira_b",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "fazendeira_b",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "fazendeira_b",
+			"clip": "walk",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "water_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "water_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "water_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeira_b",
+			"clip": "water_v2",
+			"dir": "west",
+			"folga_mediana": 5,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "chop_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "chop_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "chop_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "chop_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "harvest_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "harvest_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "harvest_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "harvest_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "hoe_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "hoe_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "hoe_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "hoe_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "mine_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "mine_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "mine_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "mine_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "scythe_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "scythe_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "scythe_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "scythe_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "fazendeiro_b",
+			"clip": "walk",
+			"dir": "east",
+			"folga_mediana": 7,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "fazendeiro_b",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "fazendeiro_b",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 5,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "fazendeiro_b",
+			"clip": "walk",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "water_v2",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "water_v2",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "water_v2",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": true,
+			"ator": "fazendeiro_b",
+			"clip": "water_v2",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 9
+		},
+		{
+			"acao": false,
+			"ator": "lucia",
+			"clip": "walk",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "lucia",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "lucia",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 6
+		},
+		{
+			"acao": false,
+			"ator": "lucia",
+			"clip": "walk",
+			"dir": "west",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "teo",
+			"clip": "walk",
+			"dir": "east",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "teo",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 6,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "teo",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 6,
+			"maior_desvio": 1,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "zebu_f1",
+			"clip": "walk",
+			"dir": "east",
+			"folga_mediana": 4,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "zebu_f1",
+			"clip": "walk",
+			"dir": "north",
+			"folga_mediana": 4,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "zebu_f1",
+			"clip": "walk",
+			"dir": "south",
+			"folga_mediana": 4,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		},
+		{
+			"acao": false,
+			"ator": "zebu_f1",
+			"clip": "walk",
+			"dir": "west",
+			"folga_mediana": 4,
+			"maior_desvio": 0,
+			"ok": true,
+			"quadros": 8
+		}
+	],
+	"quadros": 608
+}

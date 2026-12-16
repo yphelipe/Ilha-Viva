@@ -309,6 +309,25 @@ jobs:
           path: |
             qa_out/mm36/
             mm36.log
+      - name: "M04 | Circulação, comandos, portas com moradores, bloqueios e apoio dos pés"
+        run: |
+          set -eo pipefail
+          timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/portas_moradores_tests.gd 2>&1 | tee m04-portas.log
+          grep -qx PORTAS_MORADORES_OK m04-portas.log
+          timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/auditar_bloqueios_m04.gd" 2>&1 | tee m04-bloqueios.log
+          grep -qx BLOQUEIOS_M04_OK m04-bloqueios.log
+          timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/auditar_apoio_m04.gd" 2>&1 | tee m04-apoio.log
+          grep -qx APOIO_ATORES_OK m04-apoio.log
+          # Simulação de eventos reais de toque/arrasto (não é aparelho físico): quatro carreiras isoladas.
+          for ROTA_AVATAR in feminino masculino; do
+            for ROTA_CONTROLE in analogico toque; do
+              export ROTA_AVATAR ROTA_CONTROLE M04_OUT="$RUNNER_TEMP/m04-$ROTA_AVATAR-$ROTA_CONTROLE"
+              mkdir -p "$M04_OUT"
+              timeout 280 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/rota_m04.gd" 2>&1 | tee m04-rota.log
+              grep -q "^M04_ROTA_OK avatar=$ROTA_AVATAR controle=$ROTA_CONTROLE " m04-rota.log
+              if grep -E 'SCRIPT ERROR|ERROR:' m04-rota.log; then exit 1; fi
+            done
+          done
       - name: "MM35 | Passagens, mapa tátil, primeiras cartas e solo da fazenda"
         run: |
           mkdir -p qa_out/mm35/{mapa,historia,enxada}

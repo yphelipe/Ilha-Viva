@@ -1,0 +1,20 @@
+
+F.new ms=27
+ENTRADA mercearia lugares=0 celulas=0 resultado={  }
+SAIDA mercearia corpo=nenhum -> saiu
+SAIDA mercearia corpo=morador -> avisou_e_saiu_ao_liberar
+SAIDA mercearia corpo=ave -> avisou_e_saiu_ao_liberar
+SAIDA mercearia corpo=zebu -> avisou_e_saiu_ao_liberar
+ENTRADA teo lugares=6 celulas=72 resultado={ "entrou": 77, "adiada": 1 }
+SAIDA teo corpo=nenhum -> saiu
+SAIDA teo corpo=morador -> avisou_e_saiu_ao_liberar
+SAIDA teo corpo=ave -> avisou_e_saiu_ao_liberar
+SAIDA teo corpo=zebu -> avisou_e_saiu_ao_liberar
+ENTRADA oficina lugares=6 celulas=82 resultado={ "entrou": 87, "adiada": 1 }
+SAIDA oficina corpo=nenhum -> saiu
+SAIDA oficina corpo=morador -> avisou_e_saiu_ao_liberar
+SAIDA oficina corpo=ave -> avisou_e_saiu_ao_liberar
+SAIDA oficina corpo=zebu -> avisou_e_saiu_ao_liberar
+PORTAS_MORADORES checks=543 falhas=0
+PORTAS_MORADORES_RELATORIO [{"entrada":{},"loc":"mercearia"},{"loc":"mercearia","resultado":"saiu","saida_corpo":"nenhum"},{"loc":"mercearia","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"morador"},{"loc":"mercearia","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"ave"},{"loc":"mercearia","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"zebu"},{"entrada":{"adiada":1,"entrou":77},"loc":"teo"},{"loc":"teo","resultado":"saiu","saida_corpo":"nenhum"},{"loc":"teo","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"morador"},{"loc":"teo","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"ave"},{"loc":"teo","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"zebu"},{"entrada":{"adiada":1,"entrou":87},"loc":"oficina"},{"loc":"oficina","resultado":"saiu","saida_corpo":"nenhum"},{"loc":"oficina","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"morador"},{"loc":"oficina","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"ave"},{"loc":"oficina","resultado":"avisou_e_saiu_ao_liberar","saida_corpo":"zebu"}]
+PORTAS_MORADORES_OK

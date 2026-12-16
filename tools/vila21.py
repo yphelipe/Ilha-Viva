@@ -14,6 +14,36 @@ DECOR = [("v21_dec0", "flor2", 43, 14), ("v21_dec1", "flor", 43, 16), ("v21_dec2
          ("v21_dec9", "capim_alto", 72, 13), ("v21_dec10", "capim_alto", 72, 15), ("v21_dec11", "capim_alto", 72, 17)]
 
 
+# Missao 04 (circulacao): paredes invisiveis. A pegada das casas e a caixa inteira da arte; nos cantos do telhado e acima da
+# fachada a caixa passa de 16 px (uma celula) do ultimo pixel visivel (medido por tools/auditar_bloqueios_m04.gd). A tinturaria tem 16 celulas assim, mas nenhuma e alcancavel (terra
+# isolada atras da fachada): sem efeito no jogo, mantida para nao criar ilhotas; o auditor mostra alcance.
+# Estas celulas (dx,dy a partir de x,y do objeto) deixam de bloquear; a base e as laterais visiveis continuam solidas.
+APARAR = {
+    "casa_teo": ((7, 6), [(5, -5), (6, -5)]),
+    "mercearia": ((8, 6), [(0, -5)]),
+    "oficina": ((8, 6), [(0, -5)]),
+}
+
+
+def _caixa(cols, linhas):
+    return [[dx, dy] for dx in range(cols) for dy in range(-(linhas - 1), 1)]
+
+
+def _aparar(d):
+    for o in d["objects"]:
+        if o["id"] in APARAR:
+            (cols, linhas), tirar = APARAR[o["id"]]
+            assert o["bloqueia"] == _caixa(cols, linhas), o["id"]
+            o["bloqueia"] = [b for b in o["bloqueia"] if tuple(b) not in set(tirar)]
+
+
+def _restaurar(d):
+    for o in d["objects"]:
+        if o["id"] in APARAR:
+            (cols, linhas), tirar = APARAR[o["id"]]
+            o["bloqueia"] = _caixa(cols, linhas)
+
+
 def _novos():
     return [dict(id=i, tipo="arvore", x=x, y=y, bloqueia=[[0, 0]], gatilhos=[]) for i, x, y in ARVORES] + \
            [dict(id=i, tipo=t, x=x, y=y, bloqueia=[], gatilhos=[]) for i, t, x, y in DECOR]
@@ -24,10 +54,12 @@ def montar(d):
     for i, o in enumerate(_novos()):
         assert d["rows"][o["y"]][o["x"]] == "g" and (o["x"], o["y"]) not in ocupadas, o["id"]
         d["objects"].insert(i, o)  # no INICIO da lista: as provas historicas desmontam o fim (pop_back) e esperam a cadeia intacta
+    _aparar(d)
     d["mundo"] = compilar(d)
 
 
 def desfazer(d):
     for o in _novos():
         assert d["objects"].pop(0) == o, o["id"]
+    _restaurar(d)
     d["mundo"] = compilar(d)

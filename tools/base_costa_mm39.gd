@@ -348,9 +348,9 @@ func _init() -> void:
 				if base.distancias.has(cel) != (anterior.distancias.has(cel) and cel not in bancada):
 					falhas += 1
 		print("MALHA_MM49 antes=",anterior.distancias.size()," depois=",base.distancias.size()," solidos=",solidos_antes,"->",solidos_mm55)
-		if anterior.distancias.size()!=4690 or base.distancias.size()!=4688:  # -5 vs 16/12 manha: 5 folhosas v21 ocupam 5 celulas do guia
+		if anterior.distancias.size()!=4694 or base.distancias.size()!=4692:  # -5 vs 16/12 manha: 5 folhosas v21 ocupam 5 celulas do guia; M04: +4 celulas livres (cantos de telhado de casa_teo/mercearia/oficina aparados, 4 alcançáveis; solidos -4)
 			falhas += 1
-		if agua_mm55!=3660 or solidos_antes!=854 or solidos_mm55!=856:
+		if agua_mm55!=3660 or solidos_antes!=850 or solidos_mm55!=852:
 			falhas += 1
 		var costa := 0
 		var feira := 0
@@ -370,13 +370,13 @@ func _init() -> void:
 				pontes += 1
 		var antigas := anterior.distancias.size() - costa - pontes - feira - redes
 		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
-		if antigas != 4041 or pontes != 6 or costa != 337 or fora-soleira_tinta-soleiras_fibras != 12 or portas != 7 or soleira_tinta != 1 or soleiras_fibras != 2:
+		if antigas != 4045 or pontes != 6 or costa != 337 or fora-soleira_tinta-soleiras_fibras != 12 or portas != 7 or soleira_tinta != 1 or soleiras_fibras != 2:
 			falhas += 1
 		print("MALHA_MM47 anteriores=", antigas + pontes + costa, " feira=", feira)
-		if antigas + pontes + costa != 4384 or feira != 212:
+		if antigas + pontes + costa != 4388 or feira != 212:
 			falhas += 1
 		print("MALHA_MM48 anteriores=", antigas + pontes + costa + feira, " redes=", redes)
-		if antigas + pontes + costa + feira != 4596 or redes != 94:
+		if antigas + pontes + costa + feira != 4600 or redes != 94:
 			falhas += 1
 		if agua_mm55 + solidos_mm55 + (fora-soleira_tinta-soleiras_fibras) + base.distancias.size() != 128*72:
 			falhas += 1
@@ -388,9 +388,9 @@ func _init() -> void:
 		_retirar_fibras(cabo)
 		var rede:=G.new()
 		rede.marcar(cabo,inicio)
-		if rede.distancias.size()!=5205 or not g.distancias.has_all(rede.distancias.keys()):
+		if rede.distancias.size()!=5209 or not g.distancias.has_all(rede.distancias.keys()):
 			falhas+=1
-		if g.distancias.size()!=5205+258 or agua!=3066-339 or solidos!=927+79+5:
+		if g.distancias.size()!=5209+258 or agua!=3066-339 or solidos!=923+79+5:
 			falhas += 1
 		for id in ["ponta","mirante","bosque_ponta","cabo","tinturaria","ponte_fibras","secagem","trancado","juncal"]:
 			var xy: Array = s.lay.mundo.destinos[id]
@@ -423,7 +423,7 @@ func _init() -> void:
 	print("MALHA_BROA antes=",anterior_broa.distancias.size()," menos=",menos," mais=",mais," agora=",g.distancias.size())
 	if OS.get_environment("COSTA_MM40").is_empty():
 		# 15/12/2026: Casa das Poedeiras PixelLab (empena, 92x67): a pegada medida por pixels bloqueia 21 celulas (antes 23: dy=-3 dx 0 e 5 nao tem pixel), entao as malhas historicas ganham 2 celulas alcancaveis.
-		if menos!=49 or mais!=5 or g.distancias.size()!=5419: falhas+=1
+		if menos!=49 or mais!=5 or g.distancias.size()!=5423: falhas+=1
 		if s.lay.mundo.destinos.size()!=40: falhas+=1
 	var antes_foz:=g
 	s=_foz()
@@ -432,7 +432,7 @@ func _init() -> void:
 	print("MALHA_MANGUE antes=",antes_foz.distancias.size()," atual=",g.distancias.size())
 	if OS.get_environment("COSTA_MM40").is_empty():
 		if not g.distancias.has_all(antes_foz.distancias.keys()): falhas+=1
-		if g.distancias.size()!=5419+53 or s.lay.mundo.destinos.size()!=42: falhas+=1
+		if g.distancias.size()!=5423+53 or s.lay.mundo.destinos.size()!=42: falhas+=1
 		for id in s.lay.mundo.destinos:
 			var ponto:Array=s.lay.mundo.destinos[id]
 			if not g.distancias.has(Vector2i(ponto[0],ponto[1])): falhas+=1
@@ -445,7 +445,7 @@ func _init() -> void:
 		for c in antes_serra.distancias:
 			if g.distancias.has(c): continue
 			if not s.lay.bloqueada(c) and c!=Vector2i(98,9): falhas+=1
-		if g.distancias.size()!=5446 or s.lay.mundo.destinos.size()!=45: falhas+=1
+		if g.distancias.size()!=5450 or s.lay.mundo.destinos.size()!=45: falhas+=1
 	var antes_cura:=g
 	s=_encosta()
 	g=G.new()
@@ -454,7 +454,7 @@ func _init() -> void:
 	if OS.get_environment("COSTA_MM40").is_empty():
 		for c in antes_cura.distancias:
 			if not g.distancias.has(c) and not s.lay.bloqueada(c) and c!=Vector2i(109,18): falhas+=1
-		if g.distancias.size()!=5446-24-1 or s.lay.mundo.destinos.size()!=48: falhas+=1
+		if g.distancias.size()!=5450-24-1 or s.lay.mundo.destinos.size()!=48: falhas+=1
 		for xy in s.lay.mundo.destinos.values():
 			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
 	var anterior:=g
@@ -463,7 +463,7 @@ func _init() -> void:
 	g.marcar(s,inicio)
 	print("MALHA_MUDAS antes=",anterior.distancias.size()," atual=",g.distancias.size())
 	if OS.get_environment("COSTA_MM40").is_empty():
-		if g.distancias.size()!=5422 or s.lay.mundo.destinos.size()!=50: falhas+=1
+		if g.distancias.size()!=5426 or s.lay.mundo.destinos.size()!=50: falhas+=1
 		for xy in s.lay.mundo.destinos.values():
 			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
 		for c in anterior.distancias:

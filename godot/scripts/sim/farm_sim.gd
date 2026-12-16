@@ -574,6 +574,9 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 			if portal.is_empty():
 				return
 			if not _transicao_separada("fazenda", _centro(portal.retorno), antes):
+				if c != _ultimo_gatilho:
+					_ultimo_gatilho = c
+					_ev("aviso:Aguarde a passagem: há alguém na saída.")  # M04: a porta ocupada nunca fica muda (contrato de portal_tests: o jogador espera dentro)
 				return
 			_ultimo_gatilho = Vector2i(-99, -99)
 			facing = "baixo"
