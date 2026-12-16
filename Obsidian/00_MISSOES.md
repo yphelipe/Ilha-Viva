@@ -1,14 +1,15 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M03 · Estabilidade da partida**
+**Próxima missão: M04 · Circulação e comandos**
 
-1 OK · 1 parcial · 30 a fazer · 32 no total
+1 OK · 2 parcial · 29 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
 ## Pendências preservadas
 
 - **M02 · Vila de Lúcia, Bento e Teo** · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
+- **M03 · Estabilidade da partida** · Conferir [CI 49808021027](https://github.com/yphelipe/Ilha-Viva/actions/runs/49808021027), em especial o passo 6 da MM49 com ambos os avatares e a recarga. Registrar OK somente com evidências completas.
 
 ## Direção e diagnóstico
 
@@ -32,10 +33,15 @@ Registro de 2026-12-16 · Lote 21 em avaliação, revisão 4d11b8ab
 - A. grade3.png mostra três fachadas distintas. lucia_antes e lucia_depois têm enquadramentos diferentes. int3.png ainda apresenta madeira predominante.
 - B. A sobreposição dos sacos exige teste. Falta comprovar o conjunto dos seis testes individuais.
 
-### M03 · Estabilidade da partida · A FAZER
+### M03 · Estabilidade da partida · PARCIAL
 
 - A. Reproduzir o passo 6 de caminhar, plantar e dormir, corrigir a causa ou demonstrar resolução
 - B. Passar a sequência após recarga e confirmar CI da revisão sem afrouxar testes
+
+Registro de 2026-12-16 · 2824840a · Godot 4.8 sem janela
+
+- A. Reproduzi seis falhas em (27,4) na base 447dceba. Mover v21_arv2 de (27,6) para (28,6) liberou a trilha. Mesmo teste patio_mm45 sem erros nos três níveis de expansão e nas duas posições da porteira. Mapa regenerado idêntico.
+- B. Carreira 164, salvamento 211 e simulação longa 94 verificações sem falha. A execução completa com imagem no Godot 4.6.3 ainda não foi confirmada.
 
 
 ## Mundo e controles
@@ -207,4 +213,4 @@ python3 tools/missoes.py <numero> OK --revisao "<versão>" --a "<prova A>" --b "
 
 OK exige 100% dos critérios, com testes e aceite aplicáveis. Em caso de falha ou bloqueio, marcar PARCIAL, explicar o que falta e seguir. A fila passa pelas inéditas e depois retoma as parciais por ordem do último registro. Corrigir pendências antes se necessário. Se uma regressão invalidar uma entrega, registrar PARCIAL sem apagar o OK anterior. M31 e M32 não fecham com lacunas anteriores.
 
-[GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Histórico](missoes.jsonl) · [Escopo](../tools/escopo_ilha_viva.txt)
+[Diário](00_DIARIO_DE_BORDO.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Histórico](missoes.jsonl) · [Escopo](../tools/escopo_ilha_viva.txt)

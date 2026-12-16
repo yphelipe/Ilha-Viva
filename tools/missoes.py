@@ -50,8 +50,42 @@ def render(scope, events):
              "```sh", 'python3 tools/missoes.py <numero> PARCIAL --revisao "<versão>" --a "<resultado A>" --b "<resultado B>" --falta "<ação pendente>"',
              'python3 tools/missoes.py <numero> OK --revisao "<versão>" --a "<prova A>" --b "<prova B>"', "```", "",
              "OK exige 100% dos critérios, com testes e aceite aplicáveis. Em caso de falha ou bloqueio, marcar PARCIAL, explicar o que falta e seguir. A fila passa pelas inéditas e depois retoma as parciais por ordem do último registro. Corrigir pendências antes se necessário. Se uma regressão invalidar uma entrega, registrar PARCIAL sem apagar o OK anterior. M31 e M32 não fecham com lacunas anteriores.", "",
-             "[GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Histórico](missoes.jsonl) · [Escopo](../tools/escopo_ilha_viva.txt)", ""]
+             "[Diário](00_DIARIO_DE_BORDO.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Histórico](missoes.jsonl) · [Escopo](../tools/escopo_ilha_viva.txt)", ""]
     return nxt, "\n".join(rows)
+
+
+DIARY = ROOT / "Obsidian/00_DIARIO_DE_BORDO.md"
+NOTES = ROOT / "Obsidian/diario_notas.jsonl"
+
+
+def diary(scope, events, notes):
+    nxt, _ = render(scope, events)
+    current = {e["id"]: e for e in events}
+    partial = [f"M{i:02} · {e['falta']}" for i, e in sorted(current.items()) if e["estado"] == "PARCIAL"]
+    rows = ["# Ilha Viva | Diário de bordo", "", f"**Próxima na fila: {nxt}**", "",
+            "[Missões e critérios](00_MISSOES.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Produção](../STATUS_PRODUCAO.md) · [Revisão visual](REVISAO_VISUAL_EM_CENA.md)", "",
+            "## Retomada em outro chat ou por outra pessoa", "",
+            "Repositório [yphelipe/Ilha-Viva](https://github.com/yphelipe/Ilha-Viva/tree/claude/producao-ilha-viva), branch `claude/producao-ilha-viva`, [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). Conferir alterações locais e remotas e o CI do mesmo commit antes de começar. Preservar trabalho paralelo. A fila indica prioridade, não quem está executando agora.", "",
+            "> Retome Ilha Viva pelo diário e pelo painel da branch de produção. Confira o que foi publicado depois da última nota e quem atua na missão. Trabalhe na próxima pendência disponível sem refazer entregas validadas. Ao terminar, registre versão, provas, resultado e próximos passos.", "",
+            "Ilha fictícia, história e arte originais, sem combate. Godot para Android offline em paisagem. Arte PixelLab, paleta por material e estação, revisão de áreas antigas e novas. [História e escolhas](HISTORIA_E_ESCOLHAS.md) contém propostas, sem destinos definitivos.", "",
+            "## Parciais em aberto", ""]
+    rows += ["- " + item for item in partial] or ["Nenhuma."]
+    rows.extend(["", "## Notas de trabalho, mais recentes primeiro", ""])
+    for n in reversed(notes):
+        rows.extend([f"### {n['data']} · {n['revisao']}", "", n["nota"], ""])
+    rows.extend(["## Histórico de entregas, mais recentes primeiro", ""])
+    for e in reversed(events):
+        rows.extend([f"### {e['data']} · M{e['id']:02} · {scope[e['id']][1]} · {e['estado']}", "",
+                     "Revisão " + e["revisao"], "", "- A. " + e["a"], "- B. " + e["b"]])
+        if e["falta"]:
+            rows.append("- Faltou na entrega: " + e["falta"])
+        rows.append("")
+    rows.extend(["## Como manter o diário", "",
+                 "Arquivo gerado. Para uma nota intermediária, sem avançar a fila, execute na raiz do repositório.", "",
+                 '```sh', 'python3 tools/missoes.py --nota "<autor, missão, mudança, prova, bloqueio e próximo passo>" --revisao "<commit ou versão>"',
+                 "python3 tools/missoes.py --check", "```", "",
+                 "Para encerrar uma rodada, use OK ou PARCIAL conforme o painel. O comando atualiza o diário e o painel juntos. Salve as mudanças com os históricos [de notas](diario_notas.jsonl) e [de missões](missoes.jsonl) no Git. O diário reflete registros publicados, sem consultar o CI em tempo real.", ""])
+    return "\n".join(rows)
 
 
 def main():
@@ -60,13 +94,21 @@ def main():
     p.add_argument("estado", nargs="?", choices=["OK", "PARCIAL"])
     for key in ("revisao", "a", "b", "falta"):
         p.add_argument("--" + key, default="")
+    p.add_argument("--nota", help="Anotação intermediária sem alterar o estado da missão")
     p.add_argument("--check", action="store_true")
     args = vars(p.parse_args())
     check = args.pop("check")
     scope = dict(enumerate([line.split("|") for line in SCOPE.read_text(encoding="utf8").splitlines()], 1))
     previous = LOG.read_text(encoding="utf8") if LOG.exists() else ""
     events = [json.loads(line) for line in previous.splitlines()]
-    if args["id"] is not None:
+    note = args.pop("nota")
+    notes = [json.loads(line) for line in NOTES.read_text(encoding="utf8").splitlines()] if NOTES.exists() else []
+    if note is not None:
+        if check or not note.strip() or not args["revisao"].strip() or any(v for k,v in args.items() if k != "revisao"):
+            p.error("Use --nota com --revisao, sem alterar a fila")
+        now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+        notes.append(dict(data=now.isoformat(timespec="minutes"), revisao=args["revisao"], nota=note.strip()))
+    elif args["id"] is not None:
         if check:
             p.error("--check é somente leitura")
         args["data"] = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
@@ -77,14 +119,21 @@ def main():
         nxt, board = render(scope, events)
     except ValueError as exc:
         p.error(str(exc))
+    journal = diary(scope, events, notes)
     if check:
+        if not DIARY.exists() or DIARY.read_text(encoding="utf8") != journal:
+            p.error("Diário desatualizado")
         if BOARD.read_text(encoding="utf8") != board:
             p.error("Painel desatualizado")
     else:
         if args["id"] is not None:
             with LOG.open("a", encoding="utf8") as f:
                 f.write(json.dumps(args, ensure_ascii=False) + "\n")
+        if note is not None:
+            with NOTES.open("a", encoding="utf8") as f:
+                f.write(json.dumps(notes[-1], ensure_ascii=False) + "\n")
         BOARD.write_text(board, encoding="utf8")
+        DIARY.write_text(journal, encoding="utf8")
     print(nxt)
 
 
