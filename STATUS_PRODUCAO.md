@@ -18,6 +18,15 @@ Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude.
 
 Ver [checkpoint](Obsidian/00_CHECKPOINT.md) e [GDD](Obsidian/GDD_FAZENDA.md). Cinco folhosas integradas e rota da ruína testada em cena. A [triagem de paleta](Obsidian/AUDITORIA_PALETA_JOGO.md) indica prioridades. Fachada e cavalete do lote 21 ainda eram candidatos nesta base. Último saldo documentado em P3a de 183,6 créditos. Próxima verificação nas três propriedades, com comparações e provas de circulação.
 
+### P3b / 2g | 16/12/2026 | Revisão visual do lote 21 (itens 1–4 de Yan)
+
+- **Integrado (candidato, aguarda aceite de Yan):** fachadas p21 (mercearia, casa do Teo, oficina) · soleira livre da Lúcia · interior da mercearia em terracota e verde-sálvia · luz noturna das fachadas p21. Tudo arte PixelLab; scripts só integram.
+- **Evidência em cena (mesma coordenada, 12h00, sol, avatar feminino, 1170×540):** `Obsidian/producao/lote21/antes_depois/par_{lucia,teo,bento,praca}_z1.png` (zoom de partida) e `_z0.5.png` (lote inteiro, telhados completos); `Obsidian/producao/lote21/interiores_lado_a_lado_jogo.png` (três salas em jogo); vídeo da ida e volta pelas três propriedades com analógico, toque, Lúcia e Bento (564 quadros, 10 fps): `Obsidian/producao/lote21/video/rota_tres_propriedades_feminino.mp4`. Antes = `16828090`; depois = HEAD da branch.
+- **Bugs reais achados pelo espelho/CI e corrigidos:** (a) mercearia e casa do Teo perderam a luz noturna ao trocar a fachada (`luz_varanda.gd` exigia a textura antiga) → janelas e luz de entrada refeitas para 120×97 e 108×95; (b) três árvores do lote 21 invadiam trilhas e testes de pegada (`v21_arv2`, `v21_arv4`, `v21_arv6` → 35,9 / 25,19 / 14,3); (c) `rua_lucia.gd` ainda afirmava a arte antiga; (d) teste de soleira passou a ignorar o brilho aditivo (`Vidro`, `LuzDaEntrada`), que não é obstáculo.
+- **Testes executados:** ver o resultado do espelho de CI e do CI remoto na linha abaixo (preenchida na publicação).
+- **Saldo PixelLab:** 158,6 (rodada: piso da Lúcia 5,0 rejeitado por losangos transparentes; dois tilesets de 1,0). CONC_001 (9,0) segue sem origem.
+- **Não resolvido:** transição pedra→terra da praça; croma das fachadas 0,45 (DIVERGENTE); camada de moradores no vídeo só do avatar feminino; aparelho físico, toque real e semana de veterano não testados.
+
 ### Histórico anterior
 **Correção de direção (Yan, 15/12/2026): a casa do jogador (`casa_d`, fachada e interior) é a referência de traço do jogo inteiro; não foi alterada.** Critério, exemplos e medições em `Obsidian/GUIA_TRACO_CASA_D.md` e `tools/check_traco.py` (relata 26 artes de fachada/interior que destoam: só a casa_d tem contorno escuro fechado, 90 cores e textura densa; as demais têm 10–31 cores, 0 pixel quase preto e áreas lisas).
 **P1 · Casa das Poedeiras (galinheiro) — integrada como candidato, MAS SINALIZADA PARA SUBSTITUIÇÃO** (traço liso, divergente da casa_d; origem do gabarito de massa desenhado por script `tools/guias/` a confirmar por Yan sob a regra "nada desenhado por código"; os pixels finais são do PixelLab). Permanece na cena só porque a alternativa é a capoeira vermelha já reprovada.
