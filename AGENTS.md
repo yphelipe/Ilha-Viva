@@ -145,3 +145,6 @@ Consultar Obsidian/MM33_CIRCUITOS.md. Preservar dez perfis de vegetação, solei
 
 ## MM34-C | Unidade de estilo e vida comunitária
 Ler Obsidian/MM34_VIDA_E_REGUA.md. Identidade individual exige uma linguagem gráfica comum. Antes de séries ou animações, confrontar todos os corpos e animais no mesmo palco 1:1 do Godot com o acabamento casa_d e as proporções do jogo, sem reescala individual. Executar tools/check_apoio_mm34.py e tools/regua_mm34.gd, inspecionar os pés e o movimento, obter aceite de Yan. Lote MM34 encerrado com 16 rejeições, sem uso como referência. Preservar a autonomia animal da base validada. Rodar mm34_tests para canteiros, família, jantar, manejo e saves.
+
+## Revisão global do acervo e das próximas missões (16/12/2026)
+Aplicar a [referência contínua da Wiki por assunto](Obsidian/MENTE_DO_JOGO.md) em todas as missões, incluindo conteúdo já integrado. Conferir o uso dos terrenos, cercas, acessos e texturas na cena inteira. Registrar a fonte, o ganho para o jogador e o teste no diário.

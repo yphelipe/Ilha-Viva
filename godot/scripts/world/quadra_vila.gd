@@ -95,6 +95,22 @@ static func saia_de_terra(chao:Node2D, area:Rect2i, semente:int):
 	sp.position=area.position
 	chao.add_child(sp)
 
+# Reutiliza a madeira da própria fachada PixelLab, sem
+# alterar o PNG, a escala, o pivô de oclusão ou a célula da porta.
+static func fachada_terrea(fonte:Image) -> Image:
+	if fonte.get_size()!=Vector2i(108,95):
+		push_error("Rever recortes da fachada de Teo")
+		return fonte
+	var casa:=Image.create(108,95,false,fonte.get_format())
+	casa.blit_rect(fonte,Rect2i(0,0,108,77),Vector2i(0,18))
+	# Retira o corrimão, recompõe o revestimento e fecha o rodapé.
+	casa.blit_rect(fonte,Rect2i(48,45,10,13),Vector2i(19,63))
+	casa.blit_rect(fonte,Rect2i(48,58,10,14),Vector2i(19,76))
+	casa.blit_rect(fonte,Rect2i(45,63,13,9),Vector2i(6,81))
+	casa.blit_rect(fonte,Rect2i(31,72,24,5),Vector2i(5,90))
+	casa.blit_rect(fonte,Rect2i(5,46,1,14),Vector2i(5,76))
+	return casa
+
 static func corpo(w:Object, id:String) -> Sprite2D:
 	return w.objetos_nodes[id].get_child(-1)
 
@@ -142,22 +158,27 @@ func montar(w:Object):
 	sacaria=anexar(loja,"oficio_rua_safra",100,-27)
 	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
-	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
-	# O estrado sob o peixe e a pequena varanda usam as mesmas tábuas lavadas.
+	# A divisa ocupa só as três células já sólidas do varal da loja.
+	var varal:=corpo(w,"vvaral")
+	var divisa:=Node2D.new()
+	divisa.show_behind_parent=true
+	varal.add_child(divisa)
+	w._linha_cerca(divisa,Art.tex("sprites/cerca_h"),varal.texture.get_height()-17,48)
+	anexar(varal,"mov_rural_balde",4,-28)
+	# Tábuas só no secador. A casa assenta diretamente na terra.
 	saia_de_terra(w.terreno,Rect2i(54*16-10,9*16-10,3*16+22,16+10),71)
-	saia_de_terra(w.terreno,Rect2i(58*16-4,11*16-8,6*16+16,16+12),72)
+	saia_de_terra(w.terreno,Rect2i(58*16-2,11*16-6,112,14),72)
 	estrado(w.terreno,Vector2i(54*16,9*16-6),3,"naval")
-	estrado(w.terreno,Vector2i(58*16+4,11*16-2),6,"naval")
 	var teo:=corpo(w,"casa_teo")
-	rede=anexar(teo,"oficio_rua_arrasto",61,-39)
-	cofo=anexar(teo,"teo_int_cesto",53,-20)
+	teo.texture=ImageTexture.create_from_image(fachada_terrea(teo.texture.get_image()))
+	rede=anexar(teo,"oficio_rua_arrasto",61,-28)
+	cofo=anexar(corpo(w,"vrack"),"teo_int_cesto",25,-19)
 	anexar(corpo(w,"vbarco"),"moirao_amarra_mm48",30,-32)
 	# Bento tem dois fluxos. Balcão junto à porta e pátio de carga a leste.
 	var oficina:=corpo(w,"oficina")
 	estrado(w.terreno,Vector2i(64*16+2,18*16-2),7,"oficina",11)
-	ferramentas=anexar(oficina,"oficio_rua_ferragens",8,-44)
-	anexar(oficina,"oficio_rua_tornos",7,-23)
-	reserva=anexar(oficina,"lenha_f1",34,-21)
+	ferramentas=anexar(oficina,"oficio_rua_ferragens",10,-35)
+	reserva=anexar(corpo(w,"vlenha1"),"lenha_f1",0,-32)
 	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
 	var padaria:=corpo(w,"padaria")
 	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
@@ -168,7 +189,6 @@ func montar(w:Object):
 	sombra.position=Vector2(11,18)
 	fornada.add_child(sombra)
 	anexar(padaria,"oficio_rua_manjerona",0,-24)
-	anexar(teo,"oficio_rua_cordame",1,-28)
 	var moinho:=corpo(w,"moinho")
 	anexar(moinho,"oficio_rua_tina",75,-32)
 	anexar(moinho,"oficio_rua_despejo",10,-28)

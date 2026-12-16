@@ -29,3 +29,15 @@ Decisão permanente de Yan, 16/12/2026. Vale para cada novidade e revisão das 3
 ## Registro
 
 No início de cada tarefa, preencher o modelo mostrado por `python3 tools/missoes.py` em uma nota do diário. Ao fechar, usar os campos A e B para as provas e registrar o resultado comparado. Uma nota não avança a fila. Nenhuma hipótese acima é uma entrega concluída.
+
+## Referência contínua para as 32 missões e revisão do acervo
+
+Decisão de Yan, 16/12/2026. Usar o [índice de imagens](https://stardewvalleywiki.com/Category:Images) junto com a página de funcionamento de cada assunto. Vale também para o que já existe. Em cada missão, escolher a cena ou ação equivalente, registrar a fonte e uma diferença observável, corrigir no jogo e verificar se a experiência melhorou. Manter imagem, mapa, personagens e regras próprias da ilha. Criar arte nova no PixelLab quando a composição com o acervo não resolver.
+
+* **Lotes e caminhos.** Estudar [cercas](https://stardewvalleywiki.com/Wood_Fence), [portões](https://stardewvalleywiki.com/Gate), [mapas](https://stardewvalleywiki.com/Farm_Maps) e [casa](https://stardewvalleywiki.com/Farmhouse). Desenhar primeiro o percurso rua, entrada, porta e quintal. Posicionar serviço e estoque fora desse percurso. Alternar trecho de cerca, vegetação, mudança de piso e limite natural conforme o uso de cada casa. Conferir se as pontas das cercas terminam em postes e se os vãos admitem passagem nos dois sentidos. Não fechar a vila em retângulos iguais.
+* **Arquitetura e interiores.** Verificar escala da porta com o morador, encontro da parede com o solo, recuos, função dos cômodos, circulação e leitura de móveis em movimento. Comparar de dia e à noite.
+* **Fazenda, animais e economia.** Acompanhar um ciclo de obtenção, manejo, transformação e venda. Conferir estados visíveis, custo, retorno, clima e troca de estação.
+* **Moradores, narrativa e eventos.** Confrontar agenda, expressões, diálogos e consequências. Testar chegada fora de hora, reencontro e recarga.
+* **Interface, som e controles.** Testar a mesma tarefa no Android em paisagem, com toque e analógico, com e sem som. Registrar o que a tela comunica sem ajuda e conferir legibilidade, salvamento e retomada.
+
+Manter provas antes e depois com mesma câmera, hora e escala. Distinguir teste de código, captura em jogo e experiência no aparelho. Aplicar a revisão também aos outros sistemas descritos no GDD.

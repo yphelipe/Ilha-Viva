@@ -23,6 +23,14 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-16T16:16-03:00 · jarbas/revisao-vila-wiki
+
+Vila em revisão. Teo térreo, reserva no pátio do Bento, divisa no varal da Lúcia. SOLEIRA_TEO_OK. Godot 4.8 headless M04_CURTO=1 nos dois avatares com toque e analógico. Falta conferir composição em movimento e Android. Regra da Wiki estendida ao acervo e às 32 missões.
+
+### 2026-12-16T16:14-03:00 · a3d3635
+
+Revisão da vila. Wiki Fish Shop e Farmhouse, leitura do acesso. Verificar base de Teo e lenha de Bento na captura de Yan, preservar portas e testar rotas com ambos.
+
 ### 2026-12-16T12:53-03:00 · 7f36ed66+correção CI
 
 Claude, Missão 03B (M02/M03 seguem parciais; M04 é a próxima): praça com borda irregular por processamento do praca_f1 (tilesets praca_f2/f3 rejeitados, 2,0 créditos), saia de terra no estrado do Teo, sombras de contato, 12 plantas decorativas, rota por avatar (feminino e masculino ARQUITETURA_OK, 564 quadros), antes/depois 1x e 0,5x dia e noite, croma reavaliado (Teo 0,34x abaixo do p10). CI do MM49 falhou em base_costa_mm39 por contagem fixada de objetos, corrigida e provada local; espelho ganhou --render. Sem aceite de Yan, sem aparelho físico.
