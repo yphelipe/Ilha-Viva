@@ -120,9 +120,10 @@ const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
-	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
-	"casa_teo": {"arte":"sprites/oficio_rua_varanda", "ancora":"canto", "ox":5},
-	"oficina": {"arte":"sprites/oficio_rua_encaixes", "ancora":"canto", "ox":8},
+	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
+	"mercearia": {"arte": "sprites/fachada_mercearia_p21", "ancora": "canto", "ox": 12},
+	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
+	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
@@ -151,10 +152,11 @@ const SPRITES := {
 	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
 	"lenha": {"arte": "sprites/lenha_f1", "ancora": "canto"},
+	"reserva_lenha": {"arte": "sprites/lenha_f1", "ancora": "canto", "ox": -6},   # M04 adendo 2: reserva do Bento na lateral oeste do lote (centrada na coluna 62)
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
 	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/oficio_pesqueiro_capoeira", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
+	"galinheiro": {"arte": "sprites/galinheiro_casa_poedeiras", "ancora": "canto", "ox": 2},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 13..34 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pomar": {"arte": "sprites/arvore_fruta_f1", "ancora": "pe"},       # MM13: laranjeira colhivel (estado f1 com fruta / f2 sem fruta)
@@ -201,7 +203,7 @@ const SOMBRAS := {
 	"mesa_mares": {"rx":14.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_canteiro": {"rx":21.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_entregas": {"rx":10.0,"ry":3.0,"a":0.30,"dy":1.0},
-	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
+	"arvore": {"rx": 16.0, "ry": 5.0, "a": 0.28, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
 	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.28, "dy": 1.0},
 	"bananeira": {"rx": 11.0, "ry": 3.5, "a": 0.2, "dy": 1.0},
@@ -236,9 +238,9 @@ const SOMBRAS := {
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
-	"mercearia": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"mercearia": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
+	"casa_teo": {"rx": 46.0, "ry": 2.5, "a": 0.22, "dy": 0.0},
+	"oficina": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
 	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"barranco":{"rx":21,"ry":3,"a":0.30,"dy":0.0},
@@ -266,10 +268,11 @@ const SOMBRAS := {
 	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"barco": {"rx": 18.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"lenha": {"rx": 11.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
+	"reserva_lenha": {"rx": 11.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"varal": {"rx": 20.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
 	"mesa_feira": {"rx": 18.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"cerca_quebrada": {"rx": 17.0, "ry": 2.5, "a": 0.12, "dy": 1.0},
-	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"galinheiro": {"rx": 42.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
 	"composteira": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
@@ -374,9 +377,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="bambu_v2":
 			# Mesmo pé de colisão. A touceira baixa abre a vista das pás.
 			tx=Art.tex("sprites/oficio_mangue_bambuzal")
-		if o.id=="mercearia":
-			tx=preload("res://scripts/world/oficios_art.gd").new().venda(tx)
-		elif o.id=="placa":
+		if o.id=="placa":
 			tx=Art.tex("sprites/oficio_mercearia_catalogo")
 		elif o.id=="placa_povoado":
 			tx=Art.tex("sprites/oficio_mercearia_feirinha")
@@ -385,8 +386,7 @@ func iniciar(s: Object) -> void:
 		if o.id in ["mb_mangueira_080","mb_mangueira_037","mb_mangueira_118"]: tx=Art.tex("sprites/oficio_rota_ramagem")
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		if o.id=="padaria": tx=fornada.telhas(tx)
-		if o.id=="oficina": tx=ImageTexture.create_from_image(preload("res://scripts/world/oficios_art.gd").telheiro(tx))
-		if o.id=="galinheiro": tx=ImageTexture.create_from_image(preload("res://scripts/world/aviario_view.gd").fachada(tx))
+		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
@@ -687,6 +687,10 @@ func _assa_materiais(L: Object, base: Image) -> void:
 				if not piso.is_empty():
 					return piso==classe
 			return L.material_terreno(c) == classe
+		# A praca assenta numa camada propria para a borda poder se desfiar
+		# sem tocar na terra e na grama ja assadas embaixo.
+		var camada: Image = Image.create(base.get_width(),base.get_height(),false,Image.FORMAT_RGBA8) if classe=="praca" else null
+		var blocos := {}
 		for j in range(L.h + 1):
 			for i in range(L.w + 1):
 				var k: String = _chave_tile({},i,j,upper)
@@ -695,7 +699,17 @@ func _assa_materiais(L: Object, base: Image) -> void:
 				var im: Image = mats[k]
 				if classe=="servico" and i>=72 and i<=77 and j>=13 and j<=21:
 					im=VilaAcostamento.carga(im,Vector2i(i,j),desgaste)
-				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(i*T-T/2,j*T-T/2))
+				var destino := Vector2i(i*T-T/2,j*T-T/2)
+				if camada != null:
+					camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+					for qy in 2:
+						for qx in 2:
+							blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
+				else:
+					base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+		if camada != null:
+			MateriaisTerreno.desfiar_borda(camada,blocos)
+			base.blend_rect(camada,Rect2i(Vector2i.ZERO,camada.get_size()),Vector2i.ZERO)
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:

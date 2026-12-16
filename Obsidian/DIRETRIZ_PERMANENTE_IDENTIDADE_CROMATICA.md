@@ -52,3 +52,12 @@ Esta branch parte de 9c242cb e não inclui receitas flexíveis/beneficiamento de
 ## Retomada MM32-J3a | 12/12/2026
 
 CI 49022466601 de e439995 falhou na etapa QA em cena real, ao carregar regioes_visuais_tests.gd: Godot 4.6.3 não infere o tipo de q quando o deslocamento vem de um Array sem tipo. Correção: declarar q como Vector2i e converter explicitamente off. Não foram relaxadas as verificações de limites, transições, save ou comparações visuais. A nova CI deve ser conferida antes de integrar. Zero créditos PixelLab; nenhuma arte promovida.
+
+
+## Paleta medida e revisão retroativa | 16/12/2026 (decisão de Yan, permanente)
+
+1. A paleta foi **medida** nas 83 referências (pixels de cenário sem HUD/texto/bordas; sombra P5–25, base P40–60, luz P80–97 em OKLab por material/estação/luz; acentos preservados) e vive em `PALETA_STARDEW_MEDIDA.md` (HEX, imagens de origem, lacunas, ruídos conhecidos), `paleta_stardew_medida.json` e `producao/paleta_stardew/prancha_paleta.png`. Lacunas são declaradas, nada foi inventado.
+2. Uso: orientar PixelLab pelos HEX por material, estação e luz; nunca enviar pixels de terceiros ao gerador; nenhum filtro global por código; validar a primeira aplicação no zoom do jogo contra a referência e com antes/depois em luz comparável.
+3. **Aplica-se ao jogo inteiro**, inclusive ao já feito ou aprovado: mapas, regiões, estações, terreno, água, vegetação, culturas, fachadas, interiores, móveis, personagens, retratos, animais, itens, ferramentas, animações, efeitos, luz, clima, menus, HUD, ícones, diálogos e cenas de história. Compatível fica; divergente é corrigido por PixelLab (orçamento autorizado, sem compras) preservando contraste, leitura e identidade.
+4. Inventário retroativo por conjunto (estado, evidência, pendência) em `AUDITORIA_PALETA_JOGO.md`, gerado por `tools/auditar_paleta_jogo.py`; a revisão global não termina com só a vila concluída.
+5. Complemento de arquitetura/organização espacial (lotes, entradas alinhadas ao interior, recuos, quintal com função do morador, cercas com propósito, portões ligados a trilhas, transições de terreno/vegetação por ambiente) é critério permanente na revisão de cada lote; começou pelos lotes de Lúcia, Bento e Teo e a cobertura das outras regiões está no mesmo inventário.

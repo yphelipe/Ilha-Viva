@@ -19,6 +19,10 @@ Direção artística **fechada**. Não existe outra direção, não se misturam 
 - Detalhes, matriz de conformidade e pendências: `Obsidian/DIRETRIZ_ARTISTICA_STARDEW.md` (regra central) e `Obsidian/00_CHECKPOINT.md`.
 - O Yan não repete esta regra. Aplicar em **toda** decisão artística e integração, em todas as retomadas, inclusive comandos curtos de continuidade.
 
+## Diretriz permanente de Yan | Stardew Valley Wiki + 83 referências (desde a M04)
+
+Usar a Stardew Valley Wiki, índice de imagens https://stardewvalleywiki.com/Category:Images, **junto das 83 referências**, para identificar lacunas do roteiro e orientar criações **originais** em construções, interiores, relevo, água, vegetação, estações, cultivos, animais, pesca, personagens, animações, itens, interface, economia e progressão. Em cada missão: consultar a referência pertinente e registrar no diário e no relatório o **link realmente consultado**, o **princípio observado**, a **solução própria da ilha** e **como validou**. Preservar a identidade de Madagascar e a arte própria 100% PixelLab; **não importar recursos da Wiki** (nem imagem, nem recorte, nem paleta por pixel, nem envio ao gerador). Se faltar acesso, registrar a limitação e não afirmar comparação não feita. Procedimento, modelo de registro, índice por tema e mapa de lacunas por missão em `Obsidian/DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md`. Já aplicada na revisão do Teo e do Bento (Category:Building_images e Category:Pelican_Town_images; base no chão, proporção e acessos, antes e depois com interface móvel visível).
+
 ## Demais regras vigentes
 - Sem combate do jogador; ecologia e manejo não violento. Godot 4.6.3, Android paisagem, offline.
 - Gate de qualidade (pente-fino): reproduzir, corrigir a causa, provar regressão, validar em cena/aparelho, relatar evidências; nunca declarar conclusão sem prova; pendências cumulativas honestas.

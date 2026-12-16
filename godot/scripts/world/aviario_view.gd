@@ -49,6 +49,18 @@ func montar(mundo:Node2D)->Array:
 		if d[0]=="palhada": postura=peca(no,"postura",13,-5)
 		mundo.add_child(no)
 		nos.append(no)
+	# Producao 15/12/2026: sacos de racao e barril de agua encostados na parede (mobiliario aprovado, bloqueiam celulas 5 e 7).
+	for d in [["sprites/mov_loja_sacos",90,64],["sprites/mov_benef_barril",120,64]]:
+		var dec:=Node2D.new()
+		dec.position=Vector2(d[1],d[2])
+		dec.add_child(Sombra.new(10,2,0.28))
+		var spd:=Sprite2D.new()
+		spd.texture=Art.tex(d[0])
+		spd.centered=false
+		spd.offset=Vector2(-floorf(spd.texture.get_width()/2.0),-spd.texture.get_height())
+		dec.add_child(spd)
+		mundo.add_child(dec)
+		nos.append(dec)
 	# A reserva fica sobre a travessa no topo do ninho. Nenhum objeto no chão livre.
 	saco=peca(nos[0],"milheto",-14,-25)
 	for x in [122]:

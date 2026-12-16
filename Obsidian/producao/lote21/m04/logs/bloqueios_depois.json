@@ -1,0 +1,436 @@
+{
+	"invisiveis": [
+		{
+			"alcancavel": true,
+			"celula": "(62, 5)",
+			"folga_px": 12,
+			"id": "casa_teo"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(63, 6)",
+			"folga_px": 6,
+			"id": "casa_teo"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(64, 6)",
+			"folga_px": 12,
+			"id": "casa_teo"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(45, 11)",
+			"folga_px": 12,
+			"id": "mercearia"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(44, 12)",
+			"folga_px": 12,
+			"id": "mercearia"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(65, 12)",
+			"folga_px": 16,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(66, 12)",
+			"folga_px": 12,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(67, 12)",
+			"folga_px": 8,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(68, 12)",
+			"folga_px": 6,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(69, 12)",
+			"folga_px": 6,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(71, 12)",
+			"folga_px": 8,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(64, 13)",
+			"folga_px": 16,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(65, 13)",
+			"folga_px": 12,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": true,
+			"celula": "(64, 14)",
+			"folga_px": 6,
+			"id": "oficina"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(99, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(100, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(101, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(102, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(103, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(104, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(105, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(106, 35)",
+			"folga_px": 48,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(99, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(100, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(101, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(102, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(103, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(104, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(105, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(106, 36)",
+			"folga_px": 32,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(99, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(100, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(101, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(102, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(103, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(104, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(105, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		},
+		{
+			"alcancavel": false,
+			"celula": "(106, 37)",
+			"folga_px": 12,
+			"id": "tinturaria"
+		}
+	],
+	"por_causa": {
+		"agua": 2643,
+		"cerca": 6,
+		"objeto": 1120
+	},
+	"sem_sprite": [
+		{
+			"celula": "(5, 18)",
+			"id": "cerca_5"
+		},
+		{
+			"celula": "(6, 18)",
+			"id": "cerca_6"
+		},
+		{
+			"celula": "(7, 18)",
+			"id": "cerca_7"
+		},
+		{
+			"celula": "(8, 18)",
+			"id": "cerca_8"
+		},
+		{
+			"celula": "(9, 18)",
+			"id": "cerca_9"
+		},
+		{
+			"celula": "(10, 18)",
+			"id": "cerca_10"
+		},
+		{
+			"celula": "(11, 18)",
+			"id": "cerca_11"
+		},
+		{
+			"celula": "(12, 18)",
+			"id": "cerca_12"
+		},
+		{
+			"celula": "(13, 18)",
+			"id": "cerca_13"
+		},
+		{
+			"celula": "(14, 18)",
+			"id": "cerca_14"
+		},
+		{
+			"celula": "(15, 18)",
+			"id": "cerca_15"
+		},
+		{
+			"celula": "(16, 18)",
+			"id": "cerca_16"
+		},
+		{
+			"celula": "(17, 18)",
+			"id": "cerca_17"
+		},
+		{
+			"celula": "(18, 18)",
+			"id": "cerca_18"
+		},
+		{
+			"celula": "(21, 18)",
+			"id": "cerca_21"
+		},
+		{
+			"celula": "(22, 18)",
+			"id": "cerca_22"
+		},
+		{
+			"celula": "(23, 18)",
+			"id": "cerca_23"
+		},
+		{
+			"celula": "(24, 18)",
+			"id": "cerca_24"
+		},
+		{
+			"celula": "(25, 18)",
+			"id": "cerca_25"
+		},
+		{
+			"celula": "(26, 18)",
+			"id": "cerca_26"
+		},
+		{
+			"celula": "(27, 18)",
+			"id": "cerca_27"
+		},
+		{
+			"celula": "(28, 18)",
+			"id": "cerca_28"
+		},
+		{
+			"celula": "(29, 18)",
+			"id": "cerca_29"
+		},
+		{
+			"celula": "(30, 18)",
+			"id": "cerca_30"
+		},
+		{
+			"celula": "(31, 18)",
+			"id": "cerca_31"
+		},
+		{
+			"celula": "(32, 18)",
+			"id": "cerca_32"
+		},
+		{
+			"celula": "(33, 18)",
+			"id": "cerca_33"
+		},
+		{
+			"celula": "(34, 18)",
+			"id": "cerca_34"
+		},
+		{
+			"celula": "(35, 18)",
+			"id": "cerca_35"
+		},
+		{
+			"celula": "(36, 18)",
+			"id": "cerca_36"
+		},
+		{
+			"celula": "(37, 18)",
+			"id": "cerca_37"
+		},
+		{
+			"celula": "(85, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(86, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(87, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(88, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(89, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(90, 60)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(85, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(86, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(87, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(88, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(89, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(90, 61)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(85, 62)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(86, 62)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(87, 62)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(88, 62)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(89, 62)",
+			"id": "casa_redes"
+		},
+		{
+			"celula": "(90, 62)",
+			"id": "casa_redes"
+		}
+	],
+	"total_objeto": 1120
+}

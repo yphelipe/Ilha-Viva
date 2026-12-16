@@ -68,5 +68,25 @@
     "boundary_amplitude": 0.15,
     "shape_seed": 61,
     "seed": 6013
+  },
+  "praca_f2": {
+    "lower_description": "packed warm brown village dirt with fine grain and tiny embedded pebbles, flat matte earth, basic two-tone light and shadow",
+    "upper_description": "village square cobblestone paving of tightly fitted rounded gray and warm tan stones with dark earthy joints, basic two-tone light and shadow",
+    "transition_description": "loose broken cobblestones and scattered pebbles crumbling irregularly into the dirt, uneven worn edge with dirt filling gaps",
+    "transition_size": 0.25,
+    "raggedness": 0.8,
+    "boundary_amplitude": 0.17,
+    "shape_seed": 91,
+    "seed": 4211
+  },
+  "praca_f3": {
+    "lower_description": "packed warm brown village dirt path with subtle embedded pebbles, flat matte earth, basic two-tone light and shadow",
+    "upper_description": "village square cobblestone paving of tightly fitted rounded gray and warm tan stones with dark earthy mortar gaps, basic two-tone light and shadow",
+    "transition_description": "a few small loose gray pebbles and dirt crumbs, soft uneven worn edge, no dark outlines, no cracks",
+    "transition_size": 0.25,
+    "raggedness": 0.7,
+    "boundary_amplitude": 0.14,
+    "shape_seed": 57,
+    "seed": 4311
   }
 }

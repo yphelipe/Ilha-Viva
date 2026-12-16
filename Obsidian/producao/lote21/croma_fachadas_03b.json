@@ -1,0 +1,31 @@
+{
+  "data": "16/12/2026",
+  "missao": "03B",
+  "metodo": "croma medio OKLab (x100) dos pixels opacos por fachada vs construcoes das referencias locais (leitura, nunca vai ao repositorio nem ao gerador); nenhum filtro global",
+  "ref_n": 61,
+  "ref_media": 8.55,
+  "ref_p10": 3.57,
+  "ref_p90": 12.69,
+  "fachadas": {
+    "mercearia_p21": {
+      "croma": 6.22,
+      "razao_vs_media_ref": 0.73,
+      "dentro_p10_p90": true
+    },
+    "casa_teo_p21": {
+      "croma": 2.88,
+      "razao_vs_media_ref": 0.34,
+      "dentro_p10_p90": false
+    },
+    "oficina_p21": {
+      "croma": 6.79,
+      "razao_vs_media_ref": 0.79,
+      "dentro_p10_p90": true
+    },
+    "casa_d": {
+      "croma": 4.68,
+      "razao_vs_media_ref": 0.55,
+      "dentro_p10_p90": true
+    }
+  }
+}

@@ -11,10 +11,16 @@ func conferir(vagas: int, pendentes: int) -> void:
 	var srv = m.world._servico
 	var t = srv.terreiro
 	assert(s.vagas_galinheiro == vagas and int(s.entregas.get("ampliacao",0)) == pendentes)
-	assert(srv.abrigo.is_visible_in_tree() == (vagas >= 6))
+	# Um estado de fachada por vez (arte PixelLab): obra > conjunto abrigo+alpendre > abrigo > fachada base.
+	assert(srv.abrigo.is_visible_in_tree() == (vagas >= 6 and vagas != 8 and not (pendentes > 0 and vagas + 2*pendentes == 8)))
+	var fachada_visivel := 0
+	for estado in [srv.abrigo, srv.terreiro.obra_ninho, srv.terreiro.obra_saida, srv.terreiro.alpendre]:
+		if estado.is_visible_in_tree():
+			fachada_visivel += 1
+	assert(fachada_visivel <= 1)
 	assert(t.alpendre.is_visible_in_tree() == (vagas == 8))
 	assert(t.obra_ninho.is_visible_in_tree() == (pendentes > 0 and vagas == 4))
-	assert(t.obra_saida.is_visible_in_tree() == (pendentes > 0 and vagas + 2*pendentes == 8))
+	assert(t.obra_saida.is_visible_in_tree() == (pendentes > 0 and vagas == 6 and vagas + 2*pendentes == 8))
 	assert(t.ovos.is_visible_in_tree() == (s.ovos_prontos > 0))
 	assert(t.lote.is_visible_in_tree() == (s.ovos_prontos > 1))
 	assert(s.bando.acesso == Vector2i(21,8))

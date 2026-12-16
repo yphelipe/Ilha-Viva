@@ -1,0 +1,15 @@
+ESPELHO_OK     27.7s Migrar quatro partidas da MM45, percorrer as canções e testar o gesto da roça
+ESPELHO_OK     10.2s Acessos da casa, cerca leste e travessia do Pomar
+ESPELHO_OK    577.5s Caminhar, plantar, dormir, voltar e escolher com ambos
+ESPELHO_FALHA   3.4s Capturar partida e conferir percurso
+   ...   0     0      0      0 --:--:-- --:--:-- --:--:--     0
+     0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+   
+    12 68.4M   12 8903k    0     0  8735k      0  0:00:08  0:00:01  0:00:07 8735k
+    49 68.4M   49 34.0M    0     0  16.8M      0  0:00:04  0:00:02  0:00:02 25.2M
+    86 68.4M   86 59.5M    0     0  19.6M      0  0:00:03  0:00:03 --:--:-- 25.3M
+   100 68.4M  100 68.4M    0     0  20.2M      0  0:00:03  0:00:03 --:--:-- 25.2M
+   replace /tmp/godot-bin/Godot_v4.6.3-stable_linux.x86_64? [y]es, [n]o, [A]ll, [N]one, [r]ename:  NULL
+   (EOF or read error, treating as "[N]one" ...)
+   
+ESPELHO_FIM passos=4 falhas=1

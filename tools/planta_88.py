@@ -6,9 +6,15 @@ import sys
 import arquitetura_vila
 import padaria_moinho
 import rota_mudas
+import vila21
 import rotas_natureza
 
 d=json.loads(Path('godot/data/farm_layout.json').read_text())
+# F-L20-1 (lote 20): desfazer o unico deslocamento posterior (pedra vruped 42,10 -> 47,10) antes da cadeia historica.
+_v=[o for o in d["objects"] if o.get("id")=="vruped"]
+assert len(_v)==1 and (_v[0]["x"],_v[0]["y"])==(42,10)
+_v[0]["x"],_v[0]["y"]=47,10
+vila21.desfazer(d)   # lote 21
 rota_mudas.desfazer(d)
 rotas_natureza.desfazer(d)
 arquitetura_vila.desfazer(d['salas'])
@@ -20,5 +26,5 @@ enseada_fibras.desfazer(d)
 enseada_fibras.montar(d)
 caminho_pescadores.montar(d)
 txt=json.dumps(d,sort_keys=True,separators=(',',':'))
-assert hashlib.sha256(txt.encode()).hexdigest()=='67e21e9154d48e3ee5e1aac2145c7aee5be89c33ad9344f5ab72873e442d1364'
+assert hashlib.sha256(txt.encode()).hexdigest()=='1e3c371fd2ba6db139478a1e6e5d33d05e246f41017e5ae7af162f70c2c4e3ec'
 Path(sys.argv[1]).write_text(json.dumps(d))

@@ -2,15 +2,16 @@
  "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
  "aprovados": [
   "godot/art/characters/fazendeira_b/",
+  "godot/art/sprites/casa_d.png",
   "tools/guias/"
  ],
  "reprovados": {
   "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
   "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
   "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",
-  "godot/art/sprites/casa_d": "casa: candidata a eliminatoria, nao auditada",
   "godot/art/sprites/fachada_casad_p5": "REPROVADA MM17 (H1_fachada_casad_p5): gabarito (init 300) so repete o gabarito: cores chapadas, ignora paleta e descricao; pior que casa_teo_v2",
-  "godot/art/sprites/fachada_casad_p6": "REPROVADA MM17 (H1_fachada_casad_p6): gabarito (init 110) ainda chapado, telhado cinza e paredes lisas; nao herda o acabamento da casa_d"
+  "godot/art/sprites/fachada_casad_p6": "REPROVADA MM17 (H1_fachada_casad_p6): gabarito (init 110) ainda chapado, telhado cinza e paredes lisas; nao herda o acabamento da casa_d",
+  "tools/guias/galinheiro_producao_e.png": "gabarito de massa desenhado por script (nao PixelLab): proibido como init_image/referencia (decisao de Yan, 15/12/2026)"
  },
  "paletas": {
   "personagem": [
@@ -58,11 +59,13 @@
    "prefixo_id": "fachada_casad_",
    "campos": [
     "/color_image",
-    "/style_image"
+    "/style_image",
+    "/reference_image"
    ],
    "endpoints": [
     "/create-image-pixflux",
-    "/create-image-bitforge"
+    "/create-image-bitforge",
+    "/edit-image-pro-flash"
    ],
    "lotes": [
     "H1",
@@ -71,7 +74,18 @@
     "H4"
    ],
    "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
-   "nota": "Somente acabamento de fachadas novas; paleta ou style Bitforge. Nao init, nao interiores, nao aprovacao artistica."
+   "nota": "Somente acabamento de fachadas novas; paleta ou style Bitforge. Nao init, nao interiores, nao aprovacao artistica.",
+   "prefixos_id_extra": [
+    "p20_"
+   ],
+   "autorizada_por_extra": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "categorias_extra": [
+    "objetos_ui",
+    "vegetacao_terreno"
+   ],
+   "familias_extra": [
+    "objeto"
+   ]
   },
   "godot/art/characters/lucia/Idle_rotations_south.png": {
    "sha256": "b6b64e061dda642e4b1f1a99cf4c3331925275fd357cc9b8da47513060e0f530",
@@ -111,6 +125,516 @@
    ],
    "autorizada_por": "Jarbas, direção delegada por Yan, após revisar 9d80d14 a 1× e 2×.",
    "nota": "Só Bako para direções e caminhada. Pixels nativos de 22 × 30, apoio em y30."
+  },
+  "art_candidatos/proflash/galinheiro_pf_c4.png": {
+   "sha256": "f73b598c5a8abb801de5acac7e5f016b1cba3a6d100c922f20d939688afce419",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "galinheiro_pf_amp_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: corrigir com arte 100% PixelLab as pecas antigas da ampliacao do galinheiro; saldo normal e o unico limite",
+   "nota": "Somente estados de ampliacao/obra da Casa das Poedeiras por edicao PixelLab (origem: create-image-pro-flash com style_image=casa_d, H3_galinheiro_pf_c4). Nao e aprovacao artistica; Yan aprova."
+  },
+  "art_candidatos/proflash/galinheiro_pf_amp_abrigo.png": {
+   "sha256": "9781c5df0e89e09ae17fecd8782cb9d5188a7d2b10eac91a9f9067fee75108af",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "galinheiro_pf_amp_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: corrigir com arte 100% PixelLab as pecas antigas da ampliacao do galinheiro; saldo normal e o unico limite",
+   "nota": "Somente estados de ampliacao/obra da Casa das Poedeiras por edicao PixelLab (origem: edit-image-pro-flash de H3_galinheiro_pf_c4). Nao e aprovacao artistica; Yan aprova."
+  },
+  "art_candidatos/proflash/galinheiro_pf_c5.png": {
+   "sha256": "abdcf63896f243667ed26f0b7ddcc9f2f4c05dede2c95321c9f4aca790e33574",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "galinheiro_pf_amp_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: corrigir com arte 100% PixelLab as pecas antigas da ampliacao do galinheiro; saldo normal e o unico limite",
+   "nota": "Somente estados de ampliacao/obra da Casa das Poedeiras por edicao PixelLab (origem: create-image-pro-flash com style_image=casa_d, H3_galinheiro_pf_c5). Nao e aprovacao artistica; Yan aprova."
+  },
+  "art_candidatos/proflash/galinheiro_pf_amp_g_abrigo.png": {
+   "sha256": "da6dd6a116158fce6a314b82ccb9353ee5ed1f323445015a97eb1160aa8e83d5",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "galinheiro_pf_amp_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: corrigir com arte 100% PixelLab as pecas antigas da ampliacao do galinheiro; saldo normal e o unico limite",
+   "nota": "Somente estados de ampliacao/obra da Casa das Poedeiras por edicao PixelLab (origem: edit-image-pro-flash de H3_galinheiro_pf_c5). Nao e aprovacao artistica; Yan aprova."
+  },
+  "godot/art/sprites/mercearia_f5.png": {
+   "sha256": "16b77ada8fcee18b5291e57b9a8408b252e89b6e560da10791f96f3f573c271d",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/oficio_rua_varanda.png": {
+   "sha256": "b357174c9da02b2095c3b62c7fe4f0352565b99bc42f44e13fd3a0a18dbcb8ec",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/oficio_rua_encaixes.png": {
+   "sha256": "de43afbd289ef6e51939214775bb30551b9e96c5b47c0f4a5734e6b67e10340b",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/interior_mercearia_f1.png": {
+   "sha256": "e637c3b8ced268e499ea677ccf246437b57694bed1c3c8e21fac348b2f3d8661",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/interior_teo_f1.png": {
+   "sha256": "b4202288e651c01e4f8b2e93fc6a60d18c3efcab5bd4918127c64c660918945a",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/interior_oficina_f1.png": {
+   "sha256": "d5ee30cf787734b43230d27c848449e81c4027b254ab468c8fe056e46fef0f52",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/teo_int_cama.png": {
+   "sha256": "e27908af5483e67ed2faa0fd98f992643cff2fd33d1889c088b620fe578ab20d",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/teo_int_mesa.png": {
+   "sha256": "56a2facc954d9f5aa6772461a78e03e7bf6db86d75dcdae9b9040835af6ca665",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/teo_int_fogao.png": {
+   "sha256": "98c1cd8aab184d86731c7e7626b731fe2db29f6863ff4614da7047da41a7cef5",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/mov_rural_cocho.png": {
+   "sha256": "cc29c956d7570bce57d5fb64607a57dda08e517a5d58bad7cb96b9b4a69f44cd",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/poco_f1.png": {
+   "sha256": "097a693c1500443ea65cd8f5ed1e400249b645e27d15d9044097d76447227b17",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/lenha_f1.png": {
+   "sha256": "f8fb18bbb189f8d5edb8f0791d61885445003a8df255178277c0e3bd4c21826a",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/banco_f1.png": {
+   "sha256": "cbe1915306fa68121f531e6e61433aefe374519572f09dcceea7e86119f46de7",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/composteira_vazia.png": {
+   "sha256": "9ee12391b850fb4ef59fa333431c483d9936956a53355d449228f87683f8576f",
+   "familia": "objeto",
+   "categoria": "objetos_ui",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/arvore_a.png": {
+   "sha256": "006a31a60f60ffd210e65139bf0a571e89b68e7fba710badb73634be300f340a",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/pinheiro_a.png": {
+   "sha256": "7780d98c0a6def009a47501c84a5097973a250d88790785a361b13c4ff0fad26",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/arbusto_c.png": {
+   "sha256": "9e0c88183590d9f78c46df8c3dbd459d46a8dfe4eb89cd15a5f23ba2c53d404a",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/junco_b.png": {
+   "sha256": "3c947246d40c95fb16be3615cb6eaaae7f5f578afce9ff50f2ef552b0b128c83",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/coqueiro_f1.png": {
+   "sha256": "c6ca5c24296d9a210a1b04893bd57e957e2e251010db2a6e6cfaaf20bd941855",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "godot/art/sprites/baoba_f1.png": {
+   "sha256": "e51367b73272c048baaeb46512c6722c716acf294cea348a751063dbea6be0eb",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/mercearia_f5.png": {
+   "sha256": "16b77ada8fcee18b5291e57b9a8408b252e89b6e560da10791f96f3f573c271d",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/oficio_rua_varanda.png": {
+   "sha256": "b357174c9da02b2095c3b62c7fe4f0352565b99bc42f44e13fd3a0a18dbcb8ec",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/oficio_rua_encaixes.png": {
+   "sha256": "de43afbd289ef6e51939214775bb30551b9e96c5b47c0f4a5734e6b67e10340b",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/junco_b.png": {
+   "sha256": "3c947246d40c95fb16be3615cb6eaaae7f5f578afce9ff50f2ef552b0b128c83",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/coqueiro_f1.png": {
+   "sha256": "c6ca5c24296d9a210a1b04893bd57e957e2e251010db2a6e6cfaaf20bd941855",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
+  },
+  "art_candidatos/lote20/antes/arbusto_c.png": {
+   "sha256": "9e0c88183590d9f78c46df8c3dbd459d46a8dfe4eb89cd15a5f23ba2c53d404a",
+   "familia": "objeto",
+   "categoria": "vegetacao_terreno",
+   "prefixo_id": "p20_",
+   "campos": [
+    "/image"
+   ],
+   "endpoints": [
+    "/edit-image-pro-flash"
+   ],
+   "lotes": [
+    "H3"
+   ],
+   "autorizada_por": "Yan, 15/12/2026: 20 pecas distintas PixelLab (3 fachadas, 3 interiores, 8 moveis/objetos, 6 vegetacao) no traco da casa_d por dentro e por fora; saldo normal e o unico limite",
+   "nota": "Peca antiga de origem PixelLab (ver MANIFEST) usada so como imagem a redesenhar por edicao pro-flash (preserva silhueta/posicoes). Candidato ate aceite de Yan."
   }
  },
  "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."

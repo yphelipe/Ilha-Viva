@@ -1,5 +1,13 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## 16/12/2026 · O primeiro peixe e a última conquista
+
+**Observação.** No [vídeo estudado](REFERENCIA_JORNADA.md#continuidade), o medidor do jogo mostra 100% às 03:01:31. O contador sobreposto ainda indica 48/49. A fazenda aparece com controles às 03:06:30. São marcos distintos. Em Ilha Viva, o código também distingue capturar, vender e entregar o peixe. O quadro consulta a mesma vaga de pedido que o restante da vila.
+
+**Hipótese.** Se o diário indicar a ação seguinte e o local onde realizá-la, quem acabou de vender não tentará entregar o exemplar já vendido. Se a conclusão narrativa for independente das metas opcionais, quem preferiu cuidar das aves poderá rever a vila depois do final sem completar uma coleção de pesca.
+
+**Como conferir.** Jogar [a sequência de Teo](REFERENCIA_JORNADA.md#pesca) com e sem exemplar extra. Medir onde o jogador hesita ou precisa de orientação, incluindo lagoa esgotada e pedido de Lúcia ativo. Repetir a conclusão com coleções pendentes, voltar ao controle e reabrir. Comparar saldos, agenda, contagem de entregas e cena reconhecida. Registro de hipótese para M15, M18, M25 e M28. Resultado em partida ainda pendente.
+
 ## Caminho dos Pescadores · teste a soleira na hora da volta
 
 O teste de ida pela manhã e o teste estático de acessibilidade passavam. A personagem voltava do conserto por volta das 13h30 e ficava presa em casa. A parada de Teo das 12h30 às 14h coincidia com a célula de retorno da porta. O percurso completo revelou a ocupação. A nova parada em (61,12) deixa a saída em (60,12) livre e permite abordar Teo de frente. A regressão confere ambas as células e repete a conversa depois do pagamento e da recarga.

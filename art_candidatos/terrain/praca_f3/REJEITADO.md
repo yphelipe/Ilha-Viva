@@ -1,0 +1,1 @@
+REJEITADO em 16/12/2026 (Missao 03B): geracao PixelLab /create-tileset (praca_f3), 1,0 credito. Nao integrado. Motivo: nao reproduziu laje de pedra: terra pedregosa com areia clara, sem leitura de praca. A borda irregular da praca foi obtida por processamento dos pixels do praca_f1 (materiais_terreno.desfiar_borda), sem pixel novo.

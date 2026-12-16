@@ -281,6 +281,32 @@ func rodar() -> void:
 	ferramenta(1); acao("regar")
 	check(m.hud.confirmacao.visible and m.hud.confirmacao.text=="Regado","Uma confirmação para três ações seguidas")
 	check(not alvo_rect.intersects(m.hud.confirmacao.get_rect()) and not m.hud.confirmacao.get_rect().intersects(m.hud.rotulo_ctx.get_rect()),"Aviso não encobre o solo nem a instrução")
+	# Playtest issue 14 (F-N2): os números 1 a 7 impressos nos slots escolhem a ferramenta.
+	for k in [[KEY_3,2],[KEY_2,1],[KEY_1,0],[KEY_7,6]]:
+		var ev := InputEventKey.new()
+		ev.keycode = k[0]
+		ev.physical_keycode = k[0]
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		Input.flush_buffered_events()
+		m.set_process(true)
+		await process_frame
+		m.set_process(false)
+		check(m.sim.tool_idx == k[1], "tecla numérica escolhe o slot %d" % (k[1] + 1))
+		ev = ev.duplicate()
+		ev.pressed = false
+		Input.parse_input_event(ev)
+		Input.flush_buffered_events()
+		await process_frame
+	ferramenta(0)
+	# Playtest issue 14 (F-N1): A/Espaço contra chão que a enxada não lavra devia dar motivo, não silêncio.
+	ferramenta(0); face(Vector2.UP)
+	if m.sim.lay.terreno(m.sim.alvo()) != "f":
+		m.hud.confirmacao.hide()
+		m._agir()
+		check(m.hud.confirmacao.visible and m.hud.confirmacao.text.begins_with("Só a terra marrom"),"enxada em grama explica o motivo")
+		ferramenta(1); m.hud.confirmacao.hide(); m._agir()
+		check(m.hud.confirmacao.visible and m.hud.confirmacao.text=="Nada para regar aqui","regador sem canteiro explica o motivo")
 	var plot := Vector2i(8,13)
 	for dia in range(4):
 		check(dormir_na_cama(), "entra, dorme dia %d" % (dia + 1))

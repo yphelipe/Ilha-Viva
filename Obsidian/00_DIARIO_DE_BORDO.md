@@ -1,0 +1,107 @@
+# Ilha Viva | Diário de bordo
+
+**Próxima na fila: M05 · Arquitetura restante**
+
+[A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
+
+Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
+
+[Missões e critérios](00_MISSOES.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Produção](../STATUS_PRODUCAO.md) · [Revisão visual](REVISAO_VISUAL_EM_CENA.md)
+
+## Retomada em outro chat ou por outra pessoa
+
+Repositório [yphelipe/Ilha-Viva](https://github.com/yphelipe/Ilha-Viva/tree/claude/producao-ilha-viva), branch `claude/producao-ilha-viva`, [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). Conferir alterações locais e remotas e o CI do mesmo commit antes de começar. Preservar trabalho paralelo. A fila indica prioridade, não quem está executando agora.
+
+> Retome Ilha Viva pelo diário e pelo painel da branch de produção. Confira o que foi publicado depois da última nota e quem atua na missão. Trabalhe na próxima pendência disponível sem refazer entregas validadas. Ao terminar, registre versão, provas, resultado e próximos passos.
+
+Ilha fictícia, história e arte originais, sem combate. Godot para Android offline em paisagem. Arte PixelLab, paleta por material e estação, revisão de áreas antigas e novas. [História e escolhas](HISTORIA_E_ESCOLHAS.md) contém propostas, sem destinos definitivos.
+
+## Parciais em aberto
+
+- M02 · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
+- M04 · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
+
+## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-16T19:09-03:00 · bed73de4 · critérios da jornada
+
+Revisão da fila sobre bed73de4 · [Vídeo, cenas e artigos consultados](REFERENCIA_JORNADA.md) até a volta à fazenda e a cartela final, por amostragem visual | Preservados os percursos sem plantio e sem vara, os estados e todos os critérios anteriores | Quadro duplicado, pedido inviável com Lagoa esgotada e confusão entre desfecho e coleções são riscos a verificar | Complementados A e B da M02 e das M04 a M32. M05 começa pela varanda, moinho e padaria. Na M15 respeitar a venda, a vaga e a reposição. Na M25 retomar a fazenda após os créditos | Painel regenerado, --check passou, 30 links conferidos e histórico de missões idêntico. Sem execução do jogo, aprovação visual, gasto PixelLab ou APK. Continuar pela próxima missão do painel.
+
+### 2026-12-16T19:01-03:00 · bed73de4 · plano de revisão
+
+Planejamento da fila · Vídeo de referência enviado por Yan e documentação de produção de #40 | Preservar as 32 missões, a ordem, os estados e o trabalho integrado | O primeiro bloco de #41 deixa a venda, o prazo e a progressão tardia sem prova conjunta | Mapear cenas ao longo da partida em critérios originais por missão e conferir a cadeia de Teo no código | Comparar escopo e históricos antes e depois, gerar painel e diário, executar --check e verificar a próxima missão.
+
+### 2026-12-16T16:11-03:00 · a3d36350+adendo2+diretriz-wiki
+
+Claude, M04 (adendo 2 e diretriz permanente de Yan). DIRETRIZ: Stardew Valley Wiki (https://stardewvalleywiki.com/Category:Images) junto das 83 referências, válida desde a M04: usar índice e artigos por tema para achar lacunas do roteiro e orientar criações originais; em cada missão citar o link realmente consultado, o princípio observado, a solução própria da ilha e como validou; identidade de Madagascar e arte 100% PixelLab preservadas, nada importado da Wiki; sem acesso, registrar a limitação. Registrada em AGENTS.md, CLAUDE.md e Obsidian/DIRETRIZ_PERMANENTE_STARDEW_WIKI_IMAGENS.md (índice de 54 subcategorias, mapa de lacunas por missão M04 a M32, sem criar missões novas). Consultadas em 16/12/2026 (HTTP 200, só texto das listagens, imagens não abertas): Category:Images, Category:Building_images, Category:Pelican_Town_images. Limitação: sem abrir imagens, base e proporção não foram comparadas com a Wiki, só com o acervo local; artigos por tema ainda não abertos. APLICAÇÃO NO TEO E NO BENTO: Teo assentado no chão (palafitas, vão, plataforma e escada estavam na arte e em camada separada; derivada fachada_casa_teo_p21_chao 108x76 por recorte, sem pixel novo, custo 0, candidato; estrado removido, sombra curta, soleira no nível do caminho); toras do Bento saíram da frente da oficina para a lateral oeste livre como objeto condicional com colisão que some junto com o visual. Antes e depois em captura real, meio-dia e noite, ambos os protagonistas, interface móvel visível, em Obsidian/producao/lote21/m04/visual_teo_oficina. Testes em simulação, não em aparelho; aceite de Yan pendente.
+
+### 2026-12-16T12:53-03:00 · 7f36ed66+correção CI
+
+Claude, Missão 03B (M02/M03 seguem parciais; M04 é a próxima): praça com borda irregular por processamento do praca_f1 (tilesets praca_f2/f3 rejeitados, 2,0 créditos), saia de terra no estrado do Teo, sombras de contato, 12 plantas decorativas, rota por avatar (feminino e masculino ARQUITETURA_OK, 564 quadros), antes/depois 1x e 0,5x dia e noite, croma reavaliado (Teo 0,34x abaixo do p10). CI do MM49 falhou em base_costa_mm39 por contagem fixada de objetos, corrigida e provada local; espelho ganhou --render. Sem aceite de Yan, sem aparelho físico.
+
+### 2026-12-16T10:32-03:00 · 84ae2197 · direção da M04
+
+Yan e Jarbas · Regra permanente em [A mente do jogo](MENTE_DO_JOGO.md). M04: Stardew Valley mobile oferece toque e analógico. Preservar a liberdade de controle. Na loja da Lúcia, verificar soleira e transição entre comandos. Testar antes e depois com morador no caminho. Medir toques corretivos e exigir zero entrada involuntária após cancelar. Proposta em avaliação.
+
+### 2026-12-16T10:30-03:00 · 211b87f5
+
+Jarbas · Conferência de integração. O merge 211b87f5 preservou v21_arv2 em (28,6). Não duplicar a correção. Conferir o CI após a integração e manter as mudanças paralelas do lote 21.
+
+### 2026-12-16T10:30-03:00 · 2824840a · circulação
+
+Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_tests passou 205 verificações, 46 travessias e 7 portas. colisoes_atores_tests passou 9, percurso_mm33_tests passou e portal_tests passou 156. O diagnóstico sinaliza largura de soleira e grade desalinhada na casa, mercearia e casa de Teo. As três e a oficina têm interiores maiores que o envelope externo. Isso não comprova bloqueio. Próximo passo: validar entrada e saída com moradores, cancelar e retomar toque e analógico, revisar alinhamento no zoom de jogo. Conferir costa e ruína. Repetir em partida normal e separar simulação de teste físico. Para repetir o pátio, na raiz, executar godot --headless --path godot -s "$PWD/tools/patio_mm45.gd" e procurar SCRIPT ERROR mesmo quando aparece PATIO_MM45_OK.
+
+### 2026-12-16T10:30-03:00 · 447dceba → 2824840a
+
+Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
+
+## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-16 · M04 · Circulação e comandos · PARCIAL
+
+Revisão a3d36350+adendo2 (CI 7782b194 verde)
+
+- A. Rotas por avatar e controle (simulação): M04_ROTA_OK x4 (feminino/masculino x analógico 2224 quadros / toque 2604) em vila, ruína, costa e fazenda nos dois sentidos; portas com moradores em posições distintas (543 casos), cancelamento/retomada do toque, troca de comando, saída e recarga (447 casos); saída ocupada por morador libera em 0,05 a 0,30 s, ave/zebu 4,10 s, após recarga 0,05 a 0,10 s sem teleporte; bugs reproduzidos e corrigidos na causa (porta muda, paredes invisíveis nos cantos de telhado, saída bloqueada por animal); pés flutuantes: 608 quadros, <=1 px, nenhum encontrado. Adendo 2: casa do Teo assentada no chão (derivado de arte PixelLab, candidato), reserva de lenha do Bento na lateral livre, antes/depois com interface móvel visível ao meio-dia e à noite nos dois avatares. CI 7782b194 verde; espelho local do CI 86 passos OK.
+- B. Falta, sem prova: teste físico em aparelho Android com toque real (issue #14), aceite visual do Yan nas fachadas do Teo e da oficina, classificação do toque corretivo e células inalcançáveis da tinturaria. Tudo acima é simulação em Godot sem cabeça, não teste físico. Gasto PixelLab: 0.
+- Faltou na entrega: Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
+
+### 2026-12-16 · M03 · Estabilidade da partida · OK
+
+Revisão a3d36350 (prova em 30bf9d0a)
+
+- A. Passo 6 reproduzido e corrigido na causa (trilha do pátio e critério chegada contínua). CI 49844621922 de 30bf9d0a verde: MM49 passo 6 com os dois avatares, PARTIDA_SETE_DIAS_OK saves_relidos=7, QA em cena real QA_FIM falhas=0, quatro PASS recarregou.
+- B. Recarga provada nos quatro PASS recarregou e nos sete saves relidos; testes não afrouxados nos limiares de colisão e recarga. Ressalva divulgada: na 03B o critério chegada contínua trocou quadros_andando>60 (oscilava 91/68/59) por distância >90 px e salto <12 px; medido 108,1 px, maior passo 1,13 px/quadro (margem fina). Pendências visuais e físicas seguem separadas em M02/M29.
+
+### 2026-12-16 · M03 · Estabilidade da partida · PARCIAL
+
+Revisão 2824840a · Godot 4.8 sem janela
+
+- A. Reproduzi seis falhas em (27,4) na base 447dceba. Mover v21_arv2 de (27,6) para (28,6) liberou a trilha. Mesmo teste patio_mm45 sem erros nos três níveis de expansão e nas duas posições da porteira. Mapa regenerado idêntico.
+- B. Carreira 164, salvamento 211 e simulação longa 94 verificações sem falha. A execução completa com imagem no Godot 4.6.3 ainda não foi confirmada.
+- Faltou na entrega: Conferir [CI 49808021027](https://github.com/yphelipe/Ilha-Viva/actions/runs/49808021027), em especial o passo 6 da MM49 com ambos os avatares e a recarga. Registrar OK somente com evidências completas.
+
+### 2026-12-16 · M02 · Vila de Lúcia, Bento e Teo · PARCIAL
+
+Revisão Lote 21 em avaliação, revisão 4d11b8ab
+
+- A. grade3.png mostra três fachadas distintas. lucia_antes e lucia_depois têm enquadramentos diferentes. int3.png ainda apresenta madeira predominante.
+- B. A sobreposição dos sacos exige teste. Falta comprovar o conjunto dos seis testes individuais.
+- Faltou na entrega: Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
+
+### 2026-12-16 · M01 · Direção da ilha e paleta · OK
+
+Revisão 4d11b8ab
+
+- A. GDD_FAZENDA.md e REVISAO_VISUAL_EM_CENA.md registram a ilha fictícia e a direção de arte.
+- B. PALETA_STARDEW_MEDIDA.md e AUDITORIA_PALETA_JOGO.md registram a amostra de 28 das 83 referências e as limitações. A aplicação global está em M26.
+
+## Como manter o diário
+
+Arquivo gerado. Para uma nota intermediária, sem avançar a fila, execute na raiz do repositório.
+
+```sh
+python3 tools/missoes.py --nota "<autor, missão, mudança, prova, bloqueio e próximo passo>" --revisao "<commit ou versão>"
+python3 tools/missoes.py --check
+```
+
+Para encerrar uma rodada, use OK ou PARCIAL conforme o painel. O comando atualiza o diário e o painel juntos. Salve as mudanças com os históricos [de notas](diario_notas.jsonl) e [de missões](missoes.jsonl) no Git. O diário reflete registros publicados, sem consultar o CI em tempo real.

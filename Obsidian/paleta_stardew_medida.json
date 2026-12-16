@@ -1,0 +1,1388 @@
+{
+ "versao": 1,
+ "data": "16/12/2026",
+ "metodo": "Paleta MEDIDA nas 83 capturas de referencia de Stardew Valley que o Yan forneceu (ZIP na Biblioteca de arquivos).\nUso: somente MEDICAO de cores (HEX por material, sombra/base/luz + acentos). Nenhum pixel das capturas vai ao gerador nem ao jogo (PASTAS_PROIBIDAS segue valendo):\nos valores HEX orientam descricoes de prompt da PixelLab e a conferencia das nossas artes.\nMetodo\n  1. so cenario: HUD (relogio, barra de ferramentas, energia), texto, caixas de dialogo, bordas, fundo preto/branco e sprites soltos ficam FORA das caixas de amostra;\n  2. cada amostra e uma CAIXA (fracoes da imagem) marcada por inspecao visual sobre uma grade sobreposta (ver *_caixas.png); materiais ambiguos por matiz (solo x madeira x telha)\n     so sao medidos dentro de caixas; folhagem, agua e neve tambem por regra HSV na cena inteira recortada sem HUD;\n  3. por material e contexto (exterior/interior x dia, entardecer, noite, outono, inverno): sombra = mediana dos pixels P5-P25 de luminancia (OKLab L), base = P40-P60, luz = P80-P97;\n     acentos = cores de alto croma, afastadas de sombra/base/luz, fora de 'mais frequentes': agrupadas em 5 bits/canal, >= 0,25 % dos pixels do material.\nSaidas: Obsidian/paleta_stardew_medida.json, Obsidian/producao/paleta_stardew/prancha_paleta.png e *_caixas.png (auditoria das caixas).\n  python tools/paleta_stardew.py [<pasta das imagens>]\n",
+ "total_imagens_catalogo": 83,
+ "imagens_amostradas": [
+  "images (10)(2).jpeg",
+  "images (11).jpeg",
+  "images (12).jpeg",
+  "images (13)(2).jpeg",
+  "images (14).jpeg",
+  "images (15)(2).jpeg",
+  "images (16).jpeg",
+  "images (18)(2).jpeg",
+  "images (19)(1).jpeg",
+  "images (19).jpeg",
+  "images (20)(1).jpeg",
+  "images (21)(2).jpeg",
+  "images (22)(1).jpeg",
+  "images (23)(1).jpeg",
+  "images (24).jpeg",
+  "images (26).jpeg",
+  "images (29).jpeg",
+  "images (35).jpeg",
+  "images (36).jpeg",
+  "images (37).jpeg",
+  "images (38).jpeg",
+  "images (42).jpeg",
+  "images (43).jpeg",
+  "images (45).jpeg",
+  "images (47).jpeg",
+  "images (49).jpeg",
+  "images (50).jpeg",
+  "images.png"
+ ],
+ "lacunas": "ver Obsidian/PALETA_STARDEW_MEDIDA.md",
+ "paleta": [
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "inverno",
+   "luz": "#7cbbde",
+   "sombra": "#234260",
+   "base": "#3865ad",
+   "acentos": [
+    "#5b83e4"
+   ],
+   "pixels": 28720,
+   "fontes": [
+    {
+     "imagem": "images (29).jpeg",
+     "indice": 55,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 28720
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#1a4c58",
+   "sombra": "#072730",
+   "base": "#0e363e",
+   "acentos": [],
+   "pixels": 826,
+   "fontes": [
+    {
+     "imagem": "images (49).jpeg",
+     "indice": 75,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 826
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#315270",
+   "sombra": "#010e28",
+   "base": "#17334c",
+   "acentos": [],
+   "pixels": 3928,
+   "fontes": [
+    {
+     "imagem": "images (16).jpeg",
+     "indice": 21,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 3928
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#3a99ae",
+   "sombra": "#103341",
+   "base": "#0c6178",
+   "acentos": [
+    "#5ac1ff"
+   ],
+   "pixels": 10394,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 8068
+    },
+    {
+     "imagem": "images (24).jpeg",
+     "indice": 45,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 2326
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#0cb2cc",
+   "sombra": "#2a7598",
+   "base": "#3888ba",
+   "acentos": [],
+   "pixels": 206978,
+   "fontes": [
+    {
+     "imagem": "images (43).jpeg",
+     "indice": 69,
+     "caixa": [
+      0.15,
+      0.45,
+      0.35,
+      0.75
+     ],
+     "nota": "lago claro",
+     "pixels": 11583
+    },
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 658
+    },
+    {
+     "imagem": "images (43).jpeg",
+     "indice": 69,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 74687
+    },
+    {
+     "imagem": "images (19).jpeg",
+     "indice": 30,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 28471
+    },
+    {
+     "imagem": "images (35).jpeg",
+     "indice": 61,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 36320
+    },
+    {
+     "imagem": "images (37).jpeg",
+     "indice": 63,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 28650
+    },
+    {
+     "imagem": "images (42).jpeg",
+     "indice": 68,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 3842
+    },
+    {
+     "imagem": "images (45).jpeg",
+     "indice": 71,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 22767
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#2a78c1",
+   "sombra": "#0b4e8d",
+   "base": "#1863ac",
+   "acentos": [],
+   "pixels": 58346,
+   "fontes": [
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "caixa": [
+      0.45,
+      0.0,
+      0.7,
+      0.2
+     ],
+     "nota": "lago fundo ao entardecer",
+     "pixels": 9702
+    },
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "caixa": [
+      0.52,
+      0.55,
+      0.62,
+      0.7
+     ],
+     "nota": "cachoeira",
+     "pixels": 2867
+    },
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 45777
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#227297",
+   "sombra": "#041830",
+   "base": "#0b365a",
+   "acentos": [],
+   "pixels": 56813,
+   "fontes": [
+    {
+     "imagem": "images (13)(2).jpeg",
+     "indice": 11,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 18835
+    },
+    {
+     "imagem": "images (47).jpeg",
+     "indice": 73,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 4221
+    },
+    {
+     "imagem": "images (18)(2).jpeg",
+     "indice": 26,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 33757
+    }
+   ]
+  },
+  {
+   "material": "agua",
+   "tipo": "ext",
+   "estacao": "verao",
+   "luz": "#25a9c1",
+   "sombra": "#095166",
+   "base": "#137481",
+   "acentos": [],
+   "pixels": 15596,
+   "fontes": [
+    {
+     "imagem": "images (12).jpeg",
+     "indice": 9,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 7798
+    },
+    {
+     "imagem": "images (21)(2).jpeg",
+     "indice": 35,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 7798
+    }
+   ]
+  },
+  {
+   "material": "asfalto",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#4a423c",
+   "sombra": "#483f3b",
+   "base": "#49403b",
+   "acentos": [],
+   "pixels": 2800,
+   "fontes": [
+    {
+     "imagem": "images (50).jpeg",
+     "indice": 76,
+     "caixa": [
+      0.15,
+      0.22,
+      0.27,
+      0.34
+     ],
+     "nota": "asfalto da estrada",
+     "pixels": 2800
+    }
+   ]
+  },
+  {
+   "material": "barranco",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#6c6c1f",
+   "sombra": "#2b1906",
+   "base": "#483310",
+   "acentos": [
+    "#348c22"
+   ],
+   "pixels": 16424,
+   "fontes": [
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "caixa": [
+      0.05,
+      0.55,
+      0.35,
+      0.85
+     ],
+     "nota": "barranco de rocha e terra",
+     "pixels": 16424
+    }
+   ]
+  },
+  {
+   "material": "barranco_musgo",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#58a224",
+   "sombra": "#4a3d0b",
+   "base": "#715c12",
+   "acentos": [],
+   "pixels": 6328,
+   "fontes": [
+    {
+     "imagem": "images (15)(2).jpeg",
+     "indice": 17,
+     "caixa": [
+      0.15,
+      0.22,
+      0.45,
+      0.33
+     ],
+     "nota": "paredao coberto de musgo",
+     "pixels": 6328
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#3ea14b",
+   "sombra": "#0c3e1e",
+   "base": "#1e6736",
+   "acentos": [],
+   "pixels": 29423,
+   "fontes": [
+    {
+     "imagem": "images (49).jpeg",
+     "indice": 75,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 29423
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#4ca24c",
+   "sombra": "#063216",
+   "base": "#1a542a",
+   "acentos": [
+    "#008200"
+   ],
+   "pixels": 1789,
+   "fontes": [
+    {
+     "imagem": "images (16).jpeg",
+     "indice": 21,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 1789
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#57b42b",
+   "sombra": "#16501e",
+   "base": "#348825",
+   "acentos": [],
+   "pixels": 394294,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 43241
+    },
+    {
+     "imagem": "images (50).jpeg",
+     "indice": 76,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 94973
+    },
+    {
+     "imagem": "images (24).jpeg",
+     "indice": 45,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 107626
+    },
+    {
+     "imagem": "images (26).jpeg",
+     "indice": 49,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 124163
+    },
+    {
+     "imagem": "images (38).jpeg",
+     "indice": 64,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 24291
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#63b426",
+   "sombra": "#0e4e1a",
+   "base": "#298127",
+   "acentos": [],
+   "pixels": 589779,
+   "fontes": [
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 43735
+    },
+    {
+     "imagem": "images (15)(2).jpeg",
+     "indice": 17,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 79016
+    },
+    {
+     "imagem": "images (43).jpeg",
+     "indice": 69,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 18780
+    },
+    {
+     "imagem": "images (19).jpeg",
+     "indice": 30,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 139575
+    },
+    {
+     "imagem": "images (35).jpeg",
+     "indice": 61,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 96969
+    },
+    {
+     "imagem": "images (37).jpeg",
+     "indice": 63,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 43487
+    },
+    {
+     "imagem": "images (42).jpeg",
+     "indice": 68,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 37216
+    },
+    {
+     "imagem": "images (45).jpeg",
+     "indice": 71,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 131001
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#429832",
+   "sombra": "#0b551f",
+   "base": "#25791d",
+   "acentos": [],
+   "pixels": 44355,
+   "fontes": [
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 44355
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#76a510",
+   "sombra": "#103411",
+   "base": "#306219",
+   "acentos": [],
+   "pixels": 87931,
+   "fontes": [
+    {
+     "imagem": "images (13)(2).jpeg",
+     "indice": 11,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 69885
+    },
+    {
+     "imagem": "images (47).jpeg",
+     "indice": 73,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 15916
+    },
+    {
+     "imagem": "images (18)(2).jpeg",
+     "indice": 26,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 2130
+    }
+   ]
+  },
+  {
+   "material": "folhagem",
+   "tipo": "ext",
+   "estacao": "verao",
+   "luz": "#8ecb1b",
+   "sombra": "#1c5112",
+   "base": "#4b8b1e",
+   "acentos": [],
+   "pixels": 158597,
+   "fontes": [
+    {
+     "imagem": "images (14).jpeg",
+     "indice": 15,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 28723
+    },
+    {
+     "imagem": "images (12).jpeg",
+     "indice": 9,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 64937
+    },
+    {
+     "imagem": "images (21)(2).jpeg",
+     "indice": 35,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 64937
+    }
+   ]
+  },
+  {
+   "material": "folhagem_acento",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#f6bdfd",
+   "sombra": "#6e3a78",
+   "base": "#a97fae",
+   "acentos": [
+    "#4bb223"
+   ],
+   "pixels": 2536,
+   "fontes": [
+    {
+     "imagem": "images (50).jpeg",
+     "indice": 76,
+     "caixa": [
+      0.05,
+      0.12,
+      0.15,
+      0.25
+     ],
+     "nota": "cerejeira",
+     "pixels": 2536
+    }
+   ]
+  },
+  {
+   "material": "folhagem_outono",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#e6751b",
+   "sombra": "#42081f",
+   "base": "#721925",
+   "acentos": [
+    "#ffff00",
+    "#ad0021"
+   ],
+   "pixels": 12809,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.03,
+      0.15,
+      0.22,
+      0.5
+     ],
+     "nota": "copa de outono",
+     "pixels": 12809
+    }
+   ]
+  },
+  {
+   "material": "grama",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#b5df18",
+   "sombra": "#684d1e",
+   "base": "#94bd06",
+   "acentos": [],
+   "pixels": 1770,
+   "fontes": [
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "caixa": [
+      0.84,
+      0.1,
+      0.89,
+      0.28
+     ],
+     "nota": "gramado claro ao sol",
+     "pixels": 1770
+    }
+   ]
+  },
+  {
+   "material": "grama",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#41972f",
+   "sombra": "#095923",
+   "base": "#247917",
+   "acentos": [],
+   "pixels": 7337,
+   "fontes": [
+    {
+     "imagem": "images (36).jpeg",
+     "indice": 62,
+     "caixa": [
+      0.05,
+      0.35,
+      0.3,
+      0.5
+     ],
+     "nota": "campo ao entardecer",
+     "pixels": 7337
+    }
+   ]
+  },
+  {
+   "material": "lenha",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#b15e16",
+   "sombra": "#5b140f",
+   "base": "#79250d",
+   "acentos": [],
+   "pixels": 9200,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.22,
+      0.52,
+      0.45,
+      0.72
+     ],
+     "nota": "pilha de lenha",
+     "pixels": 9200
+    }
+   ]
+  },
+  {
+   "material": "madeira",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#765c27",
+   "sombra": "#573d12",
+   "base": "#6d531f",
+   "acentos": [],
+   "pixels": 6087,
+   "fontes": [
+    {
+     "imagem": "images (43).jpeg",
+     "indice": 69,
+     "caixa": [
+      0.43,
+      0.1,
+      0.52,
+      0.45
+     ],
+     "nota": "pier",
+     "pixels": 6087
+    }
+   ]
+  },
+  {
+   "material": "movel_madeira",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#b77b44",
+   "sombra": "#331f1d",
+   "base": "#6d4c2b",
+   "acentos": [],
+   "pixels": 4661,
+   "fontes": [
+    {
+     "imagem": "images (20)(1).jpeg",
+     "indice": 31,
+     "caixa": [
+      0.08,
+      0.26,
+      0.2,
+      0.34
+     ],
+     "nota": "estante escura",
+     "pixels": 2863
+    },
+    {
+     "imagem": "images (23)(1).jpeg",
+     "indice": 40,
+     "caixa": [
+      0.58,
+      0.37,
+      0.68,
+      0.46
+     ],
+     "nota": "sofa marrom",
+     "pixels": 1798
+    }
+   ]
+  },
+  {
+   "material": "neve",
+   "tipo": "ext",
+   "estacao": "inverno",
+   "luz": "#f7fefe",
+   "sombra": "#c7e7e9",
+   "base": "#c9fbfb",
+   "acentos": [],
+   "pixels": 109232,
+   "fontes": [
+    {
+     "imagem": "images (29).jpeg",
+     "indice": 55,
+     "regra": "HSV na cena util sem HUD",
+     "pixels": 109232
+    }
+   ]
+  },
+  {
+   "material": "parede_madeira",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#faa549",
+   "sombra": "#964a13",
+   "base": "#e58d34",
+   "acentos": [],
+   "pixels": 3080,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.74,
+      0.4,
+      0.81,
+      0.62
+     ],
+     "nota": "tabuado vertical dourado",
+     "pixels": 3080
+    }
+   ]
+  },
+  {
+   "material": "parede_madeira",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#ce5632",
+   "sombra": "#640916",
+   "base": "#8d1b14",
+   "acentos": [],
+   "pixels": 1477,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "caixa": [
+      0.27,
+      0.15,
+      0.38,
+      0.22
+     ],
+     "nota": "tabuas verde-escuras da parede",
+     "pixels": 1477
+    }
+   ]
+  },
+  {
+   "material": "parede_papel",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#a1c9d1",
+   "sombra": "#7f231f",
+   "base": "#9a4229",
+   "acentos": [],
+   "pixels": 10638,
+   "fontes": [
+    {
+     "imagem": "images (23)(1).jpeg",
+     "indice": 40,
+     "caixa": [
+      0.53,
+      0.01,
+      0.86,
+      0.06
+     ],
+     "nota": "papel verde-xadrez",
+     "pixels": 3295
+    },
+    {
+     "imagem": "images (19)(1).jpeg",
+     "indice": 28,
+     "caixa": [
+      0.5,
+      0.07,
+      0.8,
+      0.15
+     ],
+     "nota": "papel vermelho-escuro",
+     "pixels": 7343
+    }
+   ]
+  },
+  {
+   "material": "parede_papel",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#aef2bb",
+   "sombra": "#4c2f26",
+   "base": "#8d8e6f",
+   "acentos": [],
+   "pixels": 9246,
+   "fontes": [
+    {
+     "imagem": "images (22)(1).jpeg",
+     "indice": 37,
+     "caixa": [
+      0.1,
+      0.04,
+      0.55,
+      0.12
+     ],
+     "nota": "parede verde-agua a noite",
+     "pixels": 9246
+    }
+   ]
+  },
+  {
+   "material": "parede_tijolo",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#b5967e",
+   "sombra": "#341c1a",
+   "base": "#5e4633",
+   "acentos": [
+    "#4c236a",
+    "#125d93"
+   ],
+   "pixels": 1917,
+   "fontes": [
+    {
+     "imagem": "images (20)(1).jpeg",
+     "indice": 31,
+     "caixa": [
+      0.07,
+      0.12,
+      0.2,
+      0.17
+     ],
+     "nota": "tijolo claro",
+     "pixels": 1917
+    }
+   ]
+  },
+  {
+   "material": "pedra",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#9c8f71",
+   "sombra": "#493729",
+   "base": "#7f745f",
+   "acentos": [
+    "#c6b98c"
+   ],
+   "pixels": 2369,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.78,
+      0.03,
+      0.85,
+      0.2
+     ],
+     "nota": "chamine de pedra",
+     "pixels": 2369
+    }
+   ]
+  },
+  {
+   "material": "piso_ceramico",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#d98e61",
+   "sombra": "#4e2a1e",
+   "base": "#b66b46",
+   "acentos": [],
+   "pixels": 6343,
+   "fontes": [
+    {
+     "imagem": "images (20)(1).jpeg",
+     "indice": 31,
+     "caixa": [
+      0.3,
+      0.37,
+      0.38,
+      0.48
+     ],
+     "nota": "ladrilho terracota",
+     "pixels": 2722
+    },
+    {
+     "imagem": "images (19)(1).jpeg",
+     "indice": 28,
+     "caixa": [
+      0.5,
+      0.45,
+      0.58,
+      0.6
+     ],
+     "nota": "tijolo laranja",
+     "pixels": 3621
+    }
+   ]
+  },
+  {
+   "material": "piso_ceramico",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#5986af",
+   "sombra": "#030641",
+   "base": "#02046d",
+   "acentos": [],
+   "pixels": 4981,
+   "fontes": [
+    {
+     "imagem": "images (22)(1).jpeg",
+     "indice": 37,
+     "caixa": [
+      0.14,
+      0.42,
+      0.3,
+      0.54
+     ],
+     "nota": "piso azul-petroleo a noite",
+     "pixels": 4981
+    }
+   ]
+  },
+  {
+   "material": "piso_madeira",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#d77b1d",
+   "sombra": "#7f3a16",
+   "base": "#c16b1b",
+   "acentos": [],
+   "pixels": 4160,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.24,
+      0.8,
+      0.5,
+      0.88
+     ],
+     "nota": "deck da varanda",
+     "pixels": 4160
+    }
+   ]
+  },
+  {
+   "material": "piso_madeira",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#c38e5a",
+   "sombra": "#745632",
+   "base": "#b1753e",
+   "acentos": [],
+   "pixels": 2982,
+   "fontes": [
+    {
+     "imagem": "images (23)(1).jpeg",
+     "indice": 40,
+     "caixa": [
+      0.38,
+      0.28,
+      0.5,
+      0.4
+     ],
+     "nota": "tabuas do assoalho",
+     "pixels": 2982
+    }
+   ]
+  },
+  {
+   "material": "piso_tijolo",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#c28148",
+   "sombra": "#672f0c",
+   "base": "#9d5c3e",
+   "acentos": [],
+   "pixels": 2286,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "caixa": [
+      0.4,
+      0.68,
+      0.55,
+      0.76
+     ],
+     "nota": "varanda de tijolo rosado",
+     "pixels": 2286
+    }
+   ]
+  },
+  {
+   "material": "solo_arado",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#518958",
+   "sombra": "#474c2b",
+   "base": "#91561a",
+   "acentos": [],
+   "pixels": 2940,
+   "fontes": [
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "caixa": [
+      0.53,
+      0.82,
+      0.78,
+      0.88
+     ],
+     "nota": "terra arada escura entre fileiras",
+     "pixels": 2940
+    }
+   ]
+  },
+  {
+   "material": "solo_terra",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#e8af2b",
+   "sombra": "#62a427",
+   "base": "#e1a926",
+   "acentos": [],
+   "pixels": 2814,
+   "fontes": [
+    {
+     "imagem": "images (50).jpeg",
+     "indice": 76,
+     "caixa": [
+      0.43,
+      0.7,
+      0.5,
+      0.9
+     ],
+     "nota": "trilha de terra",
+     "pixels": 2814
+    }
+   ]
+  },
+  {
+   "material": "solo_terra",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#fab112",
+   "sombra": "#44881d",
+   "base": "#c09d33",
+   "acentos": [
+    "#52ac25"
+   ],
+   "pixels": 14242,
+   "fontes": [
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "caixa": [
+      0.2,
+      0.44,
+      0.38,
+      0.57
+     ],
+     "nota": "terreno seco dourado do terreiro",
+     "pixels": 4558
+    },
+    {
+     "imagem": "images (15)(2).jpeg",
+     "indice": 17,
+     "caixa": [
+      0.15,
+      0.72,
+      0.35,
+      0.85
+     ],
+     "nota": "trilha de seixos",
+     "pixels": 5031
+    },
+    {
+     "imagem": "images (43).jpeg",
+     "indice": 69,
+     "caixa": [
+      0.02,
+      0.3,
+      0.1,
+      0.6
+     ],
+     "nota": "areia da margem",
+     "pixels": 4653
+    }
+   ]
+  },
+  {
+   "material": "solo_terra",
+   "tipo": "ext",
+   "estacao": "verao",
+   "luz": "#f0af26",
+   "sombra": "#2b610b",
+   "base": "#e9a720",
+   "acentos": [],
+   "pixels": 5900,
+   "fontes": [
+    {
+     "imagem": "images (14).jpeg",
+     "indice": 15,
+     "caixa": [
+      0.2,
+      0.45,
+      0.4,
+      0.6
+     ],
+     "nota": "terra seca",
+     "pixels": 5900
+    }
+   ]
+  },
+  {
+   "material": "tecido_flor_acento",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#e875d3",
+   "sombra": "#410b3b",
+   "base": "#771f6f",
+   "acentos": [],
+   "pixels": 3457,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "caixa": [
+      0.07,
+      0.72,
+      0.17,
+      0.9
+     ],
+     "nota": "canteiro magenta e rosa",
+     "pixels": 3457
+    }
+   ]
+  },
+  {
+   "material": "tecido_sofa",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#637c67",
+   "sombra": "#324737",
+   "base": "#516b59",
+   "acentos": [],
+   "pixels": 2891,
+   "fontes": [
+    {
+     "imagem": "images (20)(1).jpeg",
+     "indice": 31,
+     "caixa": [
+      0.28,
+      0.6,
+      0.36,
+      0.72
+     ],
+     "nota": "sofa verde",
+     "pixels": 2891
+    }
+   ]
+  },
+  {
+   "material": "tecido_sofa",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#a7d5bd",
+   "sombra": "#88b6ae",
+   "base": "#99c7b2",
+   "acentos": [],
+   "pixels": 2952,
+   "fontes": [
+    {
+     "imagem": "images (22)(1).jpeg",
+     "indice": 37,
+     "caixa": [
+      0.48,
+      0.56,
+      0.62,
+      0.64
+     ],
+     "nota": "sofa verde a noite",
+     "pixels": 2952
+    }
+   ]
+  },
+  {
+   "material": "tecido_tapete",
+   "tipo": "int",
+   "estacao": "-",
+   "luz": "#8a8b5e",
+   "sombra": "#57391c",
+   "base": "#617a4b",
+   "acentos": [
+    "#9a553c",
+    "#cc7d3e"
+   ],
+   "pixels": 1189,
+   "fontes": [
+    {
+     "imagem": "images (23)(1).jpeg",
+     "indice": 40,
+     "caixa": [
+      0.12,
+      0.5,
+      0.17,
+      0.62
+     ],
+     "nota": "tapete verde",
+     "pixels": 1189
+    }
+   ]
+  },
+  {
+   "material": "telha",
+   "tipo": "ext",
+   "estacao": "outono",
+   "luz": "#b73c19",
+   "sombra": "#89280c",
+   "base": "#89280c",
+   "acentos": [],
+   "pixels": 2880,
+   "fontes": [
+    {
+     "imagem": "images.png",
+     "indice": 82,
+     "caixa": [
+      0.78,
+      0.28,
+      0.9,
+      0.4
+     ],
+     "nota": "empena vermelha",
+     "pixels": 2880
+    }
+   ]
+  },
+  {
+   "material": "telha",
+   "tipo": "ext",
+   "estacao": "primavera",
+   "luz": "#d55329",
+   "sombra": "#740a0f",
+   "base": "#a12a16",
+   "acentos": [],
+   "pixels": 5161,
+   "fontes": [
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "caixa": [
+      0.25,
+      0.02,
+      0.36,
+      0.14
+     ],
+     "nota": "telhado vermelho",
+     "pixels": 2461
+    },
+    {
+     "imagem": "images (11).jpeg",
+     "indice": 6,
+     "caixa": [
+      0.8,
+      0.12,
+      0.97,
+      0.2
+     ],
+     "nota": "casinha de cachorro",
+     "pixels": 2700
+    }
+   ]
+  },
+  {
+   "material": "telha",
+   "tipo": "ext",
+   "estacao": "primavera_verao",
+   "luz": "#c45930",
+   "sombra": "#631a11",
+   "base": "#8f2919",
+   "acentos": [],
+   "pixels": 5525,
+   "fontes": [
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "caixa": [
+      0.63,
+      0.1,
+      0.75,
+      0.25
+     ],
+     "nota": "telhado vermelho da casa",
+     "pixels": 3478
+    },
+    {
+     "imagem": "images (10)(2).jpeg",
+     "indice": 2,
+     "caixa": [
+      0.29,
+      0.1,
+      0.38,
+      0.22
+     ],
+     "nota": "telhado de tijolo do galpao",
+     "pixels": 2047
+    }
+   ]
+  }
+ ]
+}

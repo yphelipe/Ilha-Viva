@@ -88,3 +88,57 @@ static func carregar() -> Dictionary:
 				_assentar_pedra(recortes[k])
 		saida[classe] = recortes
 	return saida
+
+## Borda irregular da pedra (Missao 03B). O atlas praca_f1 transita em linha
+## reta; aqui as lajes da borda se soltam e se espalham, em coordenadas do
+## mundo (sem costura entre tiles). Somente reaproveita pixels e cores do
+## proprio atlas PixelLab: nao cria pixel novo, nao filtra cena nem personagem.
+static func _h(x: int, y: int, s: int) -> float:
+	return float((((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) >> 3) & 0xffff) / 65535.0
+
+static func _vazio(im: Image, x: int, y: int) -> bool:
+	return x < 0 or y < 0 or x >= im.get_width() or y >= im.get_height() or im.get_pixel(x, y).a < 0.05
+
+## `blocos`: chaves (Vector2i) de quadrantes 8x8 tocados pela pedra.
+static func desfiar_borda(camada: Image, blocos: Dictionary, semente := 7, forca := 1.0, soltas := true) -> int:
+	var zona := {}
+	for b in blocos:
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				zona[b + Vector2i(dx, dy)] = true
+	var dirs := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+	var mudou := 0
+	for passo in [[0.46, 11], [0.24, 23]]:
+		var tirar: Array[Vector2i] = []
+		for b in zona:
+			for y in range(b.y * 8, b.y * 8 + 8):
+				for x in range(b.x * 8, b.x * 8 + 8):
+					if _vazio(camada, x, y):
+						continue
+					var livres := 0
+					for d in dirs:
+						if _vazio(camada, x + d.x, y + d.y):
+							livres += 1
+					if livres > 0 and _h(x, y, semente + int(passo[1])) < float(passo[0]) * forca * (0.7 + 0.15 * livres):
+						tirar.append(Vector2i(x, y))
+		for c in tirar:
+			camada.set_pixel(c.x, c.y, Color(0, 0, 0, 0))
+		mudou += tirar.size()
+	# Lajotas soltas: o vizinho de pedra empresta a cor ao pixel vazio.
+	var por: Dictionary = {}
+	for b in (zona if soltas else {}):
+		for y in range(b.y * 8, b.y * 8 + 8):
+			for x in range(b.x * 8, b.x * 8 + 8):
+				if x < 0 or y < 0 or x >= camada.get_width() or y >= camada.get_height() or not _vazio(camada, x, y):
+					continue
+				if _h(x, y, semente + 37) > 0.17:
+					continue
+				for d in dirs:
+					if not _vazio(camada, x + d.x, y + d.y):
+						var cor: Color = camada.get_pixel(x + d.x, y + d.y)
+						cor.a = maxf(cor.a, 0.5)
+						por[Vector2i(x, y)] = cor
+						break
+	for c in por:
+		camada.set_pixel(c.x, c.y, por[c])
+	return mudou + por.size()

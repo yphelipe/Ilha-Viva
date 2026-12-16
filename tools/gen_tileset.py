@@ -1,10 +1,10 @@
 """python tools/gen_tileset.py <id> "<inferior>" "<superior>" [tile=16]  (1 geracao, lote A/terreno). Salva tiles em godot/art/terrain/<id>/ e registra no manifesto."""
-import json, sys, base64
+import json, sys, base64, os
 sys.path.insert(0, "tools")
 import pl
 rid, low, up = sys.argv[1], sys.argv[2], sys.argv[3]
 ts = int(sys.argv[4]) if len(sys.argv) > 4 else 16
-body = {"lower_description": low, "upper_description": up, "tile_size": {"width": ts, "height": ts}, "mode": "standard", "view": "high top-down", "transition_size": 0.0,
+body = {"lower_description": low, "upper_description": up, "tile_size": {"width": ts, "height": ts}, "mode": "standard", "view": os.environ.get("VIEW", "high top-down"), "transition_size": 0.0,
         "outline": "lineless", "shading": "basic shading"}
 import os
 if os.environ.get("LOWER_REF"):   # PNG de referencia do terreno base (grama aprovada) -> mesma textura/paleta entre tilesets

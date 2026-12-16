@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M04_INICIO masculino toque (7, 9) 06:00
+CANCELOU masculino toque (7, 9) -> (14, 8)
+TRECHO ida vila (50, 18) quadros=299 masculino toque
+RESIDENTE mercearia 08:00 {  }
+PORTA mercearia 08:20 morador=<null> masculino toque
+RECARGA praca (50, 18) dia=1
+RESIDENTE teo 11:40 {  }
+PORTA teo 11:50 morador=<null> masculino toque
+RESIDENTE oficina 12:40 { "id": "bento", "pos": (184.0, 78.0), "cell": (11, 4), "facing": "dir", "andando": false }
+PORTA oficina 12:50 morador=(11, 4) masculino toque
+TROCA toque -> analogico em (43, 11) (saiu de (50, 18))
+TRECHO ida ruina (46, 9) quadros=97 masculino toque
+TRECHO ida costa (59, 62) quadros=448 masculino toque
+TRECHO ida fazenda (27, 65) quadros=187 masculino toque
+TRECHO volta fazenda (27, 65) quadros=0 masculino toque
+TRECHO volta costa (59, 62) quadros=187 masculino toque
+TRECHO volta ruina (46, 9) quadros=447 masculino toque
+RECARGA ruina (46, 9) dia=1
+TRECHO volta vila (50, 18) quadros=101 masculino toque
+RECARGA casa (7, 9) dia=1
+M04_METRICAS {"arrastos":34,"bloqueios":[],"cancelamentos":1,"maior_passo":3.50007224082947,"parada_guiada_max":1,"parada_max":24,"paredes_esperadas":1,"pe_erro":0.5,"portas":[{"entrada_de":"(50, 18)","hora":"08:20","local":"mercearia","morador":"fora: sem morador","saiu_em":"(50, 18)"},{"entrada_de":"(60, 12)","hora":"11:50","local":"teo","morador":"fora: teo presente=true pos=(936.0, 350.0)","saiu_em":"(60, 12)"},{"entrada_de":"(69, 19)","hora":"12:50","local":"oficina","morador":"(11, 4)","saiu_em":"(69, 19)"}],"quadros":2604,"recargas":3,"taps":49,"trechos":[{"ate":"vila","celula":"(50, 18)","quadros":299,"sentido":"ida"},{"ate":"ruina","celula":"(46, 9)","quadros":97,"sentido":"ida"},{"ate":"costa","celula":"(59, 62)","quadros":448,"sentido":"ida"},{"ate":"fazenda","celula":"(27, 65)","quadros":187,"sentido":"ida"},{"ate":"fazenda","celula":"(27, 65)","quadros":0,"sentido":"volta"},{"ate":"costa","celula":"(59, 62)","quadros":187,"sentido":"volta"},{"ate":"ruina","celula":"(46, 9)","quadros":447,"sentido":"volta"},{"ate":"vila","celula":"(50, 18)","quadros":101,"sentido":"volta"}],"trocas":1}
+M04_ROTA_OK avatar=masculino controle=toque quadros=2604 maior_passo=3.50 pe_erro=0.50 parada_max=24 parada_guiada_max=1 cancelamentos=1 trocas=1 recargas=3 portas=3 toques=49 arrastos=34

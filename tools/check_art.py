@@ -13,7 +13,7 @@ for e in led["entries"]:
         liquidados.setdefault((e["id"], e["job_id"]), []).append(e)
 metodos = {"/create-image-pixflux", "/create-image-pixen", "/create-image-bitforge",
            "/create-tileset", "/create-character-v3", "/create-character-state",
-           "/characters/animations"}
+           "/characters/animations", "/create-image-pro-flash", "/edit-image-pro-flash"}   # pro-flash: custo e origem PixelLab verificados na rodada H3 (15/12/2026)
 
 arquivos = {str(p.relative_to(ROOT)) for p in (ROOT / "godot/art").rglob("*.png")}
 # O ícone legado fica inventariado até existir um substituto aceito.

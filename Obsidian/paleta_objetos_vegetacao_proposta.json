@@ -5,15 +5,15 @@
   "nota": "Paleta de 44 cores extraídas de seis fontes internas e verificada offline. Yan autorizou uso experimental somente como color_image. Não libera fontes como style/init nem declara aprovação artística.",
   "fontes": [
     {
-      "path": "godot/art/sprites/arvore_a.png",
+      "path": "art_candidatos/lote20/antes/arvore_a.png",
       "git_blob": "a760a5f48dcc64ba99aab9604a0ce9f0e4becc57"
     },
     {
-      "path": "godot/art/sprites/pinheiro_a.png",
+      "path": "art_candidatos/lote20/antes/pinheiro_a.png",
       "git_blob": "926e7bf6ced8fe1e32063636a4f961674b9089d8"
     },
     {
-      "path": "godot/art/sprites/arbusto_c.png",
+      "path": "art_candidatos/lote20/antes/arbusto_c.png",
       "git_blob": "cdb07cd87ba49771ba62e1fdba804b7a26bb6eac"
     },
     {

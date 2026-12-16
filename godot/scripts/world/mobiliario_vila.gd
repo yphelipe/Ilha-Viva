@@ -42,8 +42,8 @@ static func _barraca() -> Image:
 	# Esteios, travessa e toldo listrado da rua do mercado.
 	for x in [4,33]:
 		out.blit_rect(loja,Rect2i(59,69,6,19),Vector2i(x,7))
-	out.blit_rect(loja,Rect2i(4,19,37,5),Vector2i(2,0))
-	out.blit_rect(loja,Rect2i(39,19,2,4),Vector2i(38,0))
+	out.blit_rect(loja,Rect2i(4,44,37,5),Vector2i(2,0))   # lote 20: viga do beiral (antes y=19)
+	out.blit_rect(loja,Rect2i(33,45,2,4),Vector2i(38,0))
 	# Sete gomos de lona, encaixados nas costuras.
 	for i in 7:
 		var u: int = [11,18,25,32,39,46,54][i]
@@ -73,8 +73,8 @@ static func _poco() -> Image:
 			out.blit_rect(poco,Rect2i(x,19,4,1),Vector2i(x,y))
 	out.blit_rect(poco,Rect2i(8,36,16,1),Vector2i(8,37))
 	# Telhas da oficina e cumeeira da loja com os beirais nas extremidades.
-	out.blit_rect(loja,Rect2i(4,19,29,5),Vector2i(2,0))
-	out.blit_rect(loja,Rect2i(41,20,1,4),Vector2i(30,1))
+	out.blit_rect(loja,Rect2i(4,44,29,5),Vector2i(2,0))   # lote 20: viga do beiral na mercearia de telhado de quatro aguas (antes y=19)
+	out.blit_rect(loja,Rect2i(33,45,1,4),Vector2i(30,1))
 	out.blit_rect(oficina,Rect2i(80,27,28,10),Vector2i(2,4))
 	for x in [1,30]:
 		out.blit_rect(loja,Rect2i(7,72,1,9),Vector2i(x,4))

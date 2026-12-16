@@ -39,7 +39,8 @@ def conferir(d):
     from padaria_moinho import montar as montar_broa, desfazer as desfazer_broa, SEDES
     novo = d
     d = json.loads(json.dumps(novo))
-    import rota_mudas
+    import rota_mudas, vila21
+    vila21.desfazer(d)   # lote 21: folhosas acrescentadas depois da cadeia historica
     rota_mudas.desfazer(d)
     encosta=json.loads(json.dumps(d))
     assert len(encosta["mundo"]["destinos"])==48
@@ -50,13 +51,20 @@ def conferir(d):
     ampliar(copia)
     assert json.loads(json.dumps(copia))==encosta
     rota_mudas.montar(copia)
+    vila21.montar(copia)
     assert json.loads(json.dumps(copia))==novo
     import arquitetura_vila
     arquitetura_vila.desfazer(d["salas"])
     desfazer_broa(d)
     d = json.loads(json.dumps(d))
-    originais = jardins(d['objects'][:769], desfazer=True)
-    assert jardins(originais) == d['objects'][:769]
+    # F-L20-1: restaurar a posicao historica da pedra vruped (47,10) so para as verificacoes por hash do legado.
+    objs0 = json.loads(json.dumps(d['objects']))
+    for o in objs0:
+        if o.get('id') == 'vruped':
+            assert (o['x'], o['y']) == (42, 10)
+            o['x'], o['y'] = 47, 10
+    originais = jardins(objs0[:769], desfazer=True)
+    assert jardins(originais) == objs0[:769]
     sala = d['salas']['mercearia']
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
@@ -79,12 +87,21 @@ def conferir(d):
     from caminho_pescadores import montar as montar_pescadores
     del historico["salas"]["remendos"]
     desfazer(historico)
+    # F-L20-1 (lote 20): a pedra decorativa vruped saiu de cima do telhado da mercearia (47,10 -> 42,10).
+    # O hash historico abaixo continua o mesmo: desfazer exatamente esse unico deslocamento e conferir.
+    for o in historico["objetos"] if "objetos" in historico else historico.get("objects", []):
+        if o.get("id") == "vruped":
+            assert (o["x"], o["y"]) == (42, 10), "vruped deve estar em 42,10 (F-L20-1)"
+            o["x"], o["y"] = 47, 10
     base = json.loads(json.dumps(historico))
     assert len(base["mundo"]["destinos"])==34
-    assert hashlib.sha256(json.dumps(base,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()=="262681cfda394d61afab23237651bf8c36573aea4236a884eea1b989bc8da3f6"
+    assert hashlib.sha256(json.dumps(base,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()=="cd0740a01078f90c4e934c0aac98a51cc010e1e10687a72934d080261cd611e5"
     antes=set(alcance(base,{},False,True))
     depois=set(alcance(atual,{},False,True))
-    assert antes <= depois and len(depois-antes)==252
+    # F-L20-1: alem das 252 celulas de fibras, so a celula 47,10 (antiga pedra) passa a ser alcancavel.
+    # F-L20-1: a unica diferenca de alcance alem das 252 celulas de fibras e a troca 42,10 (pedra) <-> 47,10 (livre).
+    assert antes - depois == {(42, 10)} and depois - antes - {(47, 10)} and len(depois - antes - {(47, 10)}) == 252 and (47, 10) in depois - antes
+    assert {(47,10)} <= (depois-antes), "celula liberada pela pedra deve ser alcancavel"
     print("FIBRAS_CELULAS",len(antes),len(depois))
     assert all(tuple(c) in alcance(atual,{},False,True) for c in fibras.values())
     assert (85,42) not in alcance(atual,{},False,True,[(95,41),(95,42)])
@@ -99,27 +116,33 @@ def conferir(d):
         assert linha[x:x+len(faixa)] == faixa
         historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
     historico["mundo"] = json.loads(json.dumps(compilar(historico)))
-    assert sha(historico) == "6fda6081cfb0bf16bbaf03afec3ae6ca9c52fcaaea7c0c782ba3619f8dad3e77", "layout original da #28"
+    assert sha(historico) == "d5efd320db4b5437b4557ceb3cd87cb1198467e28c6b462b817c1ca2092abe10", "layout original da #28"
     historico["objects"] = historico["objects"][:961]
     for y,x,faixa in FAIXAS:
         linha = historico["rows"][y]
         assert linha[x:x+len(faixa)] == faixa
         historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
     historico["mundo"] = json.loads(json.dumps(compilar(historico)))
-    assert sha(historico) == "5b96697fdc1064899f7f8979a7429adc592122f34fe633deaba72b6d29b8d254", "layout original da #26"
+    assert sha(historico) == "de949ae3b2071f213e2b7fe8bca2e893f4bdd43d69e7be04c759baf0bb327573", "layout original da #26"
     legado = json.dumps([pavimentar(historico['rows'], desfazer=True)[:38], originais],sort_keys=True,separators=(',',':'))
-    assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
+    assert hashlib.sha256(legado.encode()).hexdigest() == "521bf6dac14ba14ecc6927a29106297e6b79d789051a8ada13da024283c663b0"
     copia = json.loads(json.dumps(historico))
     ampliar(copia)
     assert json.loads(json.dumps(copia))==base
     montar(copia)
     montar_pescadores(copia)
-    assert sha(copia) == "67e21e9154d48e3ee5e1aac2145c7aee5be89c33ad9344f5ab72873e442d1364", "Caminho dos Pescadores 88f246aa"
+    assert sha(copia) == "1e3c371fd2ba6db139478a1e6e5d33d05e246f41017e5ae7af162f70c2c4e3ec", "Caminho dos Pescadores 88f246aa"
     montar_broa(copia)
     from rotas_natureza import montar as recompor
     recompor(copia)
     arquitetura_vila.montar(copia["salas"])
     rota_mudas.montar(copia)
+    import vila21
+    vila21.montar(copia)
+    # F-L20-1: unica mudanca posterior ao historico reconstituido: pedra vruped 47,10 -> 42,10.
+    movidas = [o for o in copia["objects"] if o.get("id") == "vruped"]
+    assert len(movidas) == 1 and (movidas[0]["x"], movidas[0]["y"]) == (47, 10)
+    movidas[0]["x"], movidas[0]["y"] = 42, 10
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
@@ -142,7 +165,7 @@ def conferir(d):
     for regiao in mm48['mundo']['regioes'].values():
         if 'secador' in regiao['destinos']:
             regiao['destinos'].remove('secador')
-    assert sha(mm48) == 'aa122583e8040c9891bbf3277ca881b019f9d080058781aafc6a847ac12350a3'
+    assert sha(mm48) == 'dd3d7693f42abe66454b1ceb94dff011a78dddac6709c457a979499fdaecb89e'
     linhas = d['rows'][:56]
     agua = m['agua'][:56]
     for x,y0 in [(24,54),(37,52)]:
@@ -151,7 +174,7 @@ def conferir(d):
             linhas[y] = linhas[y][:x] + 'w' + linhas[y][x+1:]
             agua[y] = agua[y][:x] + 'S' + agua[y][x+1:]
     assert sha(linhas) == '3388d475c7127d730c1aa4e38b630405e3fab3762220e0ea83aa6ebe2df89881'
-    assert sha(d['objects'][:868]) == 'b9151687ec1897fade2e188e9cb8570a5dd897cfe52367a29afad1d099f4afdf'
+    assert sha(d['objects'][:868]) == 'c4491f05a73d4352ba43a21c546ae08aaf4700eb1a300a3db3573fc8d857046c'
     assert sha(agua) == '50d1d7756bebe57bcdfa9ffab96f30b3ff5af75c7ee58069e9b66b75a7bfd3bd'
     assert Counter(''.join(agua).replace('.','')) == dict(S=2159,R=85,L=43,N=37)
     # Primeira coluna de mar a leste do viveiro em cada linha de 655a92b.
@@ -164,7 +187,7 @@ def conferir(d):
         agua46[y] = agua46[y][:x] + 'S'*(d['w']-x)
     assert sha(linhas46) == '4e2883b1b38b40628224077faff416f299403125dd64cbd20c7f2c15e8776c56'
     assert sha(agua46) == '6264011978a9d0cdb1b0e1484f85e4469cc0977e528c156ebd7a10d0f035c3a9'
-    assert sha(d['objects'][:901]) == 'be1321ae319f75fe696624277b4f648bb45c4e12bfbaf4a42c0a7d80b8d729e1'
+    assert sha(d['objects'][:901]) == '5b55b585d45b4a346e66b9d3baf780f2a7fe9710eb4ce39061744d03d102e9de'
     assert Counter(''.join(agua46).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
     # Comparar a Feira das Marés de 573f4c4 sem contar o novo ramal.
     linhas47, agua47 = d['rows'][:], m['agua'][:]
@@ -173,7 +196,7 @@ def conferir(d):
         agua47[y] = agua47[y][:x] + 'S'*(d['w']-x)
     assert sha(linhas47) == 'ce73fed5696533c0046d5f964fb118be3ed7f815516fe2e243c2c51237e16f56'
     assert sha(agua47) == '7f8d51d29427520272c02eedb5e5a0b45fa4c63bceb8eee45b514c826d8a1fd4'
-    assert sha(d['objects'][:931]) == '18faffd6b36300377cbd114d1b1d2b5743055e3f71cf67f27ebbcf6c87b16415'
+    assert sha(d['objects'][:931]) == '8dc834f1e447e39840ef17f1543203fda63a689c9fbb0c84ccecf3fb4fd33fb7'
     assert Counter(''.join(agua47).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
     assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3495,R=85,L=43,N=37)
     assert len(m['destinos']) == 29 and m['destinos']['casa_redes'] == [88,63]

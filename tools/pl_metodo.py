@@ -408,11 +408,16 @@ def origem_status(ptr, arq, contexto=None):
     if regra is not None:
         ctx = contexto or {}
         lote = ctx.get("lote", "")
-        prefixo = lote + "_" + regra["prefixo_id"]
+        # ID base exige categoria/familia originais; so os prefixos extras (ex.: p20_) liberam as extras.
+        ident = ctx.get("id", "")
+        base = ident.startswith(lote + "_" + regra["prefixo_id"])
+        extra = any(ident.startswith(lote + "_" + x) for x in regra.get("prefixos_id_extra", []))
+        categorias = ([regra["categoria"]] if base else []) + (list(regra.get("categorias_extra", [])) if extra else [])
+        familias = ([regra["familia"]] if base else []) + (list(regra.get("familias_extra", [])) if extra else [])
         if (not regra.get("autorizada_por") or lote not in regra["lotes"] or
-                ctx.get("categoria") != regra["categoria"] or ctx.get("familia") != regra["familia"] or
+                ctx.get("categoria") not in categorias or ctx.get("familia") not in familias or
                 ctx.get("endpoint") not in regra["endpoints"] or ptr not in regra["campos"] or
-                not ctx.get("id", "").startswith(prefixo)):
+                not (base or extra)):
             return False, f"{rel}: referencia restrita, finalidade/campo/ID/lote nao autorizado"
         arquivo = ROOT / rel
         if not arquivo.is_file() or hashlib.sha256(arquivo.read_bytes()).hexdigest() != regra["sha256"]:
@@ -484,6 +489,9 @@ def perfil(img):
 
 
 LIMITES = {"borda_preta_max": 0.35, "altura_protagonista": (26, 30), "cores_max": 64}
+# 15/12/2026, decisao do Yan: a casa_d (borda preta 72%, 90 cores) e a REFERENCIA DE TRACO do jogo. Fachadas aceitam o perfil dela (contorno escuro fechado, ate 128 cores);
+# personagens e demais familias seguem os limites acima. Ver Obsidian/GUIA_TRACO_CASA_D.md.
+LIMITES_CONSTRUCAO = {"borda_preta_max": 1.0, "cores_max": 128}
 # paleta: modos que FORCAM cores (target_palette em v3, color_image+force_colors em template) = exata a menos de quantizacao/borda semitransparente;
 # color_image so como guia (bitforge) = tolerante. Valores NAO calibrados com saida real ate a 1a chamada autorizada (ver METODO_GERACAO_PIXELLAB.md).
 PALETA_FORCADA = {"tol": 6, "frac_max": 0.02}
@@ -509,8 +517,9 @@ def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None
     if p is None:
         return ["imagem vazia"]
     f = []
-    if p["borda_preta"] > LIMITES["borda_preta_max"]:
-        f.append(f"contorno preto fechado: {p['borda_preta']:.0%} da borda e preto (limite {LIMITES['borda_preta_max']:.0%}); a familia usa contorno escuro-tingido")
+    lim = dict(LIMITES, **LIMITES_CONSTRUCAO) if familia == "construcao" else LIMITES
+    if p["borda_preta"] > lim["borda_preta_max"]:
+        f.append(f"contorno preto fechado: {p['borda_preta']:.0%} da borda e preto (limite {lim['borda_preta_max']:.0%}); a familia usa contorno escuro-tingido")
     if familia == "personagem":
         lo, hi = altura_banda or LIMITES["altura_protagonista"]
         if altura_banda is None and ref_altura is not None:
@@ -519,8 +528,8 @@ def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None
             f.append(f"altura util {p['altura']} px fora da banda {lo}-{hi} da protagonista (escala errada)")
         if pe_banda is not None and not pe_banda[0] <= p["pe_y"] <= pe_banda[1]:
             f.append(f"pe (linha {p['pe_y']}) fora da banda {pe_banda[0]}-{pe_banda[1]} da protagonista (pe deslocado/escorregando)")
-    if p["cores"] > LIMITES["cores_max"]:
-        f.append(f"{p['cores']} cores unicas (> {LIMITES['cores_max']}): ruido; use paleta forcada")
+    if p["cores"] > lim["cores_max"]:
+        f.append(f"{p['cores']} cores unicas (> {lim['cores_max']}): ruido; use paleta forcada")
     if palette_hex:
         cfg = paleta or {"tol": 0, "frac_max": 0.0}
         fr = fracao_fora_da_paleta(img, palette_hex, cfg["tol"])
@@ -612,6 +621,9 @@ CUSTOS = {
     "estado_personagem": {"valor": 10.0, "fonte": "ledger", "endpoint": "/create-character-state", "base": "OBSERVADO 10.0 (MM07, C_char_teo_d): o estado regenera a linhagem da base (giros + animacoes); NAO e 2.0 como a estimativa supunha"},
     "pixflux": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixflux", "base": "OBSERVADO 1.0 em 19 chamadas (<=128x128, com/sem color_image)"},
     "pixen": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixen", "base": "OBSERVADO 1.0 em 44 chamadas"},
+    "proflash_create": {"valor": 6.0, "fonte": "doc", "endpoint": "/create-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=create (15/12/2026): 96x96=5, 128x128=6, 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
+    "proflash_edit_g": {"valor": 9.0, "fonte": "doc", "endpoint": "/edit-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=edit (15/12/2026): 256x192=9, 240x160=9 (provisional); o custo real e o delta de saldo no ledger"},
+    "proflash_edit": {"valor": 6.0, "fonte": "doc", "endpoint": "/edit-image-pro-flash", "base": "GET gratuito /pro-flash/cost?operation=edit (15/12/2026): 128x104=6 (provisional); o custo real e o delta de saldo no ledger"},
     "bitforge": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-bitforge", "base": "OBSERVADO 1.0 em 1 chamada (D_galinheiro_f5, MM08, 96x104); pixen/pixflux tambem 1.0"},
 }
 

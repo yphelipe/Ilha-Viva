@@ -8,7 +8,9 @@ var portas:={}
 var abertas:={}
 
 static func piso(c:Vector2i)->String:
-	if c.y==11 and c.x>=59 and c.x<=64 or c.y in [12,13] and c.x in [59,60]:
+	# M04 adendo 2: a casa do Teo assenta no chao; o terreiro de servico vira so o capacho de terra gasta diante da soleira
+	# (antes era um retangulo de 6 tiles sob o estrado elevado). O resto da frente segue o caminho natural.
+	if c.y==11 and c.x>=60 and c.x<=61 or c.y in [12,13] and c.x in [59,60]:
 		return "servico"
 	if c.y==18 and c.x>=64 and c.x<=67:
 		return "servico"

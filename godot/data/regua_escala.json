@@ -3322,6 +3322,72 @@
     32
    ],
    "exemplo": "pesqueiro · veneziana no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "fachada_casa_teo_p20": {
+   "h": [
+    98,
+    98
+   ],
+   "w": [
+    97,
+    103
+   ],
+   "exemplo": "varanda no recorte alfa nativo. Protagonista de 28 px. (lote 20, redesenho PixelLab com a mesma silhueta)"
+  },
+  "fachada_oficina_p20": {
+   "h": [
+    85,
+    85
+   ],
+   "w": [
+    121,
+    122
+   ],
+   "exemplo": "encaixes no recorte alfa nativo. Protagonista de 28 px. (lote 20, redesenho PixelLab com a mesma silhueta)"
+  },
+  "fachada_mercearia_p21": {
+   "h": [
+    97,
+    97
+   ],
+   "w": [
+    120,
+    120
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_casa_teo_p21": {
+   "h": [
+    95,
+    95
+   ],
+   "w": [
+    108,
+    108
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_oficina_p21": {
+   "h": [
+    77,
+    77
+   ],
+   "w": [
+    116,
+    116
+   ],
+   "exemplo": "fachada lote 21 (PixelLab, empena/volumes proprios, cor pela paleta medida). Protagonista de 28 px. Recorte opaco exato; candidata, aceite de Yan pendente."
+  },
+  "fachada_casa_teo_p21_chao": {
+   "h": [
+    76,
+    76
+   ],
+   "w": [
+    108,
+    108
+   ],
+   "exemplo": "derivada da fachada lote 21 (PixelLab) assentada no chao por recorte da base; protagonista de 28 px; candidata, aceite de Yan pendente."
   }
  },
  "ativos": {
@@ -3838,6 +3904,11 @@
   "sprites/oficio_pesqueiro_batente": "oficio_pesqueiro_batente",
   "sprites/oficio_pesqueiro_canico": "oficio_pesqueiro_canico",
   "sprites/oficio_pesqueiro_capoeira": "oficio_pesqueiro_capoeira",
+  "sprites/galinheiro_casa_poedeiras": "galinheiro",
+  "sprites/galinheiro_casa_amp_abrigo": "galinheiro",
+  "sprites/galinheiro_casa_amp_completo": "galinheiro",
+  "sprites/galinheiro_casa_amp_obra1": "galinheiro",
+  "sprites/galinheiro_casa_amp_obra2": "galinheiro",
   "sprites/oficio_pesqueiro_carpa": "oficio_pesqueiro_carpa",
   "sprites/oficio_pesqueiro_conves": "oficio_pesqueiro_conves",
   "sprites/oficio_pesqueiro_cortica": "oficio_pesqueiro_cortica",
@@ -3853,7 +3924,13 @@
   "sprites/oficio_pesqueiro_seixos": "oficio_pesqueiro_seixos",
   "sprites/oficio_pesqueiro_trapiche": "oficio_pesqueiro_trapiche",
   "sprites/oficio_pesqueiro_truta": "oficio_pesqueiro_truta",
-  "sprites/oficio_pesqueiro_veneziana": "oficio_pesqueiro_veneziana"
+  "sprites/oficio_pesqueiro_veneziana": "oficio_pesqueiro_veneziana",
+  "sprites/fachada_casa_teo_p20": "fachada_casa_teo_p20",
+  "sprites/fachada_oficina_p20": "fachada_oficina_p20",
+  "sprites/fachada_mercearia_p21": "fachada_mercearia_p21",
+  "sprites/fachada_casa_teo_p21": "fachada_casa_teo_p21",
+  "sprites/fachada_oficina_p21": "fachada_oficina_p21",
+  "sprites/fachada_casa_teo_p21_chao": "fachada_casa_teo_p21_chao"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -65,7 +65,9 @@ bl = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1) if not (dy == 0 and 
 obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx": 4, "dy": 0, "tipo": "entrar_casa"}])
 # galinheiro G8 (90x69 px = 5,6 celulas de largura, base na linha 7): a PORTA desenhada ocupa px 14..32 da arte = celula dx=1 (MM08-B, medido); a portinhola das aves px 58..76 = dx=4.
 # Pegada como a da casa: corpo inteiro (telhado+parede) bloqueado dx 0..5, dy -3..0 (a linha dy=-4 tem so 5 px de beiral), exceto a soleira da porta (1,0), que e o gatilho.
-bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1)]
+# 15/12/2026 Casa das Poedeiras PixelLab pro-flash (92x67, empena frontal, ox=2): pegada medida por pixels (base 128, topo 61):
+# dy=-4 tem 20 e 12 px (<8 %: livre); dy=-3 so dx 1..4 (39 %, 94 %, 89 %, 32 %); dx 0 e 5 tem 0 px (livres); dy=-2..0 dx 0..5 (>=56 %). Soleira da porta (1,0).
+bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1) and not (dy == -3 and dx in (0, 5))]
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
 # floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)
@@ -250,7 +252,7 @@ _ler("vlenha2", "lenha", 66, 21, [[0, 0], [1, 0]], "Lenha cortada por tamanho; B
 _ler("vvaral", "varal", 52, 13, [[0, 0], [1, 0], [2, 0]], "Aventais e toalhas de balcao da Lucia, sempre limpos.", 1)
 # CABANA ABANDONADA: cerca caida, arbustos e pedras retomando o terreno
 _ler("vcerca", "cerca_quebrada", 43, 9, [[0, 0], [1, 0], [2, 0]], "Cerca caida: ninguem repoe tabua aqui ha anos.", 2)
-obj("vruarb1", "arbusto", 42, 9, [[0, 0]]); obj("vruarb2", "arbusto", 49, 9, [[0, 0]]); obj("vruped", "pedra", 47, 10, [[0, 0]])
+obj("vruarb1", "arbusto", 42, 9, [[0, 0]]); obj("vruarb2", "arbusto", 49, 9, [[0, 0]]); obj("vruped", "pedra", 42, 10, [[0, 0]])
 def _livre_v(x, y):
     if not (40 <= x < W and 0 <= y < H) or rows[y][x] != "g":
         return False
@@ -826,6 +828,8 @@ from arquitetura_vila import montar as montar_vila
 montar_vila(mapa["salas"])
 from rota_mudas import montar as montar_mudas
 montar_mudas(mapa)
+from vila21 import montar as montar_vila21
+montar_vila21(mapa)
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 

@@ -21,6 +21,9 @@ def ativo(o,obras,irrigacao,recursos):
         assert not o["bloqueia"] and not o["gatilhos"]
         return False
     if c.startswith("recurso:"): return recursos
+    # Adendo 2 (M04): reserva de toras do Bento, existe ate a ampliacao do galinheiro ser entregue; so bloqueia 1 celula (62,17) de um
+    # corredor com alternativa, entao a analise usa o estado mais restritivo (presente) junto dos recursos.
+    if c=="ampliacao_pendente": return recursos
     neg=c.startswith("!")
     tipo,_,alvo=c.lstrip("!").partition(":")
     id,_,lote=alvo.partition("@")

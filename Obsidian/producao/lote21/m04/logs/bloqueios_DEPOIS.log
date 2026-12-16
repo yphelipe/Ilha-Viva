@@ -1,0 +1,5 @@
+
+BLOQUEIOS_POR_CAUSA {"agua":2643,"cerca":6,"objeto":1120}
+BLOQUEIOS_OBJETO total=1120 sem_sprite=49 invisiveis=38
+INVISIVEIS_ALCANCAVEIS folga_max_px=16 acima_de_16px=0 por_objeto={"casa_teo":12,"mercearia":12,"oficina":16} nao_alcancaveis=26
+BLOQUEIOS_M04_OK
