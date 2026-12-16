@@ -1,14 +1,20 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
-Atualizado em 15/12/2026. Produção principal transferida do Codex para Claude. Este arquivo é a fonte única de acompanhamento externo: reescrever a cada etapa publicada.
+Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo é a fonte única de acompanhamento externo: reescrever a cada etapa publicada.
 
 ## 1. Branch e commit de referência
 - **Branch de produção:** `claude/producao-ilha-viva` (PR de produção → base `novo-rpg/primeira-pescaria-galinheiro`, para o diff mostrar só o trabalho novo).
 - **Base de continuidade:** `novo-rpg/primeira-pescaria-galinheiro` @ `1e88eb3f` (PR #38). Escolhida por ancestralidade: é descendente direta de `#37 rota-vila-foz-encosta` (0d03af1b), `#35 encosta-baunilha`, `padaria-moinho`, `#33 alas-vila-revisao`, da cadeia G1/G2/Cabo/Tinturaria (`tmp-integracao-cabo-30`, `qa-tinturaria-29`…) e da antiga `claude/novo-rpg-base-limpa` (9c188098, minha MM21-F). Nenhuma branch remota tem avanço posterior ao `1e88eb3f` (verificado com `git merge-base --is-ancestor` e `rev-list --count` em 12 branches).
-- **Não integrados (a avaliar, não perdidos):** `novo-rpg/arquitetura-vila-3` (+2: 4a8b5877 três plantas/toque nas alas, 541cf385 matriz histórica), `jarbas/plantas-vila-dez14` (+1: 14440468 alcova/galeria/sala de montagem). `git cherry` mostra os três como patches ainda não presentes. `main` (ba3811fc, 28/11) está 830 commits atrás e 50 à frente por história antiga: não usar.
+- **Plantas da vila** • Conforme seção 2e, as três plantas já evoluíram na produção. Evitar reaplicar 4a8b5877 e 541cf385. O modelo 14440468 conflita com a planta atual.
 - PRs abertas examinadas: #33 (alas da vila), #35 (Encosta da Baunilha, passarelas, apicultura), #37 (rota Foz→Encosta), #38 (primeira pescaria e galinheiro); #11–#32 são a cadeia experimental/QA empilhada (cada uma sobre a anterior).
 
 ## 2. Etapa atual
+
+### P3a | 16/12/2026 | Base 261baaa8
+
+Ver [checkpoint](Obsidian/00_CHECKPOINT.md) e [GDD](Obsidian/GDD_FAZENDA.md). Cinco folhosas integradas e rota da ruína testada em cena. A [triagem de paleta](Obsidian/AUDITORIA_PALETA_JOGO.md) indica prioridades. Fachada e cavalete do lote 21 ainda eram candidatos nesta base. Último saldo documentado em P3a de 183,6 créditos. Próxima verificação nas três propriedades, com comparações e provas de circulação.
+
+### Histórico anterior
 **Correção de direção (Yan, 15/12/2026): a casa do jogador (`casa_d`, fachada e interior) é a referência de traço do jogo inteiro; não foi alterada.** Critério, exemplos e medições em `Obsidian/GUIA_TRACO_CASA_D.md` e `tools/check_traco.py` (relata 26 artes de fachada/interior que destoam: só a casa_d tem contorno escuro fechado, 90 cores e textura densa; as demais têm 10–31 cores, 0 pixel quase preto e áreas lisas).
 **P1 · Casa das Poedeiras (galinheiro) — integrada como candidato, MAS SINALIZADA PARA SUBSTITUIÇÃO** (traço liso, divergente da casa_d; origem do gabarito de massa desenhado por script `tools/guias/` a confirmar por Yan sob a regra "nada desenhado por código"; os pixels finais são do PixelLab). Permanece na cena só porque a alternativa é a capoeira vermelha já reprovada.
 **Tentativas de gerar o galinheiro no traço da casa_d (todas PixelLab, nenhuma integrada):** pixflux+gabarito (5 var.), pixen (a, d, e), bitforge style_image=casa_d (a, b), pixflux init=casa_d (a). Resultado: pixen reproduz o traço (contorno escuro, telha por telha) mas sai **isométrico** (ignora `view=side`/`direction=south`), bitforge sai ruidoso/cinza, init=casa_d reproduz a mesma casa. Nenhum método testado entrega frontal + traço da casa_d. Próximo passo proposto (sem gastar além do saldo): pixen com seeds/descrições da própria casa_d (prompt original truncado no ledger), ou pixflux por componentes (telhado/parede/porta) montados por script de integração.
