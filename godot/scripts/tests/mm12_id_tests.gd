@@ -14,14 +14,15 @@ func check(c: bool, m: String) -> void:
 		push_error("FALHA: " + m)
 
 ## Construcoes e arte: tipo -> arquivo
-const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_casa_poedeiras", "mercearia": "mercearia_f5", "casa_teo": "fachada_casa_teo_p20", "oficina": "fachada_oficina_p20", "ruina": "ruina_f2"}
+const ARTE := {"casa": "casa_d", "galinheiro": "galinheiro_casa_poedeiras", "mercearia": "fachada_mercearia_p21", "casa_teo": "fachada_casa_teo_p21", "oficina": "fachada_oficina_p21", "ruina": "ruina_f2"}
 const LOTES_POVO := ["mercearia", "casa_teo", "oficina", "ruina"]
 
 func _img(t: String) -> Image:
-	if t=="oficina":
-		return preload("res://scripts/world/oficios_art.gd").telheiro(load("res://art/sprites/%s.png"%ARTE[t]))
 	return (load("res://art/sprites/%s.png" % ARTE[t]) as Texture2D).get_image()
 
+# 16/12/2026 (lote 21): as fachadas novas tem empena creme/bege acima do beiral (mercearia escalonada); com limiar 0,12 o creme puxava o matiz medio
+# do telhado verde para amarelo. Telhado = pixel claramente colorido (saturacao > 0,35), nao parede clara.
+const LIMIAR_SAT_TELHADO := 0.35
 ## Matiz medio (graus) do TERCO SUPERIOR opaco = telhado.
 func _matiz_telhado(im: Image) -> float:
 	var h: int = im.get_height() / 3
@@ -31,7 +32,7 @@ func _matiz_telhado(im: Image) -> float:
 	for y in range(h):
 		for x in range(im.get_width()):
 			var c: Color = im.get_pixel(x, y)
-			if c.a > 0.8 and c.s > 0.12:
+			if c.a > 0.8 and c.s > LIMIAR_SAT_TELHADO:
 				sx += cos(deg_to_rad(c.h * 360.0))
 				sy += sin(deg_to_rad(c.h * 360.0))
 				n += 1
@@ -122,7 +123,9 @@ func _init() -> void:
 			var ds: float = _dist_sil(sil[a], sil[b])
 			var dm: float = _dist_matiz(float(mat[a]), float(mat[b]))
 			# regra: nao basta trocar a cor; precisa diferir na SILHUETA, ou em silhueta+matiz moderado
-			var ok: bool = ds >= 0.085 or (ds >= 0.05 and dm >= 60.0)
+			# 16/12/2026: tambem vale o criterio do gate de contorno (check_contorno.py, diretriz de Yan 15/12): perfil de telhado >= 0,06 e proporcao largura/altura
+			# diferindo >= 0,10 (aqui o 13o elemento da assinatura e largura/altura/2, entao 0,05).
+			var ok: bool = ds >= 0.085 or (ds >= 0.05 and dm >= 60.0) or (ds >= 0.06 and absf(float(sil[a][12]) - float(sil[b][12])) >= 0.05)
 			if not ok:
 				print("   [!] %s x %s: silhueta %.3f, matiz %.0f" % [a, b, ds, dm])
 			if ds < minimo_sil:

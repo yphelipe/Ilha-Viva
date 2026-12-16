@@ -15,12 +15,13 @@ var casos := 0
 # tipo de objeto do mundo -> arte do lote 20 que ele precisa desenhar.
 # lote 21: arvore_a (folhosa) agora tem 5 instancias no campo e no pomar (tools/vila21.py).
 const OBJETOS := {
-	"mercearia": "mercearia_f5", "casa_teo": "fachada_casa_teo_p20", "oficina": "fachada_oficina_p20",
+	# lote 21: as tres fachadas PixelLab novas substituem as do lote 20 e sao desenhadas SEM pos-processo por codigo.
+	"mercearia": "fachada_mercearia_p21", "casa_teo": "fachada_casa_teo_p21", "oficina": "fachada_oficina_p21",
 	"poco": "poco_f1", "lenha": "lenha_f1", "banco": "banco_f1", "composteira": "composteira_vazia",
 	"pinheiro": "pinheiro_a", "arvore": "arvore_a", "arbusto": "arbusto_c", "junco": "junco_b", "coqueiro": "coqueiro_f1", "baoba": "baoba_f1",
 	"viveiro_canteiro": "mov_rural_cocho",
 }
-const ARQUIVOS := ["mercearia_f5", "fachada_casa_teo_p20", "fachada_oficina_p20", "interior_mercearia_f1", "interior_teo_f1", "interior_oficina_f1",
+const ARQUIVOS := ["fachada_mercearia_p21", "fachada_casa_teo_p21", "fachada_oficina_p21", "mercearia_f5", "interior_mercearia_f1", "interior_teo_f1", "interior_oficina_f1",
 	"teo_int_cama", "teo_int_mesa", "teo_int_fogao", "mov_rural_cocho", "poco_f1", "lenha_f1", "banco_f1", "composteira_vazia",
 	"arvore_a", "pinheiro_a", "arbusto_c", "junco_b", "coqueiro_f1", "baoba_f1"]
 
@@ -36,7 +37,7 @@ func exigir(ok: bool, caso: String) -> void:
 # Pecas que o renderer recorta (poco, barraca) ou integra com telheiro/toldo: a textura final nao e o mesmo recurso. Exigimos que o menor
 # dos dois (recorte ou peca) esteja contido, pixel a pixel (>= 85% dos opacos identicos), em algum deslocamento do maior: a arte desenhada
 # em cena e a peca PixelLab, nao outra.
-const DERIVADAS := ["mercearia", "oficina", "poco"]
+const DERIVADAS := ["poco"]
 func _deriva(tx: Texture2D, arte: Texture2D, tipo: String) -> bool:
 	var a := tx.get_image(); var b := arte.get_image()
 	if tipo == "poco":
