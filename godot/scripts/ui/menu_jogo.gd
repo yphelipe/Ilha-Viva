@@ -704,7 +704,7 @@ func _voltas() -> void:
 	var dicas := ["Regue o nabo por quatro dias. Alimente as aves antes de dormir.",
 		"A cozinha abre das 8h às 18h, exceto em dias de feira.",
 		"Procure a cerca do pasto, o tamarindo da vila e o pomar do Vale.",
-		"No gelo, procure a fonte da vila e o riacho a nordeste da Mata."]
+		"No gelo, vá à Nascente da vila ou à correnteza no nordeste da Mata."]
 	Estilo.rotulo(corpo,fonte,Vector2(0,93),dicas[e])
 	Estilo.rotulo(corpo,fonte,Vector2(0,109),"Converse no balcão antes da próxima estação. Os selos ficam.")
 	Estilo.rotulo(corpo,fonte,Vector2(0,130),"Selos  %d/4    " % V.selos(st)+"    ".join(PackedStringArray(_nomes_selos())),ouro)
@@ -1426,7 +1426,7 @@ func _pesqueiros() -> void:
 		var p: Dictionary = sim.previsao_pesca(local)
 		var onde: String = {"lagoa":"Fazenda e vila","mata":"Nordeste da mata","enseada":"Costa sul"}[local]
 		if sim.estacao() == 3:
-			onde = {"lagoa":"Só na fonte da vila","mata":"Só na correnteza a nordeste","enseada":"Costa sul"}[local]
+			onde = {"lagoa":"Nascente da vila","mata":"Correnteza a nordeste","enseada":"Costa sul"}[local]
 			if sim.Voltas.mesma(int(sim.prog.stats.get("frio_"+local,0)),sim.day):
 				onde += " · feito"
 		if p.comum != "":

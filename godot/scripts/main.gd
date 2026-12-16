@@ -805,7 +805,7 @@ func _aplicar(ctx: Dictionary) -> void:
 		hud.retorno_campo(sim.Primeiros.onde(sim)+" · Mapa")
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		var erro := String(ctx.rotulo) if ctx.tipo in ["bombear","porteira","viveiro_info","mares_info","redes_info","vigia_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		var erro := String(ctx.rotulo) if ctx.tipo in ["gelo","bombear","porteira","viveiro_info","mares_info","redes_info","vigia_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
 		if ctx.tipo in ["ovos","alimentar"] and sim.galinhas+sim.pintos.size()==0:
 			erro=sim.Primeiros.aves(sim)
 		if ctx.tipo in RETORNO_CAMPO or ctx.tipo=="vigia_info" or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_"):

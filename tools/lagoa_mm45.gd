@@ -35,8 +35,9 @@ func rodar():
 	# A lista controla visibilidade de toda a margem. Conferir os dois
 	# juncos originais e cada peça adicional por textura, sem contar luzes.
 	var juncos:=[Vector2(446,209),Vector2(514,285)]
-	var cais:=["trapiche","seixos","canico","papiro","nenufar","truta"]
-	assert(margem.tufos.size()==8 and margem.claros.size()==2)
+	var pedras:={Vector2(476,187):false,Vector2(565,253):true}
+	var cais:=["trapiche","seixos","seixos","canico","papiro","nenufar","truta"]
+	assert(margem.tufos.size()==9 and margem.claros.size()==2)
 	for grupo in margem.tufos:
 		var sp:Sprite2D=grupo.get_child(-1)
 		var recurso:String=sp.texture.resource_path.get_file().get_basename()
@@ -47,8 +48,11 @@ func rodar():
 			assert(recurso.begins_with("oficio_pesqueiro_"))
 			var id:=recurso.trim_prefix("oficio_pesqueiro_")
 			assert(id in cais)
+			if id=="seixos":
+				assert(pedras.has(grupo.position) and sp.flip_h==pedras[grupo.position])
+				pedras.erase(grupo.position)
 			cais.erase(id)
-	assert(juncos.is_empty() and cais.is_empty())
+	assert(juncos.is_empty() and cais.is_empty() and pedras.is_empty())
 	for nivel in [0,1,2,0]:
 		s.lay.aplicar_expansoes(nivel)
 		var pe:=Vector2i(26,15 if nivel==0 else 16)
@@ -66,6 +70,7 @@ func rodar():
 			await process_frame
 			assert(margem.claros[0].position==s.pos)
 			assert(margem.claros[0].enabled==(clima in ["chuva","noite"]))
+			assert(margem.nenufar.visible==(clima!="gelo"))
 			assert(margem.taboa.visible==(nivel==0))
 			assert(nivel>0 or margem.taboa.modulate.a<0.3)
 			var ponto:Vector2=m.world.get_global_transform_with_canvas()*Farm._centro(s.alvo())

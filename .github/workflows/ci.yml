@@ -316,6 +316,12 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/soleiras_m05.gd" 2>&1 | tee soleiras05.log
           grep -qx SOLEIRAS_M05_OK soleiras05.log
           if grep -E 'SCRIPT ERROR|ERROR:' soleiras05.log; then exit 1; fi
+          for par in anexos_m05:ANEXOS_M05_OK margens_m06:MARGENS_M06_OK clima_m07:CLIMA_M07_OK; do
+            roteiro="${par%:*}"
+            timeout 180 "$GODOT" --headless --path godot -s "$PWD/tools/$roteiro.gd" 2>&1 | tee "$roteiro.log"
+            grep -q "^${par#*:}" "$roteiro.log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$roteiro.log"; then exit 1; fi
+          done
           for ROTA_AVATAR in feminino masculino; do
             for ROTA_CONTROLE in analogico toque; do
               export ROTA_AVATAR ROTA_CONTROLE

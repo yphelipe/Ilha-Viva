@@ -54,6 +54,18 @@ jobs:
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: "M05 | Comparar pacote da produção com a base assinada do PR 40"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$RUNNER_TEMP/claude-c97ece33"
+          if gh run download 49917401211 -n Fazenda-APK-debug -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk
+          else
+            echo "::warning::APK c97ece33 indisponível. O tamanho do ZIP não mede o APK."
+          fi
       - name: Arquitetura da vila em carreira livre
         if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta' || github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
         run: |

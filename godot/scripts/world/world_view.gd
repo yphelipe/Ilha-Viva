@@ -374,8 +374,8 @@ func iniciar(s: Object) -> void:
 		if spec.is_empty():
 			continue
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
-		if o.id=="bambu_v2":
-			# Mesmo pé de colisão. A touceira baixa abre a vista das pás.
+		if o.id in ["bambu_v2","bambu_a1"]:
+			# Mesmo pé de colisão. A touceira baixa revela as pás e o pé na pesca.
 			tx=Art.tex("sprites/oficio_mangue_bambuzal")
 		if o.id=="placa":
 			tx=Art.tex("sprites/oficio_mercearia_catalogo")
@@ -744,6 +744,12 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					terra[c] = true
 			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
+	# Em terra firme os passos continuam onde terminam as pranchas.
+	var vertices_foz:={}
+	if L.mundo.destinos.has("mangue"):
+		mangue_view.trilha(terra,L,vertices_foz)
+	if L.terreno(Vector2i(27,15))=="w" and L.terreno(Vector2i(31,10))=="g":
+		margem_lagoa.trilha(terra,L)
 	# Ombros descontínuos da trilha, sem mudar o caminho lógico.
 	if L.salas.has("estufim"):
 		for c in [Vector2i(27,59),Vector2i(30,61),Vector2i(34,59),Vector2i(80,17),Vector2i(83,16),Vector2i(85,18)]: terra[c]=true
@@ -817,7 +823,8 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 						_agua_img[kw] = iw
 				var iwt: Variant = _agua_img[kw]
 				if iwt != null:
-					if ponta and i>=99 and i<=123 and j>=52 and j<=68 and kw!="uuuu" and Restinga.praia(i,j):
+					var desembarque:bool=i>=4 and i<=19 and j>=54 and j<=64 and vertices_foz.has(Vector2i(i,j))
+					if kw!="uuuu" and (desembarque or (ponta and i>=99 and i<=123 and j>=52 and j<=68 and Restinga.praia(i,j))):
 						praia.margens.append(pos)
 						iwt=CostaVivaView.margem(iwt,kw,margem_areia)
 					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)

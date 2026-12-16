@@ -1295,7 +1295,7 @@ func contexto() -> Dictionary:
 		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
 	var terr: String = lay.terreno(c)
 	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
-		return {"tipo":"gelo","rotulo":"Gelo fino · siga a correnteza a nordeste" if lay.habitat(c) == "mata" else "Gelo fino · vá à fonte da vila","ok":false}
+		return {"tipo":"gelo","rotulo":dica_gelo(c),"ok":false}
 	if tool_name() == "mao" and folhas_em(c):
 		var cabe := int(composto.residuos) < Compostagem.CAP
 		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
@@ -1995,6 +1995,20 @@ func _pesos_pesca(local: String) -> Array:
 		for i in w.size():
 			w[i] *= LagoaPeixes.PERFIS[local][i]
 	return w if LagoaPeixes.cheio(estoque,manejo) else LagoaPeixes.pesos(w,estoque,manejo)
+
+## "Fonte do vale" no mapa é outra região. O olho de água que
+## compartilha o estoque da Lagoa aparece em Rotas como Nascente.
+func dica_gelo(c:Vector2i) -> String:
+	var mata:bool=lay.habitat(c)=="mata"
+	if tool_name()=="regador":
+		return "Gelo · água a nordeste" if mata else "Gelo · fonte da vila (Nascente)"
+	if not pesca_liberada(): return "Gelo · peça a vara a Teo"
+	if pescas_hoje>=prog.limite_pesca(): return "Gelo · cota diária atingida"
+	if mata and _pesos_pesca("mata").max()>0: return "Gelo · pesque a nordeste na correnteza"
+	if _pesos_pesca("lagoa").max()>0: return "Gelo · pesque na Nascente da vila"
+	if _pesos_pesca("enseada").max()>0: return "Gelo · pesque na Enseada"
+	if _pesos_pesca("mata").max()>0: return "Gelo · correnteza a nordeste da Mata"
+	return "Gelo · deixe os peixes voltarem"
 
 ## Expectativa condicional a acertar o duelo, vendendo uma unidade hoje.
 func previsao_pesca(local: String) -> Dictionary:
