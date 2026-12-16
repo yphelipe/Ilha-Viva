@@ -1,5 +1,7 @@
 # GDD vivo — Fazenda YNOVIQ
 
+[Padrão obrigatório de comparação e validação](REVISAO_VISUAL_EM_CENA.md) para arte existente e futura.
+
 ## Direção vigente | 16/12/2026
 
 A ilha é fictícia. A equipe define sua geografia, história, cultura e relação entre litoral, vila e interior. Fauna e flora existentes podem permanecer conforme a função no habitat. As referências de Stardew Valley orientam paleta, proporção e acabamento. Os desenhos, moradores, plantas e histórias são originais.
