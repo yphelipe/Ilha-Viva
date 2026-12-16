@@ -49,7 +49,7 @@ def main() -> int:
         print("ci_espelho: nenhum passo encontrado para o filtro", a.filtro)
         return 2
     antes = {p for p in RAIZ.iterdir()}
-    env = dict(os.environ, GODOT=a.godot)
+    env = dict(os.environ, GODOT=a.godot, GITHUB_WORKSPACE=str(RAIZ), RUNNER_TEMP=os.environ.get("RUNNER_TEMP", "/tmp"))  # a CI define GITHUB_WORKSPACE; sem isso os passos abrem /tools/*.gd
     falhas = []
     for jn, nome, run in passos:
         t0 = time.time()

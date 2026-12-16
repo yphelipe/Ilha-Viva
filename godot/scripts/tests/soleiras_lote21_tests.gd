@@ -46,6 +46,9 @@ func cobrem_porta(o: Dictionary) -> Array:
 		for sp in w.objetos_nodes[id].find_children("*", "Sprite2D", true, false):
 			if sp == corpo or not sp.is_visible_in_tree() or sp.texture == null:
 				continue
+			# Luz de entrada e vidro aceso (luz_varanda.gd) sao brilho aditivo sobre a propria fachada, nao obstaculo fisico.
+			if sp.name in ["Vidro", "LuzDaEntrada"]:
+				continue
 			# Sombras de contato e a propria fachada nao contam; qualquer outra peca sobre a porta, sim.
 			if sp.get_meta("tipo", "") == "sombra" or sp.get_parent() == w.objetos_nodes[o.id] and sp != corpo and sp.get_meta("sombra", false):
 				continue

@@ -4,7 +4,7 @@ Mantem toda a cadeia de hashes historicos intacta: os verificadores chamam desfa
 """
 from mundo_mm24 import compilar
 
-ARVORES = [("v21_arv0", 40, 5), ("v21_arv2", 35, 9), ("v21_arv3", 21, 14), ("v21_arv4", 25, 19), ("v21_arv6", 16, 3)]
+ARVORES = [("v21_arv0", 40, 5), ("v21_arv2", 35, 9), ("v21_arv3", 21, 14), ("v21_arv4", 25, 19), ("v21_arv6", 14, 3)]
 
 
 def _novos():
