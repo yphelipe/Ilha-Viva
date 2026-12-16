@@ -1,5 +1,7 @@
 # Instruções permanentes do projeto
 
+Em cada lote visual, aplicar o procedimento de Obsidian/REVISAO_VISUAL_EM_CENA.md e encaminhar à produção as divergências verificadas com evidência.
+
 ## Continuidade de produção | 16/12/2026
 
 Ilha Viva se passa em uma ilha fictícia, com geografia, cultura e história próprias. Esta decisão prevalece sobre referências geográficas antigas. Consultar primeiro o início de Obsidian/GDD_FAZENDA.md e Obsidian/00_CHECKPOINT.md. Conferir a revisão remota e STATUS_PRODUCAO.md antes de retomar. Preservar avanços paralelos e retomar pela primeira pendência comprovada.

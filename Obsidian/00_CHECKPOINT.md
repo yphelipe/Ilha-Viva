@@ -1,5 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+[Revisão do lote 21 e procedimento permanente](REVISAO_VISUAL_EM_CENA.md) • comparar de novo a entrada da Lúcia e verificar a classificação das fachadas antes de aceitar as métricas.
+
 ## Retomada de produção | 16/12/2026 | Base conferida em 261baaa8
 
 - Decisão vigente no [GDD](GDD_FAZENDA.md) • ilha fictícia, com identidade própria. Preservar as plantas evoluídas descritas em [STATUS_PRODUCAO](../STATUS_PRODUCAO.md), seção 2e.
