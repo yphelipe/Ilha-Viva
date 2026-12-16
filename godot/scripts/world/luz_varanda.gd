@@ -5,8 +5,8 @@ const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
 	"galinheiro": [Vector2i(92,67),Vector2(65,52),30.0,0.35,1],
-	"casa_teo": [Vector2i(103,98),Vector2(32,95),68.0,0.72,2],
-	"mercearia": [Vector2i(126,113),Vector2(93,111),80.0,0.72,3],
+	"casa_teo": [Vector2i(108,95),Vector2(36,66),68.0,0.72,2],
+	"mercearia": [Vector2i(120,97),Vector2(74,86),80.0,0.72,3],
 }
 const VIDRO := """
 shader_type canvas_item;
@@ -33,11 +33,13 @@ void fragment(){
 		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
 		alto=(59.-p.y)/9.;
 	}else if(casa==2){
-		janela=(dentro(p,vec4(14.,58.,21.,67.))||dentro(p,vec4(70.,59.,78.,68.))) && base.r<0.3 && base.b<0.28;
-		alto=(72.-p.y)/13.;
+		// Fachada p21 (108x95): vidro quase preto dentro dos marcos turquesa, janela do sotao e janela lateral.
+		janela=(dentro(p,vec4(38.,25.,45.,36.))||dentro(p,vec4(10.,50.,15.,61.))) && base.r<0.10 && base.g<0.11 && base.b<0.13;
+		alto=(66.-p.y)/20.;
 	}else{
-		janela=(dentro(p,vec4(17.,78.,54.,92.))||dentro(p,vec4(88.,82.,99.,94.))) && base.b>0.51 && base.b>base.r;
-		alto=(94.-p.y)/16.;
+		// Fachada p21 (120x97): vitrine sob o toldo, janela do frontao e janela lateral; vidro verde-azulado.
+		janela=(dentro(p,vec4(22.,62.,52.,76.))||dentro(p,vec4(44.,24.,56.,37.))||dentro(p,vec4(102.,64.,108.,75.))) && base.g>base.r+0.03 && base.b>base.r+0.03 && base.b<0.45;
+		alto=(76.-p.y)/16.;
 	}
 	vec3 calor=mix(vec3(0.94,0.49,0.19),vec3(1.0,0.87,0.53),clamp(alto,0.,1.));
 	COLOR=vec4(calor,janela ? COLOR.a*forca : 0.0);

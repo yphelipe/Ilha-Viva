@@ -1,6 +1,6 @@
 extends "rota_tramas.gd"
 ## Capturas da vila (1170x540, protagonista em cena) para comparar antes/depois no mesmo zoom.
-## CAP_OUT=<pasta> CAP_TAG=<antes|depois> ROTA_AVATAR=masculino  CAP_VISTAS="nome:x:y:hora;..."
+## CAP_ZOOM=<fator, opcional: 0.5 = vista do lote inteiro>  CAP_OUT=<pasta> CAP_TAG=<antes|depois> ROTA_AVATAR=masculino  CAP_VISTAS="nome:x:y:hora;..."
 func vista(id: String, local: String, cel: Vector2i, hora: float):
 	s.loc = local
 	s.pos = F._centro(cel)
@@ -14,6 +14,8 @@ func vista(id: String, local: String, cel: Vector2i, hora: float):
 	root.size = Vector2i(1170, 540)
 	await process_frame
 	m._process(0)
+	if OS.get_environment("CAP_ZOOM") != "":
+		m.world.camera.zoom = Vector2.ONE * float(OS.get_environment("CAP_ZOOM"))
 	m.world.camera.reset_smoothing()
 	m.world.camera.force_update_scroll()
 	await RenderingServer.frame_post_draw
