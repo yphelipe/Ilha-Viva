@@ -105,6 +105,10 @@ func posar(v:Array) -> bool:
 	m.world.camera.reset_smoothing()
 	m.world.camera.force_update_scroll()
 	m._process(0.0)
+	if controle_fixo:
+		assert(not video)
+		m.world.camera.offset=Vector2.ZERO
+		m.world.camera.force_update_scroll()
 	await process_frame
 	if not s._pe_livre(s.pos) or s.celula()!=celula:
 		print("POSE_BLOQUEADA ",v, " real=",s.celula())
@@ -116,13 +120,7 @@ func posar(v:Array) -> bool:
 	return true
 
 func capturar(v:Array):
-	if not await posar(v):return
-	if controle_fixo:
-		assert(not video)
-		m.world.camera.offset=Vector2.ZERO
-		m.world.camera.force_update_scroll()
-		await process_frame
-	await registrar_vista(v[0])
+	if await posar(v):await registrar_vista(v[0])
 
 func registrar_vista(id:String):
 	assert(m.world.camera.zoom==Vector2.ONE and m.hud.visible and m.touch.visible)

@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T20:52-03:00 · b3bc8fa2
+
+Revisão das oito regiões em cena. Duas escadas, fundo da queda, oclusão em x115–126, marcos do Vale, padaria e chegada ao farol. 80 sentidos, 32 recargas nas rotas, 120 travessias adicionais. Quadro mediano na lavoura 14,432 → 14,031 ms em janela. Revisão visual e redesenhos abertos em REVISAO_TRILHAS_ILHA. Sem gasto.
+
 ### 2026-12-17T20:31-03:00 · f97adef9
 
 Revisão das oito regiões. Comparar 2da1896c e a casa a 1×. Separar a clareira da subida, ligar a queda ao rio, distinguir os alvos do pasto, a padaria e a faixa do farol. Preservar as dez ligações e medir marcha antes e depois. Só acervo, sem geração.

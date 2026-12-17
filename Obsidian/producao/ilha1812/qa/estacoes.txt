@@ -1,0 +1,8 @@
+lago água / quente no cenário / quente total (56597, 202532, 223340) (2012, 33819, 54210) (56610, 93775, 114149)
+lago verde para quente 106106
+lagoa água / quente no cenário / quente total (30549, 272041, 292969) (96, 30701, 51050) (30545, 126130, 146067)
+lagoa verde para quente 138206
+fonte água / quente no cenário / quente total (28076, 232964, 253072) (28018, 44132, 64635) (28032, 99904, 119487)
+fonte verde para quente 126527
+campo água / quente no cenário / quente total (19504, 330206, 350617) (96, 12802, 33241) (19607, 159968, 179491)
+campo verde para quente 159317

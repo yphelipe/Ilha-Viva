@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 17/12/2026 · PR 42 · Revisão da subida e dos caminhos
+
+[Comparações, roteiro e desempenho](REVISAO_TRILHAS_ILHA.md) em b3bc8fa2 sobre f97adef9. Na Mata, o banco e as raízes orientam a subida. Na Serra, a câmera abre para o leito superior e a queda. Preservar as duas escadas, a passagem de x115, o gesto nas marcas da casca e os pés visíveis nas copas. No Vale, guiar pelo uso dos marcos e pela recuperação das margens. Na costa, separar as entradas do deque e da torre. A padaria ainda exige redesenho de contorno e volume. Os 80 percursos passaram na simulação do jogo. Zero créditos gastos. CI, Android e medições no PR 42. Aceite visual e pendências anteriores preservados.
+
 ## 17/12/2026 · PR 42 · Oito regiões
 
 [Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af, 32afb779, 2764dbe3 e 52691a53 sobre 7faef1dc. A placa da feira tem quatro lados livres e o riacho preserva 48 lançamentos em cada maré. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
