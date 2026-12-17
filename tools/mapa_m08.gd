@@ -173,7 +173,5 @@ func rodar():
 		assert(s.pos==pe and s.loc=="mercearia")
 	assert(preload("res://scripts/art.gd").faltando.is_empty())
 	print("MAPA_M08_OK ",s.avatar," toques=",gestos," base=",antes)
-	jogo.queue_free()
-	await process_frame
-	await process_frame
+	await preload("encerrar_m08.gd").liberar(jogo)
 	quit()

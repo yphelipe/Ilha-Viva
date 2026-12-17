@@ -178,11 +178,5 @@ func rodar():
 	if not base: await extremos()
 	assert(toques==(36 if base else 62),str(toques))
 	print("MENU_M08_OK toques=",toques)
-	for voz:AudioStreamPlayer in jogo.find_children("*","AudioStreamPlayer",true,false):
-		voz.stop()
-		voz.stream=null
-	await create_timer(0.35).timeout
-	jogo.queue_free()
-	await process_frame
-	await process_frame
+	await preload("encerrar_m08.gd").liberar(jogo)
 	quit()

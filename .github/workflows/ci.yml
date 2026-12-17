@@ -314,12 +314,18 @@ jobs:
           set -eo pipefail
           export MINI_M08="$PWD/qa_out/m08/mini" MENU_M08="$PWD/qa_out/m08/menu"
           mkdir -p "$MINI_M08" "$MENU_M08"
+          falha_m08() {
+            echo "::error title=M08::Falha em ${log##*/} ($1)"
+            tail -n 14 "$log" | cut -c1-180 | sed 's/^/::notice title=Fim da prova M08::/' || true
+            exit 1
+          }
           rodar_m08() {
             export XDG_DATA_HOME="$RUNNER_TEMP/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}"
             log="$PWD/qa_out/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}.log"
-            timeout 240 xvfb-run -a -s "-screen 0 2440x1200x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/$1.gd" 2>&1 | tee "$log"
-            grep -q "^$2" "$log"
-            if grep -E 'SCRIPT ERROR|ERROR:' "$log"; then exit 1; fi
+            timeout 240 xvfb-run -a -s "-screen 0 2440x1200x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/$1.gd" 2>&1 | tee "$log" || falha_m08 "processo $?"
+            grep -q "^$2" "$log" || falha_m08 "faltou $2"
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$log"; then falha_m08 "erro do Godot"; fi
+            echo "::notice title=M08::${log##*/} · $(grep -m1 "^$2" "$log")"
           }
           rodar_m08 minimapa_m08 MINIMAPA_M08_OK
           rodar_m08 menu_m08 MENU_M08_OK
@@ -328,12 +334,12 @@ jobs:
             mkdir -p "$COSTA_OUT"
             unset M08_LARGURA
             rodar_m08 mapa_m08 "MAPA_M08_OK $ROTA_AVATAR"
-            test -s "$COSTA_OUT/ilha_${ROTA_AVATAR}_2340.png"
+            test -s "$COSTA_OUT/ilha_${ROTA_AVATAR}_2340.png" || falha_m08 "imagem 2340"
             rodar_m08 percurso_mapa_m08 VOLTA_OK
             for M08_LARGURA in 480 585 1170; do
               export M08_LARGURA M08_OUT="$COSTA_OUT"
               rodar_m08 despensa_m08 DESPENSA_M08_OK
-              grep -q '^ESTOQUE_OK' "$log"
+              grep -q '^ESTOQUE_OK' "$log" || falha_m08 "estoque"
             done
           done
       - uses: actions/upload-artifact@v4

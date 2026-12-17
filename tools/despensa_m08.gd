@@ -100,9 +100,7 @@ func rodar() -> void:
 	else:
 		assert(await ensaiar(inicial))
 	print("DESPENSA_M08_OK ",tela," ",s.avatar," antes=",antes," toques=",toques)
-	m.queue_free()
-	await create_timer(0.2).timeout
-	await process_frame
+	await preload("encerrar_m08.gd").liberar(m)
 	quit()
 
 func conferir_layout() -> bool:

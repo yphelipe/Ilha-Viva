@@ -145,6 +145,5 @@ func iniciar():
 	assert(total==109 and passos==mini and mini>0)
 	assert(inventario==s.inv and s.energy==energia and s.gold==ouro)
 	print("VOLTA_OK ",modo," ",pessoa," celulas=",total," curvas=",curvas," passos=",passos," mini=",mini," fotos=",fotos)
-	jogo.queue_free()
-	await process_frame
+	await preload("encerrar_m08.gd").liberar(jogo)
 	quit()

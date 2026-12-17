@@ -121,4 +121,5 @@ func rodar() -> void:
 		quit(1)
 		return
 	print("MINIMAPA_M08_BASE" if antes else "MINIMAPA_M08_OK")
+	await preload("encerrar_m08.gd").liberar(jogo)
 	quit()
