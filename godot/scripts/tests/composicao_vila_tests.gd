@@ -60,7 +60,14 @@ func cenario() -> void:
 					pecas[o.id] = filho
 					caixas[o.id] = caixa(filho)
 					conferir_pixel(filho, o.id)
-					exigir(caixas[o.id].end.y == (o.y + 1) * World.T, "Base física de " + o.id)
+					var linha := (int(o.y) + 1) * World.T
+					if o.id == "mercearia":
+						# O original de 96 px termina na linha 91 e conserva
+						# cinco linhas de transparência abaixo da soleira.
+						exigir(World.Apoio.linha(filho.texture) == 91 and caixas[o.id].position.y + 91 == linha, "Apoio da venda verde")
+						exigir(caixas[o.id].end.y == linha + 5, "Margem alfa inferior da venda")
+					else:
+						exigir(caixas[o.id].end.y == linha, "Base física de " + o.id)
 					break
 		exigir(pecas.has(o.id), "Sprite ausente de " + o.id)
 	for id in ["mercearia", "oficina", "vmesa", "vpoco", "vquadro", "vbanco1", "vbanco2"]:
@@ -95,9 +102,13 @@ func montagens() -> void:
 			for x in base.get_width():
 				cores[base.get_pixel(x,y).to_rgba32()] = true
 	for id in ["vmesa","vpoco"]:
-		var tx: Texture2D = pecas[id].texture
-		var tipo := "mesa_feira" if id == "vmesa" else "poco"
-		exigir(tx == m.textura(tipo), "Uso da montagem frontal de " + id)
+		# A mesa permanece ativa. Verificar a montagem antiga do poço em
+		# isolamento, sem voltar a instalá-la na praça.
+		var tx: Texture2D = pecas.vmesa.texture if id == "vmesa" else m.textura("poco")
+		if id == "vmesa":
+			exigir(tx == m.textura("mesa_feira"), "Uso da montagem frontal de " + id)
+		else:
+			exigir(pecas.vpoco.texture != tx, "Poço anterior fora da praça")
 		var im := tx.get_image()
 		var topo := 0
 		var novas := 0
@@ -117,6 +128,30 @@ func montagens() -> void:
 			exigir(im.get_pixel(8,39).a>0.9 and im.get_pixel(34,39).a>0.9 and im.get_pixel(20,39).a==0, "Mesa apoiada em dois pés sem tablado")
 		else:
 			exigir(im.get_pixel(16,37).a>0.9, "Base da alvenaria do poço")
+
+## Os PNGs do novo lote são inteiros. Exigir o original assinado pelo
+## recibo e a mesma textura na cena, sem inventar uma paleta por aproximação.
+func originais_praca() -> void:
+	for dado in [
+		["vpoco", "sprites/poco_praca_1712", "4169a1252ba587ef0e930153706f099494151bb14d1d708a634ffc8b1fa8d6ac", Vector2i(32,40)],
+		["mercearia", "sprites/venda_verde_1712", "8b117d03a171ac5f5d357808f419edd0e10824cacf8e8aebe685f785c5c069f4", Vector2i(124,96)]
+	]:
+		var sp: Sprite2D = pecas[dado[0]]
+		var fonte := "res://art/%s.png" % dado[1]
+		exigir(FileAccess.get_sha256(fonte) == dado[2], "Origem PixelLab de " + fonte)
+		exigir(sp.texture == World.Art.tex(dado[1]) and sp.texture.resource_path == fonte, "Textura em cena de " + fonte)
+		exigir(not sp.region_enabled and not sp.flip_h and not sp.flip_v and Vector2i(sp.texture.get_size()) == dado[3], "Original inteiro de " + fonte)
+	var im: Image = pecas.vpoco.texture.get_image()
+	# Beiral em 30 px, cumeeira em 22 px. No centro da peça há agora
+	# uma roldana e uma corda. O vão passa por cima da travessa.
+	for faixa in [[1,5,26], [8,1,30], [39,10,21]]:
+		for x in im.get_width():
+			var dentro: bool = x >= faixa[1] and x <= faixa[2]
+			exigir((im.get_pixel(x,faixa[0]).a > 0.9) == dentro, "Perfil do poço %d,%d" % [x,faixa[0]])
+	for x in range(5,27):
+		var esteio := x <= 7 or x >= 24
+		exigir((im.get_pixel(x,13).a > 0.9) == esteio, "Vão entre esteios em %d" % x)
+	exigir(im.get_pixel(16,20).a > 0.9 and im.get_pixel(16,37).a > 0.9, "Corda e alvenaria do poço")
 
 func enquadrar(id: String) -> void:
 	# A imagem vila.png da MM33 usa o destino cozinha, defronte à barraca.
@@ -151,6 +186,7 @@ func rodar() -> void:
 	piso()
 	cenario()
 	montagens()
+	originais_praca()
 	for id in CAMERAS:
 		await enquadrar(id)
 	print("COMPOSICAO_VILA checks=", n, " falhas=", falhas)

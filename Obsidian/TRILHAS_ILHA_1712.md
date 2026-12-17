@@ -129,6 +129,12 @@ Na partida automatizada, uma ave chegou à posição (392,200) depois do cálcul
 - A prova de colisão reproduz o contato. A jogadora para, a ave sai, a jogadora avança e recolhe uma unidade de `pedra0`. O objeto some. As 15 verificações de atores passaram no Godot 4.6.3.
 - Na sequência longa de obras, o teste escolhe um ponto de aproximação fora do terreiro, como na prova das ferramentas. Continua exigindo caminhar, virar, juntar a pedra com a mão, conferir o estoque e verificar o desaparecimento no mapa. Sem mudar o movimento dos animais, colisão, recursos ou saves.
 
+### Regressão da composição da praça
+
+A prova histórica esperava a mesma montagem modular para o poço e a última linha do PNG como soleira. A loja nova tem cinco linhas de transparência abaixo da linha de contato 91. O poço tem uma travessa com roldana onde antes havia o vão. O ensaio confere a montagem anterior em separado e verifica os hashes das duas peças ativas, escala, perfil do beiral, vão, corda, apoio da alvenaria e posição física da loja. São 3.871 verificações sem falha na prova da composição. As visitas, as 390 verificações da montagem e as 3.585 verificações dos apoios também passaram.
+
+Na repetição da partida com o acesso à pedra corrigido, 288 verificações passaram, com 74 fotos e zero recursos de arte ausentes. O jogo exportado em 57b79627 ficou inalterado durante a revisão dos testes. A CI passa a conferir as 19 texturas também no APK do próprio fluxo de integração.
+
 ## Verificações e limites
 
 - [História e prova sul](producao/ilha1712/qa/rotas_feminino.txt) e [Vida Livre e prova sul](producao/ilha1712/qa/rotas_masculino.txt). Seis execuções em Godot headless com saves isolados. Dez ligações × ida e volta × dois controles × dois protagonistas. Foram 6.160 transições de célula e 32 reaberturas nas quatro provas principais. As provas sul invertem as carreiras e verificam 5.390 células alcançáveis a partir do píer. Esse total mede alcance, não distância percorrida.
