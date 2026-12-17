@@ -1,0 +1,141 @@
+M10 · Base 2dd63507 · reprodução antes do ajuste
+M10_AVE 3 (328.0, 141.1099)
+M10_DIAG (20, 8) pe livre false solido false
+M10_DIAG (20, 9) pe livre true solido false
+M10_DIAG (20, 10) pe livre true solido false
+SCRIPT ERROR: Assertion failed: [(20, 8), "fazenda", (20, 8), "fazenda", (20, 10)]
+M10_PARADA cocho quadro=0 hora=06:40 local=fazenda pe=(20, 10) alvo=(20, 9) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_POUSO 23:40 baias=[(11, 32)] aves=1
+M10_REPOUSO 23:50 [{ "id": 0, "nome": "Mimosa", "afeto": 1, "alimentada": true, "escovada": true, "leite": 0, "celula": (63, 22), "rotina": "Busca descanso", "bem_estar": 60, "novo_leite": 1 }]
+M10 · Reprodução com faixa de serviço na mesma cópia da manhã
+M10_AVE 3 (392.1602, 152.0)
+M10_DIAG (20, 8) pe livre true solido false
+M10_DIAG (20, 9) pe livre true solido false
+M10_DIAG (20, 10) pe livre true solido false
+
+Godot · depois/feminino.log
+M10_TELA feminino previa_galinha quadro=0 minuto=490.25 ouro=1652 {  }
+M10_TELA feminino recibo_galinha quadro=0 minuto=490.25 ouro=1352 { "galinha": 1 }
+M10_TELA feminino previa_zebu quadro=0 minuto=490.25 ouro=1352 { "galinha": 1 }
+M10_TELA feminino recibo_zebu quadro=0 minuto=490.25 ouro=252 { "galinha": 1, "zebu": 1 }
+M09_REABRIU 72 casa (3, 6) recarga=1 quadro=0
+M10_ENTREGA 72 galinhas=1 gado=1 ouro=228 nublado terreiro=(21, 8) zebu=(1016.0, 360.0)
+M10_PARADA casa quadro=8 hora=06:00 local=casa pe=(3, 6) alvo=(3, 7) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA varanda quadro=75 hora=06:20 local=fazenda pe=(7, 9) alvo=(7, 10) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA horta quadro=321 hora=07:10 local=fazenda pe=(10, 11) alvo=(10, 12) acao={ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 4 noite(s) · Úmido", "ok": false }
+M10_PARADA porteira quadro=379 hora=07:30 local=fazenda pe=(18, 10) alvo=(19, 10) acao={ "tipo": "porteira", "ok": true, "rotulo": "Abrir porteira" }
+M10_PARADA cocho quadro=435 hora=07:40 local=fazenda pe=(20, 8) alvo=(20, 7) acao={ "tipo": "alimentar", "rotulo": "Dar ração (6)", "ok": true }
+M10_PARADA entrada quadro=649 hora=08:40 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo quadro=712 hora=08:50 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo", "rotulo": "Abastecer silo (0/60)", "ok": true }
+M10_PARADA campina quadro=1110 hora=10:30 local=fazenda pe=(68, 20) alvo=(69, 20) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PASTO (1232.301, 344.0) pe=(1210.723, 335.3077) { "zebu": 0, "nome_zebu": "Mimosa", "tipo": "escovar_zebu", "rotulo": "Escovar Mimosa (afeto 0/10)", "ok": true }
+M10_PARADA mimosa quadro=1163 hora=10:40 local=fazenda pe=(75, 20) alvo=(76, 20) acao={ "zebu": 0, "nome_zebu": "Mimosa", "tipo": "zebu_info", "rotulo": "Mimosa: satisfeita (afeto 1/10)", "ok": false }
+M10_CAMPINA girassois_atenuados=2 pe=(1210.723, 335.3077) casco=(1232.301, 344.0)
+M10_PARADA pouso quadro=1270 hora=22:10 local=fazenda pe=(8, 34) alvo=(7, 34) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_NOITE (11, 32) pos (184.0, 520.0) alvo (184.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_PARADA portao_noite quadro=1270 hora=22:10 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo_noite quadro=1270 hora=22:30 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo_info", "rotulo": "Silo: 5/60 de ração", "ok": false }
+M10_PARADA casa_noite quadro=1270 hora=23:30 local=fazenda pe=(7, 9) alvo=(8, 9) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_POUSO 23:40 baias=[(11, 32)] aves=1
+M09_REABRIU 72 casa (3, 6) recarga=2 quadro=1270
+M10_REPOUSO 23:50 [{ "id": 0, "nome": "Mimosa", "afeto": 1, "alimentada": true, "escovada": true, "leite": 0, "celula": (11, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }]
+ROTINA_M10_OK feminino passos=1695 toques=223 horta=3 silo=5 quadros=1270
+
+Godot · depois/masculino.log
+M10_TELA masculino previa_galinha quadro=0 minuto=490.25 ouro=1652 {  }
+M10_TELA masculino recibo_galinha quadro=0 minuto=490.25 ouro=1352 { "galinha": 1 }
+M10_TELA masculino previa_zebu quadro=0 minuto=490.25 ouro=1352 { "galinha": 1 }
+M10_TELA masculino recibo_zebu quadro=0 minuto=490.25 ouro=252 { "galinha": 1, "zebu": 1 }
+M09_REABRIU 72 casa (3, 6) recarga=1 quadro=0
+M10_ENTREGA 72 galinhas=1 gado=1 ouro=228 nublado terreiro=(21, 8) zebu=(1016.0, 360.0)
+M10_PARADA casa quadro=0 hora=06:00 local=casa pe=(3, 6) alvo=(3, 7) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA varanda quadro=0 hora=06:20 local=fazenda pe=(7, 9) alvo=(7, 10) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA horta quadro=0 hora=07:10 local=fazenda pe=(10, 11) alvo=(10, 12) acao={ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Nabo · 4 noite(s) · Úmido", "ok": false }
+M10_PARADA porteira quadro=0 hora=07:30 local=fazenda pe=(18, 10) alvo=(19, 10) acao={ "tipo": "porteira", "ok": true, "rotulo": "Abrir porteira" }
+M10_PARADA cocho quadro=0 hora=07:40 local=fazenda pe=(20, 8) alvo=(20, 7) acao={ "tipo": "alimentar", "rotulo": "Dar ração (6)", "ok": true }
+M10_PARADA entrada quadro=0 hora=08:40 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo quadro=0 hora=08:50 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo", "rotulo": "Abastecer silo (0/60)", "ok": true }
+M10_PARADA campina quadro=0 hora=10:30 local=fazenda pe=(68, 20) alvo=(69, 20) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PASTO (1232.301, 344.0) pe=(1210.723, 335.3077) { "zebu": 0, "nome_zebu": "Mimosa", "tipo": "escovar_zebu", "rotulo": "Escovar Mimosa (afeto 0/10)", "ok": true }
+M10_PARADA mimosa quadro=0 hora=10:40 local=fazenda pe=(75, 20) alvo=(76, 20) acao={ "zebu": 0, "nome_zebu": "Mimosa", "tipo": "zebu_info", "rotulo": "Mimosa: satisfeita (afeto 1/10)", "ok": false }
+M10_CAMPINA girassois_atenuados=2 pe=(1210.723, 335.3077) casco=(1232.301, 344.0)
+M10_PARADA pouso quadro=0 hora=22:10 local=fazenda pe=(8, 34) alvo=(7, 34) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_NOITE (11, 32) pos (184.0, 520.0) alvo (184.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_PARADA portao_noite quadro=0 hora=22:10 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo_noite quadro=0 hora=22:30 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo_info", "rotulo": "Silo: 5/60 de ração", "ok": false }
+M10_PARADA casa_noite quadro=0 hora=23:30 local=fazenda pe=(7, 9) alvo=(8, 9) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_POUSO 23:40 baias=[(11, 32)] aves=1
+M09_REABRIU 72 casa (3, 6) recarga=2 quadro=0
+M10_REPOUSO 23:50 [{ "id": 0, "nome": "Mimosa", "afeto": 1, "alimentada": true, "escovada": true, "leite": 0, "celula": (11, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }]
+ROTINA_M10_OK masculino passos=1695 toques=222 horta=3 silo=5 quadros=0
+
+Godot · lotacao/feminino.log
+M10_VENDA 72 laranjas=18 venda=427 saldo=2079 06:00
+M10_VENDA 76 laranjas=18 venda=412 saldo=2491 06:00
+M10_VENDA 80 laranjas=18 venda=412 saldo=2903 06:00
+M10_VENDA 84 laranjas=18 venda=412 saldo=3315 06:00
+M10_VENDA 142 laranjas=18 venda=427 saldo=3742 06:00
+M10_VENDA 146 laranjas=18 venda=412 saldo=4154 06:00
+M10_BALCAO mercearia 146 08:00 { "tipo": "catalogo", "rotulo": "Catálogo", "ok": true }
+M09_REABRIU 147 casa (3, 6) recarga=1 quadro=0
+M10_PARADA porteira quadro=0 hora=06:20 local=fazenda pe=(18, 10) alvo=(19, 10) acao={ "tipo": "porteira", "ok": true, "rotulo": "Abrir porteira" }
+M10_PARADA cocho quadro=0 hora=06:40 local=fazenda pe=(20, 8) alvo=(20, 7) acao={ "tipo": "alimentar", "rotulo": "Dar ração (18)", "ok": true }
+M10_PARADA entrada quadro=0 hora=07:30 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo quadro=0 hora=07:50 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo", "rotulo": "Abastecer silo (0/60)", "ok": true }
+M10_PARADA pouso quadro=0 hora=22:20 local=fazenda pe=(8, 34) alvo=(8, 35) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_NOITE (11, 32) pos (184.0, 520.0) alvo (184.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_NOITE (6, 32) pos (104.0, 520.0) alvo (104.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_PARADA portao_noite quadro=0 hora=22:20 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo_noite quadro=0 hora=22:40 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo_info", "rotulo": "Silo: 12/60 de ração", "ok": false }
+M10_PARADA casa_noite quadro=0 hora=23:40 local=fazenda pe=(7, 9) alvo=(8, 9) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_POUSO 23:50 baias=[(11, 32), (6, 32)] aves=6
+M09_REABRIU 147 casa (3, 6) recarga=2 quadro=0
+M10_REPOUSO 00:00 [{ "id": 0, "nome": "Mimosa", "afeto": 0, "alimentada": true, "escovada": false, "leite": 0, "celula": (11, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }, { "id": 1, "nome": "Baunilha", "afeto": 0, "alimentada": true, "escovada": false, "leite": 0, "celula": (6, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }]
+LOTACAO_M10_OK feminino dia=147 passos=4429 toques=682 silo=12
+
+Godot · lotacao/masculino.log
+M10_VENDA 72 laranjas=18 venda=427 saldo=2079 06:00
+M10_VENDA 76 laranjas=18 venda=412 saldo=2491 06:00
+M10_VENDA 80 laranjas=18 venda=412 saldo=2903 06:00
+M10_VENDA 84 laranjas=18 venda=412 saldo=3315 06:00
+M10_VENDA 142 laranjas=18 venda=427 saldo=3742 06:00
+M10_VENDA 146 laranjas=18 venda=412 saldo=4154 06:00
+M10_BALCAO mercearia 146 08:00 { "tipo": "catalogo", "rotulo": "Catálogo", "ok": true }
+M09_REABRIU 147 casa (3, 6) recarga=1 quadro=0
+M10_PARADA porteira quadro=0 hora=06:20 local=fazenda pe=(18, 10) alvo=(19, 10) acao={ "tipo": "porteira", "ok": true, "rotulo": "Abrir porteira" }
+M10_PARADA cocho quadro=0 hora=06:40 local=fazenda pe=(20, 8) alvo=(20, 7) acao={ "tipo": "alimentar", "rotulo": "Dar ração (18)", "ok": true }
+M10_PARADA entrada quadro=0 hora=07:30 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo quadro=0 hora=07:50 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo", "rotulo": "Abastecer silo (0/60)", "ok": true }
+M10_PARADA pouso quadro=0 hora=22:20 local=fazenda pe=(8, 34) alvo=(8, 35) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_NOITE (11, 32) pos (184.0, 520.0) alvo (184.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_NOITE (6, 32) pos (104.0, 520.0) alvo (104.0, 520.0) origem [(6, 32), (11, 32)] estado Descanso
+M10_PARADA portao_noite quadro=0 hora=22:20 local=fazenda pe=(8, 33) alvo=(8, 32) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_PARADA silo_noite quadro=0 hora=22:40 local=celeiro pe=(2, 7) alvo=(2, 6) acao={ "tipo": "silo_info", "rotulo": "Silo: 12/60 de ração", "ok": false }
+M10_PARADA casa_noite quadro=0 hora=23:40 local=fazenda pe=(7, 9) alvo=(8, 9) acao={ "tipo": "nada", "rotulo": "", "ok": false }
+M10_POUSO 23:50 baias=[(11, 32), (6, 32)] aves=6
+M09_REABRIU 147 casa (3, 6) recarga=2 quadro=0
+M10_REPOUSO 00:00 [{ "id": 0, "nome": "Mimosa", "afeto": 0, "alimentada": true, "escovada": false, "leite": 0, "celula": (11, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }, { "id": 1, "nome": "Baunilha", "afeto": 0, "alimentada": true, "escovada": false, "leite": 0, "celula": (6, 32), "rotina": "Descanso", "bem_estar": 60, "novo_leite": 1 }]
+M10_LOTE sul_a repouso=[(6, 32), (11, 32)] portas=[(8, 32), (9, 32)] legado e conflito OK
+M10_LOTE sul_b repouso=[(16, 32), (21, 32)] portas=[(18, 32), (19, 32)] legado e conflito OK
+M10_LOTE sul_c repouso=[(32, 32), (37, 32)] portas=[(34, 32), (35, 32)] legado e conflito OK
+LOTACAO_M10_OK masculino dia=147 passos=4429 toques=682 silo=12
+
+Regressões rurais
+AVES checks=150 falhas=0
+AVES_OK
+CRIAS checks=34 falhas=0
+CRIAS_OK
+ROTINA_ANIMAIS checks=22 falhas=0
+ROTINA_ANIMAIS_OK
+MANEJO_TESTES checks=20 falhas=0 distancia=4194.77200317383
+MANEJO_TESTES_OK
+PASTAGEM checks=50 falhas=0
+PASTAGEM_OK
+COLISOES_ATORES checks=9 falhas=0
+COLISOES_ATORES_OK
+GADO checks=51 falhas=0
+GADO_OK
+GADO_BEM_ESTAR checks=203 falhas=0
+GADO_BEM_ESTAR_OK
+RURAL pesca dias=336 vendas=90506 gastos=44502 liquido=46004 delta_caixa=46024 minutos=280716.4
+BALANCO_RURAL_OK

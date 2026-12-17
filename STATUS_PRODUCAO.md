@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 17/12/2026 · PR 42 · M10 em revisão visual
+
+[Casa, horta, abrigos, pasto e volta](Obsidian/M10_CELEIRO_E_PASSADA.md). Jogo 4f451fce sobre dedf5060, preservando PR 43. Cinco originais integrados. Conferir APK, CI e emulador pelo SHA no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Mantidas as pendências anteriores, o parecer de Yan sobre a arte e a diversidade animal para M11. Sem medição física.
+
 ## 17/12/2026 · PR 42 · M10
 
 [Encomendas, apoios e animação](Obsidian/M10_COMPRA_ANIMAIS.md) · 131d8c8f e e987a48f sobre e15759b7. Dois percursos completos no Godot com saldo real da carreira e duas reaberturas. [CI, APK e comparativo com M09](https://github.com/yphelipe/Ilha-Viva/pull/42). Passaram também os três lotes de celeiro com uma e duas zebus. Os 50 destinos permanecem. Aceite visual separado. O S23 físico é opcional para M09 e M10 e não foi medido. Mantidas as demais pendências.

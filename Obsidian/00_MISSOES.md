@@ -19,7 +19,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
-- **M10 · Compra de animais** · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Resultado técnico e APK da revisão no PR 42. Mantidas as pendências anteriores.
+- **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 
 ## Direção e diagnóstico
 
@@ -124,10 +124,10 @@ Registro de 2026-12-17 · PR 42 · 66ac5007 e 11d8ab3c
 - A. Encomendar galinha e zebu em carreira normal com custo, prazo e vaga visíveis. Com Lúcia, mostrar abrigo e vaga antes de pagar. Cancelar sem débito e indicar quanto falta no saldo real.
 - B. Testar entrega, falta de vaga, saldo insuficiente e recarga sem duplicação. Verificar reserva da última vaga e chegada única ao abrigo correto, inclusive após reabrir na véspera. [Referência](REFERENCIA_JORNADA.md#obras)
 
-Registro de 2026-12-17 · PR 42 · 131d8c8f e e987a48f
+Registro de 2026-12-17 · 4f451fce
 
-- A. M10_COMPRA_ANIMAIS.md · Duas carreiras normais, cancelamento, compra única, duas recargas, galinha e zebu. Saldo 1.652 → 1.352 → 252 moedas.
-- B. O teste até 1h59 revelou uma falha após o amanhecer. Corrigida a volta da zebu. Uma chegada às 21h10 sem colisão. Testados os três lotes com uma e duas zebus, 110 verificações de compra e sete fichas em dois formatos. CI, emulador e perfil no PR 42.
+- A. M10_CELEIRO_E_PASSADA.md · Celeiro nas três cenas, porta dupla e entrega única nas duas carreiras. Dia 147 com seis aves e duas baias ocupadas após reabrir.
+- B. Passada por distância, apoio mediano aparente 7,07 → 0 px, p95 8,50 → 1,50. Percurso casa, horta, cocho, silo, pasto e retorno noturno. Cinco artes integradas.
 
 ### M11 · Criação e diversidade · A FAZER
 

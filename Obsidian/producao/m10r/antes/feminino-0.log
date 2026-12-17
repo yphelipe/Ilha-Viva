@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CELEIRO_VISTA feminino previa_zebu dia pe=(7, 8) hora=08:10 clima=nublado camera=(240.0, 128.0)
+CELEIRO_VISTA feminino recibo_zebu dia pe=(7, 8) hora=08:10 clima=nublado camera=(240.0, 128.0)
+CELEIRO_LOTE sul_a textura=res://art/sprites/celeiro_f3.png origem=(48.0, 426.0) eixo=144.0 portas=[(8, 32), (9, 32)] baias=[(6, 32), (11, 32)]
+CELEIRO_LOTE sul_b textura=res://art/sprites/celeiro_f3.png origem=(208.0, 426.0) eixo=304.0 portas=[(18, 32), (19, 32)] baias=[(16, 32), (21, 32)]
+CELEIRO_LOTE sul_c textura=res://art/sprites/celeiro_f3.png origem=(464.0, 426.0) eixo=560.0 portas=[(34, 32), (35, 32)] baias=[(32, 32), (37, 32)]
+CELEIRO_VISTA feminino fachada dia pe=(8, 34) hora=12:00 clima=nublado camera=(292.5, 555.0)
+CELEIRO_VISTA feminino fachada tarde pe=(8, 34) hora=18:00 clima=nublado camera=(292.5, 555.0)
+CELEIRO_VISTA feminino fachada noite pe=(8, 34) hora=21:10 clima=nublado camera=(292.5, 555.0)
+CELEIRO_M10_OK feminino idas_e_voltas=6 folhas=0 saldo=552

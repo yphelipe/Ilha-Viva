@@ -1,5 +1,7 @@
 # M10 · Da mercearia ao primeiro pasto
 
+**Revisão posterior a 2dd63507.** Ver o [novo celeiro e a marcha da zebu](M10_CELEIRO_E_PASSADA.md). O celeiro, as poses e o saldo descritos abaixo são históricos.
+
 [PR 42, CI, APK e medições finais](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Implementação 131d8c8f](https://github.com/yphelipe/Ilha-Viva/commit/131d8c8fe0011378e621d6e19f4a00b2b6fdce37) sobre e15759b7 e [retorno ao celeiro e987a48f](https://github.com/yphelipe/Ilha-Viva/commit/e987a48f9f9f698700314773f0d5aac364865623).
 
 ## Como jogar

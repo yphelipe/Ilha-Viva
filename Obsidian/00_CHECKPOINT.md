@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M10 · Celeiro e passada
+
+[Jogo 4f451fce e provas](M10_CELEIRO_E_PASSADA.md) sobre dedf5060, com a revisão territorial do PR 43 preservada. A rotina guia a forma da ilha. Toda nova revisão deve mostrar o caminho de trabalho até a volta noturna com lotação completa e recarga, relacionando referência, obstáculo, correção e prova no jogo. Medir o casco contra o terreno e isolar trocas de vista. Compra, entrega, porta dupla, baia e passagem pelo cocho cobertas nas duas carreiras. Sete pedidos, cinco originais integrados, dois descartes, 32 créditos e saldo 120,6. [CI, Android e pacote por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico opcional e sem medição. Pendentes parecer de Yan e itens anteriores. M11 permanece na fila com expansão da diversidade de animais.
+
 ## 17/12/2026 · M10 · Compra de animais
 
 [Prova, imagens 1× e vídeos](M10_COMPRA_ANIMAIS.md) · código 131d8c8f e e987a48f sobre e15759b7 no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). As duas carreiras chegaram ao dia 72 com uma galinha, uma zebu e 252 moedas. As provas de limite usam cópias. O PR registra CI, medições e Android por revisão. O retorno foi acompanhado até 1h59. Atraso de saída e centro de célula ocupado corrigidos. Uma chegada por avatar em 4.017 pulsos de relógio. Sem gasto PixelLab. S23 opcional e sem medição. Aceites visuais e pendências anteriores preservados. Sem merge.

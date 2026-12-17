@@ -35,6 +35,14 @@ O gerador tools/make_layout.py já desenha uma estrada entre x=38,5 e x=53,5 e a
 
 Falta ligar o componente à cena e ao deslocamento real, validar a faixa com a malha atual e trocar enquadramento, ambiência e conjunto visual na passagem. O escurecimento de 0,28 s sozinho não caracteriza uma região. Testar saídas alternativas e trajetos diagonais. Conferir minimapa, câmera, saves, toque, analógico, NPCs, chuva e noite. Comparar vídeo sem interface e com controles. Só expandir o piloto após confirmar que o jogador percebe a mudança de lugar sem placa. Nenhuma missão encerrada por este registro.
 
+## M10 · A rotina da fazenda guia a organização da ilha
+
+O percurso de trabalho determina onde abrir a cerca, gastar a trilha e iluminar a entrada. Quem sai de casa alcança canteiros, cocho, celeiro e pasto e consegue voltar sem perder a plantação nem expulsar animais do caminho. Os três lotes usam as mesmas duas folhas tocáveis, preservam o vão e separam as duas posições de descanso. Uma zebu já recolhida retém apenas o índice da baia ao salvar de noite. Durante o trajeto não persistimos coordenadas. Saves anteriores continuam válidos.
+
+Todo novo estudo liga o original consultado, o atrito e a mudança a uma prova a 1×, de dia e à noite quando couber. Ensaiar com os dois protagonistas, lotação máxima, controles comuns e recarga. Nas pernas, medir o pé contra o solo estável, distinguir mudança de projeção de deslizamento e filmar a curva e a parada. A zebu completa o ciclo em 10 pixels percorridos. Os quatro pousos se alternam a cada 2,5 pixels. O corpo e os cascos compartilham o mesmo deslocamento real da simulação.
+
+[Revisão jogável e referências por cena](M10_CELEIRO_E_PASSADA.md). A expansão da diversidade de animais segue em M11. A direção visual mantém o aceite em aberto.
+
 ## M10 · A primeira compra de animais
 
 Na mercearia, tocar no animal ou no nome abre a [prévia da encomenda](M10_COMPRA_ANIMAIS.md). A ficha mantém escala nativa, mostra ração por dia, preço, saldo e troco ou falta, destino, prazo, reservas e vagas. É possível consultar sem celeiro ou com o abrigo lotado. Só a confirmação válida e salva cobra e reserva. Cancelar mantém os recursos. A galinha custa 300, a zebu 1.100 e o abrigo precisa estar pronto. Os preços na tela vêm da cotação. No dia seguinte, o aviso orienta para o terreiro e a campina leste. Sem novas regras de estoque, alimento ou carreira.

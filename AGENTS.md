@@ -1,5 +1,7 @@
 # Instruções permanentes do projeto
 
+**A rotina da fazenda guia a organização da ilha.** Percorrer em jogo casa, horta, porteira, cocho, abrigos e pasto. Testar a volta com tudo ocupado, ao escurecer e ao recarregar. Conservar o terreno cultivável. Por cena, abrir os originais pertinentes do catálogo das 83 referências, anotar IDs, problema, correção e captura a 1× com HUD em condições equivalentes. Para locomoção, filmar e medir cada apoio contra terreno fixo descontando a câmera. Separar retas, curvas, paradas e oclusões. [Exemplo aplicado à M10](Obsidian/M10_CELEIRO_E_PASSADA.md).
+
 ## Meta permanente de qualidade para o jogo inteiro
 
 **Stardew Valley é a referência mínima de qualidade. Igualar o acabamento e a profundidade de cada experiência comparável e demonstrar onde o Ilha Viva melhora a experiência.** A direção de arte vem primeiro, do pixel ao conjunto da cena. Aplicar o mesmo rigor a animação, som, organização do mundo, controles, economia, vida social, história, persistência e desempenho. Manter geografia, personagens, narrativa e arte originais da ilha, com produção visual exclusiva da PixelLab e foco rural sem combate.

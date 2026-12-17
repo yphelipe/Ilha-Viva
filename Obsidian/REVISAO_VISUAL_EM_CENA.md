@@ -1,5 +1,9 @@
 # Revisão visual em cena | Ilha Viva
 
+## M10 · Celeiro e movimento
+
+[Prévia, confirmação, três luzes e vídeos](M10_CELEIRO_E_PASSADA.md). Rever com Yan a leitura da porta dupla, o porte junto ao protagonista, o encontro dos contornos das patas distantes e as trocas de vista ao virar. Usar a rotina casa, canteiros, cocho, abrigo e pasto em ambas as direções. Manter diversidade animal para M11.
+
 ## M09 · Leitura do canteiro
 
 [Comparações a 1×](M09_SOLO_E_PLANTIO.md). Conferir no Galaxy S23 se o dedo deixa visíveis a mira e a faixa de umidade. Observar a semente no sulco à noite e a repetição em margens muito longas. Verificar em sessão livre se dá para perceber a diferença entre tocar para agir e arrastar para andar. Acompanhamento pendente junto à M08.

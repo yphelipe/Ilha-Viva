@@ -25,9 +25,13 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
-- M10 · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Resultado técnico e APK da revisão no PR 42. Mantidas as pendências anteriores.
+- M10 · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-17T16:29-03:00 · 2dd63507
+
+M10 em revisão. Yan recusou o celeiro e identificou a zebu arrastada. Nas referências 03/52 cercas e portas organizam a horta, 51 separa cocho e passagem, 12 distingue os vãos, 48 mostra proporções e 24 liga os serviços. Conservar circulação e medir o contato dos quatro cascos contra o solo. Criar celeiro e poses PixelLab, testar o circuito e retorno lotado. https://stardewvalleywiki.com/Category:Building_images retornou 403. Animação conferida no XML do Godot 4.6.
 
 ### 2026-12-17T14:27-03:00 · M10 · base e15759b7
 
@@ -126,6 +130,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M10 · Compra de animais · PARCIAL
+
+Revisão 4f451fce
+
+- A. M10_CELEIRO_E_PASSADA.md · Celeiro nas três cenas, porta dupla e entrega única nas duas carreiras. Dia 147 com seis aves e duas baias ocupadas após reabrir.
+- B. Passada por distância, apoio mediano aparente 7,07 → 0 px, p95 8,50 → 1,50. Percurso casa, horta, cocho, silo, pasto e retorno noturno. Cinco artes integradas.
+- Faltou na entrega: Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 
 ### 2026-12-17 · M10 · Compra de animais · PARCIAL
 

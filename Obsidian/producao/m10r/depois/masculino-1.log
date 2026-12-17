@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CELEIRO_VISTA masculino previa_zebu noite pe=(38, 19) hora=21:00 clima=nublado camera=(615.0, 315.0)
+CELEIRO_VISTA masculino recibo_zebu noite pe=(38, 19) hora=21:00 clima=nublado camera=(615.0, 315.0)
+CELEIRO_M10_OK masculino idas_e_voltas=0 folhas=0 saldo=552

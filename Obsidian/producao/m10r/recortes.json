@@ -1,0 +1,478 @@
+[
+  {
+    "cena": "feminino_fachada_dia.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10245,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "feminino_fachada_dia.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "feminino_fachada_noite.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10272,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "feminino_fachada_noite.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "feminino_fachada_tarde.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10253,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "feminino_fachada_tarde.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "feminino_previa_zebu_dia.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "feminino_previa_zebu_dia.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "feminino_previa_zebu_noite.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "feminino_previa_zebu_noite.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "feminino_recibo_zebu_dia.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "feminino_recibo_zebu_dia.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "feminino_recibo_zebu_noite.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "feminino_recibo_zebu_noite.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "masculino_fachada_dia.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10245,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "masculino_fachada_dia.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "masculino_fachada_noite.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10272,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "masculino_fachada_noite.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "masculino_fachada_tarde.png",
+    "box": [
+      44,
+      0,
+      205,
+      100
+    ],
+    "pixels": 16100,
+    "changed": 10253,
+    "bounds": [
+      48,
+      5,
+      197,
+      100
+    ]
+  },
+  {
+    "cena": "masculino_fachada_tarde.png",
+    "box": [
+      85,
+      40,
+      101,
+      49
+    ],
+    "pixels": 144,
+    "changed": 144,
+    "bounds": [
+      85,
+      40,
+      101,
+      49
+    ]
+  },
+  {
+    "cena": "masculino_previa_zebu_dia.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "masculino_previa_zebu_dia.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "masculino_previa_zebu_noite.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "masculino_previa_zebu_noite.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "masculino_recibo_zebu_dia.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "masculino_recibo_zebu_dia.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  },
+  {
+    "cena": "masculino_recibo_zebu_noite.png",
+    "box": [
+      130,
+      60,
+      253,
+      149
+    ],
+    "pixels": 10947,
+    "changed": 8768,
+    "bounds": [
+      130,
+      60,
+      253,
+      149
+    ]
+  },
+  {
+    "cena": "masculino_recibo_zebu_noite.png",
+    "box": [
+      150,
+      80,
+      189,
+      103
+    ],
+    "pixels": 897,
+    "changed": 884,
+    "bounds": [
+      150,
+      80,
+      189,
+      103
+    ]
+  }
+]
