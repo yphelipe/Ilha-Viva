@@ -97,9 +97,11 @@ func _patamares(w: Object) -> void:
 	# O vão livre começa na coluna 115. Não projetar a pedra sobre a
 	# margem jogável nem ocultar quem contorna o maciço por nordeste.
 	var face := _por(w.mundo,"escarpa_1712",114*T+5,53,0)
+	var largura := 115*T - int(face.position.x+face.offset.x)
+	face.name = "EscarpaLeste"
 	face.flip_h = true
 	face.region_enabled = true
-	face.region_rect = Rect2(26,0,70,56)
+	face.region_rect = Rect2(face.texture.get_width()-largura,0,largura,face.texture.get_height())
 	_por(w.mundo,"oficio_rota_samambaia",113*T+8,18,0)
 	_por(w.mundo,"oficio_serra_roselha",114*T+7,38,6)
 	_por(w.mundo,"oficio_pesqueiro_seixos",114*T-3,77,10)

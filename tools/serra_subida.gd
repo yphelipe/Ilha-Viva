@@ -30,6 +30,11 @@ func conferir_margem(c: Vector2i, controle: String) -> bool:
 	if pe.x<=9 or pe.x>=576 or pe.y<32 or pe.y>=230:
 		push_error("Corpo fora da janela útil em %s, pé %s" % [c,pe])
 		return false
+	if c.x==115:
+		var face: Sprite2D = m.world.mundo.get_node("EscarpaLeste")
+		if face.global_position.x+face.get_rect().end.x>c.x*16:
+			push_error("Paredão invade a curva à direita da queda")
+			return false
 	if JUNCOS.has(c.x):
 		var grupo: Node2D = m.world.objetos_nodes[JUNCOS[c.x]]
 		var haste: Sprite2D = grupo.get_child(-1)
