@@ -61,6 +61,24 @@ func conferir_pier(cheia:bool) -> void:
 	var sul: Object = m.world.sul_ilha
 	assert(sul.raizes.size()==3 and sul.passadico.visible and sul.pier.visible)
 	assert(sul.pier.region_rect.size == Vector2(48,50 if cheia else 56))
+	# A maré cobre seis pixels dos mourões. Os dois pés continuam na
+	# água e toda a largura caminhável fica livre, da areia à ponta.
+	var tabuleiro:=Rect2(122*16,64*16,48,48)
+	assert(sul.amarras.size()==2)
+	var lados:={}
+	for poste:Sprite2D in sul.amarras:
+		assert(poste.visible and poste.scale==Vector2.ONE and not poste.centered)
+		assert(poste.region_enabled and poste.region_rect==Rect2(0,0,21,25 if cheia else 31))
+		var corpo:=Rect2(poste.position,poste.region_rect.size)
+		assert(not corpo.intersects(tabuleiro),str(corpo))
+		var apoio:=Vector2i(corpo.get_center().x,corpo.end.y-1)
+		assert(s.lay.terreno(apoio/16)=="w",str(apoio))
+		lados[apoio.x<tabuleiro.position.x]=true
+	assert(lados.size()==2)
+	for y in range(64,67):
+		for x in range(122,125):
+			var centro:Vector2=F._centro(Vector2i(x,y))
+			assert(tabuleiro.has_point(centro) and s._pe_livre(centro),str(centro))
 	assert(sul.passadico.region_rect.size == Vector2(32,36 if cheia else 40))
 	for raiz in sul.raizes:
 		assert(raiz.region_rect.size == Vector2(32,20 if cheia else 24))
@@ -68,6 +86,11 @@ func conferir_pier(cheia:bool) -> void:
 	var pe:Vector2 = s.pos - sul.pier.position
 	assert(pe.x>=0 and pe.x<48 and pe.y>=0 and pe.y<32,str(pe))
 	var torre:Sprite2D = sul.lampada.get_parent()
+	var canico:Sprite2D = torre.get_node("oficio_pesqueiro_canico")
+	var cesto:=Rect2(canico.global_position,canico.texture.get_size())
+	assert(canico.visible and canico.scale==Vector2.ONE and not canico.centered)
+	assert(cesto.end.y==PORTA.y*16 and cesto.end.x<F._centro(PORTA).x)
+	assert(s.lay.bloqueada(Vector2i(cesto.get_center()/16)),str(cesto))
 	var tela := Rect2(torre.get_global_transform_with_canvas().origin,torre.texture.get_size())
 	assert(not m.hud._topo.intersects(tela),str([tela,m.hud._topo]))
 
