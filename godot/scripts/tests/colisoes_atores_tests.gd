@@ -15,7 +15,33 @@ func check(v: bool, msg: String) -> void:
 func _init() -> void:
 	call_deferred("rodar")
 
+## Reproduz o encontro de (23,12) com a galinha em (24,12) durante a
+## coleta. Verifica o recurso original, inclusive depois de a ave sair.
+func pedra_no_terreiro() -> void:
+	var s = F.new()
+	var alvo := Vector2i(24,12)
+	for ave in s.bando.birds:
+		ave.abrigada = true
+	var galinha: Dictionary = s.bando.birds[0]
+	galinha.abrigada = false
+	galinha.pos = Vector2(392,200)
+	s.pos = Vector2(383,206)
+	s.tool_idx = F.Defs.TOOLS.find("mao")
+	var origem: Vector2 = s.pos
+	var n: int = s.inv.get("pedra",0)
+	check(s.bando.allowed.has(alvo) and not s.lay.bloqueada(alvo), "apoio em pastagem, sem obstáculo fixo")
+	check(s._pe_livre(origem) and not s._pe_livre(F._centro(alvo)), "ave ocupa o pé de aproximação da pedra")
+	s.mover(Vector2.RIGHT,0.15)
+	check(s.pos == origem and s.recurso_disponivel("pedra0"), "contato interrompe a marcha e preserva a pedra")
+	galinha.pos = F._centro(Vector2i(22,11))
+	s.mover(Vector2.RIGHT,0.13)
+	check(s.celula() == alvo and not s.bloqueada(alvo), "passagem livre depois da ave")
+	s.facing = "cima"
+	check(s.contexto().get("recurso") == "pedra0" and s.usar().ok, "recolhe a mesma pedra do terreiro")
+	check(int(s.inv.get("pedra",0)) == n + 1 and not s.recurso_disponivel("pedra0"), "retira a pedra do chão uma vez")
+
 func rodar() -> void:
+	pedra_no_terreiro()
 	var s = F.new()
 	check(P.celulas(P.humano(Vector2(16,16))).size() == 2, "pé atravessa fronteira lateral de tile")
 	check(not P.humano(Vector2(16,16)).intersects(P.humano(Vector2(26,16))), "contato na borda não sobrepõe")

@@ -122,6 +122,13 @@ Use `OITO_INVERNO=1` com `tools/vistas_oito_ilha.gd`. As [22 posições de câme
 | ![Ponte antes](producao/ilha1712/antes/ponte_inverno.png) | ![Ponte depois](producao/ilha1712/depois/ponte_inverno.png) |
 | ![Serra antes](producao/ilha1712/antes/serra_inverno.png) | ![Serra depois](producao/ilha1712/depois/serra_inverno.png) |
 
+### Acesso à pedra do terreiro
+
+Na partida automatizada, uma ave chegou à posição (392,200) depois do cálculo do trajeto. A personagem parou em (383,206). A folhagem baixa é transitável. A pegada de 8 × 6 da galinha impedia avançar a (24,12).
+
+- A prova de colisão reproduz o contato. A jogadora para, a ave sai, a jogadora avança e recolhe uma unidade de `pedra0`. O objeto some. As 15 verificações de atores passaram no Godot 4.6.3.
+- Na sequência longa de obras, o teste escolhe um ponto de aproximação fora do terreiro, como na prova das ferramentas. Continua exigindo caminhar, virar, juntar a pedra com a mão, conferir o estoque e verificar o desaparecimento no mapa. Sem mudar o movimento dos animais, colisão, recursos ou saves.
+
 ## Verificações e limites
 
 - [História e prova sul](producao/ilha1712/qa/rotas_feminino.txt) e [Vida Livre e prova sul](producao/ilha1712/qa/rotas_masculino.txt). Seis execuções em Godot headless com saves isolados. Dez ligações × ida e volta × dois controles × dois protagonistas. Foram 6.160 transições de célula e 32 reaberturas nas quatro provas principais. As provas sul invertem as carreiras e verificam 5.390 células alcançáveis a partir do píer. Esse total mede alcance, não distância percorrida.

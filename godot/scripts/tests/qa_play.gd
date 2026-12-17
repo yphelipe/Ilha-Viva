@@ -911,14 +911,16 @@ func h1_obras(sim: RefCounted) -> void:
 	sim.vagas_galinheiro = maxi(sim.vagas_galinheiro, 6)
 	sim.day = maxi(sim.day, 3)
 	# ---- coleta de pedra solta andando ate ela
+	# A pé, o bando pode chegar antes do jogador. Mesmo critério usado na
+	# prova de ferramentas. A disputa pelo tile tem ensaio em colisoes_atores.
 	var pedra: Dictionary = {}
 	for o in sim.lay.objects:
-		if o.has("recurso") and String(o.tipo) == "pedra" and not vizinha_livre(Vector2i(int(o.x), int(o.y))).is_empty() and sim.recurso_disponivel(String(o.id)):
+		if o.has("recurso") and String(o.tipo) == "pedra" and not vizinha_livre(Vector2i(int(o.x), int(o.y)), true).is_empty() and sim.recurso_disponivel(String(o.id)):
 			pedra = o
 			break
 	ok(not pedra.is_empty(), "ha pedra coletavel alcancavel andando")
 	if not pedra.is_empty():
-		var pv: Array = vizinha_livre(Vector2i(int(pedra.x), int(pedra.y)))
+		var pv: Array = vizinha_livre(Vector2i(int(pedra.x), int(pedra.y)), true)
 		ok(await caminhar(pv[0], "fazenda"), "caminha ate a pedra solta")
 		await virar(String(pv[1]))
 		var p0: int = int(sim.inv.get("pedra", 0))
