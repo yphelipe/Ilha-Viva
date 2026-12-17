@@ -11686,8 +11686,8 @@
    "ledger_id": "H1_celeiro_f3",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a rustic wooden farm barn with a steep brown shingle roof, big double doors, a hay loft window and a lean-to shed, front"
+   "status": "rejeitado",
+   "note": "a rustic wooden farm barn with a steep brown shingle roof, big double doors, a hay loft window and a lean-to shed, front · Yan reprovou a fachada da M10 anterior. Fora da exportação."
   },
   "sprites/lemure_f2": {
    "file": "godot/art/sprites/lemure_f2.png",
@@ -31416,6 +31416,150 @@
    "source": "PixelLab /create-tileset tileset_id=6d886dac-b62a-49a1-9b56-4cf84b711d7e",
    "status": "integrado",
    "note": "M09 · 16 px nativos de candidatos/terrain/barro_m09/llll. Inversão das chaves l/u, sem alterar PNG. Ensaio em Obsidian/M09_REVISAO.md. Aceite artístico em aberto."
+  },
+  "m10/original/celeiro_empena_m10": {
+   "file": "art_candidatos/m10/celeiro_empena_m10.png",
+   "w": 144,
+   "h": 88,
+   "sha256": "499eefba42115b81e652638edab9edc5e350252ea7a30b436a04cd37f2c5e985",
+   "pixellab_job": "645c7930-bf8e-45dc-8ba0-5075fb874b6f",
+   "ledger_id": "H4_celeiro_empena_m10",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "Match the reference farmhouse's pixel art technique precisely, individual crisp 1-pixel dark outlines, fine staggered rows of small shingles, texture of warm sunlit boards. Draw a NEW building. Front-facing cattle barn on a tropical island farm, straight horizontal baseline and eaves. Elevated frontal RPG view with a broad steep roof surface visible, no side wall. Fill the canvas from ridge to fieldstone foundation. A tall hayloft gable over the RIGHT two thirds, and a smaller attached roof over the left third with a shuttered amber window. Wide double plank barn doors with diagonal braces at ground level centered TWO THIRDS across from the left, under the hayloft. Warm clay shingles #c45930 with umber lower edges, weathered honey timber #e58d34, rafters casting cool plum shadows under thick projecting eaves. Slatted loft vent with golden hay. Strong light from upper left. Isolated building, no yard, no characters, no text."
+  },
+  "sprites/celeiro_m10": {
+   "file": "godot/art/sprites/celeiro_m10.png",
+   "w": 144,
+   "h": 88,
+   "sha256": "499eefba42115b81e652638edab9edc5e350252ea7a30b436a04cd37f2c5e985",
+   "pixellab_job": "645c7930-bf8e-45dc-8ba0-5075fb874b6f",
+   "ledger_id": "H4_celeiro_empena_m10",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash · casa_d autorizada como estilo. Original íntegro m10/original/celeiro_empena_m10.",
+   "status": "integrado",
+   "note": "Avaliação de uso M10. Parecer de Yan em aberto."
+  },
+  "m10/original/zebu_tres_m10": {
+   "file": "art_candidatos/m10/zebu_tres_m10.png",
+   "w": 96,
+   "h": 32,
+   "sha256": "c41236325f72075a05505bb4af0568532d360205bc79d4d79ac7f39cda56d453",
+   "pixellab_job": "2bce9d73-23b1-40d6-909d-7c20867b8871",
+   "ledger_id": "H4_zebu_tres_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "rejeitado",
+   "note": "A pixel art turnaround sprite sheet for a tropical farming game. EXACTLY three separated standing poses in one horizontal row of three 32 by 32 cells, one complete animal per cell. Same small sturdy adult female zebu cow with a single rounded high hump over her shoulders, golden caramel hide with a deep chestnut shadow, a cream muzzle, two short ivory horns, a dark tufted tail and four clearly separated slender legs with dark hooves. FIRST shows her full side profile facing right, head right, four DISTINCT legs slightly staggered with daylight between all four hooves. SECOND front view looking directly at the viewer. THIRD back view walking away. Quiet neutral stance on all four feet, common baseline, uniform height 26 pixels, tiny overhead view, thin dark brown pixel outlines, light from upper left. No ground, shadows, text or borders. · Somente três pernas separadas no perfil e vistas fundidas na folha. Fora do jogo."
+  },
+  "m10/original/zebu_perfil_m10": {
+   "file": "art_candidatos/m10/zebu_perfil_m10.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "1f9a9c28d5ab96313a9f1566b5cb5babec59687fd16e004da8efd82e3d8e0270",
+   "pixellab_job": "9541b03f-8527-4e55-94a5-31ab76b29f7e",
+   "ledger_id": "H4_zebu_perfil_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "Single sturdy female zebu cow for a warm classic 2D pixel art farming RPG, Bos indicus. Large high rounded shoulder hump, honey brown coat, rich chestnut shadow, small golden highlights, black eyes, tan muzzle, short cream upcurved horns, wide ears, dark tufted thin tail. Compact sturdy body, natural slender lower legs, distinct dark hooves. Dark brown single pixel contour. Light from top left. Clean clusters of pixels, limited palette. Fill the canvas. Adult, calm, four feet firmly planted, neutral pose. Isolated. No grass, ground, cast shadow or text. Full body side view facing RIGHT, tail on left, head elevated and looking right. All FOUR legs in clear view. Two forelegs and two rear legs visibly staggered. A narrow gap of clear sky between each leg. Far pair dark chocolate, near pair ochre. Hooves intact all at the same ground line. Doorway silhouette between forelegs and hind pair."
+  },
+  "animals/zebu_m10/Idle_rotations_east": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_east.png",
+   "w": 48,
+   "h": 48,
+   "sha256": "68a79cdfe6c8e90090d9327b760f1235c1e95d9e31b3814aceed7430053c9896",
+   "pixellab_job": "9541b03f-8527-4e55-94a5-31ab76b29f7e",
+   "ledger_id": "H4_zebu_perfil_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash art_candidatos/m10/zebu_perfil_m10.png · translação (8, 17) em 48x48 sem alterar a grade.",
+   "status": "integrado",
+   "note": "M10, inspeção de animação e apoio em cena. Aceite de Yan pendente."
+  },
+  "m10/original/feno_baia_m10": {
+   "file": "art_candidatos/m10/feno_baia_m10.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "15f2bc4d1a30ad4909ecdfe1ff5374f0e8c6ccf34957cdf962f10892ae60b086",
+   "pixellab_job": "84840013-27af-4c22-b51a-3bdcc34a4351",
+   "ledger_id": "H4_feno_baia_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "A compact rectangular bale of dry golden cattle hay bundled tightly in two brown sisal ropes. Front-facing RPG pixel art asset from slightly above. Level broad horizontal front, small upper plane visible, thin straw ends poking out. Honey ochre, sunlit pale wheat on top, cool brown shade at the base, single dark contour. Light from top left. No floor, ground, characters or text."
+  },
+  "sprites/feno_baia_m10": {
+   "file": "godot/art/sprites/feno_baia_m10.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "15f2bc4d1a30ad4909ecdfe1ff5374f0e8c6ccf34957cdf962f10892ae60b086",
+   "pixellab_job": "84840013-27af-4c22-b51a-3bdcc34a4351",
+   "ledger_id": "H4_feno_baia_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash · original m10/original/feno_baia_m10.",
+   "status": "integrado",
+   "note": "Fardo ao pé da parede esquerda. Colisão da construção. Parecer de Yan pendente."
+  },
+  "m10/original/zebu_frente_m10": {
+   "file": "art_candidatos/m10/zebu_frente_m10.png",
+   "w": 24,
+   "h": 28,
+   "sha256": "afddeef7a710641b0f73f258d9594aaf7c92deb6a9e719b78f4ffc01e57b8349",
+   "pixellab_job": "55ae1a1c-4f26-4b50-9886-8d370bbb8ab4",
+   "ledger_id": "H4_zebu_frente_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "Single sturdy female zebu cow for a warm classic 2D pixel art farming RPG, Bos indicus. Large high rounded shoulder hump, honey brown coat, rich chestnut shadow, small golden highlights, black eyes, tan muzzle, short cream upcurved horns, wide ears, dark tufted thin tail. Compact sturdy body, natural slender lower legs, distinct dark hooves. Dark brown single pixel contour. Light from top left. Clean clusters of pixels, limited palette. Fill the canvas. Adult, calm, four feet firmly planted, neutral pose. Isolated. No grass, ground, cast shadow or text. Facing straight toward the viewer from slightly above. Round muzzle centered, hump visible behind the head. See four SEPARATE legs from the front: a wide stance for both forelegs and two darker hind legs slightly tucked inside with four dark hooves visible, narrow air gaps between them."
+  },
+  "animals/zebu_m10/Idle_rotations_south": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_south.png",
+   "w": 48,
+   "h": 48,
+   "sha256": "16d77be7c61b2f436d5b9a5112a7acb618da8701045a5828c9ca8bd4fc75325d",
+   "pixellab_job": "55ae1a1c-4f26-4b50-9886-8d370bbb8ab4",
+   "ledger_id": "H4_zebu_frente_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash art_candidatos/m10/zebu_frente_m10.png · translação (12, 16) em 48x48 sem alterar a grade.",
+   "status": "integrado",
+   "note": "M10, inspeção de animação e apoio em cena. Aceite de Yan pendente."
+  },
+  "m10/original/zebu_dorso_m10": {
+   "file": "art_candidatos/m10/zebu_dorso_m10.png",
+   "w": 24,
+   "h": 28,
+   "sha256": "6a720d3b95753439d15c4336f4799bb18e9315d85f14215719060430a72cbb32",
+   "pixellab_job": "1e4c26af-637a-4f83-8b20-de602a9d56a6",
+   "ledger_id": "H4_zebu_dorso_m10",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "rejeitado",
+   "note": "Single sturdy female zebu cow for a warm classic 2D pixel art farming RPG, Bos indicus. Large high rounded shoulder hump, honey brown coat, rich chestnut shadow, small golden highlights, black eyes, tan muzzle, short cream upcurved horns, wide ears, dark tufted thin tail. Compact sturdy body, natural slender lower legs, distinct dark hooves. Dark brown single pixel contour. Light from top left. Clean clusters of pixels, limited palette. Fill the canvas. Adult, calm, four feet firmly planted, neutral pose. Isolated. No grass, ground, cast shadow or text. Strict rear view facing directly away from the viewer, back of two ears and horns visible above the rounded shoulder hump, golden rump and thin tail dangling to left. Four distinct dark hooves visible underneath, two inner forelegs slightly raised and two outer hind legs. Air gaps between all four legs. · Não distingue os quatro apoios na vista traseira. Fora do jogo."
+  },
+  "m10/original/zebu_norte_m10": {
+   "file": "art_candidatos/m10/zebu_norte_m10.png",
+   "w": 28,
+   "h": 28,
+   "sha256": "dcdd320a887ad398a2104c8e9b28cf1ce2d77d842bbfc91b3723835a3e874ff3",
+   "pixellab_job": "H4_zebu_norte_m10:sync",
+   "ledger_id": "H4_zebu_norte_m10",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen",
+   "status": "candidato",
+   "note": "Rear view of a sturdy golden chestnut female zebu cow facing north, standing with four spread legs. Raised rump, high shoulder hump seen between her two small ivory horns, brown ears to each side. Tail swishing to the side. Two outer back legs and two inner front legs clearly seen spaced apart under the belly, dark brown hooves with a slit of empty space between every leg. Facing directly away from the viewer. Warm copper hide, dark brown pixel outline and light from top left, full body isolated on transparent background."
+  },
+  "animals/zebu_m10/Idle_rotations_north": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_north.png",
+   "w": 48,
+   "h": 48,
+   "sha256": "4ee4b73cf85ab67d37b212c2da23d30677e408a64d4744677d7616a48c53ee8a",
+   "pixellab_job": "H4_zebu_norte_m10:sync",
+   "ledger_id": "H4_zebu_norte_m10",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen art_candidatos/m10/zebu_norte_m10.png · translação (10, 17) em 48x48 sem alterar a grade.",
+   "status": "integrado",
+   "note": "M10, inspeção de animação e apoio em cena. Aceite de Yan pendente."
   }
  },
  "verificacao_mm27": {

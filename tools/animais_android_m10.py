@@ -18,6 +18,7 @@ from pathlib import Path
 from aberturas_android_mm38 import condicao, diferenca, foto
 from perf_android_m09 import FRAME, TITULO, aguardar, foco_do_jogo
 from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb, preparar
+from texturas_m10 import CELEIRO, ZEBU
 
 
 PRECOS = {"galinha": 300, "zebu": 1100}
@@ -28,7 +29,14 @@ VOLTA = [
     ("sair_loja", (377, 394), "CENA fazenda (50, 18)"),
     ("vila", (137, 334), "ANIMAL_PARADA fazenda 36 20"),
     ("caminho", (137, 270), "ANIMAL_PARADA fazenda 22 20"),
-    ("passagem", (425, 174), "ANIMAL_PARADA fazenda 17 17"),
+    ("trilha_sul", (329, 398), "ANIMAL_PARADA fazenda 14 24"),
+    ("lateral", (432, 430), "ANIMAL_PARADA fazenda 13 29"),
+    ("fachada", (272, 430), "ANIMAL_PARADA fazenda 8 34"),
+    ("entrar_celeiro", (264, 148), "CENA celeiro (7, 8)"),
+    ("sair_celeiro", (585, 426), "CENA fazenda (8, 33)"),
+    ("volta_lateral", (464, 78), "ANIMAL_PARADA fazenda 14 27"),
+    ("volta_sul", (560, 78), "ANIMAL_PARADA fazenda 17 21"),
+    ("passagem", (560, 142), "ANIMAL_PARADA fazenda 17 17"),
     ("trilha", (432, 78), "ANIMAL_PARADA fazenda 13 11"),
     ("casa", (240, 142), "CENA casa (8, 9)"),
     ("cama", (441, 266), "ANIMAL_PARADA casa 3 6"),
@@ -40,6 +48,8 @@ VISITA = [
     ("praca", (1033, 302), "ANIMAL_PARADA fazenda 38 20"),
     ("porteira", (1033, 270), "ANIMAL_PARADA fazenda 52 20"),
     ("pasto", (777, 270), "ANIMAL_PARADA fazenda 58 20"),
+    # No centro, o enquadramento cobre a campina inteira mesmo se a zebu se moveu.
+    ("campina", (905, 270), "ANIMAL_PARADA fazenda 68 20"),
 ]
 
 
@@ -96,11 +106,31 @@ def tocar(xy, duplo=False):
     adb("shell", comando + " && " + comando if duplo else comando)
 
 
+def foco(pasta, etapa):
+    for _ in range(15):
+        janela = adb("shell", "dumpsys", "window").decode(errors="replace")
+        if foco_do_jogo(janela):
+            break
+        time.sleep(.5)
+    (pasta / f"foco_{etapa}.txt").write_text("\n".join(
+        l for l in janela.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l))
+    condicao(foco_do_jogo(janela), f"Janela do jogo sem foco em {etapa}")
+
+
 def painel(pasta, etapa, xy, marco, compra=None):
-    tocar(xy, duplo=bool(compra))
+    if xy == A and not compra:
+        # O jogo pode perder o foco após carregar a loja. Uma só pressão de
+        # 120 ms no A. A confirmação de compra mantém os dois taps imediatos.
+        foco(pasta, etapa)
+        adb("logcat", "-c")
+        adb("shell", "input", "swipe", *A, *A, 120)
+    else:
+        tocar(xy, duplo=bool(compra))
     marcos = ["ILHA_VIVA_ANIMAL " + marco + " "]
     if compra:
         marcos.append("ILHA_VIVA_ANIMAL_PAGO " + compra)
+    if etapa in ("ver_zebu", "previa_zebu", "recibo_zebu"):
+        marcos.append("ILHA_VIVA_CELEIRO " + CELEIRO)
     aguardar(pasta, etapa, *marcos)
     # O marcador de um botão pode anteceder outros no mesmo quadro. Capturar o
     # painel já composto e verificar também os efeitos do segundo toque.
@@ -152,12 +182,7 @@ def continuar(pasta, atividade, etapa, local):
     aguardar(pasta, etapa + "_abrir", TITULO, FRAME)
     preparar(pasta)
     foto(pasta, etapa + "_titulo")
-    for _ in range(15):
-        if foco_do_jogo(adb("shell", "dumpsys", "window").decode(errors="replace")):
-            break
-        time.sleep(.5)
-    else:
-        raise RuntimeError("Janela do jogo sem foco em Continuar")
+    foco(pasta, etapa + "_continuar")
     tocar((585, 232))
     aguardar(pasta, etapa, "ILHA_VIVA_CENA " + local)
     time.sleep(2)
@@ -166,11 +191,21 @@ def continuar(pasta, atividade, etapa, local):
 
 def percurso(pasta, roteiro):
     for nome, xy, alvo in roteiro:
+        # Tocar as duas folhas visíveis acima da soleira, uma por carreira.
+        if nome == "entrar_celeiro" and pasta.name == "masculino":
+            xy = (310, 148)
         print(pasta.name, nome, xy, alvo, flush=True)
         tocar(xy)
-        aguardar(pasta, nome, "ILHA_VIVA_" + alvo)
+        marcos = ["ILHA_VIVA_" + alvo]
+        if nome in ("sair_loja", "sair_celeiro", "terreiro"):
+            marcos.append("ILHA_VIVA_FAZENDA_CELEIRO " + CELEIRO)
+        aguardar(pasta, nome, *marcos)
         time.sleep(1.25)
         foto(pasta, nome)
+        # Registrar também o que entrou na câmera depois da parada, antes de
+        # o próximo gesto limpar o log. Nunca reenviar o toque.
+        if roteiro is VISITA:
+            aguardar(pasta, nome, *marcos)
 
 
 def carreira(pasta, atividade, slot):
@@ -227,6 +262,15 @@ def carreira(pasta, atividade, slot):
     condicao(atual["aves"] == entrega["aves"] and atual["gado"] == entrega["gado"],
              "Os animais mudaram após reabrir o mesmo dia")
     aguardar(pasta, "fim")
+    return texturas_visiveis(pasta)
+
+
+def texturas_visiveis(pasta):
+    etapas = [t[0] for t in VISITA] + ["fim"]
+    registros = "\n".join((pasta / f"{k}.log").read_text() for k in etapas)
+    poses = sorted(set(re.findall(r"ILHA_VIVA_ZEBU (andar|repouso) (\S+)", registros)))
+    condicao(poses and all(r in ZEBU for _, r in poses), f"Textura da zebu no pasto inválida {poses}")
+    return poses
 
 
 def executar(apk, slots, pasta):
@@ -257,10 +301,15 @@ def executar(apk, slots, pasta):
               f"{sha256(apk.read_bytes()).hexdigest()}", file=avisos, flush=True)
         for nome, slot in saves.items():
             try:
-                carreira(pasta / nome, act, slot)
-            except Exception:
+                poses = carreira(pasta / nome, act, slot)
+            except Exception as erro:
+                motivo = str(erro).partition("\n")[0][:320]
+                print(f"M10_FALHA {nome} {type(erro).__name__} {motivo}",
+                      file=avisos, flush=True)
                 (pasta / "erro.png").write_bytes(adb("exec-out", "screencap", "-p"))
                 raise
+            print(f"M10_ARTE {nome} prévia, recibo e fachada na fazenda {CELEIRO} | pasto {poses}",
+                  file=avisos, flush=True)
             aviso = (f"M10_ANDROID_OK {nome} {MODOS[nome]} save={sha256(slot).hexdigest()} "
                      "cancelou ambas, toque duplo, 1652→1352→252, sem saldo, "
                      "reabriu na véspera e após entrega, terreiro 1 galinha e pasto 1 zebu")

@@ -5,6 +5,7 @@ const COPAS := ["arvore","pomar","pinheiro","baoba","mangueira","tamarindo","aca
 	"ravenala","coqueiro","jacaranda","palmeira_rafia","bananeira","flamboyant",
 	"bambu","pandano","frangipani"]
 const SAZONAIS := ["arvore","arbusto","jacaranda","acacia","flamboyant","pomar","tamarindo","baoba","mangueira"]
+const FORRACAO := ["girassol","capim_alto","samambaia"]
 var setores := {}
 var atenuadas := {}
 
@@ -69,6 +70,14 @@ static func luz(l: Object) -> Image:
 			dados.set_pixelv(c,valor)
 	return dados
 
+## Girassóis e capim na campina podem ocupar toda a silhueta de uma
+## zebu. Acionar a mesma atenuação das copas, só nas áreas de manejo.
+static func folhagem_manejo(o: Dictionary) -> bool:
+	if o.tipo not in FORRACAO:
+		return false
+	var c := Vector2i(o.x,o.y)
+	return preload("res://scripts/sim/rebanho.gd").REGIAO.has_point(c) or Rect2i(18,8,5,5).has_point(c)
+
 ## Só consultar copas no setor dos pés. A sombra de contato fica no chão.
 func registrar(sp: Sprite2D, base: float) -> void:
 	var caixa := Rect2(sp.position+Vector2(0,base),sp.texture.get_size())
@@ -93,7 +102,7 @@ func atualizar(pe: Vector2, fora: bool, dt: float, zebus: Array = [], aves: Arra
 				# O apoio continua no mesmo setor. Consultar o enquadramento
 				# real da textura atual, inclusive após uma troca de copa.
 				caixa=Rect2(sp.global_position,sp.texture.get_size())
-			if pe.y < caixa.end.y and caixa.intersects(corpo):
+			if pe.y < caixa.end.y and caixa.intersects(corpo) and sp.is_visible_in_tree():
 				# Entre duas cítricas, o chapéu pode tocar só a margem
 				# transparente. Usar a folha projetada, com o pé de referência.
 				if citrica and not _cobre(sp,corpo):
@@ -109,24 +118,34 @@ func atualizar(pe: Vector2, fora: bool, dt: float, zebus: Array = [], aves: Arra
 			if not ave.abrigada and pe.distance_squared_to(ave.pos) <= 64.0 * 64.0:
 				_proteger_animal(atuais, ave.pos.round(), true)
 	for sp in atenuadas.keys():
-		var alvo := 0.32 if atuais.has(sp) else 1.0
+		var alvo := 1.0
+		if atuais.has(sp):
+			alvo = 0.15 if sp.get_meta("especie_visual","") in FORRACAO else 0.32
 		sp.self_modulate.a = move_toward(sp.self_modulate.a,alvo,dt*6.0)
 		if sp.self_modulate.a >= 1.0:
 			atenuadas.erase(sp)
 
 func _proteger_animal(atuais: Dictionary, pe: Vector2, ave: bool) -> void:
-	var corpo := Rect2(pe - Vector2(4,9),Vector2(8,8)) if ave else Rect2(pe - Vector2(6,20),Vector2(12,17))
+	var corpo := Rect2(pe - Vector2(4,9),Vector2(8,8)) if ave else Rect2(pe - Vector2(12,22),Vector2(24,25))
 	for par in setores.get(Vector2i(pe/64.0), []):
 		var sp: Sprite2D = par[0]
 		var caixa: Rect2 = par[1]
-		if not atuais.has(sp) and pe.y < caixa.end.y and caixa.intersects(corpo) and _cobre(sp, corpo, ave):
+		if atuais.has(sp) or pe.y >= caixa.end.y or not caixa.intersects(corpo) or not sp.is_visible_in_tree():
+			continue
+		if _cobre(sp, corpo, ave):
 			atuais[sp] = true
 			atenuadas[sp] = true
 
 func _cobre(sp:Sprite2D,corpo:Rect2,ave:=false) -> bool:
 	var origem:=corpo.position-sp.global_position
-	for y in ([0,2,5,7] if ave else [0,5,10,16]):
-		for x in ([0,2,5,7] if ave else [0,4,8,11]):
+	# Incluir os cascos das zebus, sem aumentar o teste do chapéu nem o das aves.
+	var xs := [0,2,5,7] if ave else [0,4,8,11]
+	var ys := [0,2,5,7] if ave else [0,5,10,16]
+	if corpo.size.x>12:
+		xs.append_array([15,19,23])
+		ys.append_array([20,24])
+	for y in ys:
+		for x in xs:
 			var p:=origem+Vector2(x,y)
 			if sp.get_rect().has_point(p) and sp.is_pixel_opaque(p):
 				return true

@@ -517,6 +517,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
+	if sim.tool_name()=="mao":
+		c = world.porta_celeiro_sob_toque(local,c)
 	# A parte alta da porta é a entrada. A soleira mantém a coleta.
 	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (local.y<108.0 or sim.celula()!=Vector2i(18,8)):
 		return _ir_ate.bind(Vector2i(18,7),sim.day)

@@ -6,6 +6,7 @@
   "tools/guias/"
  ],
  "reprovados": {
+  "godot/art/sprites/celeiro_f3.png": "Fachada reprovada por Yan na M10, excluída do pacote.",
   "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
   "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
   "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",

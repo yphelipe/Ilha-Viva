@@ -15,6 +15,8 @@ var falhas := 0
 var avatar := OS.get_environment("ROTA_AVATAR")
 var filme := OS.get_environment("ANIMAIS_M10_FILME") == "1"
 var passos := {}
+var ultimo_pe := {}
+var avancou := {}
 var patas := {}
 var em_cena := {}
 
@@ -106,8 +108,17 @@ func medir() -> void:
 		checar(z.no.position == a.pos.round() and z.sp.scale == Vector2.ONE, "posição e escala do zebu")
 		checar(z.sp.position.y + Apoio.linha(z.sp.texture) == 0, "casco no chão")
 		if a.get("dono",false):
-			var q: int = s.rebanho.quadro(a)
-			checar(z.sp.texture == Anim.por_indice("zebu_f1","walk",a.facing,q), "quadro da distância")
+			var angulo: String = z.marcha.rumo
+			var arte := "animals/zebu_m10/Idle_rotations_" + ("east" if angulo == "west" else angulo)
+			checar(z.sp.texture == Art.tex(arte) and z.sp.flip_h == (angulo == "west"), "vista original da zebu")
+			var q: int = z.marcha.indice
+			if ultimo_pe.has(i):
+				var delta: float = ultimo_pe[i].distance_to(a.pos)
+				if delta > 0.001:
+					var distancia: float = avancou[i] + delta
+					checar(absf(distancia-z.marcha.andou)<0.001 and q == floori(fposmod(distancia,10.0)*0.8), "fase pela distância real")
+			ultimo_pe[i] = a.pos
+			avancou[i] = z.marcha.andou
 			passos[q] = true
 			if m.world.get_viewport_rect().has_point(z.no.get_global_transform_with_canvas().origin):
 				em_cena[q] = true
@@ -115,6 +126,9 @@ func medir() -> void:
 func rodar() -> void:
 	if avatar == "": avatar = "feminino"
 	for d in ["north", "south", "east", "west"]:
+		var base := Art.tex("animals/zebu_m10/Idle_rotations_" + ("east" if d=="west" else d))
+		checar(Apoio.linha(base) == 44, "origem da pose nova " + d)
+		# As poses legadas ficam preservadas no acervo para a comparação.
 		for q in range(-1,8):
 			var tx := Anim.por_indice("zebu_f1","walk",d,q)
 			checar(Apoio.linha(tx) == 44, "apoio do casco %s:%d" % [d,q])

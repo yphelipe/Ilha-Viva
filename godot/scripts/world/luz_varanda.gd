@@ -3,6 +3,7 @@ extends RefCounted
 ## Cada instância pertence à fachada para respeitar mudança de sala e oclusão.
 const Luzes = preload("res://scripts/world/luzes_locais.gd")
 const CASAS := {
+	"celeiro": [Vector2i(144,88),Vector2(29,64),26.0,0.22,7],
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
 	"galinheiro": [Vector2i(92,67),Vector2(21,59),42.0,0.42,1],
 	"abrigo": [Vector2i(96,68),Vector2(23,59),42.0,0.42,1],
@@ -40,6 +41,11 @@ void fragment(){
 		janela=respiro || fresta;
 		intensidade=respiro ? 0.51 : 0.66;
 		alto=respiro ? 0.55 : 0.2;
+	}else if(casa==7){
+		// Quatro vidros do anexo. Reservar a espessura das travessas.
+		janela=dentro(p,vec4(25.,59.,33.,69.)) && p.x!=28. && p.y!=63.;
+		intensidade=0.68*base.r;
+		alto=(69.-p.y)/10.;
 	}else if(casa==5){
 		// O montante e as travessas recortam o vidro em arco.
 		janela=dentro(p,vec4(82.,20.,89.,34.)) && base.r<0.18;
@@ -74,6 +80,12 @@ var _fora := false
 var _ligada := true
 
 func incluir(id: String, base: Sprite2D) -> void:
+	# Só existe um celeiro entregue. Ao abrir outro save, acompanhar o lote ativo.
+	if id == "celeiro":
+		_tempo = -1
+		if pontos.has(id) and pontos[id].luz.get_parent() != base:
+			pontos[id].janela.reparent(base,false)
+			pontos[id].luz.reparent(base,false)
 	if not CASAS.has(id) or pontos.has(id) or _aviarios.has(id):
 		return
 	var dados: Array = CASAS[id]

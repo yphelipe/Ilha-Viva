@@ -25,11 +25,18 @@ func _init(layout: Object) -> void:
 		if String(o.tipo) != "galinheiro":
 			continue
 		acesso = Vector2i(int(o.x)+4,int(o.y)+1)
+		# O serviço entre as duas casas do cocho e a saída da porteira
+		# não é local de pouso. A ave continua na malha física do lado
+		# da portinhola, com acesso às oito touceiras e à volta para casa.
+		var servico := Rect2i(acesso + Vector2i.LEFT, Vector2i(1,3))
+		var coleta := acesso + Vector2i.LEFT * 2
 		# Terreiro relativo ao galinheiro: não atravessar caminhos, água,
 		# construções ou objetos sólidos, mesmo quando o herói está na casa.
 		for y in range(int(o.y) + 1, int(o.y) + 6):
 			for x in range(int(o.x) + 1, int(o.x) + 9):
 				var c := Vector2i(x, y)
+				if c == coleta or servico.has_point(c):
+					continue
 				if c != lay.PORTEIRA and lay.terreno(c) == "g" and not lay.bloqueada(c):
 					candidatos[c] = true
 		break

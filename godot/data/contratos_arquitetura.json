@@ -1575,10 +1575,10 @@
    }
   },
   "celeiro": {
-   "funcao": "Celeiro-silo: armazenamento de racao (cocho abastecido pela mao), palha e barris; a racao do silo alimenta o bando toda manha. Sem animais de grande porte: nao ha leite nem baias.",
-   "implantacao": "Em lote do Sul; portao duplo sul alinhado ao corredor central; retorno ao exterior pela celula em frente ao portao.",
-   "relacao_fachada": "Portao duplo da fachada (celeiro_f3, candidata) corresponde ao portao da sala; fardos e barris cobrem a leitura do volume interno.",
-   "expansao": "Baias, agua e laticinios so com sistema de pecuaria correspondente (revisao de planta futura).",
+   "funcao": "Silo, cocho, palha e barris no interior. Duas baias externas ao lado do portão recebem as zebus compradas ao anoitecer.",
+   "implantacao": "Em lote do Sul, portão duplo ao sul alinhado ao corredor central. Retorno pela célula em frente ao portão, livre nas duas baias ocupadas.",
+   "relacao_fachada": "Cada folha da fachada celeiro_m10 leva à sua soleira. Eixo a 95,5 px do limite oeste do lote, entrada a 96 px. Fardo no primeiro bloco sólido, junto à janela. Revisão visual de Yan pendente.",
+   "expansao": "As zebus repousam ao ar livre. A entrada de animais na sala do silo exigiria outra planta.",
    "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/celeiro.png",
    "zonas": [
     {

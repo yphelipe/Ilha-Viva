@@ -694,6 +694,11 @@
    ],
    "exemplo": "muda de cultura alta/espalhada (mandioca estagio 0): maior que o broto do nabo, menor que a planta adulta"
   },
+  "feno_baia": {
+   "h": [16, 16],
+   "w": [22, 22],
+   "exemplo": "Fardo de feno junto ao anexo do celeiro. Uma célula de altura, incluindo a palha."
+  },
   "celeiro": {
    "h": [
     76,
@@ -3536,6 +3541,8 @@
   "sprites/palmeira_rafia_f1": "coqueiro",
   "sprites/casa_vila_b_f4": "casa",
   "sprites/celeiro_f3": "celeiro",
+  "sprites/celeiro_m10": "celeiro",
+  "sprites/feno_baia_m10": "feno_baia",
   "sprites/estufa_f3": "estufa",
   "sprites/cafeeiro_f2": "arbusto_florido",
   "sprites/acacia_f1": "arvore_pequena",
@@ -3956,6 +3963,7 @@
   "fazendeiro_b": "protagonista",
   "teo": "morador_adulto",
   "zebu_f1": "bovino_zebu",
+  "zebu_m10": "bovino_zebu",
   "bento": "morador_adulto",
   "lucia": "morador_adulto"
  }

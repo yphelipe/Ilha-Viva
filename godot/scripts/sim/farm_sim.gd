@@ -81,7 +81,7 @@ var ovos_prontos: int = 0
 var galinhas: int = 2
 var aves: Array = Aves.ajustar([], 2)
 var bando: RefCounted
-var rebanho: RefCounted                    # MM14-C: fauna ambiente (zebus da campina leste); nao entra no save
+var rebanho: RefCounted                    # Fauna ambiente fora do save. Do gado próprio, só a baia já alcançada.
 var loc: String = "fazenda"               # fazenda | casa
 var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base), no espaço da localização atual
 var facing: String = "baixo"
@@ -3218,6 +3218,7 @@ func para_dict() -> Dictionary:
 		d.silo = silo
 		if not gado.is_empty():
 			d.gado = Gado.normalizar(gado)
+			rebanho.registrar_baias(d.gado, minute)
 	if avatar != Avatares.PADRAO:
 		d.versao = Defs.SAVE_VERSION_AVATAR
 		d.avatar = avatar
@@ -3548,6 +3549,13 @@ static func validar(d: Variant) -> String:
 		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))), manejo)
 		if eg != "":
 			return eg
+		var ocupadas := {}
+		for z in d.gado:
+			if not z.has("baia"):
+				continue
+			if not EstoqueTx.quantidade_valida(z.baia) or int(z.baia) >= Gado.VAGAS_CELEIRO or ocupadas.has(int(z.baia)):
+				return "baia de repouso inválida"
+			ocupadas[int(z.baia)] = true
 	if d.has("obras"):
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
@@ -3727,6 +3735,7 @@ func de_dict(d: Variant) -> String:
 	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
+	rebanho.restaurar_baias(d.get("gado", []), minute)
 	_reposicionar_remessa_se_necessario()
 	# Pés sob a nova bancada vão para o lado de atendimento da mesma
 	# metade. Somente se o acesso estiver ocupado, buscar em anéis.

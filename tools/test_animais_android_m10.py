@@ -1,5 +1,7 @@
 """Contratos da prova M10. Sem ADB, dispositivo ou partida do usuário."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import call, patch
 
 import animais_android_m10 as m
@@ -74,6 +76,62 @@ class AnimaisAndroid(unittest.TestCase):
         m.tocar((345, 230), duplo=True)
         self.assertEqual(adb.call_args_list, [call("logcat", "-c"),
                          call("shell", "input tap 345 230 && input tap 345 230")])
+
+    @patch("animais_android_m10.foto")
+    @patch("animais_android_m10.aguardar", return_value="ILHA_VIVA_ANIMAL fechar 30 20")
+    @patch("animais_android_m10.time.sleep")
+    @patch("animais_android_m10.adb")
+    def test_abrir_catalogo(self, adb, esperar, ler_log, foto):
+        adb.side_effect = [b"mCurrentFocus=Window{SystemUI}",
+                           f"mCurrentFocus=Window{{xx {m.PKG}/.Main}}".encode(), b"", b""]
+        with TemporaryDirectory() as d:
+            pontos, _ = m.painel(Path(d), "catalogo", m.A, "fechar")
+        self.assertEqual(pontos, {"fechar": (30, 20)})
+        self.assertEqual(adb.call_args_list, [call("shell", "dumpsys", "window")] * 2
+                         + [call("logcat", "-c"), call("shell", "input", "swipe", *m.A, *m.A, 120)])
+
+    @patch("animais_android_m10.time.sleep")
+    @patch("animais_android_m10.adb", return_value=b"mCurrentFocus=Window{SystemUI}")
+    def test_sem_foco_nao_tocar(self, adb, esperar):
+        with TemporaryDirectory() as d, self.assertRaisesRegex(RuntimeError, "sem foco em compras"):
+            m.painel(Path(d), "compras", m.A, "fechar")
+        self.assertEqual(adb.call_args_list, [call("shell", "dumpsys", "window")] * 15)
+
+    @patch("animais_android_m10.aguardar", side_effect=RuntimeError("sem marco"))
+    @patch("animais_android_m10.tocar")
+    def test_recibo_precisa_pagar_e_desenhar(self, tocar, aguardar):
+        with self.assertRaisesRegex(RuntimeError, "sem marco"):
+            m.painel(None, "recibo_zebu", (200, 300), "voltar_animal", "zebu")
+        tocar.assert_called_once_with((200, 300), duplo=True)
+        aguardar.assert_called_once_with(None, "recibo_zebu", "ILHA_VIVA_ANIMAL voltar_animal ",
+                                         "ILHA_VIVA_ANIMAL_PAGO zebu", "ILHA_VIVA_CELEIRO " + m.CELEIRO)
+
+    def test_pasto_em_movimento(self):
+        with TemporaryDirectory() as d:
+            pasta = Path(d)
+            for nome, _, _ in m.VISITA:
+                (pasta / f"{nome}.log").touch()
+            (pasta / "fim.log").touch()
+            with self.assertRaises(RuntimeError):
+                m.texturas_visiveis(pasta)
+            # A primeira aparição pode anteceder o toque final.
+            (pasta / "porteira.log").write_text("ILHA_VIVA_ZEBU andar " + m.ZEBU[0])
+            self.assertEqual(m.texturas_visiveis(pasta), [("andar", m.ZEBU[0])])
+            (pasta / "fim.log").write_text("ILHA_VIVA_ZEBU repouso res://art/antiga.png")
+            with self.assertRaises(RuntimeError):
+                m.texturas_visiveis(pasta)
+
+    @patch("animais_android_m10.foto")
+    @patch("animais_android_m10.aguardar")
+    @patch("animais_android_m10.time.sleep")
+    @patch("animais_android_m10.tocar")
+    def test_porta(self, tocar, esperar, ler_log, foto):
+        entrada = [passo for passo in m.VOLTA if passo[0] == "entrar_celeiro"]
+        for nome in m.MODOS:
+            m.percurso(Path(nome), entrada)
+        self.assertEqual(tocar.call_args_list, [call((264, 148)), call((310, 148))])
+        self.assertEqual(ler_log.call_args_list, [
+            call(Path(nome), "entrar_celeiro", "ILHA_VIVA_CENA celeiro (7, 8)") for nome in m.MODOS])
 
     @patch("animais_android_m10.painel")
     def test_ficha_sem_saldo(self, painel):

@@ -387,6 +387,38 @@ func estado_rotina(a: Dictionary) -> String:
 		return "Descanso"
 	return "Busca descanso" if String(a.estado) == "andar" else "Aguarda passagem"
 
+## Na carga de uma partida, só reconstituir o repouso já atingido. Não
+## presumir chegada pelo horário, pois a outra zebu pode estar a caminho.
+## Os dois índices são locais ao celeiro. Nenhuma coordenada vem do save.
+func registrar_baias(registros: Array, minuto: float) -> void:
+	if not _hora_de_recolher(minuto):
+		return
+	for z in registros:
+		var a: Dictionary = donos[int(z.id)]
+		if not a.ativo or estado_rotina(a) != "Descanso":
+			continue
+		var i := pontos_abrigo.find(Vector2i(a.pos) / T)
+		if i >= 0:
+			z.baia = i
+
+func restaurar_baias(registros: Array, minuto: float) -> void:
+	if not _hora_de_recolher(minuto):
+		return
+	for z in registros:
+		var i := int(z.get("baia", -1))
+		if i < 0 or i >= pontos_abrigo.size():
+			continue
+		var a: Dictionary = donos[int(z.id)]
+		var p := Vector2(pontos_abrigo[i] * T) + Vector2(8,8)
+		if not a.ativo or not _mov_livre(a, p):
+			continue
+		_fase(a, "noite")
+		a.pos = p
+		a.alvo_descanso = p
+
+func _hora_de_recolher(minuto: float) -> bool:
+	return Rotina.hora(minuto) >= inicio_recolha or Rotina.zebus(minuto, "") == "noite"
+
 ## Avanca o rebanho. `jogador` e o pe do jogador na fazenda (ou Vector2(-9999, -9999) se estiver em outro local); `minuto` = hora do dia (0..1439).
 func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clima: String = "sol", estacao: int = -1) -> void:
 	if not is_finite(dt) or dt <= 0.0:

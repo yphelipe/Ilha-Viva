@@ -124,10 +124,7 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 			return {"icone": ic}
 	if id == "zebu":
 		# Retira somente a margem alfa da pose frontal, a 1×, sem PNG extra.
-		var icone := AtlasTexture.new()
-		icone.atlas = Previa.Anima.repouso("zebu_f1","baixo")
-		icone.region = Rect2(10,18,27,26)
-		return {"icone": icone}
+		return {"icone": Previa.Marcha.icone()}
 	if Art.existe("sprites/icone32_" + id):                # animal (galinha): icone PixelLab do proprio catalogo
 		var ia: Texture2D = Art.tex("sprites/icone32_" + id)
 		if Estilo.cabe_icone(ia, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)):

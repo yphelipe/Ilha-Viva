@@ -147,7 +147,7 @@ const SPRITES := {
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
-	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
+	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
@@ -434,6 +434,17 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.tipo == "celeiro":
+			# A palha ocupa a primeira coluna sólida do lote junto ao anexo.
+			var feno := Sprite2D.new()
+			feno.name = "Feno"
+			feno.texture = Art.tex("sprites/feno_baia_m10")
+			feno.centered = false
+			feno.position = Vector2(-14,67)
+			sp.add_child(feno)
+			var sombra_feno := Sombra.new(11,2.5,0.22)
+			sombra_feno.position = Vector2(12,20)
+			feno.add_child(sombra_feno)
 		if o.id in ["secagem","trancado"]: fibras.fachada(sp,o.id)
 		if o.id=="moinho": fornada.instalar_roda(sp)
 		if o.tipo in ["tutor","terreiro_cura"]:
@@ -443,7 +454,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="entreposto": rota.por(sp,"claraboia",48,31)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
-		if o.tipo in Paisagem.COPAS:
+		if o.tipo in Paisagem.COPAS or Paisagem.folhagem_manejo(o):
 			paisagem.registrar(sp,base_y)
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
@@ -1308,6 +1319,25 @@ func _atualiza_mudas() -> void:
 		objetos_nodes[Encontros.POSTO].add_child(sp)
 		mudas_posto.append(sp)
 
+## As duas folhas do PNG apontam para as duas células de soleira já existentes.
+## Só responde no vão da obra ativa. A parede e as duas baias não são atalhos.
+const PORTAO_CELEIRO := Rect2(57,52,47,35)
+func porta_celeiro_sob_toque(ponto: Vector2, celula: Vector2i) -> Vector2i:
+	var obra: Dictionary = sim.obras.get("celeiro", {})
+	if obra.get("estado") != "pronta":
+		return celula
+	var grupo: Node2D = objetos_nodes.get("celeiro_" + String(obra.lote))
+	if grupo == null or not grupo.is_visible_in_tree():
+		return celula
+	var sp: Sprite2D = grupo.get_child(-1)
+	var pos := sp.to_local(to_global(ponto))
+	if not PORTAO_CELEIRO.has_point(pos):
+		return celula
+	var eixo := sp.position.x + PORTAO_CELEIRO.get_center().x
+	var coluna := roundi(eixo/T) - (1 if pos.x < PORTAO_CELEIRO.get_center().x else 0)
+	var alvo := Vector2i(coluna, roundi(grupo.position.y/T))
+	return alvo if sim.lay.gatilho(alvo).get("tipo") == "sala:celeiro" else celula
+
 ## Só no início do toque, nunca a cada quadro. Uma folha transparente
 ## deixa o caminho atrás dela acessível. O retorno vazio é o próprio pé.
 func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
@@ -1355,10 +1385,16 @@ func _atualiza_condicionais() -> void:
 	var mudou := _obras_vistas != atuais
 	if mudou:
 		_obras_vistas = atuais.duplicate(true)
+		_servico.entrada_celeiro(terreno, _acabamentos(), sim.lay)
 	for e in (_cond_nodes if mudou else _cond_dinamicas):
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:
 			e[1].visible = v
+		if mudou and v and String(e[0]).begins_with("celeiro_"):
+			var sp: Sprite2D = e[1].get_child(-1)
+			varanda.incluir("celeiro", sp)
+			if OS.is_debug_build() and OS.has_feature("android") and sp.is_visible_in_tree():
+				print("ILHA_VIVA_FAZENDA_CELEIRO ",sp.texture.resource_path)
 	# FarmSim.recurso_disponivel depende só destes dados. Não guardar
 	# o dicionário por referência, pois colher altera o mesmo objeto.
 	var estado := [sim.lay, sim.day, sim.Pastagem.liberada(sim), sim.recursos_colhidos]
@@ -1504,7 +1540,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_galinhas(dt)
 	aviario.atualizar(sim,dt)
 	if sim.loc=="fazenda": margem_lagoa.nadar(sim,_hen_t)
-	_atualiza_rebanho()
+	_atualiza_rebanho(dt)
 	_atualiza_moradores(dt)
 	_refugios()
 	_atualiza_composteira()
@@ -1959,23 +1995,26 @@ func _atualiza_galinhas(dt: float) -> void:
 		if g.no.visible:
 			aviario.animar(g,ave,pousada,_hen_t)
 
-## MM14-C | Zebus da campina: quadros PixelLab reais (repouso + caminhada de 8 quadros por direcao), 48x48 com o pe na linha 44. Quadro da caminhada = distancia percorrida / CICLO_PX.
+## O rebanho usa a mesma animação da mercearia. A raiz continua no pé físico.
+const MarchaZebu := preload("res://scripts/world/marcha_zebu.gd")
 var _zebus: Array = []
+var _provas_zebu := {}
+
 func _inicia_rebanho() -> void:
 	if sim.rebanho == null:
 		return
 	for a in sim.rebanho.animais + sim.rebanho.donos:
-		var no: Node2D = Node2D.new()
+		var no := Node2D.new()
 		no.y_sort_enabled = false
-		var sp: Sprite2D = Sprite2D.new()
+		var sp := Sprite2D.new()
 		sp.centered = false
-		sp.position = Vector2(-24, -44)
-		no.add_child(Sombra.new(12.0, 3.5, 0.22))
+		var sombra := Sombra.new(12.0, 3.5, 0.22)
+		no.add_child(sombra)
 		no.add_child(sp)
 		mundo.add_child(no)
-		_zebus.append({"no": no, "sp": sp})
+		_zebus.append({"no": no, "sp": sp, "sombra": sombra, "marcha": MarchaZebu.new()})
 
-func _atualiza_rebanho() -> void:
+func _atualiza_rebanho(dt: float) -> void:
 	if sim.rebanho == null:
 		return
 	var todos: Array = sim.rebanho.animais + sim.rebanho.donos
@@ -1984,13 +2023,15 @@ func _atualiza_rebanho() -> void:
 		var z: Dictionary = _zebus[i]
 		z.no.visible = _exterior_visivel() and bool(a.get("ativo", true))
 		if not z.no.visible:
+			z.marcha.reiniciar()
 			continue
-		var q: int = sim.rebanho.quadro(a)
-		var tx: Texture2D = Animacoes.por_indice("zebu_f1", "walk", String(a.facing), q)
-		if tx != null:
-			z.sp.texture = tx
-			z.sp.position = Apoio.deslocamento(tx)
 		z.no.position = Vector2(a.pos).round()
+		z.marcha.animar(z.sp, z.sombra, a.pos, a.facing, dt)
+		if OS.is_debug_build() and OS.has_feature("android") and a.get("dono",false) and _provas_zebu.size() < 2:
+			var uso := "repouso" if z.marcha.indice < 0 else "andar"
+			if not _provas_zebu.has(uso) and z.sp.is_visible_in_tree() and get_viewport_rect().has_point(z.no.get_global_transform_with_canvas().origin):
+				_provas_zebu[uso] = true
+				print("ILHA_VIVA_ZEBU ", uso, " ", z.sp.texture.resource_path)
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(_dt: float) -> void:

@@ -57,6 +57,11 @@ jobs:
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: "M10 | Conferir remaps, pixels e SHA-256 das texturas do APK"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          python -B tools/test_texturas_m10.py
+          python -B tools/texturas_m10.py dist/Fazenda.apk boot_out/texturas-m10.json
       - name: "M05 | Comparar pacote da produção com a base assinada do PR 40"
         if: github.ref_name == 'codex/producao-ilha-viva'
         env:
@@ -403,7 +408,7 @@ jobs:
           M10_SLOTS="$RUNNER_TEMP/slots" xvfb-run -a bash tools/qa_animais_m10.sh 2>&1 | tee "$RUNNER_TEMP/m10.log"
       - if: always()
         run: |
-          grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|CORREDOR_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK|RECOLHER_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -20 | sed 's/^/::notice title=Godot M10::/' || true
+          grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|CORREDOR_M10_OK|M10_MARCHA_OK|CELEIRO_M10_OK|ROTINA_M10_OK|LOTACAO_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK|RECOLHER_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -34 | sed 's/^/::notice title=Godot M10::/' || true
       - uses: actions/upload-artifact@v4
         with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
   animais_m10:
