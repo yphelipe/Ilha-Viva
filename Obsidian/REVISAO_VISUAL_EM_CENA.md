@@ -1,5 +1,19 @@
 # Revisão visual em cena | Ilha Viva
 
+## Pixel art 2D da ilha | Direção de Yan, 16/12/2026
+
+A [fachada da casa do jogador](producao/m05/depois/varanda610.png) é a referência de traço para toda a ilha. Observar em 1× as quinas do telhado, o contorno escuro das esquadrias, as telhas agrupadas, a sombra sob o beiral e o encontro da varanda com o chão. Aplicar a mesma escala de detalhe e lógica de luz à arquitetura, móveis, objetos e ambiente. Manter a silhueta, os materiais e as cores próprios de cada lugar. A vegetação precisa continuar legível atrás dos edifícios sem ganhar a mesma espessura de linha de uma viga.
+
+### Revisão de fachadas M05 e M26 | Pendente
+
+Comparação das capturas da M05 às 10h10. A referência 83 do catálogo orienta a separação de planos. O modelo de desenho é a casa da ilha.
+
+1. [Padaria](producao/m05/depois/pracinha610.png). Quebrar as faixas claras contínuas do telhado em grupos de telhas com sombra, aproximar o contraste do beiral e da porta ao da casa. Preservar arco, trigo na vitrine e reboco claro.
+2. [Moinho](producao/m05/depois/ribeirao610.png). Rever as grandes superfícies planas do frontão, a junção das tábuas e a sombra da cobertura. Manter a roda legível em movimento e o acesso ao ensaque.
+3. Conferir em conjunto [galinheiro](producao/m05/depois/terreiro610.png), [mercearia e casa de Teo](producao/m05/depois/teo610.png) e [oficina](producao/m05/depois/bento610.png). Conservar as portas das aves, toldo, anexo de redes e bancada. Revisar as demais regiões com a mesma amostra da casa.
+
+Antes de aprovar cada substituição PixelLab, mostrar casa, versão anterior e candidata em escala nativa sob a mesma luz e estação. Repetir à noite e em chuva, conferir contato com o solo e testar entrada e saída por toque e analógico. Registrar divergências mesmo quando a circulação passar. Esta análise de capturas não aprova nem substitui arte.
+
 ## Procedimento permanente
 
 1. Escolher no catálogo referências da mesma função e registrar números, origem e limitações. Separar estudo de material, planta e cena jogável. Quando houver dúvida técnica ou falha recorrente, consultar fonte primária, registrar a descoberta e testar a hipótese na engine. Preservar arte original PixelLab e universo fictício.
