@@ -1227,7 +1227,7 @@ func contexto() -> Dictionary:
 	if g.get("servico", "") == "agenda":
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
 	if g.get("servico", "") == "agua" and tool_name() == "regador":
-		return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
+		return _encher_no_poco()
 	if g.get("tipo", "") == "reservatorio" or (c==Irrigacao.BICA+Vector2i.LEFT and tool_name()=="mao" and lay.objeto_em(c)=="reservatorio"):
 		var di: Dictionary = Irrigacao.degrau(prog.nivel_mel("irrigacao"))
 		var ac: int = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), prog.nivel_mel("irrigacao")).size()
@@ -1293,9 +1293,6 @@ func contexto() -> Dictionary:
 		for q in remessa_disponiveis().values():
 			n += int(q)
 		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
-	var terr: String = lay.terreno(c)
-	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
-		return {"tipo":"gelo","rotulo":dica_gelo(c),"ok":false}
 	if tool_name() == "mao" and folhas_em(c):
 		var cabe := int(composto.residuos) < Compostagem.CAP
 		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
@@ -1309,10 +1306,15 @@ func contexto() -> Dictionary:
 			return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
 	return cultivo
 
+func _encher_no_poco() -> Dictionary:
+	return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
+
 ## A prévia usa as mesmas regras de solo, água e estoque do contato,
 ## sem virar o jogador nem atribuir a uma célula a ave de outra.
 func contexto_canteiro(c: Vector2i) -> Dictionary:
 	var terr: String = lay.terreno(c)
+	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
+		return {"tipo":"gelo","rotulo":dica_gelo(c),"ok":false}
 	var s: Dictionary = soil.get(c, {})
 	match tool_name():
 		"enxada":
@@ -1321,6 +1323,8 @@ func contexto_canteiro(c: Vector2i) -> Dictionary:
 					return {"tipo": "lavrar", "rotulo": "Solo congelado", "ok": false}
 				return {"tipo": "lavrar", "rotulo": "Lavrar", "ok": true}
 		"regador":
+			if lay.gatilho(c).get("servico", "") == "agua":
+				return _encher_no_poco()
 			if terr == "w":
 				if Capitulos.margem(self,c)>0:
 					return {"tipo":"encher","rotulo":"Medir a corrente","ok":true,"medicao":true,

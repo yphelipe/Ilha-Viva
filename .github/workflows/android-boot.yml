@@ -94,7 +94,7 @@ jobs:
           gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D "$base"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
           python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --revisao
-      - name: "M09 | Preparar a mesma carreira para os três APKs"
+      - name: "M09 | Preparar a mesma carreira para os dois APKs"
         if: github.ref_name == 'codex/producao-ilha-viva'
         run: |
           set -euo pipefail
@@ -400,22 +400,22 @@ jobs:
         with: { name: M09-entrada-desempenho, path: entrada }
       - uses: actions/download-artifact@v4
         with: { name: Fazenda-APK-Android-boot-validado, path: apk/atual }
-      - name: Comparar os APKs assinados d45bd058, 0e7bbce1 e o aprovado no boot
+      - name: Comparar o APK assinado a265e748 com o aprovado no boot
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 49969594804 -n Fazenda-APK-Android-boot-validado -D apk/m08
-          gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D apk/m09
-          for pacote in apk/{m08,m09,atual}/Fazenda.apk; do
+          set -euo pipefail
+          gh run download 50059725634 -n Fazenda-APK-Android-boot-validado -D apk/a265e748
+          for pacote in apk/{a265e748,atual}/Fazenda.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$pacote"
           done
-          sha256sum apk/*/Fazenda.apk entrada/roca.json
+          python -B tools/perf_android_m09.py --pacotes
           if test -c /dev/kvm; then
             echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
             sudo udevadm control --reload-rules
             sudo udevadm trigger --name-match=kvm
           fi
-      - name: "M09 | Processo, título e marcha aquecida em ordem ABC-CBA"
+      - name: "M09 | Processo, título e marcha aquecida em pares AB, BA e AB"
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -438,6 +438,14 @@ jobs:
           if test -f perfil/avisos.txt; then
             sed -e 's/%/%25/g' -e 's/^/::notice title=Perfil Android M09::/' perfil/avisos.txt
           fi
+      - name: "M09 | Etapas por quadro do título e da marcha aquecida"
+        if: always()
+        run: |
+          if test -s perfil/etapas.txt; then
+            sed 's/^/::notice title=Etapas Android M09::/' perfil/etapas.txt
+          else
+            echo "::notice title=Etapas Android M09::LACUNA sem resumo por quadro"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: desempenho-M08-M09, path: perfil/ }
+        with: { name: desempenho-M09-a265e748, path: perfil/ }

@@ -446,7 +446,7 @@ func iniciar(s: Object) -> void:
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
-			sb.unida = String(o.id).begins_with("cabo_")
+			sb.unida = true
 			sb.name = "Sombra"
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
@@ -1084,6 +1084,7 @@ func _muda_canteiro(c: Vector2i) -> Node2D:
 	no.add_child(sp)
 	# Sombra já desenha atrás do pai. Corpo e contato são um único item no Y-sort.
 	var sombra := Sombra.new()
+	sombra.unida = true
 	sombra.name = "Sombra"
 	sp.add_child(sombra)
 	mundo.add_child(no)
@@ -1411,8 +1412,10 @@ func confirmar_golpe(c: Vector2i) -> void:
 
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
-	if previa.x>=0 and sim.alvo_agricola(previa) and foco_camera == null:
-		mira_solo.visible = true
+	if previa.x >= 0:
+		mira_solo.visible = foco_camera == null and sim.alvo_agricola(previa)
+		if not mira_solo.visible:
+			return
 		mira_solo.position = Vector2(previa*T)
 		mira_solo.modulate = Color(2.0,2.12,1.90)
 		return

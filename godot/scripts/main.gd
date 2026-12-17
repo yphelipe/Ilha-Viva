@@ -36,6 +36,7 @@ var _loc_vista: String = ""
 var save_path: String = FarmSim.SAVE_PATH
 var _sessao_pronta: bool = false
 var _titulo_aviso: Label
+var _fundo_titulo: TextureRect
 var cena: CanvasLayer = null               # H1-C5: cena dirigida em andamento (o jogo fica congelado e nao salva)
 var pesca: CanvasLayer = null            # mini-jogo ativo (bloqueia movimento; A fisga)
 var tela_aberta: bool = false            # menu/dialogo/cozinha/catalogo abertos
@@ -46,6 +47,8 @@ var _se_moveu: bool = false
 var _avisos_missao: int = 0
 
 func _ready() -> void:
+	if OS.is_debug_build() and OS.has_feature("android"):
+		_perfil = preload("res://scripts/perfil_quadro.gd").new()
 	_registrar_atalhos_slots()
 	fonte = _carregar_fonte()
 	_carregar_cfg()
@@ -120,7 +123,8 @@ func _confirmar_frame_boot() -> void:
 		return
 	await RenderingServer.frame_post_draw
 	print("ILHA_VIVA_BOOT_FRAME")
-	if OS.has_feature("android") and OS.is_debug_build():
+	if _perfil != null:
+		_perfil.titulo = is_instance_valid(titulo)
 		# Intervalo entre quadros entregues pelo motor. Não é tempo isolado da GPU.
 		var tempos: Array[float] = []
 		var anterior := Time.get_ticks_usec()
@@ -129,6 +133,8 @@ func _confirmar_frame_boot() -> void:
 			var agora := Time.get_ticks_usec()
 			tempos.append((agora-anterior)/1000.0)
 			anterior = agora
+		_perfil.titulo = false
+		_perfil.publicar("titulo")
 		tempos.sort()
 		print("ILHA_VIVA_ANDROID_120 p50_ms=%.2f p95_ms=%.2f draws=%d" % [tempos[59],tempos[113],Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
 	if "--boot-smoke" in OS.get_cmdline_user_args() and not OS.has_feature("android"):
@@ -185,6 +191,8 @@ func _mostrar_titulo() -> void:
 	fundo.color = Color(0.07, 0.09, 0.06, 0.78)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	titulo.add_child(fundo)
+	_fundo_titulo = preload("res://scripts/ui/fundo_titulo.gd").new()
+	fundo.add_child(_fundo_titulo)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.position = Vector2(-50, -30)
@@ -206,6 +214,7 @@ func _mostrar_titulo() -> void:
 	_titulo_aviso = Label.new()
 	_titulo_aviso.add_theme_font_size_override("font_size", 8)
 	box.add_child(_titulo_aviso)
+	_fundo_titulo.iniciar(box, world, hud, touch)
 
 ## MM16-E: a carreira nova usa a abertura Defs.INICIO_NOVA_CARREIRA (nunca altera um save carregado).
 func _comecar_carreira() -> void:
@@ -224,10 +233,12 @@ func _escolher_titulo(continuar: bool) -> bool:
 			_titulo_aviso.text = "Save inválido. Nenhum dado foi apagado."
 			return false
 	else:
+		_fundo_titulo.liberar()
 		_comecar_carreira()
 		titulo.queue_free()
 		_abrir_criacao()
 		return true
+	_fundo_titulo.liberar()
 	# A carga também precisa atualizar solo, cultivos e local visível.
 	world.redesenhar()
 	_loc_vista = ""
@@ -249,6 +260,7 @@ func _entrada_dir() -> Vector2:
 	return v
 
 var _ultimo_cultivo_android:=""
+var _perfil: RefCounted
 var _marcha_ms: Array[float] = []
 var _ultimo_passo_us := 0
 
@@ -267,12 +279,20 @@ func _medir_marcha(movendo: bool) -> void:
 			print("ILHA_VIVA_CURA_PARADA " if sim.loc=="cura" else "ILHA_VIVA_MUDAS_PARADA ",sim.celula())
 		_ultimo_passo_us = 0
 	if not _marcha_ms.is_empty() and (not movendo or _marcha_ms.size() >= 120):
+		_perfil.publicar("marcha")
 		_marcha_ms.sort()
 		var n := _marcha_ms.size()
 		print("ILHA_VIVA_MARCHA n=%d p50_ms=%.2f p95_ms=%.2f draws=%d" % [n,_marcha_ms[ceili(n*0.5)-1],_marcha_ms[ceili(n*0.95)-1],Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
 		_marcha_ms.clear()
 
 func _process(dt: float) -> void:
+	if _perfil != null:
+		_perfil.iniciar()
+	_avancar_quadro(dt)
+	if _perfil != null:
+		_perfil.terminar()
+
+func _avancar_quadro(dt: float) -> void:
 	if not _manejo_recente.is_empty():
 		_manejo_recente.tempo -= dt
 		if _manejo_recente.tempo <= 0.0:
@@ -303,8 +323,10 @@ func _process(dt: float) -> void:
 		if not sim.Natureza.R.contexto(sim,sim.celula()+Vector2i.UP).is_empty():
 			sim.facing="cima"
 	_se_moveu = se_moveu
-	if OS.has_feature("android") and OS.is_debug_build():
+	if _perfil != null:
 		_medir_marcha(se_moveu)
+		if se_moveu:
+			_perfil.fase = "marcha"
 	world.marcar_andando(se_moveu)
 	sim.avancar_minutos(dt * sim.minutos_por_segundo())
 	sim.tick_mundo(dt)
@@ -333,6 +355,9 @@ func _process(dt: float) -> void:
 	if pesca == null and world.mira_solo.visible:
 		var alvo_solo := Vector2i(world.mira_solo.position / Defs.TILE)
 		ctx = hud.leitura_solo(alvo_solo, ctx)
+	elif pesca == null and world.previa.x >= 0 and world.foco_camera == null:
+		# O dedo tem prioridade sobre a frente do corpo, inclusive na recusa.
+		ctx = {"tipo":"nada", "rotulo":_motivo_alcance(world.previa, sim.celula()), "ok":false}
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.terreno = world._grama_tex if pesca == null else null
 	hud.atualizar(ctx if pesca==null else {}, tela)
@@ -536,20 +561,23 @@ func _mirar_solo(p: Vector2) -> Callable:
 		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p","f"] and not sim.lay.bloqueada(c):
 			return _ir_ate.bind(c,sim.day)
 		if sim.tool_name() != "mao" and (sim.lay.terreno(c) == "f" or Defs.DIRS.values().has(c - sim.celula())):
+			hud.limpar_recusa_alcance()
+			world.previa = c
 			return _explicar_alcance.bind(c, sim.tool_idx, sim.celula())
 		return Callable()
+	hud.limpar_recusa_alcance()
 	world.previa = c
 	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day, sim.get_instance_id())
 
 func _explicar_alcance(c: Vector2i, ferramenta: int, pe: Vector2i) -> void:
 	if not _pode_mirar_solo() or sim.tool_idx != ferramenta or sim.celula() != pe:
 		return
+	hud.retorno_campo(_motivo_alcance(c, pe), true)
+
+func _motivo_alcance(c: Vector2i, pe: Vector2i) -> String:
 	if not Defs.DIRS.values().has(c - pe):
-		hud.retorno_campo("Fique ao lado do canteiro, sem diagonal")
-	elif sim.lay.bloqueada(c):
-		hud.retorno_campo("Espaço ocupado")
-	else:
-		hud.retorno_campo("Use a terra marrom da roça")
+		return "Fique ao lado do canteiro, sem diagonal"
+	return "Espaço ocupado" if sim.lay.bloqueada(c) else "Use a terra marrom da roça"
 
 func _manejo_protegido(alvo: Vector2i) -> bool:
 	return not _manejo_recente.is_empty() \

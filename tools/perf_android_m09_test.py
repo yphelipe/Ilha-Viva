@@ -1,18 +1,104 @@
 """Contratos do comparativo M09, sem adb nem dispositivo."""
 import unittest
+from unittest.mock import patch
 
-from perf_android_m09 import abertura, apresentar, janelas, marcha, resumo, verificar_slot
+from perf_android_m09 import (BASE, FAZENDA, ORDEM, SHA_BASE, VERSOES, apresentar, avisos_etapas,
+                              carregar_partida, comparar_pacotes, etapas_abertura, etapas_internas,
+                              janelas, marcha, relatar, resumo, triplas, verificar_slot)
 
 
 class PerfilAndroid(unittest.TestCase):
+    @patch("perf_android_m09.SLOT")
+    @patch("perf_android_m09.medir_apk")
+    @patch("perf_android_m09.pacotes")
+    @patch("builtins.print")
+    def test_pacotes(self, log, pacotes, medir_apk, slot):
+        pacotes.return_value = ({v: v for v in VERSOES}, {BASE: SHA_BASE, "atual": "abc"})
+        slot.read_bytes.return_value = b"save isolado"
+        base = dict(bytes=41_789_627, abis=["arm64-v8a"], destinos_layout=50,
+                    permissao_internet=False, indevidos=[], midia_sha256=dict(arte="a", audio="b"))
+        medir_apk.side_effect = [base, dict(base, bytes=41_789_500)]
+        comparar_pacotes()
+        self.assertIn("-0.000127 MB", log.call_args_list[0].args[0])
+        self.assertIn(SHA_BASE, log.call_args_list[1].args[0])
+        for troca in (dict(abis=["x86"]), dict(destinos_layout=49), dict(permissao_internet=True),
+                      dict(indevidos=["teste"]), dict(midia_sha256=dict(arte="a", audio="x"))):
+            medir_apk.side_effect = [base, dict(base, **troca)]
+            with self.assertRaises(RuntimeError):
+                comparar_pacotes()
+
     def test_abertura(self):
         log = ("1789010211.111   238   239 I IVPERF  : INICIO\n"
                "1789010213.800  8923  8923 I godot   : ILHA_VIVA_BOOT_READY|titulo\n"
                "1789010214.136  8923  8923 I godot   : ILHA_VIVA_BOOT_FRAME\n"
                "1789010273.000  8923  8923 I godot   : ILHA_VIVA_ANDROID_120")
-        self.assertEqual(abertura(log), 3025.0)
+        self.assertEqual(etapas_abertura(log), dict(total=3025, ate_ready=2689, ate_frame=336))
+        for incorreto in (log.replace("titulo", "criacao"), log + log,
+                          log.replace("213.800", "215.800"), log.replace("211.111", "214.111")):
+            with self.assertRaises(RuntimeError):
+                etapas_abertura(incorreto)
+
+    def test_carregamento(self):
+        log = f"1789010274.111 I IVPERF  : CONTINUAR\n1789010276.419 I godot : {FAZENDA}"
+        self.assertEqual(carregar_partida(log), 2308)
         with self.assertRaises(RuntimeError):
-            abertura(log.replace("titulo", "criacao"))
+            carregar_partida(log.replace("10, 11", "11, 11"))
+        with self.assertRaises(RuntimeError):
+            carregar_partida(log.replace("274.111", "279.111"))
+
+    def test_etapas_opcionais(self):
+        linha = "I godot : ILHA_VIVA_ETAPAS titulo [[15,250,6207],[20,300,6400]]\n"
+        fim = "I godot : ILHA_VIVA_ANDROID_120 p50_ms=8 p95_ms=9 draws=220\n"
+        self.assertEqual(triplas(linha + fim, "titulo"), [[15, 250, 6207], [20, 300, 6400]])
+        self.assertEqual(triplas(linha.replace("titulo", "marcha") + "ILHA_VIVA_MARCHA", "marcha"),
+                         [[15, 250, 6207], [20, 300, 6400]])
+        for log in [fim, fim + linha, linha * 2 + fim, linha[:-4], linha.replace("titulo", "marcha"),
+                    linha.replace("15", "-5"), linha.replace("15", "true"), linha.replace("15,", "")]:
+            self.assertEqual(triplas(log, "titulo"), [])
+
+    def test_quadro_por_quadro(self):
+        # Um quadro lento em cada janela curta e muitos rápidos na janela
+        # comprida. A mediana das medianas esconderia a frequência real.
+        rodadas = [dict(versao=BASE, etapas_us=dict(titulo=[[[9999, 0, 0]]], marcha=[]))]
+        for n in [18, 1, 1]:
+            quadro = [15, 250, 6207] if n == 18 else [20, 300, 6400]
+            rodadas.append(dict(versao="atual", etapas_us=dict(titulo=[[quadro] * n],
+                                                              marcha=[[quadro] for _ in range(6)])))
+        dados = etapas_internas(rodadas)
+        self.assertEqual(dados["titulo"]["fases"]["controlador"],
+                         dict(n=20, p50_ms=0.015, p95_ms=0.02))
+        self.assertEqual(dados["titulo"]["fases"]["preparo"]["p95_ms"], 0.3)
+        self.assertEqual(dados["marcha"]["fases"]["desenho"]["p50_ms"], 6.4)
+        self.assertEqual(dados["marcha"]["janelas"], 18)
+        self.assertEqual(sum("OK" in linha for linha in avisos_etapas(dados)), 2)
+        rodadas[2]["etapas_us"]["marcha"][0] = []
+        parcial = list(avisos_etapas(etapas_internas(rodadas)))
+        self.assertIn("LACUNA", parcial[1])
+        self.assertIn("17/18", parcial[1])
+        vazio = list(avisos_etapas(etapas_internas(rodadas[:1])))
+        self.assertTrue(all("LACUNA" in linha and "quadros=0" in linha for linha in vazio))
+
+    @patch("perf_android_m09.registrar")
+    def test_tres_pares(self, registrar):
+        self.assertEqual(ORDEM, (BASE, "atual", "atual", BASE, BASE, "atual"))
+        linhas = [dict(versao=v, abertura_ms=[dict(total=1050, ate_ready=1000, ate_frame=50)] * 2,
+                       continuar_ms=400+i, titulo=dict(n=120, p50_ms=1+i, p95_ms=90+i, draws=220),
+                       marcha=[dict(n=17, p50_ms=10+i, p95_ms=20+i, draws=250)] * 6,
+                       superficie_parado_ms=[]) for i, v in enumerate(ORDEM)]
+        for v, meio in zip(VERSOES, [3, 2]):
+            dados = relatar(v, linhas)
+            self.assertEqual(dados["abertura_ms"]["total"]["n"], 6)
+            self.assertEqual(dados["continuar_ms"]["p50_ms"], 400+meio)
+            self.assertEqual(dados["titulo"]["n"], 360)
+            self.assertEqual(dados["titulo"]["p95_ms"], 90+meio)
+            self.assertEqual(dados["marcha"]["trechos"], 18)
+            self.assertEqual(dados["marcha"]["p50_ms"], 10+meio)
+        self.assertEqual(registrar.call_count, 4)
+        with self.assertRaises(RuntimeError):
+            relatar(BASE, linhas[1:])
+        linhas[-1]["marcha"].pop()
+        with self.assertRaises(RuntimeError):
+            relatar("atual", linhas)
 
     def test_percurso(self):
         log = ("ILHA_VIVA_PARADA t=5550000 y=190.000 alvo=15,11\n"

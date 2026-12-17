@@ -26,6 +26,7 @@ var lbl_obj: Label
 var lbl_guia: Label
 var lbl_ferramenta: Label
 var barra: Control
+var _estado_barra: Array = []
 var confirmacao: Label
 var boletim: Label
 var leitura: Label
@@ -37,6 +38,7 @@ var _tempo_leitura := 0.0
 const LINHAS_MANHA := 3
 const SEGUNDOS_MANHA := 3.8
 var _fade_campo: Tween
+var _recusa_alcance := false
 var _faixa_superior := false
 var _sala_avisos := ""
 const SALAS_AVISOS := ["casa","aviario","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
@@ -303,9 +305,10 @@ func _posicao_faixa(l: Label) -> Vector2:
 
 ## Um único retorno das ferramentas. Em sequência, o último toque substitui
 ## o anterior, sem empilhar texto sobre a muda nem ocultar avisos de missão.
-func retorno_campo(txt: String) -> void:
+func retorno_campo(txt: String, recusa_alcance := false) -> void:
 	if _fade_campo != null and _fade_campo.is_valid():
 		_fade_campo.kill()
+	_recusa_alcance = recusa_alcance
 	confirmacao.text = txt
 	confirmacao.reset_size()
 	confirmacao.position = _posicao_faixa(confirmacao)
@@ -314,6 +317,13 @@ func retorno_campo(txt: String) -> void:
 	_fade_campo = create_tween()
 	_fade_campo.tween_property(confirmacao, "modulate:a", 0.0, 0.3).set_delay(0.7)
 	_fade_campo.tween_callback(confirmacao.hide)
+
+## Nova mira substitui só a recusa da anterior. Confirmações de
+## plantio, colheita, pedidos e outras ações mantêm a duração normal.
+func limpar_recusa_alcance() -> void:
+	if _recusa_alcance:
+		confirmacao.hide()
+		_recusa_alcance = false
 
 ## Cada manhã substitui a anterior. O relógio de leitura avança apenas
 ## com a partida ativa e as linhas ficam fora da área de interação.
@@ -423,10 +433,12 @@ func estado_manejo(ctx: Dictionary) -> String:
 ## Indicação da célula sob a mira. Não substitui serviços, coleta ou diálogo.
 ## Os prazos supõem noites com água e descontam só o adubo já aplicado.
 func leitura_solo(c: Vector2i, ctx: Dictionary) -> Dictionary:
-	if not sim.alvo_agricola(c) or sim.lay.terreno(c) != "f":
+	if not sim.alvo_agricola(c):
 		return ctx
 	if c != sim.alvo():
 		ctx = sim.contexto_canteiro(c)
+	if sim.lay.terreno(c) != "f":
+		return ctx
 	if not ctx.tipo in ["nada", "lavrar", "plantar", "regar", "colher", "adubar"]:
 		return ctx
 	var st: Dictionary = sim.soil.get(c, {})
@@ -521,4 +533,13 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	else:
 		rotulo_ctx.visible = false
 	_atualiza_minimapa(pos_tela)
-	barra.queue_redraw()
+	# Posição e relógio mudam na marcha. Os sete slots e a calha de
+	# energia conservam os comandos de desenho até o conteúdo mudar.
+	var estado_barra := [sim.tool_idx, sim.energy, sim.energia_max(), sim.semente_sel,
+		int(sim.inv.get("semente_" + sim.semente_sel, 0))]
+	for ferramenta in Defs.TOOLS:
+		if Defs.MELHORIAS.has(ferramenta):
+			estado_barra.append(sim.prog.nivel_efetivo(ferramenta))
+	if _estado_barra != estado_barra:
+		_estado_barra = estado_barra
+		barra.queue_redraw()

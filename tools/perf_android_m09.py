@@ -1,6 +1,6 @@
-"""M08, M09 inicial e revisão no MESMO emulador descartável, ordem ABC-CBA.
+"""M09 a265e748 × revisão no MESMO emulador descartável. Três pares AB, BA, AB.
 
-O APK continua intacto. Os três já registram o primeiro quadro, 120 quadros e
+Os APKs continuam intactos. Ambos registram o primeiro quadro, 120 quadros e
 o p50/p95 de cada marcha. Não juntar percentis de trechos como se fossem frames.
 """
 import json
@@ -9,22 +9,24 @@ import os
 import re
 import shlex
 import subprocess
+import sys
 import time
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
 from aberturas_android_mm38 import condicao, foto
+from medir_apk_mm45 import medir as medir_apk
 from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb
 
 PASTA = Path("perfil")
 SLOT = Path("entrada/roca.json")
-ORDEM = ("m08", "m09", "atual")
-HASHES = {
-    "m08": "8ec385932bad051320c00954a7aa6233024351d16418b2343630626c90d810c1",
-    "m09": "b7d30fb7e0e816889b84df57954cffdfb81bdcef3f612e4209dbe62ad9f76dfd",
-}
+BASE = "a265e748"
+SHA_BASE = "377412cbb1cbdd15f823cb0a1d910e1eb223a6a1553e0f15a0fb67b092452be2"
+VERSOES = (BASE, "atual")
+ORDEM = VERSOES + VERSOES[::-1] + VERSOES
 FAZENDA = "ILHA_VIVA_CENA fazenda (10, 11)"
+TITULO = "ILHA_VIVA_BOOT_READY|titulo"
 FRAME = "ILHA_VIVA_BOOT_FRAME"
 TEMPOS = r"p50_ms=([\d.]+) p95_ms=([\d.]+) draws=(\d+)"
 
@@ -60,15 +62,26 @@ def aguardar(pasta, etapa, *marcos, prazo=75):
         time.sleep(0.6)
 
 
-def abertura(log):
-    # Os dois carimbos vêm do mesmo relógio do Android, sem o atraso de polling.
-    def instante(marco):
-        linha = next(l for l in log.splitlines() if marco in l)
-        return float(linha.split()[0])
+def instante_ms(log, marco):
+    # Todos os carimbos vêm do mesmo relógio do Android, sem o atraso de polling.
+    linhas = [l for l in log.splitlines() if marco in l]
+    condicao(len(linhas) == 1, f"Esperado um marco {marco}, obtidos {len(linhas)}")
+    return round(1000 * float(linhas[0].split()[0]))
 
-    condicao("ILHA_VIVA_BOOT_READY|titulo" in log, "APK abriu outro cenário")
-    ms = round(1000 * (instante(FRAME) - instante("IVPERF")), 2)
-    condicao(0 < ms < 90000, f"Relógio inválido {ms} ms")
+
+def etapas_abertura(log):
+    inicio = instante_ms(log, "IVPERF")
+    cena = instante_ms(log, TITULO)
+    quadro = instante_ms(log, FRAME)
+    condicao(inicio < cena <= quadro < inicio + 90000, "Ordem ou duração de abertura inválida")
+    # READY ocorre no fim de _ready. A primeira fase inclui o lançamento do
+    # processo e a montagem da cena. A segunda inclui a espera até frame_post_draw.
+    return dict(total=quadro-inicio, ate_ready=cena-inicio, ate_frame=quadro-cena)
+
+
+def carregar_partida(log):
+    ms = instante_ms(log, FAZENDA) - instante_ms(log, "IVPERF")
+    condicao(0 < ms < 75000, "Tempo inválido entre Continuar e a entrada na fazenda")
     return ms
 
 
@@ -86,11 +99,51 @@ def marcha(log, alvo):
     return tempos(*leituras[0])
 
 
-def resumo(amostras):
+def resumo(amostras, casas=2):
     """Mediana e p95 (nearest-rank) apenas de leituras individuais."""
     valores = sorted(amostras)
-    return dict(n=len(valores), p50_ms=round(median(valores), 2),
-                p95_ms=round(valores[math.ceil(.95 * len(valores)) - 1], 2))
+    return dict(n=len(valores), p50_ms=round(median(valores), casas),
+                p95_ms=round(valores[math.ceil(.95 * len(valores)) - 1], casas))
+
+
+def triplas(log, cena):
+    """Uma janela de µs por quadro. A base não tem estes marcadores."""
+    fim = "ILHA_VIVA_ANDROID_120" if cena == "titulo" else "ILHA_VIVA_MARCHA"
+    prefixo = "ILHA_VIVA_ETAPAS " + cena + " "
+    linhas = [l.split(prefixo, 1)[1] for l in log.partition(fim)[0].splitlines() if prefixo in l]
+    if len(linhas) != 1:
+        return []
+    try:
+        quadros = json.loads(linhas[0])
+    except (ValueError, RecursionError):  # A linha do logcat pode ser truncada.
+        return []
+    if not isinstance(quadros, list) or not all(
+            isinstance(q, list) and len(q) == 3 and all(type(t) is int and t >= 0 for t in q)
+            for q in quadros):
+        return []
+    return quadros
+
+
+def etapas_internas(rodadas):
+    """Agrupar os quadros, nunca as medianas das janelas, apenas no APK atual."""
+    resultado = {}
+    for cena, esperadas in (("titulo", 3), ("marcha", 18)):
+        janelas_us = [j for r in rodadas if r["versao"] == "atual"
+                      for j in r["etapas_us"][cena] if j]
+        quadros = [q for janela in janelas_us for q in janela]
+        fases = {nome: resumo((us / 1000 for us in tempos_us), 4)
+                 for nome, tempos_us in zip(("controlador", "preparo", "desenho"), zip(*quadros))}
+        resultado[cena] = dict(janelas=len(janelas_us), esperadas=esperadas, quadros=len(quadros),
+                               lacuna=len(janelas_us) != esperadas, fases=fases)
+    return resultado
+
+
+def avisos_etapas(dados):
+    for cena, d in dados.items():
+        estado = "LACUNA (marcador ausente ou inválido)" if d["lacuna"] else "OK"
+        fases = " ".join(f"{nome}={f['p50_ms']}/{f['p95_ms']}" for nome, f in d["fases"].items())
+        yield (f"atual {cena} {estado} janelas={d['janelas']}/{d['esperadas']} "
+               f"quadros={d['quadros']} p50/p95 ms {fases}")
 
 
 def apresentar(log):
@@ -145,12 +198,15 @@ def medir(apk, ordem, versao):
                  == SLOT.read_bytes(), "Cópia divergente")
         adb("logcat", "-c")
         adb("shell", "log -t IVPERF INICIO; am start -n " + shlex.quote(act))
-        log = aguardar(pasta, f"abrir{i}", "IVPERF", FRAME, "ILHA_VIVA_BOOT_READY|titulo")
-        inicios.append(abertura(log))
+        log = aguardar(pasta, f"abrir{i}", "IVPERF", FRAME, TITULO)
+        inicios.append(etapas_abertura(log))
     log = aguardar(pasta, "titulo", "ILHA_VIVA_ANDROID_120", prazo=210)
     titulo = tempos(120, *re.search("ILHA_VIVA_ANDROID_120 " + TEMPOS, log).groups())
-    adb("shell", "input", "tap", 585, 232)  # Continuar
-    aguardar(pasta, "partida", FAZENDA)
+    etapas_us = {"titulo": [triplas(log, "titulo")], "marcha": []}
+    foto(pasta, "titulo")
+    adb("logcat", "-c")
+    adb("shell", "log -t IVPERF CONTINUAR; input tap 585 232")
+    partida = carregar_partida(aguardar(pasta, "partida", "IVPERF", FAZENDA))
     time.sleep(10)
     foto(pasta, "tres_nabos")
     trechos = []
@@ -163,11 +219,12 @@ def medir(apk, ordem, versao):
         amostra = marcha(log, alvo)
         if i >= 2:
             trechos.append(amostra)
+            etapas_us["marcha"].append(triplas(log, "marcha"))
     foto(pasta, "volta")
     pss = adb("shell", "dumpsys", "meminfo", PKG).decode()
     (pasta / "memoria.txt").write_text(pss)
-    return dict(versao=versao, abertura_ms=inicios, titulo=titulo, marcha=trechos,
-                superficie_parado_ms=superficie(pasta))
+    return dict(versao=versao, abertura_ms=inicios, continuar_ms=partida, titulo=titulo, marcha=trechos,
+                etapas_us=etapas_us, superficie_parado_ms=superficie(pasta))
 
 
 def janelas(partes):
@@ -177,7 +234,11 @@ def janelas(partes):
 
 def relatar(versao, rodadas):
     linhas = [r for r in rodadas if r["versao"] == versao]
-    abertura_ms = resumo(x for r in linhas for x in r["abertura_ms"])
+    condicao(len(linhas) == 3 and all(len(r["abertura_ms"]) == 2 and len(r["marcha"]) == 6
+                                      for r in linhas), "Série incompleta")
+    inicio = {k: resumo(x[k] for r in linhas for x in r["abertura_ms"])
+              for k in ("total", "ate_ready", "ate_frame")}
+    partida = resumo(r["continuar_ms"] for r in linhas)
     titulo = janelas([r["titulo"] for r in linhas])
     jogo = janelas([t for r in linhas for t in r["marcha"]])
     def par(d):
@@ -186,9 +247,36 @@ def relatar(versao, rodadas):
     sf = "indisponível"
     if all(r["superficie_parado_ms"] for r in linhas):
         sf = par(resumo(x for r in linhas for x in r["superficie_parado_ms"]))
-    registrar(f"{versao} | mediana/p95 processo→1º quadro {par(abertura_ms)} | medianas "
+    registrar(f"{versao} | mediana/p95 processo→1º quadro {par(inicio['total'])} | medianas "
               f"p50/p95 título {par(titulo)} | marcha aquecida {par(jogo)} em {jogo['trechos']} "
               f"trechos draws={jogo['draws']} | SurfaceFlinger parado {sf}")
+    registrar(f"{versao} | mediana/p95 processo→READY {par(inicio['ate_ready'])} | "
+              f"READY→1º quadro {par(inicio['ate_frame'])} | Continuar→fazenda {par(partida)}")
+    return dict(abertura_ms=inicio, continuar_ms=partida, titulo=titulo, marcha=jogo)
+
+
+def pacotes():
+    apks = {v: Path("apk") / v / "Fazenda.apk" for v in VERSOES}
+    hashes = {v: sha256(p.read_bytes()).hexdigest() for v, p in apks.items()}
+    condicao(hashes == {BASE: SHA_BASE, "atual": Path("entrada/sha256.txt").read_text().strip()},
+             f"APK fora da comparação {hashes}")
+    return apks, hashes
+
+
+def comparar_pacotes():
+    apks, hashes = pacotes()
+    base, atual = (medir_apk(apks[v]) for v in VERSOES)
+    for apk in (base, atual):
+        condicao(apk["abis"] == ["arm64-v8a"] and apk["permissao_internet"] is False
+                 and apk["destinos_layout"] == 50 and not apk["indevidos"],
+                 "Perfil diferente do APK M09 offline ARM64 com 50 destinos")
+    condicao(base["midia_sha256"]["audio"] == atual["midia_sha256"]["audio"], "Áudio alterado")
+    delta = atual["bytes"] - base["bytes"]
+    print(f"::notice title=M09 APK vs {BASE}::{base['bytes']} → {atual['bytes']} bytes "
+          f"({delta/1e6:+.6f} MB, {100*delta/base['bytes']:+.4f}%) áudio idêntico, "
+          f"arte idêntica={base['midia_sha256']['arte']==atual['midia_sha256']['arte']}")
+    print(f"::notice title=M09 SHA-256::{BASE}={hashes[BASE]} atual={hashes['atual']} "
+          f"save={sha256(SLOT.read_bytes()).hexdigest()}")
 
 
 def executar():
@@ -201,29 +289,33 @@ def executar():
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1",
              "Sem modo avião")
     verificar_slot(json.loads(SLOT.read_bytes()))
-    apks = {v: Path("apk") / v / "Fazenda.apk" for v in ORDEM}
-    hashes = {v: sha256(p.read_bytes()).hexdigest() for v, p in apks.items()}
-    condicao(hashes == {**HASHES, "atual": Path("entrada/sha256.txt").read_text().strip()},
-             f"APK fora da comparação {hashes}")
-    (PASTA / "insumos.json").write_text(json.dumps(dict(apks=hashes,
+    apks, hashes = pacotes()
+    (PASTA / "insumos.json").write_text(json.dumps(dict(apks=hashes, ordem=ORDEM,
         save=sha256(SLOT.read_bytes()).hexdigest(), sha=os.getenv("GITHUB_SHA")), indent=2))
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     adb("shell", "wm", "size", "540x1170")
     adb("shell", "wm", "density", 220)
     time.sleep(10)
     rodadas = []
-    for i, v in enumerate(ORDEM + ORDEM[::-1]):
+    for i, v in enumerate(ORDEM):
         print(f"Instalação {i}: {v}", flush=True)
         r = medir(apks[v], i, v)
         rodadas.append(r)
         (PASTA / "rodadas.json").write_text(json.dumps(rodadas, indent=2))
-        registrar(f"{i} {v} abertura_ms={r['abertura_ms']} título={r['titulo']} "
+        registrar(f"{i+1} {v} abertura_ms={r['abertura_ms']} continuar_ms={r['continuar_ms']} "
+                  f"título={r['titulo']} "
                   f"marcha (medianas por trecho)={janelas(r['marcha'])}")
-    for v in ORDEM:
-        relatar(v, rodadas)
+    resultados = {v: relatar(v, rodadas) for v in VERSOES}
+    etapas = etapas_internas(rodadas)
+    resultados["atual"]["etapas_ms"] = etapas
+    (PASTA / "etapas.txt").write_text("\n".join(avisos_etapas(etapas)) + "\n")
+    (PASTA / "resumo.json").write_text(json.dumps(resultados, indent=2))
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--pacotes"]:
+        comparar_pacotes()
+        sys.exit(0)
     PASTA.mkdir(exist_ok=True)
     try:
         executar()

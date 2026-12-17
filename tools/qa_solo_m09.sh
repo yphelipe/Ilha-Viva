@@ -24,6 +24,8 @@ rodar() {
   echo "::notice title=M09::${log##*/} · $(grep -m1 "^$esperado" "$log")"
 }
 unset ROTA_AVATAR FILME_M09 M09_BASE M09_ANTES
+rodar titulo_m09 TITULO_M09_OK 1170x540
+rodar sombras_m09 SOMBRAS_M09_OK 1170x540
 rodar canteiro_m09 'CANTEIRO_M09_OK base=false' 585x270
 for nome in fileiras vizinho noite; do test -s "$out/$nome.png"; done
 rodar horta_mm45 HORTA_MM45_OK 1170x540
@@ -35,6 +37,8 @@ for ROTA_AVATAR in feminino masculino; do
   export ROTA_AVATAR
   rodar toque_m09 "TOQUE_M09_OK $ROTA_AVATAR recusas=26" 1170x540
   rodar ciclo_m09 "CICLO_M09_OK $ROTA_AVATAR " 1170x540
+  rodar mira_solo_m09 "MIRA_SOLO_M09_OK $ROTA_AVATAR" 585x270
+  for alvo in cerca valida tronco agua; do test -s "$out/mira_${alvo}_$ROTA_AVATAR.png"; done
 done
 unset ROTA_AVATAR
 rodar margens_m09 MARGENS_M09_OK 585x270
