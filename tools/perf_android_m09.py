@@ -49,8 +49,21 @@ def verificar_slot(d):
 
 def aguardar(pasta, etapa, *marcos, prazo=75):
     fim = time.monotonic() + prazo
+    falhas = 0
     while True:
-        linhas = adb("logcat", "-d", "-v", "epoch").decode(errors="replace").splitlines()
+        try:
+            dados = adb("logcat", "-d", "-v", "epoch")
+        except subprocess.CalledProcessError as erro:
+            # ADB pode interromper um dump no emulador. Reler o mesmo buffer,
+            # sem aceitar saída parcial nem repetir instalação, toque ou gesto.
+            if erro.returncode != 255 or falhas >= 2 or time.monotonic() + 0.6 >= fim:
+                raise
+            falhas += 1
+            with (pasta / "releituras.txt").open("a") as log_falhas:
+                print(etapa, "logcat 255, releitura", falhas, file=log_falhas)
+            time.sleep(0.6)
+            continue
+        linhas = dados.decode(errors="replace").splitlines()
         erros = [l for l in linhas if "godot" in l.lower()
                  and any(s in l for s in ("SCRIPT ERROR:", "Parse Error:", "Compile Error:"))]
         log = "\n".join(l for l in linhas if "ILHA_VIVA_" in l or "IVPERF" in l)

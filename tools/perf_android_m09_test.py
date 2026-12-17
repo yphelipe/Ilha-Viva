@@ -1,11 +1,12 @@
 """Contratos do comparativo M09 × M10, sem adb nem dispositivo."""
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import call, patch
 
-from perf_android_m09 import (BASE, FAZENDA, ORDEM, PKG, SHA_BASE, VERSOES, apresentar, avisos_etapas,
+from perf_android_m09 import (BASE, FAZENDA, ORDEM, PKG, SHA_BASE, VERSOES, aguardar, apresentar, avisos_etapas,
                               carregar_partida, comparar_pacotes, continuar, etapas_abertura, etapas_internas,
                               janelas, marcha, relatar, resumo, triplas, verificar_slot)
 
@@ -32,6 +33,25 @@ class PerfilAndroid(unittest.TestCase):
             medir_apk.side_effect = [base, dict(base, **troca)]
             with self.assertRaises(RuntimeError):
                 comparar_pacotes()
+
+    @patch("perf_android_m09.time.sleep")
+    def test_reler_log_sem_reenviar_gesto(self, dormir):
+        comando = ("logcat", "-d", "-v", "epoch")
+        parcial = subprocess.CalledProcessError(255, comando, output=b"ILHA_VIVA_OK parcial")
+        with TemporaryDirectory() as pasta:
+            d = Path(pasta)
+            with patch("perf_android_m09.adb", side_effect=[parcial, b"ILHA_VIVA_OK final"]) as ler:
+                self.assertEqual(aguardar(d, "passo", "ILHA_VIVA_OK"), "ILHA_VIVA_OK final")
+                self.assertEqual(ler.call_args_list, [call(*comando)] * 2)
+                self.assertIn("passo logcat 255", (d / "releituras.txt").read_text())
+            for codigo, limite, prazo in [(255, 3, 75), (1, 1, 75), (255, 1, 0)]:
+                with patch("perf_android_m09.adb", side_effect=subprocess.CalledProcessError(codigo, comando)) as ler:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        aguardar(d, "bloqueio", "ILHA_VIVA_OK", prazo=prazo)
+                    self.assertEqual(ler.call_args_list, [call(*comando)] * limite)
+            with patch("perf_android_m09.adb", side_effect=[parcial, b"godot SCRIPT ERROR: falha\nILHA_VIVA_OK"]):
+                with self.assertRaises(RuntimeError):
+                    aguardar(d, "erro", "ILHA_VIVA_OK")
 
     def test_abertura(self):
         log = ("1789010211.111   238   239 I IVPERF  : INICIO\n"

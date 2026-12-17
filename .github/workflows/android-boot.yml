@@ -462,7 +462,12 @@ jobs:
         if: always()
         with: { name: animais-M10-Android, path: saida/ }
   perfil_m10:
-    if: github.ref_name == 'codex/producao-ilha-viva'
+    # Um ensaio do coletor pode usar o pacote já validado, sem repetir o boot
+    # nem confundir uma nova exportação com o APK distribuído da M10.
+    if: >-
+      (!cancelled()) && github.ref_name == 'codex/producao-ilha-viva' &&
+      (needs.boot.result == 'success' ||
+       (needs.boot.result == 'skipped' && contains(github.event.head_commit.message, '[perfil-675e5f48]')))
     needs: boot
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -476,9 +481,25 @@ jobs:
       - uses: android-actions/setup-android@v3
         with: { packages: 'platform-tools build-tools;35.0.0' }
       - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
         with: { name: M09-entrada-desempenho, path: entrada }
       - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
         with: { name: Fazenda-APK-Android-boot-validado, path: apk/atual }
+      - name: "M10 | Recuperar APK e save da segunda execução do boot 50142719464"
+        if: needs.boot.result == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p entrada apk/atual
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17156888897/zip" > "$RUNNER_TEMP/apk.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17158996700/zip" > "$RUNNER_TEMP/roca.zip"
+          unzip -p "$RUNNER_TEMP/apk.zip" Fazenda.apk > apk/atual/Fazenda.apk
+          unzip -p "$RUNNER_TEMP/roca.zip" roca.json > entrada/roca.json
+          unzip -p "$RUNNER_TEMP/roca.zip" sha256.txt > entrada/sha256.txt
+          echo '017629a0162d8a68ed5a987fec747ae83993c02ddbee3930d05677e492787b80  apk/atual/Fazenda.apk' | sha256sum -c -
+          echo '00fb6b558246c463012621e698887e65a8c9eaf68031b376560fd9e0beb344b1  entrada/roca.json' | sha256sum -c -
       - name: Comparar o APK assinado e15759b7 com o aprovado no boot
         env:
           GH_TOKEN: ${{ github.token }}
@@ -514,6 +535,9 @@ jobs:
       - name: Publicar estatísticas e eventuais erros de medição
         if: always()
         run: |
+          if test -f perfil/releituras.txt; then
+            wc -l perfil/releituras.txt | sed 's/^/::notice title=Releituras ADB::/'
+          fi
           if test -f perfil/avisos.txt; then
             sed -e 's/%/%25/g' -e 's/^/::notice title=Perfil Android M10::/' perfil/avisos.txt
           fi
