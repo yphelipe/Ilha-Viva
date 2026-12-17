@@ -403,7 +403,7 @@ jobs:
           M10_SLOTS="$RUNNER_TEMP/slots" xvfb-run -a bash tools/qa_animais_m10.sh 2>&1 | tee "$RUNNER_TEMP/m10.log"
       - if: always()
         run: |
-          grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -16 | sed 's/^/::notice title=Godot M10::/' || true
+          grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|CORREDOR_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK|RECOLHER_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -20 | sed 's/^/::notice title=Godot M10::/' || true
       - uses: actions/upload-artifact@v4
         with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
   animais_m10:

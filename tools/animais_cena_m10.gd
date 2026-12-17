@@ -48,7 +48,7 @@ func copa_do_terreiro() -> void:
 	# Posições registradas no percurso real, ao sair do galinheiro.
 	var copa: Sprite2D = m.world.objetos_nodes["v21_arv3"].get_child(-1)
 	var jogador := F._centro(Vector2i(19,8))
-	var ave := {"abrigada":false, "pos":F._centro(Vector2i(21,11))}
+	var ave := {"abrigada":false, "pos":Vector2(344,184)}
 	m.world.paisagem.atualizar(jogador,true,0.2,[],[ave])
 	checar(copa.self_modulate.a < 0.4, "ler a ave sob a árvore ao chegar ao cocho")
 	ave.abrigada = true

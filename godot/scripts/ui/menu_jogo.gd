@@ -1050,7 +1050,9 @@ func _gado() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | Afeto %d/10 | Leite %d" % [a.nome, a.afeto, a.leite], ouro)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação", a.rotina])
 		var c: Vector2i = a.celula
-		var local: String = "Campina leste (%d, %d)" % [c.x + 1, c.y + 1] if c.x >= 0 else "Local não identificado"
+		var local := "Local não identificado"
+		if c.x >= 0:
+			local = "%s (%d, %d)" % [sim.rebanho.local_do_animal(c), c.x + 1, c.y + 1]
 		if int(a.bem_estar) >= 0:
 			local = "%s | Bem-estar %d/100" % [local, a.bem_estar]
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 24), local)

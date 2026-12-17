@@ -14,6 +14,7 @@ const DIST_OLHAR: float = 56.0
 const DIST_AFASTAR: float = 28.0
 const MAX_DONOS: int = 2
 const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
+const DIRS_PASTO := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i(-1,-1), Vector2i(1,-1), Vector2i(-1,1), Vector2i(1,1)]
 var lay: Object
 var cells: Dictionary = {}
 var animais: Array[Dictionary] = []          # fauna ambiente (so estes entram nos testes de ambiente)
@@ -21,6 +22,8 @@ var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias d
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _ocupadas: Array = []
 var pontos_descanso: Array[Vector2i] = []
+# Apenas animais de propriedade partem antes do escurecer, conforme o lote.
+var inicio_recolha: float = INF
 var corredor: Dictionary = {}                # MM18-P2: celulas extras (campina/estrada) que ligam o pasto ao abrigo; so zebus comprados as usam
 var pontos_abrigo: Array[Vector2i] = []      # MM18-P2: celulas de campina ao lado do portao do celeiro (so zebus comprados, a noite); portao humano fica livre
 
@@ -111,6 +114,7 @@ func definir_abrigo(celulas: Array) -> void:
 		return
 	_abrigo_pedido = pedido
 	pontos_abrigo = []
+	inicio_recolha = INF
 	corredor = {}
 	if not pedido.is_empty():
 		_calcular_corredor(pedido)
@@ -129,6 +133,11 @@ func _centro_corredor_livre(c: Vector2i) -> bool:
 		if not String(lay.terreno(v)) in ["g", "p"]:
 			return false
 	return true
+
+func _incluir_trecho(c: Vector2i) -> void:
+	for v in Pegada.celulas(Pegada.zebu(Vector2(c * T) + Vector2(8, 8))):
+		if not cells.has(v):
+			corredor[v] = true
 
 func _calcular_corredor(alvos: Array[Vector2i]) -> void:
 	var pais: Dictionary = {}
@@ -150,14 +159,33 @@ func _calcular_corredor(alvos: Array[Vector2i]) -> void:
 		if not pais.has(t) or not _centro_corredor_livre(t):
 			continue
 		pontos_abrigo.append(t)
+		# Uma zebu em repouso ocupa a largura da baia. A outra precisa
+		# poder contorná-la pela frente, sem atravessar o corpo ou a porta.
+		for dx in range(-3, 4):
+			var desvio := t + Vector2i(dx, 1)
+			if pais.has(desvio) and _centro_corredor_livre(desvio):
+				_incluir_trecho(desvio)
 		var cur: Vector2i = t
+		var trechos := 0
 		while true:
-			for v in Pegada.celulas(Pegada.zebu(Vector2(cur * T) + Vector2(8, 8))):
-				if not cells.has(v):
-					corredor[v] = true
+			_incluir_trecho(cur)
 			if pais[cur] == cur:
 				break
 			cur = pais[cur]
+			trechos += 1
+		# A rota fixa começa na borda do pasto. Incluir o percurso desde
+		# a outra ponta e até um passo de simulação perdido em cada curva.
+		var celulas := trechos + REGIAO.size.x + REGIAO.size.y
+		var segundos := celulas * (float(T) / VEL_ANDAR + 0.25)
+		# Chegar até 1h deixa margem para aguardar uma passagem ocupada.
+		inicio_recolha = minf(inicio_recolha, Defs.DAY_END_MIN - 60.0 - segundos * Defs.MIN_PER_SECOND)
+
+func local_do_animal(c: Vector2i) -> String:
+	if c in pontos_abrigo:
+		return "Celeiro"
+	if cells.has(c):
+		return "Campina leste"
+	return "Caminho do celeiro"
 
 func _regiao_tem(c: Vector2i, dono: bool) -> bool:
 	return cells.has(c) or (dono and corredor.has(c))
@@ -221,6 +249,15 @@ func _caminho_livre(de: Vector2, ate: Vector2) -> bool:
 			return false
 	return true
 
+## Do pé real ao primeiro centro livre, inclusive se outro zebu estiver
+## no centro da célula atual. Usar a mesma verificação de 1 px da caminhada.
+func _passo_livre(a: Dictionary, de: Vector2, ate: Vector2) -> bool:
+	var n := maxi(1, ceili(de.distance_to(ate)))
+	for i in range(1, n+1):
+		if not _mov_livre(a, de.lerp(ate, float(i)/float(n))):
+			return false
+	return true
+
 ## Busca física e limitada a uma campina pequena. Um objetivo reservado
 ## por outro animal não pode ser escolhido, mesmo antes de ele chegar.
 func _reservado(a: Dictionary, p: Vector2) -> bool:
@@ -236,32 +273,45 @@ func _rota_descanso(a: Dictionary) -> Array:
 	var dono: bool = bool(a.get("dono", false))
 	if not _regiao_tem(ini, dono):
 		return []
+	var centro := Vector2(ini * T) + Vector2(8, 8)
+	var centrar := _passo_livre(a, a.pos, centro)
+	var recolher := dono and String(a.get("fase", "pasto")) == "noite" and not pontos_abrigo.is_empty()
 	var fila: Array[Vector2i] = [ini]
 	var pais: Dictionary = {ini: ini}
 	var cursor: int = 0
 	while cursor < fila.size():
 		var c: Vector2i = fila[cursor]
 		cursor += 1
-		for d in DIRS:
+		# No pasto estreito, dois animais parados podem deixar apenas
+		# uma diagonal transitável. Nunca cortar quinas da estrada.
+		var pasto := recolher and cells.has(c)
+		for d in (DIRS_PASTO if pasto else DIRS):
 			var v: Vector2i = c + d
+			if d.x != 0 and d.y != 0 and not cells.has(v):
+				continue
 			if pais.has(v) or not _regiao_tem(v, dono):
 				continue
 			var p: Vector2 = Vector2(v * T) + Vector2(8,8)
 			if not _mov_livre(a, p):
+				continue
+			if c == ini and not centrar:
+				if not _passo_livre(a, a.pos, p):
+					continue
+			elif pasto and d.y != 0 and not _passo_livre(a, Vector2(c*T) + Vector2(8,8), p):
 				continue
 			pais[v] = c
 			fila.append(v)
 	var melhor: Vector2i = Vector2i(-1,-1)
 	var dist: float = INF
 	var alvos: Array[Vector2i] = pontos_descanso
-	if dono and String(a.get("fase", "pasto")) == "noite" and not pontos_abrigo.is_empty():
+	if recolher:
 		alvos = pontos_abrigo
 	elif dono and not cells.has(ini):
 		alvos = []                                # fora do pasto (abrigo): volta a campina por rota real
 		for c in cells.keys():
 			alvos.append(c)
 	for c in alvos:
-		if not pais.has(c):
+		if not pais.has(c) or (c == ini and not centrar):
 			continue
 		var p: Vector2 = Vector2(c * T) + Vector2(8,8)
 		if not _mov_livre(a,p) or _reservado(a,p):
@@ -277,7 +327,8 @@ func _rota_descanso(a: Dictionary) -> Array:
 	while cur != ini:
 		rota.push_front(Vector2(cur * T) + Vector2(8,8))
 		cur = pais[cur]
-	rota.push_front(Vector2(ini * T) + Vector2(8,8))
+	if centrar:
+		rota.push_front(centro)
 	a.alvo_descanso = Vector2(melhor * T) + Vector2(8,8)
 	return rota
 
@@ -312,14 +363,12 @@ func _descansar(a: Dictionary, dt: float) -> void:
 	var destino: Vector2 = a.rota_descanso[0]
 	var anterior: Vector2 = a.pos
 	var novo: Vector2 = anterior.move_toward(destino, VEL_ANDAR * dt)
-	var n: int = maxi(1, ceili(anterior.distance_to(novo)))
-	for i in range(1,n+1):
-		if not _mov_livre(a, anterior.lerp(novo, float(i)/float(n))):
-			a.rota_descanso = []
-			a.erase("alvo_descanso")
-			a.estado = "pastar"
-			a.replanejar_em = 0.8
-			return
+	if not _passo_livre(a, anterior, novo):
+		a.rota_descanso = []
+		a.erase("alvo_descanso")
+		a.estado = "pastar"
+		a.replanejar_em = 0.8
+		return
 	a.pos = novo
 	var mov: Vector2 = novo - anterior
 	a.dist += mov.length()
@@ -368,6 +417,9 @@ func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clim
 			a.estado = "pastar"
 			a.t = 2.0 + _rng.randf() * 3.0
 		_passo(a, dt, jogador)
+	if Rotina.hora(minuto) >= inicio_recolha:
+		fase = "noite"
+		noite = true
 	for a in donos:
 		if bool(a.ativo):
 			_fase(a, fase)
