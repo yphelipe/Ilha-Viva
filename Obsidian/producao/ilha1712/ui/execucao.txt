@@ -1,0 +1,9 @@
+fimf/teste.log:TRILHAS_TOQUE_OK feminino gestos=128
+fimm/teste.log:TRILHAS_TOQUE_OK masculino gestos=128
+mapa_m08.log:M08_ALVOS 52 fachadas=17
+mapa_m08.log:MAPA_M08_OK masculino toques=136 base=false
+menu_m08.log:MENU_M08_OK toques=62
+minimapa_m08.log:MINIMAPA_M08_OK
+test_trilhas_ilha.log:DESVIO NORTE 0 > 3 135
+test_trilhas_ilha.log:DESVIO NORTE 3 > 0 135
+test_trilhas_ilha.log:SENTIDOS 20

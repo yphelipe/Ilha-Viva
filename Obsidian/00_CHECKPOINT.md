@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af sobre 7faef1dc. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
 ## 17/12/2026 · M10 · Celeiro e passada
 
 [Jogo 4f451fce e provas](M10_CELEIRO_E_PASSADA.md) sobre dedf5060, com a revisão territorial do PR 43 preservada. A rotina guia a forma da ilha. Toda nova revisão deve mostrar o caminho de trabalho até a volta noturna com lotação completa e recarga, relacionando referência, obstáculo, correção e prova no jogo. Medir o casco contra o terreno e isolar trocas de vista. Compra, entrega, porta dupla, baia e passagem pelo cocho cobertas nas duas carreiras. Sete pedidos, cinco originais integrados, dois descartes, 32 créditos e saldo 120,6. [CI, Android e pacote por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico opcional e sem medição. Pendentes parecer de Yan e itens anteriores. M11 permanece na fila com expansão da diversidade de animais.

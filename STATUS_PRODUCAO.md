@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](Obsidian/TRILHAS_ILHA_1712.md) · e26d84af sobre 7faef1dc. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
 ## 17/12/2026 · PR 42 · M10 em revisão visual
 
 [Casa, horta, abrigos, pasto e volta](Obsidian/M10_CELEIRO_E_PASSADA.md). Jogo 4f451fce sobre dedf5060, preservando PR 43. Cinco originais integrados. Conferir APK, CI e emulador pelo SHA no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Mantidas as pendências anteriores, o parecer de Yan sobre a arte e a diversidade animal para M11. Sem medição física.

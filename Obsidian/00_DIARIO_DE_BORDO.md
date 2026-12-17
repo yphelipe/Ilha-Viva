@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T18:02-03:00 · e26d84af
+
+Ilha 17/12 · e26d84af. Dez trilhas de ida e volta, 80 sentidos e 32 recargas em Godot. 19 originais integrados, 103 créditos gastos e saldo 17,6. Ver TRILHAS_ILHA_1712. Preservadas a revisão visual da M10 e as pendências da fila.
+
 ### 2026-12-17T17:10-03:00 · 675e5f48
 
 M10 · 675e5f48 abriu no emulador na segunda execução, APK 41.787.672 bytes. O teste da praça falhou porque a copa estava fora da cena. Montagem corrigida e três asserções novas de oclusão em camada oculta e visível. 726 verificações locais sem falha. Jogo e pacote inalterados. Conferir CI e provas por SHA no PR 42.

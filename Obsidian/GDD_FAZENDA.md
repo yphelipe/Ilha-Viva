@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af sobre 7faef1dc. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
+A rotina de trabalho orienta cada travessia. O desvio superior deve continuar utilizável sem entrar em lojas. A vila permanece contínua. Cada fachada acompanha a escala, o recorte, os contornos, o volume e a luz da casa do jogador. A venda conserva a sala de pesagem e ganha uma frente própria. A torre da ponta tem casco chanfrado, duas vigias e mobiliário exclusivo. Água e rocha têm colisões separadas dos galhos e copas. Novos marcos devem ser legíveis na volta e sob as duas marés. Pistas de exploração exigem visita presencial e persistem sem consumir os itens de reconhecimento. A prévia de caminho nunca concede a descoberta.
+
 ## Meta permanente de qualidade para o jogo inteiro
 
 **Stardew Valley é a referência mínima de qualidade. Igualar o acabamento e a profundidade de cada experiência comparável e demonstrar onde o Ilha Viva melhora a experiência.** A direção de arte vem primeiro, do pixel ao conjunto da cena. Aplicar o mesmo rigor a animação, som, organização do mundo, controles, economia, vida social, história, persistência e desempenho. Manter geografia, personagens, narrativa e arte originais da ilha, com produção visual exclusiva da PixelLab e foco rural sem combate.

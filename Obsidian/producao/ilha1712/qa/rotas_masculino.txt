@@ -1,0 +1,128 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+TRILHA casa > praca (60, 19) 07:20 minimo=66 passos=66 ponte=true
+TRILHA praca > baixio (59, 62) 09:00 minimo=88 passos=88 ponte=false
+TRILHA baixio > mangue (14, 57) 09:50 minimo=50 passos=50 ponte=false
+M09_REABRIU 1 fazenda (14, 57) recarga=1 quadro=0
+TRILHA mangue > fonte (11, 43) 10:20 minimo=23 passos=23 ponte=false
+TRILHA fonte > mangue (14, 57) 10:50 minimo=23 passos=23 ponte=false
+TRILHA mangue > baixio (59, 62) 11:40 minimo=50 passos=50 ponte=false
+TRILHA baixio > praca (60, 19) 13:30 minimo=88 passos=88 ponte=false
+TRILHA praca > nascente (66, 9) 13:50 minimo=16 passos=18 ponte=false
+TRILHA nascente > praca (60, 19) 14:00 minimo=16 passos=16 ponte=false
+TRILHA praca > casa (7, 8) 15:20 minimo=66 passos=66 ponte=true
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=0
+TRILHA casa > fonte (11, 43) 07:00 minimo=45 passos=45 ponte=false
+TRILHA fonte > casa (7, 8) 07:50 minimo=45 passos=45 ponte=false
+TRILHA_NORTE [(36, 19), (39, 17), (39, 13), (39, 8), (40, 2), (59, 2), (68, 2), (80, 3), (93, 5), (94, 10), (99, 11)]
+TRILHA casa > clareira (99, 11) 10:30 minimo=135 passos=135 ponte=false
+TRILHA clareira > cume (107, 4) 10:50 minimo=15 passos=15 ponte=false
+COLISAO (107, 4) em direção a (107, 3) analogico
+M09_REABRIU 2 fazenda (107, 4) recarga=3 quadro=0
+TRILHA cume > clareira (99, 11) 11:10 minimo=15 passos=15 ponte=false
+TRILHA clareira > nascente (66, 9) 12:00 minimo=45 passos=45 ponte=false
+TRILHA nascente > clareira (99, 11) 12:50 minimo=45 passos=45 ponte=false
+TRILHA clareira > praca (60, 19) 13:40 minimo=47 passos=47 ponte=false
+TRILHA praca > clareira (99, 11) 14:40 minimo=47 passos=47 ponte=false
+TRILHA_NORTE [(99, 11), (94, 10), (93, 5), (80, 3), (68, 2), (59, 2), (40, 2), (39, 8), (39, 13), (39, 17), (36, 19)]
+TRILHA clareira > casa (7, 8) 17:10 minimo=135 passos=135 ponte=false
+M09_REABRIU 3 casa (3, 6) recarga=4 quadro=0
+TRILHA_EXTRA (7, 9) > (60, 19) 07:20 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 08:20 minimo=26 passos=48
+TRILHA_EXTRA (75, 8) > (57, 20) 08:50 minimo=30 passos=30
+COLISAO (57, 20) em direção a (57, 19) analogico
+M09_REABRIU 3 mercearia (8, 10) recarga=5 quadro=0
+SOLEIRA mercearia (49, 17) entrada=(8, 10) volta=(50, 18) 09:10
+M09_REABRIU 3 mercearia (8, 10) recarga=6 quadro=0
+SOLEIRA mercearia (50, 17) entrada=(8, 10) volta=(50, 18) 09:20
+TRILHA_EXTRA (50, 18) > (124, 62) 12:00 minimo=146 passos=146
+M09_REABRIU 3 farol (5, 8) recarga=7 quadro=0
+FAROL_LEITURA (5, 3) No vidro, marcas de sal. A lente alcança os barcos além do píer.
+FAROL_LEITURA (2, 5) Na baixa, leve cinco madeiras à ponta do píer e examine os pilares com a mão.
+SOLEIRA farol (124, 61) entrada=(5, 8) volta=(124, 62) 12:30
+TRILHA_EXTRA (124, 62) > (123, 66) 12:40 minimo=5 passos=5
+COLISAO (123, 66) em direção a (123, 67) analogico
+TRILHA_EXTRA (123, 66) > (7, 8) 16:00 minimo=176 passos=176
+M09_REABRIU 4 casa (3, 6) recarga=8 quadro=0
+ROTAS_OITO_OK masculino analogico sentidos=20 celulas=1541 ponte=2 norte=2 colisoes=3 quadros=4639 recargas=8 ms=42092
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+TRILHA casa > praca (60, 19) 07:50 minimo=66 passos=66 ponte=true
+TRILHA praca > baixio (59, 62) 10:10 minimo=88 passos=88 ponte=false
+TRILHA baixio > mangue (14, 57) 11:30 minimo=50 passos=50 ponte=false
+M09_REABRIU 1 fazenda (14, 57) recarga=1 quadro=0
+TRILHA mangue > fonte (11, 43) 12:00 minimo=23 passos=23 ponte=false
+TRILHA fonte > mangue (14, 57) 12:40 minimo=23 passos=23 ponte=false
+TRILHA mangue > baixio (59, 62) 14:00 minimo=50 passos=50 ponte=false
+TRILHA baixio > praca (60, 19) 16:20 minimo=88 passos=88 ponte=false
+TRILHA praca > nascente (66, 9) 16:40 minimo=16 passos=16 ponte=false
+TRILHA nascente > praca (60, 19) 17:10 minimo=16 passos=16 ponte=false
+TRILHA praca > casa (7, 8) 18:50 minimo=66 passos=66 ponte=true
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=0
+TRILHA casa > fonte (11, 43) 07:30 minimo=45 passos=45 ponte=false
+TRILHA fonte > casa (7, 8) 08:50 minimo=45 passos=45 ponte=false
+TRILHA_NORTE [(36, 19), (39, 17), (39, 13), (39, 8), (40, 2), (59, 2), (68, 2), (80, 3), (93, 5), (94, 10), (99, 11)]
+TRILHA casa > clareira (99, 11) 12:30 minimo=135 passos=135 ponte=false
+TRILHA clareira > cume (107, 4) 12:50 minimo=15 passos=15 ponte=false
+COLISAO (107, 4) em direção a (107, 3) toque
+M09_REABRIU 2 fazenda (107, 4) recarga=3 quadro=0
+TRILHA cume > clareira (99, 11) 13:20 minimo=15 passos=15 ponte=false
+TRILHA clareira > nascente (66, 9) 14:30 minimo=45 passos=45 ponte=false
+TRILHA nascente > clareira (99, 11) 15:40 minimo=45 passos=45 ponte=false
+TRILHA clareira > praca (60, 19) 17:00 minimo=47 passos=47 ponte=false
+TRILHA praca > clareira (99, 11) 18:10 minimo=47 passos=47 ponte=false
+TRILHA_NORTE [(99, 11), (94, 10), (93, 5), (80, 3), (68, 2), (59, 2), (40, 2), (39, 8), (39, 13), (39, 17), (36, 19)]
+TRILHA clareira > casa (7, 8) 21:50 minimo=135 passos=135 ponte=false
+M09_REABRIU 3 casa (3, 6) recarga=4 quadro=0
+TRILHA_EXTRA (7, 9) > (60, 19) 07:50 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 09:10 minimo=26 passos=48
+TRILHA_EXTRA (75, 8) > (57, 20) 10:00 minimo=30 passos=30
+COLISAO (57, 20) em direção a (57, 19) toque
+M09_REABRIU 3 mercearia (8, 10) recarga=5 quadro=0
+SOLEIRA mercearia (49, 17) entrada=(8, 10) volta=(50, 18) 10:20
+M09_REABRIU 3 mercearia (8, 10) recarga=6 quadro=0
+SOLEIRA mercearia (50, 17) entrada=(8, 10) volta=(50, 18) 10:30
+TRILHA_EXTRA (50, 18) > (124, 62) 14:20 minimo=146 passos=146
+M09_REABRIU 3 farol (5, 8) recarga=7 quadro=0
+FAROL_LEITURA (5, 3) No vidro, marcas de sal. A lente alcança os barcos além do píer.
+FAROL_LEITURA (2, 5) Na baixa, leve cinco madeiras à ponta do píer e examine os pilares com a mão.
+SOLEIRA farol (124, 61) entrada=(5, 8) volta=(124, 62) 14:50
+TRILHA_EXTRA (124, 62) > (123, 66) 15:00 minimo=5 passos=5
+COLISAO (123, 66) em direção a (123, 67) toque
+TRILHA_EXTRA (123, 66) > (7, 8) 19:40 minimo=176 passos=176
+M09_REABRIU 4 casa (3, 6) recarga=8 quadro=0
+ROTAS_OITO_OK masculino toque sentidos=20 celulas=1539 ponte=2 norte=2 colisoes=3 quadros=4963 recargas=8 ms=40464
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+COSTA_TRECHO (28, 38) alvo=(28, 38) sol
+COSTA_TRECHO (24, 36) alvo=(24, 36) sol
+COSTA_TRECHO (11, 43) alvo=(11, 43) sol
+COSTA_TRECHO (20, 52) alvo=(20, 52) sol
+COSTA_TRECHO (14, 57) alvo=(14, 57) sol
+COSTA_TRECHO (8, 58) alvo=(8, 58) sol
+COSTA_TRECHO (6, 61) alvo=(6, 61) sol
+COSTA_TRECHO (8, 61) alvo=(8, 61) sol
+COSTA_TRECHO (17, 54) alvo=(17, 54) sol
+COSTA_TRECHO (24, 53) alvo=(24, 53) sol
+COSTA_TRECHO (37, 60) alvo=(37, 60) sol
+COSTA_TRECHO (59, 62) alvo=(59, 62) sol
+COSTA_TRECHO (102, 60) alvo=(102, 60) sol
+COSTA_TRECHO (121, 62) alvo=(121, 62) sol
+COSTA_TRECHO (123, 63) alvo=(123, 63) sol
+COSTA_TRECHO (124, 62) alvo=(124, 62) sol
+COSTA_TRECHO (122, 60) alvo=(122, 60) sol
+COSTA_TRECHO (121, 62) alvo=(121, 62) sol
+COSTA_TRECHO (59, 62) alvo=(59, 62) sol
+COSTA_TRECHO (37, 60) alvo=(37, 60) sol
+COSTA_TRECHO (24, 53) alvo=(24, 53) sol
+COSTA_TRECHO (14, 57) alvo=(14, 57) sol
+COSTA_TRECHO (8, 58) alvo=(8, 58) sol
+COSTA_TRECHO (6, 61) alvo=(6, 61) sol
+COSTA_TRECHO (8, 61) alvo=(8, 61) sol
+COSTA_TRECHO (14, 57) alvo=(14, 57) sol
+COSTA_TRECHO (20, 52) alvo=(20, 52) sol
+COSTA_TRECHO (24, 39) alvo=(24, 39) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+SUL_ILHA_OK masculino historia passos=1654 toques=3 destinos=50 guia=5388 17:20
