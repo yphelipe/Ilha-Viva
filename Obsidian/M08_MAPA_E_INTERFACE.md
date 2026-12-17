@@ -46,3 +46,13 @@ Consultei o [catálogo](MM40B_83_REFERENCIAS.md) e a [régua](REGUA_VISUAL_83.md
 O [workflow de boot](../.github/workflows/android-boot.yml) exige assinatura, pacote ARM64 offline e emulador API 35 em modo avião. O percurso da M08 confere os gestos, os quadros, as duas ampliações e a troca de guia após a Vigia. A base assinada 423c171e mede 41.731.498 bytes. Os [resultados de execução e artefatos do SHA entregue](https://github.com/yphelipe/Ilha-Viva/pull/42) são publicados separadamente das capturas de desktop. A medição dos scripts usa membros comprimidos distintos do APK, exclui mídia, metadados e motor e não equivale à certificação de conteúdo útil.
 
 M08 permanece parcial até verificação física no Galaxy S23 e revisão visual. Sem merge. A próxima inédita é M09. As demais pendências estão no [painel](00_MISSOES.md).
+
+## Caminhar seguindo a carta
+
+[Vídeo do Godot em Linux](producao/m08/percurso-godot.mp4) · [Percurso reproduzível](../tools/percurso_mapa_m08.gd) · [Volta à Casa das Redes](producao/m08/volta_mapa.png)
+
+A protagonista em História e o protagonista em Vida Livre saíram de (7, 9). O teste lê a direção indicada pelo guia e arrasta o analógico virtual. Foram 54 células até a mercearia em (50, 18) e 55 até a soleira em (7, 8). A posição marcada coincidiu com os pés nos 732 passos de simulação de cada partida. Foram 26 partidas ou mudanças de rumo por pessoa. O dinheiro, a energia e a mochila ficaram intactos. O vídeo da protagonista mostra a janela de 1170 × 540 a 15 quadros por segundo, com pausas para ler os controles. A mesma caminhada integra a CI com os dois perfis.
+
+A [primeira CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49965948152) expôs uma leitura prematura do teste da Casa das Redes. O botão voltava à carta depois do processamento do toque. A prova agora aguarda o mesmo quadro das demais telas e confere ainda escala, origem, seleção, último passo da rota de 135 células e estado salvo. O percurso passou localmente no Godot 4.6.3.
+
+O [primeiro ensaio Android de 1d96c4d0](https://github.com/yphelipe/Ilha-Viva/actions/runs/49965948114) passou com o APK ARM64 assinado de 41.748.039 bytes, em modo avião no emulador API 35 x86_64 com suporte a ARM64. O pacote cresceu 16.541 bytes sobre 423c171e, dos quais 15.665 nos sete scripts exercitados, com arte e áudio idênticos. O emulador confirmou mercearia, duas aproximações, retorno, Vigia e troca de guia. Para o segundo ensaio, consultar os artefatos do último SHA no PR. Não houve alteração de jogo após essa primeira prova.

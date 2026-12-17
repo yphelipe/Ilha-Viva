@@ -27,6 +27,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T00:27-03:00 · PR 42 · M08 · prova de percurso
+
+M08 · Emulador Android API 35 offline passou em 1d96c4d0 com 41.748.039 bytes. Ida de 54 células à mercearia e retorno de 55 à casa nos dois perfis, com o minimapa conferido a cada passo. Teste de retorno à carta da Casa das Redes corrigido e ampliado. Ver nova CI e APK no PR. S23 físico e revisão visual pendentes.
+
 ### 2026-12-17T00:13-03:00 · 7c99318a
 
 M08 · Acesso ao índice de imagens, Controls, Inventory e Map da Wiki bloqueado pelo proxy, HTTP 403. A leitura direta do ZIP 19 e 82 mostra como distinguir caminhos, águas e marcos. Nos exemplos 10, 16, 65 e 76 o HUD deixa o centro útil. O minimapa da ilha usa o terreno vivo, as fachadas e o guia da partida. Os toques de inspeção preservaram a posição de ambos os protagonistas e o saldo das pilhas. Ver M08_MAPA_E_INTERFACE.md.

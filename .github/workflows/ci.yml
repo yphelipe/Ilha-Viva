@@ -329,6 +329,7 @@ jobs:
             unset M08_LARGURA
             rodar_m08 mapa_m08 "MAPA_M08_OK $ROTA_AVATAR"
             test -s "$COSTA_OUT/ilha_${ROTA_AVATAR}_2340.png"
+            rodar_m08 percurso_mapa_m08 VOLTA_OK
             for M08_LARGURA in 480 585 1170; do
               export M08_LARGURA M08_OUT="$COSTA_OUT"
               rodar_m08 despensa_m08 DESPENSA_M08_OK
