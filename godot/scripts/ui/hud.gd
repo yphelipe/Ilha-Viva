@@ -148,8 +148,8 @@ func _atualiza_topo(pos_tela: Vector2) -> void:
 	var mudou := _texto(lbl_dia, sim.data_texto())
 	mudou = _texto(lbl_hora, "%s %s %s" % [sim.dia_semana(), sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]) or mudou
 	mudou = _texto(lbl_ouro, "%d moedas" % sim.gold) or mudou
-	var ativas: Array = sim.prog.ativas(sim)
-	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if sim.historia_guiada() and not ativas.is_empty() else ""
+	var ativas: Array = sim.prog.ativas(sim, true) if sim.historia_guiada() else []
+	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if not ativas.is_empty() else ""
 	mudou = _texto(lbl_obj, objetivo) or mudou
 	var guia: String = sim.guia.indicar(sim)
 	if sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
