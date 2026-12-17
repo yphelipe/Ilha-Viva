@@ -951,6 +951,10 @@ func _aves() -> void:
 			resumo += " · eclosão em %d noite(s)" % sim.chocando.min()
 		if bool(crias.nutricao_ativa) and int(crias.pintos) > 0:
 			resumo += " (%d alimentados), crescem em %d noite(s) com ração" % [crias.alimentados, crias.noites_ate_adulto]
+	if int(sim.entregas.get("galinha",0)) > 0:
+		resumo = "Chegam amanhã ao galinheiro · %d   |   Ninho %d   |   Pintos %d" % [sim.entregas.galinha,crias.chocando,crias.pintos]
+	elif lista.is_empty() and crias.chocando == 0 and crias.pintos == 0:
+		resumo = "Galinha na mercearia da Lúcia · %d moedas. Leve ração." % sim.previa_animal("galinha").preco
 	Estilo.rotulo(corpo, fonte, Vector2(0, 13), resumo)
 	var inicio: int = aves_pagina * 4
 	for i in range(inicio, mini(inicio + 4, lista.size())):
@@ -1034,7 +1038,10 @@ func _gado() -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(0, 40), "Consumo do rebanho e aves: %d/dia | Estoque: %s" % [r.racao_diaria, ("%d dias" % int(r.dias_racao)) if int(r.dias_racao) >= 0 else "sem consumo"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 55), "Leite pronto: %d | Ração ainda necessária hoje: %d" % [r.leite_pronto, r.faltam_racao], verde)
 	if r.animais.is_empty():
-		Estilo.rotulo(corpo, fonte, Vector2(0, 78), "Encomende na mercearia; a entrega ocorre amanhã.")
+		var dica := "Encomende com Lúcia · %d moedas. Entrega amanhã." % sim.previa_animal("zebu").preco
+		if r.encomendados > 0:
+			dica = "Chegam amanhã ao celeiro · %d. De dia, procure na campina leste." % r.encomendados
+		Estilo.rotulo(corpo, fonte, Vector2(0, 78), dica)
 		return
 	for i in range(r.animais.size()):
 		var a: Dictionary = r.animais[i]

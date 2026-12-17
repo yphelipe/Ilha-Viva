@@ -7,6 +7,13 @@ const Art = preload("res://scripts/art.gd")
 signal fechado
 signal comprado
 var sim: Object
+var salvar_animal: Callable
+var _oferta: Dictionary = {}
+const Previa = preload("res://scripts/ui/previa_animal.gd")
+const DOURADO := Color(1.0,0.87,0.47)
+const CLARO := Color(1.0,0.96,0.83)
+const ALERTA := Color(1.0,0.77,0.53)
+const VERDE := Color(0.77,1.0,0.73)
 var fonte: Font
 var status: Label
 var ouro: Label
@@ -26,39 +33,55 @@ func abrir(s: Object, f: Font, servico: String = "geral") -> void:
 	modo = servico
 	layer = 20
 	Estilo.fundo(self, 0.45)
-	_monta({"mercearia": "Sementes e ração: na mochila na hora. Galinha: encomenda, chega amanhã.", "oficina": "Obras: entrega na manhã seguinte.", "teo": "Equipamento de pesca: entrega na manhã seguinte."}.get(modo, "Entrega na manhã seguinte."))
+	_monta({"mercearia": "Animais chegam amanhã.", "oficina": "Obras: entrega na manhã seguinte.", "teo": "Equipamento de pesca: entrega na manhã seguinte."}.get(modo, "Entrega na manhã seguinte."))
 	Estilo.entrada(painel)
 
-## (Re)constroi o painel: depois de uma compra a melhoria some da lista ate chegar.
-func _monta(msg: String) -> void:
+## Lista, prévia e recibo ocupam o mesmo painel. Cada troca invalida os botões anteriores.
+func _painel(tam: Vector2) -> void:
 	if painel != null:
 		remove_child(painel)
 		painel.queue_free()
+	var vp := get_viewport().get_visible_rect().size
+	painel = Estilo.painel(self, ((vp-tam)*0.5).round(),tam)
 	botoes.clear()
+
+func _monta(msg: String) -> void:
+	_oferta = {}
 	entradas = sim.catalogo_oficina() if modo == "oficina" else sim.catalogo_teo() if modo == "teo" else (sim.catalogo_mercearia() if modo == "mercearia" else sim.catalogo())
 	var paginas: int = maxi(1, ceili(float(entradas.size()) / POR_PAG))
 	pagina = clampi(pagina, 0, paginas - 1)
 	var todas: Array = entradas
 	entradas = todas.slice(pagina * POR_PAG, (pagina + 1) * POR_PAG)
-	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var alt: float = 48.0 + LINHA * entradas.size() + 26.0
-	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
+	_painel(Vector2(LARG, alt))
 	var titulo: String = {"oficina": "Encomendas de Bento", "mercearia": "Mercearia da Lúcia", "teo": "Equipamento do Teo"}.get(modo, "Catálogo da estrada")
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), titulo)
 	ouro = Estilo.rotulo(painel, fonte, Vector2(LARG - 84, 10), "", Color(1, 0.86, 0.45))
 	var y: float = 26.0
 	for e in entradas:
 		var id: String = String(e.id)
-		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "tile_" + id, func() -> void: pass)
-		tile.disabled = true
+		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "tile_" + id, _consultar.bind(id))
+		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA
 		tile.mostrar(_dados_tile(e))
-		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id))
+		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id), true, true)
 		b.name = "item_" + id
 		if e.has("estoque_restante"):
 			var restantes: int = int(e.estoque_restante)
 			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
 		if e.has("bloqueio_rotulo"):
 			b.text = "Zebu: " + String(e.bloqueio_rotulo) if id == "zebu" else String(e.bloqueio_rotulo)
+		if id in sim.ENCOMENDAS_MERCEARIA:
+			var ficha: Dictionary = sim.previa_animal(id)
+			var pista := "Ver abrigo"
+			if ficha.capacidade == 0:
+				pista = "Requer celeiro"
+			elif ficha.vagas == 0:
+				pista = "Sem vaga"
+			elif ficha.falta > 0:
+				pista = "Falta 1" if ficha.falta == 1 else "Faltam %d" % ficha.falta
+			elif ficha.pendentes > 0:
+				pista = "%d a caminho" % ficha.pendentes
+			b.text = "%s   ·   %s" % [ficha.nome, pista]
 		var preco: Label = Estilo.rotulo(b, fonte, Vector2(LARG - 60 - 46, 7), "%d" % int(e.preco), Color(1, 0.86, 0.45))
 		preco.name = "preco"
 		preco.visible = int(e.preco) > 0 or not e.has("servico")      # retirada/prazo nao mostram "0"
@@ -71,18 +94,24 @@ func _monta(msg: String) -> void:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Estilo.botao(painel, fonte, Vector2(LARG - 56, alt - 24), Vector2(44, 16), "Fechar", fechar_menu, false).name = "fechar"
 	if paginas > 1:
-		var ant: Button = Estilo.botao(painel, fonte, Vector2(LARG - 216, alt - 24), Vector2(50, 16), "Anterior", func() -> void: _pag(-1), false)
+		var ant: Button = Estilo.botao(painel, fonte, Vector2(LARG - 216, alt - 24), Vector2(50, 16), "Anterior", func() -> void: _pag(-1), false, true)
 		ant.name = "anterior"
 		ant.disabled = pagina == 0
 		Estilo.rotulo(painel, fonte, Vector2(LARG - 160, alt - 21), "%d/%d" % [pagina + 1, paginas])
-		var seg: Button = Estilo.botao(painel, fonte, Vector2(LARG - 130, alt - 24), Vector2(60, 16), "Próxima", func() -> void: _pag(1), false)
+		var seg: Button = Estilo.botao(painel, fonte, Vector2(LARG - 130, alt - 24), Vector2(60, 16), "Próxima", func() -> void: _pag(1), false, true)
 		seg.name = "seguinte"
 		seg.disabled = pagina + 1 >= paginas
 	_atualiza()
+	_marcar_botoes()
 
 func _pag(d: int) -> void:
 	pagina += d
 	_monta("")
+
+func _consultar(id: String) -> void:
+	# A ficha só abre após o slot concluir o toque. O ícone nunca confirma.
+	if id in sim.ENCOMENDAS_MERCEARIA and _oferta.is_empty():
+		_ficha.call_deferred(id)
 
 func _dados_tile(e: Dictionary) -> Dictionary:
 	var id: String = String(e.id)
@@ -93,6 +122,12 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 		var ic: Texture2D = Art.tex("ui/icone_" + ferr)
 		if Estilo.cabe_icone(ic, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)):
 			return {"icone": ic}
+	if id == "zebu":
+		# Retira somente a margem alfa da pose frontal, a 1×, sem PNG extra.
+		var icone := AtlasTexture.new()
+		icone.atlas = Previa.Anima.repouso("zebu_f1","baixo")
+		icone.region = Rect2(10,18,27,26)
+		return {"icone": icone}
 	if Art.existe("sprites/icone32_" + id):                # animal (galinha): icone PixelLab do proprio catalogo
 		var ia: Texture2D = Art.tex("sprites/icone32_" + id)
 		if Estilo.cabe_icone(ia, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)):
@@ -100,6 +135,9 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:
+	if id in sim.ENCOMENDAS_MERCEARIA:
+		_ficha(id)
+		return
 	var r: Dictionary = sim.comprar(id) if modo == "geral" else sim.comprar_servico(id, modo)
 	if r.ok:
 		comprado.emit()
@@ -119,6 +157,10 @@ func _atualiza() -> void:
 	ouro.text = "%d moedas" % sim.gold
 	for i in range(botoes.size()):
 		var e: Dictionary = entradas[i]
+		if String(e.id) in sim.ENCOMENDAS_MERCEARIA:
+			# A consulta continua disponível mesmo se a compra está bloqueada.
+			botoes[i].disabled = false
+			continue
 		var trava: bool = e.has("melhoria") and String(e.pericia) != "" and sim.nivel(String(e.pericia)) < int(e.nivel)
 		botoes[i].disabled = sim.gold < int(e.preco) or trava or bool(e.get("desabilitado", false))
 		if trava:
@@ -128,3 +170,91 @@ func _atualiza() -> void:
 func fechar_menu() -> void:
 	fechado.emit()
 	queue_free()
+
+func _marcar_botoes() -> void:
+	if modo != "mercearia" or not OS.is_debug_build() or not OS.has_feature("android"):
+		return
+	for b: Button in painel.find_children("*","Button",true,false):
+		if b.disabled or b.name not in ["item_galinha","item_zebu","seguinte","anterior","fechar","cancelar_animal","confirmar_animal","voltar_animal"]:
+			continue
+		var centro := Vector2i((b.get_global_rect().get_center()*2).round())
+		print("ILHA_VIVA_ANIMAL ", b.name, " ", centro.x, " ", centro.y)
+
+func _linha(chave: String, altura: int, texto: String, cor := CLARO) -> void:
+	var l := Estilo.rotulo(painel,fonte,Vector2(191,altura),texto,cor)
+	l.name = chave
+
+func _voltar_animais() -> void:
+	_monta("")
+
+func _ficha(id: String, pago := false, aviso := "") -> void:
+	var p: Dictionary = sim.previa_animal(id)
+	_oferta = {} if pago else p
+	_painel(Vector2(380,224))
+	painel.name = "recibo_animal" if pago else "previa_animal"
+	var titulo := "Encomenda confirmada" if pago else ("Mercearia da Lúcia" if modo == "mercearia" else "Catálogo da estrada")
+	Estilo.rotulo(painel,fonte,Vector2(16,13),titulo,VERDE if pago else CLARO)
+	ouro = Estilo.rotulo(painel,fonte,Vector2(191,13),"Saldo    %d moedas" % p.saldo,DOURADO)
+	ouro.name = "saldo"
+	var miniatura := Previa.new()
+	painel.add_child(miniatura)
+	miniatura.position = Vector2(16,35)
+	miniatura.montar(id,p.capacidade)
+	_linha("nome",34,p.nome,DOURADO)
+	_linha("preco",51,("Pago    %d moedas" if pago else "Preço    %d moedas") % p.preco)
+	if pago:
+		_linha("troco",67,"Reserva feita para amanhã",VERDE)
+	elif p.falta:
+		_linha("falta",67,("Falta 1 moeda" if p.falta == 1 else "Faltam %d moedas" % p.falta),ALERTA)
+	else:
+		_linha("troco",67,"Após pagar    %d moedas" % (p.saldo-p.preco),VERDE)
+	var data := "%s %d" % [Defs.ESTACOES[sim.estacao(p.chegada)],sim.dia_da_estacao(p.chegada)]
+	_linha("prazo",90,"Amanhã de manhã · "+data)
+	_linha("racao",107,"%d %s por dia" % [p.racao, "ração" if p.racao==1 else "rações"])
+	_linha("destino",129,p.abrigo,DOURADO)
+	_linha("vagas",145,"Vagas livres    %d de %d" % [p.vagas,p.capacidade])
+	_linha("reservadas",161,"Reservas    %d" % p.reservadas)
+	var dica := "A vaga é reservada ao pagar."
+	if pago:
+		dica = "De dia, procure no terreiro." if id == "galinha" else "De dia, procure no pasto."
+	elif p.capacidade == 0:
+		dica = "Construa o celeiro com Bento."
+	elif p.vagas == 0:
+		dica = "Abrigo lotado ou reservado."
+	elif p.vagas == 1:
+		dica = "Última vaga livre."
+	elif p.pendentes > 0:
+		dica = "Já a caminho    %d" % p.pendentes
+	if not aviso.is_empty():
+		dica = aviso
+	status = Estilo.rotulo(painel,fonte,Vector2(16,155),dica,VERDE if pago else ALERTA)
+	status.name = "orientacao"
+	status.size = Vector2(160,24)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if pago:
+		Estilo.botao(painel,fonte,Vector2(16,185),Vector2(160,26),"Voltar à loja",_voltar_animais,false,true).name = "voltar_animal"
+	else:
+		Estilo.botao(painel,fonte,Vector2(16,185),Vector2(160,26),"Cancelar",_voltar_animais,false,true).name = "cancelar_animal"
+		var pagar := Estilo.botao(painel,fonte,Vector2(191,185),Vector2(173,26),"Pagar %d moedas" % p.preco,_confirmar_animal,false,true)
+		pagar.name = "confirmar_animal"
+		pagar.disabled = not p.ok
+	_marcar_botoes()
+
+func _confirmar_animal() -> void:
+	if _oferta.is_empty() or not _oferta.ok:
+		return
+	var oferta := _oferta
+	_oferta = {}
+	var r: Dictionary = sim.pagar_animal(oferta,modo,salvar_animal)
+	if not r.ok:
+		var orientacao: String = {
+			"falha_save":"Não foi salvo. Sem cobrança.",
+			"loja_fechada":"Atendimento encerrado.",
+			"longe_do_atendimento":"Volte ao balcão.",
+		}.get(r.motivo, "Oferta alterada. Confira os dados.")
+		_ficha(oferta.id,false,orientacao)
+		return
+	comprado.emit()
+	_ficha(oferta.id,true)
+	if OS.is_debug_build() and OS.has_feature("android"):
+		print("ILHA_VIVA_ANIMAL_PAGO ",oferta.id)

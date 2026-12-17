@@ -1,9 +1,12 @@
-"""Contratos do comparativo M09, sem adb nem dispositivo."""
+"""Contratos do comparativo M09 × M10, sem adb nem dispositivo."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
-from perf_android_m09 import (BASE, FAZENDA, ORDEM, SHA_BASE, VERSOES, apresentar, avisos_etapas,
-                              carregar_partida, comparar_pacotes, etapas_abertura, etapas_internas,
+from perf_android_m09 import (BASE, FAZENDA, ORDEM, PKG, SHA_BASE, VERSOES, apresentar, avisos_etapas,
+                              carregar_partida, comparar_pacotes, continuar, etapas_abertura, etapas_internas,
                               janelas, marcha, relatar, resumo, triplas, verificar_slot)
 
 
@@ -15,12 +18,15 @@ class PerfilAndroid(unittest.TestCase):
     def test_pacotes(self, log, pacotes, medir_apk, slot):
         pacotes.return_value = ({v: v for v in VERSOES}, {BASE: SHA_BASE, "atual": "abc"})
         slot.read_bytes.return_value = b"save isolado"
-        base = dict(bytes=41_789_627, abis=["arm64-v8a"], destinos_layout=50,
+        base = dict(bytes=41_794_049, abis=["arm64-v8a"], destinos_layout=50,
                     permissao_internet=False, indevidos=[], midia_sha256=dict(arte="a", audio="b"))
-        medir_apk.side_effect = [base, dict(base, bytes=41_789_500)]
+        medir_apk.side_effect = [base, dict(base, bytes=41_793_922)]
         comparar_pacotes()
         self.assertIn("-0.000127 MB", log.call_args_list[0].args[0])
         self.assertIn(SHA_BASE, log.call_args_list[1].args[0])
+        medir_apk.side_effect = [dict(base, bytes=41_789_627), base]
+        with self.assertRaises(RuntimeError):
+            comparar_pacotes()
         for troca in (dict(abis=["x86"]), dict(destinos_layout=49), dict(permissao_internet=True),
                       dict(indevidos=["teste"]), dict(midia_sha256=dict(arte="a", audio="x"))):
             medir_apk.side_effect = [base, dict(base, **troca)]
@@ -45,6 +51,55 @@ class PerfilAndroid(unittest.TestCase):
             carregar_partida(log.replace("10, 11", "11, 11"))
         with self.assertRaises(RuntimeError):
             carregar_partida(log.replace("274.111", "279.111"))
+
+    @patch("perf_android_m09.time.sleep")
+    @patch("perf_android_m09.preparar")
+    @patch("perf_android_m09.foto")
+    @patch("perf_android_m09.aguardar")
+    @patch("perf_android_m09.adb")
+    def test_continuar_exige_foco_e_um_toque(self, adb, aguardar, foto, preparar, dormir):
+        com_foco = f"mCurrentFocus=Window{{c11 u0 {PKG}/com.godot.game.GodotApp}}".encode()
+        sem_foco = f"mCurrentFocus=Window{{a33 u0 android/Alerta}}\nmFocusedApp={PKG}/A".encode()
+        toque = call("shell", "log -t IVPERF CONTINUAR; input tap 585 232")
+        with TemporaryDirectory() as pasta:
+            p = Path(pasta)
+            adb.side_effect = [sem_foco, com_foco, b"", b""]
+            aguardar.return_value = f"1.100 IVPERF CONTINUAR\n1.587 {FAZENDA}"
+            self.assertEqual(continuar(p), 487)
+            preparar.assert_called_once_with(p)
+            foto.assert_called_once_with(p, "titulo")
+            dormir.assert_called_once()
+            self.assertEqual(adb.call_args_list[-2:], [call("logcat", "-c"), toque])
+            self.assertEqual(adb.call_args_list.count(toque), 1)
+            self.assertIn(PKG, (p / "foco.txt").read_text())
+            adb.reset_mock()
+            adb.side_effect = [sem_foco] * 10
+            with self.assertRaisesRegex(RuntimeError, "sem foco"):
+                continuar(p)
+            self.assertNotIn(toque, adb.call_args_list)
+            adb.reset_mock()
+            adb.side_effect = [com_foco, b"", b""]
+            aguardar.side_effect = RuntimeError("sem fazenda")
+            with self.assertRaisesRegex(RuntimeError, "sem fazenda"):
+                continuar(p)
+            self.assertEqual(adb.call_args_list.count(toque), 1)
+
+    def test_titulo_em_blocos_numerados(self):
+        quadros = [[i, 402, 53999] for i in range(120)]
+        inicio = "I godot : ILHA_VIVA_ETAPAS titulo "
+        linhas = [inicio + f"{i}/120 " + json.dumps(quadros[i:i+12]) + "\n"
+                  for i in range(0, 120, 12)]
+        fim = "I godot : ILHA_VIVA_ANDROID_120 p50_ms=30 p95_ms=60 draws=6"
+        inteiro = "".join(linhas)
+        self.assertEqual(triplas(inteiro + fim, "titulo"), quadros)
+        for erro in (inteiro.replace(linhas[4], ""), inteiro + linhas[-1],
+                     inteiro.replace("24/120", "24/121"), inteiro.replace("0/120", "3/120"),
+                     inteiro.replace("48/120", "48/0"), inteiro.replace("402", "false", 1),
+                     inteiro[:-10], linhas[1]+linhas[0]+"".join(linhas[2:])):
+            self.assertEqual(triplas(erro + fim, "titulo"), [])
+        self.assertEqual(triplas(inteiro, "titulo"), [])
+        marcha_curta = "ILHA_VIVA_ETAPAS marcha 0/2 [[15,6,0],[22,4,5]]\nILHA_VIVA_MARCHA"
+        self.assertEqual(triplas(marcha_curta, "marcha"), [[15, 6, 0], [22, 4, 5]])
 
     def test_etapas_opcionais(self):
         linha = "I godot : ILHA_VIVA_ETAPAS titulo [[15,250,6207],[20,300,6400]]\n"
@@ -77,6 +132,9 @@ class PerfilAndroid(unittest.TestCase):
         self.assertIn("17/18", parcial[1])
         vazio = list(avisos_etapas(etapas_internas(rodadas[:1])))
         self.assertTrue(all("LACUNA" in linha and "quadros=0" in linha for linha in vazio))
+        base = etapas_internas(rodadas, BASE)
+        self.assertEqual(base["titulo"]["fases"]["controlador"]["p50_ms"], 9.999)
+        self.assertTrue(all(linha.startswith(BASE) for linha in avisos_etapas(base, BASE)))
 
     @patch("perf_android_m09.registrar")
     def test_tres_pares(self, registrar):

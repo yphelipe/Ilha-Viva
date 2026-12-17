@@ -7,6 +7,7 @@ var pre := 0
 var fase := ""
 var titulo := false
 var _amostras := {"titulo": [], "marcha": []}
+const QUADROS_POR_LINHA := 12
 
 func _init() -> void:
 	RenderingServer.frame_pre_draw.connect(_antes)
@@ -32,6 +33,11 @@ func _depois() -> void:
 	fase = ""
 
 func publicar(nome: String) -> void:
-	if not _amostras[nome].is_empty():
-		print("ILHA_VIVA_ETAPAS ", nome, " ", JSON.stringify(_amostras[nome]))
-		_amostras[nome].clear()
+	# Publicar só depois do último intervalo. Uma linha com os 120 quadros
+	# pode ser truncada no Android. Cada bloco declara posição e total.
+	var janela: Array = _amostras[nome]
+	var total := janela.size()
+	for i in range(0, total, QUADROS_POR_LINHA):
+		var bloco := janela.slice(i, mini(i + QUADROS_POR_LINHA, total))
+		print("ILHA_VIVA_ETAPAS ", nome, " ", i, "/", total, " ", JSON.stringify(bloco))
+	janela.clear()

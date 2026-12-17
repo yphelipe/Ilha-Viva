@@ -61,10 +61,7 @@ func _refazer() -> void:
 		var id: String = String(ids[i])
 		var maximo: int = int(disp.get(id, 0))
 		var q: int = int(plano.get(id, 0))
-		var nome := "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo]
-		if sim.selecionados_em("inv", id) + sim.selecionados_em("remessa", id) > 0:
-			nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano, id)
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), nome)
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), _quantidade(id, q, maximo)).name = "quantia_" + id
 		var preco: int = sim.preco_venda(id)
 		var feira := "  (feira)" if preco > sim.preco_base_venda(id) else ""
 		var livre: int = sim.demanda_cheia(id)
@@ -84,6 +81,19 @@ func _refazer() -> void:
 		y += 25.0
 	if ids.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2.ZERO, "Nenhum produto vendável.")
+	_total()
+	var paginas: int = maxi(1, ceili(float(ids.size()) / POR_PAG))
+	pag_lbl.text = "%d / %d" % [pagina + 1, paginas]
+	anterior.disabled = pagina == 0
+	seguinte.disabled = pagina + 1 >= paginas
+
+func _quantidade(id: String, q: int, maximo: int) -> String:
+	var nome := "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo]
+	if sim.selecionados_em("inv", id) + sim.selecionados_em("remessa", id) > 0:
+		nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano, id)
+	return nome
+
+func _total() -> void:
 	var valor: int = sim.cotar_remessa(plano)
 	total_lbl.text = "Previsão da venda: %d moedas" % maxi(0, valor)
 	var base := 0
@@ -91,10 +101,6 @@ func _refazer() -> void:
 		base += sim.valor_item(id,plano[id])
 	if valor > base:
 		total_lbl.text += " (inclui +%d de seleção)" % (valor - base)
-	var paginas: int = maxi(1, ceili(float(ids.size()) / POR_PAG))
-	pag_lbl.text = "%d / %d" % [pagina + 1, paginas]
-	anterior.disabled = pagina == 0
-	seguinte.disabled = pagina + 1 >= paginas
 
 func _ajustar(id: String, delta: int) -> void:
 	_definir(id, int(plano.get(id, 0)) + delta)
@@ -102,8 +108,16 @@ func _ajustar(id: String, delta: int) -> void:
 func _definir(id: String, qtd: int) -> void:
 	if encerrando or not id in ids:
 		return
-	plano[id] = clampi(qtd, 0, int(sim.remessa_disponiveis().get(id, 0)))
-	_refazer()
+	# O botão ainda processa o toque. Manter a linha na árvore preserva foco e captura.
+	var maximo := int(sim.remessa_disponiveis().get(id, 0))
+	var q := clampi(qtd, 0, maximo)
+	plano[id] = q
+	if corpo.has_node("quantia_" + id):
+		corpo.get_node("quantia_" + id).text = _quantidade(id, q, maximo)
+		corpo.get_node("menos_" + id).disabled = q <= 0
+		corpo.get_node("mais_" + id).disabled = q >= maximo
+		corpo.get_node("tudo_" + id).disabled = q >= maximo
+	_total()
 
 func confirmar() -> void:
 	if encerrando:

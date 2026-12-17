@@ -75,6 +75,8 @@ var objetos_nodes: Dictionary = {}
 var _coletas_nodes: Array = []       # Só recursos da lavoura e da natureza.
 var _coletas_vistas: Array = []
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
+var _cond_dinamicas: Array = []
+var _obras_vistas: Array = []
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
 ## Distância de um ciclo em pixels lógicos. Velocidade e colisões continuam na simulação.
 const CICLO := {"teo":22.0,"bento":24.0,"lucia":18.0,"fazendeira_b":36.0,"fazendeiro_b":38.0}
@@ -466,7 +468,7 @@ func iniciar(s: Object) -> void:
 		elif String(o.get("cond", "")).begins_with("recurso:"):
 			_coletas_nodes.append([String(o.id), no])
 		elif o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
-			_cond_nodes.append([String(o.id), no])
+			_registrar_condicional(o, no)
 		if String(o.tipo) == "composteira":
 			_comp_sp = sp
 			_comp_x = float(int(o.x) * T)
@@ -1329,6 +1331,15 @@ func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
 			return c
 	return pe
 
+func _registrar_condicional(o: Dictionary, no: Node2D) -> void:
+	var par := [String(o.id), no]
+	_cond_nodes.append(par)
+	# Só os testes de ObrasProp.cond dependem exclusivamente das obras.
+	# A ampliação das aves e os plantios na margem mudam independentemente.
+	var condicao := String(o.get("cond", "")).trim_prefix("!")
+	if condicao.get_slice(":", 0) not in ["livre", "obra", "andamento"]:
+		_cond_dinamicas.append(par)
+
 func _atualiza_condicionais() -> void:
 	if not _exterior_visivel():
 		return
@@ -1338,7 +1349,13 @@ func _atualiza_condicionais() -> void:
 	var taboa: Node2D = objetos_nodes.get("taboa3")
 	if taboa != null:
 		taboa.visible = sim.lay.terreno(Vector2i(26,16)) != "f"
-	for e in _cond_nodes:
+	# O pedido, o lote e o estado podem mudar dentro do mesmo dicionário.
+	# Guardar os valores, sem observar só o número de obras ou o dia.
+	var atuais := [sim.lay, sim.obras]
+	var mudou := _obras_vistas != atuais
+	if mudou:
+		_obras_vistas = atuais.duplicate(true)
+	for e in (_cond_nodes if mudou else _cond_dinamicas):
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:
 			e[1].visible = v
@@ -1481,7 +1498,8 @@ func atualizar(dt: float) -> void:
 				opacidade = minf(opacidade, 0.54)
 		var destino := Color(brilho, brilho, brilho, opacidade)
 		planta.modulate = planta.modulate.lerp(destino, clampf(dt * 12.0, 0.0, 1.0))
-	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
+	paisagem.atualizar(jogador.position, sim.loc == "fazenda", dt,
+		sim.rebanho.donos if sim.rebanho != null else [], sim.bando.birds if sim.bando != null else [])
 	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)
 	aviario.atualizar(sim,dt)
@@ -1667,7 +1685,7 @@ func _cercar_obra(o: Dictionary, tx: Texture2D) -> void:
 	_linha_cerca(grupo, tx, -T, largura)
 	mundo.add_child(grupo)
 	objetos_nodes[String(o.id)] = grupo
-	_cond_nodes.append([String(o.id), grupo])
+	_registrar_condicional(o, grupo)
 
 func _cercas() -> void:
 	var tx: Texture2D = Art.tex("sprites/cerca_h")
@@ -1814,6 +1832,7 @@ func mostrar_local(loc: String) -> void:
 	for id in hortas_nodes:
 		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
 	_vegetacao_sazonal(exterior)
+	_obras_vistas.clear()
 	_coletas_vistas.clear() # A troca de sala redefine a visibilidade de cada objeto.
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
@@ -1934,7 +1953,7 @@ func _atualiza_galinhas(dt: float) -> void:
 		g.no.z_index=1 if pousada else 0
 		if pousada:
 			g.no.visible=true
-			g.no.position=Vector2(169+15*i,35) if i<4 else Vector2(99+15*(i-4),19)
+			g.no.position=aviario.apoio_poleiro(i)
 		var tx_g: Texture2D = g.sp.texture
 		g.sp.position = Apoio.deslocamento(tx_g)
 		if g.no.visible:

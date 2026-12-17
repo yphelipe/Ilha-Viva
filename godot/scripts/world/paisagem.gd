@@ -81,7 +81,7 @@ func registrar(sp: Sprite2D, base: float) -> void:
 				setores[k] = []
 			setores[k].append([sp,caixa])
 
-func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
+func atualizar(pe: Vector2, fora: bool, dt: float, zebus: Array = [], aves: Array = []) -> void:
 	var atuais := {}
 	if fora:
 		var corpo := Rect2(pe-Vector2(6,26),Vector2(12,17))
@@ -100,16 +100,33 @@ func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
 					continue
 				atuais[par[0]] = true
 				atenuadas[par[0]] = true
+		# Ceder só sobre o animal de manejo próximo. Nem o gado silvestre
+		# nem as aves nos poleiros precisam abrir as copas do pasto.
+		for z in zebus:
+			if z.ativo and pe.distance_squared_to(z.pos) <= 64.0 * 64.0:
+				_proteger_animal(atuais, z.pos.round(), false)
+		for ave in aves:
+			if not ave.abrigada and pe.distance_squared_to(ave.pos) <= 64.0 * 64.0:
+				_proteger_animal(atuais, ave.pos.round(), true)
 	for sp in atenuadas.keys():
 		var alvo := 0.32 if atuais.has(sp) else 1.0
 		sp.self_modulate.a = move_toward(sp.self_modulate.a,alvo,dt*6.0)
 		if sp.self_modulate.a >= 1.0:
 			atenuadas.erase(sp)
 
-func _cobre(sp:Sprite2D,corpo:Rect2) -> bool:
+func _proteger_animal(atuais: Dictionary, pe: Vector2, ave: bool) -> void:
+	var corpo := Rect2(pe - Vector2(4,9),Vector2(8,8)) if ave else Rect2(pe - Vector2(6,20),Vector2(12,17))
+	for par in setores.get(Vector2i(pe/64.0), []):
+		var sp: Sprite2D = par[0]
+		var caixa: Rect2 = par[1]
+		if not atuais.has(sp) and pe.y < caixa.end.y and caixa.intersects(corpo) and _cobre(sp, corpo, ave):
+			atuais[sp] = true
+			atenuadas[sp] = true
+
+func _cobre(sp:Sprite2D,corpo:Rect2,ave:=false) -> bool:
 	var origem:=corpo.position-sp.global_position
-	for y in [0,5,10,16]:
-		for x in [0,4,8,11]:
+	for y in ([0,2,5,7] if ave else [0,5,10,16]):
+		for x in ([0,2,5,7] if ave else [0,4,8,11]):
 			var p:=origem+Vector2(x,y)
 			if sp.get_rect().has_point(p) and sp.is_pixel_opaque(p):
 				return true

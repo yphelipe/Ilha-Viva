@@ -1253,7 +1253,7 @@ func contexto() -> Dictionary:
 			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
 		if cocho:
 			return {"tipo":"nada", "rotulo":"Cocho · bando alimentado" if galinhas + pintos.size() > 0 else "Cocho vazio", "ok":false}
-		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
+		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and _vagas_livres_aves() > 0:
 			return {"tipo": "chocar", "rotulo": "Chocar ovo · %d noites" % incubacao(), "ok": true}
 		if galinhas == 0:
 			var estado := "Galinheiro vazio"
@@ -2814,6 +2814,43 @@ func _servico_retirar(id: String) -> Dictionary:
 const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "semente_mandioca", "semente_batata_doce", "racao"]
 const ENCOMENDAS_MERCEARIA := ["galinha", "zebu"]
 
+## A última vaga é a mesma para o ninho e para o pedido de Lúcia.
+func _vagas_livres_aves() -> int:
+	return maxi(0, vagas_galinheiro - galinhas - pintos.size() - chocando.size() - int(entregas.get("galinha", 0)))
+
+## A prévia é apenas uma cotação. Não segura dinheiro ou vaga, nem vai ao save.
+func previa_animal(id: String) -> Dictionary:
+	if id in ENCOMENDAS_MERCEARIA:
+		for item in Defs.CATALOGO:
+			if item.id == id:
+				return _cotacao_animal(item)
+	return {"ok": false, "motivo": "item_desconhecido"}
+
+func _cotacao_animal(item: Dictionary) -> Dictionary:
+	var id := String(item.id)
+	var ave := id == "galinha"
+	var preco := int(item.preco)
+	var capacidade: int = vagas_galinheiro if ave else Gado.vagas(obras)
+	var pendentes := int(entregas.get(id, 0))
+	var reservadas := pendentes + (chocando.size() if ave else int(Bercario.reservado(self)))
+	var livres := _vagas_livres_aves() if ave else maxi(0, capacidade - gado.size() - reservadas)
+	var motivo := ""
+	var bloqueio := EstoquesLojas.bloqueio(self, id)
+	if gold < preco:
+		motivo = "sem_moedas"
+	elif not bloqueio.is_empty():
+		motivo = bloqueio.motivo
+	elif not ave and capacidade == 0:
+		motivo = "sem_celeiro"
+	elif livres < int(item.qtd):
+		motivo = "galinheiro_cheio" if ave else "baias_cheias"
+	return {"id": id, "nome": "Galinha" if ave else "Zebu leiteiro",
+		"preco": preco, "saldo": gold, "falta": maxi(0, preco - gold),
+		"dia": day, "prazo": 1, "chegada": day + 1, "abrigo": "Galinheiro" if ave else "Celeiro",
+		"racao": Defs.RACAO_POR_GALINHA if ave else Gado.RACAO_POR_ZEBU,
+		"vagas": livres, "capacidade": capacidade, "reservadas": reservadas,
+		"pendentes": pendentes, "ok": motivo.is_empty(), "motivo": motivo}
+
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():
 		if String(Defs.CROPS[c].semente_item) == id:
@@ -2848,7 +2885,38 @@ func _falando_com_teo() -> bool:
 	var c: Dictionary = contexto()
 	return String(c.get("tipo", "")) == "conversar" and String(c.get("morador", "")) == "teo" and bool(c.get("ok", false))
 
-func comprar_servico(id: String, modo: String) -> Dictionary:
+## Confirma com a mesma cotação que o jogador viu. O registro da compra e o
+## save precisam ter o mesmo resultado, inclusive se _ev liberar uma recompensa.
+func pagar_animal(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
+	var id := String(previa.get("id", ""))
+	if id not in ENCOMENDAS_MERCEARIA or modo not in ["geral", "mercearia"]:
+		return {"ok": false, "motivo": "pedido_alterado"}
+	var saldo := gold
+	var pedidos := entregas.duplicate()
+	var lojas := compras_lojas.duplicate()
+	var itens := inv.duplicate()
+	var graus := selecionados.duplicate(true)
+	var progresso: Dictionary = prog.para_dict()
+	var premios: Array = prog.premios.duplicate()
+	var eventos := log.size()
+	var resultado := comprar(id, false, previa) if modo == "geral" else comprar_servico(id, modo, previa)
+	if not resultado.ok or not salvar_agora.is_valid() or salvar_agora.call():
+		return resultado
+	# Restaurar apenas os efeitos da transação, sem reconstruir o mundo nem
+	# reposicionar os animais e moradores que estão em movimento.
+	gold = saldo
+	entregas.assign(pedidos)
+	compras_lojas.assign(lojas)
+	inv.assign(itens)
+	selecionados = graus
+	prog.de_dict(progresso)
+	prog.premios = premios
+	log.resize(eventos)
+	return {"ok": false, "motivo": "falha_save"}
+
+func comprar_servico(id: String, modo: String, previa: Dictionary = {}) -> Dictionary:
+	if not previa.is_empty() and (modo != "mercearia" or id not in ENCOMENDAS_MERCEARIA):
+		return {"ok": false, "motivo": "pedido_alterado"}
 	if modo == "teo":
 		if not _falando_com_teo():
 			return {"ok": false, "motivo": "longe_do_atendimento"}
@@ -2875,10 +2943,10 @@ func comprar_servico(id: String, modo: String) -> Dictionary:
 				no_estoque = true
 		if not no_estoque:
 			return {"ok": false, "motivo": "fora_de_epoca" if id in INSUMOS_MERCEARIA else "fora_do_servico"}
-		return comprar(id, id in INSUMOS_MERCEARIA)
+		return comprar(id, id in INSUMOS_MERCEARIA, previa)
 	return comprar(id)
 
-func comprar(id: String, no_balcao: bool = false) -> Dictionary:
+func comprar(id: String, no_balcao: bool = false, previa: Dictionary = {}) -> Dictionary:
 	var item: Dictionary = {}
 	for e in catalogo():
 		if String(e.id) == id:
@@ -2887,18 +2955,24 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 		return {"ok": false, "motivo": "item_desconhecido"}
 	if item.has("melhoria") and String(item.pericia) != "" and nivel(String(item.pericia)) < int(item.nivel):
 		return {"ok": false, "motivo": "nivel_insuficiente"}
-	if gold < int(item.preco):
-		return {"ok": false, "motivo": "sem_moedas"}
-	if id == "galinha" and galinhas + pintos.size() + chocando.size() + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
-		return {"ok": false, "motivo": "galinheiro_cheio"}
-	var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, id)
-	if not bloqueio.is_empty():
-		return {"ok": false, "motivo": bloqueio.motivo}
-	if id == "zebu":
-		if Gado.vagas(obras) <= 0:
-			return {"ok": false, "motivo": "sem_celeiro"}
-		if gado.size() + int(Bercario.reservado(self)) + int(entregas.get("zebu", 0)) >= Gado.vagas(obras):
-			return {"ok": false, "motivo": "baias_cheias"}
+	if id in ENCOMENDAS_MERCEARIA:
+		# Revalidar imediatamente antes do débito. Um toque repetido traz a
+		# prévia anterior, mesmo se ainda houver dinheiro e outra vaga livre.
+		var atual := _cotacao_animal(item)
+		if not previa.is_empty() and previa != atual:
+			return {"ok": false, "motivo": "pedido_alterado"}
+		if not atual.ok:
+			return {"ok": false, "motivo": atual.motivo}
+		if no_balcao:
+			return {"ok": false, "motivo": "fora_do_servico"}
+	else:
+		if not previa.is_empty():
+			return {"ok": false, "motivo": "pedido_alterado"}
+		if gold < int(item.preco):
+			return {"ok": false, "motivo": "sem_moedas"}
+		var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, id)
+		if not bloqueio.is_empty():
+			return {"ok": false, "motivo": bloqueio.motivo}
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
 	var estoque: int = estoque_restante(id)
@@ -3034,7 +3108,6 @@ func dormir(tarde: bool) -> void:
 	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)
 	vizinhos.novo_dia(day)
 	perdas_estacao = 0
-	ultima_entrega = {}
 	_atualiza_pedido()
 	if estacao() != est_antes:
 		for c in soil.keys():
@@ -3621,6 +3694,8 @@ func de_dict(d: Variant) -> String:
 	vizinhos = Moradores.new(lay)
 	if d.has("amizades"):
 		vizinhos.de_dict(d.amizades)
+	# Uma carga no mesmo objeto não herda o aviso de outro amanhecer.
+	ultima_entrega = {}
 	entregas = {}
 	for k in d.get("entregas", {}).keys():
 		entregas[k] = int(d.entregas[k])

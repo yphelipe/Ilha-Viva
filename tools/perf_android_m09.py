@@ -1,4 +1,4 @@
-"""M09 a265e748 × revisão no MESMO emulador descartável. Três pares AB, BA, AB.
+"""M09 e15759b7 × M10 no MESMO emulador descartável. Três pares AB, BA, AB.
 
 Os APKs continuam intactos. Ambos registram o primeiro quadro, 120 quadros e
 o p50/p95 de cada marcha. Não juntar percentis de trechos como se fossem frames.
@@ -17,12 +17,13 @@ from statistics import median
 
 from aberturas_android_mm38 import condicao, foto
 from medir_apk_mm45 import medir as medir_apk
-from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb
+from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb, preparar
 
 PASTA = Path("perfil")
 SLOT = Path("entrada/roca.json")
-BASE = "a265e748"
-SHA_BASE = "377412cbb1cbdd15f823cb0a1d910e1eb223a6a1553e0f15a0fb67b092452be2"
+BASE = "e15759b7"
+SHA_BASE = "b8ce8a2a129e6c41bdaf510bf637aabe1f1a67fd75c181f50b972b8767fffbd5"
+BYTES_BASE = 41_794_049
 VERSOES = (BASE, "atual")
 ORDEM = VERSOES + VERSOES[::-1] + VERSOES
 FAZENDA = "ILHA_VIVA_CENA fazenda (10, 11)"
@@ -85,6 +86,30 @@ def carregar_partida(log):
     return ms
 
 
+def foco_do_jogo(janelas):
+    # mFocusedApp pode continuar apontando ao jogo sob um alerta do sistema.
+    return any("mCurrentFocus=Window{" in l and PKG + "/" in l for l in janelas.splitlines())
+
+
+def continuar(pasta):
+    # Fazer a preparação fora das medições de abertura, título e retomada.
+    # O aviso de imersão ou do launcher pode interceptar o primeiro toque.
+    preparar(pasta)
+    foto(pasta, "titulo")
+    for _ in range(10):
+        janelas = adb("shell", "dumpsys", "window").decode(errors="replace")
+        if foco_do_jogo(janelas):
+            break
+        time.sleep(0.5)
+    (pasta / "foco.txt").write_text("\n".join(l for l in janelas.splitlines()
+                                             if "mCurrentFocus" in l or "mFocusedApp" in l))
+    condicao(foco_do_jogo(janelas), "Janela do jogo sem foco antes de Continuar")
+    adb("logcat", "-c")
+    adb("shell", "log -t IVPERF CONTINUAR; input tap 585 232")
+    # Um único acionamento. Nunca repetir um toque sem confirmação.
+    return carregar_partida(aguardar(pasta, "partida", "IVPERF", FAZENDA))
+
+
 def tempos(n, a, b, draws):
     condicao(0 < float(a) <= float(b) and int(n) > 0, "Tempos inválidos")
     return dict(n=int(n), p50_ms=float(a), p95_ms=float(b), draws=int(draws))
@@ -107,15 +132,35 @@ def resumo(amostras, casas=2):
 
 
 def triplas(log, cena):
-    """Uma janela de µs por quadro. A base não tem estes marcadores."""
+    """Uma janela inteira de µs por quadro. M09 publicava uma única linha."""
     fim = "ILHA_VIVA_ANDROID_120" if cena == "titulo" else "ILHA_VIVA_MARCHA"
     prefixo = "ILHA_VIVA_ETAPAS " + cena + " "
-    linhas = [l.split(prefixo, 1)[1] for l in log.partition(fim)[0].splitlines() if prefixo in l]
-    if len(linhas) != 1:
+    antes, marcador, _ = log.partition(fim)
+    if not marcador:
         return []
+    linhas = [l.split(prefixo, 1)[1] for l in antes.splitlines() if prefixo in l]
+    quadros = []
+    total = None
     try:
-        quadros = json.loads(linhas[0])
-    except (ValueError, RecursionError):  # A linha do logcat pode ser truncada.
+        if len(linhas) == 1 and linhas[0].startswith("["):
+            quadros = json.loads(linhas[0])
+        else:
+            for linha in linhas:
+                partes = re.fullmatch(r"(\d+)/(\d+) (.+)", linha)
+                if not partes:
+                    return []
+                inicio, tamanho, conteudo = partes.groups()
+                if total is None:
+                    total = int(tamanho)
+                if int(inicio) != len(quadros) or int(tamanho) != total or not 1 <= total <= 120:
+                    return []
+                bloco = json.loads(conteudo)
+                if not isinstance(bloco, list) or not bloco:
+                    return []
+                quadros.extend(bloco)
+            if len(quadros) != total:
+                return []
+    except (ValueError, RecursionError):  # Linha truncada ou identificador ilegível.
         return []
     if not isinstance(quadros, list) or not all(
             isinstance(q, list) and len(q) == 3 and all(type(t) is int and t >= 0 for t in q)
@@ -124,11 +169,11 @@ def triplas(log, cena):
     return quadros
 
 
-def etapas_internas(rodadas):
-    """Agrupar os quadros, nunca as medianas das janelas, apenas no APK atual."""
+def etapas_internas(rodadas, versao="atual"):
+    """Agrupar os quadros, nunca as medianas das janelas ou de versões diferentes."""
     resultado = {}
     for cena, esperadas in (("titulo", 3), ("marcha", 18)):
-        janelas_us = [j for r in rodadas if r["versao"] == "atual"
+        janelas_us = [j for r in rodadas if r["versao"] == versao
                       for j in r["etapas_us"][cena] if j]
         quadros = [q for janela in janelas_us for q in janela]
         fases = {nome: resumo((us / 1000 for us in tempos_us), 4)
@@ -138,11 +183,11 @@ def etapas_internas(rodadas):
     return resultado
 
 
-def avisos_etapas(dados):
+def avisos_etapas(dados, versao="atual"):
     for cena, d in dados.items():
         estado = "LACUNA (marcador ausente ou inválido)" if d["lacuna"] else "OK"
         fases = " ".join(f"{nome}={f['p50_ms']}/{f['p95_ms']}" for nome, f in d["fases"].items())
-        yield (f"atual {cena} {estado} janelas={d['janelas']}/{d['esperadas']} "
+        yield (f"{versao} {cena} {estado} janelas={d['janelas']}/{d['esperadas']} "
                f"quadros={d['quadros']} p50/p95 ms {fases}")
 
 
@@ -202,11 +247,9 @@ def medir(apk, ordem, versao):
         inicios.append(etapas_abertura(log))
     log = aguardar(pasta, "titulo", "ILHA_VIVA_ANDROID_120", prazo=210)
     titulo = tempos(120, *re.search("ILHA_VIVA_ANDROID_120 " + TEMPOS, log).groups())
-    etapas_us = {"titulo": [triplas(log, "titulo")], "marcha": []}
-    foto(pasta, "titulo")
-    adb("logcat", "-c")
-    adb("shell", "log -t IVPERF CONTINUAR; input tap 585 232")
-    partida = carregar_partida(aguardar(pasta, "partida", "IVPERF", FAZENDA))
+    quadro_titulo = triplas(log, "titulo")
+    etapas_us = {"titulo": [quadro_titulo if len(quadro_titulo) == 120 else []], "marcha": []}
+    partida = continuar(pasta)
     time.sleep(10)
     foto(pasta, "tres_nabos")
     trechos = []
@@ -266,16 +309,17 @@ def pacotes():
 def comparar_pacotes():
     apks, hashes = pacotes()
     base, atual = (medir_apk(apks[v]) for v in VERSOES)
+    condicao(base["bytes"] == BYTES_BASE, "Tamanho diferente da M09 validada")
     for apk in (base, atual):
         condicao(apk["abis"] == ["arm64-v8a"] and apk["permissao_internet"] is False
                  and apk["destinos_layout"] == 50 and not apk["indevidos"],
                  "Perfil diferente do APK M09 offline ARM64 com 50 destinos")
     condicao(base["midia_sha256"]["audio"] == atual["midia_sha256"]["audio"], "Áudio alterado")
     delta = atual["bytes"] - base["bytes"]
-    print(f"::notice title=M09 APK vs {BASE}::{base['bytes']} → {atual['bytes']} bytes "
+    print(f"::notice title=M10 APK vs {BASE}::{base['bytes']} → {atual['bytes']} bytes "
           f"({delta/1e6:+.6f} MB, {100*delta/base['bytes']:+.4f}%) áudio idêntico, "
           f"arte idêntica={base['midia_sha256']['arte']==atual['midia_sha256']['arte']}")
-    print(f"::notice title=M09 SHA-256::{BASE}={hashes[BASE]} atual={hashes['atual']} "
+    print(f"::notice title=M10 SHA-256::{BASE}={hashes[BASE]} atual={hashes['atual']} "
           f"save={sha256(SLOT.read_bytes()).hexdigest()}")
 
 
@@ -306,9 +350,12 @@ def executar():
                   f"título={r['titulo']} "
                   f"marcha (medianas por trecho)={janelas(r['marcha'])}")
     resultados = {v: relatar(v, rodadas) for v in VERSOES}
-    etapas = etapas_internas(rodadas)
-    resultados["atual"]["etapas_ms"] = etapas
-    (PASTA / "etapas.txt").write_text("\n".join(avisos_etapas(etapas)) + "\n")
+    avisos = []
+    for versao in VERSOES:
+        etapas = etapas_internas(rodadas, versao)
+        resultados[versao]["etapas_ms"] = etapas
+        avisos.extend(avisos_etapas(etapas, versao))
+    (PASTA / "etapas.txt").write_text("\n".join(avisos) + "\n")
     (PASTA / "resumo.json").write_text(json.dumps(resultados, indent=2))
 
 

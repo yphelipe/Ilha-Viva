@@ -1,6 +1,9 @@
 extends RefCounted
 const Art=preload("res://scripts/art.gd")
 const Sombra=preload("res://scripts/world/sombra.gd")
+const POLEIRO := Vector2(192,64)
+const ALAS := [Vector2(44,43),Vector2(205,43)]
+const ALTURA_TRAVE := 28 # Três pixels para dentro da travessa de 9 px no original de 31 px.
 var saco:Sprite2D
 var cocho:Sprite2D
 var postura:Sprite2D
@@ -58,7 +61,7 @@ func peca(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
 
 func montar(mundo:Node2D)->Array:
 	var nos:=[]
-	for d in [["palhada",56,64],["poleiro",192,64],["graos",120,112]]:
+	for d in [["palhada",56,64],["poleiro",POLEIRO.x,POLEIRO.y],["graos",120,112]]:
 		var no:=Node2D.new()
 		no.position=Vector2(d[1],d[2])
 		no.add_child(Sombra.new(21,3,0.32))
@@ -83,10 +86,13 @@ func montar(mundo:Node2D)->Array:
 	saco=peca(nos[0],"milheto",-14,-25)
 	# Prateleiras adicionais no espaço vertical das baias, uma
 	# por melhoria. Antes a segunda entrega não mudava o interior.
-	for x in [48,202]:
+	for apoio in ALAS:
 		var no:=Node2D.new()
-		no.position=Vector2(x,37)
+		no.position=apoio
 		var sp:=peca(no,"poleiro",0,0)
+		# Suporte de parede: terminar os pés antes da travessa de baixo.
+		sp.region_enabled=true
+		sp.region_rect=Rect2(0,0,66,17)
 		extensoes.append(sp)
 		mundo.add_child(no)
 		nos.append(no)
@@ -94,6 +100,13 @@ func montar(mundo:Node2D)->Array:
 	animacao.z_index=3
 	animacao.hide()
 	return nos
+
+## Os quatro lugares de base ficam na travessa de baixo. Cada ampliação
+## acrescenta duas vagas na respectiva ala, longe das janelas centrais.
+static func apoio_poleiro(i:int)->Vector2:
+	if i < 4:
+		return POLEIRO + Vector2(-23 + 15*i, -ALTURA_TRAVE)
+	return ALAS[(i-4)/2] + Vector2(-17 if i%2==0 else 17, -ALTURA_TRAVE)
 
 func atualizar(s:Object,dt:float):
 	impulso=maxf(0,impulso-dt)
@@ -122,10 +135,16 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	if delta<5: g.andou+=delta
 	var passo:=int(g.andou/2.5)%4
 	var anda:bool=not pousada and ave.estado=="andando" and passo%2==1
-	var bica:=impulso>0 and sin(impulso*14.0+ave.id)>0
+	var bica:=not pousada and impulso>0 and sin(impulso*14.0+ave.id)>0
 	corpo.region_enabled=anda or pousada or bica
 	patas.visible=anda or bica
 	if not corpo.region_enabled: return
+	if pousada:
+		# A respiração levanta a cabeça, mantendo a base sobre a madeira.
+		var altura := 10 if sin(tempo*2.3+ave.id)>-0.85 else 11
+		corpo.region_rect=Rect2(0,0,11,altura)
+		corpo.position.y=-altura
+		return
 	corpo.region_rect=Rect2(0,0,11,10)
 	patas.flip_h=corpo.flip_h
 	var x:=3 if passo==1 else 7
@@ -135,8 +154,6 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	patas.position=corpo.position+Vector2(11-x-largura if corpo.flip_h else x,10)
 	if bica:
 		corpo.position+=Vector2(-1 if corpo.flip_h else 1,1)
-	elif pousada:
-		corpo.position.y+=2 if sin(tempo*2.3+ave.id)>-0.85 else 1
 
 ## A mesma silhueta da cena alimenta a prova de identidade. Sem redimensionar.
 static func fachada(base:Texture2D)->Image:

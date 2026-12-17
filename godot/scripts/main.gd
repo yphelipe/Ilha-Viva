@@ -271,6 +271,9 @@ func _medir_marcha(movendo: bool) -> void:
 			_marcha_ms.append((agora - _ultimo_passo_us)/1000.0)
 		_ultimo_passo_us = agora
 	else:
+		if _ultimo_passo_us>0 and sim.loc in ["fazenda","mercearia","casa"]:
+			var pe: Vector2i = sim.celula()
+			print("ILHA_VIVA_ANIMAL_PARADA ",sim.loc," ",pe.x," ",pe.y)
 		if _ultimo_passo_us>0 and sim.loc=="fazenda":
 			# Só no Android de depuração. A prova lê o fim da marcha,
 			# sem escrever na posição, na mira ou na partida.
@@ -1035,6 +1038,7 @@ func _abrir_catalogo(modo: String = "geral") -> void:
 	_abrir_tela(cat)
 	cat.comprado.connect(func() -> void:
 		hud.atualizar({},get_viewport().get_canvas_transform()*world.pos_visual(sim.pos)))
+	cat.salvar_animal = _salvar_sessao
 	cat.abrir(sim, fonte, modo)
 
 func _abrir_remessa() -> void:
@@ -1238,7 +1242,14 @@ func _novo_dia() -> void:
 		hud.recado("Há sementes na janela de casa.")
 	elif seco > 0:
 		hud.recado("Hora de regar na janela de casa.")
-	if not sim.ultima_entrega.is_empty():
+	var recebidos: Dictionary = sim.ultima_entrega
+	var aves := int(recebidos.get("galinha",0))
+	var zebus := int(recebidos.get("zebu",0))
+	if aves > 0:
+		hud.recado("Galinha no terreiro · leve ração" if aves == 1 else "%d galinhas no terreiro · leve ração" % aves)
+	if zebus > 0:
+		hud.recado("Zebu na campina leste" if zebus == 1 else "%d zebus na campina leste" % zebus)
+	if recebidos.size() > int(aves > 0) + int(zebus > 0):
 		hud.recado("Suas compras chegaram")
 	if sim.perdas_estacao > 0:
 		hud.recado("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao)
