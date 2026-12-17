@@ -166,13 +166,16 @@ func montar(w:Object):
 	# pendurada sob o beiral sinaliza o trabalho antes de sair o cesto.
 	anexar(padaria,"oficio_padaria_pas",100,-45,Rect2(0,0,12,33))
 	forno_aceso=anexar(padaria,"oficio_rua_luzeiro",61,-46)
-	# O balcão da fornada avança cinco pixels a partir do rodapé.
+	# O cesto assenta sob a vitrine, entre a jardineira e o batente.
 	# A sombra cai sobre a pedra, separada das fatias na vitrine.
-	fornada=anexar(padaria,"oficio_rua_fornada",50,-15)
+	fornada=anexar(padaria,"oficio_rua_fornada",37,-14)
 	var sombra:=preload("res://scripts/world/sombra.gd").new(14,4,0.49)
 	sombra.position=Vector2(11,18)
 	fornada.add_child(sombra)
-	anexar(padaria,"oficio_rua_manjerona",0,-24)
+	var floreira:=anexar(padaria,"oficio_rua_manjerona",0,-24)
+	var apoio_vaso:=preload("res://scripts/world/sombra.gd").new(15,3,0.39)
+	apoio_vaso.position=Vector2(15,24)
+	floreira.add_child(apoio_vaso)
 	anexar(teo,"oficio_rua_cordame",-15,-23)   # vaso no chao, ao lado da parede esquerda (antes sobre a escada elevada)
 	var moinho:=corpo(w,"moinho")
 	anexar(moinho,"oficio_rua_tina",75,-32)
