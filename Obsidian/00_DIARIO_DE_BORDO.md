@@ -28,6 +28,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T10:04-03:00 · PR 42 · M09 · 6fcc52d1
+
+CI intermediária 9ba36749 falhou no contraste sazonal do campo. Ajuste só na argila livre, sem débito. As quatro cenas de estação passaram no Godot, razão outono/primavera no campo de 1,99 para 2,07. [Cenas e vídeo de plantio atualizados](M09_REVISAO.md). Conferir CI e Android no SHA do PR. Permanecem as pendências de revisão visual e jogo por uma pessoa no S23.
+
 ### 2026-12-17T09:20-03:00 · PR 42 · M09 · 0e7bbce1
 
 M09 · Revisão. ZIP 16, 24 e 76 abertos. Canteiros unidos deixam muda e passagens nítidas. Preservar alvos e sulcos da ilha. Na borda, a enxada lavra até centros que parecem grama. Ensaiar terra nova PixelLab, testar vizinhos, ciclo e jogo livre, medir abertura e jogo quente de três APKs no mesmo emulador. Wiki /Crops indisponível (403).

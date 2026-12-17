@@ -1,14 +1,14 @@
 # M09 · Terra, rega e desempenho
 
-PR [42](https://github.com/yphelipe/Ilha-Viva/pull/42) · 17/12/2026 · jogo `b5ca9223` sobre `0e7bbce1`. [Entrega anterior](M09_SOLO_E_PLANTIO.md). Revisão parcial, sem iniciar a próxima missão.
+PR [42](https://github.com/yphelipe/Ilha-Viva/pull/42) · 17/12/2026 · jogo `b5ca9223` e acabamento sazonal `6fcc52d1` sobre `0e7bbce1`. [Entrega anterior](M09_SOLO_E_PLANTIO.md). Revisão parcial, sem iniciar a próxima missão.
 
 ## Onde olhar
 
-Da varanda, desça até a primeira fileira. A terra livre é ocre, com grama curta nas beiradas. A enxada deixa cristas claras e um lábio escuro. A rega escurece o mesmo relevo e deixa reflexos frios nos torrões. A semente tem contorno e dois pontos de luz. O broto vem após a primeira noite com água. As pedrinhas soltas aceitam a enxada e o texto explica isso antes de soltar. No dia de chuva a meta de aprender a usar o regador indica quando voltar.
+Da varanda, desça até a primeira fileira. A terra livre é argila clara, com grama curta nas beiradas. A enxada deixa cristas claras e um lábio escuro. A rega escurece o mesmo relevo e deixa reflexos frios nos torrões. A semente tem contorno e dois pontos de luz. O broto vem após a primeira noite com água. As pedrinhas soltas aceitam a enxada e o texto explica isso antes de soltar. No dia de chuva a meta de aprender a usar o regador indica quando voltar.
 
 [Filme do plantio](producao/m09r/plantio.mp4) · História, da criação à recarga depois da colheita. Gravado de novo no Godot 4.6.3 para Linux com a correção da cor da M09 e a nova terra. 1.426 quadros, 20 fps, 71,3 s, ampliação inteira 2×. O roteiro usa toques na janela com tempo de simulação fixo. As capturas PNG abaixo têm 585 × 270 pixels nativos e HUD. Abra os links em tamanho original para conferir 1×. Câmera, relógio e clima iguais dentro de cada par. Sem edição dos quadros.
 
-| Ensaio em cena | 0e7bbce1 | b5ca9223 |
+| Ensaio em cena | 0e7bbce1 | 6fcc52d1 |
 |---|---|---|
 | Fileiras e diagonais ao meio-dia | ![Antes](producao/m09r/antes/fileiras.png) | ![Depois](producao/m09r/depois/fileiras.png) |
 | Mesmas fileiras às 21h | ![Antes](producao/m09r/antes/noite.png) | ![Depois](producao/m09r/depois/noite.png) |
@@ -31,6 +31,12 @@ Da varanda, desça até a primeira fileira. A terra livre é ocre, com grama cur
 
 As cinco primeiras vistas e o teste de contraste usam cenários de verificação. A fileira seca sob iluminação de chuva isola a diferença de material. Na partida a chuva rega de fato, como mostram o dia 2 e o teste da meta. Os oito últimos pares são do roteiro jogável, nos mesmos índices da gravação posterior à correção de cor da versão anterior.
 
+## Correção sazonal após a CI de 9ba36749
+
+Na [execução intermediária](https://github.com/yphelipe/Ilha-Viva/actions/runs/50054745575/job/154309947580) os ciclos passaram, mas a comparação de estações falhou após capturar as cenas. Na reprodução em Godot 4.6.3 a terra livre confundia-se com a trilha e com as folhas de outono. A luz foi ajustada apenas na argila sem sulco, preservando o atlas, as pedras do corredor, o contraste da rega e a luz de cada estação. Uma versão cinzenta apagava as pedras e foi descartada.
+
+O teste original `tools/check_capturas_mm26.py` compara a mesma câmera às 10h, com sol. Exige mais do dobro de pixels quentes no campo no outono em relação à primavera. Reproduzido localmente em 1170 × 540, passou de 340.350 para 171.235 (razão 1,99) no primeiro ensaio e de 331.644 para 160.466 (2,07) após a correção. Houve 159.562 pixels verdes na primavera que ficaram quentes no outono. Lago, lagoa, fonte e campo passaram sem mudar os critérios. A CI agora publica também a leitura cromática em caso de falha e separa as medidas das novas texturas dos avisos das bases antigas.
+
 ## Direção e rastreio
 
 Consultei o catálogo MM40B e a régua da ilha. Abri os originais 16, 24 e 76 do ZIP para comparar a separação entre plantas e solo, as pausas dos corredores e as franjas de relva. Usei a [casa do jogador](producao/m05/depois/varanda610.png) como régua de contorno, luz superior e contraste. A Wiki devolveu HTTP 403. Nenhum pixel ou imagem de terceiros enviado. API PixelLab, método /create-tileset standard de 16 × 16, um pedido por vez, corpos validados antes de pagar. A conta passou de 156,6 para 152,6 créditos. Quatro débitos unitários, sem compra. O valor no manifesto é por pedido inteiro.
@@ -46,7 +52,7 @@ Consultei o catálogo MM40B e a régua da ilha. Abri os originais 16, 24 e 76 do
 
 ## Exploração e regressão
 
-[Partida exploratória, trecho final de 36 s](producao/m09r/exploracao_pedra.mp4). Um agente usou cliques e arrastos no próprio HUD de desktop em 1170 × 540, a partir da criação. Jogou cinco dias, reabrindo o mesmo slot isolado entre revisões, sem injetar itens. Descobriu terra lavrável sob grama verde, pavimento que parecia fixo e uma meta impossível de concluir na chuva. No teste final a mira explicou a pedra, a enxada removeu só o trecho visado, o duplo toque consumiu uma semente, a chuva poupou água e a grama ao lado recusou a ação. Ao voltar pelo menu, a borda e os dois nabos estavam salvos, com 6 sementes, 87 de energia e 300 moedas. A exploração conhecia o objetivo geral. Falta uma pessoa jogar livremente no S23 físico.
+[Partida exploratória, trecho final de 36 s](producao/m09r/exploracao_pedra.mp4). Esse trecho de exploração é anterior ao último ajuste sazonal da argila em 6fcc52d1. O filme do plantio e os 18 pares acima foram gravados novamente com o ajuste. Um agente usou cliques e arrastos no próprio HUD de desktop em 1170 × 540, a partir da criação. Jogou cinco dias, reabrindo o mesmo slot isolado entre revisões, sem injetar itens. Descobriu terra lavrável sob grama verde, pavimento que parecia fixo e uma meta impossível de concluir na chuva. No teste final a mira explicou a pedra, a enxada removeu só o trecho visado, o duplo toque consumiu uma semente, a chuva poupou água e a grama ao lado recusou a ação. Ao voltar pelo menu, a borda e os dois nabos estavam salvos, com 6 sementes, 87 de energia e 300 moedas. A exploração conhecia o objetivo geral. Falta uma pessoa jogar livremente no S23 físico.
 
 Em projeto importado, rodar `xvfb-run -a bash tools/qa_solo_m09.sh`. As 13 provas passaram localmente. História e Vida Livre foram da criação ao dia 5 com três colheitas, nove regas manuais, seis recargas, 33 de energia gasta e 26 recusas por protagonista. O teste de chuva partiu de 2/3 regas manuais e 290 moedas. No dia seco a terceira rega custou uma água e confirmou 300 moedas. A malha manteve 48 emendas em dois eixos, quatro profundidades de recorte, o mesmo contorno ao regar e nenhum avanço na diagonal. O novo teste de centros detectou respingos verdes da lagoa em (26,15) e (26,16). A prioridade da terra só nos quadrantes do lote corrigiu a falha. Passaram 60, 70 e 80 centros de 4 × 4 pixels.
 

@@ -2,7 +2,7 @@
 
 ## M09 · A terra indica onde agir
 
-[Revisão e provas](M09_REVISAO.md). O centro de toda célula lavrável deve parecer terra. O recorte de grama se limita às franjas e o leito da lagoa respeita o terreno ampliado. Uma pedra solta na roça é removível com a enxada. Expor a terra pelas juntas e anunciar esse uso na mira. Sulcos contíguos se unem pelos lados. A água muda valor e textura sem avançar para a célula vizinha. Distinguir o grão da terra ainda seca e do broto. A chuva molha a terra e dispensa a rega. Ensinar a operação manual em dia seco. Sem alteração de preço, recompensa, mapa ou save.
+[Revisão e provas](M09_REVISAO.md). O centro de toda célula lavrável deve parecer terra. A argila clara do pousio deve distinguir-se do caminho e das folhas de outono, sem apagar as pedras soltas. Conferir a mesma câmera na primavera e no outono. O recorte de grama se limita às franjas e o leito da lagoa respeita o terreno ampliado. Uma pedra solta na roça é removível com a enxada. Expor a terra pelas juntas e anunciar esse uso na mira. Sulcos contíguos se unem pelos lados. A água muda valor e textura sem avançar para a célula vizinha. Distinguir o grão da terra ainda seca e do broto. A chuva molha a terra e dispensa a rega. Ensinar a operação manual em dia seco. Sem alteração de preço, recompensa, mapa ou save.
 
 ## M09 · Solo e plantio
 

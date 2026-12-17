@@ -2,7 +2,7 @@
 
 ## PR 42 · Revisão M09 · 17/12/2026
 
-[Jogo b5ca9223 e evidências 1×](Obsidian/M09_REVISAO.md) · três materiais PixelLab, pistas de pedra e chuva, menos trabalho no terreno e nas coletas. [CI, APK e comparativo no mesmo emulador](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico, avaliação humana e aceite visual pendentes.
+[Jogo b5ca9223, ajuste sazonal 6fcc52d1 e evidências 1×](Obsidian/M09_REVISAO.md) · três materiais PixelLab, pistas de pedra e chuva, menos trabalho no terreno e nas coletas. [CI, APK e comparativo no mesmo emulador](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico, avaliação humana e aceite visual pendentes.
 
 ## PR 42 · M09 · 17/12/2026
 
