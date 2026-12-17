@@ -1,5 +1,16 @@
 # Instruções permanentes do projeto
 
+## Direção obrigatória de arte 2D para todo o jogo | 16/12/2026
+
+Yan definiu a [fachada da casa do jogador na varanda](Obsidian/producao/m05/depois/varanda610.png) como referência principal do traço. Esta decisão prevalece sobre padrões visuais anteriores divergentes. O interior_casa_d é apoio secundário quando compatível. O interior atual da casa inicial segue reprovado.
+
+Aplicar agora a toda arte existente e nova, em todas as missões, inclusive interiores, paredes, pisos, móveis, fachadas, árvores, copas, troncos, demais plantas, solo, água, personagens, retratos, animais, animações, efeitos, ícones, mapas, menus e HUD. Preservar a identidade de cada ambiente e a legibilidade dos controles. Usar arte original PixelLab e respeitar as permissões de envio de imagens.
+
+Antes de gerar em série ou aprovar uma alteração, comparar lado a lado a fachada de referência e a cena no Godot a 1× sob luz equivalente. Conferir escala do pixel, ritmo dos detalhes, contornos, volumes, sombras de contato e direção da luz. Em árvores verificar massas de folhas, contraste da copa e apoio do tronco. Em interiores verificar separação de piso, paredes, móveis e vãos. Comparar também à noite e em movimento quando aplicável. Registrar antes e depois no PR. Se destoar, manter pendente e refazer antes do aceite visual, mesmo com testes funcionais verdes.
+
+Prioridade de correção da arte existente nesta rodada inclui casa inicial por dentro, árvores da varanda e da vila, padaria e moinho. Seguir [revisão em cena](Obsidian/REVISAO_VISUAL_EM_CENA.md) e [roteiro da casa](Obsidian/M05_ARQUITETURA.md).
+
+
 [Como decidir cada melhoria](Obsidian/MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
 
 [Diário de bordo e retomada](Obsidian/00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
