@@ -830,6 +830,12 @@ from rota_mudas import montar as montar_mudas
 montar_mudas(mapa)
 from vila21 import montar as montar_vila21
 montar_vila21(mapa)
+# Trilhas da ilha. Desfazer a fileira do moinho e abrir a borda das colmeias.
+_trilhas = {"v21_dec10":[73,15],"v21_dec11":[74,17],"v21_dec6":[73,13],"mb_flor_312":[86,13],"mb_flor2_309":[87,15],"mb_flor_308":[91,16],"mb_flor_301":[95,12],"mb_flor2_300":[97,11],"pc_capim_alto_1":[106,61]}
+for _obj in mapa["objects"]:
+    if _obj["id"] in _trilhas:
+        assert not _obj["bloqueia"] and not _obj["gatilhos"]
+        _obj["x"], _obj["y"] = _trilhas[_obj["id"]]
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 

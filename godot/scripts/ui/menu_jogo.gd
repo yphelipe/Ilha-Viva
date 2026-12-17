@@ -113,7 +113,7 @@ func _ir(id: String) -> void:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas" and aba not in ["mares","redes","secador","queijaria","rotas"]:
+	if id == "rotas" and aba not in ["mares","redes","secador","queijaria","trilhas_ilha","rotas"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
@@ -143,6 +143,7 @@ func _ir(id: String) -> void:
 			var mapa := MapaIlha.new()
 			corpo.add_child(mapa)
 			mapa.montar(self,mapa_base)
+		"trilhas_ilha": preload("res://scripts/ui/trilhas_ilha.gd").abrir(self)
 		"rotas": _rotas()
 		"mares": preload("res://scripts/ui/guia_mares.gd").abrir(self)
 		"secador": preload("res://scripts/ui/guia_secador.gd").abrir(self)
@@ -1448,6 +1449,7 @@ func _pesqueiros() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,182),dica)
 
 func _rotas() -> void:
+	Estilo.botao(corpo,fonte,Vector2(0,163),Vector2(110,18),"Trilhas da ilha",_ir.bind("trilhas_ilha"),false).name="trilhas_ilha"
 	_botao_circuitos(Vector2(288,-4))
 	const Guia = preload("res://scripts/sim/guia_mundo.gd")
 	var aqui: String = sim.lay.regiao(sim.celula()).get("nome","") if sim.loc == "fazenda" else sim.loc.capitalize()
