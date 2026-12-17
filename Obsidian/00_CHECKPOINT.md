@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M08 · PR 42
+
+Base 3569c494, descendente de 423c171e. Implementação 7c99318a. [Interface, testes e antes/depois](M08_MAPA_E_INTERFACE.md) em Godot 4.6.3. 50 destinos e duas paradas, guia em miniatura, prazos e previsão de transferências. APK de teste 0.1.74-debug. [Consultar no PR a execução da ponta e o pacote do mesmo SHA](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico e aceite visual em aberto. M09 é a próxima inédita. Manter as parciais, a reprovação do interior da casa e o ensaio isolado do galinheiro. Sem merge.
+
 ## 16/12/2026 · Codex · PR 42
 
 A partir de 350d81b9, sobre c97ece33. Jogo em 9eab04ed, margens e previsão em 8d98a2a5 e correção das sobreposições dos anexos em 3e4de7a7. A revisão seguinte repõe a base da taboa da Lagoa no limite da célula e repete as inspeções de 16:9 e 19,5:9. [Trajeto e 36 pares dos anexos](M05_ARQUITETURA.md) · [Estações e Foz](M06_M07_MARGENS_E_CLIMA.md). Godot 4.6.3 em Linux com vídeo de desktop e toque simulado. Consultar [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para os resultados assíncronos da CI, o tamanho físico e a prova do emulador do SHA final. S23 sem prova. M02 e M04 permanecem parciais. A fila aponta à M08. Sem merge, compra ou débito.

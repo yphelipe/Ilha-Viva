@@ -1,5 +1,13 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## M08 · Orientação e leitura em paisagem
+
+[Regra para toda a ilha](REVISAO_VISUAL_EM_CENA.md) · A [casa do jogador](producao/m05/depois/varanda610.png) rege o traço da pixel art 2D, a escala aparente dos pixels, os contornos, a direção da luz, as sombras e a paleta. Isso inclui fachadas e interiores de plantas próprias, vegetação, personagens, mapa, menus, ícones e HUD. Criar arte nova exclusivamente no PixelLab. Preservar materiais e funções específicos de cada lugar. O interior atual da primeira casa continua em revisão.
+
+No mapa, um toque consulta o destino. Só **Guiar** troca o trajeto pela prévia. **Desfazer** recupera a indicação anterior e **Parar** a encerra. Tocar no retrato ou em **Eu** centraliza a vista. **Aa** alterna os nomes. Ao voltar da lista, manter a posição da carta, o alvo e o zoom. No campo o minimapa mostra a próxima curva usando o mesmo terreno e as mesmas fachadas da cena, cede lugar a avisos e some quando o guia termina. Um toque nele abre a carta. Em interiores, calcular a rota a partir da saída pública.
+
+Na despensa, apresentar uma prévia opcional com o saldo das duas pilhas. Quando falta espaço ou a pilha abreviada exige conferência, pedir confirmação da quantidade real e deixar o excedente na origem. Não gravar uma autorização pendente. No diário, **Ver prazo** localiza o pedido no calendário. A mochila permite comparar o item com o que o morador pediu. [Antes, depois e provas](M08_MAPA_E_INTERFACE.md).
+
 ## M05 a M07 · Arquitetura, travessia e estação
 
 [Da varanda à venda](M05_ARQUITETURA.md) · [Lagoa, Foz e gelo](M06_M07_MARGENS_E_CLIMA.md). A mão atravessa uma porta escolhida e nunca usa outra porta para cortar caminho. Em sala separada, a faixa de ação preserva a soleira. Só um gesto já ao alcance opera moega, ensaque ou forno. A medida no moinho e a candeia da padaria indicam trabalho em andamento. Saca e cesto anunciam a retirada. A ampliação do galinheiro acompanha as vagas entregues, com alimento à vista em todas elas.

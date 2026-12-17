@@ -1,5 +1,7 @@
 # Instruções permanentes do projeto
 
+**Da varanda ao mapa.** Comparar também ícones, painéis, texto sobre fundos e miniaturas com a casa do jogador. Manter quinas de pixel, contorno, luz, sombra, paleta e escala comuns à ilha. Exigir planta e silhueta próprias de cada edifício. Toda arte nova deve ser original e exclusivamente PixelLab. Para o mapa, mostrar os próprios marcos em uso no mundo e testar os alvos no mesmo enquadramento em que aparecem. Ver [M08](Obsidian/M08_MAPA_E_INTERFACE.md) e a [fila de revisão](Obsidian/REVISAO_VISUAL_EM_CENA.md).
+
 ## Direção obrigatória de arte 2D para todo o jogo | 16/12/2026
 
 Yan definiu a [fachada da casa do jogador na varanda](Obsidian/producao/m05/depois/varanda610.png) como referência principal do traço. Esta decisão prevalece sobre padrões visuais anteriores divergentes. O interior_casa_d é apoio secundário quando compatível. O interior atual da casa inicial segue reprovado.

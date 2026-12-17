@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M08 · Mapa e interface móvel**
+**Próxima na fila: M09 · Solo e plantio**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -23,8 +23,17 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M05 · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
 - M06 · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
+- M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-17T00:13-03:00 · 7c99318a
+
+M08 · Acesso ao índice de imagens, Controls, Inventory e Map da Wiki bloqueado pelo proxy, HTTP 403. A leitura direta do ZIP 19 e 82 mostra como distinguir caminhos, águas e marcos. Nos exemplos 10, 16, 65 e 76 o HUD deixa o centro útil. O minimapa da ilha usa o terreno vivo, as fachadas e o guia da partida. Os toques de inspeção preservaram a posição de ambos os protagonistas e o saldo das pilhas. Ver M08_MAPA_E_INTERFACE.md.
+
+### 2026-12-16T23:57-03:00 · 3569c494
+
+M08. Referências 19 e 82 para ler os caminhos e a água, 10, 16, 65 e 76 para HUD e seleção. A fachada da varanda define contornos, iluminação, materiais e escala. Preservar o mapa e a rota ativa. Verificar posição, alvos próximos, zoom, saídas e sobreposições, mochila e diário com nomes longos e transferência de pilha quase cheia. Comparar antes e depois a 1× e no formato do S23, medir com os dois protagonistas e separar APK, Godot e aparelho físico.
 
 ### 2026-12-16T20:13-03:00 · PR 42 · estrada sul
 
@@ -87,6 +96,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M08 · Mapa e interface móvel · PARCIAL
+
+Revisão PR 42 · 7c99318a
+
+- A. [Mapa e interface móvel](M08_MAPA_E_INTERFACE.md). Dois protagonistas, 52 alvos, 16 fachadas, minimapa, lista, volta ao mesmo local e inspeção sem gasto. Diário, mochila, prazos e saldos.
+- B. Godot 4.6.3 em 16∶9 e 19,5∶9. Mapa até 2340 × 1080. Sobras 7 e 4, cancelamento, duas recargas por cenário e saldos conferidos.
+- Faltou na entrega: Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 
 ### 2026-12-16 · M07 · Estações, clima e luz · PARCIAL
 

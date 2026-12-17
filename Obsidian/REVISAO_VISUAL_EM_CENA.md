@@ -1,5 +1,12 @@
 # Revisão visual em cena | Ilha Viva
 
+## M08 · Comparações em aberto para M12 e M26
+
+- [Varanda e HUD](producao/m08/depois/guia_585.png) · comparar com a casa as grandes manchas claras das copas e a sombra da base do galinheiro em sol, chuva e fim da tarde. A M08 mudou a orientação na tela, mantendo a arte do campo.
+- [Rua pelo mapa](producao/m08/depois/zoom_feminino_585.png) · padaria com fiadas muito contínuas e moinho com frontão liso. Rever ambos em escala da cena antes de trocar também as miniaturas. A ampliação cartográfica reduz os detalhes das venezianas e dos telhados. Conferir ainda a mata atrás de Teo e a transição para o quintal da oficina.
+- [Despensa](producao/m08/depois/despensa_585_guardar.png) · manter aberta a reprovação anterior da sala da primeira casa. Avaliar luz, planta e circulação no ambiente completo. Referência obrigatória também para retratos, personagens, vegetação, ícones e menus. Testar em aparelho físico os menores textos e a separação dos controles junto ao recorte da câmera.
+
+
 ## Pixel art 2D da ilha | Direção de Yan, 16/12/2026
 
 A [fachada da casa do jogador](producao/m05/depois/varanda610.png) é a referência de traço para toda a ilha. Observar em 1× as quinas do telhado, o contorno escuro das esquadrias, as telhas agrupadas, a sombra sob o beiral e o encontro da varanda com o chão. Aplicar a mesma escala de detalhe e lógica de luz à arquitetura, móveis, objetos e ambiente. Manter a silhueta, os materiais e as cores próprios de cada lugar. A vegetação precisa continuar legível atrás dos edifícios sem ganhar a mesma espessura de linha de uma viga.

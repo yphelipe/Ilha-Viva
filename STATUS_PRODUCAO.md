@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## PR 42 · M08 · 17/12/2026
+
+[Mapa e interface móvel](Obsidian/M08_MAPA_E_INTERFACE.md) · código 7c99318a sobre 3569c494. Testes em cena com 16∶9, 19,5∶9 e capturas até 2340 × 1080. [CI e APK do commit de entrega](https://github.com/yphelipe/Ilha-Viva/pull/42). A proporção do S23 em desktop não certifica o aparelho. Aceite visual em aberto. Mantidas as pendências de M02, M04, M05, M06 e M07. Próxima inédita M09. A consulta de 17/12 às 00h12 de Brasília retornou 156,6 créditos. Sem geração ou débito na M08.
+
 ## PR 42 · Codex · 16/12/2026
 
 [M05, rota e arquitetura](Obsidian/M05_ARQUITETURA.md) e [M06–M07, água e clima](Obsidian/M06_M07_MARGENS_E_CLIMA.md). Quatro partidas até a venda, quatro percursos da vila, 17 interiores separados, 28 interseções do HUD com as saídas eliminadas em 36 pares. Quatro idas e voltas a partir da fazenda nas duas marés. Previsão conferida em 112 amanheceres. Registro feito na entrega para CI. Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado da revisão final, inclusive pacote e emulador. Sem teste no S23 ou aceite visual definitivo. M08 é a próxima da fila.

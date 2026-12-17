@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M08 · Mapa e interface móvel**
+**Próxima missão: M09 · Solo e plantio**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 5 parcial · 25 a fazer · 32 no total
+2 OK · 6 parcial · 24 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -17,6 +17,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M06 · Terreno e regiões** · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
 - **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
+- **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 
 ## Direção e diagnóstico
 
@@ -93,10 +94,15 @@ Registro de 2026-12-16 · PR #42 · 8d98a2a5 e inspeção da agenda
 - A. [Quatro estações, acessos e gelo](M06_M07_MARGENS_E_CLIMA.md). Varanda, água, porta e alcova com o mesmo morador. Aviso conforme uso, vara, cota e estoque.
 - B. 112 previsões confirmadas, 25 chuvas, vento, quatro viradas com recarga, boia e gelo. Nas quatro segundas de sol, Teo voltou à porta às 19h20 e às 21h30 estava em casa.
 
-### M08 · Mapa e interface móvel · A FAZER
+### M08 · Mapa e interface móvel · PARCIAL
 
 - A. Testar minimapa, zoom, mochila, diário e menus com textos longos. No toque, inspecionar alvo sem gastar e voltar do mapa ao mesmo ponto. Indicar o que cabe ao transferir entre baú e mochila.
 - B. Conferir alcance dos botões e legibilidade com HUD no S23. Com pilhas quase cheias, conferir excedente, saldo dos dois lados, cancelamento e retomada. Manter nomes e prazos legíveis em PT-BR. [Referência](REFERENCIA_JORNADA.md#lavoura)
+
+Registro de 2026-12-17 · PR 42 · 7c99318a
+
+- A. [Mapa e interface móvel](M08_MAPA_E_INTERFACE.md). Dois protagonistas, 52 alvos, 16 fachadas, minimapa, lista, volta ao mesmo local e inspeção sem gasto. Diário, mochila, prazos e saldos.
+- B. Godot 4.6.3 em 16∶9 e 19,5∶9. Mapa até 2340 × 1080. Sobras 7 e 4, cancelamento, duas recargas por cenário e saldos conferidos.
 
 
 ## Fazenda e economia
