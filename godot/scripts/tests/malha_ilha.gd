@@ -4,7 +4,7 @@ extends RefCounted
 const Guia = preload("res://scripts/sim/guia_mundo.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const ANTES := "51ceda560d1600cfc94385cd8c1e306d3544b48a26eadfda2aaf214a162b2bd7"
-const DEPOIS := "0046ca88089147ad9d18e8f066c18fda5a8bac7f30241731ab000561c64023a1"
+const DEPOIS := "a155bf277d50b9a1acb0384c107872d7c2b0a24104a0bb09ccb248081d045e5b"
 
 static func reverter(s:Object) -> void:
 	var d:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://scripts/tests/base_7faef1dc.json"))
@@ -56,6 +56,6 @@ static func conferir(s:Object, distancias:Dictionary) -> void:
 		if base.distancias.has(c): continue
 		assert(anterior.bloqueada(c),str(c))
 		ganhas+=1
-	assert(perdidas==100 and ganhas==56, str([perdidas,ganhas]))
+	assert(perdidas==101 and ganhas==57, str([perdidas,ganhas]))
 	assert(distancias.size()==5390 and _mascara(atual,distancias)==DEPOIS)
 	print("MALHA_ILHA 5434 - ",perdidas," + ",ganhas," = ",distancias.size())

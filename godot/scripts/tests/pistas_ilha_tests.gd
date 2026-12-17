@@ -102,11 +102,11 @@ func carreira(modo: String, avatar: String) -> void:
 	conferir(s.mover(Vector2.DOWN,0.25),"Saída livre na volta da serra")
 	pinguela(s)
 	# O acesso da pesca continua livre. Só o apoio sob a ravenala migra.
-	for celula in [Vector2i(36,15),Vector2i(91,9),Vector2i(100,10),Vector2i(102,10),Vector2i(106,10)]:
+	for celula in [Vector2i(36,15),Vector2i(41,19),Vector2i(91,9),Vector2i(100,10),Vector2i(102,10),Vector2i(106,10)]:
 		s.pos = F._centro(celula) + Vector2(1.5,-1.25)
 		var pos_livre := F.new()
 		conferir(s._pe_livre(s.pos) and pos_livre.de_dict(s.para_dict())=="" and pos_livre.pos==s.pos,"Preservar posição livre %s" % celula)
-	for celula in [Vector2i(33,11),Vector2i(42,19),Vector2i(42,22),Vector2i(107,3),Vector2i(103,2),Vector2i(103,10),Vector2i(104,10),Vector2i(105,10),Vector2i(28,37),Vector2i(54,1),Vector2i(84,2),Vector2i(116,2),Vector2i(45,26),Vector2i(60,1)]:
+	for celula in [Vector2i(33,11),Vector2i(46,23),Vector2i(42,19),Vector2i(42,22),Vector2i(107,3),Vector2i(103,2),Vector2i(103,10),Vector2i(104,10),Vector2i(105,10),Vector2i(28,37),Vector2i(54,1),Vector2i(84,2),Vector2i(116,2),Vector2i(45,26),Vector2i(60,1)]:
 		s.pos = F._centro(celula)
 		var d: Dictionary = s.para_dict()
 		var novo = F.new()

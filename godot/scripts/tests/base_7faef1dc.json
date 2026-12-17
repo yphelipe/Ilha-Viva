@@ -123,6 +123,7 @@
     [185,["varv17"],[{"id":"varv17","tipo":"mangueira","x":40,"y":15,"bloqueia":[[0,0]],"gatilhos":[]}]],
     [180,["varv11","varv12","varv13"],[{"id":"varv11","tipo":"ravenala","x":43,"y":2,"bloqueia":[[0,0]],"gatilhos":[]},{"id":"varv12","tipo":"ravenala","x":64,"y":2,"bloqueia":[[0,0]],"gatilhos":[]},{"id":"varv13","tipo":"pinheiro","x":40,"y":3,"bloqueia":[[0,0]],"gatilhos":[]}]],
     [177,["varv8"],[{"id":"varv8","tipo":"flamboyant","x":51,"y":1,"bloqueia":[[0,0]],"gatilhos":[]}]],
+    [151,["placa_povoado"],[{"id":"placa_povoado","tipo":"placa","x":41,"y":19,"bloqueia":[[0,0]],"gatilhos":[]}]],
     [143,["taboa2"],[{"id":"taboa2","tipo":"junco","x":36,"y":13,"bloqueia":[],"gatilhos":[]}]],
     [33,["arv19"],[{"id":"arv19","tipo":"ravenala","x":39,"y":14,"bloqueia":[[0,0]],"gatilhos":[]}]],
     [15,["v21_dec10","v21_dec11"],[{"id":"v21_dec10","tipo":"capim_alto","x":72,"y":15,"bloqueia":[],"gatilhos":[]},{"id":"v21_dec11","tipo":"capim_alto","x":72,"y":17,"bloqueia":[],"gatilhos":[]}]],

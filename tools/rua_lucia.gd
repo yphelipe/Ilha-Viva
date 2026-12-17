@@ -39,7 +39,7 @@ func comprovar_venda():
 	for y in 96:
 		for x in 124:
 			assert(montada.get_pixel(x,y)==original.get_pixel(x,y))
-	for o in [["placa","catalogo",38,18],["placa_povoado","feirinha",41,19]]:
+	for o in [["placa","catalogo",38,18],["placa_povoado","feirinha",46,23]]:
 		var sp:Sprite2D=w.objetos_nodes[o[0]].get_child(-1)
 		var cel:=Vector2i(o[2],o[3])
 		assert(sp.is_visible_in_tree() and sp.texture.resource_path.ends_with("oficio_mercearia_"+o[1]+".png"))

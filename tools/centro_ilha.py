@@ -21,6 +21,8 @@ TRILHA = {
     16: (39,), 17: (39,), 18: (39, 40), 21: (40, 41),
 }
 REPLANTIO = {
+    # O marco da exposição ocupa a chegada da ponte, a sul da estrada.
+    "placa_povoado": ((41, 19), (46, 23)),
     # A margem leste da pescaria usa (37,15) → (36,15). O tronco fica ao norte.
     "arv19": ((39, 14), (33, 11)), "varv17": ((40, 15), (43, 27)),
     "taboa2": ((36, 13), (37, 12)), "vflor3_0": ((41, 13), (43, 17)),
@@ -54,6 +56,8 @@ def _aplicar(d, voltar):
     if not voltar:
         for y, xs in CORREGO.items():
             assert all(d["mundo"]["agua"][y][x] == "L" for x in xs)
+        for x,y in ((45,23),(47,23),(46,22),(46,24)):
+            assert (x,y) not in ocupados and d["rows"][y][x] in "gp"
         # Os dois passos em linha reta de cada margem orientam a vara.
         for x in (25, 26, 36, 37):
             assert (x, 15) not in ocupados and d["rows"][15][x] in "gp", x

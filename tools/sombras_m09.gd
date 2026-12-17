@@ -14,13 +14,23 @@ func provar() -> void:
 	var fotos := []
 	var chamadas := []
 	RenderingServer.set_default_clear_color(Color(0.86,0.77,0.62))
-	for i in medidas.size():
-		var v:Vector3 = medidas.keys()[i]
+	# Encaixar os diâmetros reais em linhas sem interseção. A grade fixa
+	# de quatro colunas cortava a última fileira ao acrescentar a Serra.
+	var canto := Vector2(2,2)
+	var altura := 0.0
+	for v:Vector3 in medidas:
+		var raio := Vector2(ceilf(v.x),ceilf(v.y))
+		if canto.x + 2 * raio.x > root.get_visible_rect().end.x:
+			canto = Vector2(2,canto.y + altura + 2)
+			altura = 0.0
 		var sb := Mundo.Sombra.new(v.x,v.y,v.z)
-		sb.position = Vector2(71+145*(i%4),8+14*(i/4))
+		sb.position = canto + raio
+		canto.x += 2 * raio.x + 2
+		altura = maxf(altura, 2 * raio.y)
 		assert(root.get_visible_rect().encloses(Rect2(sb.position-Vector2(v.x,v.y), Vector2(v.x,v.y)*2)))
 		root.add_child(sb)
 		sombras.append(sb)
+	assert(sombras.size()==medidas.size())
 	for unida in [false,true]:
 		for sb in sombras:
 			sb.unida=unida

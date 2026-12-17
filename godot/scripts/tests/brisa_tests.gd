@@ -93,7 +93,7 @@ func rodar():
 	st[R.MELHORIA]=s.day-1
 	w.atualizar(0.1)
 	exigir(redes.brisa.partes.size()==7 and redes.brisa.partes[0].is_inside_tree(),"Ampliação sem peças antigas")
-	s.pos=F._centro(Vector2i(40,19))
+	s.pos=F._centro(Vector2i(45,23))
 	w.atualizar(0.1)
 	exigir(not feira.estandarte.visible and feira.brisa.fase==0,"Sem exposição")
 	antes=redes.brisa.fase
@@ -102,7 +102,7 @@ func rodar():
 	w.atualizar(0.12)
 	exigir(redes.brisa.fase==antes,"Cais distante")
 	exigir(feira.brisa.fase>0 and feira.estandarte.is_visible_in_tree(),"Feira aberta e integrada")
-	exigir(feira.estandarte.global_position+Vector2(19,34)==Vector2(664,320),"Pé do poste")
+	exigir(feira.estandarte.global_position+Vector2(19,34)==Vector2(744,384),"Pé do poste")
 	exigir(feira.estandarte.modulate.a<0.5 and s._pe_livre(s.pos),"Passagem por trás")
 	conferir(feira.brisa,false)
 	antes=feira.brisa.fase
