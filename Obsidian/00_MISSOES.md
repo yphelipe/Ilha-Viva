@@ -18,7 +18,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
-- **M09 · Solo e plantio** · Conferir mira, texto e arrasto com o dedo no S23 físico e concluir a revisão visual em 1×. Wiki bloqueada por HTTP 403. Consultar o resultado de CI e emulador da revisão no PR 42.
+- **M09 · Solo e plantio** · Revisão visual em 1× e partida livre com pessoa no S23 físico. Wiki inacessível (403). Conferir resultado Android e CI da revisão no PR 42.
 
 ## Direção e diagnóstico
 
@@ -113,10 +113,10 @@ Registro de 2026-12-17 · PR 42 · 7c99318a
 - A. Cavar, regar, plantar e colher com bordas contínuas e solo coerente. Destacar só a célula sob a ferramenta e informar umidade, estágio e prazo. Recusar ação inválida sem consumir item ou energia.
 - B. Recarregar canteiros e conferir crescimento e virada de estação. Comparar milho e abóbora dentro e fora da janela de colheita, incluindo chuva, cantos, diagonais e transição para a estufa quando disponível. [Referência](REFERENCIA_JORNADA.md#lavoura)
 
-Registro de 2026-12-17 · PR 42 · M09 · 8e39a6b3
+Registro de 2026-12-17 · PR 42 · M09 · b5ca9223
 
-- A. [Solo e plantio](M09_SOLO_E_PLANTIO.md) · cancelamento na quina, alvo e aviso coincidentes, bordas dos dois atlas PixelLab. 26 recusas por avatar. Duas partidas desde a criação, três nabos colhidos por carreira no dia 5 e seis recargas por partida.
-- B. Milho e abóbora em dez janelas. Seis colheitas e quatro perdas de estação esperadas. Quatro vasos no inverno. 112 recargas na simulação. Cantos e diagonais nos três lotes. Estufa sem sobreposição em três resoluções.
+- A. [Terra e rega](M09_REVISAO.md) · 23 PNGs de três conjuntos PixelLab. Bordas e toque nos lotes de 60, 70 e 80 células. Pistas de pedra e chuva. Quatro créditos, saldo 152,6.
+- B. Duas carreiras ao dia 5, seis recargas por avatar. Estufa e viradas de estação. Partida exploratória pelos controles na janela. Prova de 2.506 estados de coleta. Medição de abertura e marcha em três APKs no PR.
 
 ### M10 · Compra de animais · A FAZER
 

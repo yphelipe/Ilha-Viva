@@ -24,7 +24,7 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M06 · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
-- M09 · Conferir mira, texto e arrasto com o dedo no S23 físico e concluir a revisão visual em 1×. Wiki bloqueada por HTTP 403. Consultar o resultado de CI e emulador da revisão no PR 42.
+- M09 · Revisão visual em 1× e partida livre com pessoa no S23 físico. Wiki inacessível (403). Conferir resultado Android e CI da revisão no PR 42.
 
 ## Notas de trabalho, mais recentes primeiro
 
@@ -113,6 +113,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M09 · Solo e plantio · PARCIAL
+
+Revisão PR 42 · M09 · b5ca9223
+
+- A. [Terra e rega](M09_REVISAO.md) · 23 PNGs de três conjuntos PixelLab. Bordas e toque nos lotes de 60, 70 e 80 células. Pistas de pedra e chuva. Quatro créditos, saldo 152,6.
+- B. Duas carreiras ao dia 5, seis recargas por avatar. Estufa e viradas de estação. Partida exploratória pelos controles na janela. Prova de 2.506 estados de coleta. Medição de abertura e marcha em três APKs no PR.
+- Faltou na entrega: Revisão visual em 1× e partida livre com pessoa no S23 físico. Wiki inacessível (403). Conferir resultado Android e CI da revisão no PR 42.
 
 ### 2026-12-17 · M09 · Solo e plantio · PARCIAL
 

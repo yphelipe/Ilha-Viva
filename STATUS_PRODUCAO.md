@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## PR 42 · Revisão M09 · 17/12/2026
+
+[Jogo b5ca9223 e evidências 1×](Obsidian/M09_REVISAO.md) · três materiais PixelLab, pistas de pedra e chuva, menos trabalho no terreno e nas coletas. [CI, APK e comparativo no mesmo emulador](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico, avaliação humana e aceite visual pendentes.
+
 ## PR 42 · M09 · 17/12/2026
 
 [Comparações, vídeo e QA](Obsidian/M09_SOLO_E_PLANTIO.md) em 8e39a6b3 sobre d45bd058. Canteiros, mira e estufa. Dois ciclos completos em cena. [Acompanhar CI e Android](https://github.com/yphelipe/Ilha-Viva/pull/42) com comparação ao APK assinado da M08 de 41.748.039 bytes. Sem pedidos PixelLab. Permanecem o teste físico e o aceite visual, inclusive M08, e as demais pendências do painel. Próxima inédita M10.

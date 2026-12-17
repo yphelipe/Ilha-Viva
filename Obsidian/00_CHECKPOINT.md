@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M09 · Revisão no PR 42
+
+[Terra, brotos e medição](M09_REVISAO.md). Jogo b5ca9223 sobre 0e7bbce1. Quatro recibos reconciliados, três famílias no jogo. Saldo 152,6. Regressão de toque, centros nos três lotes, chuva e coletas. Consultar CI, pacote e comparação Android no PR 42. Preservar pendências anteriores, revisão da direção e sessão com pessoa no S23. Nenhuma missão seguinte iniciada.
+
 ## 17/12/2026 · M09 · PR 42
 
 d45bd058 → 8e39a6b3 · [Solo e plantio](M09_SOLO_E_PLANTIO.md). A soltura além da quina preserva solo e energia. Dois perfis até o dia 5 por toque, três colheitas de nabo e seis recargas por partida. Provas adicionais de milho, abóbora, chuva e estufa. [CI, emulador e pacote 0.1.75-debug](https://github.com/yphelipe/Ilha-Viva/pull/42). Próxima inédita M10. Aceites visuais e teste físico continuam abertos, inclusive M08. Sem merge.
