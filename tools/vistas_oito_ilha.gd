@@ -5,6 +5,8 @@ extends "carreira_m10.gd"
 ## ROTA_AVATAR=feminino OITO_OUT=/tmp/oito/base XDG_DATA_HOME=/tmp/oito/save1 \
 ##   godot --path ... --resolution 585x270 --fixed-fps 20 -s "$PWD/tools/vistas_oito_ilha.gd"
 ## OITO_NOVO=1 acrescenta a ponta sobre a água, inacessível na revisão anterior.
+## OITO_REVISAO=1 acrescenta os acessos do Vale, da padaria e da nascente da queda.
+## OITO_CONTROLE=1 confere a Serra sem o deslocamento, só para isolar a paisagem.
 ## OITO_FILME=1 grava os trechos em quadros/ para a montagem a 20 fps.
 ## ffmpeg -framerate 20 -i quadros/%05d.png -vf scale=1170:540:flags=neighbor \
 ##   -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart passeio.mp4
@@ -41,6 +43,19 @@ const VISTAS:=[
 	["litoral_poente",120,62,"dir",POENTE],
 	["litoral_noite",120,62,"dir",NOITE],
 ]
+const REVISAO:=[
+	["mirante_mata",88,15,"cima"],
+	["escadaria",108,7,"cima"],
+	["pinguela",112,5,"cima"],
+	["gruta_noite",107,4,"cima",NOITE],
+	["orla",116,4,"esq"],
+	["vau",16,43,"cima"],
+	["placas",16,34,"cima"],
+	["margem",13,49,"cima"],
+	["padaria",58,28,"cima"],
+	["padaria_chuva",58,28,"cima",MANHA,"chuva"],
+	["padaria_noite",58,28,"cima",NOITE],
+]
 const NOVAS:=[
 	["travessia",68,2,"dir"],
 	["gruta",107,4,"cima"],
@@ -64,6 +79,7 @@ const PASSEIO:=[
 ]
 var diretorio:=OS.get_environment("OITO_OUT")
 var nova:=OS.get_environment("OITO_NOVO")=="1"
+var controle_fixo:=OS.get_environment("OITO_CONTROLE")=="1"
 var video:=OS.get_environment("OITO_FILME")=="1"
 var diario:FileAccess
 var falhas:=0
@@ -100,7 +116,13 @@ func posar(v:Array) -> bool:
 	return true
 
 func capturar(v:Array):
-	if await posar(v):await registrar_vista(v[0])
+	if not await posar(v):return
+	if controle_fixo:
+		assert(not video)
+		m.world.camera.offset=Vector2.ZERO
+		m.world.camera.force_update_scroll()
+		await process_frame
+	await registrar_vista(v[0])
 
 func registrar_vista(id:String):
 	assert(m.world.camera.zoom==Vector2.ONE and m.hud.visible and m.touch.visible)
@@ -183,7 +205,10 @@ func rodar():
 	await create_timer(0.65).timeout
 	diario=FileAccess.open(diretorio.path_join("cameras.csv"),FileAccess.WRITE)
 	diario.store_line("vista,avatar,dia,hora,clima,mare,pe_x,pe_y,olhar,camera_x,camera_y,zoom,luz_rgb,largura,altura")
+	var revisao:=OS.get_environment("OITO_REVISAO")=="1"
 	for v in VISTAS:await capturar(v)
+	if revisao:
+		for v in REVISAO:await capturar(v)
 	if nova:
 		for v in NOVAS:await capturar(v)
 		if await posar(["entrada",124,62,"cima"]):await visitar_farol(true)
@@ -194,9 +219,16 @@ func rodar():
 		assert(DirAccess.get_files_at(pasta).is_empty(),"Use outra pasta para não misturar duas gravações")
 		diario=FileAccess.open(diretorio.path_join("trechos.csv"),FileAccess.WRITE)
 		diario.store_line("trecho,primeiro,ultimo,dia,hora_inicio,hora_fim,de_x,de_y,ate_x,ate_y")
-		for trecho in PASSEIO:await gravar_trecho(trecho)
+		for trecho in PASSEIO:
+			if revisao and trecho[0][0]=="mata_serra":
+				trecho=trecho.duplicate(true)
+				trecho[1].append_array([Vector2i(107,5),Vector2i(112,5),Vector2i(116,5)])
+			if revisao and trecho[0][0]=="vale":
+				trecho=trecho.duplicate(true)
+				trecho[1].append_array([Vector2i(16,43)])
+			await gravar_trecho(trecho)
 		diario.close()
-	var esperadas:=VISTAS.size()+(NOVAS.size()+1 if nova else 0)
+	var esperadas:=VISTAS.size()+(REVISAO.size() if revisao else 0)+(NOVAS.size()+1 if nova else 0)
 	if falhas or vistas!=esperadas or visitas!=int(nova)+int(video) or (video and trechos!=PASSEIO.size()):
 		push_error("Faltaram capturas. Conferir as duas versões.")
 		quit(1)

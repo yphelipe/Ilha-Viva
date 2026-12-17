@@ -48,7 +48,9 @@ var serra_view:=preload("res://scripts/world/serra_view.gd").new()
 const TorrePonta = preload("res://scripts/world/torre_ponta.gd")
 var centro_ilha:=preload("res://scripts/world/centro_ilha.gd").new()
 var sul_ilha:=preload("res://scripts/world/sul_ilha.gd").new()
+var vale_ilha:=preload("res://scripts/world/vale_ilha.gd").new()
 var serra_ilha:=preload("res://scripts/world/serra_ilha.gd").new()
+const Cabeceira = preload("res://scripts/world/cabeceira_ilha.gd")
 var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
@@ -78,6 +80,7 @@ var _luzes_locais: Dictionary = {}
 var objetos_nodes: Dictionary = {}
 var _coletas_nodes: Array = []       # Só recursos da lavoura e da natureza.
 var _coletas_vistas: Array = []
+var _safra_vista: Array = []
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
 var _cond_dinamicas: Array = []
 var _obras_vistas: Array = []
@@ -552,7 +555,9 @@ func iniciar(s: Object) -> void:
 	if sim.lay.salas.has("farol"):
 		centro_ilha.montar(self)
 		sul_ilha.montar(self)
+		vale_ilha.montar(self)
 		serra_ilha.montar(self)
+		Cabeceira.clareira(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -661,6 +666,7 @@ func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 		k += "u" if upper.call(c) else "l"
 	return k
 
+var _cabeceira: Texture2D
 var _grama_tex: ImageTexture = null
 var _grama_chave: int = 0
 var _agua_img: Dictionary = {}   # chave de tile -> Image da lagoa ja tingida com COR_AGUA
@@ -696,7 +702,12 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			var im: Image = imgs[mini(pick, imgs.size() - 1)][hsh & 3]
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
+	var fundo: Image
+	if _cabeceira == null and L.salas.has("farol"):
+		fundo = base.get_region(Rect2i(0,0,(Cabeceira.LESTE-Cabeceira.OESTE)*T,(Cabeceira.ALTURA+Cabeceira.SUL)*T))
 	_assa_terra_agua(L, base)
+	if fundo != null:
+		_cabeceira = Cabeceira.compor(self, fundo)
 	_assa_materiais(L, base)
 	# Piloto B: suaviza apenas as bordas de rua ja transitaveis.
 	VilaAcostamento.compor(L,base)
@@ -766,6 +777,23 @@ func _assa_materiais(L: Object, base: Image) -> void:
 			MateriaisTerreno.desfiar_borda(camada,blocos)
 			base.blend_rect(camada,Rect2i(Vector2i.ZERO,camada.get_size()),Vector2i.ZERO)
 
+## O rio da crista e a lagoa usam os mesmos pixels e a mesma luz.
+## Não depender de uma dada curva já ter ocorrido no mapa principal.
+func _imagem_agua(kw: String) -> Image:
+	if not _agua_img.has(kw):
+		var tw: Texture2D = _tile_lagoa(kw)
+		if tw == null:
+			_agua_img[kw] = null
+		else:
+			var iw: Image = tw.get_image().duplicate()
+			iw.convert(Image.FORMAT_RGBA8)
+			for y in range(iw.get_height()):
+				for x in range(iw.get_width()):
+					var c: Color = iw.get_pixel(x, y)
+					iw.set_pixel(x, y, Color(c.r * COR_AGUA.r, c.g * COR_AGUA.g, c.b * COR_AGUA.b, c.a))
+			_agua_img[kw] = iw
+	return _agua_img[kw]
+
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
 	var pisos := PisoRural.new()
@@ -810,7 +838,9 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				Vector2i(110,23),Vector2i(110,24),Vector2i(111,24)]:
 			terra.erase(c)
 	if L.salas.has("farol"):
+		vale_ilha.margens(L,terra)
 		serra_ilha.contornar_raizes(L,terra)
+		Cabeceira.contorno(terra)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
 	var trilha := Servico.trilha_lago(L).duplicate()
@@ -832,7 +862,8 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var agua: Callable = func(c: Vector2i) -> bool:
 		return L.terreno(c) == "w" or (extensao and (Rect2i(122,64,3,3).has_point(c)
 			or Rect2i(42,20,2,2).has_point(c) or Rect2i(39,13,2,1).has_point(c)
-			or Rect2i(7,59,2,2).has_point(c) or Rect2i(67,2,3,1).has_point(c)))
+			or Rect2i(7,59,2,2).has_point(c) or Rect2i(67,2,3,1).has_point(c)
+			or (c.x == L.w and c.y in [3,4])))
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
@@ -857,19 +888,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				praia.compor(base,pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
-				if not _agua_img.has(kw):
-					var tw: Texture2D = _tile_lagoa(kw)
-					if tw == null:
-						_agua_img[kw] = null
-					else:
-						var iw: Image = tw.get_image().duplicate()
-						iw.convert(Image.FORMAT_RGBA8)
-						for y in range(iw.get_height()):
-							for x in range(iw.get_width()):
-								var c: Color = iw.get_pixel(x, y)
-								iw.set_pixel(x, y, Color(c.r * COR_AGUA.r, c.g * COR_AGUA.g, c.b * COR_AGUA.b, c.a))
-						_agua_img[kw] = iw
-				var iwt: Variant = _agua_img[kw]
+				var iwt := _imagem_agua(kw)
 				if iwt != null:
 					var desembarque:bool=i>=4 and i<=19 and j>=54 and j<=64 and vertices_foz.has(Vector2i(i,j))
 					if kw!="uuuu" and (desembarque or (ponta and i>=99 and i<=127 and j>=52 and j<=68 and Restinga.praia(i,j))):
@@ -1008,6 +1027,12 @@ func _desenha_terreno() -> void:
 	if _grama_tex == null or chave_terreno != _grama_chave:
 		_grama_tex = _compoe_grama(L)
 		_grama_chave = chave_terreno
+	if _cabeceira != null:
+		var origem := Vector2(Cabeceira.OESTE,-Cabeceira.ALTURA)*T
+		var alto := Rect2(0,0,_cabeceira.get_width(),Cabeceira.ALTURA*T)
+		var lado := Rect2((L.w-Cabeceira.OESTE)*T,Cabeceira.ALTURA*T,(Cabeceira.LESTE-L.w)*T,Cabeceira.SUL*T)
+		terreno.draw_texture_rect_region(_cabeceira,Rect2(origem,alto.size),alto)
+		terreno.draw_texture_rect_region(_cabeceira,Rect2(origem+lado.position,lado.size),lado)
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
 	ninfeias.queue_redraw()
@@ -1510,6 +1535,22 @@ func _atualizar_mira_solo() -> void:
 var gesto_horta := preload("res://scripts/world/gesto_horta.gd").new()
 var janela := preload("res://scripts/world/janela_view.gd").new()
 
+## A visibilidade depende da data, do benefício da clareira e dos
+## pontos colhidos. O dicionário é alterado no lugar, até no mesmo dia.
+func _atualizar_safra() -> void:
+	var estado := [sim.lay, sim.day, sim.prazo_pomar(), sim.flores_colhidas]
+	if estado == _safra_vista:
+		return
+	_safra_vista = estado.duplicate(true)
+	for i in range(_flores.size()):
+		_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
+	for pm in _pomares:
+		var com: bool = sim.fruta_disponivel(String(pm.id))
+		var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
+		if pm.sp.texture != alvo_tx:
+			pm.sp.texture = alvo_tx
+			_alinhar_sombra_cenario(pm.sp)
+
 func atualizar(dt: float) -> void:
 	if sim == null:
 		return
@@ -1573,6 +1614,9 @@ func atualizar(dt: float) -> void:
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = (Vector2(foco_camera) if foco_camera != null else pos_visual(sim.pos)).round()
+		if sim.loc=="fazenda" and (camera.offset!=Vector2.ZERO or (camera.position.y<10*T and camera.position.x>94*T)) and sim.lay.salas.has("farol"):
+			var subida := Vector2.ZERO if foco_camera != null else Cabeceira.desvio(camera.position,vp)
+			if camera.offset != subida: camera.offset = subida
 	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
 	if sim.estacao() == 2 and sim.day != _dia_folhas:
 		_dia_folhas = sim.day
@@ -1588,16 +1632,8 @@ func atualizar(dt: float) -> void:
 		terreno.material.set_shader_parameter("reflexo",0.095 if sim.clima == "sol" else 0.025)
 		_loc_clima = sim.loc
 		clima_view.definir(sim.clima if _exterior_visivel() else "")   # MM15-A: com interior continuo o exterior segue visivel (chuva fora, teto dentro)
-	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)
 	if _exterior_visivel():
-		for i in range(_flores.size()):
-			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
-		for pm in _pomares:
-			var com: bool = sim.fruta_disponivel(String(pm.id))
-			var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
-			if pm.sp.texture != alvo_tx:
-				pm.sp.texture = alvo_tx
-				_alinhar_sombra_cenario(pm.sp)
+		_atualizar_safra()
 	# Iluminação por localização, desacoplada de arte e colisão.
 	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
@@ -1898,6 +1934,7 @@ func mostrar_local(loc: String) -> void:
 		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
 	_vegetacao_sazonal(exterior)
 	_obras_vistas.clear()
+	_safra_vista.clear()
 	_coletas_vistas.clear() # A troca de sala redefine a visibilidade de cada objeto.
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)

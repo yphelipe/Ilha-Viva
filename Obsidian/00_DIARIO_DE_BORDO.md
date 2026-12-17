@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T20:31-03:00 · f97adef9
+
+Revisão das oito regiões. Comparar 2da1896c e a casa a 1×. Separar a clareira da subida, ligar a queda ao rio, distinguir os alvos do pasto, a padaria e a faixa do farol. Preservar as dez ligações e medir marcha antes e depois. Só acervo, sem geração.
+
 ### 2026-12-17T18:33-03:00 · 52691a53
 
 Ilha · 2764dbe3 e 52691a53. Quatro faces livres na placa da venda. 78 sombras sem corte, riacho com 48 lançamentos válidos por maré e passadiço conferido na baixa e na alta. Saldo mantido.
