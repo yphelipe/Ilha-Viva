@@ -591,6 +591,15 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log
           grep -qx MATA_BAOBAS_OK mata.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mata.log; then exit 1; fi
+      - name: "Ilha • dez trilhas, pistas, migração e travessias nas duas marés"
+        run: |
+          for prova in res://scripts/tests/test_trilhas_ilha.gd res://scripts/tests/pistas_ilha_tests.gd "$PWD/tools/centro_ilha_colisoes.gd"; do
+            XDG_DATA_HOME="$(mktemp -d)" timeout 120 "$GODOT" --headless --path godot -s "$prova" 2>&1 | tee -a ilha.log
+          done
+          grep -qx 'SENTIDOS 20' ilha.log
+          grep -Eq '^PISTAS_ILHA checks=[1-9][0-9]* falhas=0$' ilha.log
+          grep -Eq '^CENTRO_ILHA travessias=120 .* falhas=0$' ilha.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ilha.log; then exit 1; fi
       - name: "MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/rebanho_tests.gd 2>&1 | tee rebanho.log

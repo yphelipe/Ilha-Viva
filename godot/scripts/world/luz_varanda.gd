@@ -11,7 +11,7 @@ const CASAS := {
 	"padaria": [Vector2i(118,98),Vector2(81,92),71.0,0.62,5],
 	"moinho": [Vector2i(96,88),Vector2(58,83),61.0,0.54,6],
 	"casa_teo": [Vector2i(108,76),Vector2(36,66),68.0,0.72,2],
-	"mercearia": [Vector2i(120,97),Vector2(74,86),80.0,0.72,3],
+	"mercearia": [Vector2i(124,96),Vector2(87,85),80.0,0.72,3],
 }
 const VIDRO := """
 shader_type canvas_item;
@@ -61,8 +61,8 @@ void fragment(){
 		janela=(dentro(p,vec4(38.,25.,45.,36.))||dentro(p,vec4(10.,50.,15.,61.))) && base.r<0.10 && base.g<0.11 && base.b<0.13;
 		alto=(66.-p.y)/20.;
 	}else{
-		// Fachada p21 (120x97): vitrine sob o toldo, janela do frontao e janela lateral; vidro verde-azulado.
-		janela=(dentro(p,vec4(22.,62.,52.,76.))||dentro(p,vec4(44.,24.,56.,37.))||dentro(p,vec4(102.,64.,108.,75.))) && base.g>base.r+0.03 && base.b>base.r+0.03 && base.b<0.45;
+		// Praça do Poço. Vãos da água-furtada e da vitrine.
+		janela=(dentro(p,vec4(12.,63.,59.,70.))||dentro(p,vec4(83.,25.,91.,34.))) && base.r<0.20 && base.g<0.18 && base.b<0.14;
 		alto=(76.-p.y)/16.;
 	}
 	vec3 calor=mix(vec3(0.94,0.49,0.19),vec3(1.0,0.87,0.53),clamp(alto,0.,1.));

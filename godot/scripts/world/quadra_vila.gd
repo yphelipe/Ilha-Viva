@@ -134,14 +134,14 @@ func montar(w:Object):
 	# pertence à feira e continua legível mesmo após o fim do turno.
 	var loja:=corpo(w,"mercearia")
 	estrado(w.terreno,Vector2i(44*16,17*16-3),8,"loja",7)
-	# Lote 21: a fachada PixelLab ja traz as caixas de produce sob o toldo; a pilha antiga de caixas cobria a porta e foi retirada.
+	# Ilha 1712: a fachada PixelLab ja traz as caixas de produce sob o toldo; a pilha antiga de caixas cobria a porta e foi retirada.
 	meada=anexar(loja,"malha_pendente_mm48",16,-35)
 	meada.self_modulate=Color(1.5,0.65,0.8)
 	vaso=anexar(loja,"oficio_rota_muda",112,-30)
 	vaso.visible=false
 	# Sacaria encostada a direita da porta, sob a placa (soleira livre).
-	sacaria=anexar(loja,"oficio_rua_safra",100,-27)
-	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
+	sacaria=anexar(loja,"oficio_rua_safra",106,-31)
+	veneziana=anexar(loja,"kit_oficina_rosto",15,-33,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
 	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
 	# O estrado sob o peixe usa as tábuas lavadas. M04 (adendo 2): a casa do Teo foi assentada no chão

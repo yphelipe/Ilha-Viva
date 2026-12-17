@@ -8,7 +8,7 @@ const Origens = preload("res://scripts/sim/origens.gd")
 const FACHADAS := {"casa":"casa","mercearia":"mercearia","oficina":"oficina","casa_teo":"teo",
 	"padaria":"padaria","moinho":"moinho","trancado":"trancado","secagem":"secagem",
 	"estufim":"estufim","entreposto":"entreposto","tinturaria":"tinturaria","cura":"cura","apiario":"apiario"}
-const ANEXOS := {"galinheiro":"Galinheiro","celeiro":"Celeiro","estufa":"Estufa","cabana":"Beneficiamento","ruina":"Ruína"}
+const ANEXOS := {"galinheiro":"Galinheiro","celeiro":"Celeiro","estufa":"Estufa","cabana":"Beneficiamento","ruina":"Ruína","farol_1712":"Farol"}
 const JANELA := Vector2(384,168)
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
@@ -41,6 +41,7 @@ var afastar: Button
 var legenda: Label
 var localizacao: Label
 var moldura: NinePatchRect
+var trilhas: Button
 var partida := Vector2.ZERO
 var inicio := Vector2.ZERO
 var dedo := -2
@@ -48,16 +49,24 @@ var arraste := false
 var nomes := true
 var _montado := false
 
-func montar(m: CanvasLayer, solo: Texture2D) -> void:
-	name="MapaIlha"
+## A carta de trilhas e o mapa usam o mesmo terreno e os marcos da partida.
+static func posicao_mundo(o:Dictionary,spec:Dictionary,tam:Vector2) -> Vector2:
+	var base := Vector2(o.x+float(spec.get("ox",0))/16.0,o.y+1-tam.y)
+	if spec.get("ancora","pe")=="pe":
+		base.x = o.x-(tam.x-1)*0.5
+	if o.tipo=="mercearia":
+		base.y += 5.0/16.0
+	return base
+
+func preparar(m: CanvasLayer, solo: Texture2D, janela: Vector2) -> void:
 	menu=m
 	s=m.sim
-	size=JANELA
+	size=janela
 	clip_contents=true
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	grade=Vector2(s.lay.w,s.lay.h)
-	geral=minf(JANELA.x/grade.x,JANELA.y/grade.y)
+	geral=minf(size.x/grade.x,size.y/grade.y)
 	escala=geral
 	_limitar()
 	jogador=s.celula() if s.loc=="fazenda" else s.lay.portal_sala(s.loc).get("retorno",s.lay.spawn)
@@ -87,14 +96,14 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 		if not s.lay.ativo(o.id) or not World.SPRITES.has(o.tipo):
 			continue
 		var sede: bool=FACHADAS.has(o.tipo) or ANEXOS.has(o.tipo)
-		if not sede and o.tipo not in World.Paisagem.COPAS:
+		if not sede and o.tipo not in World.Paisagem.COPAS and o.tipo not in ["poco","baoba_duplo_1712"]:
 			continue
 		var spec: Dictionary=World.SPRITES[o.tipo]
 		var tex:=Art.tex(spec.arte)
 		if tex==null:
 			continue
 		var tam:=tex.get_size()/16.0
-		var pos:=Vector2(o.x,o.y+1)-Vector2(-float(spec.get("ox",0))/16.0 if sede else (tam.x-1)*0.5,tam.y)
+		var pos:=posicao_mundo(o,spec,tam)
 		if sede and not o.get("gatilhos",[]).is_empty():
 			var porta: Dictionary = o.gatilhos[0]
 			var acesso := Vector2i(o.x+porta.dx, o.y+porta.dy+1)
@@ -104,7 +113,38 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 			if not s.lay.bloqueada(acesso):
 				fachadas.append({"rect":Rect2(pos,tam),"id":id,"c":acesso,"nome":ANEXOS.get(o.tipo,"")})
 		marcos.append([tex,pos,tam,sede])
+	# Marcos montados pelo cenário fora da lista de edifícios. Mesmos pontos
+	# físicos, reduzidos pela escala de cartografia da M08 e sem novos alvos.
+	_marco("escarpa", Vector2(103*16+10,68),true)
+	_marco("gruta", Vector2(108*16-3,64),true)
+	_marco("cachoeira", Vector2(112*16+8,81),true)
+	_marco("ponte_alta", Vector2(66*16,27),false,Rect2(0,0,80,24))
+	_marco("arco_praca", Vector2(648,309),false,Rect2(0,0,80,30))
+	_marco("arco_praca", Vector2(648,339),false,Rect2(0,16,80,14))
+	_marco("arco_praca", Vector2(648,353),false,Rect2(0,30,80,26))
+	var cheia := int(s.Mares.alta(s))
+	_marco("passadico", Vector2(7*16,59*16-2),false,Rect2(0,0,32,40-4*cheia))
+	_marco("frente_pier", Vector2(122*16,64*16),false,Rect2(0,10,48,17))
+	_marco("frente_pier", Vector2(122*16,64*16+17),false,Rect2(0,0,48,56-6*cheia))
 	marcos.sort_custom(func(a,b):return a[1].y+a[2].y < b[1].y+b[2].y)
+
+func _marco(id:String, pos:Vector2, pe:bool, regiao:Rect2=Rect2()) -> void:
+	var tex:=Art.tex("sprites/"+id+"_1712")
+	if tex==null:
+		return
+	if regiao.has_area():
+		var trecho:=AtlasTexture.new()
+		trecho.atlas=tex
+		trecho.region=regiao
+		tex=trecho
+	var tam:=tex.get_size()
+	if pe:
+		pos-=Vector2(tam.x*0.5,tam.y)
+	marcos.append([tex,pos/16.0,tam/16.0,true])
+
+func montar(m: CanvasLayer, solo: Texture2D) -> void:
+	name="MapaIlha"
+	preparar(m,solo,JANELA)
 	# Seis controles completos na faixa lateral de 168 px quando há pista.
 	var buscar_teo:bool=not s.pesca_liberada() and s.prog.stats.has(s.Primeiros.PISTA)
 	aproximar=_botao("mais","+",Vector2(388,0),Vector2(28,28),zoom.bind(2.0))
@@ -116,6 +156,7 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 			escolher(s.Primeiros.local_teo(s),"",false,"Teo","Fale com Teo" if s.vizinhos.presente("teo") else "Entre na casa de Teo")
 			menu.status.text=s.Primeiros.onde(s))
 	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),ver_lista)
+	trilhas=_botao("trilhas","Trilhas",Vector2(0,122),Vector2(40,28),ver_lista.bind("trilhas_ilha"))
 	pistas_capitulo = Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else Origens.continuacao(s).get("alvos",[])
 	if not pistas_capitulo.is_empty():
 		pista=pistas_capitulo[0].celula
@@ -181,15 +222,15 @@ static func _apos_desenho(dados:Dictionary)->void:
 	RenderingServer.frame_post_draw.connect(func():
 		print("ILHA_VIVA_M08 ",JSON.stringify(dados)),CONNECT_ONE_SHOT)
 
-func ver_lista()->void:
+func ver_lista(aba:String="rotas")->void:
 	# A consulta é local ao menu. Não alterar a orientação da partida.
 	menu.vista_mapa={"alvo":alvo,"id":"" if previa.destino==Guia.MARCA else previa.destino,
 		"horta":previa.caderno=="horta","nome":previa.nome_marca,"chegada":previa.ao_chegar,
 		"escala":escala,"origem":origem,"nomes":nomes}
-	menu._ir("rotas")
+	menu._ir(aba)
 
 func _botao(id:String,t:String,p:Vector2,tam:Vector2,funcao:Callable) -> Button:
-	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false,id=="lista")
+	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false,id in ["lista","trilhas"])
 	b.name="mapa_"+id
 	for est in ["normal","hover","pressed","disabled","focus"]:
 		var fundo:=b.get_theme_stylebox(est)
@@ -262,6 +303,7 @@ func _draw() -> void:
 		var ocupados: Array[Rect2]=[]
 		if moldura.visible:
 			ocupados.append(moldura.get_rect())
+			ocupados.append(trilhas.get_rect())
 		# No detalhe, o nome fica ao lado da fachada, não sobre o telhado.
 		for f in fachadas:
 			var predio:=Rect2(f.rect.position*escala-origem,f.rect.size*escala)
@@ -401,17 +443,24 @@ func apontar(p:Vector2) -> void:
 	elif Rect2(Vector2.ZERO,grade).has_point(mundo):
 		escolher(Vector2i(mundo.floor()))
 
-func escolher(c:Vector2i,id:String="",horta:bool=false,titulo:String="Marcação",chegada:String="") -> void:
+func escolher(c:Vector2i,id:String="",horta:bool=false,titulo:String="Marcação",chegada:String="",norte:bool=false) -> void:
 	alvo=c
 	caminho.clear()
-	if id=="":
+	if not horta and id==s.guia.destino and not s.guia.etapas.is_empty():
+		previa.pela_ponte(s,jogador,id,s.guia.etapas)
+	elif norte:
+		previa.pela_ponte(s,jogador,id)
+	elif id=="":
 		previa.marcar(s,c,titulo,chegada)
 	else:
 		previa.definir(s,id,horta)
 		if previa.caderno=="horta":
 			alvo=s.Hortas.LOCAIS[id][0]
 	var a:=jogador
-	if previa.distancias.has(a):
+	if not previa.etapas.is_empty():
+		for passo in previa.desvio:
+			caminho.append(passo)
+	elif previa.distancias.has(a):
 		caminho.append(a)
 		while a!=alvo:
 			var prox:=a
@@ -428,6 +477,11 @@ func escolher(c:Vector2i,id:String="",horta:bool=false,titulo:String="Marcação
 	queue_redraw()
 	if _montado:_prova_android("alvo")
 
+static func distancia(passos:int) -> String:
+	if passos<0: return "Sem passagem"
+	if passos==0: return "Você está aqui"
+	return "1 casa" if passos==1 else "%d casas" % passos
+
 func _atualizar() -> void:
 	var local:String=s.lay.regiao(jogador).get("nome","Ilha") if s.loc=="fazenda" else s.lay.sala_dados(s.loc).get("nome",s.loc.capitalize())
 	selecionar.disabled=caminho.is_empty()
@@ -435,6 +489,7 @@ func _atualizar() -> void:
 	afastar.disabled=escala==geral
 	aproximar.disabled=escala>=12
 	moldura.visible=escala==geral and -origem.x>=moldura.size.x
+	trilhas.visible=moldura.visible
 	var nivel: String="Ilha" if escala==geral else ("Bairro" if escala<12 else "Rua")
 	localizacao.text="%s · %s" % [local,nivel]
 	legenda.text="Toque em um destino"
@@ -445,7 +500,7 @@ func _atualizar() -> void:
 			legenda.text="Sem passagem até esse ponto"
 			menu.status.text="Escolha um trecho livre ou a entrada do edifício."
 		else:
-			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
+			legenda.text="%s · %s" % [nome,distancia(caminho.size()-1)]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
 			if previa.destino=="tinturaria":
 				menu.status.text="6 às 22h · "+s.Tinturaria.pista(s)
@@ -462,7 +517,7 @@ func _atualizar() -> void:
 			elif previa.destino in Guia.COSTA:
 				menu.status.text="Ao chegar, fique ao sul e use a mão para cima."
 			elif previa.ao_chegar != "":
-				menu.status.text="Ao chegar, vire para cima e examine com a mão livre." if previa.ao_chegar=="Chegou · Mão para cima" else "Ao chegar   ·   "+previa.ao_chegar
+				menu.status.text="Ao chegar, vire para cima e examine com a mão livre." if previa.ao_chegar=="Chegou · Mão para cima" else "Ao chegar   ·   "+previa.ao_chegar.trim_prefix("Chegou · ")
 	if pistas_capitulo.size()>1:
 		if alvo.x<0:
 			legenda.text="Escolha uma pista"
@@ -473,7 +528,9 @@ func _atualizar() -> void:
 func guiar() -> void:
 	if caminho.is_empty():
 		return
-	if previa.destino==Guia.MARCA and previa.nome_marca=="Teo":
+	if not previa.etapas.is_empty():
+		s.guia.pela_ponte(s,jogador,previa.destino,previa.etapas)
+	elif previa.destino==Guia.MARCA and previa.nome_marca=="Teo":
 		s.Primeiros.guiar(s)
 	elif previa.destino==Guia.MARCA:
 		s.guia.marcar(s,alvo,previa.nome_marca,previa.ao_chegar)

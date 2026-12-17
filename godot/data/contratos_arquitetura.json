@@ -2646,6 +2646,49 @@
      ]
     }
    ]
+  },
+  "farol": {
+   "funcao": "Farol e leitura de maré",
+   "implantacao": "Ponta leste, ao norte do píer.",
+   "relacao_fachada": "Entrada axial sob a lanterna. Volta à alameda de pedra [124,62].",
+   "expansao": "Manter livres os dois flancos de acesso à óptica.",
+   "evidencia_projeto": "tools/percurso_sul_ilha.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "lanterna",
+      "uso": "Leitura de sinais e cartas da costa",
+      "seed": [
+       5,
+       6
+      ]
+     }
+    ],
+    "portas_internas": [],
+    "justificativa_integrada": "O faroleiro precisa ver a mesa de marés e a lente no mesmo posto de vigia."
+   },
+   "zonas": [
+    {
+     "id": "lente",
+     "uso": "Óptica",
+     "acessos": [
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "cartas",
+     "uso": "Cartas náuticas",
+     "acessos": [
+      [
+       3,
+       5
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

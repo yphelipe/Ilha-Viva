@@ -830,6 +830,8 @@ from rota_mudas import montar as montar_mudas
 montar_mudas(mapa)
 from vila21 import montar as montar_vila21
 montar_vila21(mapa)
+from oito_ilha import montar as montar_ilha
+montar_ilha(mapa)
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 

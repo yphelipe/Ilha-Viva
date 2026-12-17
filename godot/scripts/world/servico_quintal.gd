@@ -71,7 +71,7 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 		Vector2i(68,22),Vector2i(73,21),Vector2i(73,22),Vector2i(74,22),Vector2i(75,22)]
 	_piso(terreno,_barro,campina,lay).self_modulate.a = 0.72
 	_piso(terreno,mats.praca,[Vector2i(65,20),Vector2i(66,20),Vector2i(66,21)],lay).self_modulate.a = 0.70
-	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
+	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
 	_piso(terreno,mats.praca,vila,lay)
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
 

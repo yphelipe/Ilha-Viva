@@ -45,6 +45,10 @@ var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
 var encosta_view:=preload("res://scripts/world/encosta_view.gd").new()
 var rota:=preload("res://scripts/world/rota_view.gd").new()
 var serra_view:=preload("res://scripts/world/serra_view.gd").new()
+const TorrePonta = preload("res://scripts/world/torre_ponta.gd")
+var centro_ilha:=preload("res://scripts/world/centro_ilha.gd").new()
+var sul_ilha:=preload("res://scripts/world/sul_ilha.gd").new()
+var serra_ilha:=preload("res://scripts/world/serra_ilha.gd").new()
 var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
@@ -125,7 +129,7 @@ const SPRITES := {
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
 	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
-	"mercearia": {"arte": "sprites/fachada_mercearia_p21", "ancora": "canto", "ox": 12},
+	"mercearia": {"arte": "sprites/venda_verde_1712", "ancora": "canto", "ox": 9},
 	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
 	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
@@ -151,7 +155,10 @@ const SPRITES := {
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
-	"poco": {"arte": "sprites/poco_f1", "ancora": "canto", "montagem": true},
+	"poco": {"arte": "sprites/poco_praca_1712", "ancora": "canto"},
+	"baoba_duplo_1712": {"arte": "sprites/baoba_duplo_1712", "ancora":"pe"},
+	"farol_1712": {"arte": "sprites/farol_1712", "ancora":"pe"},
+	"cerca_vale_1712": {"arte": "sprites/cerca_vale_1712", "ancora":"pe"},
 	"banco": {"arte": "sprites/banco_f1", "ancora": "canto"},
 	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
@@ -267,6 +274,9 @@ const SOMBRAS := {
 	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
 	"estufa": {"rx": 40.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"galhada": {"rx": 9.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
+	"baoba_duplo_1712": {"rx": 21.0, "ry": 5.0, "a": 0.26, "dy": -2.0},
+	"farol_1712": {"rx": 21.0, "ry": 4.0, "a": 0.24, "dy": -1.0},
+	"cerca_vale_1712": {"rx": 23.0, "ry": 2.0, "a": 0.17, "dy": -1.0},
 	"poco": {"rx": 14.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"banco": {"rx": 14.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
@@ -405,6 +415,7 @@ func iniciar(s: Object) -> void:
 			sp.position = Vector2(float(int(o.x) * T) + T * 0.5 - w * 0.5, base_y - h)
 		else:
 			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
+		if o.tipo == "mercearia": sp.position.y += 5 # fim do alfa em y=90
 		sp.y_sort_enabled = false
 		if not capim_pomar:
 			_variar(sp, o, w)
@@ -454,7 +465,7 @@ func iniciar(s: Object) -> void:
 		if o.id=="entreposto": rota.por(sp,"claraboia",48,31)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
-		if o.tipo in Paisagem.COPAS or Paisagem.folhagem_manejo(o):
+		if o.tipo == "baoba_duplo_1712" or o.tipo in Paisagem.COPAS or Paisagem.folhagem_manejo(o):
 			paisagem.registrar(sp,base_y)
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
@@ -538,6 +549,10 @@ func iniciar(s: Object) -> void:
 		_alinhar_sombra_cenario(feira_vila.caixa)
 	if objetos_nodes.has("hibisco_q0"): oficio_view.montar(self)
 	if objetos_nodes.has("cabo_hibisco_120_47"): florada_view.montar(self)
+	if sim.lay.salas.has("farol"):
+		centro_ilha.montar(self)
+		sul_ilha.montar(self)
+		serra_ilha.montar(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -810,7 +825,12 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var pedras: Dictionary = _acabamentos().get("praca",{})
 	var pedra := func(c: Vector2i) -> bool: return trilha.get(c,false)
 	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)
-	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
+	# A passarela e as pontes são sólidas na simulação. A água continua sob as tábuas.
+	var extensao: bool = L.salas.has("farol")
+	var agua: Callable = func(c: Vector2i) -> bool:
+		return L.terreno(c) == "w" or (extensao and (Rect2i(122,64,3,3).has_point(c)
+			or Rect2i(42,20,2,2).has_point(c) or Rect2i(39,13,2,1).has_point(c)
+			or Rect2i(7,59,2,2).has_point(c) or Rect2i(67,2,3,1).has_point(c)))
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
@@ -831,7 +851,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 							continue
 						var recorte := Rect2i(Vector2i(canto) * (T/2),Vector2i(T/2,T/2))
 						base.blend_rect(pedras[kp],recorte,pos + recorte.position)
-			if ponta and ((i>=99 and i<=123 and j>=52 and j<=68) or (i==98 and j in [60,61])):
+			if ponta and ((i>=99 and i<=127 and j>=52 and j<=68) or (i==98 and j in [60,61])):
 				praia.compor(base,pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
@@ -850,7 +870,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				var iwt: Variant = _agua_img[kw]
 				if iwt != null:
 					var desembarque:bool=i>=4 and i<=19 and j>=54 and j<=64 and vertices_foz.has(Vector2i(i,j))
-					if kw!="uuuu" and (desembarque or (ponta and i>=99 and i<=123 and j>=52 and j<=68 and Restinga.praia(i,j))):
+					if kw!="uuuu" and (desembarque or (ponta and i>=99 and i<=127 and j>=52 and j<=68 and Restinga.praia(i,j))):
 						praia.margens.append(pos)
 						iwt=CostaVivaView.margem(iwt,kw,margem_areia)
 					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)
@@ -1587,7 +1607,12 @@ func atualizar(dt: float) -> void:
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
-	if _exterior_visivel(): mangue_view.atualizar(sim,dt)
+	if _exterior_visivel():
+		mangue_view.atualizar(sim,dt)
+		if sim.lay.salas.has("farol"):
+			centro_ilha.atualizar(self,dt)
+			sul_ilha.atualizar(self,dt)
+			serra_ilha.atualizar(self,dt)
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
@@ -1787,6 +1812,7 @@ func _no_sala(loc: String) -> Node2D:
 	elif loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
 	elif loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
 	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
+	elif loc=="farol": tx=ImageTexture.create_from_image(TorrePonta.sala(sdm))
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)
 	if exclusiva and loc in ["teo","oficina","mercearia"]: _cria_moveis(loc,sdm)
@@ -1802,11 +1828,12 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if exclusiva or loc in ["casa","aviario"]: fornada.iluminar(loc,sp)
+		if exclusiva or loc in ["casa","aviario","farol"]: fornada.iluminar(loc,sp)
 		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
 		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
+		if loc=="farol": _moveis_nodes[loc]=TorrePonta.instalar(mundo)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
 		if loc=="tinturaria": tintura.montar(no,mundo)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)

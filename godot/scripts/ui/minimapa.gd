@@ -59,12 +59,14 @@ func _marcos(s: Object) -> void:
 	for o in s.lay.objects:
 		if not busca.has_point(Vector2(o.x, o.y)) or (not Mapa.FACHADAS.has(o.tipo) and not Mapa.ANEXOS.has(o.tipo)) or not s.lay.ativo(o.id):
 			continue
+		if not Mapa.World.SPRITES.has(o.tipo):
+			continue
 		var ficha: Dictionary = Mapa.World.SPRITES[o.tipo]
 		var tex := Art.tex(ficha.arte)
 		if tex == null:
 			continue
 		var tam := tex.get_size() / Defs.TILE
-		var base := Vector2(o.x + float(ficha.get("ox", 0)) / Defs.TILE, o.y + 1 - tam.y)
+		var base := Mapa.posicao_mundo(o,ficha,tam)
 		if recorte.intersects(Rect2(base, tam)):
 			marcos.append([tex, Rect2(((base - recorte.position) * ESCALA).round(), (tam * ESCALA).round())])
 

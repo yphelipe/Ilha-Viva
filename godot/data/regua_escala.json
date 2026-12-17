@@ -695,8 +695,14 @@
    "exemplo": "muda de cultura alta/espalhada (mandioca estagio 0): maior que o broto do nabo, menor que a planta adulta"
   },
   "feno_baia": {
-   "h": [16, 16],
-   "w": [22, 22],
+   "h": [
+    16,
+    16
+   ],
+   "w": [
+    22,
+    22
+   ],
    "exemplo": "Fardo de feno junto ao anexo do celeiro. Uma célula de altura, incluindo a palha."
   },
   "celeiro": {
@@ -3393,6 +3399,204 @@
     108
    ],
    "exemplo": "derivada da fachada lote 21 (PixelLab) assentada no chao por recorte da base; protagonista de 28 px; candidata, aceite de Yan pendente."
+  },
+  "venda_verde_1712": {
+   "h": [
+    89,
+    89
+   ],
+   "w": [
+    118,
+    118
+   ],
+   "exemplo": "Lúcia. Balcão sob o toldo, porta em x49 e x50. Empena direita. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "arco_praca_1712": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    80,
+    80
+   ],
+   "exemplo": "Ponte oeste. Duas fiadas de tabuleiro sobre um arco, sem água estática. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "portal_lagoa_1712": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    53,
+    53
+   ],
+   "exemplo": "Pórtico da horta. Passagem aberta no eixo da lagoa. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "calha_nascente_1712": {
+   "h": [
+    22,
+    22
+   ],
+   "w": [
+    46,
+    46
+   ],
+   "exemplo": "Calha à altura do eixo do moinho no alto do curso. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "baoba_duplo_1712": {
+   "h": [
+    92,
+    92
+   ],
+   "w": [
+    78,
+    78
+   ],
+   "exemplo": "Clareira da Mata. Raiz de três células separada da copa. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "escarpa_1712": {
+   "h": [
+    46,
+    46
+   ],
+   "w": [
+    72,
+    72
+   ],
+   "exemplo": "Frente rochosa contínua da Serra, à esquerda da gruta. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "gruta_1712": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "Boca selada da Serra. Sem portal de outra região. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "cachoeira_1712": {
+   "h": [
+    78,
+    78
+   ],
+   "w": [
+    54,
+    54
+   ],
+   "exemplo": "Lago norte. Animação restrita à água. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "cerca_vale_1712": {
+   "h": [
+    17,
+    17
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "Pastagem do vale, três células de cerca sólida. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "raiz_mangue_1712": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    31,
+    31
+   ],
+   "exemplo": "Raízes aéreas nas duas marés da Foz. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "passadico_1712": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "Pranchas no mangue sobre o canal. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "farol_1712": {
+   "h": [
+    79,
+    79
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "Fuste e lanterna, porta central na ponta costeira. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "frente_pier_1712": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "Estacas sob o tabuleiro com três colunas livres. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "ponte_alta_1712": {
+   "h": [
+    34,
+    34
+   ],
+   "w": [
+    80,
+    80
+   ],
+   "exemplo": "Passagem da Mata. Tabuleiro de madeira, sem o rodapé de água pintada. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "torre_parede_1712": {
+   "h": [
+    48,
+    48
+   ],
+   "w": [
+    128,
+    128
+   ],
+   "exemplo": "Parede do farol com duas vigias. Viga e rodapé da mesma parede. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "torre_piso_1712": {
+   "h": [
+    64,
+    64
+   ],
+   "w": [
+    64,
+    64
+   ],
+   "exemplo": "Soalho da lanterna, grade de 16. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "torre_lente_1712": {
+   "h": [
+    40,
+    40
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "Óptica de latão na célula axial do farol. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "torre_cartas_1712": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    34,
+    34
+   ],
+   "exemplo": "Posto da carta de marés em duas células. Caixa alfa em 1×. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -3937,7 +4141,26 @@
   "sprites/fachada_mercearia_p21": "fachada_mercearia_p21",
   "sprites/fachada_casa_teo_p21": "fachada_casa_teo_p21",
   "sprites/fachada_oficina_p21": "fachada_oficina_p21",
-  "sprites/fachada_casa_teo_p21_chao": "fachada_casa_teo_p21_chao"
+  "sprites/fachada_casa_teo_p21_chao": "fachada_casa_teo_p21_chao",
+  "sprites/venda_verde_1712": "venda_verde_1712",
+  "sprites/arco_praca_1712": "arco_praca_1712",
+  "sprites/poco_praca_1712": "poco",
+  "sprites/portal_lagoa_1712": "portal_lagoa_1712",
+  "sprites/calha_nascente_1712": "calha_nascente_1712",
+  "sprites/baoba_duplo_1712": "baoba_duplo_1712",
+  "sprites/escarpa_1712": "escarpa_1712",
+  "sprites/gruta_1712": "gruta_1712",
+  "sprites/cachoeira_1712": "cachoeira_1712",
+  "sprites/cerca_vale_1712": "cerca_vale_1712",
+  "sprites/raiz_mangue_1712": "raiz_mangue_1712",
+  "sprites/passadico_1712": "passadico_1712",
+  "sprites/farol_1712": "farol_1712",
+  "sprites/frente_pier_1712": "frente_pier_1712",
+  "sprites/ponte_alta_1712": "ponte_alta_1712",
+  "sprites/torre_parede_1712": "torre_parede_1712",
+  "sprites/torre_piso_1712": "torre_piso_1712",
+  "sprites/torre_lente_1712": "torre_lente_1712",
+  "sprites/torre_cartas_1712": "torre_cartas_1712"
  },
  "regras": {
   "crescimento_monotonico": [

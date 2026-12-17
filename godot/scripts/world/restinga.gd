@@ -110,7 +110,7 @@ const Sombra=preload("res://scripts/world/sombra.gd")
 const COSTOES := [
 	[98,55,"pedra",3], [99,54,"pedra_grande",1], [100,53,"pedra",4],
 	[106,51,"pedra",4], [116,53,"pedra",7], [121,58,"pedra_grande",9],
-	[122,59,"pedra",4], [121,63,"pedra",9],
+	[122,58,"pedra",4], [121,64,"pedra",9],
 	[118,65,"pedra",5], [108,68,"pedra",3],
 	[101,66,"pedra_grande",5], [100,66,"pedra",4], [99,65,"pedra",7]
 ]

@@ -533,6 +533,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
+		if c in [Vector2i(103,10),Vector2i(104,10),Vector2i(105,10),Vector2i(107,3)] and Defs.DIRS.values().has(c-pe):
+			return _manejar_perto.bind(c,pe,sim.day)
 		if ((c in sim.Oficio.CANTEIROS or c==sim.Tramas.COSTA) and not sim.Oficio.contexto(sim,c).is_empty() or c in sim.Florada.PES or c in sim.Restinga.PLANTAS) and Defs.DIRS.values().has(c-pe):
 			return _manejar_perto.bind(c,pe,sim.day)
 		if c==sim.Florada.PLACA and Defs.DIRS.values().has(c-pe):

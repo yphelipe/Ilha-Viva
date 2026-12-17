@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const PistasIlha = preload("res://scripts/sim/pistas_ilha.gd")
 const Natureza=preload("res://scripts/sim/rotas_natureza.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 const RedesTeo=preload("res://scripts/sim/pescadores.gd")
@@ -1151,6 +1152,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c in PistasIlha.ALVOS and tool_name() == "mao":
+		var marca := PistasIlha.contexto(self,c)
+		if not marca.is_empty():
+			return marca
 	if c in Oficio.CANTEIROS or c==Tramas.COSTA:
 		var oficio:=Oficio.contexto(self,c)
 		if not oficio.is_empty(): return oficio
@@ -1603,6 +1608,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if ctx.has("marca_ilha"):
+		return PistasIlha.examinar(self,ctx)
 	if tipo=="natureza": return Natureza.usar(self,ctx)
 	if tipo=="broa": return Broa.usar(self,ctx)
 	if tipo=="reparo": return RedesTeo.usar(self,ctx)
@@ -3412,6 +3419,8 @@ static func validar(d: Variant) -> String:
 	if pg != "":
 		return pg
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
+	if not PistasIlha.validar(dados):
+		return "registro de trilha inválido"
 	if not Janela.validar(dados,int(d.dia)):
 		return "estado dos vasos da janela inválido"
 	if not Viveiro.validar(dados,int(d.dia)):
@@ -3756,6 +3765,18 @@ func de_dict(d: Variant) -> String:
 			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["estufim","entreposto","mb_mangueira_080","mb_jacaranda_115","mb_mangueira_117","mb_mangueira_118","cura","tutor_poente","tutor_leste","terreiro_cura","apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
+	# A crista, o córrego e o replantio da trilha podem ocupar o antigo
+	# apoio. Considerar a sola inteira e apenas sólidos fixos alterados,
+	# nunca um morador em movimento ou o contorno livre de um tronco.
+	if loc == "fazenda" and lay.salas.has("farol"):
+		const RAIZ := Rect2i(103,10,3,1)
+		const CORREGO := Rect2i(36,13,10,15)
+		var sola := Pegada.humano(pos)
+		for c: Vector2i in Pegada.celulas(sola):
+			if c.y <= 7 or c.y == 37 or RAIZ.has_point(c) or CORREGO.has_point(c):
+				if _bloqueada_fixa(c,sola):
+					_garantir_pe_livre()
+					break
 	vizinhos.morar(Lar.juntos(self))
 	vizinhos.preparar_residencia(loc, _celulas_do_pe() if loc != "fazenda" else [])
 	return ""

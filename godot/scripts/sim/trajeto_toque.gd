@@ -7,7 +7,7 @@ var pontos: Array[Vector2] = []
 var desvios := 0
 var origem := ""
 const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario",
-	"estufa","celeiro","tinturaria","trancado","secagem","remendos","padaria","moinho","apiario"]
+	"estufa","celeiro","tinturaria","trancado","secagem","remendos","padaria","moinho","apiario","farol"]
 
 static func bloqueada(s:Object,c:Vector2i)->bool:
 	return s.lay.bloqueada(c) if s.loc=="fazenda" else s.lay.sala_bloqueada(c,s.loc)

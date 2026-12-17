@@ -6,6 +6,7 @@ const N=preload("res://scripts/sim/rotas_natureza.gd")
 var plantas:Array[Sprite2D]=[]
 var bancos:Array[Sprite2D]=[]
 var copas:Array[Sprite2D]=[]
+var rizoforas:Array[Sprite2D]=[]
 var caranguejo:Sprite2D
 var estacas:Array[Sprite2D]=[]
 var tempo:=0.0
@@ -58,7 +59,10 @@ func montar(w:Object):
 		var base:=preload("res://scripts/world/sombra.gd").new(27 if c.y==928 else 20,6,0.34)
 		base.position=c
 		chao.add_child(base)
+	var curva: bool = w.sim.lay.salas.has("farol") and Art.existe("sprites/passadico_1712")
 	for pos in [Vector2i(18,56),Vector2i(8,60)]:
+		if curva and pos.x==8:
+			continue # o passadiço sul é uma peça inteira apoiada sobre o canal
 		var piso:=plantar(chao,"passarela",pos.x*16,pos.y*16+8)
 		piso.offset=Vector2(-26,-12)
 		piso.rotation=PI/2
@@ -69,11 +73,18 @@ func montar(w:Object):
 	plantar(chao,"passarela",11*16+8,58*16)
 	for c in [Vector2i(161,933),Vector2i(205,933),Vector2i(258,933),Vector2i(306,933),
 			Vector2i(279,891),Vector2i(307,891),Vector2i(119,956),Vector2i(120,997),Vector2i(146,997)]:
+		if curva and c.x<150:
+			continue
 		encontro(chao,c.x,c.y)
 	for xy in [Vector2i(270,897),Vector2i(188,923),Vector2i(149,969)]:
+		if curva and xy.x==149:
+			continue
 		plantar(mundo,"pontal",xy.x,xy.y)
 	for xy in [Vector2i(80,935),Vector2i(192,989),Vector2i(61,1069),Vector2i(192,894),Vector2i(259,963)]:
-		copas.append(plantar(mundo,"rizofora",xy.x,xy.y))
+		var arvore:=plantar(mundo,"rizofora",xy.x,xy.y)
+		copas.append(arvore)
+		if xy.y in [935,989,963]:
+			rizoforas.append(arvore)
 	for xy in [Vector2i(47,978),Vector2i(153,891),Vector2i(167,1052),Vector2i(219,960)]:
 		copas.append(plantar(mundo,"toiceira",xy.x,xy.y))
 	# Arbustos salinos na borda oposta à coleta. As raízes ficam na água,

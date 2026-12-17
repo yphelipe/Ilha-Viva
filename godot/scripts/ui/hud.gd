@@ -12,6 +12,7 @@ const PASSO_AVISO := 16.0
 var _esquerda := false
 var _topo := Rect2()
 var _alcance_direito := 0.0
+var _farol := Rect2()
 var sim: Object
 var raiz: Control
 var rotulo_ctx: Label
@@ -41,7 +42,7 @@ var _fade_campo: Tween
 var _recusa_alcance := false
 var _faixa_superior := false
 var _sala_avisos := ""
-const SALAS_AVISOS := ["casa","aviario","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
+const SALAS_AVISOS := ["casa","farol","aviario","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
 	"tinturaria","estufim","entreposto","cura","apiario","estufa","celeiro","oficina"]
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
@@ -81,6 +82,9 @@ func iniciar(s: Object, f: Font) -> void:
 	leitura.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	leitura.hide()
 	for objeto in sim.lay.objects:
+		if objeto.get("tipo") == "farol_1712":
+			# A torre de 3×5 células fica no limite de rolagem da câmera.
+			_farol = Rect2((objeto.x-1)*Defs.TILE,(objeto.y-4)*Defs.TILE,3*Defs.TILE,5*Defs.TILE)
 		for g in objeto.get("gatilhos", []):
 			if g.get("tipo") == "ler" and not String(g.get("texto","")).is_empty():
 				_placas[g.texto] = true
@@ -157,6 +161,13 @@ func _atualiza_topo(pos_tela: Vector2) -> void:
 	# quando o jogador anda junto ao limite da câmera.
 	var folga := 16.0 if _esquerda else 0.0
 	var esquerda := pos_tela.x > raiz.size.x - _alcance_direito - 24.0 - folga and pos_tela.y < _topo.end.y + 32.0 + folga
+	# No extremo da praia o jogador já não está centrado. Liberar a luz
+	# e a entrada quando o relógio as cobriria, sem deslocar os botões.
+	if not esquerda and _farol.has_area() and sim.loc == "fazenda" and sim.pos.x + raiz.size.x > _farol.position.x:
+		var torre := _farol
+		torre.position += pos_tela - sim.pos
+		var direita := Rect2(raiz.size.x - _alcance_direito, 0, _alcance_direito, _topo.end.y)
+		esquerda = torre.intersects(direita.grow(folga))
 	if esquerda != _esquerda:
 		_esquerda = esquerda
 		_posiciona_relogio()
