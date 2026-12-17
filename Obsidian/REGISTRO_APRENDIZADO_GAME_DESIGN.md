@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## 17/12/2026 · M09 · O dedo e o primeiro dia de cultivo
+
+As vistas 16, 24 e 76 das 83 referências orientaram a separação entre planta, corredor e borda. A comparação com a casa em 1× e HUD revelou um problema na fileira de abóbora de outono. A primeira imagem já ultrapassava o espaço de plantio e disfarçava a rega. O jogo agora separa a semeadura do broto e mede o contraste sob a própria semente, além do sulco vazio. A previsão de custo segue o toque mesmo quando o alvo é bloqueado. [Comparações, método e resultados](M09_DESEMPENHO.md).
+
 ## 16/12/2026 · O primeiro peixe e a última conquista
 
 **Observação.** No [vídeo estudado](REFERENCIA_JORNADA.md#continuidade), o medidor do jogo mostra 100% às 03:01:31. O contador sobreposto ainda indica 48/49. A fazenda aparece com controles às 03:06:30. São marcos distintos. Em Ilha Viva, o código também distingue capturar, vender e entregar o peixe. O quadro consulta a mesma vaga de pedido que o restante da vila.

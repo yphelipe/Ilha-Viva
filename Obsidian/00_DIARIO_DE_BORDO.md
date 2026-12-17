@@ -24,9 +24,13 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M06 · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
-- M09 · Revisão visual em 1× e partida livre com pessoa no S23 físico. Wiki inacessível (403). Conferir resultado Android e CI da revisão no PR 42.
+- M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-17T12:37-03:00 · PR 42 · M09 · a265e748
+
+Plano de revisão. Catálogo MM40B e ZIP 16, 24, 76 para sulcos, corredores e leitura do terreno junto à varanda. O índice de imagens da Wiki devolveu 403. Rever 18 pares e vídeo, provar a mira contra obstáculos. Isolar carregamento, controlador e renderização no título e na marcha do mesmo save. Comparar várias rodadas com a265e748, exigir fidelidade de imagem, repetir a colheita e preservar os testes humanos pendentes.
 
 ### 2026-12-17T10:04-03:00 · PR 42 · M09 · 6fcc52d1
 
@@ -117,6 +121,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M09 · Solo e plantio · PARCIAL
+
+Revisão PR 42 · 66ac5007 e 11d8ab3c
+
+- A. M09_DESEMPENHO.md · revisão dos 18 pares, chuva e outono, mira e vídeo novo. As 17 provas passaram no Godot com dois ciclos completos e seis reaberturas cada.
+- B. Seis pares de perfil e dez pares de abertura no desktop. P95 do título 73,38 → 18,56 ms e da marcha 55,36 → 54,24 ms. Resultados da CI, APK e emulador no PR #42.
+- Faltou na entrega: Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 
 ### 2026-12-17 · M09 · Solo e plantio · PARCIAL
 

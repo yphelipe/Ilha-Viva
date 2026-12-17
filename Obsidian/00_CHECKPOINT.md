@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M09 · Quadro e leitura do plantio
+
+[Perfil, imagens e filme](M09_DESEMPENHO.md) · PR 42, 66ac5007 e 11d8ab3c. 17 provas de solo no Godot, mais as regressões de culturas. Cerca, tronco, água lateral e reabertura de partida. O sinal de semeadura cabe na célula de outono. Sem novas gerações. Conferir no [PR](https://github.com/yphelipe/Ilha-Viva/pull/42) o estado da CI, APK e métricas no emulador do commit publicado. Aguardar aceite de Yan e partida presencial no S23. Não houve avanço da fila.
+
 ## 17/12/2026 · M09 · Revisão no PR 42
 
 [Terra, brotos e medição](M09_REVISAO.md). Jogo b5ca9223 e ajuste sazonal 6fcc52d1 sobre 0e7bbce1. O primeiro ensaio falhou na comparação primavera/outono do campo. Material corrigido e os quatro locais validados no Godot. Quatro recibos reconciliados, três famílias no jogo. Saldo 152,6. Regressão de toque, centros nos três lotes, chuva e coletas. Consultar CI, pacote e comparação Android no PR 42. Preservar pendências anteriores, revisão da direção e sessão com pessoa no S23. Nenhuma missão seguinte iniciada.

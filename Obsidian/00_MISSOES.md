@@ -18,7 +18,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
-- **M09 · Solo e plantio** · Revisão visual em 1× e partida livre com pessoa no S23 físico. Wiki inacessível (403). Conferir resultado Android e CI da revisão no PR 42.
+- **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 
 ## Direção e diagnóstico
 
@@ -113,10 +113,10 @@ Registro de 2026-12-17 · PR 42 · 7c99318a
 - A. Cavar, regar, plantar e colher com bordas contínuas e solo coerente. Destacar só a célula sob a ferramenta e informar umidade, estágio e prazo. Recusar ação inválida sem consumir item ou energia.
 - B. Recarregar canteiros e conferir crescimento e virada de estação. Comparar milho e abóbora dentro e fora da janela de colheita, incluindo chuva, cantos, diagonais e transição para a estufa quando disponível. [Referência](REFERENCIA_JORNADA.md#lavoura)
 
-Registro de 2026-12-17 · PR 42 · M09 · b5ca9223
+Registro de 2026-12-17 · PR 42 · 66ac5007 e 11d8ab3c
 
-- A. [Terra e rega](M09_REVISAO.md) · 23 PNGs de três conjuntos PixelLab. Bordas e toque nos lotes de 60, 70 e 80 células. Pistas de pedra e chuva. Quatro créditos, saldo 152,6.
-- B. Duas carreiras ao dia 5, seis recargas por avatar. Estufa e viradas de estação. Partida exploratória pelos controles na janela. Prova de 2.506 estados de coleta. Medição de abertura e marcha em três APKs no PR.
+- A. M09_DESEMPENHO.md · revisão dos 18 pares, chuva e outono, mira e vídeo novo. As 17 provas passaram no Godot com dois ciclos completos e seis reaberturas cada.
+- B. Seis pares de perfil e dez pares de abertura no desktop. P95 do título 73,38 → 18,56 ms e da marcha 55,36 → 54,24 ms. Resultados da CI, APK e emulador no PR #42.
 
 ### M10 · Compra de animais · A FAZER
 

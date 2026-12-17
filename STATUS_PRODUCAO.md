@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 17/12/2026 · PR 42 · M09 parcial
+
+[Perfil e revisão de toque e cultivo](Obsidian/M09_DESEMPENHO.md) · 66ac5007 e 11d8ab3c sobre a265e748. Quadro de título mais leve. Variação na caminhada e na carga. Novos pares no outono, provas de obstáculos e filme até a colheita. [CI e Android por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). Aceite visual e experiência livre no S23 físico continuam em aberto. Sem alteração das outras missões.
+
 ## PR 42 · Revisão M09 · 17/12/2026
 
 [Jogo b5ca9223, ajuste sazonal 6fcc52d1 e evidências 1×](Obsidian/M09_REVISAO.md) · três materiais PixelLab, pistas de pedra e chuva, menos trabalho no terreno e nas coletas. [CI, APK e comparativo no mesmo emulador](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico, avaliação humana e aceite visual pendentes.
