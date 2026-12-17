@@ -1,4 +1,6 @@
-"""M09 e15759b7 × M10 no MESMO emulador descartável. Três pares AB, BA, AB.
+"""APK de referência × atual no mesmo emulador descartável. Três pares AB, BA, AB.
+
+ILHA_PERFIL_BASE seleciona apenas builds validadas. Sem o parâmetro fica a M09.
 
 Os APKs continuam intactos. Ambos registram o primeiro quadro, 120 quadros e
 o p50/p95 de cada marcha. Não juntar percentis de trechos como se fossem frames.
@@ -21,9 +23,13 @@ from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb, preparar
 
 PASTA = Path("perfil")
 SLOT = Path("entrada/roca.json")
-BASE = "e15759b7"
-SHA_BASE = "b8ce8a2a129e6c41bdaf510bf637aabe1f1a67fd75c181f50b972b8767fffbd5"
-BYTES_BASE = 41_794_049
+# ID de execução, SHA-256 do APK descompactado e bytes físicos do arquivo.
+REFERENCIAS = {
+    "e15759b7": (50095290446, "b8ce8a2a129e6c41bdaf510bf637aabe1f1a67fd75c181f50b972b8767fffbd5", 41_794_049),
+    "f97adef9": (50170598778, "a599c15d5704e1a2c00ceb180d47a1444ae3c00d893bb6c6389abe2fb082af3c", 41_882_676),
+}
+BASE = os.environ.get("ILHA_PERFIL_BASE", "e15759b7")
+RUN_BASE, SHA_BASE, BYTES_BASE = REFERENCIAS[BASE]
 VERSOES = (BASE, "atual")
 ORDEM = VERSOES + VERSOES[::-1] + VERSOES
 FAZENDA = "ILHA_VIVA_CENA fazenda (10, 11)"
@@ -322,11 +328,11 @@ def pacotes():
 def comparar_pacotes():
     apks, hashes = pacotes()
     base, atual = (medir_apk(apks[v]) for v in VERSOES)
-    condicao(base["bytes"] == BYTES_BASE, "Tamanho diferente da M09 validada")
+    condicao(base["bytes"] == BYTES_BASE, f"Tamanho diferente da base validada {BASE}")
     for apk in (base, atual):
         condicao(apk["abis"] == ["arm64-v8a"] and apk["permissao_internet"] is False
                  and apk["destinos_layout"] == 50 and not apk["indevidos"],
-                 "Perfil diferente do APK M09 offline ARM64 com 50 destinos")
+                 "Perfil diferente do APK offline ARM64 com 50 destinos")
     condicao(base["midia_sha256"]["audio"] == atual["midia_sha256"]["audio"], "Áudio alterado")
     delta = atual["bytes"] - base["bytes"]
     print(f"::notice title=M10 APK vs {BASE}::{base['bytes']} → {atual['bytes']} bytes "
@@ -347,7 +353,7 @@ def executar():
              "Sem modo avião")
     verificar_slot(json.loads(SLOT.read_bytes()))
     apks, hashes = pacotes()
-    (PASTA / "insumos.json").write_text(json.dumps(dict(apks=hashes, ordem=ORDEM,
+    (PASTA / "insumos.json").write_text(json.dumps(dict(apks=hashes, ordem=ORDEM, run_base=RUN_BASE,
         save=sha256(SLOT.read_bytes()).hexdigest(), sha=os.getenv("GITHUB_SHA")), indent=2))
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     adb("shell", "wm", "size", "540x1170")
@@ -373,6 +379,9 @@ def executar():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--run-base"]:
+        print(RUN_BASE)
+        sys.exit(0)
     if sys.argv[1:] == ["--pacotes"]:
         comparar_pacotes()
         sys.exit(0)

@@ -1,6 +1,8 @@
-"""Contratos do comparativo M09 × M10, sem adb nem dispositivo."""
+"""Contratos das duas bases no mesmo comparativo, sem adb nem dispositivo."""
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,10 +10,26 @@ from unittest.mock import call, patch
 
 from perf_android_m09 import (BASE, FAZENDA, ORDEM, PKG, SHA_BASE, VERSOES, aguardar, apresentar, avisos_etapas,
                               carregar_partida, comparar_pacotes, continuar, etapas_abertura, etapas_internas,
-                              janelas, marcha, relatar, resumo, triplas, verificar_slot)
+                              janelas, marcha, pacotes as ler_pacotes, relatar, resumo, triplas, verificar_slot)
 
 
 class PerfilAndroid(unittest.TestCase):
+    def test_referencia_validada(self):
+        cmd = [sys.executable, "-B", str(Path(__file__).with_name("perf_android_m09.py")), "--run-base"]
+        env = os.environ.copy()
+        env.pop("ILHA_PERFIL_BASE", None)
+        self.assertEqual(subprocess.check_output(cmd, env=env).strip(), b"50095290446")
+        env["ILHA_PERFIL_BASE"] = "f97adef9"
+        self.assertEqual(subprocess.check_output(cmd, env=env).strip(), b"50170598778")
+        env["ILHA_PERFIL_BASE"] = "outra"
+        self.assertNotEqual(subprocess.run(cmd, capture_output=True, env=env).returncode, 0)
+
+    def test_recusa_outro_apk_mesmo_com_nome_correto(self):
+        with patch.object(Path, "read_bytes", return_value=b"apk incorreto"), \
+                patch.object(Path, "read_text", return_value=SHA_BASE):
+            with self.assertRaisesRegex(RuntimeError, "APK fora da comparação"):
+                ler_pacotes()
+
     @patch("perf_android_m09.SLOT")
     @patch("perf_android_m09.medir_apk")
     @patch("perf_android_m09.pacotes")
@@ -19,9 +37,10 @@ class PerfilAndroid(unittest.TestCase):
     def test_pacotes(self, log, pacotes, medir_apk, slot):
         pacotes.return_value = ({v: v for v in VERSOES}, {BASE: SHA_BASE, "atual": "abc"})
         slot.read_bytes.return_value = b"save isolado"
-        base = dict(bytes=41_794_049, abis=["arm64-v8a"], destinos_layout=50,
+        esperado = {"e15759b7": 41_794_049, "f97adef9": 41_882_676}[BASE]
+        base = dict(bytes=esperado, abis=["arm64-v8a"], destinos_layout=50,
                     permissao_internet=False, indevidos=[], midia_sha256=dict(arte="a", audio="b"))
-        medir_apk.side_effect = [base, dict(base, bytes=41_793_922)]
+        medir_apk.side_effect = [base, dict(base, bytes=esperado - 127)]
         comparar_pacotes()
         self.assertIn("-0.000127 MB", log.call_args_list[0].args[0])
         self.assertIn(SHA_BASE, log.call_args_list[1].args[0])

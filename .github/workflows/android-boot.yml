@@ -472,13 +472,18 @@ jobs:
     needs: boot
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    # [android-boot] [perfil-f97adef9] mede a revisão da ilha no único ensaio.
+    # O coletor histórico e os demais pushes continuam com a base M09.
+    env:
+      ILHA_PERFIL_BASE: ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' || 'e15759b7' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
           python -m pip install Pillow
-          python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=f97adef9 python -B tools/perf_android_m09_test.py
       - uses: android-actions/setup-android@v3
         with: { packages: 'platform-tools build-tools;35.0.0' }
       - uses: actions/download-artifact@v4
@@ -501,13 +506,14 @@ jobs:
           unzip -p "$RUNNER_TEMP/roca.zip" sha256.txt > entrada/sha256.txt
           echo '017629a0162d8a68ed5a987fec747ae83993c02ddbee3930d05677e492787b80  apk/atual/Fazenda.apk' | sha256sum -c -
           echo '00fb6b558246c463012621e698887e65a8c9eaf68031b376560fd9e0beb344b1  entrada/roca.json' | sha256sum -c -
-      - name: Comparar o APK assinado e15759b7 com o aprovado no boot
+      - name: Comparar o APK assinado ${{ env.ILHA_PERFIL_BASE }} com o aprovado no boot
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh run download 50095290446 -n Fazenda-APK-Android-boot-validado -D apk/e15759b7
-          for pacote in apk/{e15759b7,atual}/Fazenda.apk; do
+          run_base="$(python -B tools/perf_android_m09.py --run-base)"
+          gh run download "$run_base" -n Fazenda-APK-Android-boot-validado -D "apk/$ILHA_PERFIL_BASE"
+          for pacote in "apk/$ILHA_PERFIL_BASE/Fazenda.apk" apk/atual/Fazenda.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$pacote"
           done
           python -B tools/perf_android_m09.py --pacotes
@@ -552,4 +558,6 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: desempenho-M10-e15759b7, path: perfil/ }
+        with:
+          name: desempenho-M10-${{ env.ILHA_PERFIL_BASE }}
+          path: perfil/
