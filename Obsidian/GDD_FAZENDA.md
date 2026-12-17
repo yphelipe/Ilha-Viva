@@ -1,5 +1,40 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Meta permanente de qualidade para o jogo inteiro
+
+**Stardew Valley é a referência mínima de qualidade. Igualar o acabamento e a profundidade de cada experiência comparável e demonstrar onde o Ilha Viva melhora a experiência.** A direção de arte vem primeiro, do pixel ao conjunto da cena. Aplicar o mesmo rigor a animação, som, organização do mundo, controles, economia, vida social, história, persistência e desempenho. Manter geografia, personagens, narrativa e arte originais da ilha, com produção visual exclusiva da PixelLab e foco rural sem combate.
+
+Para cada entrega, colocar lado a lado a cena ou tarefa de referência e a versão jogável do Ilha Viva. Registrar o detalhe observado, a diferença, a correção e a prova depois da mudança. Usar recortes 1:1 para arte nativa, vídeo para movimento e medidas reproduzíveis para engenharia. Distinguir abaixo, atende, supera, diferença intencional e sem evidência. Se estiver abaixo, registrar a correção na missão correspondente. Sem prova comparável, manter a avaliação aberta. Uma melhoria precisa de benefício verificável, como encontrar o caminho sem abrir o mapa ou concluir a mesma tarefa com menos toques sem aumentar erros.
+
+[Comparativo geral](COMPARATIVO_INTEGRAL_83.md) · [Critérios das 32 missões](DIRECAO_DE_ARTE_INTEGRAL.md)
+
+<a id="regioes"></a>
+## 17/12/2026 · Da ilha contínua às regiões habitadas
+
+Decisão de Yan para M04 a M08 e M26. Redesenhar a geografia da ilha inteira. Antes de distribuir casas, traçar bacia, linhas de encosta, áreas de trabalho e trilhas. A cartografia é original. Usar o catálogo 18, 19, 34, 46, 53, 63, 71 e 82 para leitura de relevo e ligação de lugares. Arte e animações exclusivamente PixelLab.
+
+### Proposta de percurso
+
+| Região | O que se vê antes de entrar | Uso do terreno e mudança de ambiente |
+|---|---|---|
+| Fazenda | Porteira entre duas árvores e estrada de barro batido | Separar pomar, terreiro de aves, pasto e horta por uso. Mostrar água e canteiro da varanda. Abrir vista da vila após uma curva. |
+| Vila | Primeiras pedras da estrada e toldo da feira | Praça irregular em torno do poço. Lúcia recebe entregas pelo fundo, com horta de temperos e varanda de vendas. Bento tem pátio lateral de carga, cavaletes, serragem e lenha coberta. |
+| Lagoa | Capim úmido, reflexos e trecho de passarela | Quintal de Teo desce até o varal de redes e rampa de canoa. Separar caminho público da área de trabalho. Som de água cresce ao descer. |
+| Mata | Tronco na bifurcação e chão de folhas sob copa fechada | Trilha estreita, clareiras de coleta e raízes ao redor de pedras. A ruína aparece entre árvores antes da entrada. |
+| Serra e nascente | Parede rochosa visível desde a vila, água caindo em dois patamares | Subida em curvas, escadaria, ponte alta e mirante que revela a lagoa abaixo. Montanha percorrível com ida e volta. Ligar a água da nascente à queda e ao curso inferior. |
+| Mangue e foz | Terra alagada vira passadiço, raízes expostas na maré baixa | Percurso seco de retorno nas duas marés, desembarque reconhecível, água salobra e mudança de aves. |
+| Costa | Vento, vegetação baixa e abertura do horizonte | Areia úmida, dunas, rocha e vila de pesca com reparo de barcos. Usar o desenho da costa para orientar a volta. |
+
+Cada novo lote deve ter acesso público, limite próprio, piso moldado pelo uso, um objeto de trabalho e um detalhe pessoal. Variar orientação e tamanho. Evitar repetir cercas, flores e caminhos em série. Diferenciar via principal, atalho e porta de serviço. Indicar o próximo marco antes da passagem. Preservar a volta manual e a navegação de moradores.
+
+### Piloto técnico separado da partida
+
+O gerador tools/make_layout.py já desenha uma estrada entre x=38,5 e x=53,5 e acessos de trabalho. Na [trilha de M06](producao/m06/depois/trilha_610_1x.png), a cerca e a margem aparecem no mesmo plano visual. Revisar a profundidade em jogo antes de aprovar.
+
+[Componente](../godot/piloto_transicao_regional.gd) e [teste](../godot/tests/qa_transicao_regional.gd). No piloto a estrada cruza x=40, entre y=19 e y=23 exclusivo. A faixa de tolerância evita repetições junto à divisa. Em um projeto isolado no Godot 4.8 headless, ida, volta, oscilação, desvio, salto de posição, reposição de luz e reinício passaram. Repetir na versão do jogo com `godot --headless --path godot --script res://tests/qa_transicao_regional.gd`.
+
+Falta ligar o componente à cena e ao deslocamento real, validar a faixa com a malha atual e trocar enquadramento, ambiência e conjunto visual na passagem. O escurecimento de 0,28 s sozinho não caracteriza uma região. Testar saídas alternativas e trajetos diagonais. Conferir minimapa, câmera, saves, toque, analógico, NPCs, chuva e noite. Comparar vídeo sem interface e com controles. Só expandir o piloto após confirmar que o jogador percebe a mudança de lugar sem placa. Nenhuma missão encerrada por este registro.
+
 ## M10 · A primeira compra de animais
 
 Na mercearia, tocar no animal ou no nome abre a [prévia da encomenda](M10_COMPRA_ANIMAIS.md). A ficha mantém escala nativa, mostra ração por dia, preço, saldo e troco ou falta, destino, prazo, reservas e vagas. É possível consultar sem celeiro ou com o abrigo lotado. Só a confirmação válida e salva cobra e reserva. Cancelar mantém os recursos. A galinha custa 300, a zebu 1.100 e o abrigo precisa estar pronto. Os preços na tela vêm da cotação. No dia seguinte, o aviso orienta para o terreiro e a campina leste. Sem novas regras de estoque, alimento ou carreira.
