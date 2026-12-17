@@ -2,7 +2,7 @@
 
 ## 17/12/2026 · M10 · Compra de animais
 
-[Prova, imagens 1× e vídeos](M10_COMPRA_ANIMAIS.md) · código 131d8c8f sobre e15759b7 no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). As duas carreiras chegaram ao dia 72 com uma galinha, uma zebu e 252 moedas. As provas de limite usam cópias. O PR registra CI, medições e Android por revisão. Sem gasto PixelLab. S23 opcional e sem medição. Aceites visuais e pendências anteriores preservados. Sem merge.
+[Prova, imagens 1× e vídeos](M10_COMPRA_ANIMAIS.md) · código 131d8c8f e e987a48f sobre e15759b7 no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). As duas carreiras chegaram ao dia 72 com uma galinha, uma zebu e 252 moedas. As provas de limite usam cópias. O PR registra CI, medições e Android por revisão. O retorno foi acompanhado até 1h59. Atraso de saída e centro de célula ocupado corrigidos. Uma chegada por avatar em 4.017 pulsos de relógio. Sem gasto PixelLab. S23 opcional e sem medição. Aceites visuais e pendências anteriores preservados. Sem merge.
 
 ## 17/12/2026 · M09 · Quadro e leitura do plantio
 

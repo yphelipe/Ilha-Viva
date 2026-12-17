@@ -25,7 +25,7 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
-- M10 · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Ver resultado técnico final no PR 42. Demais pendências mantidas.
+- M10 · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Resultado técnico e APK da revisão no PR 42. Mantidas as pendências anteriores.
 
 ## Notas de trabalho, mais recentes primeiro
 
@@ -126,6 +126,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M10 · Compra de animais · PARCIAL
+
+Revisão PR 42 · 131d8c8f e e987a48f
+
+- A. M10_COMPRA_ANIMAIS.md · Duas carreiras normais, cancelamento, compra única, duas recargas, galinha e zebu. Saldo 1.652 → 1.352 → 252 moedas.
+- B. O teste até 1h59 revelou uma falha após o amanhecer. Corrigida a volta da zebu. Uma chegada às 21h10 sem colisão. Testados os três lotes com uma e duas zebus, 110 verificações de compra e sete fichas em dois formatos. CI, emulador e perfil no PR 42.
+- Faltou na entrega: Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Resultado técnico e APK da revisão no PR 42. Mantidas as pendências anteriores.
 
 ### 2026-12-17 · M10 · Compra de animais · PARCIAL
 

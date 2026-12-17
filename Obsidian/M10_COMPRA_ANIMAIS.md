@@ -1,6 +1,6 @@
 # M10 · Da mercearia ao primeiro pasto
 
-[PR 42, CI, APK e medições finais](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Implementação 131d8c8f](https://github.com/yphelipe/Ilha-Viva/commit/131d8c8fe0011378e621d6e19f4a00b2b6fdce37) sobre e15759b7.
+[PR 42, CI, APK e medições finais](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Implementação 131d8c8f](https://github.com/yphelipe/Ilha-Viva/commit/131d8c8fe0011378e621d6e19f4a00b2b6fdce37) sobre e15759b7 e [retorno ao celeiro e987a48f](https://github.com/yphelipe/Ilha-Viva/commit/e987a48f9f9f698700314773f0d5aac364865623).
 
 ## Como jogar
 
@@ -56,6 +56,21 @@ O galinheiro ampliado abrigava as aves 5 a 8 na parede. A trave de baixo mantém
 | ![Animal atrás da bananeira](producao/m10/antes/masculino_campina_065.png) | ![A copa cede](producao/m10/depois/masculino_campina_065.png) |
 
 Na revisão abrimos os originais do ZIP de 83 vistas. 03, 48, 51, 52 e 67 orientaram escala, abrigo e pátio. 11, 29, 41, 58 e 61 ajudaram a comparar densidade e leitura com a [casa do jogador](producao/m05/depois/varanda610.png). A Wiki devolveu HTTP 403. A referência de jornada foi [Obras](REFERENCIA_JORNADA.md#obras). A prévia apresenta os sprites já usados pela fazenda com pixels inteiros. O zebu no slot usa a região visível de 27×26 da pose frontal. Galinha 11×12 e cascos da zebu na linha 44 das 36 poses. [Procedência e medições de 38 arquivos](producao/m10/medidas.json). O manifesto mantém os estados históricos, inclusive os registros de candidato da ave e da zebu já em jogo. A revisão técnica não altera esse aceite. PixelLab ao iniciar 152,6 créditos, nenhum pedido ou débito nesta missão. Sem arquivos novos de arte ou áudio.
+
+## O caminho à baia depois da entrega
+
+[Vídeo da última curva até a baia](producao/m10/recolhimento.mp4) · [Caminhada em ambas as carreiras](../tools/recolher_m10.gd) · [Desvios e lotes](../tools/corredor_m10.gd)
+
+Depois da primeira prova prolongamos o dia 72 até 1h59. Em 7d5aeb80, Mimosa constava corretamente no save e podia ser escovada de manhã. Mesmo assim, à noite não saiu da campina. Para começar a andar, a busca tentava alinhar os cascos ao centro da célula, sobre outra zebu. Havia ainda um problema de tempo. Das 20h30 até o fim do dia cabiam 924 px de caminhada. O trajeto real ultrapassa essa distância.
+
+A saída agora depende da distância até o lote. As passadas continuam a 14 px/s. Quando o centro está ocupado, o percurso começa nos cascos. Um desvio diagonal só é permitido no pasto, com verificação da pegada ao longo do segmento. O pátio permite contornar a outra baia ocupada. O menu de manejo distingue campina, caminho e celeiro.
+
+| 7d5aeb80, às 21h10 | Correção, às 21h10 |
+| --- | --- |
+| ![Sem retorno](producao/m10/antes/feminino_baia.png) | ![Ao lado do portão](producao/m10/depois/feminino_baia.png) |
+| ![Antes, Vida Livre](producao/m10/antes/masculino_baia.png) | ![Depois, Vida Livre](producao/m10/depois/masculino_baia.png) |
+
+Mesma câmera, personagem em (8,34), outono nublado, relógio do jogo. Com ambos os avatares, uma única entrada na baia (11,32), 984,3 px do limite da campina ao repouso em 70,75 s, 4.017 atualizações de 50 ms, avanço máximo de 0,701 px e zero colisões. Ave abrigada e zebu em repouso em [História](producao/m10/depois/feminino_fim_da_noite.png) e [Vida Livre](producao/m10/depois/masculino_fim_da_noite.png). A prova dirigida percorreu três lotes, com uma e duas zebus, e cinco saídas obstruídas. O teste no emulador acompanha a manhã até a campina. A observação até a madrugada é do Godot para desktop.
 
 ## Desempenho e validação
 

@@ -2,7 +2,7 @@
 
 ## 17/12/2026 · PR 42 · M10
 
-[Encomendas, apoios e animação](Obsidian/M10_COMPRA_ANIMAIS.md) · 131d8c8f sobre e15759b7. Dois percursos completos no Godot com saldo real da carreira e duas reaberturas. [CI, APK e comparativo com M09](https://github.com/yphelipe/Ilha-Viva/pull/42). Os 50 destinos permanecem. Aceite visual separado. O S23 físico é opcional para M09 e M10 e não foi medido. Mantidas as demais pendências.
+[Encomendas, apoios e animação](Obsidian/M10_COMPRA_ANIMAIS.md) · 131d8c8f e e987a48f sobre e15759b7. Dois percursos completos no Godot com saldo real da carreira e duas reaberturas. [CI, APK e comparativo com M09](https://github.com/yphelipe/Ilha-Viva/pull/42). Passaram também os três lotes de celeiro com uma e duas zebus. Os 50 destinos permanecem. Aceite visual separado. O S23 físico é opcional para M09 e M10 e não foi medido. Mantidas as demais pendências.
 
 ## 17/12/2026 · PR 42 · M09 parcial
 

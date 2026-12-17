@@ -4,7 +4,7 @@
 
 Na mercearia, tocar no animal ou no nome abre a [prévia da encomenda](M10_COMPRA_ANIMAIS.md). A ficha mantém escala nativa, mostra ração por dia, preço, saldo e troco ou falta, destino, prazo, reservas e vagas. É possível consultar sem celeiro ou com o abrigo lotado. Só a confirmação válida e salva cobra e reserva. Cancelar mantém os recursos. A galinha custa 300, a zebu 1.100 e o abrigo precisa estar pronto. Os preços na tela vêm da cotação. No dia seguinte, o aviso orienta para o terreiro e a campina leste. Sem novas regras de estoque, alimento ou carreira.
 
-A trave inferior recebe quatro aves. Cada ampliação oferece mais uma trave com dois lugares. Uma copa sobre a ave ou a zebu da propriedade abre parcialmente a visão à distância de manejo. O animal mantém proporção e os pés no plano de circulação.
+A zebu de propriedade parte da campina conforme o comprimento do caminho até o celeiro, sem esperar um horário fixo se o lote for distante. A ficha indica campina, caminho ou celeiro segundo sua posição física. A baia de repouso fica ao lado da porta humana e a segunda zebu pode contornar a primeira. A trave inferior recebe quatro aves. Cada ampliação oferece mais uma trave com dois lugares. Uma copa sobre a ave ou a zebu da propriedade abre parcialmente a visão à distância de manejo. O animal mantém proporção e os pés no plano de circulação.
 
 ## M09 · A mira acompanha o dedo
 
