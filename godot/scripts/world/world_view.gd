@@ -1027,6 +1027,8 @@ func _muda_canteiro(c: Vector2i) -> Node2D:
 	var sp := Sprite2D.new()
 	sp.centered = false
 	sp.flip_h = _hash01(c.x, c.y, 303) < 0.5
+	var tom := _hash01(c.x, c.y, 304) - 0.5
+	sp.self_modulate = Color(1.0 + tom * 0.12, 1.0 + tom * 0.08, 1.0 + tom * 0.06)
 	no.add_child(sp)
 	# Sombra já desenha atrás do pai. Corpo e contato são um único item no Y-sort.
 	var sombra := Sombra.new()
@@ -1035,13 +1037,19 @@ func _muda_canteiro(c: Vector2i) -> Node2D:
 	mundo.add_child(no)
 	return no
 
+const LUZ_DO_GRAO := Color(1.62, 1.90, 1.62)
+
 ## As copas podem se encontrar, mas a sombra de cada raiz cabe no seu quadrado.
-func _fase_canteiro(sp: Sprite2D, tx: Texture2D) -> void:
+func _fase_canteiro(sp: Sprite2D, tx: Texture2D, semente: bool) -> void:
 	if sp.texture == tx:
 		return
 	sp.texture = tx
 	sp.position = Apoio.deslocamento(tx)
 	var sombra: Sombra = sp.get_node("Sombra")
+	# A luz temporária pertence ao grão. O tom de cada pé (self_modulate)
+	# acompanha a planta por todo o ciclo e a sombra mantém a luz do chão.
+	sp.modulate = LUZ_DO_GRAO if semente else Color.WHITE
+	sombra.self_modulate = Color.WHITE / sp.modulate
 	sombra.position = -sp.position + Vector2.UP
 	sombra.rx = clampf(roundf(tx.get_width() * 0.44), 4.0, T * 0.5)
 	sombra.ry = 2.5
@@ -1066,14 +1074,7 @@ func _sincroniza_cultivos() -> void:
 			no = _muda_canteiro(c)
 			cultivos_nodes[c] = no
 		var sp: Sprite2D = no.get_child(0)
-		if sp.texture != tx:
-			_fase_canteiro(sp, tx)
-			# O grão pequeno tem miolo castanho, quase da cor do solo.
-			# Luz local só no plantio, preservando contorno e tamanho nativos.
-			var tom := _hash01(c.x, c.y, 304) - 0.5
-			sp.self_modulate = Color(1.0 + tom * 0.12, 1.0 + tom * 0.08, 1.0 + tom * 0.06)
-			if int(st.idade) == 0:
-				sp.self_modulate *= Color(1.62, 1.90, 1.62)
+		_fase_canteiro(sp, tx, int(st.idade) == 0)
 		# A peça adulta de 26×28 inclui um monte de argila nas linhas
 		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
 		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias

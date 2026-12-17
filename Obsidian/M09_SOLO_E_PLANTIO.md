@@ -48,6 +48,12 @@ Cenas preparadas separadamente para medir emendas, estágio e limites da estufa.
 
 Cada junta de terra mantém os quadrantes que lhe pertencem. Nas margens retas, a silhueta do atlas úmido recorta também o seco, com luz e sombra locais. A rega mantém o perímetro. O grão recebe luz própria no plantio. Os dois atlas, os quatro estágios do nabo e o painel da mira já estavam ativos em d45bd058. Conferidos 37 PNGs originais PixelLab contra o manifesto. A marca histórica de candidato permanece. Sem promoção, arquivo artístico novo ou débito.
 
+## Correção após a primeira CI
+
+Na [primeira execução](https://github.com/yphelipe/Ilha-Viva/actions/runs/50040238651), a MM36 detectou que o realce da semente alterava o tom estável atribuído à planta. Na reprodução local houve 90 divergências ao crescer e 16 ao recriar. A correção conserva a variação de cada pé da criação à colheita. Só o grão recebe luz temporária e a sombra mantém a iluminação do chão. A verificação anterior continua intacta. A M09 passou a verificar também a retirada da luz ao brotar.
+
+Após corrigir, HUD_MM36_OK, CULTIVOS_MM36_OK e QUINTAL_MM36_OK no Godot com seis culturas e as duas cenas sazonais. Na região da roça de x=96 a 255 e y=112 a 214, as comparações RGB com os quadros publicados em d9a072c1 deram zero pixels diferentes ao meio-dia, na prévia lateral e às 21h. A água animada fora da roça pode mudar entre execuções.
+
 ## Como repetir e limites
 
 - Com o projeto importado, execute `GODOT=/caminho/godot xvfb-run -a bash tools/qa_solo_m09.sh`. Cada prova usa dados isolados. O script exige resultados e falha em erro do motor ou vazamento.

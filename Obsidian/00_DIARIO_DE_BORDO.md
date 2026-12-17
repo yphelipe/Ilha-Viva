@@ -28,6 +28,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T08:27-03:00 · PR 42 · M09 · luz das sementes
+
+M09 · A primeira CI em d9a072c1 apontou regressão de cor na MM36. Separei o realce da semente e a variação permanente por planta. HUD, cultivos e quintal da MM36 passaram sem alterar as exigências. Zero diferenças RGB na roça nas três cenas comparadas. Conferir no PR 42 a execução da revisão corrigida.
+
 ### 2026-12-17T08:01-03:00 · PR 42 · M09 · base d45bd058
 
 M09 · Catálogo e ZIP 16, 24 e 76, REFERENCIA_JORNADA § Lavoura e varanda do jogador. As fileiras se leem pelo contorno externo, com espaço entre os brotos. Conservar a relva em volta. Investigar troca de alvo ao soltar na borda e o efeito de cavar na vizinhança. Conectar apenas as faces lavradas, distinguir umidade de idade, informar prazo ao mirar. Comparar o mesmo canteiro e os custos antes e depois, plantar nas duas carreiras, salvar, chover e cruzar estações. Índice, Crops e Mobile_Controls da Wiki indisponíveis pelo proxy (403).

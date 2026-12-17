@@ -119,6 +119,20 @@ func rodar() -> void:
 	for i in 8:
 		m._process(1.0 / 60.0)
 	await foto("noite")
+	if not base:
+		# A variação de cada pé é estável. A luz da semente termina
+		# no broto e não deve clarear a sombra em nenhuma das fases.
+		var planta: Sprite2D = m.world.cultivos_nodes[C].get_child(0)
+		var tom := planta.self_modulate
+		var sombra: Node2D = planta.get_node("Sombra")
+		checar(planta.modulate.r > 1.0, "luz do grão")
+		checar((sombra.self_modulate * planta.modulate).is_equal_approx(Color.WHITE), "sombra no chão")
+		s.soil[C].idade = 1
+		m.world.redesenhar()
+		await process_frame
+		await process_frame
+		checar(planta.self_modulate == tom and planta.modulate == Color.WHITE, "tom estável no broto")
+		checar(sombra.self_modulate == Color.WHITE, "sombra do broto")
 	await Encerrar.liberar(m)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SLOT))
 	if falhas == 0:
