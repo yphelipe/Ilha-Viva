@@ -4,6 +4,7 @@ const F = preload("res://scripts/sim/farm_sim.gd")
 const P = preload("res://scripts/sim/perfis_carreira.gd")
 const C = preload("res://scripts/sim/capitulos_origem.gd")
 const G = preload("res://scripts/sim/guia_mundo.gd")
+const Malha = preload("res://scripts/tests/malha_ilha.gd")
 const RANCHO := Vector2i(37, 51)
 const POMAR := Vector2i(24, 53)
 
@@ -23,9 +24,15 @@ func _nova() -> RefCounted:
 		assert(cenario!="feira" or s.feira_aberta())
 	return s
 
-## Retirar em ordem inversa só a camada da broa, sem tocar no mapa da partida.
-func _encosta() -> RefCounted:
+## Apenas a cadeia de reconstruções históricas parte das 5.434 células.
+## Cada levantamento e cada marcha física têm a sua própria instância.
+func _mudas() -> RefCounted:
 	var s:=_nova()
+	Malha.reverter(s)
+	return s
+
+func _encosta() -> RefCounted:
+	var s:=_mudas()
 	for nome in ["entreposto","estufim"]:
 		assert(s.lay.mundo.destinos.erase(nome) and s.lay.salas.erase(nome))
 		var obj:Dictionary=s.lay.objects.pop_back()
@@ -263,7 +270,6 @@ func _caminhar(fim: Vector2i) -> int:
 	return -1
 
 func _init() -> void:
-	var atual:=_nova()
 	var s:=_pescadores()
 	var g := G.new()
 	var inicio: Vector2i = s.celula()
@@ -458,7 +464,7 @@ func _init() -> void:
 		for xy in s.lay.mundo.destinos.values():
 			if not g.distancias.has(Vector2i(xy[0],xy[1])): falhas+=1
 	var anterior:=g
-	s=atual
+	s=_mudas()
 	g=G.new()
 	g.marcar(s,inicio)
 	print("MALHA_MUDAS antes=",anterior.distancias.size()," atual=",g.distancias.size())
@@ -470,11 +476,32 @@ func _init() -> void:
 			if not g.distancias.has(c) and not s.lay.bloqueada(c) and c!=Vector2i(82,15):
 				print("PERDA ",c)
 				falhas+=1
+	# Restaurar o jogo inteiro antes de medir a ida, a volta e os passos.
+	# A porteira aberta do ensaio opcional usa uma malha diferente.
+	var mudas: Dictionary = g.distancias
+	s=_nova()
+	assert(s.celula()==inicio)
+	g=G.new()
+	g.marcar(s,inicio)
+	if OS.get_environment("COSTA_MM40").is_empty():
+		Malha.conferir(s,g.distancias)
+		assert(s.lay.mundo.destinos.size()==50)
+		for xy in s.lay.mundo.destinos.values():
+			assert(g.distancias.has(Vector2i(xy[0],xy[1])),str(xy))
+	print("MALHA_TRILHAS antes=",mudas.size()," atual=",g.distancias.size()," destinos=",s.lay.mundo.destinos.size())
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
 	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal","moinho","padaria","mangue","salina","colmeias","cume","apiario","orquideas","cura","terreiro_cura","estufim","entreposto"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
+	# As referências do viveiro e da feira continuam válidas nas duas
+	# plantas. Os quatro marcos novos são testados só na ilha em produção.
+	if OS.get_environment("COSTA_MM40").is_empty():
+		for id in referencia:
+			assert(mudas.get(pontos[id],-1)==referencia[id],id)
+	pontos.merge({"gruta":Vector2i(107,4), "cachoeira":Vector2i(112,5),
+			"farol":Vector2i(124,62), "pier":Vector2i(123,66)})
+	referencia.merge({"gruta":111, "cachoeira":117, "farol":172, "pier":175})
 	for id in pontos:
 		var fim: Vector2i = pontos[id]
 		var volta := G.new()

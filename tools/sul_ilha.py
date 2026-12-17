@@ -24,13 +24,14 @@ ALAMEDA = ((114,60),(115,60),(115,61),(116,61),(116,62),
 
 
 def _corpos():
+    # O vão em (20,37) conserva a saída das duas células entre os troncos e o pasto.
     return [
         dict(id="farol_1712", tipo="farol_1712", x=124, y=60,
              bloqueia=[[i, j] for i in (-1, 0, 1) for j in (-1, 0)],
              gatilhos=[dict(dx=0, dy=1, tipo="sala:farol")]),
         *[dict(id="cerca_vale_"+lado, tipo="cerca_vale_1712", x=x, y=37,
                bloqueia=[[-1, 0], [0, 0], [1, 0]], gatilhos=[])
-          for lado, x in (("poente", 19), ("leste", 28))],
+          for lado, x in (("poente", 18), ("leste", 28))],
     ]
 
 

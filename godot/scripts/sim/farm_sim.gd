@@ -3773,7 +3773,7 @@ func de_dict(d: Variant) -> String:
 		const CORREGO := Rect2i(36,13,10,15)
 		var sola := Pegada.humano(pos)
 		for c: Vector2i in Pegada.celulas(sola):
-			if c.y <= 7 or c.y == 37 or RAIZ.has_point(c) or CORREGO.has_point(c):
+			if c.y <= 7 or c.y == 37 or RAIZ.has_point(c) or CORREGO.has_point(c) or lay.objeto_em(c) == "arv19":
 				if _bloqueada_fixa(c,sola):
 					_garantir_pe_livre()
 					break
