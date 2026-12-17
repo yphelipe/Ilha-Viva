@@ -53,10 +53,10 @@ def _corpos():
         yield dict(id="serra_"+nome+"_1712", tipo="serra_"+nome,
                    x=x, y=y, bloqueia=[[i, j] for i in range(largura)
                                        for j in range(-y, 1)], gatilhos=[])
-    # Pés da Mata MM60 que têm composição própria. A cabeceira permanece
+    # Juncos da MM60 no solo úmido, recuados das cinco posições de pesca. A cabeceira permanece
     # entre as duas taboas, com a sombra do tamarindo na margem distante.
-    for n, x, y in ((2, 116, 2), (244, 110, 6), (250, 118, 4),
-                    (262, 109, 9), (265, 119, 3)):
+    for n, x, y in ((2, 116, 2), (244, 108, 6), (250, 118, 4),
+                    (262, 114, 13), (265, 119, 3)):
         o = next(o for o in _floresta() if o["id"].endswith(f"_{n:03d}"))
         o.update(x=x, y=y)
         yield o

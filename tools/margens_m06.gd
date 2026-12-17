@@ -1,7 +1,8 @@
 extends "rota_mm45j.gd"
 ## M06. A viagem reaproveita a marcha de MM45J, com relógio e atores ativos.
 ## O levantamento posterior de margens usa células sintéticas independentes.
-const Mangue = preload("res://scripts/world/mangue_view.gd")
+const Malha = preload("res://scripts/tests/malha_ilha.gd")
+const Sombra = preload("res://scripts/world/sombra.gd")
 const Guia = preload("res://scripts/sim/guia_mundo.gd")
 const World = preload("res://scripts/world/world_view.gd")
 const FOZ := [Vector2i(20, 19), Vector2i(20, 33), Vector2i(20, 52), Vector2i(17, 54),
@@ -15,7 +16,7 @@ func _init() -> void:
 				push_error("Falha na viagem " + avatar + " alta=" + str(alta))
 				quit(1)
 				return
-		if not bordas(alta) or not apoios(alta):
+		if not bordas(alta) or not apoios(alta,true) or not apoios(alta,false):
 			push_error("Falha nas margens ou apoios alta=" + str(alta))
 			quit(1)
 			return
@@ -88,17 +89,23 @@ func bordas(alta: bool) -> bool:
 		and por_corpo.get("mar_sul", 0) >= 844 + int(alta) and por_corpo.get("olho_agua", 0) >= 14 \
 		and por_corpo.get("riacho_mata", 0) >= 48
 
-func apoios(alta: bool) -> bool:
+func apoios(alta: bool, historico: bool) -> bool:
 	var s := F.new()
+	if historico:
+		Malha.reverter(s)
 	s.minute = 725 if alta else 365
 	var w := World.new()
+	w.sim = s
 	w.terreno = Node2D.new()
 	w.mundo = Node2D.new()
 	w.add_child(w.terreno)
 	w.add_child(w.mundo)
-	var mangue := Mangue.new()
+	var mangue := w.mangue_view
 	mangue.montar(w)
 	mangue.atualizar(s, DT)
+	if not historico:
+		w.sul_ilha.montar(w)
+		w.sul_ilha.atualizar(w,DT)
 	# Cada travessia precisa de contato opaco nas duas pontas. As duas
 	# faixas sobrepostas de um trecho vertical formam o mesmo tabuleiro.
 	var ancoras := 0
@@ -116,12 +123,52 @@ func apoios(alta: bool) -> bool:
 			pontas[trecho] = pontas.get(trecho, 0) | lado
 			toca = true
 		if toca: ancoras += 1
-	var ok := ancoras == mangue.estacas.size() and ancoras == 9 and pontas.size() == 4
+	var ok := ancoras == mangue.estacas.size()
+	if historico:
+		ok = ok and ancoras == 9 and pontas.size() == 4
+	else:
+		# Três esteios soltos dão lugar às duas cabeceiras do trecho inteiro.
+		ok = ok and ancoras == 6 and pontas.size() == 3 and curva(w,alta)
 	for lado in pontas.values():
 		if lado != 3: ok = false
-	print("APOIOS_M06 alta=", alta, " ancoras=", ancoras, " pontas=", pontas)
+	print("APOIOS_M06 alta=", alta, " ancoras=", ancoras, " pontas=", pontas," historico=",historico)
 	w.free()
 	return ok
+
+## A passarela curta tem duas células de largura. As duas cabeças
+## continuam em terra e a maré só muda a parte submersa dos pés.
+func curva(w: Object, alta: bool) -> bool:
+	var piso: Sprite2D = w.sul_ilha.passadico
+	var altura := 36 if alta else 40
+	if not piso or not piso.visible or piso.get_parent()!=w.terreno: return false
+	if piso.position != Vector2(112,942) or piso.centered or piso.offset!=Vector2.ZERO: return false
+	if piso.scale!=Vector2.ONE or not is_zero_approx(piso.rotation): return false
+	if not piso.region_enabled or piso.region_rect!=Rect2(0,0,32,altura): return false
+	if not piso.texture.resource_path.ends_with("passadico_1712.png"): return false
+	var img := piso.texture.get_image()
+	if img.get_size()!=Vector2i(32,40): return false
+	# A primeira fiada começa na divisa com a margem norte. A última
+	# fica sobre as duas estacas, à distância de um pixel da margem sul.
+	for y in range(2,33):
+		for x in range(2,30):
+			if img.get_pixel(x,y).a<0.5: return false
+	for coluna in [7,8]:
+		for linha in [58,59,60,61]:
+			var c := Vector2i(coluna,linha)
+			var esperado := "p" if linha in [59,60] else "g"
+			if w.sim.lay.terreno(c)!=esperado or not w.sim._pe_livre(F._centro(c)): return false
+	# Os dois pés entram na margem sul com a mesma altura visível.
+	# Descontar as duas linhas transparentes abaixo da base na vazante.
+	var ultimo := 35 if alta else 37
+	for x in [4,5,6,25,26,27]:
+		for y in range(33,altura):
+			if (img.get_pixel(x,y).a>=0.5)!=(y<=ultimo): return false
+	if piso.get_child_count()!=1 or not piso.get_child(0) is Sombra: return false
+	var sombra: Node2D = piso.get_child(0)
+	if not sombra.visible or not sombra.show_behind_parent or sombra.position!=Vector2(16,altura-2): return false
+	if sombra.rx!=15 or sombra.ry!=3 or sombra.alfa<=0: return false
+	print("PASSADICO_M06 alta=", alta," altura=",altura," ultimo_apoio=",ultimo," sombra=",sombra.position)
+	return true
 
 func contato(estaca: Sprite2D, tablado: Sprite2D) -> int:
 	var a: Rect2 = estaca.transform * estaca.get_rect()
