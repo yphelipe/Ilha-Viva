@@ -83,6 +83,27 @@ jobs:
           else
             echo "::warning::APK d45bd058 indisponível. Comparar tamanho físico com o registro assinado de 41.748.039 bytes."
           fi
+          base="$RUNNER_TEMP/codex-0e7bbce1"
+          gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D "$base"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+          python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --revisao
+      - name: "M09 | Preparar a mesma carreira para os três APKs"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          set -euo pipefail
+          export ROTA_AVATAR=masculino XDG_DATA_HOME="$RUNNER_TEMP/partida-m09"
+          mkdir -p "$RUNNER_TEMP/entrada-m09" "$XDG_DATA_HOME"
+          export M09_PERF_SLOT="$RUNNER_TEMP/entrada-m09/roca.json"
+          sha256sum dist/Fazenda.apk | cut -d' ' -f1 > "$RUNNER_TEMP/entrada-m09/sha256.txt"
+          timeout 240 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/perf_android_m09_slot.gd" 2>&1 | tee boot_out/partida-m09.log
+          grep -qx PERF_M09_SLOT_OK boot_out/partida-m09.log
+          if grep -E 'SCRIPT ERROR|ERROR:' boot_out/partida-m09.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        with:
+          name: M09-entrada-desempenho
+          path: ${{ runner.temp }}/entrada-m09/
+          if-no-files-found: error
       - name: Arquitetura da vila em carreira livre
         if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta' || github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
         run: |
@@ -354,3 +375,62 @@ jobs:
     uses: ./.github/workflows/marcha-mirante.yml
     with:
       candidata: true
+  perfil_m09:
+    if: github.ref_name == 'codex/producao-ilha-viva'
+    needs: boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          python -m pip install Pillow
+          python -B tools/perf_android_m09_test.py
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platform-tools build-tools;35.0.0' }
+      - uses: actions/download-artifact@v4
+        with: { name: M09-entrada-desempenho, path: entrada }
+      - uses: actions/download-artifact@v4
+        with: { name: Fazenda-APK-Android-boot-validado, path: apk/atual }
+      - name: Comparar os APKs assinados d45bd058, 0e7bbce1 e o aprovado no boot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49969594804 -n Fazenda-APK-Android-boot-validado -D apk/m08
+          gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D apk/m09
+          for pacote in apk/{m08,m09,atual}/Fazenda.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$pacote"
+          done
+          sha256sum apk/*/Fazenda.apk entrada/roca.json
+          if test -c /dev/kvm; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+          fi
+      - name: "M09 | Processo, título e marcha aquecida em ordem ABC-CBA"
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 2
+          ram-size: 3072M
+          emulator-options: -no-snapshot-load -no-snapshot-save -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          disable-linux-hw-accel: auto
+          emulator-boot-timeout: 1200
+          script: |
+            adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
+            adb shell cmd connectivity airplane-mode enable
+            python3 -B tools/perf_android_m09.py
+      - name: Publicar estatísticas e eventuais erros de medição
+        if: always()
+        run: |
+          if test -f perfil/avisos.txt; then
+            sed -e 's/%/%25/g' -e 's/^/::notice title=Perfil Android M09::/' perfil/avisos.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: desempenho-M08-M09, path: perfil/ }

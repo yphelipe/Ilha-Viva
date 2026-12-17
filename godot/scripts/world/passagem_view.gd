@@ -68,7 +68,9 @@ func _pedra_gasta(id: String) -> Image:
 		for y in T:
 			for x in T:
 				var cor := im.get_pixel(x, y)
-				cor.a *= 0.58
+				# A terra atravessa as juntas. A pedra solta ainda se
+				# distingue da terra livre, sem parecer uma rua pavimentada.
+				cor.a *= smoothstep(0.25, 0.58, cor.v) * 0.87
 				im.set_pixel(x, y, cor)
 		_transicao[id] = im
 	return _transicao[id]
@@ -98,7 +100,7 @@ func _vertice(v: Vector2i, ativas: Dictionary, lay: Object) -> void:
 		if externa and leito != null:
 			_imagem.blend_rect(leito, fonte, canto + q)
 		if _com_pedra(c):
-			_imagem.blend_rect(_pedra_gasta(pedra) if externa else _tiles[pedra], fonte, canto + q)
+			_imagem.blend_rect(_pedra_gasta(pedra), fonte, canto + q)
 
 func sincronizar(s: Object) -> void:
 	var linhas := Piso.ler(s)

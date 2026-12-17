@@ -432,9 +432,12 @@ func leitura_solo(c: Vector2i, ctx: Dictionary) -> Dictionary:
 	var st: Dictionary = sim.soil.get(c, {})
 	var linha := ""
 	if not st.get("lavrado", false):
-		if ctx.tipo != "nada":
+		if ctx.tipo == "lavrar" and ctx.ok and sim.Passagens.tem_pedra(sim, c):
+			linha = "Lavrar sob a pedra solta"
+		elif ctx.tipo != "nada":
 			return ctx
-		linha = "Espaço ocupado" if sim.lay.objeto_em(c) != "" else "Prepare com a enxada"
+		else:
+			linha = "Espaço ocupado" if sim.lay.objeto_em(c) != "" else "Prepare com a enxada"
 	else:
 		var cultura := String(st.cultura)
 		var umidade := "úmido" if st.molhado else "seco"

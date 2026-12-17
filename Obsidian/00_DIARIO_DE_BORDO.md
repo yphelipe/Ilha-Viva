@@ -28,6 +28,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T09:20-03:00 · PR 42 · M09 · 0e7bbce1
+
+M09 · Revisão. ZIP 16, 24 e 76 abertos. Canteiros unidos deixam muda e passagens nítidas. Preservar alvos e sulcos da ilha. Na borda, a enxada lavra até centros que parecem grama. Ensaiar terra nova PixelLab, testar vizinhos, ciclo e jogo livre, medir abertura e jogo quente de três APKs no mesmo emulador. Wiki /Crops indisponível (403).
+
 ### 2026-12-17T08:27-03:00 · PR 42 · M09 · luz das sementes
 
 M09 · A primeira CI em d9a072c1 apontou regressão de cor na MM36. Separei o realce da semente e a variação permanente por planta. HUD, cultivos e quintal da MM36 passaram sem alterar as exigências. Zero diferenças RGB na roça nas três cenas comparadas. Conferir no PR 42 a execução da revisão corrigida.

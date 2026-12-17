@@ -48,3 +48,44 @@ func leito(chave: String) -> Image:
 					recorte.set_pixel(x, y, Color.TRANSPARENT)
 		atlas[id] = recorte
 	return atlas[id]
+
+## Terra ainda não lavrada. A relva clara do gerador cede lugar à grama
+## sazonal da fazenda. Só a areia e os torrões recebem a luz do chão.
+func pousio(chave: String, giro: int) -> Image:
+	var id := "pousio/%s/%d" % [chave, giro]
+	if atlas.has(id):
+		return atlas[id]
+	var tex := Art.tex("terrain/pousio_m09/" + chave)
+	if tex == null:
+		return null
+	var im: Image = tex.get_image().duplicate()
+	im.convert(Image.FORMAT_RGBA8)
+	# No contorno, alternar a franja desta leira com recortes da
+	# trilha de capim. Inverter só ao longo da borda mantém o lado
+	# cultivável e os centros sempre no lugar.
+	var recorte: Image
+	var recuo := Vector2i.ZERO
+	if chave != "uuuu" and giro & 4:
+		recorte = Art.tex("terrain/grass_dirt/" + chave).get_image()
+		# Alternar os dois perfis do talude sem mover os centros.
+		match chave:
+			"lluu": recuo = Vector2i.UP
+			"uull": recuo = Vector2i.DOWN
+			"lulu": recuo = Vector2i.LEFT
+			"ulul": recuo = Vector2i.RIGHT
+		recuo *= 2 if giro & 8 else 1
+	for y in im.get_height():
+		for x in im.get_width():
+			var c := im.get_pixel(x, y)
+			var terra := smoothstep(0.0, 0.105, c.r - c.g)
+			if recorte != null:
+				var borda := recorte.get_pixelv((Vector2i(x,y) + recuo).clamp(Vector2i.ZERO, im.get_size() - Vector2i.ONE))
+				if borda.g >= borda.r:
+					terra = 0.0
+			im.set_pixel(x, y, c * Color(0.785, 0.76, 0.76, terra))
+	if giro & 1:
+		im.flip_x()
+	if giro & 2:
+		im.flip_y()
+	atlas[id] = im
+	return im

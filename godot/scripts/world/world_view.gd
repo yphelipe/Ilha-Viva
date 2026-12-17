@@ -72,6 +72,8 @@ var luz: CanvasModulate
 var _ambiente_luz: Dictionary = {}
 var _luzes_locais: Dictionary = {}
 var objetos_nodes: Dictionary = {}
+var _coletas_nodes: Array = []       # Só recursos da lavoura e da natureza.
+var _coletas_vistas: Array = []
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
 ## Distância de um ciclo em pixels lógicos. Velocidade e colisões continuam na simulação.
@@ -461,6 +463,8 @@ func iniciar(s: Object) -> void:
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:
 			_aloes.append({"no": no, "sp": sp, "id": String(o.id), "f1": tx, "f2": f2_aloe, "pe": sp.position + Vector2(w * 0.5, h)})
+		elif String(o.get("cond", "")).begins_with("recurso:"):
+			_coletas_nodes.append([String(o.id), no])
 		elif o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
 			_cond_nodes.append([String(o.id), no])
 		if String(o.tipo) == "composteira":
@@ -644,7 +648,15 @@ func _compoe_grama(L: Object) -> ImageTexture:
 		if tx != null:
 			var im: Image = tx.get_image()
 			im.convert(Image.FORMAT_RGBA8)
-			imgs.append(im)
+			# Cada uma das três texturas só tem quatro orientações.
+			# Prepará-las uma vez evita duplicar imagens em milhares de células.
+			var giros: Array[Image] = []
+			for giro in 4:
+				var orientada: Image = im if giro == 0 else im.duplicate()
+				if giro & 1: orientada.flip_x()
+				if giro & 2: orientada.flip_y()
+				giros.append(orientada)
+			imgs.append(giros)
 	if imgs.is_empty():
 		return null
 	var base: Image = Image.create(L.w * T, L.h * T, false, Image.FORMAT_RGBA8)
@@ -653,13 +665,7 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			var mancha := _ruido_mato(x*0.68+14.0,y*0.68+7.0)+0.19*(_hash01(x,y,165)-0.5)
 			var pick := 0 if mancha<0.51 else (1 if mancha<0.63 else 2)
 			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
-			var im: Image = imgs[mini(pick, imgs.size() - 1)]
-			if (hsh & 1) == 1 or (hsh & 2) == 2:
-				im = im.duplicate()
-				if (hsh & 1) == 1:
-					im.flip_x()
-				if (hsh & 2) == 2:
-					im.flip_y()
+			var im: Image = imgs[mini(pick, imgs.size() - 1)][hsh & 3]
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
 	_assa_terra_agua(L, base)
@@ -677,39 +683,57 @@ func _acabamentos() -> Dictionary:
 		_materiais_piso = MateriaisTerreno.carregar()
 	return _materiais_piso
 
+## A célula entra nos quatro vértices da malha Wang. A ordem de bits
+## coincide com CHAVES. Cada vértice desenha uma área disjunta de 16×16.
+static func _marcar_juntas(mascaras: Dictionary, c: Vector2i) -> void:
+	mascaras[c] = mascaras.get(c, 0) | 1
+	var leste := c + Vector2i.RIGHT
+	mascaras[leste] = mascaras.get(leste, 0) | 2
+	var sul := c + Vector2i.DOWN
+	mascaras[sul] = mascaras.get(sul, 0) | 4
+	var sudeste := c + Vector2i.ONE
+	mascaras[sudeste] = mascaras.get(sudeste, 0) | 8
+
 func _assa_materiais(L: Object, base: Image) -> void:
 	var familias: Dictionary = _acabamentos()
 	var desgaste:=FastNoiseLite.new()
 	desgaste.frequency=0.067
 	desgaste.seed=3618
+	# Só consultar o acabamento de cada célula uma vez. A ordem das
+	# famílias se mantém, inclusive onde praça e serviço se tocam.
+	var juntas := {}
+	for classe in familias:
+		juntas[classe] = {}
+	for y in L.h:
+		for x in L.w:
+			var c := Vector2i(x,y)
+			var tipo := Quintais.piso(c) if x >= 59 and x <= 72 and y >= 11 and y <= 19 else ""
+			if tipo.is_empty():
+				tipo = L.material_terreno(c)
+			if juntas.has(tipo):
+				_marcar_juntas(juntas[tipo], c)
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
-		var upper: Callable = func(c: Vector2i) -> bool:
-			if c.y>=11 and c.y<=19 and c.x>=59 and c.x<=72:
-				var piso:=Quintais.piso(c)
-				if not piso.is_empty():
-					return piso==classe
-			return L.material_terreno(c) == classe
+		var mascaras: Dictionary = juntas[classe]
+		if mascaras.is_empty():
+			continue
 		# A praca assenta numa camada propria para a borda poder se desfiar
 		# sem tocar na terra e na grama ja assadas embaixo.
 		var camada: Image = Image.create(base.get_width(),base.get_height(),false,Image.FORMAT_RGBA8) if classe=="praca" else null
 		var blocos := {}
-		for j in range(L.h + 1):
-			for i in range(L.w + 1):
-				var k: String = _chave_tile({},i,j,upper)
-				if k == "llll":
-					continue
-				var im: Image = mats[k]
-				if classe=="servico" and i>=72 and i<=77 and j>=13 and j<=21:
-					im=VilaAcostamento.carga(im,Vector2i(i,j),desgaste)
-				var destino := Vector2i(i*T-T/2,j*T-T/2)
-				if camada != null:
-					camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
-					for qy in 2:
-						for qx in 2:
-							blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
-				else:
-					base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+		for v: Vector2i in mascaras:
+			var k: String = MateriaisTerreno.CHAVES[mascaras[v]]
+			var im: Image = mats[k]
+			if classe=="servico" and v.x>=72 and v.x<=77 and v.y>=13 and v.y<=21:
+				im=VilaAcostamento.carga(im,v,desgaste)
+			var destino := v * T - Vector2i(T/2,T/2)
+			if camada != null:
+				camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+				for qy in 2:
+					for qx in 2:
+						blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
+			else:
+				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
 		if camada != null:
 			MateriaisTerreno.desfiar_borda(camada,blocos)
 			base.blend_rect(camada,Rect2i(Vector2i.ZERO,camada.get_size()),Vector2i.ZERO)
@@ -722,6 +746,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var praia:=Restinga.new(pisos.tile("uuuu",false,0)) if ponta else null
 	# Cada célula participa de quatro vértices. Avaliar vizinhança só uma vez.
 	var terra := {}
+	var pousio := {}
 	for y in L.h:
 		for x in L.w:
 			var c := Vector2i(x,y)
@@ -732,16 +757,9 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 			if ponta and x>=98 and y>=52 and y<=67:
 				continue
 			if t == "f":
-				# A área disponível permanece no layout. Antes da enxada há
-				# terra clara com recortes de relva, sem sulco nas bordas.
-				var limite := false
-				for d in [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]:
-					if L.terreno(c+d) == "g":
-						limite = true
-						break
-				var pousio := _ruido_mato(x+6.7,y-2.4)
-				if pousio < (0.53 if limite else 0.68):
-					terra[c] = true
+				# Um centro lavrável precisa parecer terra antes da enxadada.
+				# O recorte irregular entre terra e grama pertence à margem.
+				_marcar_juntas(pousio, c)
 			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
 	# Em terra firme os passos continuam onde terminam as pranchas.
@@ -788,12 +806,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				var giro := 0
 				if kd == "uuuu":
 					giro = int(_hash01(i,j,72) < 0.5) + 2 * int(_hash01(i,j,107) < 0.5)
-				var roca := false
-				for c in [Vector2i(i-1,j-1), Vector2i(i,j-1), Vector2i(i-1,j), Vector2i(i,j)]:
-					if L.terreno(c) == "f":
-						roca = true
-						break
-				var imd: Image = pisos.tile(kd,roca,giro)
+				var imd: Image = pisos.tile(kd, false, giro)
 				if imd != null:
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 				if vertices.has(Vector2i(i,j)) and not pedras.is_empty():
@@ -828,6 +841,33 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 						praia.margens.append(pos)
 						iwt=CostaVivaView.margem(iwt,kw,margem_areia)
 					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)
+			# Outra malha para o solo disponível. Uma trilha de pedra nunca
+			# completa a quina de um canteiro, mesmo com o lote ampliado.
+			var v := Vector2i(i, j)
+			if pousio.has(v):
+				var chave: String = MateriaisTerreno.CHAVES[pousio[v]]
+				var volta := 0
+				if chave == "uuuu":
+					volta = int(_hash01(i,j,72) < 0.5) + 2 * int(_hash01(i,j,107) < 0.5)
+				elif chave in ["lluu","uull","lulu","ulul"]:
+					var eixo := 1 if chave in ["lluu","uull"] else 2
+					volta = eixo if _hash01(i,j,126) < 0.5 else 0
+					var franja := _hash01(i,j,223)
+					if franja < 0.70:
+						volta |= 12 if franja < 0.32 else 4
+				var leito := pisos.pousio(chave, volta)
+				if leito == null:
+					continue
+				if kw == "llll":
+					base.blend_rect(leito, Rect2i(0,0,T,T), pos)
+				else:
+					# A margem da lagoa traz salpicos de relva até o
+					# centro do canteiro leste. Dar prioridade à terra
+					# só no quadrante cultivável, sem cobrir a água.
+					for q in SoloCanteiro.CANTOS:
+						if L.terreno(v - Vector2i.ONE + q) == "f":
+							var area := Rect2i(q * (T / 2), Vector2i(T/2,T/2))
+							base.blend_rect(leito, area, pos + area.position)
 
 	if ponta:
 		praia.molhar(base)
@@ -839,18 +879,22 @@ func _assa_mato(L: Object, base: Image) -> void:
 		_mato_cache = _mato_celulas(L)
 	if _mato_cache.is_empty():
 		return
-	var mato_f: Callable = func(c: Vector2i) -> bool: return _mato_cache.has(c)
-	for j in range(L.h + 1):
-		for i in range(L.w + 1):
-			var km: String = _chave_tile({}, i, j, mato_f)
-			if km == "llll":
-				continue
+	var mascaras := {}
+	for c: Vector2i in _mato_cache:
+		_marcar_juntas(mascaras, c)
+	# Uma única leitura de textura por variante, mesmo numa mancha extensa.
+	var imagens := {}
+	for v: Vector2i in mascaras:
+		var km: String = MateriaisTerreno.CHAVES[mascaras[v]]
+		if not imagens.has(km):
 			var tm: Texture2D = Art.tex("terrain/grama_c/" + km)
 			if tm == null:
 				continue
-			var im: Image = tm.get_image()
-			im.convert(Image.FORMAT_RGBA8)
-			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(i * T - T / 2, j * T - T / 2))
+			var original := tm.get_image()
+			original.convert(Image.FORMAT_RGBA8)
+			imagens[km] = original
+		var im: Image = imagens[km]
+		base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),v * T - Vector2i(T/2,T/2))
 
 ## MM10-2 | Mato alto: manchas organicas (ruido de valor suavizado) sobre gramado livre, longe de caminho/agua/lavoura/objetos. Decoracao de chao (sem colisao).
 ## Tileset PixelLab `grama_c` (superior = mato alto mais escuro e denso, inferior = a propria grama). Dual-grid, desenhado entre a grama e a terra.
@@ -881,6 +925,21 @@ func _hash01(i: int, j: int, o: int) -> float:
 	h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
 	return float((h ^ (h >> 16)) & 0xffff) / 65535.0
 
+func _pode_ter_mato(l: Object, c: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var q := c + Vector2i(dx,dy)
+			if l.terreno(q) != "g" or l.bloqueada(q):
+				return false
+	return true
+
+func _margem_mato(l: Object, c: Vector2i) -> bool:
+	for dy in range(-3,4):
+		for dx in range(-3,4):
+			if l.terreno(c + Vector2i(dx,dy)) == "w":
+				return true
+	return false
+
 func _mato_celulas(L: Object) -> Dictionary:
 	var m: Dictionary = {}
 	for y in range(L.h):
@@ -889,21 +948,14 @@ func _mato_celulas(L: Object) -> Dictionary:
 			# A restinga tem forração própria e o quintal é mantido.
 			if (x>=98 and y>=52 and y<=67) or (x>=54 and x<=74 and y>=8 and y<=19):
 				continue
-			var limiar: float = MATO_LIMIAR
-			for dy in range(-3, 4):
-				for dx in range(-3, 4):
-					if L.terreno(c + Vector2i(dx, dy)) == "w":
-						limiar = MATO_LIMIAR_MARGEM      # margem de lagoa: vegetacao mais densa junto da agua (ecotono), nunca encostando nela
-			limiar += float(BORDAS[L.regiao(c).id][1])
-			if _ruido_mato(float(x), float(y)) < limiar:
+			# Só a faixa entre os dois limiares depende da busca de água 7×7.
+			var ajuste := float(BORDAS[L.regiao(c).id][1])
+			var ruido := _ruido_mato(float(x), float(y))
+			if ruido < MATO_LIMIAR_MARGEM + ajuste or not _pode_ter_mato(L,c):
 				continue
-			var livre: bool = true
-			for dy in range(-1, 2):
-				for dx in range(-1, 2):
-					var q: Vector2i = c + Vector2i(dx, dy)
-					if L.terreno(q) != "g" or L.bloqueada(q):
-						livre = false
-			if livre and Vector2i(x, y).distance_to(Vector2(L.spawn)) > 4.0:
+			if ruido < MATO_LIMIAR + ajuste and not _margem_mato(L,c):
+				continue
+			if c.distance_to(Vector2(L.spawn)) > 4.0:
 				m[c] = true
 	return m
 
@@ -1289,6 +1341,14 @@ func _atualiza_condicionais() -> void:
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:
 			e[1].visible = v
+	# FarmSim.recurso_disponivel depende só destes dados. Não guardar
+	# o dicionário por referência, pois colher altera o mesmo objeto.
+	var estado := [sim.lay, sim.day, sim.Pastagem.liberada(sim), sim.recursos_colhidos]
+	if estado == _coletas_vistas:
+		return
+	_coletas_vistas = estado.duplicate(true)
+	for e in _coletas_nodes:
+		e[1].visible = sim.lay.ativo(e[0])
 	for al in _aloes:
 		var alvo: Texture2D = al.f1 if sim.lay.ativo(String(al.id)) else al.f2
 		if al.sp.texture != alvo:
@@ -1751,6 +1811,7 @@ func mostrar_local(loc: String) -> void:
 	for id in hortas_nodes:
 		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
 	_vegetacao_sazonal(exterior)
+	_coletas_vistas.clear() # A troca de sala redefine a visibilidade de cada objeto.
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
 	for c in cultivos_nodes.keys():

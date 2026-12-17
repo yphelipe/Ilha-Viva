@@ -258,6 +258,9 @@ func ativas(sim: Object) -> Array:
 			if m.id == "galinheiro" and sim.galinhas + int(sim.entregas.get("galinha", 0)) + sim.pintos.size() + sim.chocando.size() == 0:
 				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
 			var titulo := titulo_missao(sim,m)
+			if m.id == "regar" and sim.clima == "chuva":
+				titulo = "Regar em dia seco"
+				texto = "A chuva molha os canteiros. Só o regador conta para a meta. Volte num dia seco."
 			if m.id == "chegada" and Origens.guiada(sim):
 				texto = Origens.primeiro_passo(sim)
 			out.append({"id": m.id, "titulo": titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
