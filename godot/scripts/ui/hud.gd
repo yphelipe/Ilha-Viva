@@ -420,6 +420,60 @@ func estado_manejo(ctx: Dictionary) -> String:
 				return "Caminhando" if sim.rebanho.quadro(z)>=0 else "Em repouso"
 	return ""
 
+## Indicação da célula sob a mira. Não substitui serviços, coleta ou diálogo.
+## Os prazos supõem noites com água e descontam só o adubo já aplicado.
+func leitura_solo(c: Vector2i, ctx: Dictionary) -> Dictionary:
+	if not sim.alvo_agricola(c) or sim.lay.terreno(c) != "f":
+		return ctx
+	if c != sim.alvo():
+		ctx = sim.contexto_canteiro(c)
+	if not ctx.tipo in ["nada", "lavrar", "plantar", "regar", "colher", "adubar"]:
+		return ctx
+	var st: Dictionary = sim.soil.get(c, {})
+	var linha := ""
+	if not st.get("lavrado", false):
+		if ctx.tipo != "nada":
+			return ctx
+		linha = "Espaço ocupado" if sim.lay.objeto_em(c) != "" else "Prepare com a enxada"
+	else:
+		var cultura := String(st.cultura)
+		var umidade := "úmido" if st.molhado else "seco"
+		if cultura.is_empty():
+			linha = "Solo preparado · " + umidade
+			if ctx.tipo == "plantar":
+				var prev: Dictionary = sim.previsao_plantio(ctx.cultura)
+				var prazo := "%d noites" % prev.noites if prev.estado == "seguro" else "fim de estação"
+				linha = "%s · %s · %s" % [ctx.rotulo, umidade, prazo] if ctx.ok else ctx.rotulo
+			elif ctx.tipo != "regar":
+				linha += " · use sementes"
+		else:
+			var dados: Dictionary = Defs.CROPS[cultura]
+			var idade := int(st.idade)
+			var fase := Defs.estagio_visual(idade, dados.dias)
+			var nome := String(dados.nome)
+			if fase == 3:
+				linha = "%s · %s · %s" % [nome, umidade, "colher com a mão" if ctx.tipo != "colher" else "colher"]
+				if ctx.tipo == "colher" and "+10%" in ctx.rotulo:
+					linha += " (+10%)"
+			else:
+				var noites := maxi(1, int(dados.dias) - idade - int(bool(st.get("adubado",false))))
+				var prazo := "1 noite" if noites == 1 else "%d noites" % noites
+				if not sim.estacao(sim.day + noites) in dados.estacoes:
+					prazo = "risco de estação"
+				linha = "%s · %s · %s · %s" % [nome, ["semente","broto","crescendo"][fase], umidade, prazo]
+				if ctx.tipo == "adubar":
+					linha += " · A aduba"
+				elif not st.molhado and ctx.tipo != "regar":
+					linha += " · regue hoje"
+				elif st.get("adubado",false):
+					linha += " · adubado"
+		if ctx.tipo == "regar":
+			linha += " · regar" if ctx.ok else " · regador vazio"
+	var aviso := ctx.duplicate()
+	aviso.rotulo = linha
+	aviso.detalhe_hud = linha
+	return aviso
+
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	_atualiza_topo(pos_tela)
 	var sala:String=sim.loc if sim.loc in SALAS_AVISOS else ""

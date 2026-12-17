@@ -25,6 +25,9 @@ jobs:
         with: { packages: 'platform-tools platforms;android-35 build-tools;35.0.0' }
       - name: Testar medição de APK e comparação com a MM48
         run: python -B tools/test_apk_mm49.py
+      - name: "M09 | Prova da célula, imagem e custos do cultivo"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: python -B tools/test_solo_android_m09.py
       - name: Godot e templates
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -72,6 +75,13 @@ jobs:
             python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --m08
           else
             echo "::warning::Base M08 indisponível. Medir separadamente."
+          fi
+          base="$RUNNER_TEMP/codex-d45bd058"
+          if gh run download 49969594804 -n Fazenda-APK-Android-boot-validado -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --m09
+          else
+            echo "::warning::APK d45bd058 indisponível. Comparar tamanho físico com o registro assinado de 41.748.039 bytes."
           fi
       - name: Arquitetura da vila em carreira livre
         if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta' || github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
@@ -274,8 +284,9 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
-            M08_MAPA=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            M08_MAPA=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} M09_SOLO=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
             if [ "$GITHUB_REF_NAME" = "codex/producao-ilha-viva" ]; then grep -qx ANDROID_MAPA_M08_OK boot_out/android/percurso.log; fi
+            if [ "$GITHUB_REF_NAME" = "codex/producao-ilha-viva" ]; then grep -q '^ANDROID_SOLO_M09_OK masculino ' boot_out/android/percurso.log && grep -q '^ANDROID_SOLO_M09_OK feminino ' boot_out/android/aberturas.log; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
@@ -315,6 +326,15 @@ jobs:
           if test -f boot_out/android/percurso.log; then
             awk '/^ANDROID_(CENA [a-z_]+ [0-9]+ [0-9]+|CULTIVO_OK)$/ {etapa=$0} END {if (etapa) print "::notice title=Última etapa::" etapa}' boot_out/android/percurso.log
           fi
+      - name: M09 | Evidência dos dois canteiros no APK
+        if: always() && github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          for log in boot_out/android/{percurso,aberturas}.log; do
+            if test -f "$log"; then
+              grep '^ANDROID_SOLO_M09_OK ' "$log" | sed 's/^/::notice title=Android M09::/' || true
+              grep -m2 -E '^(AssertionError|RuntimeError|TimeoutError|KeyError|IndexError):' "$log" | cut -c1-180 | sed 's/^/::notice title=Erro Android M09::/' || true
+            fi
+          done
       - name: M08 | Evidência de toque no pacote
         if: always() && github.ref_name == 'codex/producao-ilha-viva'
         run: |

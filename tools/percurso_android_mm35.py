@@ -56,7 +56,7 @@ def preparar(pasta):
         time.sleep(2)
 
 
-def caminhar_ate_roca(k):
+def caminhar_ate_roca(k, com_pe=False):
     # Os quadros lentos do emulador podem omitir o fim de um arrasto.
     # Usar só uma parada posterior à leitura anterior. Nunca aplicar
     # uma segunda ação de cultivo nem escrever no slot para corrigir.
@@ -80,7 +80,8 @@ def caminhar_ate_roca(k):
         print("ANDROID_PARADA", duracao, y, col, linha, flush=True)
         assert int(col) == COLUNA_PERCURSO
         if int(linha) in FILEIRAS_ROCA:
-            return [int(col), int(linha)]
+            alvo = [int(col), int(linha)]
+            return (alvo, float(y)) if com_pe else alvo
         assert int(linha) < FILEIRAS_ROCA.start, "Ultrapassou a roça"
     raise AssertionError("O analógico não alcançou a roça")
 
@@ -222,6 +223,10 @@ def ensaiar(pasta):
     # A 1,05 s o emulador chegou a parar em y=174,58, uma casa antes da roça.
     # A 1,45 s a amostra com perda de quadros atingiu as linhas 12 a 17.
     # Conferir o nabo regado e os caminhos no save continua obrigatório.
+    solo_m09 = os.getenv("M09_SOLO") == "1"
+    if solo_m09:
+        import solo_android_m09
+        inicio_cultivo = solo_android_m09.ler(PACOTE)
     alvo = caminhar_ate_roca(k)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
@@ -265,6 +270,8 @@ def ensaiar(pasta):
     assert len(dados["solo"]) == 1 and dados["solo"][0][2:5] == [1, 1, "nabo"]
     for etapa in ("perfil", "fazenda", "mapa", "guia", "lavrar", "plantar", "regar"):
         assert (pasta / (etapa+".png")).read_bytes() != (pasta / "android-boot.png").read_bytes(), etapa
+    if solo_m09:
+        solo_android_m09.registrar(pasta, inicio_cultivo, dados, alvo, "masculino")
     print("ANDROID_CULTIVO_OK")
 
 

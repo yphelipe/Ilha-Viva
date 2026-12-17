@@ -1027,8 +1027,6 @@ func _muda_canteiro(c: Vector2i) -> Node2D:
 	var sp := Sprite2D.new()
 	sp.centered = false
 	sp.flip_h = _hash01(c.x, c.y, 303) < 0.5
-	var tom := _hash01(c.x, c.y, 304) - 0.5
-	sp.self_modulate = Color(1.0 + tom * 0.12, 1.0 + tom * 0.08, 1.0 + tom * 0.06)
 	no.add_child(sp)
 	# Sombra já desenha atrás do pai. Corpo e contato são um único item no Y-sort.
 	var sombra := Sombra.new()
@@ -1068,7 +1066,14 @@ func _sincroniza_cultivos() -> void:
 			no = _muda_canteiro(c)
 			cultivos_nodes[c] = no
 		var sp: Sprite2D = no.get_child(0)
-		_fase_canteiro(sp, tx)
+		if sp.texture != tx:
+			_fase_canteiro(sp, tx)
+			# O grão pequeno tem miolo castanho, quase da cor do solo.
+			# Luz local só no plantio, preservando contorno e tamanho nativos.
+			var tom := _hash01(c.x, c.y, 304) - 0.5
+			sp.self_modulate = Color(1.0 + tom * 0.12, 1.0 + tom * 0.08, 1.0 + tom * 0.06)
+			if int(st.idade) == 0:
+				sp.self_modulate *= Color(1.62, 1.90, 1.62)
 		# A peça adulta de 26×28 inclui um monte de argila nas linhas
 		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
 		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias
@@ -1333,7 +1338,7 @@ func _desenha_mira_solo() -> void:
 	var tx := Art.tex("ui/painel")
 	if tx == null:
 		return
-	var canto := Vector2(4, 4)
+	var canto := Vector2(5, 5)
 	for d in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
 		var origem := Rect2(d * (tx.get_size() - canto), canto)
 		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
@@ -1348,7 +1353,7 @@ func _atualizar_mira_solo() -> void:
 	if previa.x>=0 and sim.alvo_agricola(previa) and foco_camera == null:
 		mira_solo.visible = true
 		mira_solo.position = Vector2(previa*T)
-		mira_solo.modulate = Color(1.85,1.68,1.18)
+		mira_solo.modulate = Color(2.0,2.12,1.90)
 		return
 	if _pulso > 0 and _golpe == c and foco_camera == null and sim.loc == "fazenda":
 		mira_solo.visible = true
@@ -1361,7 +1366,7 @@ func _atualizar_mira_solo() -> void:
 	mira_solo.position = Vector2(c * T)
 	var ctx: Dictionary = sim.contexto()
 	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
-	mira_solo.modulate = Color(1.35, 1.4, 1.45, 0.95) if disponivel else Color(1, 1, 1, 0.42)
+	mira_solo.modulate = Color(1.65, 1.68, 1.6) if disponivel else Color(1.26, 1.3, 1.22, 0.77)
 
 var gesto_horta := preload("res://scripts/world/gesto_horta.gd").new()
 var janela := preload("res://scripts/world/janela_view.gd").new()

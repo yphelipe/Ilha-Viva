@@ -1299,6 +1299,20 @@ func contexto() -> Dictionary:
 	if tool_name() == "mao" and folhas_em(c):
 		var cabe := int(composto.residuos) < Compostagem.CAP
 		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
+	var cultivo := contexto_canteiro(c)
+	if cultivo.tipo == "nada" and tool_name() == "mao":
+		var ave_id: int = ave_no_alvo()
+		if ave_id >= 0:
+			var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
+			var nome_ave: String = String(Aves.NOMES[ave_id])
+			var livre: bool = int(perfil.ultimo_cuidado) != day
+			return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
+	return cultivo
+
+## A prévia usa as mesmas regras de solo, água e estoque do contato,
+## sem virar o jogador nem atribuir a uma célula a ave de outra.
+func contexto_canteiro(c: Vector2i) -> Dictionary:
+	var terr: String = lay.terreno(c)
 	var s: Dictionary = soil.get(c, {})
 	match tool_name():
 		"enxada":
@@ -1358,13 +1372,7 @@ func contexto() -> Dictionary:
 					return {"tipo":"colher","rotulo":"Crescendo (adubado)" if s.get("adubado",false) else "Crescendo",
 						"detalhe_hud":"%s · %d noite(s) · %s" % [Defs.CROPS[cu].nome,noites,dica],"ok":false}
 				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
-			var ave_id: int = ave_no_alvo()
-			if ave_id >= 0:
-				var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
-				var nome_ave: String = String(Aves.NOMES[ave_id])
-				var livre: bool = int(perfil.ultimo_cuidado) != day
-				return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
-	return {"tipo": "nada", "rotulo": "", "ok": false}
+	return {"tipo":"nada","rotulo":"","ok":false}
 
 ## Obra da propriedade no gatilho (ruina ou placa de lote): dialogo de encomenda (ok) ou informacao do andamento.
 func _ctx_estufa() -> Dictionary:

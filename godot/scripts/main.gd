@@ -72,6 +72,7 @@ func _ready() -> void:
 	touch.seletor_slot = hud.slot_em
 	touch.toque_minimapa = hud.tocou_mini
 	touch.toque_solo = _mirar_solo
+	touch.dentro_da_mira = _mesma_celula
 	touch.fim_mira.connect(func(): world.previa = Vector2i(-1,-1))
 	touch.entrada_limpa.connect(func() -> void: trajeto.pontos.clear())
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
@@ -329,6 +330,9 @@ func _process(dt: float) -> void:
 	_eventos_do_log()
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
+	if pesca == null and world.mira_solo.visible:
+		var alvo_solo := Vector2i(world.mira_solo.position / Defs.TILE)
+		ctx = hud.leitura_solo(alvo_solo, ctx)
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.terreno = world._grama_tex if pesca == null else null
 	hud.atualizar(ctx if pesca==null else {}, tela)
@@ -450,6 +454,13 @@ func _tocar_cura(destino:Vector2i,movel:bool,dia:int,origem:Vector2i,local:Strin
 	else:
 		trajeto.planejar(sim,destino)
 
+func _mesma_celula(p: Vector2) -> bool:
+	# Portas, máquinas e copas continuam usando os próprios limites.
+	if world.previa.x < 0:
+		return true
+	var local := world.get_global_transform_with_canvas().affine_inverse() * p
+	return Rect2(Vector2(world.previa * Defs.TILE), Vector2.ONE * Defs.TILE).has_point(local)
+
 func _mirar_solo(p: Vector2) -> Callable:
 	if _cura_livre():
 		var pos:=world.get_global_transform_with_canvas().affine_inverse()*p
@@ -524,9 +535,21 @@ func _mirar_solo(p: Vector2) -> Callable:
 	if not sim.alvo_agricola(c):
 		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p","f"] and not sim.lay.bloqueada(c):
 			return _ir_ate.bind(c,sim.day)
+		if sim.tool_name() != "mao" and (sim.lay.terreno(c) == "f" or Defs.DIRS.values().has(c - sim.celula())):
+			return _explicar_alcance.bind(c, sim.tool_idx, sim.celula())
 		return Callable()
 	world.previa = c
-	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
+	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day, sim.get_instance_id())
+
+func _explicar_alcance(c: Vector2i, ferramenta: int, pe: Vector2i) -> void:
+	if not _pode_mirar_solo() or sim.tool_idx != ferramenta or sim.celula() != pe:
+		return
+	if not Defs.DIRS.values().has(c - pe):
+		hud.retorno_campo("Fique ao lado do canteiro, sem diagonal")
+	elif sim.lay.bloqueada(c):
+		hud.retorno_campo("Espaço ocupado")
+	else:
+		hud.retorno_campo("Use a terra marrom da roça")
 
 func _manejo_protegido(alvo: Vector2i) -> bool:
 	return not _manejo_recente.is_empty() \
@@ -600,8 +623,8 @@ func _ir_ate(c: Vector2i, dia: int) -> void:
 		else:
 			trajeto.planejar(sim,c)
 
-func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> void:
-	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):
+func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int, partida: int) -> void:
+	if not _pode_mirar_solo() or partida != sim.get_instance_id() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):
 		return
 	sim.facing = Defs.DIRS.find_key(c - origem)
 	var ctx: Dictionary = sim.contexto()
@@ -999,6 +1022,7 @@ func _abrir_obra(pid: String, lt: String) -> void:
 func _abrir_estufa() -> void:
 	var e: CanvasLayer = preload("res://scripts/ui/estufa_ui.gd").new()
 	_abrir_tela(e)
+	_guardar_hud(e)
 	e.abrir(sim, fonte)
 
 func _abrir_beneficio(gerenciar: bool = false) -> void:

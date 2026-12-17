@@ -345,6 +345,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: M08-mapa-interface, path: qa_out/m08/ }
+      - name: "M09 | Canteiros, precisão do toque, duas carreiras, estações e estufa"
+        run: xvfb-run -a -s "-screen 0 1170x540x24" bash tools/qa_solo_m09.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: M09-solo-e-plantio, path: qa_out/m09/ }
       - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
         run: |
           python3 tools/missoes.py --check
