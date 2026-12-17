@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M09 · Solo e plantio**
+**Próxima missão: M10 · Compra de animais**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 6 parcial · 24 a fazer · 32 no total
+2 OK · 7 parcial · 23 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -18,6 +18,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
+- **M09 · Solo e plantio** · Conferir mira, texto e arrasto com o dedo no S23 físico e concluir a revisão visual em 1×. Wiki bloqueada por HTTP 403. Consultar o resultado de CI e emulador da revisão no PR 42.
 
 ## Direção e diagnóstico
 
@@ -107,10 +108,15 @@ Registro de 2026-12-17 · PR 42 · 7c99318a
 
 ## Fazenda e economia
 
-### M09 · Solo e plantio · A FAZER
+### M09 · Solo e plantio · PARCIAL
 
 - A. Cavar, regar, plantar e colher com bordas contínuas e solo coerente. Destacar só a célula sob a ferramenta e informar umidade, estágio e prazo. Recusar ação inválida sem consumir item ou energia.
 - B. Recarregar canteiros e conferir crescimento e virada de estação. Comparar milho e abóbora dentro e fora da janela de colheita, incluindo chuva, cantos, diagonais e transição para a estufa quando disponível. [Referência](REFERENCIA_JORNADA.md#lavoura)
+
+Registro de 2026-12-17 · PR 42 · M09 · 8e39a6b3
+
+- A. [Solo e plantio](M09_SOLO_E_PLANTIO.md) · cancelamento na quina, alvo e aviso coincidentes, bordas dos dois atlas PixelLab. 26 recusas por avatar. Duas partidas desde a criação, três nabos colhidos por carreira no dia 5 e seis recargas por partida.
+- B. Milho e abóbora em dez janelas. Seis colheitas e quatro perdas de estação esperadas. Quatro vasos no inverno. 112 recargas na simulação. Cantos e diagonais nos três lotes. Estufa sem sobreposição em três resoluções.
 
 ### M10 · Compra de animais · A FAZER
 

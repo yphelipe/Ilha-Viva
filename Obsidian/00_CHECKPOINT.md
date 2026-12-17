@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M09 · PR 42
+
+d45bd058 → 8e39a6b3 · [Solo e plantio](M09_SOLO_E_PLANTIO.md). A soltura além da quina preserva solo e energia. Dois perfis até o dia 5 por toque, três colheitas de nabo e seis recargas por partida. Provas adicionais de milho, abóbora, chuva e estufa. [CI, emulador e pacote 0.1.75-debug](https://github.com/yphelipe/Ilha-Viva/pull/42). Próxima inédita M10. Aceites visuais e teste físico continuam abertos, inclusive M08. Sem merge.
+
 ## 17/12/2026 · M08 · PR 42
 
 Base 3569c494, descendente de 423c171e. Implementação 7c99318a. [Interface, testes e antes/depois](M08_MAPA_E_INTERFACE.md) em Godot 4.6.3. 50 destinos e duas paradas, guia em miniatura, prazos e previsão de transferências. APK de teste 0.1.74-debug. [Consultar no PR a execução da ponta e o pacote do mesmo SHA](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico e aceite visual em aberto. M09 é a próxima inédita. Manter as parciais, a reprovação do interior da casa e o ensaio isolado do galinheiro. Sem merge.

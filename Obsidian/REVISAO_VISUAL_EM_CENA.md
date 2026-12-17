@@ -1,5 +1,9 @@
 # Revisão visual em cena | Ilha Viva
 
+## M09 · Leitura do canteiro
+
+[Comparações a 1×](M09_SOLO_E_PLANTIO.md). Conferir no Galaxy S23 se o dedo deixa visíveis a mira e a faixa de umidade. Observar a semente no sulco à noite e a repetição em margens muito longas. Verificar em sessão livre se dá para perceber a diferença entre tocar para agir e arrastar para andar. Acompanhamento pendente junto à M08.
+
 ## M08 · Comparações em aberto para M12 e M26
 
 - [Varanda e HUD](producao/m08/depois/guia_585.png) · comparar com a casa as grandes manchas claras das copas e a sombra da base do galinheiro em sol, chuva e fim da tarde. A M08 mudou a orientação na tela, mantendo a arte do campo.

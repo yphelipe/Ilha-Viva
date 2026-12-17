@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## PR 42 · M09 · 17/12/2026
+
+[Comparações, vídeo e QA](Obsidian/M09_SOLO_E_PLANTIO.md) em 8e39a6b3 sobre d45bd058. Canteiros, mira e estufa. Dois ciclos completos em cena. [Acompanhar CI e Android](https://github.com/yphelipe/Ilha-Viva/pull/42) com comparação ao APK assinado da M08 de 41.748.039 bytes. Sem pedidos PixelLab. Permanecem o teste físico e o aceite visual, inclusive M08, e as demais pendências do painel. Próxima inédita M10.
+
 ## PR 42 · M08 · 17/12/2026
 
 [Mapa e interface móvel](Obsidian/M08_MAPA_E_INTERFACE.md) · código 7c99318a sobre 3569c494. Testes em cena com 16∶9, 19,5∶9 e capturas até 2340 × 1080. [CI e APK do commit de entrega](https://github.com/yphelipe/Ilha-Viva/pull/42). A proporção do S23 em desktop não certifica o aparelho. Aceite visual em aberto. Mantidas as pendências de M02, M04, M05, M06 e M07. Próxima inédita M09. A consulta de 17/12 às 00h12 de Brasília retornou 156,6 créditos. Sem geração ou débito na M08.

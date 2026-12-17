@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M09 · Solo e plantio**
+**Próxima na fila: M10 · Compra de animais**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -24,8 +24,13 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M06 · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
+- M09 · Conferir mira, texto e arrasto com o dedo no S23 físico e concluir a revisão visual em 1×. Wiki bloqueada por HTTP 403. Consultar o resultado de CI e emulador da revisão no PR 42.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-17T08:01-03:00 · PR 42 · M09 · base d45bd058
+
+M09 · Catálogo e ZIP 16, 24 e 76, REFERENCIA_JORNADA § Lavoura e varanda do jogador. As fileiras se leem pelo contorno externo, com espaço entre os brotos. Conservar a relva em volta. Investigar troca de alvo ao soltar na borda e o efeito de cavar na vizinhança. Conectar apenas as faces lavradas, distinguir umidade de idade, informar prazo ao mirar. Comparar o mesmo canteiro e os custos antes e depois, plantar nas duas carreiras, salvar, chover e cruzar estações. Índice, Crops e Mobile_Controls da Wiki indisponíveis pelo proxy (403).
 
 ### 2026-12-17T00:27-03:00 · PR 42 · M08 · prova de percurso
 
@@ -100,6 +105,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M09 · Solo e plantio · PARCIAL
+
+Revisão PR 42 · M09 · 8e39a6b3
+
+- A. [Solo e plantio](M09_SOLO_E_PLANTIO.md) · cancelamento na quina, alvo e aviso coincidentes, bordas dos dois atlas PixelLab. 26 recusas por avatar. Duas partidas desde a criação, três nabos colhidos por carreira no dia 5 e seis recargas por partida.
+- B. Milho e abóbora em dez janelas. Seis colheitas e quatro perdas de estação esperadas. Quatro vasos no inverno. 112 recargas na simulação. Cantos e diagonais nos três lotes. Estufa sem sobreposição em três resoluções.
+- Faltou na entrega: Conferir mira, texto e arrasto com o dedo no S23 físico e concluir a revisão visual em 1×. Wiki bloqueada por HTTP 403. Consultar o resultado de CI e emulador da revisão no PR 42.
 
 ### 2026-12-17 · M08 · Mapa e interface móvel · PARCIAL
 

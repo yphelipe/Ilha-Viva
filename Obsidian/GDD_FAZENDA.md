@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## M09 · Solo e plantio
+
+[Percurso e cenas](M09_SOLO_E_PLANTIO.md). Um toque curto marca uma célula ortogonal ao jogador. Na prévia, mostrar umidade, estágio, ação e noites de crescimento com rega, incluindo o adubo já aplicado e o risco da virada de estação. Soltar fora ou arrastar cancela. Só o contato confirma a ação e os recursos. A continua usando a direção do personagem.
+
+Unir solo preparado por lado, deixando as diagonais independentes. Manter os mesmos limites de terra ao regar, com o contraste local dos atlas PixelLab e a escala de pixel da varanda. A chuva rega o canteiro. Na estufa, separar Fechar dos seis botões de plantio e anunciar em cada vaso a data prevista, inclusive no inverno. Preservar sementes, preços e regras sazonais.
+
 ## M08 · Orientação e leitura em paisagem
 
 [Regra para toda a ilha](REVISAO_VISUAL_EM_CENA.md) · A [casa do jogador](producao/m05/depois/varanda610.png) rege o traço da pixel art 2D, a escala aparente dos pixels, os contornos, a direção da luz, as sombras e a paleta. Isso inclui fachadas e interiores de plantas próprias, vegetação, personagens, mapa, menus, ícones e HUD. Criar arte nova exclusivamente no PixelLab. Preservar materiais e funções específicos de cada lugar. O interior atual da primeira casa continua em revisão.
