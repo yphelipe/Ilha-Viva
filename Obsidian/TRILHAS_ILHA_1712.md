@@ -1,6 +1,6 @@
 # Trilhas da ilha • 17/12/2026
 
-[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · jogo e26d84af e ajuste 32afb779 sobre 7faef1dc · [Vídeo de nove percursos](producao/ilha1712/passeio.mp4) · [Mapa e guia](producao/ilha1712/ui/LEITURA.md) · [Recibos](../ledger/verificacao/ilha1712.json)
+[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · jogo e26d84af, 32afb779, 2764dbe3 e 52691a53 sobre 7faef1dc · [Vídeo de nove percursos](producao/ilha1712/passeio.mp4) · [Mapa e guia](producao/ilha1712/ui/LEITURA.md) · [Recibos](../ledger/verificacao/ilha1712.json)
 
 ## Da varanda à Praça do Poço
 
@@ -49,7 +49,7 @@ A topologia foi aplicada ao terreno da produção. A Mata ocupa a ligação entr
 
 Godot 4.6.3, escala nativa 585 × 270 com HUD. As 22 posições e as condições de luz, horário e clima coincidem nos CSV [da base](producao/ilha1712/antes/cameras.csv) e [da revisão](producao/ilha1712/depois/cameras.csv). As fotos começam em posições controladas. O [filme](producao/ilha1712/passeio.mp4) reúne [nove tomadas](producao/ilha1712/depois/trechos.csv) com controle, relógio e colisões do jogo, 1.075 quadros em 53,75 s, ampliados a 2× por vizinho mais próximo.
 
-| Local | 7faef1dc | 32afb779 |
+| Local | 7faef1dc | 52691a53 |
 |---|---|---|
 | varanda · 10:10 | ![Anterior varanda](producao/ilha1712/antes/varanda.png) | ![Atual varanda](producao/ilha1712/depois/varanda.png) |
 | mercearia · 10:10 | ![Anterior mercearia](producao/ilha1712/antes/mercearia.png) | ![Atual mercearia](producao/ilha1712/depois/mercearia.png) |
@@ -93,14 +93,28 @@ A primeira filmagem mostrou o rótulo de ação [sobre a lente](producao/ilha171
 |---|---|---|
 | ![Tronco](producao/ilha1712/pilotos/margem.png) | ![Chegada](producao/ilha1712/depois/margem.png) | ![Pescar](producao/ilha1712/depois/pesca.png) |
 
-A prova [reconstitui a malha anterior](producao/ilha1712/qa/malha.txt), coteja os hashes das duas máscaras e verifica cada mudança. O guia tinha 5.434 células alcançáveis. Com os sólidos, a água e a soleira do farol, 100 saíram e 56 passaram a ser atendidas. Saldo líquido de −44, com 5.390 células e os mesmos 50 destinos. Uma cerca em (19,37) isolava duas posições livres. O eixo foi para (18,37), liberando a passagem por (20,37). O teste continua exigindo as seis posições sólidas das duas cercas e agora exige as três posições livres no recuo.
+A prova [reconstitui a malha anterior](producao/ilha1712/qa/malha.txt), coteja os hashes das duas máscaras e verifica cada mudança. O guia tinha 5.434 células alcançáveis. Com os sólidos, a água e a soleira do farol, 101 saíram e 57 passaram a ser atendidas. Saldo líquido de −44, com 5.390 células e os mesmos 50 destinos. Uma cerca em (19,37) isolava duas posições livres. O eixo foi para (18,37), liberando a passagem por (20,37). O teste continua exigindo as seis posições sólidas das duas cercas e agora exige as três posições livres no recuo.
 
 [As duas marés e carreiras](producao/ilha1712/qa/legado.txt) passaram. O teste do Cabo voltou para casa no dia 2 com uma flor nos dois perfis. A medição registrou 37 percursos na abertura normal e outros 37 com porteira aberta, 4.375 passos por condição. As fotos e o vídeo foram refeitos depois da correção. As folhas baixas se sobrepõem brevemente ao avatar a oeste da cerca no Vale.
+
+### Praça e margens após a segunda CI
+
+Na [revisão d18787c6](https://github.com/yphelipe/Ilha-Viva/actions/runs/50159499740), a placa tinha dois acessos bloqueados, entre o córrego e o hibisco. O suporte do estandarte mudou de (41,19) para (46,23), na chegada da ponte do lado da vila. Voltam a ficar livres os quatro lados. A tabuleta aparece quando a banca está vazia e o pano identifica a fruta exposta. Na vista da ponte uma ponta da placa ainda coincide com a borda da copa coral. Na loja, uma única porta humana admite aproximação por duas células. Foram observados expediente, fechamento às 21h e reposição da veneziana.
+
+| Sem laranjas | Frutas em exposição |
+|---|---|
+| ![Placa](producao/ilha1712/depois/sem_exposicao.png) | ![Pano da banca](producao/ilha1712/depois/exposicao.png) |
+| ![Dia com chuva](producao/ilha1712/depois/chuva_feminino.png) | ![Noite com chuva](producao/ilha1712/depois/fechada_feminino.png) |
+| ![Dia com chuva](producao/ilha1712/depois/chuva_masculino.png) | ![Noite com chuva](producao/ilha1712/depois/fechada_masculino.png) |
+
+A grade rígida da prova de sombras não comportava mais todas as formas. A montagem agora encaixa os diâmetros sem cortes. As 78 comparações deram erro máximo de 0 níveis de cor, com 156 chamadas na versão de referência e 78 na otimizada. Os [15 casos seguintes da M09](producao/ilha1712/qa/solo.txt) passaram, incluindo seis recargas por protagonista.
+
+Na prova das margens, dois juncos tapavam cinco posições de pesca. O recuo preservou ambos e devolveu os 48 lançamentos possíveis no riacho nas duas marés. [Prova de bordas e apoios](producao/ilha1712/qa/mares.txt) com 972 pares de posição e alvo na baixa e 973 na alta, em estados isolados. Mantido o ensaio das nove estacas históricas. O atual confere seis estacas mais os dois apoios, a faixa de tábuas e a sombra do passadiço inteiriço. Quatro voltas, dois protagonistas, 5.092 quadros. A posição dos juncos mudou depois dos testes de conexão das trilhas. São vegetação sem colisão. As imagens do trecho e o ensaio das margens já usam as posições novas.
 
 ## Verificações e limites
 
 - [História e prova sul](producao/ilha1712/qa/rotas_feminino.txt) e [Vida Livre e prova sul](producao/ilha1712/qa/rotas_masculino.txt). Seis execuções em Godot headless com saves isolados. Dez ligações × ida e volta × dois controles × dois protagonistas. Foram 6.160 transições de célula e 32 reaberturas nas quatro provas principais. As provas sul invertem as carreiras e verificam 5.390 células alcançáveis a partir do píer. Esse total mede alcance, não distância percorrida.
-- [Pontes, pistas e migração](producao/ilha1712/qa/trilhas.txt). 120 travessias, 24 tentativas laterais, oito recargas, estoque compartilhado de pesca de 54 para 51 e 206 verificações de pistas. Mais quatro recargas na pinguela com [ambos os avatares](producao/ilha1712/qa/). No farol, 48 de 51 células de piso livres, todas alcançáveis.
+- [Pontes, pistas e migração](producao/ilha1712/qa/trilhas.txt). 120 travessias, 24 tentativas laterais, oito recargas, estoque compartilhado de pesca de 54 para 51 e 214 verificações de pistas. Mais quatro recargas na pinguela com [ambos os avatares](producao/ilha1712/qa/). No farol, 48 de 51 células de piso livres, todas alcançáveis.
 - Guia e telas em OpenGL com 256 gestos de toque e regressão da M08. Testes da Mata 768/768 e circulação da vila 210/210. Em 444 estados de mundo, passaram 10.572 verificações de acesso. O gerador reproduz o layout byte a byte. Reproduzir com `GODOT=/caminho/godot bash tools/qa_rotas_oito.sh` após a importação.
 - [APK local assinado](producao/ilha1712/qa/medidas.json), versão 78 ARM64. 41.787.672 → 41.882.676 bytes (+0,095004 MB, +0,2274%). [19 texturas distintas](producao/ilha1712/qa/texturas.json) somam 39.982 bytes comprimidos. O teste compara recibo, PNG, manifesto, remapeamento, textura importada e pixels visíveis. Sem música nova. O APK também manteve as cinco texturas da revisão do celeiro e da zebu. A prova de execução no Android desta versão fica separada do empacotamento e dos resultados da M10. Sem S23 físico.
 

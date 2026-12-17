@@ -1,7 +1,4 @@
 Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
-WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
-     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
-OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
 
 livre_fora (125, 15) piso=g gatilho=
 livre_fora (28, 17) piso=g gatilho=
@@ -19,7 +16,7 @@ MALHA_MANGUE antes=5431 atual=5484
 MALHA_SERRA antes=5484 atual=5458
 MALHA_ENCOSTA antes=5458 atual=5433
 MALHA_MUDAS antes=5433 atual=5434
-MALHA_ILHA 5434 - 100 + 56 = 5390
+MALHA_ILHA 5434 - 101 + 57 = 5390
 MALHA_TRILHAS antes=5434 atual=5390 destinos=50
 foz_diario (20, 53) guia=63 caminhada=63
 entrada_rancho (37, 51) guia=72 caminhada=72

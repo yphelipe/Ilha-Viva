@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+CIRCUITO_M06 feminino alta=false hora=11:20 volta=(7, 9) passos=1273 lancamentos=2
+CIRCUITO_M06 masculino alta=false hora=11:20 volta=(7, 9) passos=1273 lancamentos=2
+BORDAS_M06 alta=false lancamentos=972 { "lagoa_fazenda": 45, "mar_sul": 864, "olho_agua": 15, "riacho_mata": 48 }
+APOIOS_M06 alta=false ancoras=9 pontas={ 184.0: 3, 280.0: 3, 904.0: 3, 968.0: 3 } historico=true
+PASSADICO_M06 alta=false altura=40 ultimo_apoio=37 sombra=(16.0, 38.0)
+APOIOS_M06 alta=false ancoras=6 pontas={ 184.0: 3, 280.0: 3, 904.0: 3 } historico=false
+CIRCUITO_M06 feminino alta=true hora=17:20 volta=(7, 9) passos=1273 lancamentos=2
+CIRCUITO_M06 masculino alta=true hora=17:20 volta=(7, 9) passos=1273 lancamentos=2
+BORDAS_M06 alta=true lancamentos=973 { "lagoa_fazenda": 45, "mar_sul": 865, "olho_agua": 15, "riacho_mata": 48 }
+APOIOS_M06 alta=true ancoras=9 pontas={ 184.0: 3, 280.0: 3, 904.0: 3, 968.0: 3 } historico=true
+PASSADICO_M06 alta=true altura=36 ultimo_apoio=35 sombra=(16.0, 34.0)
+APOIOS_M06 alta=true ancoras=6 pontas={ 184.0: 3, 280.0: 3, 904.0: 3 } historico=false
+MARGENS_M06_OK avatares=2 mares=2 voltas=4 quadros=5092

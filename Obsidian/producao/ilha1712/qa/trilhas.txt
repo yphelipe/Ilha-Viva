@@ -25,8 +25,32 @@ DESVIO NORTE 3 > 0 135
 SENTIDOS 20
 Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
 
-PISTAS_ILHA checks=206 falhas=0
+PISTAS_ILHA checks=214 falhas=0
+
 Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
 
 PESCA_PONTES 54 -> 51
 CENTRO_ILHA travessias=120 passos=5760 laterais=24 retomadas=8 falhas=0
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SOMBRAS_M09 formas=78 chamadas=[156, 78] erro=0.0
+SOMBRAS_M09_OK
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+BRISA_OK
+
+ACESSOS_EDIFICIOS_OK: 444 cenários, 10572 verificações de acesso; mutações rejeitadas
+
+FIBRAS_CELULAS 5070 5322
+MUNDO_MM24_OK 444 estados 50 destinos 4 corpos
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+TERRA_FIRME acessiveis=5468 ilhotas=[(100, 33), (101, 32)]
+CIRCULACAO_VILA checks=210 travessias=46 portas=7 falhas=0
+CIRCULACAO_VILA_OK

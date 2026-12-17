@@ -2,7 +2,7 @@
 
 ## 17/12/2026 · PR 42 · Oito regiões
 
-[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af e 32afb779 sobre 7faef1dc. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af, 32afb779, 2764dbe3 e 52691a53 sobre 7faef1dc. A placa da feira tem quatro lados livres e o riacho preserva 48 lançamentos em cada maré. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
 
 ## 17/12/2026 · M10 · Celeiro e passada
 

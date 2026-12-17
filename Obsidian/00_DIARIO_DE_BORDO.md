@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T18:33-03:00 · 52691a53
+
+Ilha · 2764dbe3 e 52691a53. Quatro faces livres na placa da venda. 78 sombras sem corte, riacho com 48 lançamentos válidos por maré e passadiço conferido na baixa e na alta. Saldo mantido.
+
 ### 2026-12-17T18:15-03:00 · 32afb779
 
 Ilha · 32afb779 libera a pescaria e as duas posições isoladas pela cerca. 50 destinos, 5.390 células do guia e conferência da máscara de 5.434 da base. Sem novos débitos.
