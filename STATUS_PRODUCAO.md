@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 17/12/2026 · PR 42 · M10
+
+[Encomendas, apoios e animação](Obsidian/M10_COMPRA_ANIMAIS.md) · 131d8c8f sobre e15759b7. Dois percursos completos no Godot com saldo real da carreira e duas reaberturas. [CI, APK e comparativo com M09](https://github.com/yphelipe/Ilha-Viva/pull/42). Os 50 destinos permanecem. Aceite visual separado. O S23 físico é opcional para M09 e M10 e não foi medido. Mantidas as demais pendências.
+
 ## 17/12/2026 · PR 42 · M09 parcial
 
 [Perfil e revisão de toque e cultivo](Obsidian/M09_DESEMPENHO.md) · 66ac5007 e 11d8ab3c sobre a265e748. Quadro de título mais leve. Variação na caminhada e na carga. Novos pares no outono, provas de obstáculos e filme até a colheita. [CI e Android por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). Aceite visual e experiência livre no S23 físico continuam em aberto. Sem alteração das outras missões.

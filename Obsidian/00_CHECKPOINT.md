@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 17/12/2026 · M10 · Compra de animais
+
+[Prova, imagens 1× e vídeos](M10_COMPRA_ANIMAIS.md) · código 131d8c8f sobre e15759b7 no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). As duas carreiras chegaram ao dia 72 com uma galinha, uma zebu e 252 moedas. As provas de limite usam cópias. O PR registra CI, medições e Android por revisão. Sem gasto PixelLab. S23 opcional e sem medição. Aceites visuais e pendências anteriores preservados. Sem merge.
+
 ## 17/12/2026 · M09 · Quadro e leitura do plantio
 
 [Perfil, imagens e filme](M09_DESEMPENHO.md) · PR 42, 66ac5007 e 11d8ab3c. 17 provas de solo no Godot, mais as regressões de culturas. Cerca, tronco, água lateral e reabertura de partida. O sinal de semeadura cabe na célula de outono. Sem novas gerações. Conferir no [PR](https://github.com/yphelipe/Ilha-Viva/pull/42) o estado da CI, APK e métricas no emulador do commit publicado. Aguardar aceite de Yan e partida presencial no S23. Não houve avanço da fila.

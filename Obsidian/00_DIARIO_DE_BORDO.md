@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M10 · Compra de animais**
+**Próxima na fila: M11 · Criação e diversidade**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -25,8 +25,13 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M07 · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
+- M10 · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Ver resultado técnico final no PR 42. Demais pendências mantidas.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-17T14:27-03:00 · M10 · base e15759b7
+
+Codex · M10 · Obsidian/REFERENCIA_JORNADA.md#obras, 01:15 e 01:54, e ZIP 03/52/67 (pátio), 29/58/61 (prévia visível e agrupamento). Na compra de animal, relacionar corpo e destino antes de confirmar. O catálogo local debitava na linha e ocultava os requisitos quando faltava ouro. Expor preço, falta, ração, prazo e vagas do abrigo, proteger reserva e recebimento. Verificar os dois perfis no Godot, emulador e desempenho pareado. Wiki https://stardewvalleywiki.com/Category:Images recusada pelo proxy HTTP 403. O teste físico da M09 passou a opcional por decisão de Yan, sem medição no S23. Aceite visual pendente.
 
 ### 2026-12-17T12:37-03:00 · PR 42 · M09 · a265e748
 
@@ -121,6 +126,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-17 · M10 · Compra de animais · PARCIAL
+
+Revisão PR 42 · 131d8c8f sobre e15759b7
+
+- A. M10_COMPRA_ANIMAIS.md · prévia animada, preço, saldo, prazo e reserva com Lúcia. História e Vida Livre pelos controles, 1.652 → 1.352 → 252 moedas.
+- B. Dia 72 com 1 galinha e 1 zebu após reabrir na véspera e na entrega. 110 verificações de estado, 7 fichas em duas proporções e prova dos poleiros. CI, emulador e perfil por revisão no PR 42.
+- Faltou na entrega: Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Ver resultado técnico final no PR 42. Demais pendências mantidas.
 
 ### 2026-12-17 · M09 · Solo e plantio · PARCIAL
 

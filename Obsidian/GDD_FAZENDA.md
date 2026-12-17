@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## M10 · A primeira compra de animais
+
+Na mercearia, tocar no animal ou no nome abre a [prévia da encomenda](M10_COMPRA_ANIMAIS.md). A ficha mantém escala nativa, mostra ração por dia, preço, saldo e troco ou falta, destino, prazo, reservas e vagas. É possível consultar sem celeiro ou com o abrigo lotado. Só a confirmação válida e salva cobra e reserva. Cancelar mantém os recursos. A galinha custa 300, a zebu 1.100 e o abrigo precisa estar pronto. Os preços na tela vêm da cotação. No dia seguinte, o aviso orienta para o terreiro e a campina leste. Sem novas regras de estoque, alimento ou carreira.
+
+A trave inferior recebe quatro aves. Cada ampliação oferece mais uma trave com dois lugares. Uma copa sobre a ave ou a zebu da propriedade abre parcialmente a visão à distância de manejo. O animal mantém proporção e os pés no plano de circulação.
+
 ## M09 · A mira acompanha o dedo
 
 [Provas de plantio e desempenho](M09_DESEMPENHO.md). Quando há um toque ativo, só a célula sob o dedo pode receber as quinas. Se a cerca ou o tronco impedem a ação, explicar o obstáculo e suprimir a mira agrícola. Uma nova tentativa limpa a recusa. A margem lateral com regador identifica o abastecimento. Ao semear, o grão se apoia dentro do sulco, sem esconder a diferença entre terra regada e seca. Só exibir o broto depois de crescimento efetivo. A pedra solta conserva sombra suficiente na argila sob chuva ou no outono. No título, congelar a imagem da fazenda já pausada, mantendo vivos os controles e os avisos. A volta ao jogo restaura o movimento.

@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M10 · Compra de animais**
+**Próxima missão: M11 · Criação e diversidade**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 7 parcial · 23 a fazer · 32 no total
+2 OK · 8 parcial · 22 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -19,6 +19,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
+- **M10 · Compra de animais** · Aceite visual de Yan. S23 físico opcional para M09 e M10, sem medição. Ver resultado técnico final no PR 42. Demais pendências mantidas.
 
 ## Direção e diagnóstico
 
@@ -118,10 +119,15 @@ Registro de 2026-12-17 · PR 42 · 66ac5007 e 11d8ab3c
 - A. M09_DESEMPENHO.md · revisão dos 18 pares, chuva e outono, mira e vídeo novo. As 17 provas passaram no Godot com dois ciclos completos e seis reaberturas cada.
 - B. Seis pares de perfil e dez pares de abertura no desktop. P95 do título 73,38 → 18,56 ms e da marcha 55,36 → 54,24 ms. Resultados da CI, APK e emulador no PR #42.
 
-### M10 · Compra de animais · A FAZER
+### M10 · Compra de animais · PARCIAL
 
 - A. Encomendar galinha e zebu em carreira normal com custo, prazo e vaga visíveis. Com Lúcia, mostrar abrigo e vaga antes de pagar. Cancelar sem débito e indicar quanto falta no saldo real.
 - B. Testar entrega, falta de vaga, saldo insuficiente e recarga sem duplicação. Verificar reserva da última vaga e chegada única ao abrigo correto, inclusive após reabrir na véspera. [Referência](REFERENCIA_JORNADA.md#obras)
+
+Registro de 2026-12-17 · PR 42 · 131d8c8f sobre e15759b7
+
+- A. M10_COMPRA_ANIMAIS.md · prévia animada, preço, saldo, prazo e reserva com Lúcia. História e Vida Livre pelos controles, 1.652 → 1.352 → 252 moedas.
+- B. Dia 72 com 1 galinha e 1 zebu após reabrir na véspera e na entrega. 110 verificações de estado, 7 fichas em duas proporções e prova dos poleiros. CI, emulador e perfil por revisão no PR 42.
 
 ### M11 · Criação e diversidade · A FAZER
 

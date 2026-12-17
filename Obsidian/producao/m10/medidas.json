@@ -1,0 +1,572 @@
+[
+  {
+    "arte": "sprites/galinha_b",
+    "origem": "A_galinha_b:sync",
+    "ledger": "A_galinha_b",
+    "sha256": "5bab1954e4e430bdc92dd8b77f61b60883df4f4bea26a00520b0fce930672f36",
+    "canvas": [
+      11,
+      12
+    ],
+    "alfa": [
+      11,
+      12
+    ],
+    "apoio": 12
+  },
+  {
+    "arte": "sprites/oficio_pesqueiro_poleiro",
+    "origem": "H3_oficio_pesqueiro_poleiro:sync",
+    "ledger": "H3_oficio_pesqueiro_poleiro",
+    "sha256": "860416e4f0c6c112ad88c280536c0afb5ffb0f31b8a76e8fecd296d90cfb8ae1",
+    "canvas": [
+      66,
+      31
+    ],
+    "alfa": [
+      66,
+      31
+    ],
+    "apoio": 31
+  },
+  {
+    "arte": "animals/zebu_f1/Idle_rotations_east",
+    "origem": "a54d6c08-2874-4a48-9531-271f14a0320a",
+    "ledger": "F_fauna_zebu_t1",
+    "sha256": "61a234f8a7b9326dbe595c5e82b7852bbb886cfbe79d15f513773839ac2c239f",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/Idle_rotations_north",
+    "origem": "a54d6c08-2874-4a48-9531-271f14a0320a",
+    "ledger": "F_fauna_zebu_t1",
+    "sha256": "ca1af36c4cb67ec91ac1b62112d92c72870d93d114a9a0d46b76ef09b915db97",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      28
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/Idle_rotations_south",
+    "origem": "a54d6c08-2874-4a48-9531-271f14a0320a",
+    "ledger": "F_fauna_zebu_t1",
+    "sha256": "dbb7fdb877c00ff4fc471f6762d47faf37527e1588f8eff4b0b6412efa2a4afc",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/Idle_rotations_west",
+    "origem": "a54d6c08-2874-4a48-9531-271f14a0320a",
+    "ledger": "F_fauna_zebu_t1",
+    "sha256": "e328697243d1a1fff5d8a2f2d13aa2edd1f2c8d37b55524c069fc02b1f057627",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_00",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "68255d83b2e9c293e0d7ff3a294e985cb5826b58ff56bf5be705f694d2b88fbe",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      26,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_01",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "0842e70074cc79ff3a471381d38b7a577daee756a35e1386531a002feaa3e3ea",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      26,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_02",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "a61186b43189af3fb81718cbef0f4c5f22c447b50baa49955ad48756528e95f1",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_03",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "e0a1208f3900dd9e59e26f927972117b58540d3ff6bc43dc48c5c6d90c935524",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_04",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "276038ea5fa816790935248684b9b8af1d0a2390a1b15f4c0f6437e84bb35458",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      28,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_05",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "a38c4330b83c55a98aa690ce296cd036e648769d15e26f3fb13f72116212ddb6",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      28,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_06",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "41bb04c0af6d52c3445318092ef67ffd1d691c8c27dbd23aeb449943b6e809af",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/east_07",
+    "origem": "37fb9a69-87bc-4f1d-83b4-6ff4f81cad2d",
+    "ledger": "F_fauna_zebu_t1_walk_east",
+    "sha256": "67c9ed7da644abf51f896f2c08ad3cf4755ddfd01946e13d0b19fbffa33ed33d",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_00",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "c6013191a123f9c797dbeb5a9f6e137717bffe4df42ef437bdbdcce0d2d5ea6d",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      20,
+      28
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_01",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "61f9c9250a4c63f5697b4c1e50eb1c58dba26176a0d39966dfb7de33c59a28c0",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      28
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_02",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "196b39e42cd2066f3df50cc2f077d9788baf9d0251a927227f4ab2a84399174d",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      28
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_03",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "99fcaa03e5894af46f45bd8cbb7359ad4ab1fb512cc535a33e38043e2ec7843d",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      29
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_04",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "140163a86982f8c3d796827203a1536b93b48516fc0cc435a67836b3194ab950",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      28
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_05",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "717d6e0f7bd9ff8e945a4a55022d060c24ba08ffbbb91a98abcb2288069de1e4",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_06",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "be61ffa02a2bb5f01414ed745fb406a77098cecd0a9458e9516c96d3720780ee",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      18,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/north_07",
+    "origem": "c34f1a35-a757-4968-ae99-edf090729840",
+    "ledger": "F_fauna_zebu_t1_walk_north",
+    "sha256": "03f8bf637da685d14e5c1c465224bf58b05b7bb2a907796feb2cdb33a7cf026b",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      20,
+      27
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_00",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "f0a054ffb9f0a970b0524cc4327c4f6176dafd98e508967f0633d70c6c3bcdcb",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      25
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_01",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "83de284cc9de891748bd858a1dcc5ee65f7081b5fcccffee7ffd09d0d6aefa3a",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      25
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_02",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "9c317c42d21cbb626f8ca01ec4e87d0331c4053e09f58d9ec3ad0fd433f0a0e7",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_03",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "e155d0c56127f90d2eb17dce46df9b687c2f1e27ff76ede45a5586c959492d4a",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      26,
+      25
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_04",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "0f67994d56ca79328bd10b3c725ea7f82dcc9cc4a3abc1adee2888b85aac3df0",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      26,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_05",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "1f9061cba1418f29bd4e3de35cc7b5eaac2575a1a8d8d496872dde5a7f150e07",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      26,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_06",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "b43559f6f58bb810accb04d9ead42d32c983a540049c1f82b2f8cc28fe6a675c",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/south_07",
+    "origem": "a015fcfc-9985-4c61-b439-7597642b5efe",
+    "ledger": "F_fauna_zebu_t1_walk_south",
+    "sha256": "21af81002a0c45b6a48044d61e78642114763ee212cb88625b1511e16c866430",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      27,
+      26
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_00",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "7e79c2087a2a4c77ac1f0675ab39b5d4db0da118dbe6e1d514da60c398453474",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      29,
+      24
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_01",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "b0f6fb2a806317e87a671f2eebd415971812a07c6ca345581cbb399a27451aad",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      29,
+      24
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_02",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "72ea2dd78940ba022d5b8def52a7d4dc0bfb7a1a270ac7f0a46e2965bd36c5b0",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      30,
+      23
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_03",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "1719f32d9ec665dfefc93449e68fa7f7543ab1f3c19496d2958fe3d7a770b1c7",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      30,
+      24
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_04",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "8ccdc86936d9c42bf8aa058ae75da05a608523e9759490251595f368547d4ec0",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      29,
+      24
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_05",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "b7037710452ebec8d14d7570e6aa09303207b1e130190365e2b1a8e1d3bc1ff0",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      30,
+      24
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_06",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "280a66a0d866ad0be580892a6e9d6e87f630c516d45fe140e6c81fe1d1af0092",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      30,
+      23
+    ],
+    "apoio": 44
+  },
+  {
+    "arte": "animals/zebu_f1/anim_walk/west_07",
+    "origem": "2c83bbaa-ab68-422b-bc7b-90d3f0966884",
+    "ledger": "F_fauna_zebu_t1_walk_west",
+    "sha256": "cdf6b66a0e9683c0e607f0fccd74ac09f8973f291becd980fa0b29990f430ab6",
+    "canvas": [
+      48,
+      48
+    ],
+    "alfa": [
+      29,
+      24
+    ],
+    "apoio": 44
+  }
+]
