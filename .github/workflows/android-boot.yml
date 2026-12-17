@@ -83,6 +83,13 @@ jobs:
           else
             echo "::warning::APK d45bd058 indisponível. Comparar tamanho físico com o registro assinado de 41.748.039 bytes."
           fi
+      # Separar os avisos das bases antigas para o GitHub também exibir
+      # a medição das texturas e a comparação com o APK anterior da M09.
+      - name: "M09 | Verificar importações e comparar com 0e7bbce1"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           base="$RUNNER_TEMP/codex-0e7bbce1"
           gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D "$base"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"

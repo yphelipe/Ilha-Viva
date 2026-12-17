@@ -82,7 +82,9 @@ func pousio(chave: String, giro: int) -> Image:
 				var borda := recorte.get_pixelv((Vector2i(x,y) + recuo).clamp(Vector2i.ZERO, im.get_size() - Vector2i.ONE))
 				if borda.g >= borda.r:
 					terra = 0.0
-			im.set_pixel(x, y, c * Color(0.785, 0.76, 0.76, terra))
+			# Argila clara, com menos amarelo que o caminho e as folhas
+			# de outono. A sombra fria vem só na terra ainda sem sulcos.
+			im.set_pixel(x, y, c * Color(0.797, 0.838, 1.12, terra))
 	if giro & 1:
 		im.flip_x()
 	if giro & 2:

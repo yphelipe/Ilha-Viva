@@ -931,7 +931,13 @@ jobs:
           grep -qx MATA_CAPTURA_OK regioes.log
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_estacoes.gd -- --saida="$GITHUB_WORKSPACE/qa_out/mm26" 2>&1 | tee estacoes.log
           grep -qx ESTACOES_CAPTURA_OK estacoes.log
-          python tools/check_capturas_mm26.py qa_out/mm26
+          # Mostrar o local que falhou mesmo quando o motor já salvou as fotos.
+          if ! python -u tools/check_capturas_mm26.py qa_out/mm26 > cores-estacoes.log 2>&1; then
+            cat cores-estacoes.log
+            grep -E 'água / quente|AssertionError' cores-estacoes.log | sed 's/^/::notice title=Contraste sazonal::/' || true
+            exit 1
+          fi
+          cat cores-estacoes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' estacoes.log; then exit 1; fi
           for foto in composto pesqueiros folhas_outono pomar_outono campo_outono lagoa_inverno lago_inverno fonte_inverno lago_degelo; do
             test -s "qa_out/mm26/$foto.png"
