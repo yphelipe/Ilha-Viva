@@ -35,13 +35,15 @@ const SALAS_EXTRAS := ["mercearia", "teo", "oficina", "estufa", "celeiro", "tint
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
 ## culturas: dias para amadurecer (estágios 0..dias), preço de venda, preço da semente
 ## estacoes: indices em ESTACOES onde a cultura pode ser plantada; ao virar para uma estacao fora da lista as plantas morrem (geada/calor).
+## O grão comum de 8 px cabe sob a mira. Milho, mandioca e abóbora já têm
+## folhas no quadro próprio 0, reservado ao primeiro crescimento efetivo.
 const CROPS := {
 	"nabo": {"nome": "Nabo", "dias": 4, "venda": 40, "semente": 20, "item": "nabo", "semente_item": "semente_nabo", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},
 	"tomate": {"nome": "Tomate", "dias": 6, "venda": 85, "semente": 38, "item": "tomate", "semente_item": "semente_tomate", "estacoes": [1, 2], "arte": [0, 2, 2, 3]},   # tomate: sem arte aprovada do 2o estagio (rejeitada): reaproveita o 3o
-	"milho": {"nome": "Milho", "dias": 6, "venda": 70, "semente": 28, "item": "milho", "semente_item": "semente_milho", "estacoes": [0, 1], "arte": [0, 1, 2, 3]},          # MM13 (arte F cultura_milho_*): cultura ALTA de primavera/verao
-	"mandioca": {"nome": "Mandioca", "dias": 6, "venda": 95, "semente": 40, "item": "mandioca", "semente_item": "semente_mandioca", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},   # MM17 (arte H1 cultura_mandioca_*): raiz de ciclo medio, resiste a tres estacoes
+	"milho": {"nome": "Milho", "dias": 6, "venda": 70, "semente": 28, "item": "milho", "semente_item": "semente_milho", "estacoes": [0, 1], "arte": ["nabo_0", 0, 2, 3]},          # MM13 (arte F cultura_milho_*): cultura ALTA de primavera/verao
+	"mandioca": {"nome": "Mandioca", "dias": 6, "venda": 95, "semente": 40, "item": "mandioca", "semente_item": "semente_mandioca", "estacoes": [0, 1, 2], "arte": ["nabo_0", 0, 2, 3]},   # MM17 (arte H1 cultura_mandioca_*): raiz de ciclo medio, resiste a tres estacoes
 	"batata_doce": {"nome": "Batata-doce", "dias": 5, "venda": 110, "semente": 45, "item": "batata_doce", "semente_item": "semente_batata_doce", "estacoes": [0, 2], "arte": ["nabo_0", "nabo_1", 5, 6]},   # MM17 (arte H1 cultura_batata_doce_5/6, refeitas apos rejeicao da serie 0-3): broto generico do nabo nos 2 primeiros estagios; raiz doce de primavera/outono, fecha o hiato do verao
-	"abobora": {"nome": "Abóbora", "dias": 8, "venda": 150, "semente": 55, "item": "abobora", "semente_item": "semente_abobora", "estacoes": [2], "arte": [0, 1, 2, 3]},   # MM13 (arte F cultura_abobora_*): cultura de outono, ciclo longo
+	"abobora": {"nome": "Abóbora", "dias": 8, "venda": 150, "semente": 55, "item": "abobora", "semente_item": "semente_abobora", "estacoes": [2], "arte": ["nabo_0", 0, 2, 3]},   # MM13 (arte F cultura_abobora_*): cultura de outono, ciclo longo
 }
 ## Estagio visual (0..3): a arte "madura" so aparece quando a planta pode ser colhida (idade >= dias).
 static func estagio_visual(idade: int, dias: int) -> int:

@@ -73,7 +73,32 @@ func rodar() -> void:
 	for i in 20:
 		m._process(1.0/60.0)
 	await foto("contraste_chuva")
+	# Mesma posição sobre a argila de outono, com uma cultura da estação.
+	s.day = 68
+	s.minute = 720
+	s.clima = "sol"
+	s.clima_forcado = "sol"
+	for c in s.soil:
+		if s.soil[c].cultura == "nabo":
+			s.soil[c].cultura = "abobora"
+			if s.soil[c].idade == 1:
+				s.soil[c].idade = 3
+	m.world.redesenhar()
+	for i in 20:
+		m._process(1.0/60.0)
+	await foto("faixas_outono")
+	var img := root.get_texture().get_image()
+	var medias := []
+	for x in [98,130,162,194]:
+		var luz := 0.0
+		for dx in 12:
+			for dy in 12:
+				luz += img.get_pixel(x+dx,156+dy).get_luminance()
+		medias.append(luz/144.0)
+	checar(medias[0] > 1.5 * medias[1], "sulco molhado distinto no outono")
+	print("M09_OUTONO sulcos_e_sementes=",medias)
 	if not antiga:
+		checar(medias[2] > 1.35 * medias[3], "rega sob a semente legível no outono")
 		await conferir_centros()
 	await ENCERRAR.liberar(m)
 	if falhas == 0:
