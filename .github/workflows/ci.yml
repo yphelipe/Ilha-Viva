@@ -1079,13 +1079,7 @@ jobs:
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out"
       - name: "Ilha | Recibos, remapeamentos e pixels das 19 texturas no APK"
         run: |
-          python -B tools/texturas_ilha1712.py dist/Fazenda.apk > boot_out/texturas-ilha1712.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          d = json.loads(Path("boot_out/texturas-ilha1712.json").read_text())
-          print(f"::notice title=Ilha CTEX::{len(d['recursos'])} originais, {d['bytes_ctex_distintos']} bytes comprimidos. APK {d['bytes']} bytes SHA-256 {d['sha256']}")
-          PY
+          python -B tools/texturas_ilha1712.py dist/Fazenda.apk boot_out/texturas-ilha1712.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: apk-boot-evidencias, path: boot_out/ }

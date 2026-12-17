@@ -34,4 +34,12 @@ def auditar(apk, projeto=PROJETO):
 
 
 if __name__ == "__main__":
-    print(json.dumps(auditar(Path(sys.argv[1])), ensure_ascii=False, indent=2))
+    d = auditar(Path(sys.argv[1]))
+    relatorio = json.dumps(d, ensure_ascii=False, indent=2)
+    if len(sys.argv) == 2:
+        print(relatorio)
+    else:
+        Path(sys.argv[2]).write_text(relatorio + "\n", encoding="utf-8")
+        print(f"::notice title=Ilha CTEX::{len(d['recursos'])} originais, "
+              f"{d['bytes_ctex_distintos']} bytes comprimidos. "
+              f"APK {d['bytes']} bytes SHA-256 {d['sha256']}")

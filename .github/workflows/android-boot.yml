@@ -62,6 +62,7 @@ jobs:
         run: |
           python -B tools/test_texturas_m10.py
           python -B tools/texturas_m10.py dist/Fazenda.apk boot_out/texturas-m10.json
+          python -B tools/texturas_ilha1712.py dist/Fazenda.apk boot_out/texturas-ilha1712.json
       - name: "M05 | Comparar pacote da produção com a base assinada do PR 40"
         if: github.ref_name == 'codex/producao-ilha-viva'
         env:

@@ -1,6 +1,6 @@
 # Trilhas da ilha • 17/12/2026
 
-[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · jogo e26d84af, 32afb779, 2764dbe3 e 52691a53 sobre 7faef1dc · [Vídeo de nove percursos](producao/ilha1712/passeio.mp4) · [Mapa e guia](producao/ilha1712/ui/LEITURA.md) · [Recibos](../ledger/verificacao/ilha1712.json)
+[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · jogo e26d84af, 32afb779, 2764dbe3, 52691a53 e 0e1078f8 sobre 7faef1dc · [Vídeo de nove percursos](producao/ilha1712/passeio.mp4) · [Mapa e guia](producao/ilha1712/ui/LEITURA.md) · [Recibos](../ledger/verificacao/ilha1712.json)
 
 ## Da varanda à Praça do Poço
 
@@ -117,7 +117,7 @@ A prova do ciclo anual ainda esperava o desenho antigo da água. Reconstruí a m
 
 Use `OITO_INVERNO=1` com `tools/vistas_oito_ilha.gd`. As [22 posições de câmera](producao/ilha1712/qa/cameras_inverno.csv) coincidiram nas duas revisões. Abaixo estão as duas regiões com mudança de gelo. Ambas mostram o dia 91 às 10h10, com sol, a 1×.
 
-| Antes · 7faef1dc | Depois · jogo 57b79627 |
+| Antes · 7faef1dc | Depois · jogo 0e1078f8 |
 |---|---|
 | ![Ponte antes](producao/ilha1712/antes/ponte_inverno.png) | ![Ponte depois](producao/ilha1712/depois/ponte_inverno.png) |
 | ![Serra antes](producao/ilha1712/antes/serra_inverno.png) | ![Serra depois](producao/ilha1712/depois/serra_inverno.png) |
@@ -134,6 +134,17 @@ Na partida automatizada, uma ave chegou à posição (392,200) depois do cálcul
 A prova histórica esperava a mesma montagem modular para o poço e a última linha do PNG como soleira. A loja nova tem cinco linhas de transparência abaixo da linha de contato 91. O poço tem uma travessa com roldana onde antes havia o vão. O ensaio confere a montagem anterior em separado e verifica os hashes das duas peças ativas, escala, perfil do beiral, vão, corda, apoio da alvenaria e posição física da loja. São 3.871 verificações sem falha na prova da composição. As visitas, as 390 verificações da montagem e as 3.585 verificações dos apoios também passaram.
 
 Na repetição da partida com o acesso à pedra corrigido, 288 verificações passaram, com 74 fotos e zero recursos de arte ausentes. O jogo exportado em 57b79627 ficou inalterado durante a revisão dos testes. A CI passa a conferir as 19 texturas também no APK do próprio fluxo de integração.
+
+### Capim na subida da Serra · 0e1078f8
+
+O alargamento automático do caminho cobria a grama que muda de estação perto do baobá. Retirei esse excesso e deixei a grama aparecer junto à raiz e ao banco. As duas subidas continuam visíveis. Só a composição da superfície mudou, sem nova arte, alterações de colisão ou mudança do custo de caminhar. Refiz as capturas na Mata, as vistas da Serra e o vídeo.
+
+A regressão de cores foi repetida na câmera original do lago, com o HUD em 1.170 × 540. O quociente de pixels quentes entre outono e primavera passou de 1,82 para 2,04. A passagem de verde para quente nos mesmos pixels foi de 14,5% para 16,36%. [Lago, lagoa, fonte e campo](producao/ilha1712/qa/estacoes.txt) passaram sem mudar os limites da prova.
+
+| be0aa333 | 0e1078f8 |
+|---|---|
+| ![Degelo anterior](producao/ilha1712/qa/atual_degelo.png) | ![Degelo com grama](producao/ilha1712/qa/final_degelo.png) |
+| ![Outono anterior](producao/ilha1712/qa/atual_outono.png) | ![Outono com grama](producao/ilha1712/qa/final_outono.png) |
 
 ## Verificações e limites
 
