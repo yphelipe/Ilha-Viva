@@ -17,8 +17,14 @@ Priorizar desenhos novos. Reaproveitar somente elementos PixelLab compatíveis e
 | Nascente | Roda de moinho molhada, calha e pedras com samambaia | Alinhar eixo e queda de água |
 | Mata | Baobá bifurcado com casca clara e raízes altas | Sinalizar desvio sem cobrir a clareira |
 | Serra | Escarpa fraturada, boca de gruta e cachoeira em camadas | Criar relevo próprio ao norte da mata e mover o polo cume |
-| Vale | Cerca de pasto baixa com capim dourado e estouros de terra | Manter acesso à fonte e ao rancho |
+| Vale | Cerca de pasto baixa com capim dourado e manchas de terra | Manter acesso à fonte e ao rancho |
 | Manguezal | Raízes aéreas em leque e passarela de tábuas curvas | Variar silhueta com a maré, preservar regresso |
 | Litoral | Píer de estacas com incrustações e boias de cortiça | Criar duas alturas visíveis de água e saída segura |
 
 Ao implementar os segredos, validar no local, gravar uma única vez e manter a volta livre. Até lá as pistas são provisórias. Revisar os atalhos físicos, as aproximações pelo toque e pelo analógico, oclusão, portas, rotinas, saves antigos e classificação da área por habitat antes de promover. Não substituir o mapa navegável por uma textura ilustrada.
+
+## Direção de arte confirmada por Yan
+
+A maior parte da arte das construções deve ser nova. Priorizar silhuetas, telhados, fachadas, entradas, quintais e plantas internas próprias. Reservar o reaproveitamento necessário para detalhes secundários, como ferragens e trechos de cerca. Mudar a cor de uma fachada repetida não conta como edifício novo.
+
+Nos ambientes, variar espécies dominantes, espaçamento, agrupamentos e marcos visuais. Comparar regiões vizinhas lado a lado e percorrer as transições na escala do jogo. Registrar por construção quais partes foram criadas e quais foram reutilizadas. Usar exclusivamente PixelLab para a arte. A imagem da fazenda fornecida orienta densidade, clareza e espaços para melhorias. Produzir composição original.
