@@ -1,5 +1,13 @@
 # Instruções permanentes do projeto
 
+## Meta permanente de qualidade para o jogo inteiro
+
+**Stardew Valley é a referência mínima de qualidade. Igualar o acabamento e a profundidade de cada experiência comparável e demonstrar onde o Ilha Viva melhora a experiência.** A direção de arte vem primeiro, do pixel ao conjunto da cena. Aplicar o mesmo rigor a animação, som, organização do mundo, controles, economia, vida social, história, persistência e desempenho. Manter geografia, personagens, narrativa e arte originais da ilha, com produção visual exclusiva da PixelLab e foco rural sem combate.
+
+Para cada entrega, colocar lado a lado a cena ou tarefa de referência e a versão jogável do Ilha Viva. Registrar o detalhe observado, a diferença, a correção e a prova depois da mudança. Usar recortes 1:1 para arte nativa, vídeo para movimento e medidas reproduzíveis para engenharia. Distinguir abaixo, atende, supera, diferença intencional e sem evidência. Se estiver abaixo, registrar a correção na missão correspondente. Sem prova comparável, manter a avaliação aberta. Uma melhoria precisa de benefício verificável, como encontrar o caminho sem abrir o mapa ou concluir a mesma tarefa com menos toques sem aumentar erros.
+
+[Comparativo geral](Obsidian/COMPARATIVO_INTEGRAL_83.md) · [Critérios das 32 missões](Obsidian/DIRECAO_DE_ARTE_INTEGRAL.md)
+
 **Da varanda ao mapa.** Comparar também ícones, painéis, texto sobre fundos e miniaturas com a casa do jogador. Manter quinas de pixel, contorno, luz, sombra, paleta e escala comuns à ilha. Exigir planta e silhueta próprias de cada edifício. Toda arte nova deve ser original e exclusivamente PixelLab. Para o mapa, mostrar os próprios marcos em uso no mundo e testar os alvos no mesmo enquadramento em que aparecem. Ver [M08](Obsidian/M08_MAPA_E_INTERFACE.md) e a [fila de revisão](Obsidian/REVISAO_VISUAL_EM_CENA.md).
 
 ## Direção obrigatória de arte 2D para todo o jogo | 16/12/2026
