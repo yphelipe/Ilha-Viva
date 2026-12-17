@@ -5,6 +5,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Toque = preload("res://scripts/ui/touch.gd")
+const Mini = preload("res://scripts/ui/minimapa.gd")
 const LARGURA_RELOGIO := 74.0
 const RECUO_CONTEXTO := 72.0
 const PASSO_AVISO := 16.0
@@ -15,6 +16,9 @@ var sim: Object
 var raiz: Control
 var rotulo_ctx: Label
 var painel_relogio: Control
+var terreno: Texture2D
+var minimapa: Control
+var _carta: Mini
 var lbl_dia: Label
 var lbl_hora: Label
 var lbl_ouro: Label
@@ -243,6 +247,32 @@ func _posiciona_ferramenta() -> void:
 	var p := Vector2(slot.get_center().x - lbl_ferramenta.size.x * 0.5, slot.position.y - 8 - lbl_ferramenta.size.y)
 	lbl_ferramenta.position = p.round()
 
+func _atualiza_minimapa(pe: Vector2) -> void:
+	if terreno == null or sim.loc != "fazenda" or not lbl_guia.visible:
+		if minimapa != null:
+			minimapa.hide()
+			_carta.terreno = null
+		return
+	if minimapa == null:
+		_carta = Mini.new()
+		minimapa = _painel(Vector2.ZERO, _carta.size + 2 * Mini.BORDA)
+		minimapa.add_child(_carta)
+		_carta.position = Mini.BORDA
+	var relogio := painel_relogio.get_rect()
+	var x := relogio.end.x + Toque.INTERVALO if _esquerda else relogio.position.x - minimapa.size.x - Toque.INTERVALO
+	minimapa.position = Vector2(x, relogio.position.y)
+	var caixa := minimapa.get_rect()
+	# Avisos, corpo e célula interativa têm precedência sobre a navegação.
+	minimapa.visible = not caixa.intersects(Rect2(pe - Vector2(28, 48), Vector2(56, 76)))
+	for l: Label in [rotulo_ctx, confirmacao, leitura, boletim]:
+		if l.visible and l.get_rect().grow(2.0).intersects(caixa):
+			minimapa.hide()
+	if minimapa.visible:
+		_carta.atualizar(sim, terreno, lbl_guia.text)
+
+func tocou_mini(p: Vector2) -> bool:
+	return minimapa != null and minimapa.is_visible_in_tree() and minimapa.get_global_rect().has_point(p)
+
 func slot_em(p: Vector2) -> int:
 	var vp: Vector2 = raiz.size
 	for i in range(Defs.TOOLS.size()):
@@ -327,6 +357,8 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			leitura.size.y=leitura.get_minimum_size().y
 			leitura.position=Vector2(6,114)
 		leitura.show()
+		if minimapa != null and minimapa.get_rect().intersects(leitura.get_rect()):
+			minimapa.hide()
 		_tempo_placa = maxf(0, _tempo_placa - dt)
 		return
 	leitura.hide()
@@ -342,6 +374,8 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			continue
 		if rotulo_ctx.visible and caixa.intersects(rotulo_ctx.get_rect().grow(2)):
 			continue
+		if minimapa != null and minimapa.get_rect().intersects(caixa):
+			minimapa.hide()
 		boletim.position = caixa.position
 		boletim.visible = true
 		break
@@ -429,4 +463,5 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 			rotulo_ctx.position = perto
 	else:
 		rotulo_ctx.visible = false
+	_atualiza_minimapa(pos_tela)
 	barra.queue_redraw()

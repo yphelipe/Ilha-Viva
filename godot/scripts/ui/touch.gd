@@ -15,6 +15,7 @@ signal selecionar(i: int)
 signal menu
 signal mapa
 var seletor_slot: Callable
+var toque_minimapa: Callable
 signal fim_mira
 var toque_solo: Callable
 var _alvo_solo := Callable()
@@ -145,7 +146,7 @@ func _input(e: InputEvent) -> void:
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true
 			trocar.emit()
-		elif rect_mapa.has_point(p):
+		elif rect_mapa.has_point(p) or (toque_minimapa.is_valid() and toque_minimapa.call(p)):
 			_pressoes[idx] = true
 			mapa.emit()
 		elif rect_menu.has_point(p):

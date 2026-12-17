@@ -48,10 +48,12 @@ const MOCHILA_GRUPOS := [
 ]
 var sel_item: String = ""
 var corpo: Control
+var botoes_abas := {}
 var status: Label
 const DiarioOrigem = preload("res://scripts/ui/diario_origem.gd")
 const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
 var mapa_base: Texture2D
+var vista_mapa := {}
 var _origem_rotas := "planejar"
 var rotas_pagina: int = 0
 var caminhos_alterados := false
@@ -74,14 +76,17 @@ func abrir(s: Object, f: Font, config: Dictionary) -> void:
 	for a in ABAS:
 		var id: String = a[0]
 		var larg := 36.0 if id=="mapa" else (43.0 if id in ["diario","amigos","opcoes"] else 47.0)
-		var b: Button = Estilo.botao(np, fonte, Vector2(x, 8), Vector2(larg, 17), a[1], func() -> void: _ir(id), false)
+		var b: Button = Estilo.botao(np, fonte, Vector2(x, 5), Vector2(larg, 20), a[1], func() -> void: _ir(id), false)
 		for estilo in ["normal","hover","pressed","disabled","focus"]:
 			var caixa := b.get_theme_stylebox(estilo)
 			caixa.content_margin_left=2
 			caixa.content_margin_right=2
 		b.name = "aba_" + id
+		b.toggle_mode = true
+		_marcar(b, "pressed")
+		botoes_abas[id] = b
 		x += larg + 2.0
-	Estilo.botao(np, fonte, Vector2(LARG - 52, 8), Vector2(40, 16), "Fechar", fechar_menu, false).name = "fechar"
+	Estilo.botao(np, fonte, Vector2(LARG - 56, 5), Vector2(44, 20), "Fechar", fechar_menu, false).name = "fechar"
 	corpo = Control.new()
 	corpo.position = Vector2(12, 30)
 	corpo.size = Vector2(LARG - 24, ALT - 56)
@@ -89,6 +94,34 @@ func abrir(s: Object, f: Font, config: Dictionary) -> void:
 	status = Estilo.rotulo(np, fonte, Vector2(14, ALT - 20), "")
 	_ir("mochila")
 	Estilo.entrada(np)
+
+## Moldura do mesmo painel PixelLab do inventário, sem redimensionar
+## seus cantos. A seleção permanece visível mesmo sem foco do mouse.
+func _marcar(b: Button, estado: String) -> void:
+	var quadro := StyleBoxTexture.new()
+	quadro.texture = Art.tex("ui/painel")
+	quadro.set_texture_margin_all(6)
+	quadro.set_content_margin_all(2)
+	b.add_theme_stylebox_override(estado, quadro)
+	b.add_theme_constant_override("outline_size", 2)
+	b.add_theme_color_override("font_outline_color", Color("371c10"))
+	b.add_theme_color_override("font_" + estado + "_color", Color("fff1ba"))
+	if estado == "pressed":
+		b.add_theme_stylebox_override("hover_pressed", quadro)
+
+func _marcar_aba(id: String) -> void:
+	var destino := id
+	if id in ["hoje","semana","origem","calendario","colecoes","cancoes","memorias_lugar","vigia","correio"]:
+		destino = "diario"
+	elif id in ["safra","caminhos","pesqueiros","voltas","composto","irrigacao"]:
+		destino = "planejar"
+	elif id in ["gado","pastagem"]:
+		destino = "aves"
+	elif id == "profissoes":
+		destino = "pericias"
+	if botoes_abas.has(destino):
+		for chave in botoes_abas:
+			botoes_abas[chave].set_pressed_no_signal(chave == destino)
 
 func _limpa() -> void:
 	for c in corpo.get_children():
@@ -116,6 +149,7 @@ func _ir(id: String) -> void:
 	if id == "rotas" and aba not in ["mares","redes","secador","queijaria","rotas"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
+	_marcar_aba(id)
 	_limpa()
 	status.text = ""
 	match id:
@@ -178,15 +212,14 @@ func _mochila() -> void:
 	# --- barra de ferramentas integrada: tocar equipa (igual ao HUD)
 	for i in range(Defs.TOOLS.size()):
 		var idx: int = i
-		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * Estilo.PASSO_SLOT, 0), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar(idx))
-		t.mostrar(_dados_ferramenta(i))
-	var x_txt: float = Defs.TOOLS.size() * Estilo.PASSO_SLOT + 6.0      # depois do ULTIMO slot (eram 4 slots fixos em 144 px: 5-7 colidiam com o texto)
-	var identidade: Label = Estilo.rotulo(corpo, fonte, Vector2(x_txt, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
-	identidade.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	identidade.size.x = corpo.size.x - x_txt
-	var estado: Label = Estilo.rotulo(corpo, fonte, Vector2(x_txt, 15), "%d moedas  energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
-	estado.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	estado.size.x = corpo.size.x - x_txt
+		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * Estilo.PASSO_SLOT, 0), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar.call_deferred(idx))
+		_mostrar_pilha(t, _dados_ferramenta(i))
+	var x_txt: float = Defs.TOOLS.size() * Estilo.PASSO_SLOT + 6.0
+	# Cada nome legal (até 14 letras) tem sua própria linha, mesmo com
+	# sete ferramentas e nomes largos. Não abreviar o nome da fazenda.
+	Estilo.rotulo(corpo, fonte, Vector2(x_txt, 0), sim.nome, Color("ffe594")).name = "mochila_nome"
+	Estilo.rotulo(corpo, fonte, Vector2(x_txt, 12), sim.fazenda).name = "mochila_fazenda"
+	Estilo.rotulo(corpo, fonte, Vector2(x_txt, 24), "%d moedas  ·  Energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()], Color("ccf0d1")).name = "mochila_estado"
 	# Filtros e páginas não alteram o estoque. Seleção acompanha o item se a lista mudar.
 	mochila_grupo = clampi(mochila_grupo, 0, MOCHILA_GRUPOS.size() - 1)
 	var itens: Array = ItensUi.ids_filtrados(sim.inv, MOCHILA_GRUPOS[mochila_grupo][1])
@@ -200,31 +233,47 @@ func _mochila() -> void:
 		sel_item = String(visiveis[0]) if not visiveis.is_empty() else ""
 	for i in range(MOCHILA_GRUPOS.size()):
 		var g: int = i
-		var filtro: Button = Estilo.botao(corpo, fonte, Vector2(i * 52, 38), Vector2(50, 18), String(MOCHILA_GRUPOS[i][0]), func() -> void: _filtrar_mochila(g), false)
+		var filtro: Button = Estilo.botao(corpo, fonte, Vector2(i * 52, 37), Vector2(50, 22), String(MOCHILA_GRUPOS[i][0]), func() -> void: _filtrar_mochila(g), false, true)
 		filtro.name = "mochila_grupo_%d" % i
 		filtro.disabled = i == mochila_grupo
 		if i == mochila_grupo:
-			filtro.add_theme_color_override("font_disabled_color", Color(1, 0.86, 0.45))
-	var prev: Button = Estilo.botao(corpo, fonte, Vector2(316, 38), Vector2(26, 18), "<", func() -> void: _mudar_mochila(-1), false)
+			_marcar(filtro, "disabled")
+	var prev: Button = Estilo.botao(corpo, fonte, Vector2(316, 37), Vector2(31, 22), "<", func() -> void: _mudar_mochila(-1), false, true)
 	prev.name = "mochila_anterior"
 	prev.disabled = mochila_pagina == 0
-	var contador: Label = Estilo.rotulo(corpo, fonte, Vector2(345, 42), "%d/%d" % [mochila_pagina + 1, int(recorte.total)])
+	var contador: Label = Estilo.rotulo(corpo, fonte, Vector2(348, 42), "%d/%d" % [mochila_pagina + 1, int(recorte.total)])
 	contador.name = "mochila_contador"
-	var next: Button = Estilo.botao(corpo, fonte, Vector2(388, 38), Vector2(26, 18), ">", func() -> void: _mudar_mochila(1), false)
+	contador.size.x = 34
+	contador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var next: Button = Estilo.botao(corpo, fonte, Vector2(383, 37), Vector2(31, 22), ">", func() -> void: _mudar_mochila(1), false, true)
 	next.name = "mochila_seguinte"
 	next.disabled = mochila_pagina + 1 >= int(recorte.total)
 	for n in range(MOCHILA_CAP):
 		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * Estilo.PASSO_SLOT, 62 + (n / MOCHILA_COLS) * Estilo.PASSO_SLOT)
 		if n < visiveis.size():
 			var id: String = String(visiveis[n])
-			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "slot_" + id, func() -> void: _selecionar(id))
-			sl.mostrar(ItensUi.dados_slot(id, int(sim.inv[id]), id == sel_item))
+			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "slot_" + id, func() -> void: _selecionar.call_deferred(id))
+			_mostrar_pilha(sl, ItensUi.dados_slot(id, int(sim.inv[id]), id == sel_item))
 			sl.tooltip_text = String(Defs.ITENS[id].nome)
 		else:
 			var vz: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "vazio_%d" % n, func() -> void: pass)
 			vz.mostrar({"vazio": true})
 			vz.disabled = true
 	_info_item()
+	var pedido: Dictionary = sim.pedido_ativo()
+	if not pedido.is_empty() and pedido.item == sel_item:
+		status.text = _prazo_pedido(pedido)
+
+## A grade usa a mesma convenção da despensa. O painel de seleção
+## continua exibindo o valor integral, até os dez dígitos da pilha.
+func _mostrar_pilha(slot: Button, dados: Dictionary) -> void:
+	if int(dados.get("qtd",0)) > 999:
+		dados.erase("qtd")
+		var abreviado := Estilo.rotulo(slot, fonte, Vector2(2,20), "999+")
+		abreviado.name = "abreviado"
+		abreviado.size.x = 27
+		abreviado.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	slot.mostrar(dados)
 
 func _dados_ferramenta(i: int) -> Dictionary:
 	var d: Dictionary = {"sel": i == sim.tool_idx, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
@@ -235,24 +284,26 @@ func _dados_ferramenta(i: int) -> Dictionary:
 	return d
 
 func _equipar(i: int) -> void:
+	if aba != "mochila" or is_queued_for_deletion(): return
 	sim.tool_idx = i
 	_ir("mochila")
 	status.text = {"enxada": "Enxada: ara a terra.", "regador": "Regador: rega os canteiros.", "sementes": "Sementes: planta no solo arado.", "mao": "Mão: colhe, coleta e interage.", "machado": "Machado: arranca tocos de árvores já caídas.", "picareta": "Picareta: quebra afloramentos soltos.", "foice": "Foice: ceifa capim alto, que rebrota."}.get(Defs.TOOLS[i], "")
 
 func _selecionar(id: String) -> void:
+	if aba != "mochila" or is_queued_for_deletion(): return
 	sel_item = id
 	_ir("mochila")
 
 ## Painel de informacao: icone/sigla grande, nome, categoria, valores e o botao de comer do item SELECIONADO.
 func _info_item() -> void:
-	var y0: float = 142.0
+	var y0: float = 135.0
 	var caixa: NinePatchRect = NinePatchRect.new()
 	caixa.texture = Art.tex("ui/painel")
 	for lado in ["left", "right", "top", "bottom"]:
 		caixa.set("patch_margin_" + lado, 11)
 	caixa.position = Vector2(0, y0)
-	caixa.size = Vector2(corpo.size.x, 60)
-	caixa.modulate = Color(0.8, 0.72, 0.62)
+	caixa.size = Vector2(corpo.size.x, 68)
+	caixa.modulate = Color(0.68, 0.60, 0.53)
 	caixa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	corpo.add_child(caixa)
@@ -261,11 +312,13 @@ func _info_item() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 22), "Colha, pesque ou compre para encher." if mochila_grupo == 0 else "Escolha Todos para ver os outros itens.", Color(0.8, 0.74, 0.6))
 		return
 	var it: Dictionary = Defs.ITENS[sel_item]
-	var grande: Button = Estilo.slot(corpo, fonte, Vector2(8, y0 + 8), Vector2(40, 40), "info_icone", func() -> void: pass)
+	var grande: Button = Estilo.slot(corpo, fonte, Vector2(8, y0 + 14), Vector2(40, 40), "info_icone", func() -> void: pass)
 	grande.disabled = true
 	var ic: Texture2D = ItensUi.icone(sel_item)
 	grande.mostrar({"icone": ic, "sigla": "" if ic != null else ItensUi.sigla(sel_item), "cor": Color(0, 0, 0, 0) if ic != null else ItensUi.cor(sel_item), "sel": false})
-	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 6), "%s  x%d" % [it.nome, int(sim.inv[sel_item])], Color(1, 0.86, 0.45))
+	var titulo := Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 8), "%s  x%d" % [it.nome, int(sim.inv[sel_item])], Color(1, 0.86, 0.45))
+	titulo.name = "info_titulo"
+	titulo.add_theme_font_size_override("font_size", 10)
 	var linha: Array = [String(ItensUi.NOMES_TIPO.get(it.tipo, ""))]
 	if int(it.get("venda", 0)) > 0:
 		var preco: int = sim.preco_venda(sel_item)
@@ -273,8 +326,8 @@ func _info_item() -> void:
 	var e: int = sim.energia_do_item(sel_item)
 	if e > 0:
 		linha.append("energia +%d" % e)
-	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 18), "  ·  ".join(linha), Color(0.9, 0.84, 0.7))
-	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 29), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
+	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 23), "  ·  ".join(linha), Color("d3f1d8"))
+	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 36), ItensUi.descricao(sel_item), Color("ffefcf"))
 	if Defs.CROPS.has(sel_item):
 		d.text = "Solo 80+ rende +10% na remessa."
 		if sim.selecionados_em("inv", sel_item) > 0:
@@ -283,11 +336,11 @@ func _info_item() -> void:
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var largura: float = corpo.size.x - 56.0 - (80.0 if e > 0 else 10.0)
 	d.custom_minimum_size = Vector2(largura, 0)
-	d.size = Vector2(largura, 22)
+	d.size = Vector2(largura, 25)
 	d.max_lines_visible = 2
 	if e > 0:
 		var item: String = sel_item
-		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 34), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 34), Vector2(66, 25), "Comer +%d" % e, func() -> void: _comer(item), false)
 		b.disabled = sim.energy >= sim.energia_max()
 		b.name = "comer_" + item
 
@@ -303,9 +356,36 @@ func _mudar_mochila(delta: int) -> void:
 	_ir("mochila")
 
 func _comer(item: String) -> void:
+	# O consumo ocorre no toque. Remontar a grade durante gui_input
+	# removeria o botão no próprio despacho do Godot 4.6.
+	var botao: Button = corpo.get_node("comer_" + item)
+	if botao.disabled: return
+	botao.disabled = true
 	var r: Dictionary = sim.comer(item)
+	_apos_comer.call_deferred(botao, r)
+
+func _apos_comer(botao: Button, r: Dictionary) -> void:
+	if not is_instance_valid(botao) or not botao.is_inside_tree() or is_queued_for_deletion():
+		return
 	_ir("mochila")
 	status.text = ("Energia +%d" % int(r.ganho)) if r.ok else {"energia_cheia": "Energia já está cheia.", "sem_item": "Você não tem mais isso.", "nao_comestivel": "Não dá para comer."}.get(String(r.motivo), "Não deu.")
+
+## A data é absoluta na simulação. No calendário da ilha o dia reinicia
+## a cada estação. A consulta mantém o prazo inclusive na virada do ano.
+func _prazo_pedido(p: Dictionary) -> String:
+	var dia: int = p.prazo
+	var quando := "%d de %s" % [sim.dia_da_estacao(dia), Defs.ESTACOES[sim.estacao(dia)]]
+	if dia == sim.day:
+		quando = "hoje, " + quando
+	elif dia == sim.day + 1:
+		quando = "amanhã, " + quando
+	return "%s · %dx %s até %s · %d moedas" % [Moradores.DADOS[sim.dono_pedido(p)].nome, p.qtd, Defs.ITENS[p.item].nome, quando, sim.recompensa_pedido(p)]
+
+func _ver_prazo(dia: int) -> void:
+	cal_ano = sim.ano(dia)
+	cal_est = sim.estacao(dia)
+	cal_dia = sim.dia_da_estacao(dia)
+	_ir("calendario")
 
 ## Diario: missoes ativas com progresso, total cumprido e o estado das melhorias de ferramenta.
 func _diario() -> void:
@@ -314,33 +394,39 @@ func _diario() -> void:
 	var y: float = 0.0
 	var ativas: Array = sim.prog.ativas(sim)
 	var feitas: int = sim.prog.missoes_ok.size()
-	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 5), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
-		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(48,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
-		Estilo.botao(corpo, fonte, Vector2(256, 0), Vector2(70, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
-	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,16),"Calendário",_abrir_calendario,false).name = "abrir_calendario"
-	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
-	y += 18.0
+		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(48,21),"Hoje",func() -> void: _ir("hoje"), false, true).name = "abrir_hoje"
+		Estilo.botao(corpo, fonte, Vector2(256, 0), Vector2(70, 21), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false, true).name = "abrir_correio"
+	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,21),"Calendário",_abrir_calendario, false, true).name = "abrir_calendario"
+	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 21), "Descobertas", func() -> void: _ir("colecoes"), false, true).name = "abrir_colecoes"
+	y += 24.0
 	# O rodapé permanece tocável, mesmo com quatro rotas em andamento.
 	var painel:=ScrollContainer.new()
 	painel.name="PistasEObjetivos"
 	painel.position=Vector2(0,y)
-	painel.size=Vector2(corpo.size.x,143-y)
+	painel.size=Vector2(corpo.size.x,136-y)
 	painel.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	corpo.add_child(painel)
 	var lista:=Control.new()
 	lista.size.x=corpo.size.x-14
 	painel.add_child(lista)
 	y=0
+	var pedido: Dictionary = sim.pedido_ativo()
+	if not pedido.is_empty():
+		var prazo := Estilo.rotulo(lista, fonte, Vector2(0,y+4), _prazo_pedido(pedido), Color("ffe598"))
+		prazo.name = "diario_pedido"
+		Estilo.botao(lista, fonte, Vector2(315,y), Vector2(80,21), "Ver prazo", _ver_prazo.bind(int(pedido.prazo)), false, true).name = "ver_prazo"
+		y += 24
 	if not sim.carreira.is_empty():
 		var fio:String=sim.Primeiros.pesca(sim)
 		if fio!="":
-			Estilo.rotulo(lista,fonte,Vector2(0,y),fio,Color("a7e6ef"))
+			Estilo.rotulo(lista,fonte,Vector2(0,y+4),fio,Color("a7e6ef"))
 			if not sim.pesca_liberada():
-				Estilo.botao(lista,fonte,Vector2(315,y),Vector2(80,20),"Achar Teo",func():
+				Estilo.botao(lista,fonte,Vector2(315,y),Vector2(80,21),"Achar Teo",func():
 					sim.Primeiros.guiar(sim)
 					fechar_menu(),false).name="achar_teo"
-			y+=22
+			y+=24
 		if not sim.prog.stats.has(sim.Primeiros.OVO) or sim.ovos_prontos:
 			Estilo.rotulo(lista,fonte,Vector2(0,y),sim.Primeiros.aves(sim),Color("f5d892"))
 			y+=16
@@ -383,7 +469,7 @@ func _diario() -> void:
 		y += 24.0
 	lista.custom_minimum_size=Vector2(corpo.size.x-14,y)
 	if Progresso.Origens.guiada(sim):
-		Estilo.botao(corpo,fonte,Vector2(0,143),Vector2(100,22),"Minha história",_ir.bind("origem"),false).name="abrir_origem"
+		Estilo.botao(corpo,fonte,Vector2(0,143),Vector2(100,22),"Minha história",_ir.bind("origem"), false, true).name="abrir_origem"
 		Estilo.rotulo(corpo,fonte,Vector2(109,149),Progresso.Origens.TITULOS[sim.avatar],Color("ffdf90"))
 	var chamada: String = preload("res://scripts/ui/diario_semana.gd").chamada(sim)
 	Estilo.botao(corpo,fonte,Vector2(266,143),Vector2(148,22),chamada,_ir.bind("semana"),false,true).name="abrir_semana_diario"
@@ -427,14 +513,14 @@ func _calendario() -> void:
 	var ouro := Color(1,0.86,0.45)
 	var verde := Color(0.73,0.94,0.84)
 	Estilo.rotulo(corpo,fonte,Vector2(0,3),"%s · Ano %d" % [Defs.ESTACOES[cal_est],cal_ano],ouro)
-	var anterior := Estilo.botao(corpo,fonte,Vector2(174,0),Vector2(33,16),"<",_cal_mudar.bind(-1),false)
+	var anterior := Estilo.botao(corpo,fonte,Vector2(174,-2),Vector2(33,19),"<",_cal_mudar.bind(-1), false, true)
 	anterior.name = "cal_anterior"
 	anterior.disabled = cal_ano==1 and cal_est==0
-	var seguinte := Estilo.botao(corpo,fonte,Vector2(211,0),Vector2(33,16),">",_cal_mudar.bind(1),false)
+	var seguinte := Estilo.botao(corpo,fonte,Vector2(211,-2),Vector2(33,19),">",_cal_mudar.bind(1), false, true)
 	seguinte.name = "cal_seguinte"
 	seguinte.disabled = cal_ano==sim.ano()+1 and cal_est==3
-	Estilo.botao(corpo,fonte,Vector2(248,0),Vector2(72,16),"Hoje",_abrir_calendario,false).name = "cal_hoje"
-	Estilo.botao(corpo,fonte,Vector2(324,0),Vector2(88,16),"Diário",func() -> void: _ir("diario"),false).name = "cal_voltar"
+	Estilo.botao(corpo,fonte,Vector2(248,-2),Vector2(72,19),"Hoje",_abrir_calendario, false, true).name = "cal_hoje"
+	Estilo.botao(corpo,fonte,Vector2(324,-2),Vector2(88,19),"Diário",func() -> void: _ir("diario"), false, true).name = "cal_voltar"
 	for col in range(7):
 		Estilo.rotulo(corpo,fonte,Vector2(17+59*col,18),Defs.SEMANA[col])
 	for i in range(Defs.DIAS_ESTACAO):
@@ -443,32 +529,49 @@ func _calendario() -> void:
 		var marcas: String = Calendario.marcas(info)
 		var rotulo := str(dia) if marcas.is_empty() else "%d %s" % [dia,marcas]
 		var p := Vector2((i%7)*59,30+(i/7)*25)
-		var b: Button = Estilo.botao(corpo,fonte,p,Vector2(56,22),rotulo,_cal_selecionar.bind(dia),false)
+		var b: Button = Estilo.botao(corpo,fonte,p,Vector2(56,22),rotulo,_cal_selecionar.bind(dia), false, true)
 		b.name = "cal_dia_"+str(dia)
 		b.disabled = dia==cal_dia
+		if b.disabled: _marcar(b, "disabled")
 		var cor := verde if info.hoje else (ouro if not marcas.is_empty() else Color(0.98,0.93,0.78))
 		b.add_theme_color_override("font_color",cor)
 		b.add_theme_color_override("font_disabled_color",cor)
+	# Todas as linhas de uma data compartilham a rolagem. Quando várias
+	# oficinas e colheitas coincidem, nenhum nome vira reticências.
+	var detalhe := ScrollContainer.new()
+	detalhe.name = "DetalhesDaData"
+	detalhe.position = Vector2(0,132)
+	detalhe.size = Vector2(corpo.size.x,74)
+	detalhe.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	corpo.add_child(detalhe)
+	var linhas := VBoxContainer.new()
+	linhas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	linhas.add_theme_constant_override("separation",2)
+	detalhe.add_child(linhas)
 	var d: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,cal_dia))
-	_cal_linha(133,"%s %d · %s · F Feira / A Aniv. / P Pedido / O Oficina / B Bancada" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
+	_detalhe_data(linhas,"%s %d · %s · F Feira / A Aniv. / P Pedido / O Oficina / B Bancada" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
+	if not String(d.prazo).is_empty():
+		_detalhe_data(linhas,"Pedido: "+String(d.prazo),ouro)
 	if not d.feira.is_empty():
 		var f: Dictionary = d.feira
-		_cal_linha(146,"%s · %s–%s · +%d%% em %s" % [f.nome,Calendario.hora(int(f.evento.abre)),Calendario.hora(int(f.evento.fecha)),f.bonus,f.premia],verde)
+		_detalhe_data(linhas,"%s · %s–%s · +%d%% em %s" % [f.nome,Calendario.hora(int(f.evento.abre)),Calendario.hora(int(f.evento.fecha)),f.bonus,f.premia],verde)
 	else:
-		_cal_linha(146,"Sem feira neste dia.")
-	_cal_linha(158,"Aniversários: "+(", ".join(d.aniversarios) if not d.aniversarios.is_empty() else "nenhum"))
-	var prazos := PackedStringArray()
-	if not String(d.prazo).is_empty():
-		prazos.append("Pedido: "+String(d.prazo))
+		_detalhe_data(linhas,"Sem feira neste dia.")
+	_detalhe_data(linhas,"Aniversários: "+(", ".join(d.aniversarios) if not d.aniversarios.is_empty() else "nenhum"))
 	if not d.oficina.is_empty():
-		prazos.append("Oficina: "+", ".join(d.oficina))
-	_cal_linha(170," · ".join(prazos) if not prazos.is_empty() else "Sem prazos registrados.")
+		_detalhe_data(linhas,"Oficina: "+", ".join(d.oficina))
+	elif String(d.prazo).is_empty():
+		_detalhe_data(linhas,"Sem prazos registrados.")
 	var producao: Array=[]
 	for k in d.producao:
 		producao.append("%dx %s" % [int(d.producao[k]),Defs.ITENS[k].nome])
 	if not producao.is_empty():
-		_cal_linha(182,"Bancadas: "+", ".join(producao),verde)
-	_cal_linha(194,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
+		_detalhe_data(linhas,"Bancadas: "+", ".join(producao),verde)
+	_detalhe_data(linhas,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
+
+func _detalhe_data(linhas: VBoxContainer, texto: String, cor := Color("ffefcf")) -> void:
+	var l := Estilo.rotulo(linhas, fonte, Vector2.ZERO, texto, cor)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _abrir_correio() -> void:
 	carta_selecionada = ""
@@ -543,8 +646,8 @@ func _colecoes() -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
 		Estilo.botao(corpo,fonte,Vector2(158,0),Vector2(74,16),"Canções",_abrir_cancoes,false).name = "abrir_cancoes"
-	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
-	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
+	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false, true).name = "abrir_memorias"
+	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false, true).name = "colecoes_voltar"
 	for i in range(Colecoes.GRUPOS.size()):
 		var g: int = i
 		var b: Button = Estilo.botao(corpo, fonte, Vector2(i * 83, 22), Vector2(79, 18), String(Colecoes.GRUPOS[i]), func() -> void: _grupo_colecao(g), false)
@@ -611,7 +714,7 @@ func _vigia() -> void:
 	var v=sim.Vigia
 	var cor:=Color(1,0.86,0.45)
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Vigia das correntes · "+("alta" if sim.Mares.alta(sim) else "baixa"),cor)
-	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_voltar_memorias,false).name="vigia_voltar"
+	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_voltar_memorias,false, true).name="vigia_voltar"
 	var dica:=Estilo.rotulo(corpo,fonte,Vector2(0,23),v.pista(sim),Color(0.73,0.94,0.84))
 	dica.size=Vector2(410,32)
 	dica.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -654,8 +757,8 @@ func _memorias_lugar() -> void:
 	var lidas:int=MemoriasLugar.total(st)
 	var total:int=MemoriasLugar.NOTAS.size()
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias %d/%d · Ilha %d/%d · Ponta %d/3"%[lidas,total,lidas-ponta,total-3,ponta],ouro)
-	Estilo.botao(corpo,fonte,Vector2(252,0),Vector2(67,18),"Vigia",_ir.bind("vigia"),false).name="vigia_abrir"
-	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false).name = "memorias_voltar"
+	Estilo.botao(corpo,fonte,Vector2(252,0),Vector2(67,18),"Vigia",_ir.bind("vigia"),false, true).name="vigia_abrir"
+	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false, true).name = "memorias_voltar"
 	var recorte: Dictionary = ItensUi.recorte_pagina(MemoriasLugar.NOTAS.keys(),memoria_pagina,MEMORIAS_CAP)
 	memoria_pagina = int(recorte.pagina)
 	var y: int = 24
@@ -722,7 +825,7 @@ func _nomes_selos() -> Array:
 
 func _planejar() -> void:
 	Estilo.botao(corpo,fonte,Vector2(155,-4),Vector2(68,16),"Voltas",func() -> void: _ir("voltas"),false).name = "abrir_voltas"
-	Estilo.botao(corpo,fonte,Vector2(230,-4),Vector2(86,16),"Rotas",func() -> void: _ir("rotas"),false).name = "abrir_rotas"
+	Estilo.botao(corpo,fonte,Vector2(230,-4),Vector2(86,16),"Rotas",func() -> void: _ir("rotas"),false,true).name = "abrir_rotas"
 	Estilo.botao(corpo,fonte,Vector2(324,-4),Vector2(84,16),"Pesca",func() -> void: _ir("pesqueiros"),false).name = "abrir_pesca"
 	var destaque := Color(1, 0.86, 0.45)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Previsão: próximos 7 dias", destaque)
@@ -1463,24 +1566,24 @@ func _rotas() -> void:
 		var local: int = i - inicio
 		var pos := Vector2((local % 4) * 104, 29 + int(local / 4) * 19)
 		var acao := _ir.bind("redes") if id=="casa_redes" else _guiar.bind(id)
-		var b := Estilo.botao(corpo, fonte, pos, Vector2(100,18), String(Guia.NOMES[id]), acao, false)
+		var b := Estilo.botao(corpo, fonte, pos, Vector2(100,18), String(Guia.NOMES[id]), acao, false, id=="casa_redes")
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 	if paginas > 1:
-		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(118,163), Vector2(80,18), "Anterior", _mudar_pagina_rotas.bind(-1), false)
+		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(118,163), Vector2(80,18), "Anterior", _mudar_pagina_rotas.bind(-1), false, true)
 		anterior.name = "rotas_anterior"
 		anterior.disabled = rotas_pagina == 0
 		Estilo.rotulo(corpo, fonte, Vector2(207,167), "%d/%d" % [rotas_pagina + 1, paginas])
-		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(255,163), Vector2(80,18), "Próxima", _mudar_pagina_rotas.bind(1), false)
+		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(255,163), Vector2(80,18), "Próxima", _mudar_pagina_rotas.bind(1), false, true)
 		proxima.name = "rotas_proxima"
 		proxima.disabled = rotas_pagina + 1 >= paginas
-	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
+	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false,true).name="abrir_mares"
 	var obra:={"inicio":"Obra do cais","base":"Cobrir secador","livre":"Secador","secando":"Secando","pronto":"Recolher no cais"}
 	var queijo:={"oficina":"Queijaria","livre":"Prensa livre","curando":"Queijo em cura","pronto":"Queijo pronto","cesta":"Entregar queijo"}
 	Estilo.botao(corpo,fonte,Vector2(0,183),Vector2(100,20),obra[sim.Secador.estado(sim)],_ir.bind("secador"),false,true).name="abrir_secador"
 	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),queijo[sim.Queijaria.estado(sim)],_ir.bind("queijaria"),false,true).name="abrir_queijaria"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
-	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
+	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false,true).name = "voltar_rotas"
 
 func _mudar_pagina_rotas(delta: int) -> void:
 	rotas_pagina = maxi(0, rotas_pagina + delta)

@@ -70,6 +70,7 @@ func _ready() -> void:
 	touch.mapa.connect(_abrir_menu.bind("mapa"))
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
+	touch.toque_minimapa = hud.tocou_mini
 	touch.toque_solo = _mirar_solo
 	touch.fim_mira.connect(func(): world.previa = Vector2i(-1,-1))
 	touch.entrada_limpa.connect(func() -> void: trajeto.pontos.clear())
@@ -329,6 +330,7 @@ func _process(dt: float) -> void:
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
+	hud.terreno = world._grama_tex if pesca == null else null
 	hud.atualizar(ctx if pesca==null else {}, tela)
 	hud.ler_manha(dt, tela)
 	if pesca != null:
@@ -1009,9 +1011,21 @@ func _abrir_beneficio(gerenciar: bool = false) -> void:
 	if gerenciar:
 		b._gerenciar()
 
+## Nas telas largas, partes do relógio e dos controles de campo ficavam
+## atrás do painel, com aparência de atalhos ainda ativos.
+func _guardar_hud(tela:CanvasLayer)->void:
+	var mostrava_hud:bool=hud.visible
+	var mostrava_toque:bool=touch.visible
+	hud.hide()
+	touch.hide()
+	tela.fechado.connect(func()->void:
+		hud.visible=mostrava_hud
+		touch.visible=mostrava_toque)
+
 func _abrir_despensa() -> void:
 	var arm: CanvasLayer = preload("res://scripts/ui/despensa.gd").new()
 	_abrir_tela(arm)
+	_guardar_hud(arm)
 	arm.abrir(sim, fonte)
 
 func _abrir_menu(pagina: String = "") -> void:
@@ -1019,6 +1033,7 @@ func _abrir_menu(pagina: String = "") -> void:
 		return
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
+	_guardar_hud(m)
 	m.mapa_base = world._grama_tex
 	m.gravar_caminhos = _salvar_sessao
 	m.abrir(sim, fonte, cfg)

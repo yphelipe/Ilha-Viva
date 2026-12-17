@@ -15,10 +15,10 @@ JOGO = (
 )
 
 
-def ativos(apk):
+def ativos(apk, scripts=JOGO):
     unicos = {}
     with ZipFile(apk) as z:
-        for script in JOGO:
+        for script in scripts:
             base = "assets/scripts/" + script
             nome, = [base + ext for ext in (".gd", ".gdc", ".gde") if base + ext in z.NameToInfo]
             chave = sha256(z.read(nome)).digest()
@@ -26,20 +26,25 @@ def ativos(apk):
     return sum(unicos.values())
 
 
-def comparar(base, atual):
+def comparar(base, atual, m08=False):
     a, b = medir(base), medir(atual)
     for d in (a, b):
         if d["abis"] != ["arm64-v8a"] or d["permissao_internet"] or d["indevidos"]:
             raise ValueError("Perfil de APK inesperado")
-    print(f"::notice title=Base #40::bytes={a['bytes']} sha256={a['sha256']}")
+    if m08 and a['sha256'] != 'a0ba90e137f1724507a39750a2181d562c6d84022427dfbc0a392acdcd730117':
+        raise ValueError("Base M08 diferente de 423c171e")
+    origem = "423c171e" if m08 else "#40"
+    print(f"::notice title=Base {origem}::bytes={a['bytes']} sha256={a['sha256']}")
     print(f"::notice title=Variação #42::fisico={b['bytes']-a['bytes']:+d} "
           f"teto_sem_audio={b['teto_jogo_bytes']-a['teto_jogo_bytes']:+d} "
           f"audio_identico={a['midia_sha256']['audio']==b['midia_sha256']['audio']} "
           f"arte_identica={a['midia_sha256']['arte']==b['midia_sha256']['arte']}")
-    antes, depois = ativos(base), ativos(atual)
-    print(f"::notice title=Scripts exercitados::n={len(JOGO)} antes={antes} "
+    scripts = ("main", "ui/hud", "ui/menu_jogo", "ui/mapa_ilha", "ui/touch", "ui/despensa") if m08 else JOGO
+    novos = scripts + ("ui/minimapa",) if m08 else scripts
+    antes, depois = ativos(base, scripts), ativos(atual, novos)
+    print(f"::notice title=Scripts exercitados::n={len(novos)} antes={antes} "
           f"depois={depois} delta={depois-antes:+d}")
 
 
 if __name__ == "__main__":
-    comparar(Path(argv[1]), Path(argv[2]))
+    comparar(Path(argv[1]), Path(argv[2]), "--m08" in argv[3:])

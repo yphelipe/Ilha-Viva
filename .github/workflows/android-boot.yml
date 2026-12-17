@@ -66,6 +66,13 @@ jobs:
           else
             echo "::warning::APK c97ece33 indisponível. O tamanho do ZIP não mede o APK."
           fi
+          base="$RUNNER_TEMP/codex-423c171e"
+          if gh run download 49929176436 -n Fazenda-APK-Android-boot-validado -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --m08
+          else
+            echo "::warning::Base M08 indisponível. Medir separadamente."
+          fi
       - name: Arquitetura da vila em carreira livre
         if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta' || github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
         run: |
@@ -267,7 +274,8 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
-            MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            M08_MAPA=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            if [ "$GITHUB_REF_NAME" = "codex/producao-ilha-viva" ]; then grep -qx ANDROID_MAPA_M08_OK boot_out/android/percurso.log; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
@@ -306,6 +314,14 @@ jobs:
           done
           if test -f boot_out/android/percurso.log; then
             awk '/^ANDROID_(CENA [a-z_]+ [0-9]+ [0-9]+|CULTIVO_OK)$/ {etapa=$0} END {if (etapa) print "::notice title=Última etapa::" etapa}' boot_out/android/percurso.log
+          fi
+      - name: M08 | Evidência de toque no pacote
+        if: always() && github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          if grep -qx ANDROID_MAPA_M08_OK boot_out/android/percurso.log; then
+            echo "::notice title=Android M08::Modo avião, jogo, mapa, mercearia, dois níveis de zoom, retorno, Vigia e troca de guia confirmados."
+          elif [ -f boot_out/android/percurso.log ]; then
+            tail -n 8 boot_out/android/percurso.log | while read -r linha; do echo "::warning::$linha"; done
           fi
       - uses: actions/upload-artifact@v4
         if: always()

@@ -5,10 +5,11 @@ const Art = preload("res://scripts/art.gd")
 const World = preload("res://scripts/world/world_view.gd")
 const Guia = preload("res://scripts/sim/guia_mundo.gd")
 const Origens = preload("res://scripts/sim/origens.gd")
-const FACHADAS := {"casa":"casa","mercearia":"mercearia","oficina":"oficina","casa_teo":"teo"}
+const FACHADAS := {"casa":"casa","mercearia":"mercearia","oficina":"oficina","casa_teo":"teo",
+	"padaria":"padaria","moinho":"moinho","trancado":"trancado","secagem":"secagem",
+	"estufim":"estufim","entreposto":"entreposto","tinturaria":"tinturaria","cura":"cura","apiario":"apiario"}
 const ANEXOS := {"galinheiro":"Galinheiro","celeiro":"Celeiro","estufa":"Estufa","cabana":"Beneficiamento","ruina":"Ruína"}
 const JANELA := Vector2(384,168)
-const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
 	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes","secador":"Secador","ponte_fibras":"Ponte","estufim":"Mudas","entreposto":"Posto","orquideas":"Baunilha","cura":"Casa de Cura","terreiro_cura":"Terreiro","cume":"Mirante","colmeias":"Colmeias","apiario":"Apiário","mangue":"Mangue","salina":"Salicórnia","moinho":"Moinho","padaria":"Padaria","secagem":"Galpão","trancado":"Trança","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo"}
@@ -38,11 +39,14 @@ var voltar: Button
 var aproximar: Button
 var afastar: Button
 var legenda: Label
+var localizacao: Label
+var moldura: NinePatchRect
 var partida := Vector2.ZERO
 var inicio := Vector2.ZERO
 var dedo := -2
 var arraste := false
 var nomes := true
+var _montado := false
 
 func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	name="MapaIlha"
@@ -82,7 +86,7 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	for o in s.lay.objects:
 		if not s.lay.ativo(o.id) or not World.SPRITES.has(o.tipo):
 			continue
-		var sede: bool=o.tipo in SEDES
+		var sede: bool=FACHADAS.has(o.tipo) or ANEXOS.has(o.tipo)
 		if not sede and o.tipo not in World.Paisagem.COPAS:
 			continue
 		var spec: Dictionary=World.SPRITES[o.tipo]
@@ -111,7 +115,7 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 		_botao("teo","Teo",Vector2(388,112),Vector2(28,28),func():
 			escolher(s.Primeiros.local_teo(s),"",false,"Teo","Fale com Teo" if s.vizinhos.presente("teo") else "Entre na casa de Teo")
 			menu.status.text=s.Primeiros.onde(s))
-	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
+	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),ver_lista)
 	pistas_capitulo = Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else Origens.continuacao(s).get("alvos",[])
 	if not pistas_capitulo.is_empty():
 		pista=pistas_capitulo[0].celula
@@ -125,16 +129,64 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 			_botao("pista" if i==0 else "pista2",texto,Vector2(inicio+55*i,174),Vector2(51,24),ver_pista.bind(i))
 	elif pista.x >= 0:
 		_botao("pista","Pista",Vector2(212,174),Vector2(54,24),ver_pista)
-	legenda=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,181),"",OURO)
+	localizacao=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,173),"",AZUL)
+	legenda=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,187),"",OURO)
+	# O mesmo quadro de repouso do personagem, sem reamostrar a coleção.
+	var retrato:=preload("res://scripts/sim/avatares.gd").previa(s.avatar)
+	moldura=Estilo.painel(self,Vector2(0,51),Vector2(40,66))
+	moldura.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var figura:=TextureRect.new()
+	figura.texture=retrato
+	figura.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	figura.position=((moldura.size-retrato.get_size())*0.5-Vector2(0,5)).round()
+	moldura.add_child(figura)
+	var eu:=Estilo.rotulo(moldura,menu.fonte,Vector2(0,43),"Você",AZUL)
+	eu.size.x=moldura.size.x
+	eu.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	selecionar=_botao("guiar","Guiar",Vector2(272,174),Vector2(68,24),guiar)
 	voltar=_botao("limpar","Parar",Vector2(344,174),Vector2(72,24),parar)
 	_atualizar()
-	if s.guia.destino!="":
+	if not menu.vista_mapa.is_empty():
+		var vista:Dictionary=menu.vista_mapa
+		if vista.alvo.x>=0:
+			escolher(vista.alvo,vista.id,vista.horta,vista.nome,vista.chegada)
+		escala=vista.escala
+		origem=vista.origem
+		nomes=vista.nomes
+		menu.vista_mapa={}
+		_limitar()
+		_atualizar()
+	elif s.guia.destino!="":
 		if s.guia.destino==Guia.MARCA:
 			escolher(s.guia.marca,"",false,s.guia.nome_marca,s.guia.ao_chegar)
 		elif alvos.has(s.guia.destino):
 			escolher(alvos[s.guia.destino],s.guia.destino,s.guia.caderno=="horta")
 	queue_redraw()
+	_montado=true
+	if OS.has_feature("android") and OS.is_debug_build():
+		menu.fechado.connect(_prova_android.bind("fechar"))
+		_prova_android("abrir")
+
+func _prova_android(evento:String)->void:
+	if not OS.has_feature("android") or not OS.is_debug_build():
+		return
+	var dados:={"evento":evento,"t":Time.get_ticks_usec(),"local":s.loc,"x":s.pos.x,"y":s.pos.y,
+		"energia":s.energy,"agua":s.water,"ouro":s.gold,"inventario":hash(s.inv),
+		"guia":s.guia.destino,"escala":escala,"destino":previa.destino}
+	# Fechar descarta a tela antes de renderizar o campo. A função estática
+	# não depende do nó, só do estado medido na entrada do gesto.
+	_apos_desenho(dados)
+
+static func _apos_desenho(dados:Dictionary)->void:
+	RenderingServer.frame_post_draw.connect(func():
+		print("ILHA_VIVA_M08 ",JSON.stringify(dados)),CONNECT_ONE_SHOT)
+
+func ver_lista()->void:
+	# A consulta é local ao menu. Não alterar a orientação da partida.
+	menu.vista_mapa={"alvo":alvo,"id":"" if previa.destino==Guia.MARCA else previa.destino,
+		"horta":previa.caderno=="horta","nome":previa.nome_marca,"chegada":previa.ao_chegar,
+		"escala":escala,"origem":origem,"nomes":nomes}
+	menu._ir("rotas")
 
 func _botao(id:String,t:String,p:Vector2,tam:Vector2,funcao:Callable) -> Button:
 	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false,id=="lista")
@@ -174,6 +226,7 @@ func zoom(fator:float) -> void:
 	origem=centro*escala-size*0.5
 	_limitar()
 	_atualizar()
+	_prova_android("zoom")
 
 func centrar() -> void:
 	escala=maxf(6,escala)
@@ -207,16 +260,27 @@ func _draw() -> void:
 	if nomes:
 		var janela := Rect2(Vector2.ZERO,size)
 		var ocupados: Array[Rect2]=[]
+		if moldura.visible:
+			ocupados.append(moldura.get_rect())
+		# No detalhe, o nome fica ao lado da fachada, não sobre o telhado.
+		for f in fachadas:
+			var predio:=Rect2(f.rect.position*escala-origem,f.rect.size*escala)
+			if janela.intersects(predio):
+				ocupados.append(predio if escala>=6 else Rect2(predio.get_center()-Vector2(1,1),Vector2(2,2)))
 		# A pista pode ficar ao lado do destino, como na medição da Foz.
 		# Reservar os símbolos antes de posicionar qualquer nome.
 		for c in alvos.values():
 			ocupados.append(Rect2(tela(c)-Vector2(3,3),Vector2(6,6)))
 		ocupados.append(Rect2(tela(jogador)-Vector2(5,5),Vector2(10,10)))
+		var corpo:=8 if escala==geral else 9
+		var textos:Dictionary={}
 		var ordem := alvos.keys()
 		# O secador fica entre os dois pontos da feira na última faixa livre.
-		if escala<6 and ordem.has("secador"):
-			ordem.erase("secador")
-			ordem.push_front("secador")
+		if escala<6:
+			for chave in ["terreiro_cura","cura","lago","clareira","entreposto","apiario","cume","colmeias","secador"]:
+				if ordem.has(chave):
+					ordem.erase(chave)
+					ordem.push_front(chave)
 		if alvo.x>=0:
 			ocupados.append(Rect2(tela(alvo)-Vector2(6,6),Vector2(12,12)))
 			var foco: Variant = alvos.find_key(alvo)
@@ -230,8 +294,8 @@ func _draw() -> void:
 			if not janela.has_point(p):
 				continue
 			var txt:String=NOMES.get(id,Guia.NOMES[id]) if escala<6 else Guia.NOMES[id]
-			var largura:float=menu.fonte.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x
-			var tam:=Vector2(ceilf(largura)+4,13)
+			var largura:float=menu.fonte.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,corpo).x
+			var tam:=Vector2(ceilf(largura)+4,13 if escala==geral else 15)
 			var x:=clampf(p.x-tam.x/2,0,size.x-tam.x)
 			var y:=clampf(p.y-tam.y/2,0,size.y-tam.y)
 			# Um segundo afastamento curto preserva nomes em grupos densos.
@@ -249,27 +313,38 @@ func _draw() -> void:
 			# Empilhar as faixas sem invadir os círculos de toque.
 			if escala<6:
 				match id:
+					"cura": opcoes.push_front(Vector2(328,24))
+					"terreiro_cura": opcoes.push_front(Vector2(331,42))
+					"clareira": opcoes.push_front(Vector2(279,29))
+					"lago": opcoes.push_front(Vector2(308,6))
 					"entreposto": opcoes.push_front(Vector2(p.x-37,p.y-13))
-					"colmeias": opcoes.push_front(Vector2(p.x-30,0))
+					"colmeias": opcoes.push_front(Vector2(p.x-22,0))
+					"apiario": opcoes.push_front(Vector2(p.x+1,0))
 					"cume": opcoes.push_front(Vector2(p.x-23,13))
 			# Entre o Juncal e a ponte sobra uma faixa menor que os saltos fixos.
 			# Procura só quando as posições usuais se esgotam e mantém os hitboxes.
 			for indice in range(opcoes.size()+1):
 				if indice==opcoes.size():
-					if escala>=6: break
 					var extra:=_faixa_livre(p,tam,janela,ocupados)
 					if extra.x<0: break
 					opcoes.append(extra)
 				var pos:Vector2=opcoes[indice]
 				var area:=Rect2(pos.round(),tam)
-				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
+				if not janela.encloses(area) or not _livre(area,ocupados):
 					continue
 				ocupados.append(area)
 				etiquetas[id]=area
-				var q:=area.position+Vector2(2,9)
-				draw_string_outline(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,3,TINTA)
-				draw_string(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("fff3cc"))
+				textos[id]=txt
+				var fim:=p.clamp(area.position,area.end)
+				if fim.distance_to(p)>7 and (fim.distance_to(p)<17 or id==previa.destino):
+					var de:=p.move_toward(fim,4.0).round()
+					draw_line(de,fim,TINTA,2.0)
+					draw_line(de,fim,OURO,1.0)
 				break
+		for id in textos:
+			var q:Vector2=etiquetas[id].position+Vector2(2,corpo+1)
+			draw_string_outline(menu.fonte,q,textos[id],HORIZONTAL_ALIGNMENT_LEFT,-1,corpo,3,TINTA)
+			draw_string(menu.fonte,q,textos[id],HORIZONTAL_ALIGNMENT_LEFT,-1,corpo,OURO if id==previa.destino and alvo.x>=0 else Color("fff3cc"))
 	if alvo.x>=0:
 		draw_circle(tela(alvo),5.0,TINTA)
 		draw_circle(tela(alvo),4.0,OURO if not caminho.is_empty() else Color.SALMON)
@@ -296,6 +371,9 @@ func ver_pista(indice:int=0) -> void:
 	_atualizar()
 
 func apontar(p:Vector2) -> void:
+	if moldura.visible and moldura.get_rect().has_point(p):
+		centrar()
+		return
 	var perto: String=""
 	var dist:=7.0
 	for id in alvos:
@@ -309,15 +387,15 @@ func apontar(p:Vector2) -> void:
 		escolher(alvos[perto],perto)
 		return
 	var mundo := (p+origem)/escala
-	for f in fachadas:
-		if f.rect.has_point(mundo):
-			escolher(f.c,f.id,false,f.nome)
-			return
 	if nomes:
 		for id in etiquetas:
 			if etiquetas[id].has_point(p):
 				escolher(alvos[id],id)
 				return
+	for f in fachadas:
+		if f.rect.has_point(mundo):
+			escolher(f.c,f.id,false,f.nome)
+			return
 	if perto!="":
 		escolher(alvos[perto],perto)
 	elif Rect2(Vector2.ZERO,grade).has_point(mundo):
@@ -348,15 +426,19 @@ func escolher(c:Vector2i,id:String="",horta:bool=false,titulo:String="Marcação
 			a=prox
 	_atualizar()
 	queue_redraw()
+	if _montado:_prova_android("alvo")
 
 func _atualizar() -> void:
-	var local:String=s.lay.regiao(jogador).get("nome","Ilha") if s.loc=="fazenda" else s.loc.capitalize()
+	var local:String=s.lay.regiao(jogador).get("nome","Ilha") if s.loc=="fazenda" else s.lay.sala_dados(s.loc).get("nome",s.loc.capitalize())
 	selecionar.disabled=caminho.is_empty()
 	voltar.disabled=s.guia.destino=="" and alvo.x<0
 	afastar.disabled=escala==geral
 	aproximar.disabled=escala>=12
-	legenda.text="Você está em "+local+" · Toque no mapa"
-	menu.status.text="Azul = você   ·   Dourado = destinos   ·   Amplie e arraste para explorar"
+	moldura.visible=escala==geral and -origem.x>=moldura.size.x
+	var nivel: String="Ilha" if escala==geral else ("Bairro" if escala<12 else "Rua")
+	localizacao.text="%s · %s" % [local,nivel]
+	legenda.text="Toque em um destino"
+	menu.status.text="Azul é você   ·   Dourado indica destinos   ·   Eu centraliza   ·   Aa alterna nomes"
 	if alvo.x>=0:
 		var nome:String=previa.nome()
 		if caminho.is_empty():
@@ -384,8 +466,9 @@ func _atualizar() -> void:
 	if pistas_capitulo.size()>1:
 		if alvo.x<0:
 			legenda.text="Escolha uma pista"
-		legenda.clip_text=true
-		legenda.size=Vector2(159,15)
+	# O guia em curso é independente da inspeção. Parar só o cancela se
+	# o destino mostrado for o mesmo. Desfazer recupera o traçado anterior.
+	voltar.text="Desfazer" if _outra_previa() else ("Limpar" if s.guia.destino=="" else "Parar")
 
 func guiar() -> void:
 	if caminho.is_empty():
@@ -398,7 +481,17 @@ func guiar() -> void:
 		s.guia.definir(s,previa.destino,previa.caderno=="horta")
 	menu.fechar_menu()
 
+func _outra_previa()->bool:
+	if s.guia.destino=="" or alvo.x<0:return false
+	return previa.destino!=s.guia.destino or (previa.destino==Guia.MARCA and previa.marca!=s.guia.marca) or previa.caderno!=s.guia.caderno
+
 func parar() -> void:
+	if _outra_previa():
+		if s.guia.destino==Guia.MARCA:
+			escolher(s.guia.marca,"",false,s.guia.nome_marca,s.guia.ao_chegar)
+		elif alvos.has(s.guia.destino):
+			escolher(alvos[s.guia.destino],s.guia.destino,s.guia.caderno=="horta")
+		return
 	s.guia.definir(s,"")
 	alvo=Vector2i(-1,-1)
 	caminho.clear()
@@ -439,13 +532,35 @@ func _notification(what: int) -> void:
 
 func _faixa_livre(p:Vector2,tam:Vector2,janela:Rect2,ocupados:Array[Rect2])->Vector2:
 	var melhor:=Vector2(-1,-1)
-	var distancia:=44.0
-	for dy in range(-42,43,3):
-		for dx in range(-42,43,3):
-			var area:=Rect2((p+Vector2(dx,dy)-tam/2).round(),tam)
-			var d:=area.get_center().distance_to(p)
-			if d>=distancia or not janela.encloses(area): continue
-			if ocupados.any(func(a:Rect2):return a.intersects(area)): continue
-			melhor=area.position
-			distancia=d
+	# Varrer a partir do ponto. Para cada linha, saltar toda a largura
+	# ocupada em vez de testar pixel a pixel nas regiões mais densas.
+	var distancia:=77.0
+	var inicio:=(p-tam*0.5).round()
+	inicio.x=clampf(inicio.x,0,janela.size.x-tam.x)
+	for faixa in range(0,76,3):
+		if faixa>distancia+1:break
+		for dy in ([0] if faixa==0 else [-faixa,faixa]):
+			var y:float=inicio.y+dy
+			if y<0 or y+tam.y>janela.size.y:continue
+			var bloqueios:Array[Rect2]=[]
+			for r in ocupados:
+				if r.end.y>y and r.position.y<y+tam.y:bloqueios.append(r)
+			for sentido in [-1,1]:
+				var area:=Rect2(Vector2(inicio.x,y),tam)
+				while janela.encloses(area) and area.get_center().distance_to(p)<distancia:
+					var livre:=true
+					for r in bloqueios:
+						if area.intersects(r):
+							area.position.x=ceilf(r.end.x) if sentido>0 else floorf(r.position.x-tam.x)
+							livre=false
+					if livre:
+						melhor=area.position
+						distancia=area.get_center().distance_to(p)
+						break
 	return melhor
+
+
+func _livre(area:Rect2,ocupados:Array[Rect2])->bool:
+	for a in ocupados:
+		if a.intersects(area):return false
+	return true

@@ -203,14 +203,21 @@ def ensaiar(pasta):
     else:
         toque(centro + 157, 224)
     tela("fazenda", 3)
+    mapa_m08 = os.getenv("M08_MAPA") == "1"
+    if mapa_m08:
+        import mapa_android_m08
+        mapa_android_m08.ensaiar(pasta, PACOTE)
     if vigia:
         abrir_vigia(centro, toque, tela)
-    toque(2*centro - 17, 36)
-    tela("mapa")
-    toque(centro - 56, 90)     # mercearia
-    tela("destino")
-    toque(centro + 98, 221)    # guiar
-    tela("guia")
+    if mapa_m08:
+        mapa_android_m08.guiar_mercearia(pasta, PACOTE, tela)
+    else:
+        toque(2*centro - 17, 36)
+        tela("mapa")
+        toque(centro - 46.5, 78)   # mercearia
+        tela("destino")
+        toque(centro + 98, 221)    # guiar
+        tela("guia")
     # Descer da casa para a roça pelo analógico e usar o botão A.
     # A 1,05 s o emulador chegou a parar em y=174,58, uma casa antes da roça.
     # A 1,45 s a amostra com perda de quadros atingiu as linhas 12 a 17.

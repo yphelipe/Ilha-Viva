@@ -309,6 +309,35 @@ jobs:
           path: |
             qa_out/mm36/
             mm36.log
+      - name: "M08 | Mapa, guia, diário e despensa por toque"
+        run: |
+          set -eo pipefail
+          export MINI_M08="$PWD/qa_out/m08/mini" MENU_M08="$PWD/qa_out/m08/menu"
+          mkdir -p "$MINI_M08" "$MENU_M08"
+          rodar_m08() {
+            export XDG_DATA_HOME="$RUNNER_TEMP/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}"
+            log="$PWD/qa_out/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}.log"
+            timeout 240 xvfb-run -a -s "-screen 0 2440x1200x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/$1.gd" 2>&1 | tee "$log"
+            grep -q "^$2" "$log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$log"; then exit 1; fi
+          }
+          rodar_m08 minimapa_m08 MINIMAPA_M08_OK
+          rodar_m08 menu_m08 MENU_M08_OK
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR M08_NATIVO=1 COSTA_OUT="$PWD/qa_out/m08/$ROTA_AVATAR"
+            mkdir -p "$COSTA_OUT"
+            unset M08_LARGURA
+            rodar_m08 mapa_m08 "MAPA_M08_OK $ROTA_AVATAR"
+            test -s "$COSTA_OUT/ilha_${ROTA_AVATAR}_2340.png"
+            for M08_LARGURA in 480 585 1170; do
+              export M08_LARGURA M08_OUT="$COSTA_OUT"
+              rodar_m08 despensa_m08 DESPENSA_M08_OK
+              grep -q '^ESTOQUE_OK' "$log"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: M08-mapa-interface, path: qa_out/m08/ }
       - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
         run: |
           python3 tools/missoes.py --check
