@@ -38,7 +38,11 @@ func _init() -> void:
 
 func rodar() -> void:
 	# Oclusão de uma copa real em ambos os sentidos. Sem alterar a pegada.
+	# A copa só cobre o jogador numa camada visível da cena, como no mapa.
+	var camada := Node2D.new()
+	root.add_child(camada)
 	var sp := Sprite2D.new()
+	camada.add_child(sp)
 	sp.texture = load("res://art/sprites/mangueira_f1.png")
 	sp.position = Vector2(60,-sp.texture.get_height())
 	var paisagem := Paisagem.new()
@@ -50,7 +54,16 @@ func rodar() -> void:
 	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"copa opaca na frente")
 	paisagem.atualizar(Vector2(centro,89),false,0.2)
 	testar(sp.self_modulate.a == 1.0,"sem transparência em sala")
-	sp.free()
+	camada.hide()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"camada oculta não cobre o jogador")
+	camada.show()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a < 0.4 and paisagem.atenuadas.has(sp),"copa volta a ceder ao reabrir a camada")
+	camada.hide()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"ocultar a camada libera a copa")
+	camada.free()
 	var luz := Paisagem.luz(s.lay)
 	testar(luz.get_size() == Vector2i(s.lay.w,s.lay.h),"grade de iluminação")
 	testar(luz.get_pixel(110,50).r > luz.get_pixel(20,53).r,"profundidade")

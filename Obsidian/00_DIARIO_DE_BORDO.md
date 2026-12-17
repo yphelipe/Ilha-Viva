@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T17:10-03:00 · 675e5f48
+
+M10 · 675e5f48 abriu no emulador na segunda execução, APK 41.787.672 bytes. O teste da praça falhou porque a copa estava fora da cena. Montagem corrigida e três asserções novas de oclusão em camada oculta e visível. 726 verificações locais sem falha. Jogo e pacote inalterados. Conferir CI e provas por SHA no PR 42.
+
 ### 2026-12-17T16:29-03:00 · 2dd63507
 
 M10 em revisão. Yan recusou o celeiro e identificou a zebu arrastada. Nas referências 03/52 cercas e portas organizam a horta, 51 separa cocho e passagem, 12 distingue os vãos, 48 mostra proporções e 24 liga os serviços. Conservar circulação e medir o contato dos quatro cascos contra o solo. Criar celeiro e poses PixelLab, testar o circuito e retorno lotado. https://stardewvalleywiki.com/Category:Building_images retornou 403. Animação conferida no XML do Godot 4.6.

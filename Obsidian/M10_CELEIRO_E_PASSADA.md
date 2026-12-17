@@ -74,3 +74,24 @@ A suíte Android confere compra, entrega e acessos no APK por emulação. As med
 | zebu_norte | 1 | 120,6 | Norte, pedido síncrono sem UUID externo |
 
 Saldo inicial 152,6. Consumo medido 32. Cinco originais em cena. Os 36 PNGs da zebu anterior e a fachada reprovada ficam fora da nova exportação. Sem música nova ou alteração de compressão. O APK de referência de 2dd63507 mede 41.810.600 bytes.
+
+## Verificação do pacote e regressões
+
+[Boot de 675e5f48](https://github.com/yphelipe/Ilha-Viva/actions/runs/50142719464/job/154624735385) · [Medições de importação e assinatura](https://github.com/yphelipe/Ilha-Viva/actions/runs/50142719464/artifacts/17156234822) · [APK de teste ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/50142719464/artifacts/17156888897). O arquivo assinado de teste mede **41.810.600 → 41.787.672 bytes**, diferença −22.928 bytes, −0,022928 MB e −0,0548%. Cinco texturas distintas ocupam 8.896 bytes comprimidos. Conferência de remapeamentos, SHA e pixels no pacote passou. SHA-256 do APK extraído `017629a0162d8a68ed5a987fec747ae83993c02ddbee3930d05677e492787b80`. O PR mantém o resultado das compras e do perfil de desempenho do emulador separado do boot.
+
+O [primeiro ensaio Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/50142719464/job/154619071298) confirmou o protagonista, mas faltou a resposta ao gesto sobre Vida Livre. No Godot, em 1170 × 540, o toque (905,124) fica a um pixel físico do centro e foi confirmado. A repetição da etapa no emulador passou pelos três gestos no mesmo código, sem reenviar toques nem relaxar as asserções. A causa da intermitência segue em aberto.
+
+A [regressão da praça](https://github.com/yphelipe/Ilha-Viva/actions/runs/50142719275/job/154619070311) exercitava uma copa fora da árvore da cena. A oclusão no jogo respeita a visibilidade da camada. A prova agora monta a copa no mundo, mantém as asserções anteriores e testa também a camada oculta, reaberta e novamente oculta. O ensaio local passou de 1 falha em 723 para 726 verificações sem erro em 336 dias. A correção da prova fica em `scripts/tests`, excluída pelo preset do APK. Nenhuma mudança na lógica de oclusão publicada em 4f451fce.
+
+### Desempenho no desktop
+
+Godot 4.6.3 em 1170 × 540, OpenGL por software, VSync desligado. Seis pares com ordem AB, BA, BA, AB, AB, BA após um aquecimento por versão. Mesmo save, 720 quadros de título e 1.260 de caminhada por versão. As duas cópias de 2dd63507 e 675e5f48 foram importadas do zero em diretórios irmãos. Tempos em milissegundos.
+
+| Etapa | Base · mediana / p95 | Revisão · mediana / p95 |
+|---|---:|---:|
+| Montagem até o primeiro quadro | 1.301,39 / 1.697,36 | 1.476,21 / 1.838,72 |
+| Continuar | 101,47 / 133,44 | 105,03 / 143,36 |
+| Título | 7,68 / 17,96 | 8,11 / 23,89 |
+| Caminhada | 29,76 / 53,97 | 29,11 / 54,62 |
+
+A abertura ficou mais lenta nas duas séries, com apenas seis observações por versão em cada série e p95 igual ao máximo. No primeiro ensaio, com os caches de trabalho, a caminhada passou de 28,68 / 51,36 para 29,08 / 49,49. O sentido da diferença de caminhada se inverteu entre séries. Não há ganho consistente demonstrado. Investigar o carregamento inicial em uma medição dedicada.
