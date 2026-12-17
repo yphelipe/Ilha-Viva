@@ -9,7 +9,8 @@ extends "carreira_m10.gd"
 ## ffmpeg -framerate 20 -i quadros/%05d.png -vf scale=1170:540:flags=neighbor \
 ##   -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart passeio.mp4
 const RESOLUCAO:=Vector2i(585,270)
-const DIA:=11
+## OITO_INVERNO=1 repete as mesmas vistas no sétimo dia do inverno.
+var dia_vista:=91 if OS.get_environment("OITO_INVERNO")=="1" else 11
 const MANHA:=610
 const TARDE:=850
 const POENTE:=1100
@@ -76,7 +77,7 @@ func posar(v:Array) -> bool:
 	var tempo:=String(v[5]) if v.size()>=6 else "sol"
 	s.pos=Farm._centro(celula)
 	s.facing=v[3]
-	s.day=DIA
+	s.day=dia_vista
 	s.minute=hora
 	s.clima=tempo
 	s.clima_forcado=tempo
@@ -93,7 +94,7 @@ func posar(v:Array) -> bool:
 		print("POSE_BLOQUEADA ",v, " real=",s.celula())
 		falhas+=1
 		return false
-	assert(s.loc=="fazenda" and s.minute==hora and s.day==DIA and s.clima==tempo)
+	assert(s.loc=="fazenda" and s.minute==hora and s.day==dia_vista and s.clima==tempo)
 	assert(m.touch.visible and m.hud.visible and not m.pausado)
 	assert(m.world.camera.zoom==Vector2.ONE and m.world.foco_camera==null)
 	return true
@@ -171,7 +172,7 @@ func rodar():
 	root.size=RESOLUCAO
 	slot="user://oito_vistas_%d.json"%OS.get_process_id()
 	s=Farm.new()
-	s.day=DIA
+	s.day=dia_vista
 	s.minute=MANHA
 	s.avatar=avatar
 	s.tool_idx=Farm.Defs.TOOLS.find("mao")

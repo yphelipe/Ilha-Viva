@@ -111,6 +111,17 @@ A grade rígida da prova de sombras não comportava mais todas as formas. A mont
 
 Na prova das margens, dois juncos tapavam cinco posições de pesca. O recuo preservou ambos e devolveu os 48 lançamentos possíveis no riacho nas duas marés. [Prova de bordas e apoios](producao/ilha1712/qa/mares.txt) com 972 pares de posição e alvo na baixa e 973 na alta, em estados isolados. Mantido o ensaio das nove estacas históricas. O atual confere seis estacas mais os dois apoios, a faixa de tábuas e a sombra do passadiço inteiriço. Quatro voltas, dois protagonistas, 5.092 quadros. A posição dos juncos mudou depois dos testes de conexão das trilhas. São vegetação sem colisão. As imagens do trecho e o ensaio das margens já usam as posições novas.
 
+### Inverno na ligação da vila e da Serra
+
+A prova do ciclo anual ainda esperava o desenho antigo da água. Reconstruí a malha anterior num estado separado e conferi as duas bacias célula por célula. A lagoa mantém as 43 posições e recebe 17 no canal e na calha. O riacho passa de 68 para 65 com o vão da pinguela. O teste exige as coordenadas exatas das 20 mudanças e o total de 125 células congeláveis. Pesca, rega, áudio, bloqueio no gelo e degelo passaram em Godot 4.6.3.
+
+Use `OITO_INVERNO=1` com `tools/vistas_oito_ilha.gd`. As [22 posições de câmera](producao/ilha1712/qa/cameras_inverno.csv) coincidiram nas duas revisões. Abaixo estão as duas regiões com mudança de gelo. Ambas mostram o dia 91 às 10h10, com sol, a 1×.
+
+| Antes · 7faef1dc | Depois · jogo 57b79627 |
+|---|---|
+| ![Ponte antes](producao/ilha1712/antes/ponte_inverno.png) | ![Ponte depois](producao/ilha1712/depois/ponte_inverno.png) |
+| ![Serra antes](producao/ilha1712/antes/serra_inverno.png) | ![Serra depois](producao/ilha1712/depois/serra_inverno.png) |
+
 ## Verificações e limites
 
 - [História e prova sul](producao/ilha1712/qa/rotas_feminino.txt) e [Vida Livre e prova sul](producao/ilha1712/qa/rotas_masculino.txt). Seis execuções em Godot headless com saves isolados. Dez ligações × ida e volta × dois controles × dois protagonistas. Foram 6.160 transições de célula e 32 reaberturas nas quatro provas principais. As provas sul invertem as carreiras e verificam 5.390 células alcançáveis a partir do píer. Esse total mede alcance, não distância percorrida.
