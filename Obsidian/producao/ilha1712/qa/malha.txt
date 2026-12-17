@@ -1,0 +1,78 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+livre_fora (125, 15) piso=g gatilho=
+livre_fora (28, 17) piso=g gatilho=
+livre_fora (103, 29) piso=g gatilho=
+livre_fora (101, 32) piso=g gatilho=
+livre_fora (100, 33) piso=g gatilho=
+BASE_PESCADORES 128x72 inicio=(7, 9) dia=1 clima=sol conectadas=5475 agua=2727 solidos_secos=999 livres_fora_da_busca=15 portas=10
+MALHA_MM49 antes=4702 depois=4700 solidos=842->844
+MALHA_MM45 antigas=4053 pontes=6 costa=337
+MALHA_MM47 anteriores=4396 feira=212
+MALHA_MM48 anteriores=4608 redes=94
+MALHA_PONTA_E_CABO elos=31 celulas=933 objetos=85 destinos=38 caminho=5475
+MALHA_BROA antes=5475 menos=49 mais=5 agora=5431
+MALHA_MANGUE antes=5431 atual=5484
+MALHA_SERRA antes=5484 atual=5458
+MALHA_ENCOSTA antes=5458 atual=5433
+MALHA_MUDAS antes=5433 atual=5434
+MALHA_ILHA 5434 - 100 + 56 = 5390
+MALHA_TRILHAS antes=5434 atual=5390 destinos=50
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+travessia (37, 58) guia=79 caminhada=79
+viveiro (27, 65) guia=76 caminhada=76
+entregas (33, 65) guia=82 caminhada=82
+baixio (59, 62) guia=105 caminhada=105
+banca_mares (66, 65) guia=115 caminhada=115
+mesa_mares (74, 61) guia=121 caminhada=121
+casa_redes (88, 63) guia=135 caminhada=135
+ponta (102, 60) guia=152 caminhada=152
+mirante (110, 56) guia=164 caminhada=164
+bosque_ponta (110, 65) guia=159 caminhada=159
+tinturaria (101, 42) guia=209 caminhada=209
+ponte_fibras (95, 42) guia=215 caminhada=215
+secagem (85, 42) guia=225 caminhada=225
+trancado (73, 48) guia=243 caminhada=243
+juncal (80, 50) guia=238 caminhada=238
+moinho (75, 8) guia=79 caminhada=79
+padaria (58, 28) guia=70 caminhada=70
+mangue (14, 57) guia=67 caminhada=67
+salina (6, 61) guia=79 caminhada=79
+colmeias (89, 12) guia=99 caminhada=99
+cume (88, 15) guia=97 caminhada=97
+apiario (98, 10) guia=106 caminhada=106
+orquideas (101, 17) guia=108 caminhada=108
+cura (109, 19) guia=114 caminhada=114
+terreiro_cura (113, 18) guia=119 caminhada=119
+estufim (30, 59) guia=73 caminhada=73
+entreposto (82, 16) guia=90 caminhada=90
+gruta (107, 4) guia=111 caminhada=111
+cachoeira (112, 5) guia=117 caminhada=117
+farol (124, 62) guia=172 caminhada=172
+pier (123, 66) guia=175 caminhada=175
+rancho ate (37, 51) guia=13
+pomar ate (24, 53) guia=17
+foz_diario ate (24, 53) guia=4
+entrada_pomar ate (37, 51) guia=17
+margem (36, 51) piso=g objeto= livre=true agua_ao_sul=true
+margem (37, 51) piso=g objeto= livre=true agua_ao_sul=false
+margem (38, 51) piso=g objeto= livre=true agua_ao_sul=true
+Sul de (37, 51) agua_consecutiva=0
+margem (23, 53) piso=g objeto= livre=true agua_ao_sul=true
+margem (24, 53) piso=p objeto= livre=true agua_ao_sul=false
+margem (25, 53) piso=g objeto=vs_baixo_25_53 livre=true agua_ao_sul=true
+Sul de (24, 53) agua_consecutiva=0
+referencia (20, 51) piso=g objeto=vs_foz bloqueada=true
+referencia (20, 54) piso=w objeto= bloqueada=true
+referencia (27, 51) piso=g objeto=vs_copa_27_51 bloqueada=true
+referencia (33, 51) piso=g objeto=vs_copa_33_51 bloqueada=true
+referencia (41, 47) piso=g objeto=vs_descanso bloqueada=true
+BASE_COSTA_FIM falhas=0

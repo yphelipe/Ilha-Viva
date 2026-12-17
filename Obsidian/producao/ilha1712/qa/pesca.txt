@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ROTA_MM45J nivel=0 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J nivel=1 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J nivel=2 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J_OK lotes=3 margens=2 viagens=3 quadros=2460

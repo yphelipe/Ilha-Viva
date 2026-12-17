@@ -1,5 +1,5 @@
 {
-  "teto_jogo_bytes": 2130384,
+  "teto_jogo_bytes": 2130349,
   "meta_mm49_bytes": 60660407,
   "faltam_mm49_fisicos": 18777731,
   "faltam_40_bytes": 0,
@@ -39,7 +39,7 @@
   "bytes": 41882676,
   "meta_bytes": 400000000,
   "faltam_bytes": 358117324,
-  "sha256": "9b34f9dd4a9d05bab6e3b40dc03f8b3755d146953dab769f8fa82060f631d38c",
+  "sha256": "676e9cc71138d1c9f88d3d3c0f392f22c8badbfd04917c2fd4ac99476f68b2e4",
   "abis": [
     "arm64-v8a"
   ],
@@ -57,8 +57,8 @@
       "entradas": 14
     },
     "scripts": {
-      "bytes": 1273858,
-      "brutos": 1279638,
+      "bytes": 1273821,
+      "brutos": 1279617,
       "entradas": 188
     },
     "arte": {
@@ -72,7 +72,7 @@
       "entradas": 56
     },
     "dados": {
-      "bytes": 65177,
+      "bytes": 65179,
       "brutos": 446862,
       "entradas": 23
     },
@@ -87,12 +87,12 @@
       "entradas": 1633
     },
     "resto": {
-      "bytes": 808474,
-      "brutos": 1504518,
+      "bytes": 808493,
+      "brutos": 1504563,
       "entradas": 90
     },
     "estrutura": {
-      "bytes": 685090,
+      "bytes": 685106,
       "brutos": null,
       "entradas": 0
     }
@@ -107,5 +107,5 @@
   ],
   "destinos_layout": 50,
   "destinos_guia": 52,
-  "codigo": "e26d84afca1f4a06bcc9a376626f7ba6efc85bc2"
+  "codigo": "32afb7797ac58d871b6090c3f3a56c7fa55890b2"
 }

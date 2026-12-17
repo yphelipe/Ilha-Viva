@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T18:15-03:00 · 32afb779
+
+Ilha · 32afb779 libera a pescaria e as duas posições isoladas pela cerca. 50 destinos, 5.390 células do guia e conferência da máscara de 5.434 da base. Sem novos débitos.
+
 ### 2026-12-17T18:02-03:00 · e26d84af
 
 Ilha 17/12 · e26d84af. Dez trilhas de ida e volta, 80 sentidos e 32 recargas em Godot. 19 originais integrados, 103 créditos gastos e saldo 17,6. Ver TRILHAS_ILHA_1712. Preservadas a revisão visual da M10 e as pendências da fila.

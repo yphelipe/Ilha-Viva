@@ -135,8 +135,11 @@ func rodar():
 	var portal:Dictionary=s.lay.portal_sala("farol")
 	assert(not portal.is_empty())
 	assert(s.lay.gatilho(PORTA).tipo=="sala:farol" and not s.lay.bloqueada(PORTA))
-	for x in [18,19,20,27,28,29]:
+	for x in [17,18,19,27,28,29]:
 		assert(s.lay.bloqueada(Vector2i(x,37)))
+	# A saída a leste da primeira cerca mantém a volta entre os dois troncos.
+	for c in [Vector2i(19,36),Vector2i(20,36),Vector2i(20,37)]:
+		assert(guia.distancias.has(c) and s._pe_livre(F._centro(c)),str(c))
 	await trecho(Vector2i(28,38))
 	conferir_borda(Vector2.UP)
 	await trecho(Vector2i(24,36))
