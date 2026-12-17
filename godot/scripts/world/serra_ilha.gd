@@ -42,6 +42,18 @@ static func _por(pai: Node2D, id: String, x: int, pe: int, raio: float) -> Sprit
 	pai.add_child(sp)
 	return sp
 
+## Na floresta úmida o capim acompanha os dois braços do caminho.
+## Antes do autotiling, retirar só o acostamento e as sobras de terra
+## ao lado do banco e da raiz. A malha de circulação permanece intacta.
+func contornar_raizes(lay: Object, terra: Dictionary) -> void:
+	for x in range(92,120):
+		for y in range(4,16):
+			var c := Vector2i(x,y)
+			if lay.terreno(c) == "g":
+				terra.erase(c)
+	for c in [Vector2i(105,10), Vector2i(106,10), Vector2i(102,12), Vector2i(103,12)]:
+		terra.erase(c)
+
 func montar(w: Object) -> void:
 	# O bosque por trás do maciço ocupa só as três primeiras fiadas
 	# sólidas. A sarjeta de água desemboca abaixo do último degrau.

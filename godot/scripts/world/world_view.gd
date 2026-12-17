@@ -809,6 +809,8 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				Vector2i(113,21),Vector2i(114,21),Vector2i(115,21),
 				Vector2i(110,23),Vector2i(110,24),Vector2i(111,24)]:
 			terra.erase(c)
+	if L.salas.has("farol"):
+		serra_ilha.contornar_raizes(L,terra)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
 	var trilha := Servico.trilha_lago(L).duplicate()
