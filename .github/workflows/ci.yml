@@ -103,6 +103,35 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "Propriedade | Acerto das prévias e dois lados de cada entrada"
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
+          grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
+          if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
+      - name: "Ofícios | Seis fachadas, entradas e saídas nas duas carreiras"
+        run: |
+          set -euo pipefail
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)" OITO_OUT="$RUNNER_TEMP/entradas-$ROTA_AVATAR"
+            mkdir -p "$OITO_OUT"
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_seis_fachadas.gd" 2>&1 | tee fachadas.log
+            grep -qx "FACHADAS_OK $ROTA_AVATAR fotos=25" fachadas.log
+            if grep -E 'SCRIPT ERROR|ERROR:' fachadas.log; then exit 1; fi
+          done
+      - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
+        run: |
+          set -euo pipefail
+          # PASSO rege o jogo. A espera de encerramento do driver de áudio
+          # precisa de tempo real, inclusive em uma execução sem tela.
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)"
+            timeout 120 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/criacao_m11.gd" 2>&1 | tee criacao.log
+            grep -qx "M11_CRIACAO $ROTA_AVATAR aves=8 passos=258 toques=41 recargas=2" criacao.log
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' criacao.log; then exit 1; fi
+            echo "::notice title=Poleiro $ROTA_AVATAR::$(grep '^M11_CRIACAO ' criacao.log)"
+          done
       - name: "MM42 | Do terreiro à vila, receitas e retomada no dia seguinte"
         run: |
           mkdir -p qa_out/mm42
@@ -359,23 +388,6 @@ jobs:
             timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_fachadas1812.gd" 2>&1 | tee "$OITO_OUT/qa.log"
             grep -qx "PORTAS_OK $pessoa fotos=26 recargas=3 quadros=0" "$OITO_OUT/qa.log"
             if grep -E 'SCRIPT ERROR|ERROR:|POSE_BLOQUEADA' "$OITO_OUT/qa.log"; then exit 1; fi
-          done
-      - name: "Acessos dos três lotes, seis ofícios e criação individual no poleiro"
-        run: |
-          set -euo pipefail
-          export XDG_DATA_HOME="$(mktemp -d)"
-          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
-          grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
-          if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
-          for ROTA_AVATAR in feminino masculino; do
-            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)" OITO_OUT="$RUNNER_TEMP/entradas-$ROTA_AVATAR"
-            mkdir -p "$OITO_OUT"
-            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_seis_fachadas.gd" 2>&1 | tee fachadas.log
-            grep -qx "FACHADAS_OK $ROTA_AVATAR fotos=25" fachadas.log
-            export XDG_DATA_HOME="$(mktemp -d)"
-            timeout 120 "$GODOT" --headless --path godot --resolution 585x270 --fixed-fps 20 -s "$PWD/tools/criacao_m11.gd" 2>&1 | tee criacao.log
-            grep -Eq "^M11_CRIACAO $ROTA_AVATAR aves=8 passos=[0-9]+ toques=[0-9]+ recargas=2$" criacao.log
-            if grep -E 'SCRIPT ERROR|ERROR:' criacao.log fachadas.log; then exit 1; fi
           done
       - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
         run: |
