@@ -6,6 +6,8 @@
 
 Godot, nos dois saves anteriores da M10. Ração comprada no dia 72, incubação no dia 73, eclosão no 77 e maturidade no 82, com quatro recargas por protagonista. [Rota de criação e limites da prova](M11_VISITAS.md).
 
+Em 74c5772c, a ficha Animais só troca de página depois de processar o toque. Nas duas carreiras, a única vaga livre ficou reservada no dia 79. A bezerra nasceu no dia 86 e passou a adulta no dia 91 após cinco mamadas. A prova no Godot incluiu cinco recargas por partida. O APK abaixo corresponde à revisão f8f34581. O [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) registra o resultado da validação de cada pacote.
+
 **Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
 
 ## 18/12/2026 · Praça, Nascente e Mata • PR 42

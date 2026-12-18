@@ -26,7 +26,7 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M08 · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - M10 · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
-- M11 · Diversidade com arte própria, acompanhar a cria bovina até a maturidade e validar venda, reprodução aplicável e animações por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- M11 · Diversidade com arte própria, validar venda e toda a cadeia de produção, reprodução e animação por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 
 ## Notas de trabalho, mais recentes primeiro
 
@@ -167,6 +167,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-18 · M11 · Criação e diversidade · PARCIAL
+
+Revisão 74c5772c
+
+- A. M11_VISITAS.md · 8 aves no poleiro e cuidado diário. Nos dois saves M10, galinha adulta no dia 82 e bezerra adulta no 91. Quatro e cinco recargas respectivamente.
+- B. Toque duplo na ficha Animais corrigido e coberto pela CI. 7 noites de gestação, 5 mamadas e uma só vaga reservada. Entrega Android validada em f8f34581. Conferir a revisão no PR 42.
+- Faltou na entrega: Diversidade com arte própria, validar venda e toda a cadeia de produção, reprodução e animação por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 
 ### 2026-12-18 · M11 · Criação e diversidade · PARCIAL
 

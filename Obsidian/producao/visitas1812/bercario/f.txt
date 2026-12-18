@@ -1,0 +1,48 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU feminino analogico casa casa pe=(56.0, 110.0) sha256=5695f4ee14f19201dd879554262bfdea2aa35ad790483b58c898625ebd64bb7f
+M10_BALCAO mercearia 72 08:00 { "tipo": "catalogo", "rotulo": "Catálogo", "ok": true }
+MANEJO 72 08:30 nublado (1104.271, 338.9211) escovar_zebu
+DIA 72 afeto=1 racao=42 leite=0 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 73 07:30 sol (1094.71, 336.9504) ordenhar_zebu
+DIA 73 afeto=2 racao=40 leite=1 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 74 07:30 chuva (1091.121, 338.3653) ordenhar_zebu
+DIA 74 afeto=3 racao=38 leite=2 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 75 07:40 sol (1187.313, 341.1205) ordenhar_zebu
+DIA 75 afeto=4 racao=36 leite=3 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 76 07:30 chuva (1091.121, 338.3653) ordenhar_zebu
+DIA 76 afeto=5 racao=34 leite=4 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 77 07:30 sol (1120.792, 337.8167) ordenhar_zebu
+DIA 77 afeto=6 racao=32 leite=5 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 78 07:30 chuva (1091.121, 338.3653) ordenhar_zebu
+DIA 78 afeto=7 racao=30 leite=6 Cria · 8 de afeto, alimento e escova hoje.
+MANEJO 79 07:30 sol (1136.811, 355.2726) ordenhar_zebu
+DIA 79 afeto=8 racao=28 leite=7 Gestação 0/7 · A mãe já comeu hoje.
+M09_REABRIU 79 fazenda (71, 22) recarga=1 quadro=0
+MANEJO 80 07:40 nublado (1152.109, 341.327) ordenhar_zebu
+DIA 80 afeto=9 racao=26 leite=9 Gestação 1/7 · A mãe já comeu hoje.
+MANEJO 81 07:40 chuva (1154.251, 359.3829) ordenhar_zebu
+DIA 81 afeto=10 racao=24 leite=11 Gestação 2/7 · A mãe já comeu hoje.
+MANEJO 82 07:40 chuva (1154.251, 359.3829) ordenhar_zebu
+DIA 82 afeto=10 racao=22 leite=13 Gestação 3/7 · A mãe já comeu hoje.
+MANEJO 83 07:30 sol (1138.264, 339.2477) ordenhar_zebu
+DIA 83 afeto=10 racao=20 leite=15 Gestação 4/7 · A mãe já comeu hoje.
+MANEJO 84 07:30 sol (1101.645, 338.8454) ordenhar_zebu
+DIA 84 afeto=10 racao=18 leite=17 Gestação 5/7 · A mãe já comeu hoje.
+MANEJO 85 07:30 nublado (1121.638, 346.52) ordenhar_zebu
+DIA 85 afeto=10 racao=16 leite=19 Gestação 6/7 · A mãe já comeu hoje.
+M09_REABRIU 85 fazenda (70, 21) recarga=2 quadro=0
+MANEJO 86 07:30 sol (1105.799, 339.049) ordenhar_zebu
+DIA 86 afeto=10 racao=14 leite=20 Bezerra 1/5 · Uma mamada por dia.
+M09_REABRIU 86 fazenda (69, 21) recarga=3 quadro=0
+MANEJO 87 07:30 nublado (1105.799, 339.049) ordenhar_zebu
+DIA 87 afeto=10 racao=12 leite=21 Bezerra 2/5 · Uma mamada por dia.
+MANEJO 88 07:40 neve (1168.64, 361.1617) ordenhar_zebu
+DIA 88 afeto=10 racao=10 leite=22 Bezerra 3/5 · Uma mamada por dia.
+MANEJO 89 07:40 neve (1168.64, 361.1617) ordenhar_zebu
+DIA 89 afeto=10 racao=8 leite=23 Bezerra 4/5 · Uma mamada por dia.
+MANEJO 90 07:30 nublado (1097.08, 337.466) ordenhar_zebu
+DIA 90 afeto=10 racao=6 leite=24 Amanhã ela sai com a mãe para o pasto.
+M09_REABRIU 90 fazenda (68, 21) recarga=4 quadro=0
+M09_REABRIU 91 casa (3, 6) recarga=5 quadro=0
+BEZERRA_OK feminino dia=91 recargas=5 adultas=2 saldo=84 racao=6 leite=24 toques=1651

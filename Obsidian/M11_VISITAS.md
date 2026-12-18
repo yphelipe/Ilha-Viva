@@ -1,6 +1,6 @@
 # Visitas aos ofícios e cuidado no poleiro
 
-[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Código f8f34581](https://github.com/yphelipe/Ilha-Viva/commit/f8f34581) · [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197031885) · [Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074) · [Medições](producao/visitas1812/qa/medicoes.csv) · [Provas e câmeras](producao/visitas1812/qa)
+[PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Código f8f34581](https://github.com/yphelipe/Ilha-Viva/commit/f8f34581) · [CI inicial](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197031885) · [Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074) · [Medições](producao/visitas1812/qa/medicoes.csv) · [Provas e câmeras](producao/visitas1812/qa)
 
 Dezembro de 2026. Base e1fa21a5. A árvore de jogo da base é a mesma de fb2e80cb. Cada par traz a versão anterior à esquerda, com HUD na mesma escala, câmera, hora e clima da revisão à direita. As comparações usam Godot 4.6.3 para desktop. Os [hashes de cada captura original](producao/visitas1812/qa/pares.csv) permitem conferir os pares. O vídeo é um ensaio dirigido a 20 quadros de simulação por segundo.
 
@@ -20,7 +20,17 @@ A identidade da galinha vem do mesmo registro na sala e no pátio. Uma segunda i
 
 **Do primeiro ovo à fase adulta no Godot.** Reabrimos cópias da [carreira feminina](producao/visitas1812/qa/cria_feminino.txt) e da [masculina](producao/visitas1812/qa/cria_masculino.txt) da M10. Dia 72, três compras de ração na mercearia, 252 → 180 moedas. Incubação no dia 73, eclosão no 77, duas adultas no 82. As 17 porções consumidas deixaram uma no estoque e nove ovos na mochila. Cada partida somou 314 toques, deslocamento por analógico e quatro recargas nos dias 73, 77, 80 e 82. A [prova](../tools/primeira_cria_m11.gd) usa os saves de qa_legado_moinho19.sh, o cocho, o ninho e o sono, sem editar inventário ou avançar o relógio por código. Os seis originais conservaram os SHA-256. O emulador cobriu compra e entrega, sem essa sequência de dez noites.
 
-A M11 continua parcial. O jogo tem galinhas, pintinhos, zebus e crias. A diversidade adicional requer famílias próprias aprovadas. Permanecem a validação integral de venda, reprodução e produção de cada espécie, o percurso da cria bovina até a fase adulta e a revisão das animações. Nenhum animal provisório ou item de menu foi acrescentado.
+A M11 continua parcial. O jogo tem galinhas, pintinhos, zebus e crias. A diversidade adicional requer famílias próprias aprovadas. Permanecem a validação integral de venda, reprodução e produção de cada espécie, a revisão das animações e a avaliação artística. Nenhum animal provisório ou item de menu foi acrescentado.
+
+### Do pasto ao berçário · 74c5772c
+
+Na versão 8a72ba35, seis entradas na ficha dos zebus e seis confirmações de cuidado geraram **12 erros por carreira**. O Godot ainda entregava o toque quando a ficha retirava o próprio botão da árvore. Isso acontecia também no primeiro toque, mesmo quando o animal aparecia no dia certo. Os controles de animais que reconstroem a página agora bloqueiam o toque repetido e esperam o fim do evento. A troca só acontece se o botão ainda estiver ativo na árvore e visível. Repetimos a mesma jornada com os dois protagonistas e obtivemos zero erros, mantendo iguais os resultados de cada dia. [Controle e trecho do erro](producao/visitas1812/bercario/controle.txt).
+
+Na [carreira feminina sem janela](producao/visitas1812/bercario/f.txt) e na [masculina com imagem](producao/visitas1812/bercario/m.txt), saímos da casa no dia 72 em cópias independentes dos saves M10. Sete compras de ração consumiram 168 das 252 moedas. Ordenha, alimentação e escovação seguiram o alcance no pasto. Com oito de afeto, em Animais → Ver zebus, reservamos a segunda baia no dia 79. A bezerra nasceu no dia 86 e recebeu um leite por dia até o dia 90. As duas adultas saíram ao pasto no dia 91, sem vaga adicional. Restaram 84 moedas, 6 rações e 24 leites. Houve 1.651 toques e cinco recargas por carreira, inclusive a do salvamento automático da manhã final. Os seis saves de origem conservaram os hashes.
+
+[Reserva](producao/visitas1812/bercario/bercario_79.png) · [Gestação](producao/visitas1812/bercario/depois_79.png) · [Antes do leite](producao/visitas1812/bercario/bercario_86.png) · [Uma mamada](producao/visitas1812/bercario/depois_86.png) · [Quinta mamada](producao/visitas1812/bercario/depois_90.png) · [Pasto](producao/visitas1812/bercario/adultas.png). A imagem inclui animais da região. A contagem das duas zebus da propriedade é feita pelos registros individuais e pelas baias.
+
+O [percurso](../tools/primeira_bezerra_m11.gd) usa controles no Godot 4.6.3, sem injetar recursos. A [regressão curta da CI](../tools/toque_bercario_m11.gd) usa estado dirigido, seis pares de toques na mesma atualização, uma reserva, um leite e duas solicitações de salvamento. A prova de Android cobre compra e entrega. O ciclo de crescimento acima foi medido no desktop. As medições de caminhada da seção abaixo são da revisão anterior à correção do menu.
 
 ## Dezoito alertas em cena
 
@@ -93,7 +103,7 @@ A divisão do terreno em blocos de 128 px aumentou chamadas no amanhecer e ficou
 
 Uma [série de controle](producao/visitas1812/qa/controle.txt) repetiu 1.260 quadros por versão na lavoura após as demais cargas. Desenho 12,602 / 19,544 → 12,756 / 18,154 ms e quadro completo 14,435 / 22,098 → 14,528 / 20,817 ms. As chamadas caíram nas duas séries. A melhora de tempo na lavoura depende da rodada. A Serra mostrou redução mais consistente. Não cortamos elementos da cena para obter estes números.
 
-## Pacote e validação
+## Pacote e validação de f8f34581 · anterior à correção do menu
 
 [APK ARM64 offline de f8f34581](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074/artifacts/17182814669) · [Abertura](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074/artifacts/17182957734) · [Compra e entrega](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074/artifacts/17183772829) · [Perfil em pares](https://github.com/yphelipe/Ilha-Viva/actions/runs/50197032074/artifacts/17184175800) · [Resultados do emulador](producao/visitas1812/qa/android.txt)
 

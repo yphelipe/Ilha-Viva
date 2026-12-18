@@ -4,6 +4,8 @@
 
 [Partida, 18 alertas, fila de arte e provas](Obsidian/M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.
 
+Em 74c5772c, a ficha Animais só troca de página depois de processar o toque. Nas duas carreiras, a única vaga livre ficou reservada no dia 79. A bezerra nasceu no dia 86 e passou a adulta no dia 91 após cinco mamadas. A prova no Godot incluiu cinco recargas por partida. O APK abaixo corresponde à revisão f8f34581. O [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) registra o resultado da validação de cada pacote.
+
 **Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
 
 ## 18/12/2026 · Praça, Nascente e Mata • PR 42

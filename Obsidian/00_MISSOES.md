@@ -20,7 +20,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
-- **M11 · Criação e diversidade** · Diversidade com arte própria, acompanhar a cria bovina até a maturidade e validar venda, reprodução aplicável e animações por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- **M11 · Criação e diversidade** · Diversidade com arte própria, validar venda e toda a cadeia de produção, reprodução e animação por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 
 ## Direção e diagnóstico
 
@@ -135,10 +135,10 @@ Registro de 2026-12-17 · 4f451fce
 - A. Conferir espécies previstas no GDD, abrigo, alimentação, crescimento e vínculo. Conferir o mesmo animal no pasto e no abrigo, respeitando seu estado e identidade.
 - B. Validar produção, reprodução aplicável, venda, rotinas e animações por espécie. Alimentar dentro, conferir fora e recolher o produto uma vez. Testar a rota de aves sem obter a vara. [Referência](REFERENCIA_JORNADA.md#obras)
 
-Registro de 2026-12-18 · f8f34581
+Registro de 2026-12-18 · 74c5772c
 
-- A. M11_VISITAS.md · 8 aves no poleiro, 4 rações parciais e vínculo diário. Nos dois saves M10, ovo incubado no dia 73, eclosão no 77 e maturidade no 82, com 4 recargas por protagonista.
-- B. Cocho, saída, 4 ovos únicos e 2 recargas por carreira em cena dirigida. Compra e entrega de galinha e zebu passaram no emulador.
+- A. M11_VISITAS.md · 8 aves no poleiro e cuidado diário. Nos dois saves M10, galinha adulta no dia 82 e bezerra adulta no 91. Quatro e cinco recargas respectivamente.
+- B. Toque duplo na ficha Animais corrigido e coberto pela CI. 7 noites de gestação, 5 mamadas e uma só vaga reservada. Entrega Android validada em f8f34581. Conferir a revisão no PR 42.
 
 ### M12 · Casa e cozinha · A FAZER
 
