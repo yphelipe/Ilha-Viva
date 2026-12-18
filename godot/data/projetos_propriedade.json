@@ -19,7 +19,7 @@
 			"pronto": "A cabana foi reformada. A Casa de Beneficiamento esta aberta.",
 			"previa": {
 				"arte": "sprites/casa_vila_b_f4",
-				"ox": 5,
+				"ox": 10,
 				"x": 43,
 				"y": 8
 			},
@@ -73,7 +73,7 @@
 			"pronto": "A estufa esta pronta. Os vasos aceitam qualquer semente.",
 			"previa": {
 				"arte": "sprites/estufa_f3",
-				"ox": 27
+				"ox": 19
 			},
 			"curto": "Estufa"
 		}
