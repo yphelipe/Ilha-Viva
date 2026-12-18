@@ -1305,11 +1305,18 @@ func contexto() -> Dictionary:
 	if cultivo.tipo == "nada" and tool_name() == "mao":
 		var ave_id: int = ave_no_alvo()
 		if ave_id >= 0:
-			var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
-			var nome_ave: String = String(Aves.NOMES[ave_id])
-			var livre: bool = int(perfil.ultimo_cuidado) != day
-			return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
+			return cuidado_no_alvo(ave_id)
 	return cultivo
+
+func cuidado_no_alvo(id: int) -> Dictionary:
+	var perfil: Dictionary = aves[id] if id<aves.size() else Aves.nova(id)
+	var nome: String = Aves.NOMES[id]
+	var livre: bool = int(perfil.ultimo_cuidado)!=day
+	var rotulo := "Cuidar de "+nome if livre else nome+" já recebeu carinho"
+	var estado := "alimentada" if Aves.alimentada(id,galinhas,alimentadas,day) else "falta ração"
+	var detalhe := "Cuidar de "+nome if livre else "%s · vínculo %d" % [nome,perfil.vinculo]
+	return {"tipo":"carinho_ave","rotulo":rotulo,"detalhe_hud":detalhe+" · "+estado,
+		"ok":livre,"ave":id,"nome_ave":nome}
 
 func _encher_no_poco() -> Dictionary:
 	return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
@@ -1648,7 +1655,7 @@ func usar() -> Dictionary:
 		return {"tipo":tipo,"ok":feito,"motivo":"" if feito else "nada_aqui"}
 	if tipo == "carinho_ave":
 		var cuidado: Dictionary = cuidar_ave(int(ctx.ave))
-		if cuidado.ok:
+		if cuidado.ok and loc=="fazenda":
 			bando.receber_carinho(int(ctx.ave))
 		cuidado["tipo"] = tipo
 		return cuidado
@@ -2416,6 +2423,9 @@ func abastecer_irrigacao() -> Dictionary:
 
 ## A interacao usa a posicao real da ave na celula a frente, nunca o sprite ou uma lista remota.
 func ave_no_alvo() -> int:
+	if loc=="aviario" and tool_name()=="mao" and facing=="cima":
+		var id := Aves.POSTOS.find(alvo())
+		return id if Aves.pousada(self,id) else -1
 	if loc != "fazenda" or tool_name() != "mao" or bando == null:
 		return -1
 	var alvo_c: Vector2i = alvo()

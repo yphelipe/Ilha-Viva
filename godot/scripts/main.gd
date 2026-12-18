@@ -435,7 +435,7 @@ func _tocar_producao(c:Vector2i,pe:Vector2i)->bool:
 		return true
 	return false
 
-func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
+func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int,pousada:int=-1):
 	if _pode_andar_na_sala() and sim.loc==sala and sim.celula()==origem and sim.day==dia:
 		if trajeto._porta(sim,c):
 			trajeto.soleira(sim,c)
@@ -443,11 +443,25 @@ func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int):
 		if sala in ["padaria","moinho"] and _tocar_producao(c,origem):
 			return
 		if sala=="aviario":
+			if pousada>=0:
+				if not sim.Aves.pousada(sim,pousada): return
+				var frente:Vector2i = sim.Aves.POSTOS[pousada]+Vector2i.DOWN
+				if origem!=frente:
+					trajeto.planejar(sim,frente)
+				elif trajeto.pontos.is_empty():
+					sim.facing="cima"
+					_agir()
+				return
 			for i in sim.Primeiros.SALA.objetos.size():
 				var o:Dictionary=sim.Primeiros.SALA.objetos[i]
 				if c.y in [o.y,o.y-1] and c.x>=o.x and c.x<o.x+o.bloqueia.size():
 					var pe:=Vector2i(c.x,o.y+1)
-					if origem.y==pe.y and origem.x>=o.x and origem.x<o.x+o.bloqueia.size():
+					# Os sacos ficam sob a ala alta. Tocá-los não acaricia a ave acima.
+					if o.id=="sacos":
+						if origem!=pe: trajeto.planejar(sim,pe)
+					elif o.id=="poleiro" and origem!=pe:
+						trajeto.planejar(sim,pe)
+					elif origem.y==pe.y and origem.x>=o.x and origem.x<o.x+o.bloqueia.size():
 						trajeto.pontos.clear()
 						sim.facing="cima"
 						_agir()
@@ -511,7 +525,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 			return _tocar_janela.bind(sim.celula(),sim.day)
 	if _pode_andar_na_sala():
 		var ponto:=world.get_global_transform_with_canvas().affine_inverse()*p
-		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day)
+		var ave:int = sim.Aves.sob_toque(sim,ponto) if sim.loc=="aviario" else -1
+		return _andar_na_sala.bind(Vector2i((ponto/Defs.TILE).floor()),sim.loc,sim.celula(),sim.day,ave)
 	if not _pode_mirar_solo():
 		return Callable()
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.

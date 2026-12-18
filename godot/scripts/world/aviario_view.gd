@@ -1,9 +1,9 @@
 extends RefCounted
 const Art=preload("res://scripts/art.gd")
 const Sombra=preload("res://scripts/world/sombra.gd")
-const POLEIRO := Vector2(192,64)
-const ALAS := [Vector2(44,43),Vector2(205,43)]
-const ALTURA_TRAVE := 28 # Três pixels para dentro da travessa de 9 px no original de 31 px.
+const Aves = preload("res://scripts/sim/aves.gd")
+const POLEIRO := Aves.POLEIRO
+const ALAS := Aves.ALAS
 var saco:Sprite2D
 var cocho:Sprite2D
 var postura:Sprite2D
@@ -104,9 +104,7 @@ func montar(mundo:Node2D)->Array:
 ## Os quatro lugares de base ficam na travessa de baixo. Cada ampliação
 ## acrescenta duas vagas na respectiva ala, longe das janelas centrais.
 static func apoio_poleiro(i:int)->Vector2:
-	if i < 4:
-		return POLEIRO + Vector2(-23 + 15*i, -ALTURA_TRAVE)
-	return ALAS[(i-4)/2] + Vector2(-17 if i%2==0 else 17, -ALTURA_TRAVE)
+	return Aves.apoio_poleiro(i)
 
 func atualizar(s:Object,dt:float):
 	impulso=maxf(0,impulso-dt)

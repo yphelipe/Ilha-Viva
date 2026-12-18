@@ -5,6 +5,31 @@ const Manejo = preload("res://scripts/sim/manejo_solo.gd")
 const NOMES := ["Pipoca", "Canela", "Pérola", "Amora", "Fubá", "Mel", "Nuvem", "Jasmim"]
 const TIPOS := ["Curiosa", "Tranquila", "Sociável"]
 
+## A trave principal tem quatro lugares. As duas alas acrescentam dois cada.
+## A fila de cima é alcançada pelas pontas, sem roubar o alvo do ninho.
+const POLEIRO := Vector2(192,64)
+const ALAS := [Vector2(44,43),Vector2(205,43)]
+const ALTURA_TRAVE := 28
+const POSTOS := [Vector2i(10,3), Vector2i(11,3), Vector2i(12,3), Vector2i(13,3),
+	Vector2i(1,2), Vector2i(5,3), Vector2i(9,2), Vector2i(14,2)]
+
+static func apoio_poleiro(id: int) -> Vector2:
+	if id < 4:
+		return POLEIRO + Vector2(-23 + 15*id, -ALTURA_TRAVE)
+	return ALAS[(id-4)/2] + Vector2(-17 if id%2==0 else 17, -ALTURA_TRAVE)
+
+## A posição no poleiro é a mesma da vista, inclusive durante o recolhimento
+## parcial. Não assumir que todas entraram só porque o sol se pôs.
+static func pousada(s: Object, id: int) -> bool:
+	return s.loc=="aviario" and id>=0 and id<s.galinhas and id<s.vagas_galinheiro \
+		and s.bando!=null and id<s.bando.birds.size() and s.bando.birds[id].abrigada
+
+static func sob_toque(s: Object, local: Vector2) -> int:
+	for id in s.galinhas:
+		if pousada(s,id) and Rect2(apoio_poleiro(id)-Vector2(7,13),Vector2(14,16)).has_point(local):
+			return id
+	return -1
+
 static func perfil(id: int) -> String:
 	return String(TIPOS[posmod(id, TIPOS.size())])
 

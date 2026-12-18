@@ -22,14 +22,23 @@ const PEDIDO = "pedido_do_trapiche"
 
 static func contexto(s:Object,c:Vector2i)->Dictionary:
 	if s.tool_name()=="mao":
+		var id:int = s.ave_no_alvo()
+		if id>=0 and c==s.alvo():
+			return s.cuidado_no_alvo(id)
 		if c.y==3 and c.x in [2,3,4]:
 			if s.ovos_prontos>0:
 				return {"tipo":"ovos","ok":true,"rotulo":"Recolher %d · ninho"%s.ovos_prontos}
+			if not s.chocando.is_empty():
+				return ler("Ninhos", "Eclosão em %s. Reserve ração para as crias." % noites(s.chocando.min()))
 			return ler("Ninhos",aves(s))
 		if c.y==6 and c.x in [6,7,8]:
 			if s.racao_pendente_aves()>0:
 				return {"tipo":"alimentar","ok":int(s.inv.get("racao",0))>=s.Defs.RACAO_POR_GALINHA,
 					"rotulo":"Servir ração · %d na mochila"%int(s.inv.get("racao",0))}
+			if not s.pintos.is_empty() and not s.carreira.is_empty():
+				var faltam:int = s.status_crias().noites_ate_adulto
+				return ler("Cocho · crias alimentadas",
+					"A próxima cria cresce em %s com ração." % noites(faltam))
 			return ler("Cocho",aves(s))
 		if c.y==3 and c.x in [10,11,12,13]:
 			var qtd:int=s.galinhas+s.pintos.size()
@@ -39,6 +48,9 @@ static func contexto(s:Object,c:Vector2i)->Dictionary:
 			return ler("Poleiro · %d/%d vagas usadas"%[qtd,s.vagas_galinheiro],
 				"%d no poleiro · %d por alimentar · %d chocando"%[dentro,s.racao_pendente_aves(),s.chocando.size()] if qtd else aves(s))
 	return {"tipo":"nada","ok":false,"rotulo":""}
+
+static func noites(n:int)->String:
+	return "1 noite" if n==1 else "%d noites"%n
 
 static func ler(t:String,msg:String)->Dictionary:
 	return {"tipo":"ler","ok":true,"rotulo":t,"texto":msg}
