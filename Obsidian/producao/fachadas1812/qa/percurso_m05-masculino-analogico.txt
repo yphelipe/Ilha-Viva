@@ -1,0 +1,116 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M05_TRECHO masculino analogico 1 06:10 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 06:10
+M05_TRECHO masculino analogico 1 06:30 (20, 10)
+M05_TRECHO masculino analogico 1 06:40 (18, 10)
+M05_TRECHO masculino analogico 1 06:50 (18, 8)
+M05_DENTRO aviario (7, 7) analogico
+ALVO aviario(7, 7){ "tipo": "ler", "ok": true, "rotulo": "Cocho", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:00
+M05_DENTRO aviario (12, 7) analogico
+M05_DENTRO aviario (12, 4) analogico
+ALVO aviario(12, 4){ "tipo": "ler", "ok": true, "rotulo": "Poleiro · 0/4 vagas usadas", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:10
+M05_DENTRO aviario (3, 4) analogico
+ALVO aviario(3, 4){ "tipo": "ler", "ok": true, "rotulo": "Ninhos", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:20
+M05_DENTRO aviario (3, 7) analogico
+M05_DENTRO aviario (7, 7) analogico
+M05_TRECHO masculino analogico 1 07:40 (19, 8)
+ALVO fazenda(19, 8){ "tipo": "nada", "rotulo": "Cocho vazio", "ok": false } 07:40
+M05_TRECHO masculino analogico 1 07:50 (21, 8)
+ALVO fazenda(21, 8){ "tipo": "nada", "ok": false, "rotulo": "Portinhola · cocho à esquerda" } 07:50
+M05_PORTAS_OK masculino analogico
+M05_TRECHO masculino analogico 1 08:40 (47, 17)
+M05_TRECHO masculino analogico 1 09:30 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 09:30
+M05_TRECHO masculino analogico 1 10:00 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "nada", "rotulo": "", "ok": false } 10:00
+M05_TRECHO masculino analogico 1 10:20 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "nada", "rotulo": "", "ok": false } 10:20
+M05_TRECHO masculino analogico 1 11:00 (7, 9)
+COSTA_SONO masculino dia=2
+M05_TRECHO masculino analogico 2 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 2 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 2 06:20 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO masculino analogico 2 06:40 (7, 9)
+COSTA_SONO masculino dia=3
+M05_TRECHO masculino analogico 3 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:20
+M05_TRECHO masculino analogico 3 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:30
+M05_TRECHO masculino analogico 3 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:40
+M05_TRECHO masculino analogico 3 07:00 (7, 9)
+COSTA_SONO masculino dia=4
+M05_TRECHO masculino analogico 4 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:20
+M05_TRECHO masculino analogico 4 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:30
+M05_TRECHO masculino analogico 4 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:40
+M05_TRECHO masculino analogico 4 07:00 (7, 9)
+COSTA_SONO masculino dia=5
+M05_TRECHO masculino analogico 5 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 5 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 5 06:20 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO masculino analogico 5 06:40 (7, 9)
+COSTA_SONO masculino dia=6
+M05_TRECHO masculino analogico 6 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 6 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO masculino analogico 6 06:20 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO masculino analogico 6 06:40 (7, 9)
+COSTA_SONO masculino dia=7
+M05_TRECHO masculino analogico 7 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:20
+M05_TRECHO masculino analogico 7 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:30
+M05_TRECHO masculino analogico 7 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:50
+M05_TRECHO masculino analogico 7 08:10 (75, 8)
+M05_TRECHO masculino analogico 7 08:20 (75, 8)
+M05_DENTRO moinho (3, 7) analogico
+M05_DENTRO moinho (10, 7) analogico
+ALVO moinho(10, 7){ "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 } 08:50
+OCLUSAO masculino (168.0, 117.0002) (-100.0, -100.0)
+LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
+M05_DENTRO moinho (14, 7) analogico
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (19, 6) analogico
+ALVO moinho(19, 6){ "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 } 09:20
+LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (14, 4) analogico
+M05_DENTRO moinho (10, 4) analogico
+OCLUSAO masculino (168.0, 69.50003) (19.0, 1.500031)
+M05_DENTRO moinho (8, 4) analogico
+M05_DENTRO moinho (8, 7) analogico
+M05_DENTRO moinho (3, 7) analogico
+M05_TRECHO masculino analogico 7 10:40 (58, 28)
+M05_DENTRO padaria (16, 10) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (3, 6) analogico
+M05_DENTRO padaria (9, 6) analogico
+ALVO padaria(9, 6){ "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 } 11:30
+LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+LOTE padaria (9, 6) { "tipo": "broa", "op": "tirar", "rotulo": "Retirar broa", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (15, 10) analogico
+M05_DENTRO padaria (15, 12) analogico
+M05_DENTRO padaria (9, 12) analogico
+ALVO padaria(9, 12){ "tipo": "ler", "ok": true, "rotulo": "Pedido · 900 moedas", "texto": "Duas broas de mel e baunilha. Use as bancadas à direita e à esquerda do forno.", "faixa": true } 13:10
+M05_DENTRO padaria (16, 12) analogico
+M05_TRECHO masculino analogico 7 13:40 (52, 18)
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
+M05_VENDA_OK masculino analogico valor=360
+M05_TRECHO masculino analogico 7 14:50 (7, 9)
+M05_ROTA_OK masculino historia analogico passos=2349 max_passo=3.5002019405365 erro_pe=0.5 recargas=9 toques_rua=0 toques_sala=0 arrastos=1805 ouro=590

@@ -29,6 +29,14 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T21:13-03:00 · 88fcf41c
+
+Três originais na Praça, Nascente e Mata. 16 créditos consumidos. Saldo verificado de 1,6 sem pendências. 80 percursos, quatro carreiras M05 e seis reaberturas nas visitas em janela. APK local ARM64 de 41.911.676 bytes. Acompanhar CI, emulador e parecer de arte no PR 42.
+
+### 2026-12-17T21:04-03:00 · efda7445
+
+PR #42 sobre efda7445. Substituir fachadas inteiras na Praça do Poço, Nascente e Mata, comparar com casa_d em janela 1× e exercitar portas, sombras, produção, salvamento e APK antes de arquivar. Três originais PixelLab liquidados, 17,6 → 1,6. Sem compras.
+
 ### 2026-12-17T20:52-03:00 · b3bc8fa2
 
 Revisão das oito regiões em cena. Duas escadas, fundo da queda, oclusão em x115–126, marcos do Vale, padaria e chegada ao farol. 80 sentidos, 32 recargas nas rotas, 120 travessias adicionais. Quadro mediano na lavoura 14,432 → 14,031 ms em janela. Revisão visual e redesenhos abertos em REVISAO_TRILHAS_ILHA. Sem gasto.

@@ -1,0 +1,125 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M05_TRECHO feminino toque 1 06:10 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 06:10
+M05_TRECHO feminino toque 1 06:40 (20, 10)
+M05_TRECHO feminino toque 1 06:50 (18, 10)
+M05_TRECHO feminino toque 1 06:50 (18, 8)
+M05_TRECHO feminino toque 1 06:50 (18, 8)
+ALVO fazenda(18, 8){ "tipo": "ovos", "rotulo": "Galinheiro vazio", "ok": false } 06:50
+PORTA_TOQUE feminino aviario (120.0, 158.0)
+ALVO aviario(7, 7){ "tipo": "ler", "ok": true, "rotulo": "Cocho", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:10
+ALVO aviario(12, 4){ "tipo": "ler", "ok": true, "rotulo": "Poleiro · 0/4 vagas usadas", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:30
+ALVO aviario(3, 4){ "tipo": "ler", "ok": true, "rotulo": "Ninhos", "texto": "Mercearia · Galinha 300 + ração 24 = 324 · faltam 74" } 07:50
+PORTA_TOQUE feminino fazenda (296.0, 142.0)
+ABRIGO_OK 1 0 0
+M05_TRECHO feminino toque 1 08:10 (19, 8)
+ALVO fazenda(19, 8){ "tipo": "nada", "rotulo": "Cocho vazio", "ok": false } 08:10
+M05_TRECHO feminino toque 1 08:20 (21, 8)
+ALVO fazenda(21, 8){ "tipo": "nada", "ok": false, "rotulo": "Portinhola · cocho à esquerda" } 08:20
+M05_PORTAS_OK feminino toque
+M05_TRECHO feminino toque 1 09:10 (47, 17)
+M05_TRECHO feminino toque 1 10:10 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "nada", "rotulo": "", "ok": false } 10:10
+M05_TRECHO feminino toque 1 10:40 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "nada", "rotulo": "", "ok": false } 10:40
+M05_TRECHO feminino toque 1 11:10 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "nada", "rotulo": "", "ok": false } 11:10
+M05_TRECHO feminino toque 1 11:50 (7, 9)
+COSTA_SONO feminino dia=2
+M05_TRECHO feminino toque 2 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 2 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 2 06:30 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 5 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO feminino toque 2 06:40 (7, 9)
+COSTA_SONO feminino dia=3
+M05_TRECHO feminino toque 3 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:20
+M05_TRECHO feminino toque 3 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:30
+M05_TRECHO feminino toque 3 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 4 noite(s) · Regue hoje", "ok": false } 06:40
+M05_TRECHO feminino toque 3 07:00 (7, 9)
+COSTA_SONO feminino dia=4
+M05_TRECHO feminino toque 4 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:20
+M05_TRECHO feminino toque 4 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:30
+M05_TRECHO feminino toque 4 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 3 noite(s) · Regue hoje", "ok": false } 06:40
+M05_TRECHO feminino toque 4 07:00 (7, 9)
+COSTA_SONO feminino dia=5
+M05_TRECHO feminino toque 5 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 5 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 5 06:30 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 2 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO feminino toque 5 06:40 (7, 9)
+COSTA_SONO feminino dia=6
+M05_TRECHO feminino toque 6 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 6 06:20 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:20
+M05_TRECHO feminino toque 6 06:30 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Crescendo", "detalhe_hud": "Milho · 1 noite(s) · Úmido", "ok": false } 06:30
+M05_TRECHO feminino toque 6 06:40 (7, 9)
+COSTA_SONO feminino dia=7
+M05_TRECHO feminino toque 7 06:20 (9, 14)
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:20
+M05_TRECHO feminino toque 7 06:30 (10, 14)
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:40
+M05_TRECHO feminino toque 7 06:40 (11, 14)
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:50
+M05_TRECHO feminino toque 7 08:30 (75, 8)
+PORTA_TOQUE feminino moinho (56.0, 158.0)
+PORTA_TOQUE feminino fazenda (1208.0, 142.0)
+M05_TRECHO feminino toque 7 08:40 (75, 8)
+PORTA_TOQUE feminino moinho (56.0, 158.0)
+M05_DENTRO moinho (3, 7) toque
+M05_DENTRO moinho (10, 7) toque
+ALVO moinho(10, 7){ "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 } 09:10
+OCLUSAO feminino (168.0, 117.0001) (-100.0, -100.0)
+M05_DUPLO moinho (10, 6) moer 09:10
+M05_DENTRO moinho (14, 7) toque
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (19, 6) toque
+ALVO moinho(19, 6){ "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 } 09:40
+M05_DUPLO moinho (19, 5) levar 09:50
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (14, 4) toque
+M05_DENTRO moinho (10, 4) toque
+OCLUSAO feminino (168.0, 78.0) (19.0, 10.0)
+M05_DENTRO moinho (8, 4) toque
+M05_DENTRO moinho (8, 7) toque
+M05_DENTRO moinho (3, 7) toque
+PORTA_TOQUE feminino fazenda (1208.0, 142.0)
+M05_TRECHO feminino toque 7 11:20 (58, 28)
+PORTA_TOQUE feminino padaria (264.0, 222.0)
+PORTA_TOQUE feminino fazenda (936.0, 462.0)
+PORTA_TOQUE feminino padaria (264.0, 222.0)
+M05_DENTRO padaria (16, 10) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (3, 6) toque
+M05_DENTRO padaria (9, 6) toque
+ALVO padaria(9, 6){ "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 } 12:10
+M05_DUPLO padaria (9, 5) assar 12:10
+M05_DUPLO padaria (9, 5) tirar 13:20
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (15, 10) toque
+M05_DENTRO padaria (15, 12) toque
+M05_DENTRO padaria (9, 12) toque
+ALVO padaria(9, 12){ "tipo": "ler", "ok": true, "rotulo": "Pedido · 900 moedas", "texto": "Duas broas de mel e baunilha. Use as bancadas à direita e à esquerda do forno.", "faixa": true } 13:50
+M05_DENTRO padaria (16, 12) toque
+PORTA_TOQUE feminino fazenda (936.0, 462.0)
+M05_TRECHO feminino toque 7 14:30 (52, 18)
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
+M05_VENDA_OK feminino toque valor=360
+M05_TRECHO feminino toque 7 15:50 (7, 9)
+PORTA_TOQUE feminino casa (136.0, 158.0)
+PORTA_TOQUE feminino fazenda (120.0, 158.0)
+M05_ROTA_OK feminino vida_livre toque passos=2631 max_passo=3.50000619888306 erro_pe=0.5 recargas=13 toques_rua=71 toques_sala=38 arrastos=0 ouro=590

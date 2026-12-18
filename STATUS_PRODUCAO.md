@@ -1,5 +1,9 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 18/12/2026 · Praça, Nascente e Mata • PR 42
+
+[Três fachadas e seus usos](Obsidian/FACHADAS_1812.md) em 88fcf41c. O forno lateral sinaliza a padaria. O moinho mantém a roda ligada ao veio. Na casa de mel a luz acompanha a janela sextavada. O traço da casa inicial orienta todo o jogo. Trocar peças divergentes só após comparar com a cena anterior em 1×, provar escala, acessos, estados, sombras, oclusão, progressão e reabertura. Preservar identidades, recibos e artes compatíveis. PixelLab 17,6 → 1,6, três originais. Confirmar CI, emulador e revisão visual no PR. Pendências anteriores preservadas.
+
 ## 17/12/2026 · PR 42 · Revisão da subida e dos caminhos
 
 [Comparações, roteiro e desempenho](Obsidian/REVISAO_TRILHAS_ILHA.md) em b3bc8fa2 sobre f97adef9. Na Mata, o banco e as raízes orientam a subida. Na Serra, a câmera abre para o leito superior e a queda. Preservar as duas escadas, a passagem de x115, o gesto nas marcas da casca e os pés visíveis nas copas. No Vale, guiar pelo uso dos marcos e pela recuperação das margens. Na costa, separar as entradas do deque e da torre. A padaria ainda exige redesenho de contorno e volume. Os 80 percursos passaram na simulação do jogo. Zero créditos gastos. CI, Android e medições no PR 42. Aceite visual e pendências anteriores preservados.

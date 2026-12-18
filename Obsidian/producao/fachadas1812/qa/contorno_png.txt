@@ -1,0 +1,16 @@
+ok casa_d      vizinho mais parecido mercearia   perfil 0.085 proporcao 0.11
+!! mercearia   vizinho mais parecido padaria     perfil 0.054 proporcao 0.06
+ok casa_teo    vizinho mais parecido galinheiro  perfil 0.200 proporcao 0.05
+ok oficina     vizinho mais parecido celeiro     perfil 0.097 proporcao 0.02
+!! galinheiro  vizinho mais parecido apiario     perfil 0.045 proporcao 0.10
+ok celeiro     vizinho mais parecido galinheiro  perfil 0.082 proporcao 0.12
+ok estufa      vizinho mais parecido cabana      perfil 0.088 proporcao 0.00
+ok ruina       vizinho mais parecido estufim     perfil 0.066 proporcao 0.05
+ok cabana      vizinho mais parecido estufa      perfil 0.088 proporcao 0.00
+!! padaria     vizinho mais parecido mercearia   perfil 0.054 proporcao 0.06
+ok moinho      vizinho mais parecido galinheiro  perfil 0.072 proporcao 0.42
+ok entreposto  vizinho mais parecido cabana      perfil 0.135 proporcao 0.20
+ok cura        vizinho mais parecido padaria     perfil 0.080 proporcao 0.37
+!! apiario     vizinho mais parecido galinheiro  perfil 0.045 proporcao 0.10
+ok estufim     vizinho mais parecido ruina       perfil 0.066 proporcao 0.05
+CONTORNO_OK

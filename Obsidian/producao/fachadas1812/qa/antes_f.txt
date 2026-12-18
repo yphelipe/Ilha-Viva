@@ -1,0 +1,39 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+M09_INICIO feminino historia (7, 9) fazenda sol
+OITO_VISTA casa_sol (7, 9) 10:10 (292.5, 158.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA casa_chuva (7, 9) 10:10 (292.5, 158.0) (0.72, 0.79, 0.92, 1.0)
+OITO_VISTA casa_poente (7, 9) 18:20 (292.5, 158.0) (0.9791, 0.8832, 0.8332, 1.0)
+OITO_VISTA casa_noite (7, 9) 20:50 (292.5, 158.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA praca (55, 20) 10:10 (888.0, 334.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA padaria_sol (58, 28) 10:10 (936.0, 462.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA padaria_chuva (58, 28) 10:10 (936.0, 462.0) (0.72, 0.79, 0.92, 1.0)
+OITO_VISTA padaria_poente (58, 28) 18:20 (936.0, 462.0) (0.9791, 0.8832, 0.8332, 1.0)
+OITO_VISTA padaria_noite (58, 28) 20:50 (936.0, 462.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA padaria_costas (58, 23) 10:10 (936.0, 382.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA padaria_dentro (16, 13) 10:10 (160.0, 147.0) (1.0, 0.97, 0.92, 1.0)
+M09_REABRIU 11 padaria (16, 13) recarga=1 quadro=0
+OITO_VISTA padaria_volta (58, 28) 10:20 (936.0, 462.0) (1.0, 1.0, 1.0, 1.0)
+VISITA feminino padaria (58, 27) → (16, 13) → Continuar → (58, 28)
+OITO_VISTA moinho_sol (75, 8) 10:10 (1208.0, 142.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA moinho_chuva (75, 8) 10:10 (1208.0, 142.0) (0.72, 0.79, 0.92, 1.0)
+OITO_VISTA moinho_poente (75, 8) 18:20 (1208.0, 142.0) (0.9791, 0.8832, 0.8332, 1.0)
+OITO_VISTA moinho_noite (75, 8) 20:50 (1208.0, 142.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA moinho_costas (75, 3) 10:10 (1208.0, 135.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA moinho_dentro (3, 9) 10:10 (184.0, 88.0) (1.0, 0.97, 0.92, 1.0)
+M09_REABRIU 11 moinho (3, 9) recarga=2 quadro=0
+OITO_VISTA moinho_volta (75, 8) 10:20 (1208.0, 142.0) (1.0, 1.0, 1.0, 1.0)
+VISITA feminino moinho (75, 7) → (3, 9) → Continuar → (75, 8)
+OITO_VISTA apiario_sol (98, 10) 10:10 (1576.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA apiario_chuva (98, 10) 10:10 (1576.0, 174.0) (0.72, 0.79, 0.92, 1.0)
+OITO_VISTA apiario_poente (98, 10) 18:20 (1576.0, 174.0) (0.9791, 0.8832, 0.8332, 1.0)
+OITO_VISTA apiario_noite (98, 10) 20:50 (1576.0, 174.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA apiario_costas (97, 5) 10:10 (1584.0, 122.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA apiario_dentro (4, 9) 10:10 (128.0, 88.0) (1.0, 0.97, 0.92, 1.0)
+M09_REABRIU 11 apiario (4, 9) recarga=3 quadro=0
+OITO_VISTA apiario_volta (98, 10) 10:20 (1576.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+VISITA feminino apiario (98, 9) → (4, 9) → Continuar → (98, 10)
+PORTAS_OK feminino fotos=26 recargas=3 quadros=0

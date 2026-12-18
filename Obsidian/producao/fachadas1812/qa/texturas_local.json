@@ -1,0 +1,105 @@
+{
+  "identificadores": {
+    "destinos": 50,
+    "interiores": 17,
+    "cartas": 50,
+    "pedidos": 49,
+    "tecnicas": 30,
+    "profissoes": 8,
+    "agendas": 12
+  },
+  "anteriores": [
+    {
+      "nome": "oficio_rua_pao_quente",
+      "arquivo": "assets/.godot/imported/oficio_rua_pao_quente.png-4f62a5cb5b1504f9e7d90ce52f322cb5.ctex",
+      "ctex_sha256": "5d7585a444e3115e164e0f2760e87b1c5087e4efb98b63cc07534904d2dcf17b",
+      "mantida": false,
+      "bytes_base": 1510,
+      "bytes_atual": 0
+    },
+    {
+      "nome": "oficio_rua_ceramica",
+      "arquivo": "assets/.godot/imported/oficio_rua_ceramica.png-4b5a4ef43bb5d322f84401f4e61a12f5.ctex",
+      "ctex_sha256": "46e47543ea3ffbbe23e9d71f77bbb80355da84ff10e705fbfaf5f01ebdb01963",
+      "mantida": false,
+      "bytes_base": 1072,
+      "bytes_atual": 0
+    },
+    {
+      "nome": "oficio_rua_pedra",
+      "arquivo": "assets/.godot/imported/oficio_rua_pedra.png-abefb7c9fbd048409d463f513f9365c6.ctex",
+      "ctex_sha256": "7febf86083b1710faf2c78f398b47b89f02e753b381ed6864a8545c8c7dd7499",
+      "mantida": false,
+      "bytes_base": 1072,
+      "bytes_atual": 0
+    },
+    {
+      "nome": "oficio_serra_melaria",
+      "arquivo": "assets/.godot/imported/oficio_serra_melaria.png-406fed43871550ad42196f25caf825d9.ctex",
+      "ctex_sha256": "93d579900d356d689389aa293fce806252796081926e13a733beedfd1cb59e9a",
+      "mantida": false,
+      "bytes_base": 1448,
+      "bytes_atual": 0
+    },
+    {
+      "nome": "venda_verde_1712",
+      "arquivo": "assets/.godot/imported/venda_verde_1712.png-015bb6a24391a14286c5a9e9ead2f304.ctex",
+      "ctex_sha256": "c44722725630fb11acd3fadca80484235e5e0819bd8a5e05db38b2e92dc4a09b",
+      "mantida": true,
+      "bytes_base": 6640,
+      "bytes_atual": 6640
+    },
+    {
+      "nome": "celeiro_m10",
+      "arquivo": "assets/.godot/imported/celeiro_m10.png-4c59152dc4c856073b65fb3688bf24e5.ctex",
+      "ctex_sha256": "abc5a739edf062ce60bbf367e9d710abaa682c2677821c1768133ad5b1e63614",
+      "mantida": true,
+      "bytes_base": 6732,
+      "bytes_atual": 6732
+    }
+  ],
+  "recursos": [
+    {
+      "recurso": "res://art/sprites/apiario_1812.png",
+      "arquivo": "assets/.godot/imported/apiario_1812.png-5632b63df242a4092e264dfd721a9ce2.ctex",
+      "png_sha256": "6aec29b840e7fa425b6c472dcf2fd6f99ed6aeccb1bb5e8a0a3e03bd601ce20e",
+      "pixellab_job": "72695e3e-c5b2-4184-ac6d-278ed8a86221",
+      "remap": "assets/art/sprites/apiario_1812.png.import",
+      "ctex_sha256": "9e6208386764fc5129bb9fbbae5c9f935e8751bdcd05a10120e2c6eba130556f",
+      "bytes_zip": 4034,
+      "original": "art_candidatos/fachadas1812/apiario_1812.png",
+      "ledger_id": "H4_apiario_1812",
+      "custo": 5.0
+    },
+    {
+      "recurso": "res://art/sprites/moinho_1812.png",
+      "arquivo": "assets/.godot/imported/moinho_1812.png-90c46140a9dbdd7b064f2364511d2fae.ctex",
+      "png_sha256": "7e8b6fdb0e806330a7bf6924996617844738fa91cd30d2cfbb7edf12d3cd448b",
+      "pixellab_job": "4f346fc4-b605-4d27-85a4-e5883974d1e8",
+      "remap": "assets/art/sprites/moinho_1812.png.import",
+      "ctex_sha256": "8778c80eed9da309bf86023ad587815d5762dbdc189fbd4a59fc1695fef3b164",
+      "bytes_zip": 5680,
+      "original": "art_candidatos/fachadas1812/moinho_1812.png",
+      "ledger_id": "H4_moinho_1812",
+      "custo": 5.0
+    },
+    {
+      "recurso": "res://art/sprites/padaria_1812.png",
+      "arquivo": "assets/.godot/imported/padaria_1812.png-e87cd2131a2e9543e4748a81819d5fb9.ctex",
+      "png_sha256": "3b552f0b09303693f8835b525f20fef1f738b04ef19cd8c10f3dc2ccf5c5f01f",
+      "pixellab_job": "078f14f7-1c20-4b07-a2b2-6e456592a673",
+      "remap": "assets/art/sprites/padaria_1812.png.import",
+      "ctex_sha256": "6fdb1e48482c21e186496d82db43d4b48de4bb14b62c4828edbdf98ecb30e345",
+      "bytes_zip": 7010,
+      "original": "art_candidatos/fachadas1812/padaria_1812.png",
+      "ledger_id": "H4_padaria_1812",
+      "custo": 6.0
+    }
+  ],
+  "bytes_ctex_novas": 16724,
+  "delta_ctex": 11622,
+  "fonte": "Exportação local de depuração contra f97adef9 local",
+  "antes": 41882676,
+  "depois": 41911676,
+  "sha256": "d9d3b2a65f257d1575caf60659d8744da71466f4fde1e9a47afa56ca282235fa"
+}
