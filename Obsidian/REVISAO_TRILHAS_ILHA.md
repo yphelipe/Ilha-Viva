@@ -40,7 +40,7 @@ Priorizar padaria, moinho, cabana, entreposto, tinturaria, secagem e trançado. 
 
 ## Caminhada
 
-Flores e 12 árvores do pomar repetiam consultas mesmo sem colheita ou passagem do dia. A revisão compara data, prazo, mapa e conteúdo da coleta. Ao voltar de um interior a visibilidade é reconstruída. Na carreira guiada, o HUD pede só a primeira linha do diário. Na livre, pula a consulta. [2.318 verificações de safra e prioridades](producao/ilha1812/qa/safra_caminhada.txt).
+Flores e 12 árvores do pomar repetiam consultas mesmo sem colheita ou passagem do dia. A versão medida em janela, b3bc8fa2, comparava data, prazo, mapa e conteúdo da coleta. A correção 3f0542ab está descrita no fim desta página. Ao voltar de um interior a visibilidade é reconstruída. Na carreira guiada, o HUD pede só a primeira linha do diário. Na livre, pula a consulta. [2.318 verificações de safra e prioridades](producao/ilha1812/qa/safra_caminhada.txt).
 
 [Valores em microssegundos por quadro](producao/ilha1812/qa/quadros.csv) · [mediana e p95 por rodada](producao/ilha1812/qa/mediana_p95.txt). `tools/perfil_quadro_m09.gd` no Godot 4.6.3 em janela, OpenGL com llvmpipe, 585 × 270, três threads de renderização por software, passo lógico de 50 ms, apresentação sem VSync. A é f97adef9 e B é b3bc8fa2. Sequência AB, BA, AB em processos e saves isolados, depois de encerrar a gravação. Mesmo save de três nabos, mesmo SHA256 na imagem de retorno. Após 60 quadros parados e dois percursos de aquecimento há seis trechos de 35 quadros. Total de 630 quadros em marcha e 360 no título por versão.
 
@@ -209,3 +209,11 @@ Para repetir em diretórios vazios e saves separados, execute `tools/vistas_oito
 | f97adef9 | Revisão em jogo |
 |---|---|
 | ![Antes](producao/ilha1712/depois/litoral_noite.png) | ![Depois](producao/ilha1812/jogo/litoral_noite.png) |
+
+## Correção da safra após a CI de efda7445
+
+A MM43 reproduziu uma troca de copa sem mudança de dia. A textura anterior persistia até a colheita, que então alterava pixels fora da fruta. Em `3f0542ab`, só as flores guardam o resultado entre quadros. As 12 laranjeiras voltaram a consultar o estágio e a textura atuais a cada atualização externa.
+
+No Godot 4.6.3 local, passaram os ensaios originais MM43 (28 imagens, 120 pixels de fruta nos dois modos), MM44 (36 imagens, incluindo a muda e a adulta) e revisão MM44 (61 imagens). Também passaram `toques_mm42.gd` e as 2.318 verificações de `safra_caminhada.gd`. Nenhum teste foi alterado.
+
+Medição isolada de CPU, com sondas e sem janela, no percurso da lavoura descrito acima. Repetimos AB, BA, AB, 630 quadros por versão, comparando f97adef9 com a mesma base acrescida apenas dos ajustes da safra corrigida e do HUD. A mediana e o p95 da safra passaram de 106 e 216,5 µs para 22 e 51,8 µs. No topo do HUD, passaram de 86 e 195 µs para 27 e 106 µs. Com outras tarefas em execução, a mediana de `_process` caiu de 1.245,5 para 1.164,5 µs e o p95 subiu de 1.963,7 para 2.413,6 µs. Esta prova exclui a renderização e o Android.
