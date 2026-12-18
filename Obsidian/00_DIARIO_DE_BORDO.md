@@ -29,6 +29,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-17T21:44-03:00 · e1fa21a5
+
+PR #42 • custo zero a partir de e1fa21a5. Preservar 1,6 sem retomada automática. Referências 03/12/24/48/51/52, casa_d, rascunhos 2da1896c. Preservar a orientação por porta, luz de serviço e rotinas de alimentação. Conferir sobreposição, pisos e custo de desenho na marcha, os 18 alertas em cena, reabertura de saves de base e identidade das criações. Comparar quadros em pares.
+
 ### 2026-12-17T21:13-03:00 · 88fcf41c
 
 Três originais na Praça, Nascente e Mata. 16 créditos consumidos. Saldo verificado de 1,6 sem pendências. 80 percursos, quatro carreiras M05 e seis reaberturas nas visitas em janela. APK local ARM64 de 41.911.676 bytes. Acompanhar CI, emulador e parecer de arte no PR 42.
