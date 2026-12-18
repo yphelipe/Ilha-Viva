@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M12 · Casa e cozinha**
+**Próxima na fila: M13 · Obras rurais**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -27,6 +27,7 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - M10 · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 - M11 · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- M12 · Aceite visual da casa e da cozinha, acompanhar picos da lavoura e prova Android vinculada no PR 42. Sem teste físico no S23.
 
 ## Notas de trabalho, mais recentes primeiro
 
@@ -171,6 +172,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-18 · M12 · Casa e cozinha · PARCIAL
+
+Revisão e3c3b842
+
+- A. Mesa, cinco orçamentos com Bento, entrega ao acordar e dez sinais visuais. Obsidian/M12_CASA_COZINHA.md.
+- B. Godot 4.6.3 nas duas carreiras por toque e analógico, 60 recargas, cinco pratos por rota, 12 combinações de níveis, 83 verificações de limites e 24 pares com HUD.
+- Faltou na entrega: Aceite visual da casa e da cozinha, acompanhar picos da lavoura e prova Android vinculada no PR 42. Sem teste físico no S23.
 
 ### 2026-12-18 · M11 · Criação e diversidade · PARCIAL
 

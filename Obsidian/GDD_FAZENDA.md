@@ -1,5 +1,19 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 18/12/2026 · M12 · Casa e cozinha · PR 42
+
+[Como jogar, vídeo, 24 pares e QA](M12_CASA_COZINHA.md). Base c3da2176. Jogo e3c3b842, pacote de teste 0.1.79. Mesa à esquerda em casa para comparar o próximo custo, a exigência e a data. Oficina de Bento para confirmar ou voltar sem pagar. A gravação e o pagamento precisam ter o mesmo resultado. O próximo nível aparece pela manhã. Três melhorias de repouso e duas de cozinha nas duas carreiras, usando os níveis e as entregas dos saves anteriores. Foram mantidos os 50 destinos.
+
+O teste em cena percorreu as cinco etapas caminhando com o analógico e, em outra partida por carreira, apontando os trechos de rua. Em cada percurso, 15 recargas, dez ovos consumidos e 3.700 moedas ao final. Regressões de berçário, ração, ovos, leite e da prévia animada da galinha. [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357163136) e [prova Android do mesmo commit](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357162973). Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado do pacote assinado.
+
+Continuam a trava de gastos, o saldo registrado de 1,6, a M11 parcial com 12 ajustes artísticos e as pendências anteriores. M12 sem aceite visual e sem ensaio físico no S23. Sem merge.
+
+### Regra de progressão do lar
+
+- Colchão (700), quarto (1.800, agricultura 3) e ampliação (9.000, agricultura 6). A energia recuperada se o jogador passar das 2h progride de 50% para 70%, 85% e 100%. A entrega não vale retroativamente para a primeira noite. O ganho de repouso é independente das melhorias de vigor.
+- Bancada (900, culinária 2) e cozinha completa (5.000, culinária 5). Bônus dos pratos de 10% e 20%. O último estágio também acrescenta uma unidade por lote de fabricação. Inventário cheio preserva os ingredientes. Comer respeita a energia máxima.
+- A mesma casa muda de aparência nos dois lados da porta. Lavar a roupa de cama, cultivar ervas ou armazenar conservas são referências de composição dos objetos. Não há ações extras nesses adereços. Nenhuma alteração na área da sala. O menu da família conserva a prioridade quando há convivência.
+
 ## 18/12/2026 · M11 parcial e revisão das visitas · PR 42
 
 [Partida, 18 alertas, fila de arte e provas](M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.

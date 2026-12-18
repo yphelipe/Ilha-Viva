@@ -132,6 +132,18 @@ jobs:
           grep -qx 'LIMITES_M12 83 falhas=0' limites.log
           grep -q "^M12_VITRINE_OK 160 " limites.log
           if grep -E 'SCRIPT ERROR|ERROR:' limites.log; then exit 1; fi
+      - name: "M12 | Piso, oclusão e cinco entregas caminhando por toque nas duas carreiras"
+        run: |
+          set -euo pipefail
+          for a in feminino masculino; do
+            export ROTA_AVATAR="$a" ROTA_CONTROLE=toque SAVES19="$PWD/tools/partidas_m12/$a"
+            for teste in matriz_lar_m12 rua_lar_m12; do
+              XDG_DATA_HOME="$(mktemp -d)" timeout 180 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/$teste.gd" 2>&1 | tee "$teste.log"
+              if grep -E 'SCRIPT ERROR|ERROR:' "$teste.log"; then exit 1; fi
+            done
+            grep -q "^M12_MATRIZ_OK $a combinacoes=12 celulas=192 " matriz_lar_m12.log
+            grep -q "^M12_OK $a .*recargas=15 " rua_lar_m12.log
+          done
       - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
         run: |
           set -euo pipefail

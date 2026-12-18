@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M12 · Casa e cozinha**
+**Próxima missão: M13 · Obras rurais**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 9 parcial · 21 a fazer · 32 no total
+2 OK · 10 parcial · 20 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -21,6 +21,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 - **M11 · Criação e diversidade** · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- **M12 · Casa e cozinha** · Aceite visual da casa e da cozinha, acompanhar picos da lavoura e prova Android vinculada no PR 42. Sem teste físico no S23.
 
 ## Direção e diagnóstico
 
@@ -140,10 +141,15 @@ Registro de 2026-12-18 · 4c884d5e
 - A. M11_VISITAS.md · 8 aves no poleiro. Nos dois saves M10, galinha adulta no dia 82 e bezerra adulta no 91, com quatro e cinco recargas respectivamente.
 - B. Gestação, cinco mamadas e vaga reservada. Caixa de remessa por toque. Nove ovos e 24 leites com cancelamento, retomada e pagamento único nas duas carreiras. Android por versão no PR 42.
 
-### M12 · Casa e cozinha · A FAZER
+### M12 · Casa e cozinha · PARCIAL
 
 - A. Comprar cada reforma com efeito útil e mudança visível dentro e fora. Distinguir colchão, quarto, ampliação e cozinha. Mostrar custo, prazo e ganho antes de confirmar.
 - B. Testar cama, fogão, portas, móveis e persistência por nível. Comparar a mesma porta antes e depois. Cozinhar com ingredientes da partida e conferir consumo e energia ao comer. [Referência](REFERENCIA_JORNADA.md#obras)
+
+Registro de 2026-12-18 · e3c3b842
+
+- A. Mesa, cinco orçamentos com Bento, entrega ao acordar e dez sinais visuais. Obsidian/M12_CASA_COZINHA.md.
+- B. Godot 4.6.3 nas duas carreiras por toque e analógico, 60 recargas, cinco pratos por rota, 12 combinações de níveis, 83 verificações de limites e 24 pares com HUD.
 
 ### M13 · Obras rurais · A FAZER
 

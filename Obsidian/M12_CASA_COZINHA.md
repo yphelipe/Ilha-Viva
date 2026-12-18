@@ -50,3 +50,34 @@ O inventário de usos está em [reformas_lar.gd](../godot/scripts/world/reformas
 A [primeira execução](https://github.com/yphelipe/Ilha-Viva/actions/runs/50354248710) detectou regressão no ensaio MM43. Reproduzida em `quintal_mm43.gd:146`. Ao trocar a textura adulta no mesmo dia, o cache mantinha a copa anterior e a colheita mudava pixels além das frutas. Restaurei a consulta por árvore em cada atualização. Sem mudanças nas asserções. [MM43](producao/m12/qa/quintal43.txt) e [MM44](producao/m12/qa/quintal44.txt) passaram novamente com seis distribuições, 120 pixels de frutos em cada comparação, troca de idade e pé fixo. Os pilotos desses testes continuam fora do jogo.
 
 A [prévia da Lúcia no emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/50354248719/job/155346204169) expôs uma segunda falha. Faltava o nó de apoio da galinha no mostruário. Em uma volta completa de oito segundos no Godot, reproduzi 38 erros nos 38 quadros em que uma das patas estava em apoio. O mostruário agora passa à animação a própria âncora dos pés. O teste permanente roda 160 quadros incluindo ida, inversão e volta. São 19 quadros de apoio por sentido e zero erros após a correção. Os APKs anteriores a esta correção são intermediários.
+
+## Revisão do jogo e3c3b842
+
+[CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357163136) · [Boot e percursos no emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357162973). A revisão inclui a correção da loja. Nenhuma mudança da câmara ou das reformas desde as capturas.
+
+[Rua por toque](../tools/rua_lar_m12.gd) percorreu a mesma progressão apontando trechos curtos em vez do analógico na rua. Foram 409 toques em [História](producao/m12/qa/rua_feminino.txt) e 400 em [Vida livre](producao/m12/qa/rua_masculino.txt). O gesto de orientação do personagem à mesa e em frente ao fogão usa o direcional. Em cada rota a entrada na oficina ocorreu às 9h30, com pagamento único por obra e 15 recargas. A soma dos quatro percursos no Godot é de 60 reaberturas.
+
+[Matriz de compatibilidade](../tools/matriz_lar_m12.gd) em cena com combinações controladas. Para cada protagonista, as quatro etapas da casa cruzadas com as três da cozinha reabriram com os dez detalhes correspondentes, em escala nativa, sem mudar o save. O pé manteve o mesmo acesso em todas as 192 células do quarto e da cozinha. Em cada uma das 69 posições de teste atrás de fachadas, anteparos e vegetação, a transparência entrou e saiu ao mudar de setor.
+
+## Desempenho na caminhada
+
+Godot 4.6.3, Xvfb, OpenGL 3 em Mesa llvmpipe com três threads, 585×270, VSync desligado. O relógio da simulação avança a 20 Hz. Os tempos abaixo são de parede em ms, com mediana / p95 calculados nos quadros individuais. A = c3da2176, B = M12 com a correção do pomar. A correção posterior da vitrine da Lúcia só modifica a criação do painel de compra, fechado nas duas caminhadas.
+
+| Rota | Atualização A | Atualização B | Quadro A | Quadro B |
+|---|---:|---:|---:|---:|
+| Lavoura, primeira série | 1,376 / 3,678 | 1,359 / 3,786 | 22,426 / 31,477 | 24,472 / 41,318 |
+| Lavoura, ordem inversa | 1,392 / 3,299 | 1,344 / 3,683 | 22,398 / 31,579 | 21,570 / 30,274 |
+| Lavoura, 2.520 por versão | 1,386 / 3,545 | 1,352 / 3,741 | 22,408 / 31,556 | 22,848 / 36,940 |
+| Serra, 3.798 por versão | 1,499 / 3,825 | 1,431 / 3,810 | 23,034 / 35,954 | 22,607 / 35,117 |
+
+O jogo evita percorrer todos os anteparos e jardins distantes. Ao mudar de setor, restaura a opacidade dos anteriores. Os clipes por direção ficam em cache, e as luzes de dentro são desligadas na saída em vez de recalculadas a cada passo na rua. Descartei a experiência com o shader e a tentativa de congelar a safra entre coletas. Não houve redução de resolução, qualidade ou frequência de animação.
+
+Na Serra houve redução pequena no quadro completo. Na lavoura, a mediana de atualização caiu nas duas séries, mas o desenho e os picos do quadro completo pioraram no agregado. O intervalo de desenho da lavoura passou de 19,749 / 28,522 para 20,330 / 32,635 ms, com o mesmo número de chamadas (258 / 264). Em software, esse intervalo inclui espera pelo motor e pelo sistema. Não há ganho sustentado comprovado na fluidez da lavoura.
+
+[Primeira série](producao/m12/qa/deslav.txt) ABBAABBAABBA, [controle](producao/m12/qa/controle.log.txt) BAABBAABBAAB e [Serra](producao/m12/qa/desser.txt) ABBAABBAABBA. [Dados por quadro e recursos da segunda série](producao/m12/qa/quadros.zip). Na lavoura, `tools/perfil_quadro_m09.gd` usou o mesmo save da roça, dois trechos de aquecimento e 210 quadros de caminhada medidos por execução. Um único hash de volta em cada série. Na Serra, `tools/perfil_serra.gd` mediu três circuitos após um de aquecimento. As coordenadas e os trechos coincidiram nos 633 quadros de todas as execuções.
+
+Uma [sondagem separada sem renderização](producao/m12/qa/tempos_locais.txt) mediu chamadas de atualização em cópias temporárias dos dois projetos, com `Time.get_ticks_usec()` antes e depois dos trechos. Mediana do tempo acumulado dividido pelas atualizações em seis execuções por versão. Nos quintais, 107,86 → 64,69 µs na lavoura e 103,78 → 76,85 µs na Serra. Nos moradores, 83,31 → 77,76 µs e 76,54 → 66,33 µs. A chamada incondicional das luzes de sala na rua foi removida. Não somar a economia de CPU ao quadro medido em OpenGL.
+
+## Contrato da oficina
+
+O teste antigo de serviços cobrava no toque que agora só abre a prévia. A [regressão atualizada](producao/m12/qa/servicos.txt) exige saldo intacto ao consultar, confirmação explícita, exatamente uma gravação, recibo e retorno à lista. Mantidas as verificações de 700 moedas debitadas, pedido que sai da lista, recusa de duplicação, save v9 e obra pronta de manhã. Passaram também os testes locais de interface e serviço de ferramentas. O ajuste é em arquivo de testes excluído da exportação. O binário do jogo continua referenciado pelo commit e3c3b842.
