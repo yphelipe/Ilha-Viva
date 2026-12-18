@@ -23,6 +23,15 @@ const CASAS := {
 	"casa_teo": [Vector2i(108,76),Vector2(36,66),68.0,0.72,2],
 	"mercearia": [Vector2i(124,96),Vector2(87,85),80.0,0.72,3],
 }
+# União das áreas que podem acender, em coordenadas do PNG nativo.
+# O UV continua no espaço da textura inteira. Dispensa executar o shader
+# transparente sobre telhado, paredes e jardim em cada quadro do crepúsculo.
+const VAOS := [
+	Rect2(30,62,68,12), Rect2(15,10,37,49), Rect2(10,25,35,36),
+	Rect2(12,25,79,45), Rect2(41,50,11,9), Rect2(75,26,27,40),
+	Rect2(40,27,11,7), Rect2(25,59,8,10), Rect2(67,43,12,12),
+	Rect2(63,54,6,8), Rect2(46,57,14,6), Rect2(26,47,10,9)
+]
 const VIDRO := """
 shader_type canvas_item;
 render_mode unshaded;
@@ -145,6 +154,9 @@ func incluir(id: String, base: Sprite2D) -> void:
 		janela.centered = false
 		janela.name = "Vidro"
 		janela.texture = base.texture
+		janela.region_enabled = true
+		janela.region_rect = VAOS[dados[4]]
+		janela.offset = janela.region_rect.position
 		janela.visible = false
 		vidro = ShaderMaterial.new()
 		vidro.shader = _shader

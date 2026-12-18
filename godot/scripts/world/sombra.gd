@@ -3,7 +3,9 @@ extends Node2D
 var rx: float = 10.0
 var ry: float = 4.0
 var alfa: float = 0.2
-var unida:=false
+# A sombra de personagem, animal e vegetação segue o mesmo contrato
+# da lavoura. Só o ensaio A/B solicita os dois polígonos separados.
+var unida:=true
 # Uma malha por par de raios, sem posição, tom, alfa ou referência ao dono.
 # As dimensões vêm da tabela de cenário e dos estágios discretos de cultivo.
 static var _malhas := {}

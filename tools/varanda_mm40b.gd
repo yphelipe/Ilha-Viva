@@ -51,6 +51,7 @@ func rodar() -> void:
 		testar((luzes[id].janela==null)==(id in ["trancado","secagem","tinturaria"]),"Vão envidraçado ou alpendre de "+id)
 		testar(not luzes[id].luz.visible and (luzes[id].janela==null or not luzes[id].janela.visible),"Sem luz ao meio dia "+id)
 	testar(original==s.para_dict(),"A luz não altera a partida")
+	await comparar_vidros(luzes)
 	s.minute=1170
 	await foto("entardecer")
 	testar(luzes.mercearia.luz.visible and luzes.casa.luz.visible,"Comércio e casa no fim da tarde")
@@ -107,3 +108,51 @@ func rodar() -> void:
 	await process_frame
 	print("VARANDA_MM40B checks=",n," falhas=",falhas)
 	quit(1 if falhas else 0)
+
+# Aplicar a mesma força às duas cópias. A máscara recortada deve devolver
+# exatamente os mesmos pixels da execução anterior, inclusive nas ampliações.
+func comparar_vidros(luzes:Dictionary) -> void:
+	if DisplayServer.get_name()=="headless": return
+	var todos := luzes.duplicate()
+	for id in w.varanda._aviarios:
+		todos[id] = w.varanda._aviarios[id]
+	var visor := SubViewport.new()
+	visor.size=Vector2i(1152,520)
+	visor.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	visor.canvas_item_default_texture_filter=Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	root.add_child(visor)
+	var original:=0
+	var atual:=0
+	var ids:=[]
+	for id in todos:
+		var p:Sprite2D=todos[id].janela
+		if p==null: continue
+		var j:=ids.size()
+		var xy:=Vector2(288*(j%4),104*floori(j/4.0))
+		var mat:=p.material.duplicate() as ShaderMaterial
+		mat.set_shader_parameter("forca",0.94)
+		for lado in 2:
+			var copia:=Sprite2D.new()
+			copia.texture=p.texture
+			copia.material=mat
+			copia.centered=false
+			copia.position=xy+Vector2(lado*144,0)
+			if lado==1:
+				copia.region_enabled=p.region_enabled
+				copia.region_rect=p.region_rect
+				copia.offset=p.offset
+			visor.add_child(copia)
+		original+=int(p.texture.get_size().x*p.texture.get_size().y)
+		atual+=int(p.region_rect.get_area())
+		ids.append(id)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var imagem:=visor.get_texture().get_image()
+	for i in ids.size():
+		var pos:=Vector2i(288*(i%4),104*floori(i/4.0))
+		var a:=imagem.get_region(Rect2i(pos,Vector2i(144,104)))
+		var b:=imagem.get_region(Rect2i(pos+Vector2i(144,0),Vector2i(144,104)))
+		testar(a.get_data()==b.get_data(),"Mudança nos vidros de "+ids[i])
+	testar(ids.size()>=10 and atual*4<original,"Conferir fachadas e áreas dos passes de luz")
+	print("VIDROS_OK_EXTENSAO ",ids," pixels potenciais ",original," -> ",atual)
+	visor.queue_free()
