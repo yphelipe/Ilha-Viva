@@ -20,7 +20,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
-- **M11 · Criação e diversidade** · Diversidade de espécies com arte própria, acompanhar o crescimento sem acelerar estados e validar venda, reprodução aplicável e animações por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- **M11 · Criação e diversidade** · Diversidade com arte própria, acompanhar a cria bovina até a maturidade e validar venda, reprodução aplicável e animações por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 
 ## Direção e diagnóstico
 
@@ -137,7 +137,7 @@ Registro de 2026-12-17 · 4f451fce
 
 Registro de 2026-12-18 · f8f34581
 
-- A. M11_VISITAS.md · 8 aves por carreira com identidade no poleiro, 4 rações parciais, cuidado diário, prazos das crias e reaberturas.
+- A. M11_VISITAS.md · 8 aves no poleiro, 4 rações parciais e vínculo diário. Nos dois saves M10, ovo incubado no dia 73, eclosão no 77 e maturidade no 82, com 4 recargas por protagonista.
 - B. Cocho, saída, 4 ovos únicos e 2 recargas por carreira em cena dirigida. Compra e entrega de galinha e zebu passaram no emulador.
 
 ### M12 · Casa e cozinha · A FAZER

@@ -113,12 +113,17 @@ jobs:
       - name: "Ofícios | Seis fachadas, entradas e saídas nas duas carreiras"
         run: |
           set -euo pipefail
+          trap 'echo "::error title=Fachadas $ROTA_AVATAR::Etapa $LINENO"; tail -n 12 "$OITO_OUT/qa.log" | sed "s/^/::notice title=Fachadas $ROTA_AVATAR::/"' ERR
           for ROTA_AVATAR in feminino masculino; do
             export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)" OITO_OUT="$RUNNER_TEMP/entradas-$ROTA_AVATAR"
             mkdir -p "$OITO_OUT"
-            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_seis_fachadas.gd" 2>&1 | tee fachadas.log
-            grep -qx "FACHADAS_OK $ROTA_AVATAR fotos=25" fachadas.log
-            if grep -E 'SCRIPT ERROR|ERROR:' fachadas.log; then exit 1; fi
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_seis_fachadas.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            grep -qx "FACHADAS_OK $ROTA_AVATAR fotos=25" "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$OITO_OUT/qa.log"; then
+              grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$OITO_OUT/qa.log" | sed "s/^/::error title=Fachadas $ROTA_AVATAR::/"
+              exit 1
+            fi
+            echo "::notice title=Fachadas $ROTA_AVATAR::25 capturas, seis visitas e seis retornos"
           done
       - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
         run: |

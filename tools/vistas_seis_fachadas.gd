@@ -104,6 +104,6 @@ func rodar():
 	for id in CASAS:await visitar(id)
 	diario.close()
 	assert(not falhas and vistas==25)
-	await preload("encerrar_m08.gd").liberar(m)
+	await preload("encerrar_m08.gd").liberar(m,true)
 	print("FACHADAS_OK ",avatar," fotos=",vistas)
 	quit()
