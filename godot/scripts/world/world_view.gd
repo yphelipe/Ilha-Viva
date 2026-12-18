@@ -1544,11 +1544,11 @@ var reformas := preload("res://scripts/world/reformas_lar.gd").new()
 ## Só as flores dependem exclusivamente do dia e das coletas.
 ## A copa e o estágio da árvore podem mudar no próprio dia de colheita.
 func _atualizar_safra() -> void:
-	var estado := [sim.lay, sim.day, sim.flores_colhidas, sim.prazo_pomar()]
-	if estado == _safra_vista: return
-	_safra_vista = estado.duplicate(true)
-	for i in range(_flores.size()):
-		_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
+	var estado := [sim.lay, sim.day, sim.flores_colhidas]
+	if estado != _safra_vista:
+		_safra_vista = estado.duplicate(true)
+		for i in range(_flores.size()):
+			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
 	for pm in _pomares:
 		var com: bool = sim.fruta_disponivel(String(pm.id))
 		var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
