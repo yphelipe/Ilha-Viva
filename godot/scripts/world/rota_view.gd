@@ -88,6 +88,14 @@ func instalar(mundo:Node2D,loc:String)->Array:
 	return maquinas[loc]
 
 func atualizar(s:Object):
+	if s.loc=="fazenda":
+		var lote:Dictionary=s.prog.stats
+		if is_instance_valid(vaso_rua):
+			vaso_rua.visible=lote.has(R.REGA) and lote[R.REGA]<s.day
+			mudas_rua.visible=lote.has(R.CORTE) and not vaso_rua.visible
+		if is_instance_valid(pedido_rua):
+			pedido_rua.visible=lote.has(R.PESO)
+		return
 	if not maquinas.has(s.loc): return
 	for sp in maquinas[s.loc]:
 		var dif:Vector2=sp.position-s.pos
@@ -112,3 +120,17 @@ func margens(chao:Node2D,material:Material):
 			var sp:=por(chao,k,par[0],par[1])
 			sp.flip_h=par[0]%3==0
 			sp.material=material
+
+# Mesa e balcão continuam dentro. As janelas mostram o lote existente.
+var vaso_rua:Sprite2D
+var mudas_rua:Sprite2D
+var pedido_rua:Sprite2D
+
+func fachada(sp:Sprite2D,id:String):
+	if id=="entreposto":
+		# Mansarda centrada sobre o vão, sem furar a cumeeira.
+		por(sp,"claraboia",54,35)
+		pedido_rua=por(sp,"muda",77,64,true)
+	else:
+		mudas_rua=por(sp,"brotos",24,79,true)
+		vaso_rua=por(sp,"muda",24,77,true)

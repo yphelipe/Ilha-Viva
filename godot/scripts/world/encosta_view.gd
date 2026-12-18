@@ -64,6 +64,8 @@ func atualizar(s:Object):
 			vagens[i].visible=fase=="verde"
 			var d:Vector2=tutores[i].global_position+Vector2(tutores[i].texture.get_width()/2,tutores[i].texture.get_height())-s.pos
 			tutores[i].modulate.a=0.38 if d.y>0 and d.y<66 and absf(d.x)<26 else 1.0
+		if is_instance_valid(feixes):
+			feixes.visible=s.prog.stats.has(V.ARCA) and s.prog.stats[V.ARCA]<s.day
 		var dia:int=s.prog.stats.get(V.SOL,0)
 		var pe:Vector2=trave.global_position+Vector2(0,21)-s.pos
 		trave.modulate.a=0.38 if pe.y>0 and pe.y<48 and absf(pe.x)<25 else 1.0
@@ -149,3 +151,9 @@ func sala()->Image:
 	for x in [88,112]:
 		kit.pavimentar(a,viga,Rect2i(x,156,8,18),Vector2i(3,9),Vector2i(8,18))
 	return a
+
+var feixes:Sprite2D
+
+func fachada(sp:Sprite2D):
+	# Sob a água esquerda, separado da porta e da janela iluminada.
+	feixes=peca(sp,"feixes",21,68)

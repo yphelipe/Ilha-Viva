@@ -2,7 +2,16 @@ extends RefCounted
 ## Iluminação de serviço. O próprio desenho PixelLab determina onde há vidro.
 ## Cada instância pertence à fachada para respeitar mudança de sala e oclusão.
 const Luzes = preload("res://scripts/world/luzes_locais.gd")
+const SEM_VIDRO := -1
+const OFICIOS := ["mercearia","padaria","moinho","apiario","cura","estufim","entreposto",
+	"trancado","secagem","tinturaria"]
 const CASAS := {
+	"cura": [Vector2i(92,90),Vector2(46,85),55.0,0.50,9],
+	"estufim": [Vector2i(106,84),Vector2(53,77),54.0,0.46,10],
+	"entreposto": [Vector2i(108,71),Vector2(54,66),60.0,0.50,11],
+	"trancado": [Vector2i(120,86),Vector2(40,81),54.0,0.42,SEM_VIDRO],
+	"secagem": [Vector2i(120,69),Vector2(56,63),61.0,0.47,SEM_VIDRO],
+	"tinturaria": [Vector2i(122,40),Vector2(37,35),53.0,0.39,SEM_VIDRO],
 	"celeiro": [Vector2i(144,88),Vector2(29,64),26.0,0.22,7],
 	"casa": [Vector2i(128,104),Vector2(63,94),83.0,0.85,0],
 	"galinheiro": [Vector2i(92,67),Vector2(21,59),42.0,0.42,1],
@@ -28,7 +37,22 @@ void fragment(){
 	bool janela=false;
 	float alto=0.0;
 	float intensidade=1.0;
-	if(casa==0){
+	if(casa==9){
+		// Quatro vidros claros no vão leste da Casa de Cura.
+		janela=dentro(p,vec4(63.,54.,69.,62.)) && base.b>0.79;
+		alto=(62.-p.y)/8.;
+		intensidade=0.46;
+	}else if(casa==10){
+		// Porta dupla do viveiro. Manter os dois arcos e a madeira.
+		janela=dentro(p,vec4(46.,57.,60.,63.)) && base.b>0.5 && base.b>base.r;
+		alto=(63.-p.y)/6.;
+		intensidade=0.74;
+	}else if(casa==11){
+		// Entreposto, somente os reflexos do caixilho esquerdo.
+		janela=dentro(p,vec4(26.,47.,36.,56.)) && base.b>0.44;
+		alto=(56.-p.y)/9.;
+		intensidade=0.73;
+	}else if(casa==0){
 		// Vãos da casa_d, sem iluminar marco, travessas, vasos e persianas.
 		bool lado=dentro(p,vec4(30.,62.,40.,74.))||dentro(p,vec4(88.,62.,98.,74.));
 		janela=lado && p.x!=35. && p.x!=93. && p.y!=67. && base.r<0.16;
@@ -112,16 +136,21 @@ func incluir(id: String, base: Sprite2D) -> void:
 		_brilho = CanvasItemMaterial.new()
 		_brilho.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		_brilho.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	var janela := Sprite2D.new()
-	janela.centered = false
-	janela.name = "Vidro"
-	janela.texture = base.texture
-	janela.visible = false
-	var vidro := ShaderMaterial.new()
-	vidro.shader = _shader
-	vidro.set_shader_parameter("casa",dados[4])
-	janela.material = vidro
-	base.add_child(janela)
+	# As três portas da Enseada não têm vidraça. Nelas acendemos só o
+	# limiar, sem uma segunda cópia da fachada para o passe das janelas.
+	var janela: Sprite2D
+	var vidro: ShaderMaterial
+	if dados[4] != SEM_VIDRO:
+		janela = Sprite2D.new()
+		janela.centered = false
+		janela.name = "Vidro"
+		janela.texture = base.texture
+		janela.visible = false
+		vidro = ShaderMaterial.new()
+		vidro.shader = _shader
+		vidro.set_shader_parameter("casa",dados[4])
+		janela.material = vidro
+		base.add_child(janela)
 	var luz := Sprite2D.new()
 	luz.name = "LuzDaEntrada"
 	luz.visible = false
@@ -167,11 +196,12 @@ func atualizar(s: Object, exterior: bool, ligada: bool = true) -> void:
 		var luz := f
 		if id=="galinheiro" and not _aviarios.has(fase):
 			luz=0.0
-		if id in ["mercearia","padaria","moinho","apiario"] and not s.lay.sala_aberta(id,s.minute):
+		if id in OFICIOS and not s.lay.sala_aberta(id,s.minute):
 			luz = 0.0
 		if luz < 0.002 and not lampada.visible:
 			continue
 		lampada.visible = luz >= 0.002
 		lampada.self_modulate.a = p.energia*luz if lampada.visible else 0.0
-		p.janela.visible = lampada.visible
-		p.material.set_shader_parameter("forca",luz*0.94)
+		if p.janela!=null:
+			p.janela.visible = lampada.visible
+			p.material.set_shader_parameter("forca",luz*0.94)

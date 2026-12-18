@@ -42,13 +42,14 @@ func rodar() -> void:
 	w.iniciar(s)
 	w.foco_camera=Vector2(288,162)
 	var luzes: Dictionary = w.varanda.pontos
-	var esperadas := ["casa","galinheiro","casa_teo","mercearia","padaria","moinho","apiario"]
-	testar(luzes.size()==esperadas.size() and luzes.has_all(esperadas),"Sete fachadas distintas, incluindo o apiário")
+	var esperadas := ["casa","galinheiro","casa_teo","mercearia","padaria","moinho","apiario","cura","estufim","entreposto","secagem","trancado","tinturaria"]
+	testar(luzes.size()==esperadas.size() and luzes.has_all(esperadas),"Treze fachadas distintas, incluindo o apiário, a encosta e a Enseada")
 	testar(luzes.casa.luz.texture == luzes.galinheiro.luz.texture and luzes.casa.luz.material == luzes.mercearia.luz.material,"Perfil e material compartilhados")
 	var original: Dictionary = s.para_dict()
 	await foto("dia")
 	for id in luzes:
-		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Sem luz ao meio dia "+id)
+		testar((luzes[id].janela==null)==(id in ["trancado","secagem","tinturaria"]),"Vão envidraçado ou alpendre de "+id)
+		testar(not luzes[id].luz.visible and (luzes[id].janela==null or not luzes[id].janela.visible),"Sem luz ao meio dia "+id)
 	testar(original==s.para_dict(),"A luz não altera a partida")
 	s.minute=1170
 	await foto("entardecer")
@@ -57,12 +58,12 @@ func rodar() -> void:
 	s.minute=1200
 	w.atualizar(0.0)
 	testar(not luzes.mercearia.luz.visible and not luzes.mercearia.janela.visible,"Fechamento da loja")
-	for id in ["padaria","moinho","apiario"]:
-		testar(luzes[id].luz.visible and luzes[id].janela.visible,"Atendimento até 22h "+id)
+	for id in ["padaria","moinho","apiario","cura","estufim","entreposto","secagem","trancado","tinturaria"]:
+		testar(luzes[id].luz.visible and (luzes[id].janela==null or luzes[id].janela.visible),"Atendimento até 22h "+id)
 	s.minute=1320
 	w.atualizar(0.0)
-	for id in ["padaria","moinho","apiario"]:
-		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Posto fechado "+id)
+	for id in ["padaria","moinho","apiario","cura","estufim","entreposto","secagem","trancado","tinturaria"]:
+		testar(not luzes[id].luz.visible and (luzes[id].janela==null or not luzes[id].janela.visible),"Posto fechado "+id)
 	s.minute=1350
 	var antes := await foto("noite_sem_luz",false)
 	var depois := await foto("noite")
@@ -96,7 +97,7 @@ func rodar() -> void:
 	testar(luzes.casa.luz.visible and not luzes.mercearia.luz.visible,"Depois da meia-noite")
 	w.mostrar_local("casa")
 	for id in luzes:
-		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Sem luz externa dentro da casa "+id)
+		testar(not luzes[id].luz.visible and (luzes[id].janela==null or not luzes[id].janela.visible),"Sem luz externa dentro da casa "+id)
 	w.mostrar_local("fazenda")
 	testar(luzes.casa.luz.visible,"Recupera na saída")
 	s.minute=480
