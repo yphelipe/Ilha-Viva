@@ -425,6 +425,17 @@ jobs:
       - if: always()
         run: |
           grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|CORREDOR_M10_OK|M10_MARCHA_OK|CELEIRO_M10_OK|ROTINA_M10_OK|LOTACAO_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK|RECOLHER_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -34 | sed 's/^/::notice title=Godot M10::/' || true
+      - name: "M12 | Cinco obras, prato e recarga pelos controles"
+        run: |
+          set -eo pipefail
+          for a in feminino masculino; do
+            export XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR="$a" ROTA_CONTROLE=analogico
+            export SAVES19="$PWD/tools/partidas_m12/$a" M10_SLOTS="$RUNNER_TEMP/slots"
+            timeout 360 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/lar_m12.gd" 2>&1 | tee lar.log
+            grep -E "^M12_OK $a .*recargas=15 " lar.log
+            if grep -E 'SCRIPT ERROR|ERROR:' lar.log; then exit 1; fi
+            echo "::notice title=Casa e cozinha::$(grep '^M12_OK ' lar.log)"
+          done
       - uses: actions/upload-artifact@v4
         with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
   animais_m10:
@@ -469,6 +480,7 @@ jobs:
             adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
             adb shell cmd connectivity airplane-mode enable
             python3 -B tools/animais_android_m10.py apk/Fazenda.apk slots saida/animais > saida/log 2>&1
+            python3 -B tools/lar_android_m12.py slots saida/lar >> saida/log 2>&1
       - name: Resumo da validação no aparelho emulado
         if: always()
         run: |
@@ -491,7 +503,8 @@ jobs:
     # O coletor histórico e os demais pushes continuam com a base M09.
     env:
       ILHA_PERFIL_BASE: >-
-        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
+        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-4c884d5e]') && '4c884d5e' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' ||
             'e15759b7' }}
     steps:
@@ -500,6 +513,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           python -m pip install Pillow
+          ILHA_PERFIL_BASE=4c884d5e python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=f97adef9 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=fb2e80cb python -B tools/perf_android_m09_test.py

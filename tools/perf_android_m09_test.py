@@ -28,10 +28,12 @@ class PerfilAndroid(unittest.TestCase):
 
     def test_artefato_fixo_so_na_revisao_da_ilha(self):
         cmd = [sys.executable, "-B", str(Path(__file__).with_name("perf_android_m09.py")), "--artefato-base"]
-        for base, esperado in [("e15759b7", b""), ("f97adef9", b""), ("fb2e80cb", b"17179757963")]:
+        for base, esperado in [("e15759b7", b""), ("f97adef9", b""), ("fb2e80cb", b"17179757963"), ("4c884d5e", b"17222432782")]:
             with self.subTest(base=base):
                 env = dict(os.environ, ILHA_PERFIL_BASE=base)
                 self.assertEqual(subprocess.check_output(cmd, env=env).strip(), esperado)
+        if BASE == "4c884d5e":
+            self.assertEqual(SHA_BASE, "d94a5e8a7f4eeec4e470efcf401d5ded6288aeb12864878df988e69e11b3d40b")
         if BASE == "fb2e80cb":
             self.assertEqual(SHA_BASE, "74f18b830ec9bff94ea67e462691d14415de92e2f55d96ffd38c5a6dc06f98ca")
 
@@ -48,7 +50,7 @@ class PerfilAndroid(unittest.TestCase):
     def test_pacotes(self, log, pacotes, medir_apk, slot):
         pacotes.return_value = ({v: v for v in VERSOES}, {BASE: SHA_BASE, "atual": "abc"})
         slot.read_bytes.return_value = b"save isolado"
-        esperado = {"e15759b7": 41_794_049, "f97adef9": 41_882_676, "fb2e80cb": 41_911_676}[BASE]
+        esperado = {"e15759b7": 41_794_049, "f97adef9": 41_882_676, "fb2e80cb": 41_911_676, "4c884d5e": 41_932_343}[BASE]
         base = dict(bytes=esperado, abis=["arm64-v8a"], destinos_layout=50,
                     permissao_internet=False, indevidos=[], midia_sha256=dict(arte="a", audio="b"))
         medir_apk.side_effect = [base, dict(base, bytes=esperado - 127)]
