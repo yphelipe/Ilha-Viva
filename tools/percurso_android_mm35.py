@@ -56,27 +56,38 @@ def preparar(pasta):
         time.sleep(2)
 
 
-def caminhar_ate_roca(k, com_pe=False):
-    # Os quadros lentos do emulador podem omitir o fim de um arrasto.
-    # Usar só uma parada posterior à leitura anterior. Nunca aplicar
-    # uma segunda ação de cultivo nem escrever no slot para corrigir.
+def caminhar_ate_roca(k, com_pe=False, *, pid=None):
+    # Uma única entrada por trecho. Até 24 leituras como no mapa M08, mas
+    # limitadas também pelo relógio. Nunca reenviar gesto por falta de log.
+    filtro = (f"--pid={pid}",) if pid is not None else ()
+
     def paradas():
-        log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
+        log = adb("logcat", "-d", "-v", "brief", *filtro).decode(errors="replace")
         return re.findall(r"ILHA_VIVA_PARADA t=(\d+) y=([0-9.]+) alvo=(\d+),(\d+)", log)
 
     # Centro y214, raio 26. Iniciar dentro da área exclusiva do analógico,
     # sem habilitar a mira do solo. A terceira correção tolera frames perdidos.
+    ultimo = -1
     for duracao in (1450, 900, 1250):
-        antes = paradas()[-1:]
+        ultimo = max(ultimo, max((int(p[0]) for p in paradas()), default=-1))
         adb("shell", "input", "swipe", round(52*k), round(192*k), round(52*k), round(252*k), duracao)
-        for _ in range(12):
-            time.sleep(0.5)
-            fim = paradas()[-1:]
-            if fim and fim != antes:
+        inicio = time.monotonic()
+        for leitura in range(1, 25):
+            if leitura > 1:
+                time.sleep(0.5)
+            novas = [p for p in paradas() if int(p[0]) > ultimo]
+            atraso = time.monotonic() - inicio
+            if atraso >= 12 or novas:
                 break
-        else:
-            raise AssertionError("Sem confirmação de parada pelo Godot")
-        _, y, col, linha = fim[0]
+        # Latência de coleta após o swipe, não uma medição do tempo de quadro.
+        print("ANDROID_LEITURA_PARADA", duracao, leitura, round(atraso*1000), len(novas), flush=True)
+        if not novas or atraso >= 12:
+            raise AssertionError(f"Sem confirmação de parada pelo Godot em {atraso:.2f}s "
+                                 f"após {duracao}ms, última t={ultimo}, novas={len(novas)}")
+        if len(novas) != 1:
+            raise AssertionError(f"Paradas ambíguas após {duracao}ms {novas}")
+        t, y, col, linha = novas[0]
+        ultimo = int(t)
         print("ANDROID_PARADA", duracao, y, col, linha, flush=True)
         assert int(col) == COLUNA_PERCURSO
         if int(linha) in FILEIRAS_ROCA:
@@ -227,7 +238,10 @@ def ensaiar(pasta):
     if solo_m09:
         import solo_android_m09
         inicio_cultivo = solo_android_m09.ler(PACOTE)
-    alvo = caminhar_ate_roca(k)
+    pid = adb("shell", "pidof", PACOTE).strip().decode()
+    if not pid.isdigit():
+        raise AssertionError("Processo do jogo não identificado antes de caminhar")
+    alvo = caminhar_ate_roca(k, pid=pid)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
         toque_confirmado(lambda: toque(centro - 102 + i*34, 248), "SLOT", i)

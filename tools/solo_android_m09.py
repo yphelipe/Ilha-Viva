@@ -90,7 +90,7 @@ def ensaiar_toque(pasta: Path, pacote):
     toque_confirmado(lambda: contato_perfil(899, 448), "PAINEL", "fazenda")
     time.sleep(3)
     antes = ler(pacote)
-    frente, y = caminhar_ate_roca(2, com_pe=True)
+    frente, y = caminhar_ate_roca(2, com_pe=True, pid=pid)
     alvo = alvo_do_toque(frente)
     ponto = centro(alvo, y)
     print("ANDROID_SOLO_M09", "frente", frente, "alvo", alvo, "toque", ponto, flush=True)
