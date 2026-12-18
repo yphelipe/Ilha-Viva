@@ -130,6 +130,7 @@ jobs:
           set -eo pipefail
           XDG_DATA_HOME="$(mktemp -d)" timeout 60 "$GODOT" --headless --path godot -s "$PWD/tools/limites_m12.gd" 2>&1 | tee limites.log
           grep -qx 'LIMITES_M12 83 falhas=0' limites.log
+          grep -q "^M12_VITRINE_OK 160 " limites.log
           if grep -E 'SCRIPT ERROR|ERROR:' limites.log; then exit 1; fi
       - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
         run: |

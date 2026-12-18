@@ -1,3 +1,4 @@
 Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
 
+M12_VITRINE_OK 160 apoios=[19, 19] paradas=122
 LIMITES_M12 83 falhas=0

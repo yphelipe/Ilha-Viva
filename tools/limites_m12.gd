@@ -78,8 +78,29 @@ func apoio():
 	conferir(not g.patas.visible and not g.sp.region_enabled,"pouso ao parar")
 	for k in ["sp","patas","no"]:g[k].free()
 
+# A prévia animada da loja também consome o mesmo contrato de apoio.
+# Deixar a vitrine rodar sem cliques rápidos que pulem a primeira passada.
+func vitrine():
+	var painel:=preload("res://scripts/ui/previa_animal.gd").new()
+	painel.montar("galinha",6)
+	var passos:=[0,0]
+	var paradas:=0
+	for i in 160:
+		painel._process(0.05)
+		var p:Sprite2D=painel._passada.patas
+		if p.visible:
+			passos[int(p.flip_h)]+=1
+			assert(p.position.y+p.region_rect.size.y==0)
+		elif not painel._corpo.region_enabled:
+			paradas+=1
+	assert(passos.min()>0 and paradas>0)
+	assert(painel._pe.position==Vector2(56,102))
+	print("M12_VITRINE_OK 160 apoios=",passos," paradas=",paradas)
+	painel.free()
+
 func _init():
 	for modo in ["historia","vida_livre"]:carreira(modo)
 	apoio()
+	vitrine()
 	print("LIMITES_M12 ",checks," falhas=",falhas)
 	quit(int(falhas>0))

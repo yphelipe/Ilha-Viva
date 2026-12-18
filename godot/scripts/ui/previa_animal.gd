@@ -44,7 +44,7 @@ func montar(id: String, capacidade: int) -> void:
 		patas.texture = _corpo.texture
 		patas.region_enabled = true
 		_pe.add_child(patas)
-		_passada = {"sp":_corpo, "patas":patas, "anterior":Vector2(56,102), "andou":0.0}
+		_passada = {"no":_pe, "sp":_corpo, "patas":patas, "anterior":Vector2(56,102), "andou":0.0}
 	_process(0.0)
 
 func _draw() -> void:
