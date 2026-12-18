@@ -2091,17 +2091,6 @@
    ],
    "exemplo": "rua · carpintaria no recorte alfa nativo. Protagonista de 28 px."
   },
-  "oficio_rua_ceramica": {
-   "h": [
-    33,
-    33
-   ],
-   "w": [
-    74,
-    74
-   ],
-   "exemplo": "rua · ceramica no recorte alfa nativo. Protagonista de 28 px."
-  },
   "oficio_rua_cordame": {
    "h": [
     24,
@@ -2189,28 +2178,6 @@
     49
    ],
    "exemplo": "rua · palhetas no recorte alfa nativo. Protagonista de 28 px."
-  },
-  "oficio_rua_pao_quente": {
-   "h": [
-    98,
-    98
-   ],
-   "w": [
-    118,
-    118
-   ],
-   "exemplo": "rua · pao_quente no recorte alfa nativo. Protagonista de 28 px."
-  },
-  "oficio_rua_pedra": {
-   "h": [
-    88,
-    88
-   ],
-   "w": [
-    96,
-    96
-   ],
-   "exemplo": "rua · pedra no recorte alfa nativo. Protagonista de 28 px."
   },
   "oficio_rua_postigo": {
    "h": [
@@ -2453,17 +2420,6 @@
     20
    ],
    "exemplo": "serra · favo no recorte alfa nativo. Protagonista de 28 px."
-  },
-  "oficio_serra_melaria": {
-   "h": [
-    73,
-    73
-   ],
-   "w": [
-    90,
-    90
-   ],
-   "exemplo": "serra · melaria no recorte alfa nativo. Protagonista de 28 px."
   },
   "oficio_serra_mirante": {
    "h": [
@@ -3597,6 +3553,39 @@
     34
    ],
    "exemplo": "Posto da carta de marés em duas células. Caixa alfa em 1×. Protagonista de 28 px."
+  },
+  "padaria_1812": {
+   "h": [
+    82,
+    82
+   ],
+   "w": [
+    114,
+    114
+   ],
+   "exemplo": "Praça. Forno lateral, boca de venda e soleira em (58,27). Caixa alfa do PNG em 1×. Protagonista de 28 px."
+  },
+  "moinho_1812": {
+   "h": [
+    92,
+    92
+   ],
+   "w": [
+    88,
+    88
+   ],
+   "exemplo": "Nascente. Arco em (75,7), eixo e palhetas independentes. Caixa alfa do PNG em 1×. Protagonista de 28 px."
+  },
+  "apiario_1812": {
+   "h": [
+    72,
+    72
+   ],
+   "w": [
+    92,
+    92
+   ],
+   "exemplo": "Mata. Soleira em (98,9), potes à esquerda e favo à direita. Caixa alfa do PNG em 1×. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -4018,7 +4007,6 @@
   "sprites/oficio_rua_luzeiro": "oficio_rua_luzeiro",
   "sprites/oficio_rua_arrasto": "oficio_rua_arrasto",
   "sprites/oficio_rua_carpintaria": "oficio_rua_carpintaria",
-  "sprites/oficio_rua_ceramica": "oficio_rua_ceramica",
   "sprites/oficio_rua_cordame": "oficio_rua_cordame",
   "sprites/oficio_rua_despejo": "oficio_rua_despejo",
   "sprites/oficio_rua_encaixes": "oficio_rua_encaixes",
@@ -4027,8 +4015,6 @@
   "sprites/oficio_rua_fornada": "oficio_rua_fornada",
   "sprites/oficio_rua_manjerona": "oficio_rua_manjerona",
   "sprites/oficio_rua_palhetas": "oficio_rua_palhetas",
-  "sprites/oficio_rua_pao_quente": "oficio_rua_pao_quente",
-  "sprites/oficio_rua_pedra": "oficio_rua_pedra",
   "sprites/oficio_rua_postigo": "oficio_rua_postigo",
   "sprites/oficio_rua_saca": "oficio_rua_saca",
   "sprites/oficio_rua_tina": "oficio_rua_tina",
@@ -4051,7 +4037,6 @@
   "sprites/oficio_serra_estante": "oficio_serra_estante",
   "sprites/oficio_serra_extrator": "oficio_serra_extrator",
   "sprites/oficio_serra_favo": "oficio_serra_favo",
-  "sprites/oficio_serra_melaria": "oficio_serra_melaria",
   "sprites/oficio_serra_mirante": "oficio_serra_mirante",
   "sprites/oficio_serra_paliques": "oficio_serra_paliques",
   "sprites/oficio_serra_parede": "oficio_serra_parede",
@@ -4160,7 +4145,10 @@
   "sprites/torre_parede_1712": "torre_parede_1712",
   "sprites/torre_piso_1712": "torre_piso_1712",
   "sprites/torre_lente_1712": "torre_lente_1712",
-  "sprites/torre_cartas_1712": "torre_cartas_1712"
+  "sprites/torre_cartas_1712": "torre_cartas_1712",
+  "sprites/padaria_1812": "padaria_1812",
+  "sprites/moinho_1812": "moinho_1812",
+  "sprites/apiario_1812": "apiario_1812"
  },
  "regras": {
   "crescimento_monotonico": [

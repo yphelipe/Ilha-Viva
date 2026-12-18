@@ -159,30 +159,30 @@ func montar(w:Object):
 	ferramentas=anexar(oficina,"oficio_rua_ferragens",8,-44)
 	anexar(oficina,"oficio_rua_tornos",7,-23)
 	# A reserva de toras (antes camada solta sobre a frente da oficina) agora e o objeto condicional v21_reserva_lenha, na lateral oeste.
-	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
+	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria"),corpo(w,"apiario")]
 	var padaria:=corpo(w,"padaria")
-	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
-	# Pá em repouso no gancho da direita. Durante a fornada, a luz
-	# pendurada sob o beiral sinaliza o trabalho antes de sair o cesto.
-	anexar(padaria,"oficio_padaria_pas",100,-45,Rect2(0,0,12,33))
-	forno_aceso=anexar(padaria,"oficio_rua_luzeiro",61,-46)
-	# O cesto assenta sob a vitrine, entre a jardineira e o batente.
-	# A sombra cai sobre a pedra, separada das fatias na vitrine.
-	fornada=anexar(padaria,"oficio_rua_fornada",37,-14)
+	# Padaria 1812 tem 7 px transparentes sob a base. A vitrine ocupa
+	# x30..63 e o forno de tijolo fica à esquerda do batente (x69..85).
+	postigo=anexar(padaria,"oficio_rua_postigo",30,-44,Rect2(7,0,34,23))
+	anexar(padaria,"oficio_padaria_pas",19,-51,Rect2(0,0,12,33))
+	# Chama da abóbada interna enquadrada na boca do forno, em escala
+	# nativa. Ao terminar, o cesto aparece no apoio abaixo da vitrine.
+	forno_aceso=anexar(padaria,"oficio_padaria_brasa",12,-29,Rect2(16,7,6,8))
+	fornada=anexar(padaria,"oficio_rua_fornada",36,-22)
 	var sombra:=preload("res://scripts/world/sombra.gd").new(14,4,0.49)
 	sombra.position=Vector2(11,18)
 	fornada.add_child(sombra)
-	var floreira:=anexar(padaria,"oficio_rua_manjerona",0,-24)
+	var floreira:=anexar(padaria,"oficio_rua_manjerona",88,-31)
 	var apoio_vaso:=preload("res://scripts/world/sombra.gd").new(15,3,0.39)
 	apoio_vaso.position=Vector2(15,24)
 	floreira.add_child(apoio_vaso)
 	anexar(teo,"oficio_rua_cordame",-15,-23)   # vaso no chao, ao lado da parede esquerda (antes sobre a escada elevada)
 	var moinho:=corpo(w,"moinho")
-	anexar(moinho,"oficio_rua_tina",75,-32)
-	anexar(moinho,"oficio_rua_despejo",10,-28)
+	anexar(moinho,"oficio_rua_tina",62,-35)
+	anexar(moinho,"oficio_rua_despejo",11,-29)
 	# A medida de milho no alto da bica distingue o moinho sob carga.
-	medida=anexar(moinho,"oficio_moinho_medida",8,-44)
-	fuba=anexar(moinho,"oficio_rua_saca",13,-18)
+	medida=anexar(moinho,"oficio_moinho_medida",8,-45)
+	fuba=anexar(moinho,"oficio_rua_saca",13,-21)
 	var apoio:=preload("res://scripts/world/sombra.gd").new(12,3,0.34)
 	apoio.position=Vector2(10,22)
 	fuba.add_child(apoio)
@@ -228,8 +228,11 @@ func atualizar(s:Object):
 	# casa seguem no varal até a leitura da carta de Teo.
 	rede.visible=Pesca.fase(s) in [Pesca.CONVITE,Pesca.FEITO] and s.clima!="chuva"
 	for base in bancadas:
-		var d:Vector2=s.pos-base.position-base.get_parent().position
-		var atras:=d.y>6 and d.y<base.texture.get_height()
+		# O PNG pode avançar sobre a soleira só com pixels transparentes.
+		# Usar a linha física do prédio para a oclusão, não o fim da imagem.
+		var apoio:Vector2=base.get_parent().position
+		var d:Vector2=s.pos-base.position-apoio
+		var atras:bool=d.y>6 and s.pos.y<apoio.y
 		base.modulate.a=0.32 if atras and d.x>=-6 and d.x<=base.texture.get_width()+6 else 1.0
 	recado.visible=not s.pedido_ativo().is_empty()
 	# A cabeça passa atrás do telheiro antes de os pés saírem da fileira.

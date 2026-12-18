@@ -8,8 +8,9 @@ const CASAS := {
 	"galinheiro": [Vector2i(92,67),Vector2(21,59),42.0,0.42,1],
 	"abrigo": [Vector2i(96,68),Vector2(23,59),42.0,0.42,1],
 	"alpendre": [Vector2i(96,68),Vector2(23,59),42.0,0.42,1],
-	"padaria": [Vector2i(118,98),Vector2(81,92),71.0,0.62,5],
-	"moinho": [Vector2i(96,88),Vector2(58,83),61.0,0.54,6],
+	"apiario": [Vector2i(96,80),Vector2(47,71),55.0,0.40,8],
+	"padaria": [Vector2i(120,96),Vector2(77,82),71.0,0.62,5],
+	"moinho": [Vector2i(96,96),Vector2(46,84),61.0,0.54,6],
 	"casa_teo": [Vector2i(108,76),Vector2(36,66),68.0,0.72,2],
 	"mercearia": [Vector2i(124,96),Vector2(87,85),80.0,0.72,3],
 }
@@ -46,13 +47,24 @@ void fragment(){
 		janela=dentro(p,vec4(25.,59.,33.,69.)) && p.x!=28. && p.y!=63.;
 		intensidade=0.68*base.r;
 		alto=(69.-p.y)/10.;
+	}else if(casa==8){
+		// Só os seis alvéolos escuros. O aro e o miolo do favo
+		// ficam com a cor do material e a luz do ambiente.
+		janela=dentro(p,vec4(67.,43.,79.,55.)) && base.r<0.20;
+		intensidade=0.64;
+		alto=(55.-p.y)/12.;
 	}else if(casa==5){
-		// O montante e as travessas recortam o vidro em arco.
-		janela=dentro(p,vec4(82.,20.,89.,34.)) && base.r<0.18;
-		alto=(34.-p.y)/14.;
+		// Oitão e janela da jardineira. As travessas, a porta em
+		// arco e os pães na vitrine mantêm a iluminação ambiente.
+		bool alta=dentro(p,vec4(75.,26.,82.,34.)) && p.x!=78. && p.y!=29.;
+		bool baixa=dentro(p,vec4(95.,58.,102.,66.)) && p.x!=98. && p.y!=61.;
+		janela=(alta || baixa) && base.r<0.19;
+		alto=((alta ? 34. : 66.)-p.y)/8.;
 	}else if(casa==6){
-		janela=dentro(p,vec4(55.,25.,63.,38.)) && base.r>0.72;
-		alto=(38.-p.y)/13.;
+		// Quatro frestas da veneziana. As ripas não são vidro.
+		janela=dentro(p,vec4(40.,27.,51.,34.)) && mod(p.y,2.)==1. && base.r<0.09;
+		intensidade=0.55;
+		alto=(34.-p.y)/7.;
 	}else if(casa==4){
 		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
 		alto=(59.-p.y)/9.;
@@ -155,7 +167,7 @@ func atualizar(s: Object, exterior: bool, ligada: bool = true) -> void:
 		var luz := f
 		if id=="galinheiro" and not _aviarios.has(fase):
 			luz=0.0
-		if id in ["mercearia","padaria","moinho"] and not s.lay.sala_aberta(id,s.minute):
+		if id in ["mercearia","padaria","moinho","apiario"] and not s.lay.sala_aberta(id,s.minute):
 			luz = 0.0
 		if luz < 0.002 and not lampada.visible:
 			continue

@@ -26610,25 +26610,6 @@
    },
    "selecao_oficios": "Jogo"
   },
-  "sprites/oficio_rua_ceramica": {
-   "file": "godot/art/sprites/oficio_rua_ceramica.png",
-   "w": 74,
-   "h": 33,
-   "sha256": "6ccd723d43059cd8739c12319565166699ebdd72d14a37608840892ae84ce6a9",
-   "pixellab_job": "H2_oficio_rua_ceramica:sync",
-   "ledger_id": "H2_oficio_rua_ceramica",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "Single wide rectangular section of antique red clay tile roof. Level horizontal rows of numerous small individually outl",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
-   },
-   "selecao_oficios": "Jogo"
-  },
   "sprites/oficio_rua_cordame": {
    "file": "godot/art/sprites/oficio_rua_cordame.png",
    "w": 19,
@@ -26773,44 +26754,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
    "note": "One perfectly round paddle wheel. Dark iron outer rim studded with short square wood paddle teeth, 8 wooden beams radiat",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
-   },
-   "selecao_oficios": "Jogo"
-  },
-  "sprites/oficio_rua_pao_quente": {
-   "file": "godot/art/sprites/oficio_rua_pao_quente.png",
-   "w": 118,
-   "h": 98,
-   "sha256": "0107c36bfa6d7040f266bb6cc6ad21477fda5ad12d86a27aeb503d3223fdbd24",
-   "pixellab_job": "H2_oficio_rua_pao_quente:sync",
-   "ledger_id": "H2_oficio_rua_pao_quente",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "Detailed ornate rural bakery shop building. Weathered overlapping terracotta shingle courses, prominent masonry chimney ",
-   "selecao_oficios": "Jogo",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
-   }
-  },
-  "sprites/oficio_rua_pedra": {
-   "file": "godot/art/sprites/oficio_rua_pedra.png",
-   "w": 96,
-   "h": 88,
-   "sha256": "f1e8425fddccce1e91b970ba21b477d1ff4a1e5d5c33fd9ab9bb59dd995d603c",
-   "pixellab_job": "H2_oficio_rua_pedra:sync",
-   "ledger_id": "H2_oficio_rua_pedra",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "A single flat south elevation of traditional water mill building. Horizontal ridge, individual deep slate grey shingle t",
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
@@ -27255,25 +27198,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
    "note": "A small cut piece of golden honeycomb full of distinct hexagon cells with one amber drip on its bottom edge, deep warm s",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/RAIZES_E_MEL.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
-   },
-   "selecao_oficios": "Jogo"
-  },
-  "sprites/oficio_serra_melaria": {
-   "file": "godot/art/sprites/oficio_serra_melaria.png",
-   "w": 90,
-   "h": 73,
-   "sha256": "de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485",
-   "pixellab_job": "H3_oficio_serra_melaria:sync",
-   "ledger_id": "H3_oficio_serra_melaria",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "One detailed traditional highland honey house facade in Madagascar. Broad hipped roof of dark moss turquoise shingles, l",
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
@@ -32028,6 +31952,158 @@
    "source": "PixelLab /create-image-pro-flash",
    "status": "integrado",
    "note": "Estacas sob o tabuleiro com três colunas livres."
+  },
+  "fachadas1812/original/padaria_1812": {
+   "file": "art_candidatos/fachadas1812/padaria_1812.png",
+   "w": 120,
+   "h": 96,
+   "sha256": "3b552f0b09303693f8835b525f20fef1f738b04ef19cd8c10f3dc2ccf5c5f01f",
+   "pixellab_job": "078f14f7-1c20-4b07-a2b2-6e456592a673",
+   "ledger_id": "H4_padaria_1812",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "Design a NEW asymmetrical Malagasy village bread bakery in classic farm RPG pixel art. Warm butter yellow plaster with walnut timber framing, broad RED TERRACOTTA pitched roof with neat overlapping rows of clay tiles, dark burgundy individual shadows and projecting wooden rafters. Masonry oven chimney far LEFT over a low rounded attached brick oven wing. Tall arched walnut entrance door at ground level centered THREE QUARTERS across from LEFT, 20 pixels wide 32 high. Deep inset shop window on LEFT half with golden loaves below a short teal linen awning. Detailed grey granite plinth. One complete isolated building filling canvas. Slightly elevated orthogonal RPG front view, level horizontal base and eaves. No side wall, yard or smoke. Use the style reference only for pixel scale, crisp single pixel dark outline, upper-left light and cool shadows. No text or characters."
+  },
+  "fachadas1812/original/moinho_1812": {
+   "file": "art_candidatos/fachadas1812/moinho_1812.png",
+   "w": 96,
+   "h": 96,
+   "sha256": "7e8b6fdb0e806330a7bf6924996617844738fa91cd30d2cfbb7edf12d3cd448b",
+   "pixellab_job": "4f346fc4-b605-4d27-85a4-e5883974d1e8",
+   "ledger_id": "H4_moinho_1812",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "A NEW tall, stout two-storey tropical highland grain milling workshop in classic farm RPG pixel art. Distinctive steep front-facing triangular gable over the main loft, dark weathered chestnut shingled roof with copper ridges, projecting beams. Exposed trusses and vertical golden oak planks around slatted loft vent, tiny open grain hoist hatch and pulley. Ground floor of warm pale rugged granite blocks shading to blue grey, narrow dark arched entrance with plank door at street level centered 58 percent across from LEFT, 20 pixels wide 32 high. On LEFT a low narrow covered flour chute. One complete isolated building filling canvas. Elevated orthogonal RPG front view, level base, no side wall. NO wheel, no water, no chimney, no scenery or yard. Use the style reference only for pixel scale, crisp single pixel dark outline, upper-left light and cool shadows. No text or characters."
+  },
+  "fachadas1812/original/apiario_1812": {
+   "file": "art_candidatos/fachadas1812/apiario_1812.png",
+   "w": 96,
+   "h": 80,
+   "sha256": "6aec29b840e7fa425b6c472dcf2fd6f99ed6aeccb1bb5e8a0a3e03bd601ce20e",
+   "pixellab_job": "72695e3e-c5b2-4184-ac6d-278ed8a86221",
+   "ledger_id": "H4_apiario_1812",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "candidato",
+   "note": "Design a NEW tropical forest beekeeper's honey house, single storey in classic farm RPG pixel art. Broad low hipped moss JADE GREEN shingle roof with small sunlit lime ridges, deep emerald shadow, a short raised timber ridge ventilator. Open shaded veranda on LEFT with a wooden shelf of golden honey jars under a projecting awning. Amber carved plank siding with ivory accents, wooden posts, small hexagonal honeycomb window on RIGHT. One tall dark rectangular plank entrance door centered 58 percent across from LEFT, 20 pixels wide 32 high at ground level. Low stone plinth. Single isolated complete building filling canvas. Slightly elevated orthogonal RPG front view, level horizontal base and eaves, no side wall, no chimney, no stairs or ground. Use the style reference only for pixel scale, crisp single pixel dark outline, upper-left light and cool shadows. No text or characters."
+  },
+  "sprites/padaria_1812": {
+   "file": "godot/art/sprites/padaria_1812.png",
+   "w": 120,
+   "h": 96,
+   "sha256": "3b552f0b09303693f8835b525f20fef1f738b04ef19cd8c10f3dc2ccf5c5f01f",
+   "pixellab_job": "078f14f7-1c20-4b07-a2b2-6e456592a673",
+   "ledger_id": "H4_padaria_1812",
+   "cost": 6.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "integrado",
+   "note": "Praça. Forno lateral, boca de venda e soleira em (58,27). PNG nativo integral. Ver FACHADAS_1812."
+  },
+  "sprites/moinho_1812": {
+   "file": "godot/art/sprites/moinho_1812.png",
+   "w": 96,
+   "h": 96,
+   "sha256": "7e8b6fdb0e806330a7bf6924996617844738fa91cd30d2cfbb7edf12d3cd448b",
+   "pixellab_job": "4f346fc4-b605-4d27-85a4-e5883974d1e8",
+   "ledger_id": "H4_moinho_1812",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "integrado",
+   "note": "Nascente. Arco em (75,7), eixo e palhetas independentes. PNG nativo integral. Ver FACHADAS_1812."
+  },
+  "sprites/apiario_1812": {
+   "file": "godot/art/sprites/apiario_1812.png",
+   "w": 96,
+   "h": 80,
+   "sha256": "6aec29b840e7fa425b6c472dcf2fd6f99ed6aeccb1bb5e8a0a3e03bd601ce20e",
+   "pixellab_job": "72695e3e-c5b2-4184-ac6d-278ed8a86221",
+   "ledger_id": "H4_apiario_1812",
+   "cost": 5.0,
+   "source": "PixelLab /create-image-pro-flash",
+   "status": "integrado",
+   "note": "Mata. Soleira em (98,9), potes à esquerda e favo à direita. PNG nativo integral. Ver FACHADAS_1812."
+  },
+  "arquivados/oficios_exclusivos/oficio_rua_pao_quente": {
+   "file": "art_arquivados/oficios_exclusivos/oficio_rua_pao_quente.png",
+   "w": 118,
+   "h": 98,
+   "sha256": "0107c36bfa6d7040f266bb6cc6ad21477fda5ad12d86a27aeb503d3223fdbd24",
+   "pixellab_job": "H2_oficio_rua_pao_quente:sync",
+   "ledger_id": "H2_oficio_rua_pao_quente",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Detailed ornate rural bakery shop building. Weathered overlapping terracotta shingle courses, prominent masonry chimney ",
+   "selecao_oficios": "Jogo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "retirado_em": "fachadas1812"
+  },
+  "arquivados/oficios_exclusivos/oficio_rua_ceramica": {
+   "file": "art_arquivados/oficios_exclusivos/oficio_rua_ceramica.png",
+   "w": 74,
+   "h": 33,
+   "sha256": "6ccd723d43059cd8739c12319565166699ebdd72d14a37608840892ae84ce6a9",
+   "pixellab_job": "H2_oficio_rua_ceramica:sync",
+   "ledger_id": "H2_oficio_rua_ceramica",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single wide rectangular section of antique red clay tile roof. Level horizontal rows of numerous small individually outl",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo",
+   "retirado_em": "fachadas1812"
+  },
+  "arquivados/oficios_exclusivos/oficio_rua_pedra": {
+   "file": "art_arquivados/oficios_exclusivos/oficio_rua_pedra.png",
+   "w": 96,
+   "h": 88,
+   "sha256": "f1e8425fddccce1e91b970ba21b477d1ff4a1e5d5c33fd9ab9bb59dd995d603c",
+   "pixellab_job": "H2_oficio_rua_pedra:sync",
+   "ledger_id": "H2_oficio_rua_pedra",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single flat south elevation of traditional water mill building. Horizontal ridge, individual deep slate grey shingle t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo",
+   "retirado_em": "fachadas1812"
+  },
+  "arquivados/oficios_exclusivos/oficio_serra_melaria": {
+   "file": "art_arquivados/oficios_exclusivos/oficio_serra_melaria.png",
+   "w": 90,
+   "h": 73,
+   "sha256": "de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485",
+   "pixellab_job": "H3_oficio_serra_melaria:sync",
+   "ledger_id": "H3_oficio_serra_melaria",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One detailed traditional highland honey house facade in Madagascar. Broad hipped roof of dark moss turquoise shingles, l",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a serra"
+   },
+   "selecao_oficios": "Jogo",
+   "retirado_em": "fachadas1812"
   }
  },
  "verificacao_mm27": {

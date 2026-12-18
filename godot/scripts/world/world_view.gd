@@ -136,7 +136,7 @@ const SPRITES := {
 	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
 	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
-	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
+	"padaria": {"arte":"sprites/padaria_1812", "ancora":"canto", "ox":11, "oy":7},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
 	"quartzito":{"arte":"sprites/oficio_serra_quartzito","ancora":"pe"},
 	"roselha":{"arte":"sprites/oficio_serra_roselha","ancora":"pe"},
@@ -146,10 +146,10 @@ const SPRITES := {
 	"cura":{"arte":"sprites/oficio_encosta_varanda","ancora":"canto","ox":10},
 	"tutor":{"arte":"sprites/oficio_encosta_latada","ancora":"canto","ox":-2},
 	"terreiro_cura":{"arte":"sprites/oficio_encosta_esteira","ancora":"canto","ox":0},
-	"apiario":{"arte":"sprites/oficio_serra_melaria","ancora":"canto","ox":8},
+	"apiario":{"arte":"sprites/apiario_1812","ancora":"canto","ox":9,"oy":3},
 	"caixa_mel":{"arte":"sprites/oficio_serra_caixa","ancora":"canto","ox":1},
 	"cume":{"arte":"sprites/oficio_serra_mirante","ancora":"canto","ox":-4},
-	"moinho": {"arte":"sprites/oficio_rua_pedra", "ancora":"canto", "ox":-1},
+	"moinho": {"arte":"sprites/moinho_1812", "ancora":"canto", "ox":10, "oy":3},
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
@@ -256,7 +256,7 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 46.0, "ry": 2.5, "a": 0.22, "dy": 0.0},
 	"oficina": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
-	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"padaria":{"rx":56.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"barranco":{"rx":21,"ry":3,"a":0.30,"dy":0.0},
 	"quartzito":{"rx":11,"ry":3,"a":0.30,"dy":0.0},
 	"roselha":{"rx":8,"ry":2,"a":0.25,"dy":0.0},
@@ -266,10 +266,10 @@ const SOMBRAS := {
 	"cura":{"rx":42.0,"ry":5.0,"a":0.30,"dy":0.0},
 	"tutor":{"rx":16.0,"ry":4.0,"a":0.28,"dy":0.0},
 	"terreiro_cura":{"rx":24.0,"ry":4.0,"a":0.31,"dy":0.0},
-	"apiario":{"rx":40.0,"ry":4.0,"a":0.24,"dy":0.0},
+	"apiario":{"rx":43.0,"ry":4.0,"a":0.24,"dy":0.0},
 	"caixa_mel":{"rx":15.0,"ry":3.0,"a":0.29,"dy":0.0},
 	"cume":{"rx":26.0,"ry":3.0,"a":0.26,"dy":0.0},
-	"moinho":{"rx":46.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"moinho":{"rx":41.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"trancado":{"rx":60.0,"ry":4.5,"a":0.17,"dy":0.0},
 	"secagem":{"rx":59.0,"ry":4.0,"a":0.18,"dy":0.0},
 	"tinturaria": {"rx":52.0,"ry":3.5,"a":0.14,"dy":0.0},
@@ -402,12 +402,13 @@ func iniciar(s: Object) -> void:
 		var capim_pomar:bool = o.id == "capim_p1"
 		if o.id in ["mb_mangueira_080","mb_mangueira_037","mb_mangueira_118"]: tx=Art.tex("sprites/oficio_rota_ramagem")
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
-		if o.id=="padaria": tx=fornada.telhas(tx)
 		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
 			continue
+		if o.id in ["padaria","apiario"]:
+			tx=preload("res://scripts/world/encaixe_fachada.gd").montar(o.id,tx)
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
 		sp.centered = false
@@ -417,7 +418,7 @@ func iniciar(s: Object) -> void:
 		if spec.ancora == "pe":
 			sp.position = Vector2(float(int(o.x) * T) + T * 0.5 - w * 0.5, base_y - h)
 		else:
-			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
+			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h + float(spec.get("oy", 0)))
 		if o.tipo == "mercearia": sp.position.y += 5 # fim do alfa em y=90
 		sp.y_sort_enabled = false
 		if not capim_pomar:

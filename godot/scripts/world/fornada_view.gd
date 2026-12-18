@@ -70,56 +70,6 @@ func recorte(origem:String,r:Rect2i)->Texture2D:
 	colar(parte,origem,r.position.x,r.position.y,r.size.x,r.size.y,0,0)
 	return ImageTexture.create_from_image(parte)
 
-# Só a padaria usa esta montagem. O recorte, a porta (eixo x=85) e
-# o apoio ficam no retângulo original de 118×98. Não cria novos sólidos.
-var _padaria:Texture2D
-
-func telhas(base:Texture2D)->Texture2D:
-	if _padaria!=null: return _padaria
-	var original:=base.get_image()
-	if original.is_compressed(): original.decompress()
-	original.convert(Image.FORMAT_RGBA8)
-	var a:=Image.create(118,98,false,Image.FORMAT_RGBA8)
-	# O mesmo reboco por trás do oitão e da vitrine. Fecha as frestas
-	# transparentes pelas quais apareciam os passantes e o chão da praça.
-	colar(a,"oficio_padaria_lambril",0,8,5,4,83,11)
-	colar(a,"oficio_padaria_lambril",0,8,37,12,67,15)
-	colar(a,"oficio_padaria_lambril",0,8,37,10,67,27)
-	for x in [5,59]:
-		colar(a,"oficio_padaria_lambril",0,8,54,18,x,49)
-		colar(a,"oficio_padaria_lambril",0,8,54,19,x,67)
-	a.blend_rect(original,Rect2i(0,0,118,98),Vector2i.ZERO)
-	var frente:=a.duplicate() as Image
-	# Cada trecho da cerâmica contém fiada e junta, sem repetir a
-	# mesma faixa de reflexos nem cobrir a chaminé e a janela frontal.
-	var canais:=[Vector2i(8,8),Vector2i(7,15),Vector2i(44,8),Vector2i(12,2),Vector2i(10,15)]
-	for fiada in 9:
-		var y:=15+3*fiada
-		var x:=1
-		var i:=fiada*3
-		while x<117:
-			var trecho:Vector2i=canais[i%canais.size()]
-			var largura:=mini(5 if i%3==0 else 7,117-x)
-			colar(a,"oficio_rua_ceramica",trecho.x,trecho.y,largura,3,x,y)
-			x+=largura
-			i+=1
-	colar(a,"oficio_padaria_lambril",0,4,60,2,0,15)
-	colar(a,"oficio_padaria_lambril",12,4,58,2,60,15)
-	a.blit_rect(frente,Rect2i(8,15,12,11),Vector2i(8,15))
-	for y in range(15,42):
-		var raio:=ceili(0.62*y)+2
-		a.blit_rect(frente,Rect2i(85-raio,y,2*raio+1,1),Vector2i(85-raio,y))
-	# Testeira, encaixes e ombreiras da própria padaria. A base de
-	# pedra fica contínua debaixo da vitrine até o vão da porta.
-	for x in [3,62,105]:
-		colar(a,"oficio_padaria_batente",2,20,9,39,x,49)
-	colar(a,"oficio_padaria_lambril",0,0,60,6,0,43)
-	colar(a,"oficio_padaria_lambril",12,0,58,6,60,43)
-	colar(a,"oficio_padaria_expositor",0,13,26,7,11,85)
-	colar(a,"oficio_padaria_expositor",50,13,26,7,37,85)
-	_padaria=ImageTexture.create_from_image(a)
-	return _padaria
-
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 	if loc in ["teo","oficina","mercearia"]:
 		return preload("res://scripts/world/alas_vila.gd").compor(self,loc,sd,sem_moveis)
@@ -198,28 +148,12 @@ func atualizar(s:Object,dt:float):
 var velocidade:=0.48
 var roda:Sprite2D
 
-# O moinho tem uma água opaca sem telhas e duas folhas lisas de carga.
-# Assentar a telha verde da serra e a madeira do próprio moinho, a 1:1,
-# somente nos planos chapados. Cumeeira, contorno e travessas ficam intactos.
-func revestir_moinho(base:Texture2D)->Texture2D:
-	var a:=base.get_image()
-	var telha:=Art.tex("sprites/oficio_serra_melaria").get_image()
-	var viga:=Art.tex("sprites/oficio_moinho_esteio").get_image()
-	a.convert(Image.FORMAT_RGBA8)
-	for y in range(5,39):
-		for x in range(1,55):
-			if a.get_pixel(x,y).to_rgba32()==0x322f34ff:
-				a.set_pixel(x,y,telha.get_pixel(16+(x+4*(y/6))%16,16+y%12))
-	for y in range(50,86):
-		for x in range(41,77):
-			if a.get_pixel(x,y).to_rgba32()==0x66402eff:
-				a.set_pixel(x,y,viga.get_pixel(5+(x-41)%7,12+y-50))
-	return ImageTexture.create_from_image(a)
-
 func instalar_roda(fachada:Sprite2D):
-	fachada.texture=revestir_moinho(fachada.texture)
-	var centro:=Vector2(-17,fachada.texture.get_height()-23)
+	# O eixo mantém o centro sobre o canal. A calha chega à escora
+	# da esquerda em x16 e as pás mergulham 2 px abaixo do pé y93.
+	var centro:=Vector2(-28,70)
 	var veio:=Sprite2D.new()
+	veio.name="Veio"
 	veio.texture=Art.tex("sprites/oficio_rua_veio")
 	veio.position=centro+Vector2(22,0)
 	fachada.add_child(veio)

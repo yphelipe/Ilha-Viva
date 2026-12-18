@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 0,
- "balance_verified": 17.59999999999991,
- "balance_verified_at": "2026-12-17T20:53:18.042800+00:00",
+ "balance_verified": 1.599999999999909,
+ "balance_verified_at": "2026-12-18T00:03:17.729924+00:00",
  "nota": "Histórico anterior à liberação integral. Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -15561,6 +15561,57 @@
    "job_id": "5f198ee3-de5e-4ad0-8244-9bb5203eade9",
    "actual": 5.0,
    "balance_after": 17.59999999999991
+  },
+  {
+   "id": "H4_padaria_1812",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Design a NEW asymmetrical Malagasy village bread bakery in classic farm RPG pixel art. Warm butter yellow plaster with walnut timber framing, broad RED TERRACOT",
+   "balance_before": 17.59999999999991,
+   "request_sha256": "990e0b9726fab1376612168b2dfc663c57b0a2b0c3b8391cbc329457085a3462",
+   "created": "2026-12-17T23:59:44.988509+00:00",
+   "job_id": "078f14f7-1c20-4b07-a2b2-6e456592a673",
+   "actual": 6.0,
+   "balance_after": 11.599999999999909
+  },
+  {
+   "id": "H4_moinho_1812",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "A NEW tall, stout two-storey tropical highland grain milling workshop in classic farm RPG pixel art. Distinctive steep front-facing triangular gable over the ma",
+   "balance_before": 11.599999999999909,
+   "request_sha256": "7107e2bd7a7da55f53c357550a8fea4604102da7f654d16545d686b7dc443304",
+   "created": "2026-12-18T00:01:24.768803+00:00",
+   "job_id": "4f346fc4-b605-4d27-85a4-e5883974d1e8",
+   "actual": 5.0,
+   "balance_after": 6.599999999999909
+  },
+  {
+   "id": "H4_apiario_1812",
+   "lot": "H4",
+   "category": "arquitetura",
+   "estimate": 6.0,
+   "estimate_nominal": 6.0,
+   "custo_chave": "proflash_create",
+   "status": "settled",
+   "endpoint": "/create-image-pro-flash",
+   "note": "Design a NEW tropical forest beekeeper's honey house, single storey in classic farm RPG pixel art. Broad low hipped moss JADE GREEN shingle roof with small sunl",
+   "balance_before": 6.599999999999909,
+   "request_sha256": "b4378c7849841873a01e0d76d5e71f277e14c329954ffaaac8acf3a4c9c2d012",
+   "created": "2026-12-18T00:02:50.155851+00:00",
+   "job_id": "72695e3e-c5b2-4184-ac6d-278ed8a86221",
+   "actual": 5.0,
+   "balance_after": 1.599999999999909
   }
  ],
  "verificacao_mm27": {

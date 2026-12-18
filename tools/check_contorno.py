@@ -2,18 +2,25 @@
 Mede, entre todas as fachadas de predios do jogo, (a) a diferenca media do perfil de altura da linha de telhado (48 colunas, alturas relativas) e
 (b) a diferenca de proporcao. Informativo por padrao; com --exigir NOME... falha se a fachada tiver vizinho com perfil < LIMIAR (0,06) E proporcao < 0,10.
   python tools/check_contorno.py [--exigir mercearia casa_teo oficina]"""
-import itertools, sys
+import itertools, json, sys
 import numpy as np
 from PIL import Image
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 F = {"casa_d": "casa_d", "mercearia": "venda_verde_1712", "casa_teo": "fachada_casa_teo_p21_chao", "oficina": "fachada_oficina_p21", "galinheiro": "galinheiro_casa_poedeiras",
-     "celeiro": "celeiro_m10", "estufa": "estufa_f3", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "oficio_rua_pao_quente", "moinho": "oficio_rua_pedra",
-     "entreposto": "oficio_rota_alfandega", "cura": "oficio_encosta_varanda", "apiario": "oficio_serra_melaria", "estufim": "oficio_rota_orquidario"}
+     "celeiro": "celeiro_m10", "estufa": "estufa_f3", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "padaria_1812", "moinho": "moinho_1812",
+     "entreposto": "oficio_rota_alfandega", "cura": "oficio_encosta_varanda", "apiario": "apiario_1812", "estufim": "oficio_rota_orquidario"}
 LIMIAR = 0.06
+# Comparar o perfil efetivamente montado no jogo. --originais audita o
+# contorno do PNG bruto. Só a matriz de ocupação é lida, sem editar PNGs.
+encaixes = {} if "--originais" in sys.argv else json.loads((R / "godot/data/encaixes_fachadas.json").read_text())
 P, A = {}, {}
 for k, v in F.items():
     a = np.array(Image.open(R / f"godot/art/sprites/{v}.png").convert("RGBA"))[..., 3] > 25
+    if k in encaixes:
+        x, y, w, h = encaixes[k]["fonte"]
+        dx, dy = encaixes[k]["destino"]
+        a[dy:dy+h, dx:dx+w] = a[y:y+h, x:x+w].copy()
     ys, xs = np.where(a); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = a.shape
     top = np.array([(np.argmax(a[:, x]) if a[:, x].any() else h) for x in range(w)], float)
     P[k] = np.interp(np.linspace(0, w - 1, 48), np.arange(w), (h - top) / h); A[k] = w / h

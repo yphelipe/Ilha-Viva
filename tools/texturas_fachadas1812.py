@@ -101,6 +101,13 @@ def auditar(base, atual):
         raise ValueError("APK de referência diferente de " + BASE)
     with ZipFile(base) as a, ZipFile(atual) as b:
         dados = conferir(a, b)
+        encaixes = "data/encaixes_fachadas.json"
+        if b.read("assets/" + encaixes) != (PROJETO / encaixes).read_bytes():
+            raise ValueError("Encaixes da chaminé e do lanternim divergentes")
+        if any(x["mantida"] for x in dados["anteriores"] if x["nome"] in ANTIGAS):
+            raise ValueError("Textura histórica empacotada")
+        if len(dados["recursos"]) != 3:
+            raise ValueError("Faltou uma das três fachadas")
     total = atual.stat().st_size
     return dict(dados, base=dict(commit=BASE, run=run, sha256=digest, bytes=tamanho),
                 bytes=total, sha256=sha256(atual.read_bytes()).hexdigest(), delta_fisico=total - tamanho)

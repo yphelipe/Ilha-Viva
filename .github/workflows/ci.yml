@@ -350,6 +350,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: M09-solo-e-plantio, path: qa_out/m09/ }
+      - name: "Praça, Nascente e Mata | Portas e oclusão a 1×"
+        run: |
+          python3 -B tools/check_contorno.py --exigir mercearia casa_teo oficina padaria moinho galinheiro apiario
+          for pessoa in feminino masculino; do
+            export ROTA_AVATAR="$pessoa" OITO_OUT="$RUNNER_TEMP/vistas-$pessoa" XDG_DATA_HOME="$(mktemp -d)"
+            mkdir -p "$OITO_OUT"
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_fachadas1812.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            grep -qx "PORTAS_OK $pessoa fotos=26 recargas=3 quadros=0" "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:|POSE_BLOQUEADA' "$OITO_OUT/qa.log"; then exit 1; fi
+          done
       - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
         run: |
           python3 tools/missoes.py --check

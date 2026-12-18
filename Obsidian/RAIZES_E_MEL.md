@@ -131,7 +131,7 @@ A trilha usa uma clareira da Mata dos Baobás. A subida tem retenções de terra
 
 |ID e recibo|Recorte|Custo|Saldo|Decisão e SHA-256|
 |---|---|---|---|---|
-|[H3_oficio_serra_melaria:sync](../ledger/oficios_exclusivos/H3_oficio_serra_melaria.json)|90×73|1.0|556.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_melaria.png) · `de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485`|
+|[H3_oficio_serra_melaria:sync](../ledger/oficios_exclusivos/H3_oficio_serra_melaria.json)|90×73|1.0|556.6|[histórico de uso](../art_arquivados/oficios_exclusivos/oficio_serra_melaria.png) · `de9ee2ef625ba14010a84584f9f28e71de344d6b6f410869e0da4fa19794b485`|
 |[H3_oficio_serra_caixa:sync](../ledger/oficios_exclusivos/H3_oficio_serra_caixa.json)|30×41|1.0|555.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_caixa.png) · `ef545eca767c79ea8a039509654196c9e39c827d1f80689be98d8c4f8098fbc2`|
 |[H3_oficio_serra_barranco:sync](../ledger/oficios_exclusivos/H3_oficio_serra_barranco.json)|50×38|1.0|554.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_barranco.png) · `e4f56f30952b1665ea34659cf13bde46fa59c4806b263ea06e63a30fbfb51ebe`|
 |[H3_oficio_serra_mirante:sync](../ledger/oficios_exclusivos/H3_oficio_serra_mirante.json)|57×28|1.0|553.6|[aprovado_em_cena](../godot/art/sprites/oficio_serra_mirante.png) · `9033bcfebf1bf2e366947253d1c77015335ec96dbe88de59c9d7bf0ae68ba0c1`|
