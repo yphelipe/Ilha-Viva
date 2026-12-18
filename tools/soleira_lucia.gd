@@ -42,11 +42,17 @@ func quadro_teo():
 	var area:Rect2=Rect2(ator.texture.get_image().get_used_rect())
 	area.position+=ator.get_rect().position
 	area=ator.global_transform*area
-	var posicao:Vector2
-	for obj in preload("res://scripts/world/oficios_art.gd").PECAS.teo:
-		if obj[0]=="nassa" and obj[2]<100: posicao=Vector2(obj[1],obj[2])
-	var im=preload("res://scripts/art.gd").tex("sprites/oficio_teo_nassa")
-	var cesto:=Rect2(posicao-Vector2(im.get_width()/2,im.get_height()),im.get_size())
+	# O modelo antigo de nassa continua no catálogo, mas a sala montada
+	# por AlasVila expõe outro cofo. Medir o nó em cena como para o ator.
+	var cesto:=Rect2()
+	for base in m.world._moveis_nodes.teo:
+		var sp: Sprite2D = base.get_child(0)
+		if not sp.texture.resource_path.ends_with("/cofo_redes_mm48.png") or base.position.y>=100: continue
+		assert(sp.is_visible_in_tree() and sp.scale==Vector2.ONE)
+		cesto=Rect2(sp.texture.get_image().get_used_rect())
+		cesto.position+=sp.get_rect().position
+		cesto=sp.global_transform*cesto
+	assert(cesto.has_area() and cesto.end.y>=48 and cesto.end.y<=64)
 	if area.position.x<cesto.end.x and area.end.x>cesto.position.x:
 		menor=minf(menor,area.position.y-cesto.end.y)
 		amostras+=1

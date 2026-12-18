@@ -13,7 +13,9 @@ const LUZ=preload("res://scripts/world/luz_oficios.gdshader")
 var materiais:Dictionary={}
 var candeia:Sprite2D
 
-func iluminar(loc:String,fundo:Sprite2D):
+const Sombra = preload("res://scripts/world/sombra.gd")
+
+func iluminar(loc:String,fundo:Sprite2D,moveis:Array=[]):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
 	var posto:Vector2=Oficios.POSTO.get(loc,Vector2(144,68))
 	if loc=="farol":
@@ -33,8 +35,21 @@ func iluminar(loc:String,fundo:Sprite2D):
 	if loc=="apiario":
 		pontos=[[42,43],[104,43],[168,76]]
 		posto=Vector2(72,80)
-	if loc=="mercearia": pontos=[[109,62],[312,32]]
-	if loc=="secagem": pontos=[[72,44],[184,44]]
+	# Centros e peitoris medidos nas plantas ativas. A sala de cartas
+	# tem uma rede e um fogão à esquerda, só há janela na alcova.
+	if loc=="mercearia": pontos=[[114,51],[362,29]]
+	if loc=="teo": pontos=[[228,40]]
+	if loc=="oficina": pontos=[[124,42],[326,41]]
+	if loc=="celeiro":
+		pontos=[[120,43]]
+		posto=Vector2(52,96)
+	if loc=="estufa":
+		pontos=[[42,51],[111,51],[180,51]]
+		posto=Vector2(96,80)
+	if loc=="tinturaria":
+		pontos=[[48,50]]
+		posto=Vector2(158,92)
+	if loc=="secagem": pontos=[[64,39],[176,39]]
 	if loc=="padaria": pontos=[[54,54],[198,54]]
 	var material:=ShaderMaterial.new()
 	material.shader=LUZ
@@ -42,6 +57,7 @@ func iluminar(loc:String,fundo:Sprite2D):
 		var vao:=Vector4(-500,-500,1,50)
 		if i<pontos.size() and pontos[i][0]<fundo.texture.get_width():
 			vao=Vector4(pontos[i][0],pontos[i][1]-14,15,72)
+		if loc=="estufa": vao.z=34
 		if loc=="padaria" and i==1: vao=Vector4(198,40,14,74)
 		material.set_shader_parameter(["abertura_a","abertura_b","abertura_c"][i],vao)
 	material.set_shader_parameter("posto",posto)
@@ -52,6 +68,18 @@ func iluminar(loc:String,fundo:Sprite2D):
 		candeia.position=Vector2(210,47)
 		candeia.visible=false
 		fundo.add_child(candeia)
+	if loc in ["teo","oficina","mercearia","tinturaria"]:
+		material.set_shader_parameter("camadas",true)
+		for movel in moveis:
+			var peca: Sprite2D = movel.get_child(0)
+			peca.material=material
+			# Apenas no apoio do pé do móvel. Os itens de balcão assentam
+			# sobre o tampo já sombreado na textura, fora deste conjunto.
+			if movel.position.y<96 and not peca.texture.resource_path.ends_with("/cofo_redes_mm48.png"): continue
+			var largura:=peca.texture.get_width()
+			var apoio:=Sombra.new(0.43*largura,2,0.10)
+			apoio.position=Vector2(largura*0.5,peca.texture.get_height()-1)
+			peca.add_child(apoio)
 	fundo.material=material
 	materiais[loc]=material
 
