@@ -160,6 +160,8 @@ func montar(w:Object):
 	anexar(oficina,"oficio_rua_tornos",7,-23)
 	# A reserva de toras (antes camada solta sobre a frente da oficina) agora e o objeto condicional v21_reserva_lenha, na lateral oeste.
 	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria"),corpo(w,"apiario")]
+	for id in ["estufim","entreposto","cura"]:
+		if w.objetos_nodes.has(id): bancadas.append(corpo(w,id))
 	var padaria:=corpo(w,"padaria")
 	# Padaria 1812 tem 7 px transparentes sob a base. A vitrine ocupa
 	# x30..63 e o forno de tijolo fica à esquerda do batente (x69..85).

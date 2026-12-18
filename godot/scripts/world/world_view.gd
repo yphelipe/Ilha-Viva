@@ -2,6 +2,7 @@ extends Node2D
 ## Visão da fazenda: terreno por grade dupla (tileset Wang PixelLab), solo/cultivos, objetos ordenados por Y, jogador, câmera e luz do dia.
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
+var anexos_prop := preload("res://scripts/world/fachadas_propriedade.gd").new()
 var fornada=preload("res://scripts/world/fornada_view.gd").new()
 const Art = preload("res://scripts/art.gd")
 const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
@@ -153,11 +154,11 @@ const SPRITES := {
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
-	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
+	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
-	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
+	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
-	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
+	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto", "ox": 2},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
 	"poco": {"arte": "sprites/poco_praca_1712", "ancora": "canto"},
 	"baoba_duplo_1712": {"arte": "sprites/baoba_duplo_1712", "ancora":"pe"},
 	"farol_1712": {"arte": "sprites/farol_1712", "ancora":"pe"},
@@ -466,7 +467,8 @@ func iniciar(s: Object) -> void:
 			sp.position.x=o.x*T+16-w/2
 			encosta_view.detalhe(sp,o.id)
 			if o.id=="terreiro_cura": encosta_view.orla(terreno,materiais_regionais[1])
-		if o.id=="entreposto": rota.por(sp,"claraboia",48,31)
+		if o.id in ["estufim","entreposto"]: rota.fachada(sp,o.id)
+		if o.id=="cura": encosta_view.fachada(sp)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo == "baoba_duplo_1712" or o.tipo in Paisagem.COPAS or Paisagem.folhagem_manejo(o):
@@ -559,6 +561,7 @@ func iniciar(s: Object) -> void:
 		vale_ilha.montar(self)
 		serra_ilha.montar(self)
 		Cabeceira.clareira(self)
+	anexos_prop.montar(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1611,6 +1614,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_condicionais()
 	_atualiza_previa()
 	_atualiza_estufa_sala()
+	anexos_prop.atualizar(sim)
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = (Vector2(foco_camera) if foco_camera != null else pos_visual(sim.pos)).round()
@@ -1866,14 +1870,14 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if exclusiva or loc in ["casa","aviario","farol"]: fornada.iluminar(loc,sp)
+		if exclusiva or loc in ["casa","aviario","farol","celeiro","estufa","tinturaria"]: fornada.iluminar(loc,sp,_moveis_nodes.get(loc,[]))
 		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
 		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
 		if loc=="farol": _moveis_nodes[loc]=TorrePonta.instalar(mundo)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
-		if loc=="tinturaria": tintura.montar(no,mundo)
+		if loc=="tinturaria": tintura.montar(no,mundo,sp.material)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
