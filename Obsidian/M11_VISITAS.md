@@ -20,7 +20,7 @@ A identidade da galinha vem do mesmo registro na sala e no pátio. Uma segunda i
 
 **Do primeiro ovo à fase adulta no Godot.** Reabrimos cópias da [carreira feminina](producao/visitas1812/qa/cria_feminino.txt) e da [masculina](producao/visitas1812/qa/cria_masculino.txt) da M10. Dia 72, três compras de ração na mercearia, 252 → 180 moedas. Incubação no dia 73, eclosão no 77, duas adultas no 82. As 17 porções consumidas deixaram uma no estoque e nove ovos na mochila. Cada partida somou 314 toques, deslocamento por analógico e quatro recargas nos dias 73, 77, 80 e 82. A [prova](../tools/primeira_cria_m11.gd) usa os saves de qa_legado_moinho19.sh, o cocho, o ninho e o sono, sem editar inventário ou avançar o relógio por código. Os seis originais conservaram os SHA-256. O emulador cobriu compra e entrega, sem essa sequência de dez noites.
 
-A M11 continua parcial. O jogo tem galinhas, pintinhos, zebus e crias. A diversidade adicional requer famílias próprias aprovadas. Permanecem a validação integral de venda, reprodução e produção de cada espécie, a revisão das animações e a avaliação artística. Nenhum animal provisório ou item de menu foi acrescentado.
+A M11 continua parcial. O jogo tem galinhas, pintinhos, zebus e crias. A diversidade adicional requer famílias próprias aprovadas. Ficam em aberto a ampliação da diversidade, a revisão das animações por espécie e a avaliação artística. Nenhum animal provisório ou item de menu foi acrescentado.
 
 ### Do pasto ao berçário · 74c5772c
 
@@ -31,6 +31,21 @@ Na [carreira feminina sem janela](producao/visitas1812/bercario/f.txt) e na [mas
 [Reserva](producao/visitas1812/bercario/bercario_79.png) · [Gestação](producao/visitas1812/bercario/depois_79.png) · [Antes do leite](producao/visitas1812/bercario/bercario_86.png) · [Uma mamada](producao/visitas1812/bercario/depois_86.png) · [Quinta mamada](producao/visitas1812/bercario/depois_90.png) · [Pasto](producao/visitas1812/bercario/adultas.png). A imagem inclui animais da região. A contagem das duas zebus da propriedade é feita pelos registros individuais e pelas baias.
 
 O [percurso](../tools/primeira_bezerra_m11.gd) usa controles no Godot 4.6.3, sem injetar recursos. A [regressão curta da CI](../tools/toque_bercario_m11.gd) usa estado dirigido, seis pares de toques na mesma atualização, uma reserva, um leite e duas solicitações de salvamento. A prova de Android cobre compra e entrega. O ciclo de crescimento acima foi medido no desktop. As medições de caminhada da seção abaixo são da revisão anterior à correção do menu.
+
+### A venda na caixa da fazenda
+
+Reabrimos cópias das duas linhas de criação separadamente em [História](producao/visitas1812/venda/f.txt) e [Vida Livre](producao/visitas1812/venda/m.txt). Em cada uma, levamos a produção até a caixa (4,11), cancelamos e refizemos a remessa. O [roteiro](../tools/venda_criacao_m11.gd) exige a mesma quantidade na mochila ao cancelar e a mesma cotação depois de salvar, dormir e reabrir. O segundo amanhecer conserva o saldo. Quatro recargas e 49 toques por protagonista no Godot com imagem.
+
+| Remessa | Saldo inicial | Recebido | Saldo nos dois dias seguintes | Provas 1× |
+|---|---:|---:|---:|---|
+| Dia 82 · 9 ovos | 180 | 108 | 288 | [Caixa](producao/visitas1812/venda/feminino_ovo.png) · [Dia 83](producao/visitas1812/venda/feminino_ovo_pago.png) |
+| Dia 91 · 24 leites | 84 | 1.420 | 1.504 | [Caixa](producao/visitas1812/venda/masculino_leite.png) · [Dia 92](producao/visitas1812/venda/masculino_leite_pago.png) |
+
+A [primeira execução de CI com a nova ficha](https://github.com/yphelipe/Ilha-Viva/actions/runs/50287951406) apontou cinco falhas encadeadas no teste da divisória. A prova emitia dois sinais seguidos, sem terminar o gesto de instalação antes de solicitar a troca. Passou a exigir instalação, proteção ao segundo toque imediato e troca de prioridade só no próximo gesto pelo viewport. Todas as verificações de estoque, silo e 336 dias foram mantidas. Resultado local de 712 verificações sem janela e 714 em cada resolução de 585 × 270 e 960 × 540, todas sem erro.
+
+## Pacote de 4c884d5e · código de jogo 74c5772c
+
+[APK ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/50287951294/artifacts/17222432782) · [Evidências de abertura](https://github.com/yphelipe/Ilha-Viva/actions/runs/50287951294/artifacts/17222328083) · [Ensaios Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/50287951294). Abertura em modo avião, mapa, canteiros e texturas passaram. Tamanho assinado 41.932.343 bytes, igual ao de f8f34581 e +20.667 sobre fb2e80cb. SHA-256 `d94a5e8a7f4eeec4e470efcf401d5ded6288aeb12864878df988e69e11b3d40b`. Na primeira tentativa o catálogo perdeu o foco antes da compra e o APK base não registrou a primeira caminhada. A segunda usa os mesmos binários. [Resultado atualizado no PR](https://github.com/yphelipe/Ilha-Viva/pull/42). A alteração posterior da divisória atinge somente o teste em scripts/tests, excluído pelo preset Android.
 
 ## Dezoito alertas em cena
 

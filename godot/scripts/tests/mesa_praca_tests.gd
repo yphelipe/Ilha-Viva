@@ -159,6 +159,21 @@ func toque(tela: Node, id: String) -> void:
 		evento.pressed = true
 		botao.gui_input.emit(evento)
 
+func toque_duplo_cocho(menu: Node) -> void:
+	var botao := menu.find_child("ajustar_cocho",true,false) as Button
+	testar(botao != null and not botao.disabled,"botão ajustar_cocho")
+	if botao == null: return
+	var centro := botao.get_global_rect().get_center()
+	for i in 2:
+		for baixo in [true,false]:
+			var evento := InputEventScreenTouch.new()
+			evento.position = centro
+			evento.pressed = baixo
+			root.push_input(evento,true)
+	testar(botao.is_inside_tree() and botao.disabled,"bloqueia repetição até sair do despacho")
+	await process_frame
+	await process_frame
+
 var fundo: Node2D
 
 func foto(nome: String) -> void:
@@ -224,9 +239,14 @@ func cocho() -> void:
 	root.add_child(menu)
 	menu.abrir(s,ThemeDB.fallback_font,{})
 	toque(menu,"aba_aves")
-	toque(menu,"ajustar_cocho")
+	# Instalar e trocar são duas intenções. A tela só é reconstruída após
+	# o despacho do toque. Uma segunda pressão imediata não troca a vez.
+	await process_frame
+	await toque_duplo_cocho(menu)
+	testar(s.prog.stats.has(Divisoria.INSTALADA),"divisória instalada após confirmar")
 	testar(not Divisoria.crias_primeiro(s),"instalar não muda a prioridade")
-	toque(menu,"ajustar_cocho")
+	await toque_duplo_cocho(menu)
+	testar(Divisoria.crias_primeiro(s),"segundo gesto alterna a prioridade uma vez")
 	await foto("cocho_pintos")
 	menu.fechar_menu()
 	await process_frame
