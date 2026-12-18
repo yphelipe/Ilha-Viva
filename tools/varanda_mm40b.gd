@@ -42,7 +42,8 @@ func rodar() -> void:
 	w.iniciar(s)
 	w.foco_camera=Vector2(288,162)
 	var luzes: Dictionary = w.varanda.pontos
-	testar(luzes.size()==6,"Seis fachadas registradas")
+	var esperadas := ["casa","galinheiro","casa_teo","mercearia","padaria","moinho","apiario"]
+	testar(luzes.size()==esperadas.size() and luzes.has_all(esperadas),"Sete fachadas distintas, incluindo o apiário")
 	testar(luzes.casa.luz.texture == luzes.galinheiro.luz.texture and luzes.casa.luz.material == luzes.mercearia.luz.material,"Perfil e material compartilhados")
 	var original: Dictionary = s.para_dict()
 	await foto("dia")
@@ -56,11 +57,11 @@ func rodar() -> void:
 	s.minute=1200
 	w.atualizar(0.0)
 	testar(not luzes.mercearia.luz.visible and not luzes.mercearia.janela.visible,"Fechamento da loja")
-	for id in ["padaria","moinho"]:
+	for id in ["padaria","moinho","apiario"]:
 		testar(luzes[id].luz.visible and luzes[id].janela.visible,"Atendimento até 22h "+id)
 	s.minute=1320
 	w.atualizar(0.0)
-	for id in ["padaria","moinho"]:
+	for id in ["padaria","moinho","apiario"]:
 		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Posto fechado "+id)
 	s.minute=1350
 	var antes := await foto("noite_sem_luz",false)

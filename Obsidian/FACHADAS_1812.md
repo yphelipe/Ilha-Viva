@@ -53,3 +53,7 @@ O [perfil bruto](producao/fachadas1812/qa/contorno_png.txt) detectou duas aproxi
 ## Fila artística
 
 [Triagem do traço](producao/fachadas1812/qa/check_traco.txt) ainda marca nove exteriores para revisão em cena, incluindo a composição de várias camadas da tinturaria. Rever primeiro Entreposto, Casa de Cura e estufim. Restam também secagem, trançado, cabana, ruína e estufa particular. Não há outra fachada integral validada e livre que sirva ao mesmo uso sem repetir prédio, voltar a um descarte ou quebrar prévias de obra. Os nove alertas de interiores incluem bases antigas de salas compostas. Conferir a cena efetivamente exibida antes de decidir substituição. Preservados os testes físicos e os aceites anteriores ainda abertos. Sem merge.
+
+### Regressão de luz de serviço
+
+A CI de fb2e80cb parou em MM40B. O ensaio antigo exigia seis pontos mesmo depois de registrar o sétimo no apiário. A reprodução em janela 1152×648 falhou uma vez em 41 verificações. A prova agora exige os sete IDs exatos, inclui a janela e a luz do apiário no expediente e no fechamento e passou em 43/43. Preservados os testes de transição para o interior, galinheiro ampliado, amanhecer e pixels iluminados. Somente teste e documentação mudaram após a exportação. O jogo é o mesmo de 88fcf41c.
