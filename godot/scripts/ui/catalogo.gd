@@ -61,7 +61,7 @@ func _monta(msg: String) -> void:
 	for e in entradas:
 		var id: String = String(e.id)
 		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "tile_" + id, _consultar.bind(id))
-		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA
+		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA and id not in sim.REFORMAS
 		tile.mostrar(_dados_tile(e))
 		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id), true, true)
 		b.name = "item_" + id
@@ -70,6 +70,9 @@ func _monta(msg: String) -> void:
 			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
 		if e.has("bloqueio_rotulo"):
 			b.text = "Zebu: " + String(e.bloqueio_rotulo) if id == "zebu" else String(e.bloqueio_rotulo)
+		if id in sim.REFORMAS:
+			var obra: Dictionary = sim.previa_reforma(id)
+			b.text = "%s   ·   Ver obra" % obra.nome
 		if id in sim.ENCOMENDAS_MERCEARIA:
 			var ficha: Dictionary = sim.previa_animal(id)
 			var pista := "Ver abrigo"
@@ -112,6 +115,8 @@ func _consultar(id: String) -> void:
 	# A ficha só abre após o slot concluir o toque. O ícone nunca confirma.
 	if id in sim.ENCOMENDAS_MERCEARIA and _oferta.is_empty():
 		_ficha.call_deferred(id)
+	elif id in sim.REFORMAS and _oferta.is_empty():
+		_reforma.call_deferred(id)
 
 func _dados_tile(e: Dictionary) -> Dictionary:
 	var id: String = String(e.id)
@@ -132,6 +137,9 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:
+	if id in sim.REFORMAS:
+		_reforma(id)
+		return
 	if id in sim.ENCOMENDAS_MERCEARIA:
 		_ficha(id)
 		return
@@ -154,7 +162,7 @@ func _atualiza() -> void:
 	ouro.text = "%d moedas" % sim.gold
 	for i in range(botoes.size()):
 		var e: Dictionary = entradas[i]
-		if String(e.id) in sim.ENCOMENDAS_MERCEARIA:
+		if String(e.id) in sim.ENCOMENDAS_MERCEARIA or String(e.id) in sim.REFORMAS:
 			# A consulta continua disponível mesmo se a compra está bloqueada.
 			botoes[i].disabled = false
 			continue
@@ -169,7 +177,15 @@ func fechar_menu() -> void:
 	queue_free()
 
 func _marcar_botoes() -> void:
-	if modo != "mercearia" or not OS.is_debug_build() or not OS.has_feature("android"):
+	if not OS.is_debug_build() or not OS.has_feature("android"):
+		return
+	if modo == "oficina":
+		for b: Button in painel.find_children("*","Button",true,false):
+			if not b.disabled and b.name in ["item_mel_casa","item_mel_cozinha","cancelar_reforma","confirmar_reforma","voltar_reforma"]:
+				var xy:=Vector2i((b.get_global_rect().get_center()*2).round())
+				print("ILHA_VIVA_OBRA ",b.name," ",xy.x," ",xy.y)
+		return
+	if modo != "mercearia":
 		return
 	for b: Button in painel.find_children("*","Button",true,false):
 		if b.disabled or b.name not in ["item_galinha","item_zebu","seguinte","anterior","fechar","cancelar_animal","confirmar_animal","voltar_animal"]:
@@ -255,3 +271,49 @@ func _confirmar_animal() -> void:
 	_ficha(oferta.id,true)
 	if OS.is_debug_build() and OS.has_feature("android"):
 		print("ILHA_VIVA_ANIMAL_PAGO ",oferta.id)
+
+func _reforma(id: String, recibo := {}, erro := "") -> void:
+	var paga := not recibo.is_empty()
+	var p: Dictionary = recibo if paga else sim.previa_reforma(id)
+	if p.is_empty():
+		_monta("Confira as obras disponíveis.")
+		return
+	_oferta = {} if paga else p
+	_painel(Vector2(338,211))
+	painel.name = "recibo_reforma" if paga else "previa_reforma"
+	var data := "%s %d" % [Defs.ESTACOES[sim.estacao(p.chegada)],sim.dia_da_estacao(p.chegada)]
+	var restante: int = p.saldo - p.preco
+	var troco := "Saldo após pagar   %d" % restante if restante >= 0 else "Faltam %d moedas" % -restante
+	var req := "Sem nível mínimo"
+	if p.nivel:
+		var oficio := "Agricultura" if p.pericia == "agricultura" else "Culinária"
+		req = "%s   %d  /  %d exigido" % [oficio,p.atual,p.nivel]
+	var linhas := [
+		["Obra encomendada" if paga else "Orçamento de Bento", VERDE if paga else CLARO],
+		["%s   →   %s" % [p.anterior,p.nome], DOURADO],
+		["Amanhã ao acordar   ·   "+data, CLARO],
+		[p.ganho, VERDE], [p.detalhe, CLARO],
+		[req, ALERTA if p.atual<p.nivel else CLARO],
+		[("Pago   %d moedas    ·    Saldo   %d" % [p.preco,sim.gold]) if paga else ("Custo   %d moedas    ·    Saldo   %d" % [p.preco,p.saldo]), DOURADO],
+		["A obra já está salva." if paga else (troco if erro.is_empty() else erro), VERDE if paga or (erro.is_empty() and restante>=0) else ALERTA]]
+	for i in linhas.size():
+		Estilo.rotulo(painel,fonte,Vector2(16,13+19*i),linhas[i][0],linhas[i][1])
+	var voltar := Estilo.botao(painel,fonte,Vector2(16,169),Vector2(114,28),"Voltar" if paga else "Cancelar",_monta.bind(""),false,true)
+	voltar.name = "voltar_reforma" if paga else "cancelar_reforma"
+	if not paga:
+		var confirmar := Estilo.botao(painel,fonte,Vector2(160,169),Vector2(162,28),"Pagar %d moedas" % p.preco,_confirmar_reforma,false,true)
+		confirmar.name = "confirmar_reforma"
+		confirmar.disabled = not p.ok
+	_marcar_botoes()
+
+func _confirmar_reforma() -> void:
+	if not _oferta.get("ok",false):
+		return
+	var p := _oferta
+	_oferta = {}
+	var r: Dictionary = sim.pagar_reforma(p,modo,salvar_animal)
+	if not r.ok:
+		_reforma(p.id,{}, "Falha ao salvar. Sem cobrança." if r.motivo=="falha_save" else "Confira a oferta e o atendimento.")
+		return
+	comprado.emit()
+	_reforma(p.id,p)

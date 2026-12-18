@@ -795,7 +795,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			_abrir_catalogo("oficina")
 			return
 		if String(r.tipo) == "lar":
-			_abrir_menu("lar")
+			_abrir_menu("reformas" if r.get("obras",false) else "lar")
 			return
 		if String(r.tipo) == "encontro":
 			var cena := preload("res://scripts/ui/encontro_ui.gd").new()
@@ -1268,7 +1268,15 @@ func _novo_dia() -> void:
 		hud.recado("Galinha no terreiro · leve ração" if aves == 1 else "%d galinhas no terreiro · leve ração" % aves)
 	if zebus > 0:
 		hud.recado("Zebu na campina leste" if zebus == 1 else "%d zebus na campina leste" % zebus)
-	if recebidos.size() > int(aves > 0) + int(zebus > 0):
+	var obras := 0
+	for id in FarmSim.REFORMAS:
+		if recebidos.has(id):
+			var area: String = id.substr(4)
+			var nivel: int = sim.prog.nivel_mel(area)
+			var deg: Dictionary = Defs.MELHORIAS[area].niveis[nivel]
+			hud.recado("%s · %s" % [deg.nome, "pratos +%d%%" % deg.prato if area == "cozinha" else "sono tarde %d%%" % deg.sono])
+			obras += 1
+	if recebidos.size() > int(aves > 0) + int(zebus > 0) + obras:
 		hud.recado("Suas compras chegaram")
 	if sim.perdas_estacao > 0:
 		hud.recado("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao)

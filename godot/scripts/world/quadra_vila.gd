@@ -21,6 +21,8 @@ var bancadas:Array[Sprite2D]=[]
 const Pesca=preload("res://scripts/sim/pescadores.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 var anteparos: Array[Sprite2D]=[]
+var setores := {}
+var setor_anterior: Array = []
 var jardim: Array[Sprite2D]=[]
 
 # Deslocamentos em pixels nativos a partir da esquerda e do chão da fachada.
@@ -209,6 +211,20 @@ func montar(w:Object):
 	# Pequenas espécies do corredor não participam da oclusão das copas.
 	for id in ["hibisco_v3","hibisco_v4","hibisco_v5","banana_v1","banana_v2","cafe_v0","cafe_v1","cafe_v2","cafe_v3","varb2"]:
 		jardim.append(corpo(w,id))
+	# Há edifícios até a Encosta. Manter o retângulo nativo e a regra
+	# específica de cada grupo, consultando só o setor dos pés.
+	setores.clear()
+	setor_anterior = []
+	for sp in bancadas+anteparos+jardim:
+		var canto:Vector2=sp.position+sp.get_parent().position
+		var tamanho:Vector2=sp.texture.get_size()
+		var inicio:=Vector2i((canto-Vector2(8,44))/128.0)
+		var fim:=Vector2i((canto+tamanho+Vector2(8,8))/128.0)
+		for y in range(inicio.y,fim.y+1):
+			for x in range(inicio.x,fim.x+1):
+				var k:=Vector2i(x,y)
+				if not setores.has(k): setores[k]=[[],[],[]]
+				setores[k][0 if sp in bancadas else (1 if sp in anteparos else 2)].append(sp)
 
 func atualizar(s:Object):
 	if not is_instance_valid(veneziana):
@@ -229,21 +245,27 @@ func atualizar(s:Object):
 	# A peça do pai só volta ao varal depois da entrega. As redes da
 	# casa seguem no varal até a leitura da carta de Teo.
 	rede.visible=Pesca.fase(s) in [Pesca.CONVITE,Pesca.FEITO] and s.clima!="chuva"
-	for base in bancadas:
+	recado.visible=not s.pedido_ativo().is_empty()
+	var setor:Array=setores.get(Vector2i(s.pos/128.0),[])
+	if not is_same(setor,setor_anterior):
+		for lista in setor_anterior:
+			for sp in lista: sp.modulate.a=1.0
+		setor_anterior=setor
+	if setor.is_empty():return
+	for base:Sprite2D in setor[0]:
 		# O PNG pode avançar sobre a soleira só com pixels transparentes.
 		# Usar a linha física do prédio para a oclusão, não o fim da imagem.
 		var apoio:Vector2=base.get_parent().position
 		var d:Vector2=s.pos-base.position-apoio
 		var atras:bool=d.y>6 and s.pos.y<apoio.y
 		base.modulate.a=0.32 if atras and d.x>=-6 and d.x<=base.texture.get_width()+6 else 1.0
-	recado.visible=not s.pedido_ativo().is_empty()
 	# A cabeça passa atrás do telheiro antes de os pés saírem da fileira.
-	for sp in anteparos:
+	for sp:Sprite2D in setor[1]:
 		var pe:Vector2=sp.position+sp.get_parent().position+Vector2(sp.texture.get_width()*0.5,sp.texture.get_height())
 		var d:Vector2=pe-s.pos
 		var cobre:=d.y>0 and d.y<44 and absf(d.x)<sp.texture.get_width()*0.5+5
 		sp.modulate.a=0.38 if cobre else 1.0
-	for sp in jardim:
+	for sp:Sprite2D in setor[2]:
 		var pe:Vector2=sp.position+sp.get_parent().position+sp.texture.get_size()*Vector2(0.5,1)
 		var d:Vector2=pe-s.pos
 		var cobre:=d.y>=0 and d.y<sp.texture.get_height() and absf(d.x)<sp.texture.get_width()*0.5+4

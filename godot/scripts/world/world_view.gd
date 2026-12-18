@@ -490,6 +490,7 @@ func iniciar(s: Object) -> void:
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
 		varanda.incluir(String(o.id),sp)
+		if o.id=="casa": reformas.varanda(sp)
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:
 			_aloes.append({"no": no, "sp": sp, "id": String(o.id), "f1": tx, "f2": f2_aloe, "pe": sp.position + Vector2(w * 0.5, h)})
@@ -1538,15 +1539,16 @@ func _atualizar_mira_solo() -> void:
 
 var gesto_horta := preload("res://scripts/world/gesto_horta.gd").new()
 var janela := preload("res://scripts/world/janela_view.gd").new()
+var reformas := preload("res://scripts/world/reformas_lar.gd").new()
 
 ## Só as flores dependem exclusivamente do dia e das coletas.
 ## A copa e o estágio da árvore podem mudar no próprio dia de colheita.
 func _atualizar_safra() -> void:
-	var estado := [sim.lay, sim.day, sim.flores_colhidas]
-	if estado != _safra_vista:
-		_safra_vista = estado.duplicate(true)
-		for i in range(_flores.size()):
-			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
+	var estado := [sim.lay, sim.day, sim.flores_colhidas, sim.prazo_pomar()]
+	if estado == _safra_vista: return
+	_safra_vista = estado.duplicate(true)
+	for i in range(_flores.size()):
+		_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
 	for pm in _pomares:
 		var com: bool = sim.fruta_disponivel(String(pm.id))
 		var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
@@ -1561,6 +1563,7 @@ func atualizar(dt: float) -> void:
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
 	fornada.atualizar(sim,dt)
+	reformas.atualizar(sim)
 	rota.atualizar(sim)
 	serra_view.atualizar(sim,dt)
 	encosta_view.atualizar(sim)
@@ -1645,7 +1648,9 @@ func atualizar(dt: float) -> void:
 	# Preservar a silhueta sob a luz fria, sem clarear o cenário ou a sombra.
 	var leitura:=1.0+0.60*(1.0-smoothstep(0.38,0.78,c.g)) if sim.loc=="fazenda" else 1.0
 	jogador.self_modulate=Color(leitura,leitura,leitura)
-	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
+	# mostrar_local já desliga todas as luzes de dentro na saída.
+	if not _exterior_visivel():
+		LuzesLocais.atualizar(_luzes_locais, sim.loc, false, sim.minute)
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
@@ -1882,6 +1887,7 @@ func _no_sala(loc: String) -> Node2D:
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
+			reformas.sala(no)
 	no.visible = false
 	_salas_nodes[loc] = no
 	return no
@@ -2050,13 +2056,16 @@ func _atualiza_galinhas(dt: float) -> void:
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
 		g.no.visible = _exterior_visivel() and i < _bando.birds.size() and not _bando.birds[i].abrigada
-		if i >= _bando.birds.size():
+		if not g.no.visible and (sim.loc!="aviario" or i>=_bando.birds.size()):
+			g.anterior=Vector2.ZERO
+			g.pata=-1
 			continue
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
 		var pousada:bool=ave.abrigada and sim.loc=="aviario"
 		g.no.z_index=1 if pousada else 0
+		g.no.get_child(0).visible=not pousada
 		if pousada:
 			g.no.visible=true
 			g.no.position=aviario.apoio_poleiro(i)

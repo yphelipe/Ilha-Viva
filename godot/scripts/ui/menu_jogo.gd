@@ -163,6 +163,7 @@ func _ir(id: String) -> void:
 		"hoje": _hoje()
 		"encontros": _encontros()
 		"lar": _lar()
+		"reformas": _reformas()
 		"refugios": _refugios()
 		"vola": _circuito(0)
 		"tovo": _circuito(1)
@@ -1677,6 +1678,35 @@ func _acao_lar(acao: String) -> void:
 	else:
 		status.text = "Falta uma muda seca." if acao=="plantar" else "Confira a mesa, a energia e a mochila."
 
+## A mesa serve para planejar, sem comprar de longe. Inclusive quando a
+## família usa a mesa, o acesso à mesma consulta permanece no painel Lar.
+func _reformas() -> void:
+	var ouro := Color(1,0.86,0.45)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Minha casa   ·   %d moedas" % sim.gold,ouro)
+	for i in 2:
+		var id: String = sim.REFORMAS[i]
+		var area := id.substr(4)
+		var nivel: int = sim.prog.nivel_mel(area)
+		var lista: Array = Defs.MELHORIAS[area].niveis
+		var y := 21+i*70
+		var efeito := "Energia às 2h   %d%%" % lista[nivel].sono if i==0 else "Pratos   +%d%%" % lista[nivel].prato
+		if i==1 and lista[nivel].extra: efeito+="   ·   fabricação +1"
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s   ·   %s" % [lista[nivel].nome,efeito],Color("c6efa4"))
+		var proxima := "Todas as etapas concluídas"
+		var dica := ""
+		if sim.entregas.has(id):
+			proxima="Já paga   ·   %s chega amanhã" % lista[nivel+1].nome
+		elif nivel+1<lista.size():
+			var p:Dictionary=sim.previa_reforma(id)
+			proxima="%s   ·   %d moedas   ·   entrega amanhã" % [p.nome,p.preco]
+			if p.preco>sim.gold:dica="Faltam %d moedas   " % (p.preco-sim.gold)
+			if p.nivel>p.atual:dica+=("Agricultura" if i==0 else "Culinária")+" %d/%d" % [p.atual,p.nivel]
+			if dica.is_empty():dica=p.ganho
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+16),proxima).name="etapa_"+area
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+32),dica,ouro)
+	Estilo.botao(corpo,fonte,Vector2(0,166),Vector2(182,26),"Rota à oficina de Bento",_guiar.bind("oficina"),false,true).name="ir_bento"
+	Estilo.botao(corpo,fonte,Vector2(202,166),Vector2(128,26),"Família",_ir.bind("lar"),false,true).name="voltar_lar"
+
 func _lar() -> void:
 	var st: Dictionary = sim.prog.stats
 	var ouro := Color(1,0.86,0.45)
@@ -1730,7 +1760,8 @@ func _lar() -> void:
 			if dias>0:
 				pista = "Adoção opcional após mais %d dia(s) de convivência." % dias
 			Estilo.rotulo(corpo,fonte,Vector2(0,95),pista,ouro)
-	Estilo.botao(corpo,fonte,Vector2(4,168),Vector2(120,22),"Vila",_ir.bind("encontros"),false)
+	Estilo.botao(corpo,fonte,Vector2(4,168),Vector2(120,22),"Vila",_ir.bind("encontros"),false,true)
+	Estilo.botao(corpo,fonte,Vector2(138,168),Vector2(158,22),"Reformas da casa",_ir.bind("reformas"),false,true).name="ver_reformas"
 
 func _refugios() -> void:
 	_botao_circuitos(Vector2(286,169))

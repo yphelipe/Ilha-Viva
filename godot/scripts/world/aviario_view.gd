@@ -130,12 +130,19 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	var patas:Sprite2D=g.patas
 	var delta:float=g.anterior.distance_to(ave.pos)
 	g.anterior=ave.pos
-	if delta<5: g.andou+=delta
+	# Não acumular viagens entre o pátio e o poleiro, nem continuar
+	# sobre uma pata quando a rota parou diante de outro animal.
+	var move:bool=not pousada and ave.estado=="andando" and delta>0.001 and delta<5
+	if move:
+		g.andou=fposmod(g.andou+delta,10.0)
+	elif pousada or delta>=5 or ave.estado!="andando":
+		g.andou=0.0
 	var passo:=int(g.andou/2.5)%4
-	var anda:bool=not pousada and ave.estado=="andando" and passo%2==1
+	var anda:bool=move and passo%2==1
 	var bica:=not pousada and impulso>0 and sin(impulso*14.0+ave.id)>0
 	corpo.region_enabled=anda or pousada or bica
 	patas.visible=anda or bica
+	if not anda:g.pata=-1
 	if not corpo.region_enabled: return
 	if pousada:
 		# A respiração levanta a cabeça, mantendo a base sobre a madeira.
@@ -150,6 +157,14 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	if not anda: x=3
 	patas.region_rect=Rect2(x,10,largura,2)
 	patas.position=corpo.position+Vector2(11-x-largura if corpo.flip_h else x,10)
+	if anda and not bica:
+		# Apoiar a pata sobre a mesma coluna de solo durante o passo curto.
+		if g.get("pata",-1)!=x:
+			g.marca=g.no.position.x
+		g.pata=x
+		patas.position.x+=clampf(g.marca-g.no.position.x,-1,1)
+	else:
+		g.pata=-1
 	if bica:
 		corpo.position+=Vector2(-1 if corpo.flip_h else 1,1)
 

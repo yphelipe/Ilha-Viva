@@ -30,6 +30,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-18T14:33-03:00 · c3da2176
+
+Codex M12 • Casa e cozinha. Comparar a mesma entrada e os efeitos das cinco reformas, confirmar a proposta de Bento, cozinhar com colheita da carreira e testar recarga nas duas aberturas. Medir caminhada contra c3da2176 e revisar apoio dos animais. Referências 26, 41, 38, 48 e 51. Wiki Farmhouse e Cooking indisponíveis (403). Manter M11 parcial e trava de pedidos.
+
 ### 2026-12-17T21:44-03:00 · e1fa21a5
 
 PR #42 • custo zero a partir de e1fa21a5. Preservar 1,6 sem retomada automática. Referências 03/12/24/48/51/52, casa_d, rascunhos 2da1896c. Preservar a orientação por porta, luz de serviço e rotinas de alimentação. Conferir sobreposição, pisos e custo de desenho na marcha, os 18 alertas em cena, reabertura de saves de base e identidade das criações. Comparar quadros em pares.

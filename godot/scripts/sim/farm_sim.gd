@@ -1140,6 +1140,8 @@ func contexto() -> Dictionary:
 			return {"tipo":"conversar","rotulo":"Conversar com Teo","ok":true,"morador":"teo"}
 		if Lar.mesa(self) and (Lar.juntos(self) or prog.stats.has(Lar.FILHA)):
 			return {"tipo":"lar","rotulo":"Mesa da família","ok":true}
+		if Lar.mesa(self):
+			return {"tipo":"lar","rotulo":"Reformas da casa","ok":true,"obras":true}
 		if lay.sala_cama(c):
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		if lay.sala_fogao(c):
@@ -1812,7 +1814,9 @@ func usar() -> Dictionary:
 			if not _receber("adubo", int(composto.pronto)):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Compostagem.recolher(composto)
-		"lar", "encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
+		"lar":
+			return ctx
+		"encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -2902,12 +2906,51 @@ func _falando_com_teo() -> bool:
 	var c: Dictionary = contexto()
 	return String(c.get("tipo", "")) == "conversar" and String(c.get("morador", "")) == "teo" and bool(c.get("ok", false))
 
+const REFORMAS := ["mel_casa","mel_cozinha"]
+
+## A ficha pertence a um único degrau, dia e saldo. Uma ficha antiga nunca
+## autoriza a etapa seguinte, nem após a entrega ou a reabertura do jogo.
+func previa_reforma(id: String) -> Dictionary:
+	if id not in REFORMAS or entregas.has(id):
+		return {}
+	var area := id.substr(4)
+	var deg: Dictionary = prog.proximo_degrau(area)
+	if deg.is_empty():
+		return {}
+	var etapa: int = prog.nivel_mel(area)
+	var antes: Dictionary = Defs.MELHORIAS[area].niveis[etapa]
+	var pericia := String(deg.get("pericia", ""))
+	var requisito := int(deg.get("nivel", 0))
+	var atual := nivel(pericia) if pericia != "" else 0
+	var custo := int(deg.preco)
+	var ganho: String
+	var detalhe: String
+	if area == "casa":
+		ganho = "Energia ao virar a noite   %d%% → %d%%" % [antes.sono, deg.sono]
+		detalhe = "Ao desmaiar às 2h, depois da entrega."
+	else:
+		ganho = "Energia dos pratos   +%d%% → +%d%%" % [antes.prato, deg.prato]
+		detalhe = "Fabricação rende +1 unidade por lote." if deg.extra else "Mais fôlego ao comer um prato."
+	return {"id":id, "etapa":etapa, "nome":deg.nome, "anterior":antes.nome,
+		"saldo":gold, "preco":custo, "chegada":day+1, "atual":atual,
+		"pericia":pericia, "nivel":requisito, "ganho":ganho, "detalhe":detalhe,
+		"ok":gold >= custo and atual >= requisito}
+
+func pagar_reforma(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
+	var id := String(previa.get("id", ""))
+	if modo not in ["geral","oficina"] or previa.is_empty() or previa != previa_reforma(id):
+		return {"ok":false,"motivo":"pedido_alterado"}
+	return _pagar_e_salvar(id, modo, {}, salvar_agora)
+
 ## Confirma com a mesma cotação que o jogador viu. O registro da compra e o
 ## save precisam ter o mesmo resultado, inclusive se _ev liberar uma recompensa.
 func pagar_animal(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
 	var id := String(previa.get("id", ""))
 	if id not in ENCOMENDAS_MERCEARIA or modo not in ["geral", "mercearia"]:
 		return {"ok": false, "motivo": "pedido_alterado"}
+	return _pagar_e_salvar(id, modo, previa, salvar_agora)
+
+func _pagar_e_salvar(id: String, modo: String, previa: Dictionary, salvar_agora: Callable) -> Dictionary:
 	var saldo := gold
 	var pedidos := entregas.duplicate()
 	var lojas := compras_lojas.duplicate()

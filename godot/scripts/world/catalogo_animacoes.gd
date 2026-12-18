@@ -30,16 +30,26 @@ static func espelha(id: String, facing: String) -> bool:
 	var base: String = String(ator(id).get("lado_base", ""))
 	return base != "" and d in ["east", "west"] and d != base
 
+# O catálogo é imutável durante a partida. Duração, fase e quadro
+# consultam a mesma direção várias vezes por atualização.
+static var _clips := {}
+static var _repousos := {}
+
 static func clip(id: String, estado: String, facing: String) -> Dictionary:
 	if estado == "":
 		return {}
+	var chave := id + "/" + estado + "/" + facing
+	if _clips.has(chave): return _clips[chave]
 	var d: String = direcao(id, facing)
 	var clips: Dictionary = ator(id).get("clips", {})
 	for nome in [estado + "_v2", estado]:
 		var c: Dictionary = clips.get(nome, {})
 		var frames: Array = c.get("direcoes", {}).get(d, [])
 		if not frames.is_empty():
-			return {"frames": frames, "fps": float(c.fps), "loop": bool(c.loop), "modo": String(c.modo)}
+			var dados_clip := {"frames": frames, "fps": float(c.fps), "loop": bool(c.loop), "modo": String(c.modo)}
+			dados_clip.make_read_only()
+			_clips[chave] = dados_clip
+			return dados_clip
 	return {}
 
 static func quadros(id: String, estado: String, facing: String) -> Array:
@@ -52,7 +62,10 @@ static func duracao(id: String, estado: String, facing: String) -> float:
 	return float(c.frames.size()) / float(c.fps)
 
 static func repouso(id: String, facing: String) -> Texture2D:
-	var k: String = String(ator(id).get("idle", {}).get(direcao(id, facing), ""))
+	var chave := id + "/" + facing
+	if not _repousos.has(chave):
+		_repousos[chave] = String(ator(id).get("idle", {}).get(direcao(id, facing), ""))
+	var k: String = _repousos[chave]
 	return Art.tex(k) if k != "" else null
 
 static func por_indice(id: String, estado: String, facing: String, indice: int) -> Texture2D:

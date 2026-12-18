@@ -39,7 +39,12 @@ func abrir(s: Object, f: Font) -> void:
 	var alt: float = ALT
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
-	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
+	var nivel: int = sim.prog.nivel_mel("cozinha")
+	var titulo := "Fogão e bancada"
+	if nivel > 0:
+		titulo = "%s   ·   pratos +%d%%" % [Defs.MELHORIAS.cozinha.niveis[nivel].nome,sim.prog.bonus_prato()]
+		if sim.prog.extra_fabricacao(): titulo += "   ·   fabricação +1"
+	Estilo.rotulo(painel, fonte, Vector2(14, 10), titulo)
 	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e venda simulada", Color(1, 0.86, 0.45))
 	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _trocar_aba("cozinhar"), false).name = "cat_cozinhar"
 	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _trocar_aba("fabricar"), false).name = "cat_fabricar"
@@ -136,7 +141,7 @@ func _ir(cat: String) -> void:
 			acao = "Aprender"
 		if flex:
 			acao = "Ver preparo"
-		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), acao, func() -> void: _cozinhar(id), false)
+		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), acao, func() -> void: _cozinhar(id), false, true)
 		botoes[id].tooltip_text = "Disponível: até %d lote(s)" % int(plano.get("maximo",0))
 		botoes[id].name = "cozinhar_" + id
 		y += PASSO
@@ -198,8 +203,8 @@ func _mostrar_flex(id: String) -> void:
 	var l: Label = Estilo.rotulo(lista,fonte,Vector2(14,88),msg,verde if flex_plano.ok else Color(1,0.65,0.55))
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.size.x = 396
-	Estilo.botao(lista,fonte,Vector2(14,101),Vector2(112,18),"Voltar",func() -> void: _ir(aba),false).name = "flex_voltar"
-	var bt: Button = Estilo.botao(lista,fonte,Vector2(258,101),Vector2(152,18),"Confirmar produção",_confirmar_flex,false)
+	Estilo.botao(lista,fonte,Vector2(14,101),Vector2(112,18),"Voltar",func() -> void: _ir(aba),false,true).name = "flex_voltar"
+	var bt: Button = Estilo.botao(lista,fonte,Vector2(258,101),Vector2(152,18),"Confirmar produção",_confirmar_flex,false,true)
 	bt.name = "flex_confirmar"
 	bt.disabled = not flex_plano.ok
 
