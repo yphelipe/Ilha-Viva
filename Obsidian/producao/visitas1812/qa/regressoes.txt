@@ -1,0 +1,21 @@
+VARANDA_MM40B checks=93 falhas=0
+SOMBRAS_M09 formas=78 chamadas=[156, 78] erro=0.0
+SOMBRAS_M09_OK
+SENTIDOS 20
+PISTAS_ILHA checks=214 falhas=0
+MATA_BAOBAS_OK
+COMPOSICAO_VILA_OK
+APOIO_CENARIO_OK
+ESTACOES_MUNDO_OK
+CENTRO_ILHA travessias=120 passos=5760 laterais=24 retomadas=8 falhas=0
+VALE_ILHA casos=292 falhas=0
+Safra e HUD 2318 verificações, 0 erros
+PROPRIEDADE_19 alvos=20 trocas=24 falhas=0
+FACHADAS_OK feminino fotos=25
+M11_CRIACAO feminino aves=8 passos=258 toques=41 recargas=2
+FACHADAS_OK masculino fotos=25
+M11_CRIACAO masculino aves=8 passos=258 toques=41 recargas=2
+masculino/casa.json: OK
+masculino/rua.json: OK
+masculino/moega.json: OK
+LEGADO19_QUATRO_ROTAS_OK

@@ -1,0 +1,13 @@
+APK atual	bytes=41932343 faltam=358067657 destinos=50 guia=52 pedidos=49 tecnicas=30 cancoes46=6 faltam40=0 internet=False sha256=cc565707e62c0802f5ba744bca6480839bfc501c367ff01e49bd21213cb0de4d arte=835041 audio=10285193 dados=65330 scripts=1308701 arte_sha=2f8b91e81f244796b26ac4c436969a8a73ffa57aebfd3d771015a4b89ebb83b8 audio_sha=62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe
+APK ARM64	41932343 bytes SHA256 cc565707e62c0802f5ba744bca6480839bfc501c367ff01e49bd21213cb0de4d
+Android M10	M10_ANDROID_OK masculino vida_livre save=a7b47dcdaa377c360ae3d6dd7fc5c0d28dd6e5f983955a28a8ab6eb60c2cb49d cancelou ambas, toque duplo, 1652→1352→252, sem saldo, reabriu na véspera e após entrega, terreiro 1 galinha e pasto 1 zebu
+Android M10	M10_ANDROID_OK feminino historia save=0bea89d4a098bc6f8af1b77b0f250482cfde1d76820abf1263094b3f2e8fb7bd cancelou ambas, toque duplo, 1652→1352→252, sem saldo, reabriu na véspera e após entrega, terreiro 1 galinha e pasto 1 zebu
+Etapas Android M10	atual marcha OK janelas=18/18 quadros=270 p50/p95 ms controlador=10.385/22.212 preparo=0.371/2.757 desenho=169.9485/523.252
+Etapas Android M10	atual titulo OK janelas=3/3 quadros=360 p50/p95 ms controlador=0.084/0.158 preparo=0.114/0.246 desenho=70.3155/79.56
+Etapas Android M10	fb2e80cb marcha OK janelas=18/18 quadros=263 p50/p95 ms controlador=10.201/20.93 preparo=0.367/3.461 desenho=171.752/522.276
+Etapas Android M10	fb2e80cb titulo OK janelas=3/3 quadros=360 p50/p95 ms controlador=0.0805/0.121 preparo=0.111/0.207 desenho=70.2995/88.204
+Perfil Android M10	atual | mediana/p95 processo→READY 10212.5/10949 ms n=6 | READY→1º quadro 4556.5/4987 ms n=6 | Continuar→fazenda 358/366 ms n=3
+Perfil Android M10	atual | mediana/p95 processo→1º quadro 14700.0/15833 ms n=6 | medianas p50/p95 título 72.41/82.65 ms n=360 | marcha aquecida 178.34/292.67 ms n=252 em 18 trechos draws=258.0 | SurfaceFlinger parado indisponível
+Perfil Android M10	fb2e80cb | mediana/p95 processo→READY 9996.5/19703 ms n=6 | READY→1º quadro 4617.0/12087 ms n=6 | Continuar→fazenda 467/498 ms n=3
+Perfil Android M10	fb2e80cb | mediana/p95 processo→1º quadro 14520.5/31790 ms n=6 | medianas p50/p95 título 72.14/112.66 ms n=360 | marcha aquecida 179.81/291.98 ms n=245 em 18 trechos draws=265.0 | SurfaceFlinger parado indisponível
+M10 APK vs fb2e80cb	41911676 → 41932343 bytes (+0.020667 MB, +0.0493%) áudio idêntico, arte idêntica=True

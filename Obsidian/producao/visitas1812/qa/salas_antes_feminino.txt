@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SALA mercearia_dia_1x (136.0, 174.0) 12:00 (240.0, 128.0) (416, 224)
+SALA mercearia_noite_1x (136.0, 174.0) 21:00 (240.0, 128.0) (416, 224)
+SALA teo_dia_1x (72.0, 126.0) 12:00 (144.0, 128.0) (288, 224)
+SALA teo_noite_1x (72.0, 126.0) 21:00 (144.0, 128.0) (288, 224)
+SALA oficina_dia_1x (184.0, 142.0) 12:00 (240.0, 128.0) (416, 224)
+SALA oficina_noite_1x (184.0, 142.0) 21:00 (240.0, 128.0) (416, 224)
+SALA trancado_dia_1x (120.0, 142.0) 12:00 (168.0, 80.0) (336, 160)
+SALA trancado_noite_1x (120.0, 142.0) 21:00 (168.0, 80.0) (336, 160)
+SALA secagem_dia_1x (120.0, 142.0) 12:00 (144.0, 80.0) (288, 160)
+SALA secagem_noite_1x (120.0, 142.0) 21:00 (144.0, 80.0) (288, 160)
+SALA remendos_dia_1x (120.0, 142.0) 12:00 (152.0, 96.0) (304, 192)
+SALA remendos_noite_1x (120.0, 142.0) 21:00 (152.0, 96.0) (304, 192)
+SALA tinturaria_dia_1x (104.0, 142.0) 12:00 (152.0, 80.0) (304, 160)
+SALA tinturaria_noite_1x (104.0, 142.0) 21:00 (152.0, 80.0) (304, 160)
+SALA estufa_dia_1x (104.0, 142.0) 12:00 (112.0, 80.0) (224, 160)
+SALA estufa_noite_1x (104.0, 142.0) 21:00 (112.0, 80.0) (224, 160)
+SALA celeiro_dia_1x (120.0, 142.0) 12:00 (120.0, 80.0) (240, 160)
+SALA celeiro_noite_1x (120.0, 142.0) 21:00 (120.0, 80.0) (240, 160)
+INTERIORES_TRACO_OK feminino

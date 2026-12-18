@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M11 · Criação e diversidade**
+**Próxima missão: M12 · Casa e cozinha**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 8 parcial · 22 a fazer · 32 no total
+2 OK · 9 parcial · 21 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -20,6 +20,7 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
 - **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
+- **M11 · Criação e diversidade** · Diversidade de espécies com arte própria, acompanhar o crescimento sem acelerar estados e validar venda, reprodução aplicável e animações por espécie. Manter aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 
 ## Direção e diagnóstico
 
@@ -129,10 +130,15 @@ Registro de 2026-12-17 · 4f451fce
 - A. M10_CELEIRO_E_PASSADA.md · Celeiro nas três cenas, porta dupla e entrega única nas duas carreiras. Dia 147 com seis aves e duas baias ocupadas após reabrir.
 - B. Passada por distância, apoio mediano aparente 7,07 → 0 px, p95 8,50 → 1,50. Percurso casa, horta, cocho, silo, pasto e retorno noturno. Cinco artes integradas.
 
-### M11 · Criação e diversidade · A FAZER
+### M11 · Criação e diversidade · PARCIAL
 
 - A. Conferir espécies previstas no GDD, abrigo, alimentação, crescimento e vínculo. Conferir o mesmo animal no pasto e no abrigo, respeitando seu estado e identidade.
 - B. Validar produção, reprodução aplicável, venda, rotinas e animações por espécie. Alimentar dentro, conferir fora e recolher o produto uma vez. Testar a rota de aves sem obter a vara. [Referência](REFERENCIA_JORNADA.md#obras)
+
+Registro de 2026-12-18 · f8f34581
+
+- A. M11_VISITAS.md · 8 aves por carreira com identidade no poleiro, 4 rações parciais, cuidado diário, prazos das crias e reaberturas.
+- B. Cocho, saída, 4 ovos únicos e 2 recargas por carreira em cena dirigida. Compra e entrega de galinha e zebu passaram no emulador.
 
 ### M12 · Casa e cozinha · A FAZER
 

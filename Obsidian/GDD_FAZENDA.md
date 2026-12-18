@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 18/12/2026 · M11 parcial e revisão das visitas · PR 42
+
+[Partida, 18 alertas, fila de arte e provas](M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.
+
+**Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
+
 ## 18/12/2026 · Praça, Nascente e Mata • PR 42
 
 [Três fachadas e seus usos](FACHADAS_1812.md) em 88fcf41c. O forno lateral sinaliza a padaria. O moinho mantém a roda ligada ao veio. Na casa de mel a luz acompanha a janela sextavada. O traço da casa inicial orienta todo o jogo. Trocar peças divergentes só após comparar com a cena anterior em 1×, provar escala, acessos, estados, sombras, oclusão, progressão e reabertura. Preservar identidades, recibos e artes compatíveis. PixelLab 17,6 → 1,6, três originais. Confirmar CI, emulador e revisão visual no PR. Pendências anteriores preservadas.
