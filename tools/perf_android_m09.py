@@ -27,7 +27,10 @@ SLOT = Path("entrada/roca.json")
 REFERENCIAS = {
     "e15759b7": (50095290446, "b8ce8a2a129e6c41bdaf510bf637aabe1f1a67fd75c181f50b972b8767fffbd5", 41_794_049),
     "f97adef9": (50170598778, "a599c15d5704e1a2c00ceb180d47a1444ae3c00d893bb6c6389abe2fb082af3c", 41_882_676),
+    "fb2e80cb": (50190394371, "74f18b830ec9bff94ea67e462691d14415de92e2f55d96ffd38c5a6dc06f98ca", 41_911_676),
 }
+# Quando conhecido, recuperar o arquivo pelo ID do artefato da execução.
+ARTEFATOS = {50190394371: 17179757963}
 BASE = os.environ.get("ILHA_PERFIL_BASE", "e15759b7")
 RUN_BASE, SHA_BASE, BYTES_BASE = REFERENCIAS[BASE]
 VERSOES = (BASE, "atual")
@@ -354,7 +357,7 @@ def executar():
     verificar_slot(json.loads(SLOT.read_bytes()))
     apks, hashes = pacotes()
     (PASTA / "insumos.json").write_text(json.dumps(dict(apks=hashes, ordem=ORDEM, run_base=RUN_BASE,
-        save=sha256(SLOT.read_bytes()).hexdigest(), sha=os.getenv("GITHUB_SHA")), indent=2))
+        artefato_base=ARTEFATOS.get(RUN_BASE), save=sha256(SLOT.read_bytes()).hexdigest(), sha=os.getenv("GITHUB_SHA")), indent=2))
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     adb("shell", "wm", "size", "540x1170")
     adb("shell", "wm", "density", 220)
@@ -381,6 +384,9 @@ def executar():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--run-base"]:
         print(RUN_BASE)
+        sys.exit(0)
+    if sys.argv[1:] == ["--artefato-base"]:
+        print(ARTEFATOS.get(RUN_BASE, ""))
         sys.exit(0)
     if sys.argv[1:] == ["--pacotes"]:
         comparar_pacotes()

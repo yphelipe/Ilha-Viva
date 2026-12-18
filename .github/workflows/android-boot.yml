@@ -487,10 +487,13 @@ jobs:
     needs: boot
     runs-on: ubuntu-24.04
     timeout-minutes: 50
-    # [android-boot] [perfil-f97adef9] mede a revisão da ilha no único ensaio.
+    # Um único ensaio reutiliza o APK do boot e a base solicitada no commit.
     # O coletor histórico e os demais pushes continuam com a base M09.
     env:
-      ILHA_PERFIL_BASE: ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' || 'e15759b7' }}
+      ILHA_PERFIL_BASE: >-
+        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' ||
+            'e15759b7' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -499,6 +502,7 @@ jobs:
           python -m pip install Pillow
           ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=f97adef9 python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=fb2e80cb python -B tools/perf_android_m09_test.py
       - uses: android-actions/setup-android@v3
         with: { packages: 'platform-tools build-tools;35.0.0' }
       - uses: actions/download-artifact@v4
@@ -527,7 +531,15 @@ jobs:
         run: |
           set -euo pipefail
           run_base="$(python -B tools/perf_android_m09.py --run-base)"
-          gh run download "$run_base" -n Fazenda-APK-Android-boot-validado -D "apk/$ILHA_PERFIL_BASE"
+          artefato="$(python -B tools/perf_android_m09.py --artefato-base)"
+          if [[ -n "$artefato" ]]; then
+            # Fixar também o ID distingue o APK assinado de outra tentativa do mesmo run.
+            mkdir -p "apk/$ILHA_PERFIL_BASE"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artefato/zip" > "$RUNNER_TEMP/referencia.zip"
+            unzip -p "$RUNNER_TEMP/referencia.zip" Fazenda.apk > "apk/$ILHA_PERFIL_BASE/Fazenda.apk"
+          else
+            gh run download "$run_base" -n Fazenda-APK-Android-boot-validado -D "apk/$ILHA_PERFIL_BASE"
+          fi
           for pacote in "apk/$ILHA_PERFIL_BASE/Fazenda.apk" apk/atual/Fazenda.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$pacote"
           done
