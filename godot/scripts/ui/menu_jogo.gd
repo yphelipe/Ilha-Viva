@@ -934,9 +934,11 @@ func _safra() -> void:
 	_cal_linha(190,"Após 7 dias, ainda crescendo: %d / %d. S/ rega inclui chuva e irrigação." % [p.pendentes_manual,p.pendentes_auto])
 
 ## Ficha do bando, sem substituir o manejo coletivo.
+## Os botões do corpo reconstroem a página. Aguardar o fim do toque antes
+## de retirar o controle da árvore, inclusive ao confirmar uma mamada.
 func _aves() -> void:
-	Estilo.botao(corpo,fonte,Vector2(0,159),Vector2(94,16),"Pastagem",_ir.bind("pastagem"),false).name="abrir_pastagem"
-	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false).name = "abrir_gado"
+	Estilo.botao(corpo,fonte,Vector2(0,159),Vector2(94,16),"Pastagem",_ir.bind("pastagem"),false, true).name="abrir_pastagem"
+	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false, true).name = "abrir_gado"
 	var lista: Array = sim.status_aves()
 	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))
 	aves_pagina = clampi(aves_pagina, 0, paginas - 1)
@@ -966,14 +968,14 @@ func _aves() -> void:
 		var y: float = 31.0 + (i - inicio) * 34.0
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %s | %d d. adulta | %s" % [a.nome, a.perfil, a.dias, a.rotina], Color(1, 0.86, 0.45))
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 13), "%s | Bem-estar %d/100 | Vínculo %d/100" % ["Alimentada" if a.alimentada else "Aguarda ração", a.bem_estar, a.vinculo])
-		var bt: Button = Estilo.botao(corpo, fonte, Vector2(316, y + 3), Vector2(94, 20), "Cuidar", func() -> void: _cuidar_ave(id), false)
+		var bt: Button = Estilo.botao(corpo, fonte, Vector2(316, y + 3), Vector2(94, 20), "Cuidar", func() -> void: _cuidar_ave(id), false, true)
 		bt.name = "cuidar_ave_%d" % id
 		bt.disabled = not bool(a.pode_cuidar)
 	if paginas > 1:
-		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(0, 176), Vector2(68, 18), "Anterior", func() -> void: _pagina_aves(-1), false)
+		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(0, 176), Vector2(68, 18), "Anterior", func() -> void: _pagina_aves(-1), false, true)
 		anterior.disabled = aves_pagina == 0
 		Estilo.rotulo(corpo, fonte, Vector2(80, 179), "%d / %d" % [aves_pagina + 1, paginas])
-		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 176), Vector2(68, 18), "Próxima", func() -> void: _pagina_aves(1), false)
+		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 176), Vector2(68, 18), "Próxima", func() -> void: _pagina_aves(1), false, true)
 		proxima.disabled = aves_pagina + 1 >= paginas
 
 	if not sim.carreira.is_empty():
@@ -985,7 +987,7 @@ func _aves() -> void:
 			if st.has(Divisoria.INSTALADA):
 				rot = "Prioridade: pintos" if Divisoria.crias_primeiro(sim) else "Prioridade: adultas"
 			var pode := Divisoria.perto(sim)
-			var bt := Estilo.botao(corpo,fonte,Vector2(218,174),Vector2(192,21),rot+(" · Trocar" if pode and st.has(Divisoria.INSTALADA) else ("" if pode else " · Na porta")), _ajustar_cocho,false)
+			var bt := Estilo.botao(corpo,fonte,Vector2(218,174),Vector2(192,21),rot+(" · Trocar" if pode and st.has(Divisoria.INSTALADA) else ("" if pode else " · Na porta")), _ajustar_cocho,false, true)
 			bt.disabled = not pode
 			bt.name = "ajustar_cocho"
 
@@ -995,12 +997,12 @@ func _pastagem() -> void:
 	var ouro:=Color(1,0.86,0.45)
 	var verde:=Color(0.73,0.94,0.84)
 	Estilo.rotulo(corpo,fonte,Vector2(0,0),"Pastagem da propriedade",ouro)
-	Estilo.botao(corpo,fonte,Vector2(228,0),Vector2(88,18),"Galinhas",_ir.bind("aves"),false)
-	Estilo.botao(corpo,fonte,Vector2(322,0),Vector2(90,18),"Zebus",_ir.bind("gado"),false)
+	Estilo.botao(corpo,fonte,Vector2(228,0),Vector2(88,18),"Galinhas",_ir.bind("aves"),false, true)
+	Estilo.botao(corpo,fonte,Vector2(322,0),Vector2(90,18),"Zebus",_ir.bind("gado"),false, true)
 	if not r.liberada:
 		_cal_linha(31,"Vola ensina a recuperar o capim após a ronda de cinco postos.",ouro)
 		_cal_linha(48,"Conclua o circuito em Planejar > Rotas > Vola e Tovo.")
-		Estilo.botao(corpo,fonte,Vector2(0,79),Vector2(145,22),"Ver rotas",_ir.bind("rotas"),false)
+		Estilo.botao(corpo,fonte,Vector2(0,79),Vector2(145,22),"Ver rotas",_ir.bind("rotas"),false, true)
 		return
 	_cal_linha(30,"Terreiro das galinhas: %d/%d touceiras disponíveis." % [r.aves,r.total_aves],verde)
 	_cal_linha(45,"Campina dos zebus: %d/%d touceiras disponíveis." % [r.zebu,r.total_zebu],verde)
@@ -1011,7 +1013,7 @@ func _pastagem() -> void:
 	_cal_linha(120,"Sem pastagem no inverno, chuva, neve, noite ou calor forte do zebu.")
 	_cal_linha(135,"Pintos e bezerra ainda exigem seu manejo próprio.")
 	_cal_linha(150,"Porções comidas no pasto desde a liberação: %d" % r.consumidas)
-	Estilo.botao(corpo,fonte,Vector2(0,172),Vector2(166,23),"Suspender pastagem" if r.ativa else "Permitir pastagem",_alternar_pastagem,false).name="alternar_pastagem"
+	Estilo.botao(corpo,fonte,Vector2(0,172),Vector2(166,23),"Suspender pastagem" if r.ativa else "Permitir pastagem",_alternar_pastagem,false, true).name="alternar_pastagem"
 	Estilo.rotulo(corpo,fonte,Vector2(181,179),"Ativa" if r.ativa else "Suspensa",verde if r.ativa else ouro)
 
 func _alternar_pastagem() -> void:
@@ -1027,12 +1029,12 @@ func _ajustar_cocho() -> void:
 ## Manejo leiteiro: consulta e acao fisica explicitamente separadas.
 const Bercario = preload("res://scripts/sim/bercario.gd")
 func _gado() -> void:
-	Estilo.botao(corpo,fonte,Vector2(216,0),Vector2(94,18),"Pastagem",_ir.bind("pastagem"),false).name="gado_pastagem"
+	Estilo.botao(corpo,fonte,Vector2(216,0),Vector2(94,18),"Pastagem",_ir.bind("pastagem"),false, true).name="gado_pastagem"
 	var r: Dictionary = sim.status_gado()
 	var ouro := Color(1, 0.86, 0.45)
 	var verde := Color(0.65, 0.95, 0.65)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Zebus: %d/%d | Encomendados: %d" % [r.animais.size(), r.vagas, r.encomendados], ouro)
-	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver galinhas", func() -> void: _ir("aves"), false).name = "voltar_aves"
+	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver galinhas", func() -> void: _ir("aves"), false, true).name = "voltar_aves"
 	if int(r.vagas) == 0:
 		Estilo.rotulo(corpo, fonte, Vector2(0, 26), "Construa o celeiro em um dos lotes do sul.")
 		Estilo.rotulo(corpo, fonte, Vector2(0, 42), "Depois encomende zebus leiteiros na mercearia.")
@@ -1065,14 +1067,14 @@ func _gado() -> void:
 		var ctx: Dictionary = sim.contexto()
 		var alvo: bool = int(ctx.get("zebu", -1)) == id
 		var rot: String = {"alimentar_zebu": "Alimentar", "escovar_zebu": "Escovar", "ordenhar_zebu": "Ordenhar"}.get(String(ctx.get("tipo", "")), "Cuidar") if alvo else "Aproxime-se"
-		var b: Button = Estilo.botao(corpo, fonte, Vector2(310, y + 4), Vector2(104, 20), rot, func() -> void: _manejar_zebu(id), false)
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(310, y + 4), Vector2(104, 20), rot, func() -> void: _manejar_zebu(id), false, true)
 		b.name = "manejar_zebu_%d" % id
 		b.disabled = not alvo or not bool(ctx.get("ok", false))
 	var cria := Bercario.ficha(sim)
 	if cria.texto!="":
 		Estilo.rotulo(corpo,fonte,Vector2(0,153),cria.texto,ouro)
 		if cria.acao!="":
-			Estilo.botao(corpo,fonte,Vector2(294,147),Vector2(120,24),cria.acao,_criar_zebu.bind(cria.acao),false).name = "bercario"
+			Estilo.botao(corpo,fonte,Vector2(294,147),Vector2(120,24),cria.acao,_criar_zebu.bind(cria.acao),false, true).name = "bercario"
 	Estilo.rotulo(corpo, fonte, Vector2(0, 172), "Use a mão livre diante do animal para cuidar.")
 	Estilo.rotulo(corpo, fonte, Vector2(0, 186), "2 leites + 1 dia na Casa de Beneficiamento = queijo.")
 

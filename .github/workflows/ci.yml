@@ -137,6 +137,14 @@ jobs:
             if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' criacao.log; then exit 1; fi
             echo "::notice title=Poleiro $ROTA_AVATAR::$(grep '^M11_CRIACAO ' criacao.log)"
           done
+      - name: "M11 | Toque duplo em Animais, reserva e mamada"
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          timeout 60 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/toque_bercario_m11.gd" 2>&1 | tee bercario.log
+          grep -qx "M11_BERCARIO_OK pares=6 reservas=1 mamadas=1 gravacoes=2" bercario.log
+          if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' bercario.log; then exit 1; fi
+          echo "::notice title=Berçário::$(grep '^M11_BERCARIO_OK ' bercario.log)"
       - name: "MM42 | Do terreiro à vila, receitas e retomada no dia seguinte"
         run: |
           mkdir -p qa_out/mm42
