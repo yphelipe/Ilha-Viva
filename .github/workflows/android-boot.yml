@@ -63,6 +63,16 @@ jobs:
           python -B tools/test_texturas_m10.py
           python -B tools/texturas_m10.py dist/Fazenda.apk boot_out/texturas-m10.json
           python -B tools/texturas_ilha1712.py dist/Fazenda.apk boot_out/texturas-ilha1712.json
+      - name: "Fachadas | Conferir CTEX, recibos e identificadores contra f97adef9"
+        if: github.ref_name == 'codex/producao-ilha-viva' && contains(github.event.head_commit.message, '[fachadas-1812]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B tools/test_texturas_fachadas1812.py
+          base="$RUNNER_TEMP/codex-f97adef9"
+          gh run download 50170598778 -n Fazenda-APK-Android-boot-validado -D "$base"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+          python -B tools/texturas_fachadas1812.py "$base/Fazenda.apk" dist/Fazenda.apk boot_out/texturas-fachadas1812.json
       - name: "M05 | Comparar pacote da produção com a base assinada do PR 40"
         if: github.ref_name == 'codex/producao-ilha-viva'
         env:
