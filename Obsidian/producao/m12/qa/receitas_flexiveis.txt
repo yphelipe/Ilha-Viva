@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+RECEITAS_FLEXIVEIS checks=4037 falhas=0
+RECEITAS_FLEXIVEIS_OK

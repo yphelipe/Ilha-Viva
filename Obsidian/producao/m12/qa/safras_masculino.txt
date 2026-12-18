@@ -1,0 +1,7 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SAFRA 197 ouro=5963
+SAFRA 309 ouro=12166
+SAFRA 421 ouro=19209
+SAFRA 493 ouro=21232
+PREPARO_OK 613 ouro=20640 { "semente_nabo": 2, "nabo": 80, "ovo": 19, "racao": 17, "laranja": 0, "madeira": 0, "pedra": 2, "omelete": 44 } { "agricultura": 320, "pesca": 0, "coleta": 1008, "culinaria": 220 }

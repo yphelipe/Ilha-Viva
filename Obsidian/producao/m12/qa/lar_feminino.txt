@@ -1,0 +1,37 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+LEGADO19_ABRIU feminino analogico madura casa pe=(136.0, 158.0) sha256=50ff7f5a63040c50d1e9ef5b5705694f1fb1d61af411ef23825b6bfd7bb56228
+M10_BALCAO oficina 613 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 613 oficina (12, 5) recarga=1 quadro=24
+M09_REABRIU 614 casa (3, 6) recarga=2 quadro=24
+OMELETE 0 ovos=19→17 ganho=44 energia=98→100
+M09_REABRIU 614 casa (12, 6) recarga=3 quadro=289
+M12_ENTREGA Colchão novo dia=614 ouro=20000
+M10_BALCAO oficina 614 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 614 oficina (12, 5) recarga=4 quadro=289
+M09_REABRIU 615 casa (3, 6) recarga=5 quadro=289
+OMELETE 1 ovos=17→15 ganho=47 energia=98→100
+M09_REABRIU 615 casa (12, 6) recarga=6 quadro=289
+M12_ENTREGA Bancada de pedra dia=615 ouro=19100
+M10_BALCAO oficina 615 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 615 oficina (12, 5) recarga=7 quadro=289
+M09_REABRIU 616 casa (3, 6) recarga=8 quadro=289
+OMELETE 2 ovos=15→13 ganho=47 energia=98→100
+M09_REABRIU 616 casa (12, 6) recarga=9 quadro=289
+M12_ENTREGA Quarto reformado dia=616 ouro=17300
+M10_BALCAO oficina 616 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 616 oficina (12, 5) recarga=10 quadro=313
+M09_REABRIU 617 casa (3, 6) recarga=11 quadro=313
+OMELETE 3 ovos=13→11 ganho=51 energia=98→100
+M09_REABRIU 617 casa (12, 6) recarga=12 quadro=607
+M12_ENTREGA Cozinha completa dia=617 ouro=12300
+M10_BALCAO oficina 617 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 617 oficina (12, 5) recarga=13 quadro=631
+M09_REABRIU 618 casa (3, 6) recarga=14 quadro=631
+OMELETE 4 ovos=11→9 ganho=51 energia=98→100
+M09_REABRIU 618 casa (12, 6) recarga=15 quadro=935
+M12_ENTREGA Casa ampliada dia=618 ouro=3700
+M12_OK feminino historia dia=619 recargas=15 toques=596 passos=3414 quadros=935
