@@ -1,5 +1,7 @@
 # Instruções de projeto para Claude Code
 
+**PixelLab com gasto bloqueado por Yan.** Prevalece sobre as liberações anteriores. Zero novos débitos, compras ou recargas em qualquer frente, inclusive pelo MCP. O bloqueio continua após 05/01/2027, mesmo com renovação ou saldo disponível. Só retomar mediante nova autorização expressa de Yan registrada no ledger. Usar o acervo PixelLab já aprovado e manter as lacunas na fila.
+
 ## Decisão vigente | Interiores separados (Yan, 09/12/2026)
 Interiores de residências, lojas, oficinas e construções fechadas em áreas separadas, com transição breve e suave pela porta, conforme decisão do Yan de 09/12/2026. O exterior permanece contínuo. A engenharia de continuidade fica preservada para estruturas abertas ou exceções futuras explicitamente autorizadas. A nova direção revoga a obrigatoriedade anterior de manter o exterior visível dentro de casas. Priorizar plantas próprias, riqueza visual, circulação, mobiliário em escala nativa, reformas e decoração. Sem reduzir interior para caber no envelope projetado da fachada; manter coerência arquitetônica e de portas. Não apagar a MM15 nem voltar a APK/save antigo. Ver `Obsidian/MM15_DECISAO_INTERIORES_SEPARADOS.md` para a migração v10 e critérios de aceite. Não gerar novos ativos de interiores contínuos nem replicar o piloto 7×7 em outras casas. Esta decisão prevalece sobre notas históricas e prompts anteriores da MM15.
 

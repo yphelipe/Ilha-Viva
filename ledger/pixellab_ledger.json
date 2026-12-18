@@ -15622,6 +15622,8 @@
   "novos_jobs": 0
  },
  "politica_creditos": {
+  "novos_debitos": false,
+  "retomada": "Suspensão por decisão de Yan. Sem reativação automática por data, saldo ou renovação. Só retomar após nova autorização expressa de Yan.",
   "modo": "saldo_disponivel",
   "autorizacao": "Yan",
   "vigencia": "2026-12-14",

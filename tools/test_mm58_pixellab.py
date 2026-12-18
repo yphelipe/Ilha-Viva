@@ -31,6 +31,8 @@ class FilaTest(unittest.TestCase):
         self.manifest.write_text('{"assets": {}}')
         self.ledger["entries"] = [e for e in self.ledger["entries"]
                                   if not e["id"].endswith("_mm58")]
+        # Fila histórica sem os sete pedidos. O saldo real de hoje não é o de antes do lote.
+        self.ledger["balance_verified"] = 7.0
 
     def erros(self, alvo):
         return mm.validar(self.fila, self.ledger, alvo)
@@ -45,6 +47,8 @@ class FilaTest(unittest.TestCase):
     def test_saldo_integral(self):
         self.ledger["balance_verified"] = 306
         self.assertFalse(self.erros(self.placa))
+        self.ledger["balance_verified"] = 1.6
+        self.assertTrue(self.erros(self.placa))
         self.ledger["balance_verified"] = 0
         self.assertTrue(self.erros(self.placa))
 
