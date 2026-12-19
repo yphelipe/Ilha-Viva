@@ -355,6 +355,25 @@ func _livre_exterior(p: Vector2, evitar: Array) -> bool:
 			return false
 	return true
 
+## Quem é alcançado por trás pode já dividir uma célula com o jogador
+## sem que as pegadas se encostem. Permitir apenas sair desse contato.
+## A grade continua valendo para o planejamento, o spawn e os demais atores.
+func _afastando_do_jogador(de: Vector2, para: Vector2, evitar: Array, jogador: Rect2) -> bool:
+	if not jogador.has_area():
+		return false
+	var antes := Pegada.humano(de)
+	if (para - de).dot(antes.get_center() - jogador.get_center()) <= 0.0:
+		return false
+	if antes.intersects(jogador) or Pegada.humano(para).intersects(jogador):
+		return false
+	var outros := evitar.duplicate()
+	for c in Pegada.celulas(antes):
+		if Pegada.toca_celula(jogador, c):
+			# Retirar só a reserva do jogador. Se outro corpo também
+			# ocupar essa célula, a segunda ocorrência continua bloqueando.
+			outros.erase(c)
+	return _livre_exterior(para, outros)
+
 func _livre_sala(loc: String, p: Vector2, evitar: Array) -> bool:
 	for c in Pegada.celulas(Pegada.humano(p)):
 		if lay.sala_bloqueada(c, loc) or c in evitar:
@@ -376,8 +395,9 @@ func _caminho_exterior(p: Vector2, destino: Vector2i, evitar: Array) -> Array:
 	return cam
 
 ## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
-## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
-func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}, dia: int = 0) -> void:
+## A grade reserva o espaço do jogador e dos animais. Se o jogador alcançar
+## o morador na mesma célula, a pegada exata permite apenas o afastamento.
+func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}, dia: int = 0, jogador: Rect2 = Rect2()) -> void:
 	for id in DADOS.keys():
 		if id == "ria" and not RIA_EM_CENA:
 			continue
@@ -443,7 +463,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 				continue
 			var passo: float = minf(minf(resto, 1.0), d.length())
 			var novo: Vector2 = Vector2(e.pos).move_toward(prox, passo)
-			if not _livre_exterior(novo, evitar):
+			if not _livre_exterior(novo, evitar) and not _afastando_do_jogador(e.pos, novo, evitar, jogador):
 				e.espera = float(e.get("espera", 0.0)) + dt
 				if float(e.espera) >= 0.6:
 					e.espera = 0.0

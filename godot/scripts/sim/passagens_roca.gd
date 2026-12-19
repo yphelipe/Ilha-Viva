@@ -8,9 +8,11 @@ const TODAS := 1023
 const CHAVE := "piso_roca_"
 const NOMES := ["Cruzamento", "Dois corredores", "Só terra"]
 
+const CRUZAMENTO := [16, 16, 16, TODAS, 0, 0]
+
 static func modelo(indice: int) -> Array:
 	match indice:
-		0: return [16, 16, 16, TODAS, 0, 0]
+		0: return CRUZAMENTO.duplicate()
 		1: return [72, 72, 72, 72, 72, 72]
 		_: return [0, 0, 0, 0, 0, 0]
 
@@ -37,6 +39,14 @@ static func _disponiveis(s: Object, padrao: Array) -> Array:
 			if (int(r[y]) & (1 << x)) != 0 and not livre(s, AREA.position + Vector2i(x, y)):
 				r[y] = int(r[y]) & ~(1 << x)
 	return r
+
+## O HUD lê somente o bit sob a mira, sem reconstruir as 60 casas por quadro.
+static func tem_pedra(s: Object, c: Vector2i) -> bool:
+	if not livre(s, c):
+		return false
+	var local := c - AREA.position
+	var linha := int(s.prog.stats.get(CHAVE + str(local.y), CRUZAMENTO[local.y]))
+	return (linha & (1 << local.x)) != 0
 
 static func ler(s: Object) -> Array:
 	var r := modelo(0)

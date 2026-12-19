@@ -1,0 +1,102 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SUBIDA masculino toque (107, 5) 10:10
+SUBIDA masculino toque (105, 5) 10:10
+SUBIDA masculino toque (103, 5) 10:20
+SUBIDA masculino toque (102, 6) 10:20
+SUBIDA masculino toque (102, 8) 10:30
+M09_REABRIU 11 fazenda (102, 8) recarga=1 quadro=0
+SUBIDA masculino toque (102, 10) 10:30
+SUBIDA masculino toque (102, 11) 10:30
+SUBIDA masculino toque (104, 11) 10:40
+SUBIDA masculino toque (106, 11) 10:40
+SUBIDA masculino toque (107, 10) 10:40
+SUBIDA masculino toque (107, 8) 10:50
+M09_REABRIU 11 fazenda (107, 8) recarga=2 quadro=0
+SUBIDA masculino toque (107, 6) 10:50
+SUBIDA masculino toque (107, 5) 10:50
+SUBIDA masculino toque (107, 6) 11:00
+SUBIDA masculino toque (107, 8) 11:00
+SUBIDA masculino toque (107, 10) 11:00
+SUBIDA masculino toque (106, 11) 11:10
+SUBIDA masculino toque (104, 11) 11:10
+SUBIDA masculino toque (102, 11) 11:10
+SUBIDA masculino toque (102, 10) 11:20
+SUBIDA masculino toque (102, 8) 11:20
+SUBIDA masculino toque (102, 6) 11:20
+SUBIDA masculino toque (103, 5) 11:30
+SUBIDA masculino toque (105, 5) 11:30
+SUBIDA masculino toque (107, 5) 11:30
+SUBIDA masculino toque (107, 4) 11:40
+SUBIDA masculino toque (107, 5) 11:40
+SUBIDA masculino toque (112, 5) 11:40
+SUBIDA masculino toque (116, 5) 11:50
+SUBIDA masculino toque (116, 3) 11:50
+SUBIDA masculino toque (115, 3) 12:00
+SUBIDA masculino toque (115, 0) 12:00
+SUBIDA masculino toque (117, 0) 12:10
+SUBIDA masculino toque (118, 0) 12:10
+SUBIDA masculino toque (122, 0) 12:20
+SUBIDA masculino toque (126, 0) 12:20
+SUBIDA masculino toque (122, 0) 12:30
+SUBIDA masculino toque (118, 0) 12:40
+SUBIDA masculino toque (117, 0) 12:40
+SUBIDA masculino toque (115, 0) 12:40
+SUBIDA masculino toque (115, 3) 12:50
+SUBIDA masculino toque (116, 3) 12:50
+SUBIDA masculino toque (116, 5) 12:50
+SUBIDA masculino toque (112, 5) 13:00
+SUBIDA masculino toque (107, 5) 13:10
+SUBIDA masculino toque (107, 4) 13:10
+SUBIDA masculino analogico (107, 5) 13:10
+SUBIDA masculino analogico (105, 5) 13:10
+SUBIDA masculino analogico (103, 5) 13:20
+SUBIDA masculino analogico (102, 6) 13:20
+SUBIDA masculino analogico (102, 8) 13:20
+M09_REABRIU 11 fazenda (102, 8) recarga=3 quadro=0
+SUBIDA masculino analogico (102, 10) 13:30
+SUBIDA masculino analogico (102, 11) 13:30
+SUBIDA masculino analogico (104, 11) 13:30
+SUBIDA masculino analogico (106, 11) 13:30
+SUBIDA masculino analogico (107, 10) 13:40
+SUBIDA masculino analogico (107, 8) 13:40
+M09_REABRIU 11 fazenda (107, 8) recarga=4 quadro=0
+SUBIDA masculino analogico (107, 6) 13:40
+SUBIDA masculino analogico (107, 5) 13:40
+SUBIDA masculino analogico (107, 6) 13:50
+SUBIDA masculino analogico (107, 8) 13:50
+SUBIDA masculino analogico (107, 10) 13:50
+SUBIDA masculino analogico (106, 11) 14:00
+SUBIDA masculino analogico (104, 11) 14:00
+SUBIDA masculino analogico (102, 11) 14:00
+SUBIDA masculino analogico (102, 10) 14:00
+SUBIDA masculino analogico (102, 8) 14:10
+SUBIDA masculino analogico (102, 6) 14:10
+SUBIDA masculino analogico (103, 5) 14:10
+SUBIDA masculino analogico (105, 5) 14:10
+SUBIDA masculino analogico (107, 5) 14:20
+SUBIDA masculino analogico (107, 4) 14:20
+SUBIDA masculino analogico (107, 5) 14:20
+SUBIDA masculino analogico (112, 5) 14:30
+SUBIDA masculino analogico (116, 5) 14:30
+SUBIDA masculino analogico (116, 3) 14:40
+SUBIDA masculino analogico (115, 3) 14:40
+SUBIDA masculino analogico (115, 0) 14:40
+SUBIDA masculino analogico (117, 0) 14:50
+SUBIDA masculino analogico (118, 0) 14:50
+SUBIDA masculino analogico (122, 0) 15:00
+SUBIDA masculino analogico (126, 0) 15:00
+SUBIDA masculino analogico (122, 0) 15:10
+SUBIDA masculino analogico (118, 0) 15:10
+SUBIDA masculino analogico (117, 0) 15:20
+SUBIDA masculino analogico (115, 0) 15:20
+SUBIDA masculino analogico (115, 3) 15:20
+SUBIDA masculino analogico (116, 3) 15:20
+SUBIDA masculino analogico (116, 5) 15:30
+SUBIDA masculino analogico (112, 5) 15:30
+SUBIDA masculino analogico (107, 5) 15:40
+SUBIDA masculino analogico (107, 4) 15:40
+SUBIDA_OK masculino vida_livre recargas=4

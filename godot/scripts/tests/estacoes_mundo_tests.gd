@@ -105,6 +105,41 @@ func bancada() -> void:
 	exigir(s.inv.racao == antes+7,"Rendimento real do trio")
 	recarregar()
 
+func conferir_bacias(gelo: int) -> void:
+	# Reconstrua a geometria publicada antes das trilhas em outra simulação.
+	var anterior = Farm.new()
+	preload("res://scripts/tests/malha_ilha.gd").reverter(anterior)
+	var antes := {"riacho_mata": 0, "lagoa_fazenda": 0}
+	var depois := antes.duplicate()
+	var novas: Array[Vector2i] = []
+	var removidas: Array[Vector2i] = []
+	for y in s.lay.h:
+		for x in s.lay.w:
+			var c := Vector2i(x,y)
+			var a: String = anterior.lay.corpo_agua(c).id if anterior.lay.congela(c) else ""
+			var b: String = s.lay.corpo_agua(c).id if s.lay.congela(c) else ""
+			if not a.is_empty():
+				antes[a] += 1
+			if not b.is_empty():
+				depois[b] += 1
+			if a == b:
+				continue
+			if a.is_empty() and b == "lagoa_fazenda":
+				novas.append(c)
+			elif b.is_empty() and a == "riacho_mata":
+				removidas.append(c)
+			else:
+				exigir(false, "Mudança de bacia inesperada em " + str(c))
+	exigir(antes == {"lagoa_fazenda": 43, "riacho_mata": 68}, "Bacias históricas de 43 e 68 células")
+	exigir(novas == [Vector2i(36,13), Vector2i(37,13), Vector2i(38,13),
+		Vector2i(41,13), Vector2i(41,14), Vector2i(41,15), Vector2i(41,16),
+		Vector2i(41,17), Vector2i(42,17), Vector2i(42,18), Vector2i(42,19),
+		Vector2i(43,19), Vector2i(42,22), Vector2i(43,22), Vector2i(42,23),
+		Vector2i(43,23), Vector2i(42,24)], "Calha e canal da Praça do Poço")
+	exigir(removidas == [Vector2i(111,5), Vector2i(112,5), Vector2i(113,5)], "Ponte da Serra")
+	exigir(depois == {"lagoa_fazenda": 60, "riacho_mata": 65}, "Bacias da ilha")
+	exigir(gelo == 125 and gelo == 111 + novas.size() - removidas.size(), "Gelo nas duas bacias")
+
 func _init() -> void:
 	primavera_verao()
 	s.day = 68
@@ -179,7 +214,7 @@ func _init() -> void:
 					exigir(s.usar().ok and s.water>0,"Encher em "+habitat)
 					margens[habitat] = pe
 					break
-	exigir(gelo == 111,"Bacias de 43 e 68 células")
+	conferir_bacias(gelo)
 	presente("bento","oficina",Vector2i(8,7),"madeira",4)
 	bancada()
 	s.day = 203

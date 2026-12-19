@@ -1,0 +1,42 @@
+OITO_FIM feminino vistas=40 trechos=0 passos=0 quadros=0
+OITO_FIM feminino vistas=40 trechos=0 passos=0 quadros=0
+escadaria.png 0 pixels None
+farol.png 0 pixels None
+farol_noite.png 0 pixels None
+gruta.png 0 pixels None
+gruta_noite.png 0 pixels None
+litoral_alta.png 0 pixels None
+litoral_baixa.png 0 pixels None
+litoral_noite.png 0 pixels None
+litoral_poente.png 0 pixels None
+mangue_alta.png 0 pixels None
+mangue_baixa.png 0 pixels None
+mangue_chuva.png 0 pixels None
+margem.png 0 pixels None
+mata.png 1017 pixels (0, 111, 40, 149)
+mercearia.png 0 pixels None
+mirante_mata.png 1051 pixels (172, 47, 216, 85)
+moinho.png 1051 pixels (428, 143, 472, 181)
+nascente.png 1170 pixels (0, 76, 568, 181)
+orla.png 0 pixels None
+padaria.png 0 pixels None
+padaria_chuva.png 0 pixels None
+padaria_noite.png 0 pixels None
+pier_alta.png 0 pixels None
+pier_baixa.png 0 pixels None
+pinguela.png 0 pixels None
+placas.png 0 pixels None
+ponte.png 0 pixels None
+ponte_alta.png 1170 pixels (0, 99, 568, 204)
+ponte_poente.png 0 pixels None
+ponte_sul.png 0 pixels None
+portal.png 0 pixels None
+porteira.png 1897 pixels (333, 0, 425, 44)
+praca.png 0 pixels None
+praca_poente.png 0 pixels None
+sala_farol.png 0 pixels None
+serra.png 0 pixels None
+travessia.png 1051 pixels (492, 166, 536, 204)
+vale.png 0 pixels None
+varanda.png 0 pixels None
+vau.png 0 pixels None

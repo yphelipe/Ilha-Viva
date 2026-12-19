@@ -5,7 +5,7 @@ extends RefCounted
 const Art = preload("res://scripts/art.gd")
 const D = preload("res://scripts/sim/defs.gd")
 const DURACAO := {"lavrar": 0.27, "plantar": 0.24, "regar": 0.33, "colher": 0.54}
-const TERRA := "terrain/solo_seco/uuuu"
+const TERRA := "terrain/sulco_m09/uuuu"
 const AGUA := "sprites/reservatorio_cheio"
 # Amostras opacas de 2×2 do pacote correspondente da mochila.
 const GRAOS := {"nabo":Vector2(7,17), "tomate":Vector2(20,17), "milho":Vector2(10,9),

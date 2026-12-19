@@ -28,6 +28,8 @@ def montar(salas):
     peca("teo_int_fogao",3,3,3,2)
     peca("teo_int_cesto",6,3,1,1)
     peca("cofo_redes_mm48",7,3,2,1)
+    # Apoio em y=49 (na mesma célula), deixando a cabeça do Teo livre.
+    s["moveis"][-1]["dy"] = -15
     peca("oficio_teo_leito",14,4,2,3)
     peca("teo_int_mesa",11,3,2,1,"Teo mantém uma luz para quem volta da pesca à noite.")
     peca("cofo_redes_mm48",7,11,2,2,"Os cofos vão para o barco pela porta de serviço.")

@@ -1,0 +1,13 @@
+M05_PORTAS_OK feminino analogico
+M05_VENDA_OK feminino analogico valor=360
+M05_ROTA_OK feminino vida_livre analogico passos=2349 max_passo=3.5002019405365 erro_pe=0.5 recargas=9 toques_rua=0 toques_sala=0 arrastos=1805 ouro=590
+M05_PORTAS_OK feminino toque
+M05_VENDA_OK feminino toque valor=360
+M05_ROTA_OK feminino vida_livre toque passos=2631 max_passo=3.50000619888306 erro_pe=0.5 recargas=13 toques_rua=71 toques_sala=38 arrastos=0 ouro=590
+M05_PORTAS_OK masculino analogico
+M05_VENDA_OK masculino analogico valor=360
+M05_ROTA_OK masculino historia analogico passos=2349 max_passo=3.5002019405365 erro_pe=0.5 recargas=9 toques_rua=0 toques_sala=0 arrastos=1805 ouro=590
+M05_PORTAS_OK masculino toque
+M05_VENDA_OK masculino toque valor=360
+M05_ROTA_OK masculino historia toque passos=2631 max_passo=3.50000619888306 erro_pe=0.5 recargas=13 toques_rua=71 toques_sala=38 arrastos=0 ouro=590
+SOLEIRAS_M05 salas=18 avatares=2 trocas=148 quadros=1574 recusas=6 falhas=0

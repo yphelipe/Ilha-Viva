@@ -183,6 +183,33 @@ class Parada(TestCase):
                 rota.toque_confirmado(lambda: toques.append("sementes"), "SLOT", 2)
         self.assertEqual(toques, ["sementes"])
 
+    def test_parada_tardia_do_mesmo_pid_envia_um_so_gesto(self):
+        velho = b"godot: ILHA_VIVA_PARADA t=37 y=205.4 alvo=7,13"
+        novo = b"godot: ILHA_VIVA_PARADA t=348 y=217.8 alvo=7,14"
+        with patch.object(rota, "adb", side_effect=[velho, b""] + [velho]*12 + [novo]) as adb, \
+                patch.object(rota.time, "sleep"):
+            self.assertEqual(rota.caminhar_ate_roca(2, com_pe=True, pid="375"), ([7, 14], 217.8))
+        gestos = [c.args for c in adb.call_args_list if c.args[0] != "logcat"]
+        self.assertEqual(gestos, [("shell", "input", "swipe", 104, 384, 104, 504, 1450)])
+        for c in adb.call_args_list:
+            if c.args[0] == "logcat":
+                self.assertEqual(c.args[-1], "--pid=375")
+
+    def test_rejeita_log_mais_antigo_duplicado_ou_fora_do_prazo(self):
+        velho = b"godot: ILHA_VIVA_PARADA t=37 y=205.4 alvo=7,13"
+        novo = b"godot: ILHA_VIVA_PARADA t=348 y=217.8 alvo=7,14"
+        for antes, depois, tempo, erro in [
+            (novo, velho, 0, "Sem confirmação"),
+            (b"", velho+b"\n"+novo, 1, "ambíguas"),
+            (velho, novo, 12.05, "Sem confirmação"),
+        ]:
+            with self.subTest(erro=erro), patch.object(rota, "adb", side_effect=[antes, b""] + [depois]*24) as adb, \
+                    patch.object(rota.time, "monotonic", side_effect=[0] + [tempo]*24), \
+                    patch.object(rota.time, "sleep"):
+                with self.assertRaisesRegex(AssertionError, erro):
+                    rota.caminhar_ate_roca(2)
+                self.assertEqual(sum(c.args[0] == "shell" for c in adb.call_args_list), 1)
+
     def test_chegou(self):
         self.assertEqual(self.simular([(215, 14)]), [1450])
 

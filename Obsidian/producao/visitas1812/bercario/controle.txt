@@ -1,0 +1,23 @@
+bezerra_m.log 12 erros
+BEZERRA_OK masculino dia=91 recargas=5 adultas=2 saldo=84 racao=6 leite=24 toques=1651
+bezerra_f.log 12 erros
+BEZERRA_OK feminino dia=91 recargas=5 adultas=2 saldo=84 racao=6 leite=24 toques=1651
+bovino_m.log 0 erros
+BEZERRA_OK masculino dia=91 recargas=5 adultas=2 saldo=84 racao=6 leite=24 toques=1651
+bovino_f.log 0 erros
+BEZERRA_OK feminino dia=91 recargas=5 adultas=2 saldo=84 racao=6 leite=24 toques=1651
+ERROR: Condition "!is_inside_tree()" is true. Returning: false
+   at: can_process (scene/main/node.cpp:902)
+   GDScript backtrace (most recent call first):
+       [0] dedo (tools/ciclo_m09.gd:44)
+       [1] tocar (tools/ciclo_m09.gd:49)
+       [2] botao (tools/ciclo_m09.gd:53)
+       [3] escolher (tools/carreira_m10.gd:104)
+       [4] berco (bezerra.gd:7)
+       [5] escolher (tools/carreira_m10.gd:104)
+       [6] botao (tools/ciclo_m09.gd:55)
+AVES checks=150 falhas=0
+MM31 checks=106 falhas=0
+M11_BERCARIO_OK pares=6 reservas=1 mamadas=1 gravacoes=2
+UI_CHECKS=458
+UI_TESTES_OK

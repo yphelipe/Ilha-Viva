@@ -1,5 +1,128 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 19/12/2026 · M12 · Ala de despensa
+
+[Partidas, comparação 1×, vídeo e medições](M12_ALA_DESPENSA.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Jogo cb813b7e, sobre bddbbd79. A Casa ampliada de 9.000 moedas abre duas células de passagem à direita do fogão e vinte de piso livre. A estante recebe em lote as colheitas da mochila após confirmação, respeitando espaço e qualidade. A caixa de pedra e o fogão compartilham esse estoque. O quarto, a mesa e a saída continuam onde estavam. A obra já entregue aparece ao carregar. O nível novo de repouso vale para o desmaio às 2h após a entrega.
+
+No Godot, os dois avatares concluíram o ciclo por toque e por analógico. Quatro saves antigos da última reforma, incluindo dois com pagamento pendente de entrega, preservaram os valores. A [prova de boot da versão 80](https://github.com/yphelipe/Ilha-Viva/actions/runs/50491970296/artifacts/17311337875) usou 41.948.898 bytes no ARM64 de teste. O resultado do percurso no emulador fica no PR, separado do vídeo de desktop.
+
+Sem consulta ou gasto PixelLab. Trava mantida, 1,6 no último registro. M11 parcial com os 12 ajustes artísticos em aberto. Parecer visual e demais pendências preservados. S23 físico sem medição.
+
+## 18/12/2026 · M12 · Casa e cozinha · PR 42
+
+[Como jogar, vídeo, 24 pares e QA](M12_CASA_COZINHA.md). Base c3da2176. Jogo e3c3b842, pacote de teste 0.1.79. Mesa à esquerda em casa para comparar o próximo custo, a exigência e a data. Oficina de Bento para confirmar ou voltar sem pagar. A gravação e o pagamento precisam ter o mesmo resultado. O próximo nível aparece pela manhã. Três melhorias de repouso e duas de cozinha nas duas carreiras, usando os níveis e as entregas dos saves anteriores. Foram mantidos os 50 destinos.
+
+O teste em cena percorreu as cinco etapas caminhando com o analógico e, em outra partida por carreira, apontando os trechos de rua. Em cada percurso, 15 recargas, dez ovos consumidos e 3.700 moedas ao final. Regressões de berçário, ração, ovos, leite e da prévia animada da galinha. [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357163136) e [prova Android do mesmo commit](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357162973). Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado do pacote assinado.
+
+Continuam a trava de gastos, o saldo registrado de 1,6, a M11 parcial com 12 ajustes artísticos e as pendências anteriores. M12 sem aceite visual e sem ensaio físico no S23. Sem merge.
+
+### Regra de progressão do lar
+
+- Colchão (700), quarto (1.800, agricultura 3) e ampliação (9.000, agricultura 6). A energia recuperada se o jogador passar das 2h progride de 50% para 70%, 85% e 100%. A entrega não vale retroativamente para a primeira noite. O ganho de repouso é independente das melhorias de vigor.
+- Bancada (900, culinária 2) e cozinha completa (5.000, culinária 5). Bônus dos pratos de 10% e 20%. O último estágio também acrescenta uma unidade por lote de fabricação. Inventário cheio preserva os ingredientes. Comer respeita a energia máxima.
+- A mesma casa muda de aparência nos dois lados da porta. Lavar a roupa de cama, cultivar ervas ou armazenar conservas são referências de composição dos objetos. Não há ações extras nesses adereços. Nenhuma alteração na área da sala. O menu da família conserva a prioridade quando há convivência.
+
+## 18/12/2026 · M11 parcial e revisão das visitas · PR 42
+
+[Partida, 18 alertas, fila de arte e provas](M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.
+
+Godot, nos dois saves anteriores da M10. Ração comprada no dia 72, incubação no dia 73, eclosão no 77 e maturidade no 82, com quatro recargas por protagonista. [Rota de criação e limites da prova](M11_VISITAS.md).
+
+Em 74c5772c, a ficha Animais só troca de página depois de processar o toque. Nas duas carreiras, a única vaga livre ficou reservada no dia 79. A bezerra nasceu no dia 86 e passou a adulta no dia 91 após cinco mamadas. A prova no Godot incluiu cinco recargas por partida. Remessas de 9 ovos e 24 leites pagas uma vez em ambas as carreiras. O APK 4c884d5e abriu offline com o mesmo tamanho do anterior, f8f34581. A compra no emulador indicada abaixo é a de f8f34581. O [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) registra o resultado da validação de cada pacote.
+
+**Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
+
+## 18/12/2026 · Praça, Nascente e Mata • PR 42
+
+[Três fachadas e seus usos](FACHADAS_1812.md) em 88fcf41c. O forno lateral sinaliza a padaria. O moinho mantém a roda ligada ao veio. Na casa de mel a luz acompanha a janela sextavada. O traço da casa inicial orienta todo o jogo. Trocar peças divergentes só após comparar com a cena anterior em 1×, provar escala, acessos, estados, sombras, oclusão, progressão e reabertura. Preservar identidades, recibos e artes compatíveis. PixelLab 17,6 → 1,6, três originais. Confirmar CI, emulador e revisão visual no PR. Pendências anteriores preservadas.
+
+## 17/12/2026 · PR 42 · Revisão da subida e dos caminhos
+
+[Comparações, roteiro e desempenho](REVISAO_TRILHAS_ILHA.md) em b3bc8fa2 sobre f97adef9. Na Mata, o banco e as raízes orientam a subida. Na Serra, a câmera abre para o leito superior e a queda. Preservar as duas escadas, a passagem de x115, o gesto nas marcas da casca e os pés visíveis nas copas. No Vale, guiar pelo uso dos marcos e pela recuperação das margens. Na costa, separar as entradas do deque e da torre. A padaria ainda exige redesenho de contorno e volume. Os 80 percursos passaram na simulação do jogo. Zero créditos gastos. CI, Android e medições no PR 42. Aceite visual e pendências anteriores preservados.
+
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af, 32afb779, 2764dbe3 e 52691a53 sobre 7faef1dc. A placa da feira tem quatro lados livres e o riacho preserva 48 lançamentos em cada maré. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
+A rotina de trabalho orienta cada travessia. O desvio superior deve continuar utilizável sem entrar em lojas. A vila permanece contínua. Cada fachada acompanha a escala, o recorte, os contornos, o volume e a luz da casa do jogador. A venda conserva a sala de pesagem e ganha uma frente própria. A torre da ponta tem casco chanfrado, duas vigias e mobiliário exclusivo. Água e rocha têm colisões separadas dos galhos e copas. Novos marcos devem ser legíveis na volta e sob as duas marés. Pistas de exploração exigem visita presencial e persistem sem consumir os itens de reconhecimento. A prévia de caminho nunca concede a descoberta.
+
+## Meta permanente de qualidade para o jogo inteiro
+
+**Stardew Valley é a referência mínima de qualidade. Igualar o acabamento e a profundidade de cada experiência comparável e demonstrar onde o Ilha Viva melhora a experiência.** A direção de arte vem primeiro, do pixel ao conjunto da cena. Aplicar o mesmo rigor a animação, som, organização do mundo, controles, economia, vida social, história, persistência e desempenho. Manter geografia, personagens, narrativa e arte originais da ilha, com produção visual exclusiva da PixelLab e foco rural sem combate.
+
+Para cada entrega, colocar lado a lado a cena ou tarefa de referência e a versão jogável do Ilha Viva. Registrar o detalhe observado, a diferença, a correção e a prova depois da mudança. Usar recortes 1:1 para arte nativa, vídeo para movimento e medidas reproduzíveis para engenharia. Distinguir abaixo, atende, supera, diferença intencional e sem evidência. Se estiver abaixo, registrar a correção na missão correspondente. Sem prova comparável, manter a avaliação aberta. Uma melhoria precisa de benefício verificável, como encontrar o caminho sem abrir o mapa ou concluir a mesma tarefa com menos toques sem aumentar erros.
+
+[Comparativo geral](COMPARATIVO_INTEGRAL_83.md) · [Critérios das 32 missões](DIRECAO_DE_ARTE_INTEGRAL.md)
+
+<a id="regioes"></a>
+## 17/12/2026 · Da ilha contínua às regiões habitadas
+
+Decisão de Yan para M04 a M08 e M26. Redesenhar a geografia da ilha inteira. Antes de distribuir casas, traçar bacia, linhas de encosta, áreas de trabalho e trilhas. A cartografia é original. Usar o catálogo 18, 19, 34, 46, 53, 63, 71 e 82 para leitura de relevo e ligação de lugares. Arte e animações exclusivamente PixelLab.
+
+### Proposta de percurso
+
+| Região | O que se vê antes de entrar | Uso do terreno e mudança de ambiente |
+|---|---|---|
+| Fazenda | Porteira entre duas árvores e estrada de barro batido | Separar pomar, terreiro de aves, pasto e horta por uso. Mostrar água e canteiro da varanda. Abrir vista da vila após uma curva. |
+| Vila | Primeiras pedras da estrada e toldo da feira | Praça irregular em torno do poço. Lúcia recebe entregas pelo fundo, com horta de temperos e varanda de vendas. Bento tem pátio lateral de carga, cavaletes, serragem e lenha coberta. |
+| Lagoa | Capim úmido, reflexos e trecho de passarela | Quintal de Teo desce até o varal de redes e rampa de canoa. Separar caminho público da área de trabalho. Som de água cresce ao descer. |
+| Mata | Tronco na bifurcação e chão de folhas sob copa fechada | Trilha estreita, clareiras de coleta e raízes ao redor de pedras. A ruína aparece entre árvores antes da entrada. |
+| Serra e nascente | Parede rochosa visível desde a vila, água caindo em dois patamares | Subida em curvas, escadaria, ponte alta e mirante que revela a lagoa abaixo. Montanha percorrível com ida e volta. Ligar a água da nascente à queda e ao curso inferior. |
+| Mangue e foz | Terra alagada vira passadiço, raízes expostas na maré baixa | Percurso seco de retorno nas duas marés, desembarque reconhecível, água salobra e mudança de aves. |
+| Costa | Vento, vegetação baixa e abertura do horizonte | Areia úmida, dunas, rocha e vila de pesca com reparo de barcos. Usar o desenho da costa para orientar a volta. |
+
+Cada novo lote deve ter acesso público, limite próprio, piso moldado pelo uso, um objeto de trabalho e um detalhe pessoal. Variar orientação e tamanho. Evitar repetir cercas, flores e caminhos em série. Diferenciar via principal, atalho e porta de serviço. Indicar o próximo marco antes da passagem. Preservar a volta manual e a navegação de moradores.
+
+### Piloto técnico separado da partida
+
+O gerador tools/make_layout.py já desenha uma estrada entre x=38,5 e x=53,5 e acessos de trabalho. Na [trilha de M06](producao/m06/depois/trilha_610_1x.png), a cerca e a margem aparecem no mesmo plano visual. Revisar a profundidade em jogo antes de aprovar.
+
+[Componente](../godot/piloto_transicao_regional.gd) e [teste](../godot/tests/qa_transicao_regional.gd). No piloto a estrada cruza x=40, entre y=19 e y=23 exclusivo. A faixa de tolerância evita repetições junto à divisa. Em um projeto isolado no Godot 4.8 headless, ida, volta, oscilação, desvio, salto de posição, reposição de luz e reinício passaram. Repetir na versão do jogo com `godot --headless --path godot --script res://tests/qa_transicao_regional.gd`.
+
+Falta ligar o componente à cena e ao deslocamento real, validar a faixa com a malha atual e trocar enquadramento, ambiência e conjunto visual na passagem. O escurecimento de 0,28 s sozinho não caracteriza uma região. Testar saídas alternativas e trajetos diagonais. Conferir minimapa, câmera, saves, toque, analógico, NPCs, chuva e noite. Comparar vídeo sem interface e com controles. Só expandir o piloto após confirmar que o jogador percebe a mudança de lugar sem placa. Nenhuma missão encerrada por este registro.
+
+## M10 · A rotina da fazenda guia a organização da ilha
+
+O percurso de trabalho determina onde abrir a cerca, gastar a trilha e iluminar a entrada. Quem sai de casa alcança canteiros, cocho, celeiro e pasto e consegue voltar sem perder a plantação nem expulsar animais do caminho. Os três lotes usam as mesmas duas folhas tocáveis, preservam o vão e separam as duas posições de descanso. Uma zebu já recolhida retém apenas o índice da baia ao salvar de noite. Durante o trajeto não persistimos coordenadas. Saves anteriores continuam válidos.
+
+Todo novo estudo liga o original consultado, o atrito e a mudança a uma prova a 1×, de dia e à noite quando couber. Ensaiar com os dois protagonistas, lotação máxima, controles comuns e recarga. Nas pernas, medir o pé contra o solo estável, distinguir mudança de projeção de deslizamento e filmar a curva e a parada. A zebu completa o ciclo em 10 pixels percorridos. Os quatro pousos se alternam a cada 2,5 pixels. O corpo e os cascos compartilham o mesmo deslocamento real da simulação.
+
+[Revisão jogável e referências por cena](M10_CELEIRO_E_PASSADA.md). A expansão da diversidade de animais segue em M11. A direção visual mantém o aceite em aberto.
+
+## M10 · A primeira compra de animais
+
+Na mercearia, tocar no animal ou no nome abre a [prévia da encomenda](M10_COMPRA_ANIMAIS.md). A ficha mantém escala nativa, mostra ração por dia, preço, saldo e troco ou falta, destino, prazo, reservas e vagas. É possível consultar sem celeiro ou com o abrigo lotado. Só a confirmação válida e salva cobra e reserva. Cancelar mantém os recursos. A galinha custa 300, a zebu 1.100 e o abrigo precisa estar pronto. Os preços na tela vêm da cotação. No dia seguinte, o aviso orienta para o terreiro e a campina leste. Sem novas regras de estoque, alimento ou carreira.
+
+A zebu de propriedade parte da campina conforme o comprimento do caminho até o celeiro, sem esperar um horário fixo se o lote for distante. A ficha indica campina, caminho ou celeiro segundo sua posição física. A baia de repouso fica ao lado da porta humana e a segunda zebu pode contornar a primeira. A trave inferior recebe quatro aves. Cada ampliação oferece mais uma trave com dois lugares. Uma copa sobre a ave ou a zebu da propriedade abre parcialmente a visão à distância de manejo. O animal mantém proporção e os pés no plano de circulação.
+
+## M09 · A mira acompanha o dedo
+
+[Provas de plantio e desempenho](M09_DESEMPENHO.md). Quando há um toque ativo, só a célula sob o dedo pode receber as quinas. Se a cerca ou o tronco impedem a ação, explicar o obstáculo e suprimir a mira agrícola. Uma nova tentativa limpa a recusa. A margem lateral com regador identifica o abastecimento. Ao semear, o grão se apoia dentro do sulco, sem esconder a diferença entre terra regada e seca. Só exibir o broto depois de crescimento efetivo. A pedra solta conserva sombra suficiente na argila sob chuva ou no outono. No título, congelar a imagem da fazenda já pausada, mantendo vivos os controles e os avisos. A volta ao jogo restaura o movimento.
+
+## M09 · A terra indica onde agir
+
+[Revisão e provas](M09_REVISAO.md). O centro de toda célula lavrável deve parecer terra. A argila clara do pousio deve distinguir-se do caminho e das folhas de outono, sem apagar as pedras soltas. Conferir a mesma câmera na primavera e no outono. O recorte de grama se limita às franjas e o leito da lagoa respeita o terreno ampliado. Uma pedra solta na roça é removível com a enxada. Expor a terra pelas juntas e anunciar esse uso na mira. Sulcos contíguos se unem pelos lados. A água muda valor e textura sem avançar para a célula vizinha. Distinguir o grão da terra ainda seca e do broto. A chuva molha a terra e dispensa a rega. Ensinar a operação manual em dia seco. Sem alteração de preço, recompensa, mapa ou save.
+
+## M09 · Solo e plantio
+
+[Percurso e cenas](M09_SOLO_E_PLANTIO.md). Um toque curto marca uma célula ortogonal ao jogador. Na prévia, mostrar umidade, estágio, ação e noites de crescimento com rega, incluindo o adubo já aplicado e o risco da virada de estação. Soltar fora ou arrastar cancela. Só o contato confirma a ação e os recursos. A continua usando a direção do personagem.
+
+Unir solo preparado por lado, deixando as diagonais independentes. Manter os mesmos limites de terra ao regar, com o contraste local dos atlas PixelLab e a escala de pixel da varanda. A chuva rega o canteiro. Na estufa, separar Fechar dos seis botões de plantio e anunciar em cada vaso a data prevista, inclusive no inverno. Preservar sementes, preços e regras sazonais.
+
+## M08 · Orientação e leitura em paisagem
+
+[Regra para toda a ilha](REVISAO_VISUAL_EM_CENA.md) · A [casa do jogador](producao/m05/depois/varanda610.png) rege o traço da pixel art 2D, a escala aparente dos pixels, os contornos, a direção da luz, as sombras e a paleta. Isso inclui fachadas e interiores de plantas próprias, vegetação, personagens, mapa, menus, ícones e HUD. Criar arte nova exclusivamente no PixelLab. Preservar materiais e funções específicos de cada lugar. O interior atual da primeira casa continua em revisão.
+
+No mapa, um toque consulta o destino. Só **Guiar** troca o trajeto pela prévia. **Desfazer** recupera a indicação anterior e **Parar** a encerra. Tocar no retrato ou em **Eu** centraliza a vista. **Aa** alterna os nomes. Ao voltar da lista, manter a posição da carta, o alvo e o zoom. No campo o minimapa mostra a próxima curva usando o mesmo terreno e as mesmas fachadas da cena, cede lugar a avisos e some quando o guia termina. Um toque nele abre a carta. Em interiores, calcular a rota a partir da saída pública.
+
+Na despensa, apresentar uma prévia opcional com o saldo das duas pilhas. Quando falta espaço ou a pilha abreviada exige conferência, pedir confirmação da quantidade real e deixar o excedente na origem. Não gravar uma autorização pendente. No diário, **Ver prazo** localiza o pedido no calendário. A mochila permite comparar o item com o que o morador pediu. [Antes, depois e provas](M08_MAPA_E_INTERFACE.md).
+
+## M05 a M07 · Arquitetura, travessia e estação
+
+[Da varanda à venda](M05_ARQUITETURA.md) · [Lagoa, Foz e gelo](M06_M07_MARGENS_E_CLIMA.md). A mão atravessa uma porta escolhida e nunca usa outra porta para cortar caminho. Em sala separada, a faixa de ação preserva a soleira. Só um gesto já ao alcance opera moega, ensaque ou forno. A medida no moinho e a candeia da padaria indicam trabalho em andamento. Saca e cesto anunciam a retirada. A ampliação do galinheiro acompanha as vagas entregues, com alimento à vista em todas elas.
+
+As rotas de terra terminam no trapiche e nas cabeceiras do mangue. O degelo devolve o nenúfar. Com gelo, indicar a Nascente pelo nome do mapa e distinguir rega de pesca, cota diária e disponibilidade por margem. Manter o estoque compartilhado entre a Nascente e a Lagoa. Preservar os 50 destinos, a progressão, os moradores e o estado de cada obra sem novos campos no save.
+
 [Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.

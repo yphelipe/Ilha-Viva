@@ -27,19 +27,19 @@ func vista(id:String,local:String,pe:Vector2,hora:float,clima:String):
 func comprovar_venda():
 	var w=m.world
 	var loja:Sprite2D=w.objetos_nodes.mercearia.get_child(-1)
-	assert(loja.is_visible_in_tree() and loja.texture.get_size()==Vector2(120,97))
+	assert(loja.is_visible_in_tree() and loja.texture.get_size()==Vector2(124,96))
 	var q=w.quintais.quadra
 	assert(q.veneziana.get_parent()==loja and q.sacaria.get_parent()==loja)
 	assert(q.veneziana.visible==not s.lay.sala_aberta("mercearia",s.minute))
-	# Fachada p21 (PixelLab): a veneziana e a sacaria sao filhos separados. O pixel da fachada nao leva mercadoria nem trava assada.
-	var original:=preload("res://art/sprites/fachada_mercearia_p21.png").get_image()
+	# Fachada 1712 (PixelLab): a veneziana e a sacaria sao filhos separados. O pixel da fachada nao leva mercadoria nem trava assada.
+	var original:=preload("res://art/sprites/venda_verde_1712.png").get_image()
 	var montada:=loja.texture.get_image()
 	original.convert(Image.FORMAT_RGBA8)
 	montada.convert(Image.FORMAT_RGBA8)
-	for y in 97:
-		for x in 120:
+	for y in 96:
+		for x in 124:
 			assert(montada.get_pixel(x,y)==original.get_pixel(x,y))
-	for o in [["placa","catalogo",38,18],["placa_povoado","feirinha",41,19]]:
+	for o in [["placa","catalogo",38,18],["placa_povoado","feirinha",46,23]]:
 		var sp:Sprite2D=w.objetos_nodes[o[0]].get_child(-1)
 		var cel:=Vector2i(o[2],o[3])
 		assert(sp.is_visible_in_tree() and sp.texture.resource_path.ends_with("oficio_mercearia_"+o[1]+".png"))

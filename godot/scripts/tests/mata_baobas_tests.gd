@@ -318,6 +318,41 @@ func pesqueiros() -> void:
 		check(s.previsao_pesca("enseada").hoje == prev,"recuperação prevista")
 	check(s.previsao_pesca("enseada").hoje > 0 and s.previsao_pesca("mata").hoje >= 53,"recuperação independente")
 
+## Máscara independente do gerador. A restauração acontece só na cópia
+## de teste, depois de verificar o piso e o estoque atuais célula a célula.
+func agua_antes_das_trilhas(s: Object) -> Array:
+	var linhas: Array = s.lay.mundo.agua.duplicate()
+	var alteradas := {}
+	var totais := {"L":0, "N":0, "R":0, "S":0}
+	var obras := {
+		"L":[[13,36,38],[13,41,41],[14,41,41],[15,41,41],[16,41,41],
+			[17,41,42],[18,42,42],[19,42,43],[22,42,43],[23,42,43],[24,42,42]],
+		"N":[[2,67,69]], "R":[[5,111,113]],
+		"S":[[58,123,126],[59,122,126],[60,122,126],[61,122,126],
+			[62,122,125],[63,121,125],[64,122,124],[65,122,124],[66,122,124]],
+	}
+	for chave in obras:
+		for faixa in obras[chave]:
+			var y: int = faixa[0]
+			for x in range(faixa[1],faixa[2]+1):
+				var c := Vector2i(x,y)
+				assert(not alteradas.has(c))
+				alteradas[c] = true
+				totais[chave] += 1
+				var piso: String = s.lay.terreno(c)
+				if chave == "L":
+					check(piso == "w" and s.lay.bloqueada(c) and linhas[y][x] == "L"
+						and s.lay.corpo_agua(c).get("id")=="lagoa_fazenda", "Córrego da vila " + str(c))
+				else:
+					var seco: bool = piso in ["g","p"] if chave == "S" else piso == "p" and not s.lay.bloqueada(c)
+					check(seco and linhas[y][x] == "." and s.lay.corpo_agua(c).is_empty(), "Travessias e farol " + str(c))
+				linhas[y][x] = "." if chave == "L" else chave
+	check(totais == {"L":17, "N":3, "R":3, "S":37}, "Escopo das obras de água")
+	# SHA-256 das 128×72 células anteriores, sem quebras entre linhas.
+	check("".join(linhas).sha256_text()=="162fb589956b4fd78b299a3f8698ecb292672ca1684b79b5dce729958600c3cf",
+		"Fora das 60 células, hidrografia intacta")
+	return linhas
+
 func mundo() -> void:
 	var s = FarmSim.new()
 	var contagem := {}
@@ -371,10 +406,11 @@ func mundo() -> void:
 				retiradas_sul += 1
 	check(terra_valida and retiradas_antigas == 62 and retiradas_sul == 260,
 		"MM56: 322 celulas novas fora da mascara de agua (62 norte, 260 sul)")
+	var antes_trilhas := agua_antes_das_trilhas(s)
 	for y in s.lay.h:
 		for x in s.lay.w:
 			var c := Vector2i(x,y)
-			var corpo: Dictionary = s.lay.corpo_agua(c)
+			var corpo: Dictionary = s.lay.mundo.corpos.get(antes_trilhas[y][x],{})
 			if y >= 56 and x >= primeiro_mar_mm46[y-56] and corpo.is_empty():
 				secos_feira += 1
 			if y >= 56 and x >= primeiro_mar_mm47[y-56] and corpo.is_empty():

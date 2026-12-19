@@ -5,16 +5,21 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Toque = preload("res://scripts/ui/touch.gd")
+const Mini = preload("res://scripts/ui/minimapa.gd")
 const LARGURA_RELOGIO := 74.0
 const RECUO_CONTEXTO := 72.0
 const PASSO_AVISO := 16.0
 var _esquerda := false
 var _topo := Rect2()
 var _alcance_direito := 0.0
+var _farol := Rect2()
 var sim: Object
 var raiz: Control
 var rotulo_ctx: Label
 var painel_relogio: Control
+var terreno: Texture2D
+var minimapa: Control
+var _carta: Mini
 var lbl_dia: Label
 var lbl_hora: Label
 var lbl_ouro: Label
@@ -22,6 +27,7 @@ var lbl_obj: Label
 var lbl_guia: Label
 var lbl_ferramenta: Label
 var barra: Control
+var _estado_barra: Array = []
 var confirmacao: Label
 var boletim: Label
 var leitura: Label
@@ -33,9 +39,11 @@ var _tempo_leitura := 0.0
 const LINHAS_MANHA := 3
 const SEGUNDOS_MANHA := 3.8
 var _fade_campo: Tween
+var _recusa_alcance := false
 var _faixa_superior := false
 var _sala_avisos := ""
-const SALAS_AVISOS := ["padaria","moinho","remendos","teo","secagem","trancado","mercearia"]
+const SALAS_AVISOS := ["casa","farol","aviario","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
+	"tinturaria","estufim","entreposto","cura","apiario","estufa","celeiro","oficina"]
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
 signal ferramenta_escolhida(i: int)
@@ -74,6 +82,9 @@ func iniciar(s: Object, f: Font) -> void:
 	leitura.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	leitura.hide()
 	for objeto in sim.lay.objects:
+		if objeto.get("tipo") == "farol_1712":
+			# A torre de 3×5 células fica no limite de rolagem da câmera.
+			_farol = Rect2((objeto.x-1)*Defs.TILE,(objeto.y-4)*Defs.TILE,3*Defs.TILE,5*Defs.TILE)
 		for g in objeto.get("gatilhos", []):
 			if g.get("tipo") == "ler" and not String(g.get("texto","")).is_empty():
 				_placas[g.texto] = true
@@ -137,8 +148,8 @@ func _atualiza_topo(pos_tela: Vector2) -> void:
 	var mudou := _texto(lbl_dia, sim.data_texto())
 	mudou = _texto(lbl_hora, "%s %s %s" % [sim.dia_semana(), sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]) or mudou
 	mudou = _texto(lbl_ouro, "%d moedas" % sim.gold) or mudou
-	var ativas: Array = sim.prog.ativas(sim)
-	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if sim.historia_guiada() and not ativas.is_empty() else ""
+	var ativas: Array = sim.prog.ativas(sim, true) if sim.historia_guiada() else []
+	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if not ativas.is_empty() else ""
 	mudou = _texto(lbl_obj, objetivo) or mudou
 	var guia: String = sim.guia.indicar(sim)
 	if sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
@@ -150,6 +161,13 @@ func _atualiza_topo(pos_tela: Vector2) -> void:
 	# quando o jogador anda junto ao limite da câmera.
 	var folga := 16.0 if _esquerda else 0.0
 	var esquerda := pos_tela.x > raiz.size.x - _alcance_direito - 24.0 - folga and pos_tela.y < _topo.end.y + 32.0 + folga
+	# No extremo da praia o jogador já não está centrado. Liberar a luz
+	# e a entrada quando o relógio as cobriria, sem deslocar os botões.
+	if not esquerda and _farol.has_area() and sim.loc == "fazenda" and sim.pos.x + raiz.size.x > _farol.position.x:
+		var torre := _farol
+		torre.position += pos_tela - sim.pos
+		var direita := Rect2(raiz.size.x - _alcance_direito, 0, _alcance_direito, _topo.end.y)
+		esquerda = torre.intersects(direita.grow(folga))
 	if esquerda != _esquerda:
 		_esquerda = esquerda
 		_posiciona_relogio()
@@ -242,6 +260,32 @@ func _posiciona_ferramenta() -> void:
 	var p := Vector2(slot.get_center().x - lbl_ferramenta.size.x * 0.5, slot.position.y - 8 - lbl_ferramenta.size.y)
 	lbl_ferramenta.position = p.round()
 
+func _atualiza_minimapa(pe: Vector2) -> void:
+	if terreno == null or sim.loc != "fazenda" or not lbl_guia.visible:
+		if minimapa != null:
+			minimapa.hide()
+			_carta.terreno = null
+		return
+	if minimapa == null:
+		_carta = Mini.new()
+		minimapa = _painel(Vector2.ZERO, _carta.size + 2 * Mini.BORDA)
+		minimapa.add_child(_carta)
+		_carta.position = Mini.BORDA
+	var relogio := painel_relogio.get_rect()
+	var x := relogio.end.x + Toque.INTERVALO if _esquerda else relogio.position.x - minimapa.size.x - Toque.INTERVALO
+	minimapa.position = Vector2(x, relogio.position.y)
+	var caixa := minimapa.get_rect()
+	# Avisos, corpo e célula interativa têm precedência sobre a navegação.
+	minimapa.visible = not caixa.intersects(Rect2(pe - Vector2(28, 48), Vector2(56, 76)))
+	for l: Label in [rotulo_ctx, confirmacao, leitura, boletim]:
+		if l.visible and l.get_rect().grow(2.0).intersects(caixa):
+			minimapa.hide()
+	if minimapa.visible:
+		_carta.atualizar(sim, terreno, lbl_guia.text)
+
+func tocou_mini(p: Vector2) -> bool:
+	return minimapa != null and minimapa.is_visible_in_tree() and minimapa.get_global_rect().has_point(p)
+
 func slot_em(p: Vector2) -> int:
 	var vp: Vector2 = raiz.size
 	for i in range(Defs.TOOLS.size()):
@@ -272,9 +316,10 @@ func _posicao_faixa(l: Label) -> Vector2:
 
 ## Um único retorno das ferramentas. Em sequência, o último toque substitui
 ## o anterior, sem empilhar texto sobre a muda nem ocultar avisos de missão.
-func retorno_campo(txt: String) -> void:
+func retorno_campo(txt: String, recusa_alcance := false) -> void:
 	if _fade_campo != null and _fade_campo.is_valid():
 		_fade_campo.kill()
+	_recusa_alcance = recusa_alcance
 	confirmacao.text = txt
 	confirmacao.reset_size()
 	confirmacao.position = _posicao_faixa(confirmacao)
@@ -283,6 +328,13 @@ func retorno_campo(txt: String) -> void:
 	_fade_campo = create_tween()
 	_fade_campo.tween_property(confirmacao, "modulate:a", 0.0, 0.3).set_delay(0.7)
 	_fade_campo.tween_callback(confirmacao.hide)
+
+## Nova mira substitui só a recusa da anterior. Confirmações de
+## plantio, colheita, pedidos e outras ações mantêm a duração normal.
+func limpar_recusa_alcance() -> void:
+	if _recusa_alcance:
+		confirmacao.hide()
+		_recusa_alcance = false
 
 ## Cada manhã substitui a anterior. O relógio de leitura avança apenas
 ## com a partida ativa e as linhas ficam fora da área de interação.
@@ -326,6 +378,8 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			leitura.size.y=leitura.get_minimum_size().y
 			leitura.position=Vector2(6,114)
 		leitura.show()
+		if minimapa != null and minimapa.get_rect().intersects(leitura.get_rect()):
+			minimapa.hide()
 		_tempo_placa = maxf(0, _tempo_placa - dt)
 		return
 	leitura.hide()
@@ -341,6 +395,8 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			continue
 		if rotulo_ctx.visible and caixa.intersects(rotulo_ctx.get_rect().grow(2)):
 			continue
+		if minimapa != null and minimapa.get_rect().intersects(caixa):
+			minimapa.hide()
 		boletim.position = caixa.position
 		boletim.visible = true
 		break
@@ -385,6 +441,65 @@ func estado_manejo(ctx: Dictionary) -> String:
 				return "Caminhando" if sim.rebanho.quadro(z)>=0 else "Em repouso"
 	return ""
 
+## Indicação da célula sob a mira. Não substitui serviços, coleta ou diálogo.
+## Os prazos supõem noites com água e descontam só o adubo já aplicado.
+func leitura_solo(c: Vector2i, ctx: Dictionary) -> Dictionary:
+	if not sim.alvo_agricola(c):
+		return ctx
+	if c != sim.alvo():
+		ctx = sim.contexto_canteiro(c)
+	if sim.lay.terreno(c) != "f":
+		return ctx
+	if not ctx.tipo in ["nada", "lavrar", "plantar", "regar", "colher", "adubar"]:
+		return ctx
+	var st: Dictionary = sim.soil.get(c, {})
+	var linha := ""
+	if not st.get("lavrado", false):
+		if ctx.tipo == "lavrar" and ctx.ok and sim.Passagens.tem_pedra(sim, c):
+			linha = "Lavrar sob a pedra solta"
+		elif ctx.tipo != "nada":
+			return ctx
+		else:
+			linha = "Espaço ocupado" if sim.lay.objeto_em(c) != "" else "Prepare com a enxada"
+	else:
+		var cultura := String(st.cultura)
+		var umidade := "úmido" if st.molhado else "seco"
+		if cultura.is_empty():
+			linha = "Solo preparado · " + umidade
+			if ctx.tipo == "plantar":
+				var prev: Dictionary = sim.previsao_plantio(ctx.cultura)
+				var prazo := "%d noites" % prev.noites if prev.estado == "seguro" else "fim de estação"
+				linha = "%s · %s · %s" % [ctx.rotulo, umidade, prazo] if ctx.ok else ctx.rotulo
+			elif ctx.tipo != "regar":
+				linha += " · use sementes"
+		else:
+			var dados: Dictionary = Defs.CROPS[cultura]
+			var idade := int(st.idade)
+			var fase := Defs.estagio_visual(idade, dados.dias)
+			var nome := String(dados.nome)
+			if fase == 3:
+				linha = "%s · %s · %s" % [nome, umidade, "colher com a mão" if ctx.tipo != "colher" else "colher"]
+				if ctx.tipo == "colher" and "+10%" in ctx.rotulo:
+					linha += " (+10%)"
+			else:
+				var noites := maxi(1, int(dados.dias) - idade - int(bool(st.get("adubado",false))))
+				var prazo := "1 noite" if noites == 1 else "%d noites" % noites
+				if not sim.estacao(sim.day + noites) in dados.estacoes:
+					prazo = "risco de estação"
+				linha = "%s · %s · %s · %s" % [nome, ["semente","broto","crescendo"][fase], umidade, prazo]
+				if ctx.tipo == "adubar":
+					linha += " · A aduba"
+				elif not st.molhado and ctx.tipo != "regar":
+					linha += " · regue hoje"
+				elif st.get("adubado",false):
+					linha += " · adubado"
+		if ctx.tipo == "regar":
+			linha += " · regar" if ctx.ok else " · regador vazio"
+	var aviso := ctx.duplicate()
+	aviso.rotulo = linha
+	aviso.detalhe_hud = linha
+	return aviso
+
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	_atualiza_topo(pos_tela)
 	var sala:String=sim.loc if sim.loc in SALAS_AVISOS else ""
@@ -428,4 +543,14 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 			rotulo_ctx.position = perto
 	else:
 		rotulo_ctx.visible = false
-	barra.queue_redraw()
+	_atualiza_minimapa(pos_tela)
+	# Posição e relógio mudam na marcha. Os sete slots e a calha de
+	# energia conservam os comandos de desenho até o conteúdo mudar.
+	var estado_barra := [sim.tool_idx, sim.energy, sim.energia_max(), sim.semente_sel,
+		int(sim.inv.get("semente_" + sim.semente_sel, 0))]
+	for ferramenta in Defs.TOOLS:
+		if Defs.MELHORIAS.has(ferramenta):
+			estado_barra.append(sim.prog.nivel_efetivo(ferramenta))
+	if _estado_barra != estado_barra:
+		_estado_barra = estado_barra
+		barra.queue_redraw()

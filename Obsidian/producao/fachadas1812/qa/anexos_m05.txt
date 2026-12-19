@@ -1,0 +1,37 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PLANTA tinturaria 19.0x10.0 livres=47 ligadas=47
+ANEXO feminino tinturaria (101, 42) [[2, 7, "tinturaria"]]
+PLANTA secagem 18.0x10.0 livres=65 ligadas=65
+ANEXO feminino secagem (85, 42) [[10, 6, "fibras"]]
+PLANTA trancado 21.0x10.0 livres=63 ligadas=63
+ANEXO feminino trancado (73, 48) [[3, 6, "fibras"]]
+PLANTA apiario 16.0x11.0 livres=66 ligadas=66
+ANEXO feminino apiario (98, 10) [[4, 5, "extrair"], [12, 5, "envasar"]]
+PLANTA cura 17.0x11.0 livres=69 ligadas=69
+ANEXO feminino cura (109, 19) [[6, 5, "escaldar"], [13, 5, "abafar"]]
+PLANTA estufim 18.0x12.0 livres=83 ligadas=83
+ANEXO feminino estufim (30, 59) [[4, 6, "estaquia"], [13, 5, "irrigar"]]
+PLANTA entreposto 20.0x12.0 livres=91 ligadas=91
+ANEXO feminino entreposto (82, 16) [[5, 4, "pesar"], [15, 7, "expedir"]]
+PLANTA estufa 14.0x10.0 livres=30 ligadas=30
+ANEXO feminino estufa (6, 33) [[3, 7, "estufa"]]
+PLANTA celeiro 15.0x10.0 livres=44 ligadas=44
+ANEXO feminino celeiro (8, 33) [[2, 6, "silo"]]
+CABANA feminino cabana ruina Reformar a cabana da estrada
+CABANA feminino cabana andamento Obra em andamento: pronta amanhã
+CABANA feminino cabana pronta Casa de Beneficiamento (0/2 em curso)
+ANEXO masculino tinturaria (101, 42) [[2, 7, "tinturaria"]]
+ANEXO masculino secagem (85, 42) [[10, 6, "fibras"]]
+ANEXO masculino trancado (73, 48) [[3, 6, "fibras"]]
+ANEXO masculino apiario (98, 10) [[4, 5, "extrair"], [12, 5, "envasar"]]
+ANEXO masculino cura (109, 19) [[6, 5, "escaldar"], [13, 5, "abafar"]]
+ANEXO masculino estufim (30, 59) [[4, 6, "estaquia"], [13, 5, "irrigar"]]
+ANEXO masculino entreposto (82, 16) [[5, 4, "pesar"], [15, 7, "expedir"]]
+ANEXO masculino estufa (6, 33) [[3, 7, "estufa"]]
+ANEXO masculino celeiro (8, 33) [[2, 6, "silo"]]
+CABANA masculino cabana ruina Reformar a cabana da estrada
+CABANA masculino cabana andamento Obra em andamento: pronta amanhã
+CABANA masculino cabana pronta Casa de Beneficiamento (0/2 em curso)
+ANEXOS_M05 acoes=26 recargas=18 trocas=36 quadros=2430 falhas=0
+ANEXOS_M05_OK

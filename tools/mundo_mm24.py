@@ -46,6 +46,15 @@ def compilar(d):
             if c not in permitidas or c in vistos:
                 continue
             vistos[c] = chave
+            # A água da lagoa corre sob a porteira do pomar e o arco da vila.
+            # A parte de cima é solo seco, sem pesca nem novo estoque.
+            if chave == "L":
+                if c == (38, 13) and d["rows"][13][39:41] == "pp":
+                    fila.append(((41, 13), chave))
+                if c == (42, 19) and d["rows"][20][42:44] == "pp":
+                    fila.append(((42, 22), chave))
+            if chave == "N" and c == (68,1) and d["rows"][2][67:70] == "ppp":
+                fila.append(((68,3),chave))  # caudal sob a ponte de madeira
             # Canal do mangue. As estacas deixam a água do estuário circular.
             if sul and chave=="S" and c==(16,55) and d["rows"][55][17:19]=="pp":
                 fila.append(((19,55),chave))

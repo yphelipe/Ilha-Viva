@@ -1,0 +1,75 @@
+M10 • Por que a zebu chega em horários diferentes?
+
+Godot 4.6.3, desktop OpenGL, carreira História, dia 72, outono nublado.
+Mesma partida de Lúcia antes das compras e duas recargas em cada teste.
+A comparação mantém a velocidade da simulação a 20 passos por segundo.
+Não mede o desempenho de renderização do desktop nem o do Android.
+
+O teste recolher_m10.gd leva a personagem da campina ao ponto (8,34)
+logo pela manhã. A prova filme_zebu_m10.gd observa a zebu no pasto até
+15h40, passa pela trilha e chega a (8,34) à noite. Ao recolher o animal,
+os dois roteiros começam de posições diferentes na campina. No segundo
+roteiro a jogadora está em (66,20). A zebu se aproxima a menos de 28 px
+e espera por 9,00 s até que ela deixe a passagem. As diferenças ocorrem
+antes de sair da campina.
+
+No primeiro teste, o pé entra na baia às 21h10 e alcança o centro às 21h13.
+No segundo, o pé entra às 22h05, chega ao centro no minuto 1327,75
+e no passo seguinte entra em repouso às 22h08. O HUD indica dezenas de
+minutos. Os registros abaixo usam o relógio da simulação em minutos.
+
+A partir do limite da campina os dois trajetos coincidem. São 984,30 px
+em 70,75 segundos até o centro da baia (11,32), sem aumentar a velocidade
+de 14 px/s. Os vídeos são quatro planos com cortes na mudança de ponto
+de observação. A zebu comprada começa à esquerda no plano de partida.
+Por alguns quadros, outra zebu passa na frente. O plano das curvas
+permite observar os cascos sobre o mesmo trecho de chão por 15,50 s.
+
+Base 2dd63507 • Regressão da noite
+M10_ESPERA feminino dia=72 minuto=555.5 ponto=(8, 34) zebu=(1224.0, 376.0) alvos=[(6, 32), (11, 32)]
+M10_SAIDA_PASTO 919.25 (992.2999, 344.0)
+M10_NOITE feminino minuto=1559.75 celula=(11, 32) entradas=1 partida=919.25 chegada=1270.25 repouso=1273.0 percurso_px=984.299865722656 maior_passo=0.70004171133041 colisoes=0 ave=true
+M10_RECOLHER_OK feminino dia=72 chegada=1270.25 deslocamento_s=70.75 passos=4017
+
+Base 2dd63507 • Observação da marcha
+M10_OBSERVA 0 473.25 → 650 (68, 20) (1128.0, 344.0)
+M10_OBSERVA 1 653.0 → 940 (66, 20) (1128.0, 344.0)
+M10_OBSERVA 2 988.5 → 1225 (27, 24) (952.0, 344.0)
+M10_OBSERVA 3 1258.75 → 1430 (8, 34) (280.0, 424.0)
+M10_FILME_TRAJETO espera_s=9.0 saida=974.0 entrada=1325.0 centro=1327.75 percurso_px=984.299865722656 segundos=70.75
+M10_CARREIRA_OK feminino historia dia=72 saldo=252 passos=1056 toques=134 recargas=2 frames=0 inicio=loja
+
+Revisão M10 • Observação da marcha
+M10_OBSERVA 0 473.25 → 650 (68, 20) (1128.0, 344.0)
+M10_OBSERVA 1 653.0 → 940 (66, 20) (1128.0, 344.0)
+M10_OBSERVA 2 988.5 → 1225 (27, 24) (952.0, 344.0)
+M10_OBSERVA 3 1258.75 → 1430 (8, 34) (280.0, 424.0)
+M10_FILME_TRAJETO espera_s=9.0 saida=974.0 entrada=1325.0 centro=1327.75 percurso_px=984.299865722656 segundos=70.75
+M10_FILME_OK 732 quadros a 20 Hz, baia (184.0, 520.0)
+M10_CARREIRA_OK feminino historia dia=72 saldo=252 passos=1056 toques=134 recargas=2 frames=0 inicio=loja
+M10_APOIOS_OK 3486 amostras, 10322 pares de pontos de apoio.
+M10_COMPARACAO_OK 732 quadros a 20 Hz e 5 Hz. SHA256=22a4619d7552ddf9d0c86a96682bbaec488924748ab1fc876956456b15a38429
+
+Como ler a prova
+
+Cada plano mostra a janela nativa de 585×270 com HUD e a ampliação por
+vizinho mais próximo de uma área fixa do chão. Da esquerda para a direita,
+2dd63507 e a revisão. Os quatro planos começam em 0,00 s, 5,50 s, 12,50 s
+e 28,00 s. A versão lenta conserva cada um dos 732 quadros por 0,20 s.
+No arquivo chao_1x.mp4 cada metade mede 192×120, em RGB sem perda. Use
+FFmpeg ou um reprodutor com suporte a H.264 RGB. As coordenadas de recorte
+em recortes.csv estão na tela do jogo e "i" identifica o PNG da observação.
+
+O teste verificou no Godot a posição arredondada do pé, a escala 1×,
+a câmera fixa por plano, a circulação e o destino. Os 3.486 passos
+observados incluem períodos em repouso e outros fora dos quatro planos.
+Nas duas revisões o relógio e as posições da jogadora e da zebu são
+idênticos nessas amostras. Durante o deslocamento da jogadora entre os
+pontos de observação não há captura. Os dados novos de apoio vêm da
+animação. A verificação compara o mesmo casco em dois instantes
+consecutivos de contato, na mesma seção e na mesma direção. Dos 10.322
+pares comparados, 2.972 têm deslocamento da zebu, incluindo 1.128 dentro
+dos quatro planos. Nenhum desses pontos de apoio mudou de posição enquanto
+estava em contato. Esta medida não resolve oclusão de pixels por folhagem,
+pelo corpo ou pela outra zebu. O mínimo registrado nos 3.486 passos
+da revisão foi de dois cascos em apoio.

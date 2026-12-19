@@ -1,0 +1,513 @@
+[
+ {
+  "id": "H4_mercearia_1712",
+  "job_id": "029e0d8a-0d3d-4798-92d4-f52739a36c85",
+  "status": "settled",
+  "created": "2026-12-17T20:38:46.584535+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "35704c96e11721d432594cadcf0012f739a94ad6e44397bdd1008d8cd4e1280c",
+  "actual": 6.0,
+  "balance_before": 120.6,
+  "balance_after": 114.6,
+  "usage": {
+   "type": "generations",
+   "generations": 6.0
+  },
+  "avaliacao": "Descartada. Eixo da porta deslocado, silhueta próxima ao galinheiro e cobertura sem leitura verde na cena.",
+  "sha256": "d107261eb0037b57947cea4e024a8d0001df7a547b1548df1ca6ca4e0c5204f6",
+  "original": "art_candidatos/ilha1712/mercearia_1712.png",
+  "caixa_alfa": [
+   2,
+   3,
+   117,
+   91
+  ]
+ },
+ {
+  "id": "H4_venda_verde_1712",
+  "job_id": "07d4cad8-6985-4a31-862c-8ee7ef90c6e5",
+  "status": "settled",
+  "created": "2026-12-17T20:41:45.884578+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "5831e3d446d5de77326197858cd0d33ae31a6271545789a8ac3dcd8e57f4f245",
+  "actual": 6.0,
+  "balance_before": 114.6,
+  "balance_after": 108.6,
+  "usage": {
+   "type": "generations",
+   "generations": 6.0
+  },
+  "avaliacao": "Lúcia. Balcão sob o toldo, porta em x49 e x50. Empena direita.",
+  "sha256": "8b117d03a171ac5f5d357808f419edd0e10824cacf8e8aebe685f785c5c069f4",
+  "original": "art_candidatos/ilha1712/venda_verde_1712.png",
+  "caixa_alfa": [
+   0,
+   2,
+   118,
+   91
+  ],
+  "jogo": "godot/art/sprites/venda_verde_1712.png"
+ },
+ {
+  "id": "H4_ponte_praca_1712",
+  "job_id": "H4_ponte_praca_1712:http422",
+  "status": "failed",
+  "created": "2026-12-17T20:43:27.508043+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "46533f35565db122543f01dded03242cf4524f96322a29aa8b9685bfe3f222a2",
+  "actual": 0.0,
+  "balance_before": 108.6,
+  "balance_after": 108.6,
+  "motivo": "HTTP 422. Recorte de referência maior que a tela. Sem imagem. Corrigido na origem em arco_praca."
+ },
+ {
+  "id": "H4_arco_praca_1712",
+  "job_id": "58f0c64e-b023-4ba8-bbb6-d2a33f4fd2cb",
+  "status": "settled",
+  "created": "2026-12-17T20:43:53.572399+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "22f6c5eaeb6920736d886ca065b65d4a249985dccf632caf983ea9cab031fb0d",
+  "actual": 5.0,
+  "balance_before": 108.6,
+  "balance_after": 103.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Ponte oeste. Duas fiadas de tabuleiro sobre um arco, sem água estática.",
+  "sha256": "996f4aaab14cf3d7f2f9fb912a5ad0e3ba7a7c00ecc4078c99fd2c120f010f02",
+  "original": "art_candidatos/ilha1712/arco_praca_1712.png",
+  "caixa_alfa": [
+   0,
+   9,
+   80,
+   55
+  ],
+  "jogo": "godot/art/sprites/arco_praca_1712.png"
+ },
+ {
+  "id": "H4_poco_praca_1712",
+  "job_id": "59993046-d489-49c0-ba81-20b2492153ac",
+  "status": "settled",
+  "created": "2026-12-17T20:44:16.287245+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "31f45e96f38568257fca7e821c835258028aad883cb19c6d5080ebfeb560db52",
+  "actual": 5.0,
+  "balance_before": 103.6,
+  "balance_after": 98.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Anel de pedra e telheiro inteiros na Praça do Poço.",
+  "sha256": "4169a1252ba587ef0e930153706f099494151bb14d1d708a634ffc8b1fa8d6ac",
+  "original": "art_candidatos/ilha1712/poco_praca_1712.png",
+  "caixa_alfa": [
+   1,
+   0,
+   31,
+   40
+  ],
+  "jogo": "godot/art/sprites/poco_praca_1712.png"
+ },
+ {
+  "id": "H4_portal_lagoa_1712",
+  "job_id": "c862aa75-f742-4095-a22d-7fad852c6845",
+  "status": "settled",
+  "created": "2026-12-17T20:44:45.375255+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "075d27df5600ea94ddd0594a0d8152d50b46825005b85fcf483f1c31992ba08e",
+  "actual": 5.0,
+  "balance_before": 98.6,
+  "balance_after": 93.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Pórtico da horta. Passagem aberta no eixo da lagoa.",
+  "sha256": "09745a5d33c7d7c42838c4506d9a0c50bf2723b9f0edb19e795a9cb329f12d63",
+  "original": "art_candidatos/ilha1712/portal_lagoa_1712.png",
+  "caixa_alfa": [
+   1,
+   1,
+   54,
+   47
+  ],
+  "jogo": "godot/art/sprites/portal_lagoa_1712.png"
+ },
+ {
+  "id": "H4_calha_nascente_1712",
+  "job_id": "d8150cd9-3e40-4e2d-be95-a1b3dbdd7a68",
+  "status": "settled",
+  "created": "2026-12-17T20:45:14.620557+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "27f0d5a92497379346ef6a331072834abf7c8bcaf6f318d4184b2e1ce83047d6",
+  "actual": 5.0,
+  "balance_before": 93.6,
+  "balance_after": 88.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Calha à altura do eixo do moinho no alto do curso.",
+  "sha256": "6d3c979ba0ceddc041be33289cb91a18857471605ae5ba1b57cdf59615ec7de5",
+  "original": "art_candidatos/ilha1712/calha_nascente_1712.png",
+  "caixa_alfa": [
+   1,
+   1,
+   47,
+   23
+  ],
+  "jogo": "godot/art/sprites/calha_nascente_1712.png"
+ },
+ {
+  "id": "H4_baoba_duplo_1712",
+  "job_id": "364d81d7-cf07-4986-89cc-cee13a509b17",
+  "status": "settled",
+  "created": "2026-12-17T20:45:51.373741+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "fbd30fb4b78fe3f6a891a571377f142d0ba888d52997d397940e5e5868a17ebb",
+  "actual": 5.0,
+  "balance_before": 88.6,
+  "balance_after": 83.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Clareira da Mata. Raiz de três células separada da copa.",
+  "sha256": "8230865ff4732509cd4c0db0b3f6d81a0f3c9260392b37c1d1a18fee500cd210",
+  "original": "art_candidatos/ilha1712/baoba_duplo_1712.png",
+  "caixa_alfa": [
+   1,
+   2,
+   79,
+   94
+  ],
+  "jogo": "godot/art/sprites/baoba_duplo_1712.png"
+ },
+ {
+  "id": "H4_escarpa_1712",
+  "job_id": "3a960089-8807-499c-a8da-cf7b4995561b",
+  "status": "settled",
+  "created": "2026-12-17T20:46:20.188786+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "f9540a5f4e1debd999ffc46d5b9c90dc7de57a23dd2603b38655315db197381b",
+  "actual": 5.0,
+  "balance_before": 83.6,
+  "balance_after": 78.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Frente rochosa contínua da Serra, à esquerda da gruta.",
+  "sha256": "629415df7cd33359a20b6d7489dc57628ba79278a0d71877786e7e407eead2c5",
+  "original": "art_candidatos/ilha1712/escarpa_1712.png",
+  "caixa_alfa": [
+   12,
+   5,
+   84,
+   51
+  ],
+  "jogo": "godot/art/sprites/escarpa_1712.png"
+ },
+ {
+  "id": "H4_gruta_1712",
+  "job_id": "a9fc0118-d6c3-43c1-b610-90456ca9123b",
+  "status": "settled",
+  "created": "2026-12-17T20:46:48.726667+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "165838eceacc2211239b5b9f2afe5ba26370af2560800de97fa47c9fbdc40e74",
+  "actual": 5.0,
+  "balance_before": 78.6,
+  "balance_after": 73.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Boca selada da Serra. Sem portal de outra região.",
+  "sha256": "1ab8277ceb7d80a1019f8c06b9c17fcf9e2bca427735100a9c00dd37aaf4e9d7",
+  "original": "art_candidatos/ilha1712/gruta_1712.png",
+  "caixa_alfa": [
+   0,
+   0,
+   64,
+   48
+  ],
+  "jogo": "godot/art/sprites/gruta_1712.png"
+ },
+ {
+  "id": "H4_cachoeira_1712",
+  "job_id": "f648067c-456c-4103-97d5-f82a31c26da1",
+  "status": "settled",
+  "created": "2026-12-17T20:47:17.272185+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "e6a4d45ad937d4bb15b1da35dd338b51687fed95429b4736f828ea0a9a94a6ce",
+  "actual": 5.0,
+  "balance_before": 73.6,
+  "balance_after": 68.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Lago norte. Animação restrita à água.",
+  "sha256": "b05b390e97034f43bd8b88ca81a5dc7be45c8ec0f7c155e828f1336e57900578",
+  "original": "art_candidatos/ilha1712/cachoeira_1712.png",
+  "caixa_alfa": [
+   4,
+   2,
+   58,
+   80
+  ],
+  "jogo": "godot/art/sprites/cachoeira_1712.png"
+ },
+ {
+  "id": "H4_cerca_vale_1712",
+  "job_id": "7bf3b53f-029a-41bd-ac25-0c862c4c6711",
+  "status": "settled",
+  "created": "2026-12-17T20:47:45.809262+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "8445e0b3af569152a60b68e4a0d42e0603229e762ae8e3cd0f094511dd9ecee5",
+  "actual": 5.0,
+  "balance_before": 68.6,
+  "balance_after": 63.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Pastagem do vale, três células de cerca sólida.",
+  "sha256": "d34bcb4fc7d8f27228da22b0acf2f667fad66aa4635c222232f071a8f9c12303",
+  "original": "art_candidatos/ilha1712/cerca_vale_1712.png",
+  "caixa_alfa": [
+   0,
+   4,
+   48,
+   21
+  ],
+  "jogo": "godot/art/sprites/cerca_vale_1712.png"
+ },
+ {
+  "id": "H4_raiz_mangue_1712",
+  "job_id": "6d728d6a-42b3-4874-8d79-6a804ef7ab95",
+  "status": "settled",
+  "created": "2026-12-17T20:48:14.969467+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "d70112cc5e4a718c5f02068bb2f701ba0ce8d2d3c613f65fe56bd2621dfc2315",
+  "actual": 5.0,
+  "balance_before": 63.6,
+  "balance_after": 58.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Raízes aéreas nas duas marés da Foz.",
+  "sha256": "bd6f72ee58c4d041dcbbf25ae9f333ee8a035cd5906abf6c546d918f53c84a1e",
+  "original": "art_candidatos/ilha1712/raiz_mangue_1712.png",
+  "caixa_alfa": [
+   1,
+   0,
+   32,
+   24
+  ],
+  "jogo": "godot/art/sprites/raiz_mangue_1712.png"
+ },
+ {
+  "id": "H4_passadico_1712",
+  "job_id": "9bda855d-e14e-43af-afa1-593722da1bd2",
+  "status": "settled",
+  "created": "2026-12-17T20:48:45.875649+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "6ee88bd4cc2362e397c4faf976b5b056ae5f39d03c46fcee61cc70411200fd00",
+  "actual": 5.0,
+  "balance_before": 58.6,
+  "balance_after": 53.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Pranchas no mangue sobre o canal.",
+  "sha256": "1d8bba96a2f06d644b1807265d1a5d9107ea8690e3a165760a3a8ff41d1b944d",
+  "original": "art_candidatos/ilha1712/passadico_1712.png",
+  "caixa_alfa": [
+   1,
+   2,
+   31,
+   38
+  ],
+  "jogo": "godot/art/sprites/passadico_1712.png"
+ },
+ {
+  "id": "H4_farol_1712",
+  "job_id": "f89181b0-51fd-40b0-a245-2c6161dc28e7",
+  "status": "settled",
+  "created": "2026-12-17T20:49:21.263494+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "ef43b5dee0021be34f798a3fd3cf7a53926503b4c1a476e9bd1bdbf5c18db6cc",
+  "actual": 5.0,
+  "balance_before": 53.6,
+  "balance_after": 48.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Fuste e lanterna, porta central na ponta costeira.",
+  "sha256": "e2935988b3d90c90caea4378a035d7d83da5cf09427115a0c3c275f919d4f775",
+  "original": "art_candidatos/ilha1712/farol_1712.png",
+  "caixa_alfa": [
+   8,
+   0,
+   40,
+   79
+  ],
+  "jogo": "godot/art/sprites/farol_1712.png"
+ },
+ {
+  "id": "H4_frente_pier_1712",
+  "job_id": "bbe96e8f-130c-4dae-b57e-59320fb850cd",
+  "status": "settled",
+  "created": "2026-12-17T20:49:51.643099+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "ff6b695294f800060b5cae4abfa9eaf00e04a83bb258a3fe2dedcbaf2878a200",
+  "actual": 5.0,
+  "balance_before": 48.6,
+  "balance_after": 43.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Estacas sob o tabuleiro com três colunas livres.",
+  "sha256": "dcca251bf7f22739ea10d49c9429f971ca5fc413c5b26124310fc2c9c6d3edd4",
+  "original": "art_candidatos/ilha1712/frente_pier_1712.png",
+  "caixa_alfa": [
+   0,
+   0,
+   48,
+   64
+  ],
+  "jogo": "godot/art/sprites/frente_pier_1712.png"
+ },
+ {
+  "id": "H4_ponte_alta_1712",
+  "job_id": "c54e10c0-6dc2-4605-a576-0f08aecdc487",
+  "status": "settled",
+  "created": "2026-12-17T20:50:33.766299+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "944c5fba5368dc3bf0516c227858798ee8a1caf4fee5cb0ca3df950fa247fb9f",
+  "actual": 5.0,
+  "balance_before": 43.6,
+  "balance_after": 38.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Passagem da Mata. Tabuleiro de madeira, sem o rodapé de água pintada.",
+  "sha256": "7b40be3362d54730e5684193550edc32a37c24d1aa89e1313baf270ed39a0e7e",
+  "original": "art_candidatos/ilha1712/ponte_alta_1712.png",
+  "caixa_alfa": [
+   0,
+   2,
+   80,
+   36
+  ],
+  "jogo": "godot/art/sprites/ponte_alta_1712.png"
+ },
+ {
+  "id": "H4_torre_parede_1712",
+  "job_id": "b951f715-45b7-40ea-b186-c80450127b50",
+  "status": "settled",
+  "created": "2026-12-17T20:51:09.441536+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "08af1ac48fb6080a72c049d37ed72996e83b75c4b3333ffcd1f707fc8cb91ee9",
+  "actual": 6.0,
+  "balance_before": 38.6,
+  "balance_after": 32.6,
+  "usage": {
+   "type": "generations",
+   "generations": 6.0
+  },
+  "avaliacao": "Parede do farol com duas vigias. Viga e rodapé da mesma parede.",
+  "sha256": "ce945b80ca4791b3e6bc7286694972022dc5ec822882dede65d0cf1a212197c7",
+  "original": "art_candidatos/ilha1712/torre_parede_1712.png",
+  "caixa_alfa": [
+   0,
+   0,
+   128,
+   48
+  ],
+  "jogo": "godot/art/sprites/torre_parede_1712.png"
+ },
+ {
+  "id": "H4_torre_piso_1712",
+  "job_id": "eeeb8e50-41b7-4da7-a58b-fecf6d559448",
+  "status": "settled",
+  "created": "2026-12-17T20:51:45.577792+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "dd1ab89fa613bb4222f273e26e2b10f8f5659af1cbdf45c1b5a75b53e48f34fe",
+  "actual": 5.0,
+  "balance_before": 32.6,
+  "balance_after": 27.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Soalho da lanterna, grade de 16.",
+  "sha256": "af9bd0328d39f808fb265770c15232027f45ad275010acad7ec2dac3d380ecf3",
+  "original": "art_candidatos/ilha1712/torre_piso_1712.png",
+  "caixa_alfa": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "jogo": "godot/art/sprites/torre_piso_1712.png"
+ },
+ {
+  "id": "H4_torre_lente_1712",
+  "job_id": "bcc2d068-fa3d-44b6-a6ce-5b7018d9deb5",
+  "status": "settled",
+  "created": "2026-12-17T20:52:09.810593+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "90826618c1341f837d906cb1babaf0a372481dc1297efe3d85b45d7f132fed1a",
+  "actual": 5.0,
+  "balance_before": 27.6,
+  "balance_after": 22.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Óptica de latão na célula axial do farol.",
+  "sha256": "00a5df6ed78a83edac7fed5cad5a4b188d54e73e7ca09c9941c30bb6fb37bb73",
+  "original": "art_candidatos/ilha1712/torre_lente_1712.png",
+  "caixa_alfa": [
+   13,
+   0,
+   35,
+   40
+  ],
+  "jogo": "godot/art/sprites/torre_lente_1712.png"
+ },
+ {
+  "id": "H4_torre_cartas_1712",
+  "job_id": "5f198ee3-de5e-4ad0-8244-9bb5203eade9",
+  "status": "settled",
+  "created": "2026-12-17T20:52:44.650090+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "43363cecd8160aef9aae43a33fe2633cd57deb3a9523d4608b71328c7e1efff4",
+  "actual": 5.0,
+  "balance_before": 22.6,
+  "balance_after": 17.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "avaliacao": "Posto da carta de marés em duas células.",
+  "sha256": "c47932407253b4023beaf86c323f7bc67795d18242ebe889dcebd2b35db60ced",
+  "original": "art_candidatos/ilha1712/torre_cartas_1712.png",
+  "caixa_alfa": [
+   1,
+   3,
+   35,
+   26
+  ],
+  "jogo": "godot/art/sprites/torre_cartas_1712.png"
+ }
+]

@@ -1,5 +1,71 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 19/12/2026 · M12 · Ala de despensa
+
+[Partidas, comparação 1×, vídeo e medições](M12_ALA_DESPENSA.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Jogo cb813b7e, sobre bddbbd79. A Casa ampliada de 9.000 moedas abre duas células de passagem à direita do fogão e vinte de piso livre. A estante recebe em lote as colheitas da mochila após confirmação, respeitando espaço e qualidade. A caixa de pedra e o fogão compartilham esse estoque. O quarto, a mesa e a saída continuam onde estavam. A obra já entregue aparece ao carregar. O nível novo de repouso vale para o desmaio às 2h após a entrega.
+
+No Godot, os dois avatares concluíram o ciclo por toque e por analógico. Quatro saves antigos da última reforma, incluindo dois com pagamento pendente de entrega, preservaram os valores. A [prova de boot da versão 80](https://github.com/yphelipe/Ilha-Viva/actions/runs/50491970296/artifacts/17311337875) usou 41.948.898 bytes no ARM64 de teste. O resultado do percurso no emulador fica no PR, separado do vídeo de desktop.
+
+Sem consulta ou gasto PixelLab. Trava mantida, 1,6 no último registro. M11 parcial com os 12 ajustes artísticos em aberto. Parecer visual e demais pendências preservados. S23 físico sem medição.
+
+## 18/12/2026 · M12 · Casa e cozinha · PR 42
+
+[Como jogar, vídeo, 24 pares e QA](M12_CASA_COZINHA.md). Base c3da2176. Jogo e3c3b842, pacote de teste 0.1.79. Mesa à esquerda em casa para comparar o próximo custo, a exigência e a data. Oficina de Bento para confirmar ou voltar sem pagar. A gravação e o pagamento precisam ter o mesmo resultado. O próximo nível aparece pela manhã. Três melhorias de repouso e duas de cozinha nas duas carreiras, usando os níveis e as entregas dos saves anteriores. Foram mantidos os 50 destinos.
+
+O teste em cena percorreu as cinco etapas caminhando com o analógico e, em outra partida por carreira, apontando os trechos de rua. Em cada percurso, 15 recargas, dez ovos consumidos e 3.700 moedas ao final. Regressões de berçário, ração, ovos, leite e da prévia animada da galinha. [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357163136) e [prova Android do mesmo commit](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357162973). Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado do pacote assinado.
+
+Continuam a trava de gastos, o saldo registrado de 1,6, a M11 parcial com 12 ajustes artísticos e as pendências anteriores. M12 sem aceite visual e sem ensaio físico no S23. Sem merge.
+
+## 18/12/2026 · M11 parcial e revisão das visitas · PR 42
+
+[Partida, 18 alertas, fila de arte e provas](M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.
+
+Godot, nos dois saves anteriores da M10. Ração comprada no dia 72, incubação no dia 73, eclosão no 77 e maturidade no 82, com quatro recargas por protagonista. [Rota de criação e limites da prova](M11_VISITAS.md).
+
+Em 74c5772c, a ficha Animais só troca de página depois de processar o toque. Nas duas carreiras, a única vaga livre ficou reservada no dia 79. A bezerra nasceu no dia 86 e passou a adulta no dia 91 após cinco mamadas. A prova no Godot incluiu cinco recargas por partida. Remessas de 9 ovos e 24 leites pagas uma vez em ambas as carreiras. O APK 4c884d5e abriu offline com o mesmo tamanho do anterior, f8f34581. A compra no emulador indicada abaixo é a de f8f34581. O [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) registra o resultado da validação de cada pacote.
+
+**Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
+
+## 18/12/2026 · Praça, Nascente e Mata • PR 42
+
+[Três fachadas e seus usos](FACHADAS_1812.md) em 88fcf41c. O forno lateral sinaliza a padaria. O moinho mantém a roda ligada ao veio. Na casa de mel a luz acompanha a janela sextavada. O traço da casa inicial orienta todo o jogo. Trocar peças divergentes só após comparar com a cena anterior em 1×, provar escala, acessos, estados, sombras, oclusão, progressão e reabertura. Preservar identidades, recibos e artes compatíveis. PixelLab 17,6 → 1,6, três originais. Confirmar CI, emulador e revisão visual no PR. Pendências anteriores preservadas.
+
+## 17/12/2026 · PR 42 · Revisão da subida e dos caminhos
+
+[Comparações, roteiro e desempenho](REVISAO_TRILHAS_ILHA.md) em b3bc8fa2 sobre f97adef9. Na Mata, o banco e as raízes orientam a subida. Na Serra, a câmera abre para o leito superior e a queda. Preservar as duas escadas, a passagem de x115, o gesto nas marcas da casca e os pés visíveis nas copas. No Vale, guiar pelo uso dos marcos e pela recuperação das margens. Na costa, separar as entradas do deque e da torre. A padaria ainda exige redesenho de contorno e volume. Os 80 percursos passaram na simulação do jogo. Zero créditos gastos. CI, Android e medições no PR 42. Aceite visual e pendências anteriores preservados.
+
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](TRILHAS_ILHA_1712.md) · e26d84af, 32afb779, 2764dbe3, 52691a53 e 0e1078f8 sobre 7faef1dc. A placa da feira tem quatro lados livres e o riacho preserva 48 lançamentos em cada maré. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
+## 17/12/2026 · M10 · Celeiro e passada
+
+[Jogo 4f451fce e provas](M10_CELEIRO_E_PASSADA.md) sobre dedf5060, com a revisão territorial do PR 43 preservada. A rotina guia a forma da ilha. Toda nova revisão deve mostrar o caminho de trabalho até a volta noturna com lotação completa e recarga, relacionando referência, obstáculo, correção e prova no jogo. Medir o casco contra o terreno e isolar trocas de vista. Compra, entrega, porta dupla, baia e passagem pelo cocho cobertas nas duas carreiras. Sete pedidos, cinco originais integrados, dois descartes, 32 créditos e saldo 120,6. [CI, Android e pacote por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico opcional e sem medição. Pendentes parecer de Yan e itens anteriores. M11 permanece na fila com expansão da diversidade de animais.
+
+## 17/12/2026 · M10 · Compra de animais
+
+[Prova, imagens 1× e vídeos](M10_COMPRA_ANIMAIS.md) · código 131d8c8f e e987a48f sobre e15759b7 no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). As duas carreiras chegaram ao dia 72 com uma galinha, uma zebu e 252 moedas. As provas de limite usam cópias. O PR registra CI, medições e Android por revisão. O retorno foi acompanhado até 1h59. Atraso de saída e centro de célula ocupado corrigidos. Uma chegada por avatar em 4.017 pulsos de relógio. Sem gasto PixelLab. S23 opcional e sem medição. Aceites visuais e pendências anteriores preservados. Sem merge.
+
+## 17/12/2026 · M09 · Quadro e leitura do plantio
+
+[Perfil, imagens e filme](M09_DESEMPENHO.md) · PR 42, 66ac5007 e 11d8ab3c. 17 provas de solo no Godot, mais as regressões de culturas. Cerca, tronco, água lateral e reabertura de partida. O sinal de semeadura cabe na célula de outono. Sem novas gerações. Conferir no [PR](https://github.com/yphelipe/Ilha-Viva/pull/42) o estado da CI, APK e métricas no emulador do commit publicado. Aguardar aceite de Yan e partida presencial no S23. Não houve avanço da fila.
+
+## 17/12/2026 · M09 · Revisão no PR 42
+
+[Terra, brotos e medição](M09_REVISAO.md). Jogo b5ca9223 e ajuste sazonal 6fcc52d1 sobre 0e7bbce1. O primeiro ensaio falhou na comparação primavera/outono do campo. Material corrigido e os quatro locais validados no Godot. Quatro recibos reconciliados, três famílias no jogo. Saldo 152,6. Regressão de toque, centros nos três lotes, chuva e coletas. Consultar CI, pacote e comparação Android no PR 42. Preservar pendências anteriores, revisão da direção e sessão com pessoa no S23. Nenhuma missão seguinte iniciada.
+
+## 17/12/2026 · M09 · PR 42
+
+d45bd058 → 8e39a6b3 · [Solo e plantio](M09_SOLO_E_PLANTIO.md). A soltura além da quina preserva solo e energia. Dois perfis até o dia 5 por toque, três colheitas de nabo e seis recargas por partida. Provas adicionais de milho, abóbora, chuva e estufa. [CI, emulador e pacote 0.1.75-debug](https://github.com/yphelipe/Ilha-Viva/pull/42). Próxima inédita M10. Aceites visuais e teste físico continuam abertos, inclusive M08. Sem merge.
+
+## 17/12/2026 · M08 · PR 42
+
+Base 3569c494, descendente de 423c171e. Implementação 7c99318a. [Interface, testes e antes/depois](M08_MAPA_E_INTERFACE.md) em Godot 4.6.3. 50 destinos e duas paradas, guia em miniatura, prazos e previsão de transferências. APK de teste 0.1.74-debug. [Consultar no PR a execução da ponta e o pacote do mesmo SHA](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico e aceite visual em aberto. M09 é a próxima inédita. Manter as parciais, a reprovação do interior da casa e o ensaio isolado do galinheiro. Sem merge.
+
+## 16/12/2026 · Codex · PR 42
+
+A partir de 350d81b9, sobre c97ece33. Jogo em 9eab04ed, margens e previsão em 8d98a2a5 e correção das sobreposições dos anexos em 3e4de7a7. A revisão seguinte repõe a base da taboa da Lagoa no limite da célula e repete as inspeções de 16:9 e 19,5:9. [Trajeto e 36 pares dos anexos](M05_ARQUITETURA.md) · [Estações e Foz](M06_M07_MARGENS_E_CLIMA.md). Godot 4.6.3 em Linux com vídeo de desktop e toque simulado. Consultar [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para os resultados assíncronos da CI, o tamanho físico e a prova do emulador do SHA final. S23 sem prova. M02 e M04 permanecem parciais. A fila aponta à M08. Sem merge, compra ou débito.
+
 [Como decidir cada melhoria](MENTE_DO_JOGO.md) · Antes de criar ou revisar, documentar no diário a solução de Stardew Valley, o acerto a preservar, a oportunidade local, a proposta original e o teste. Depois registrar o ganho observado e eventuais regressões.
 
 [Diário de bordo e retomada](00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.

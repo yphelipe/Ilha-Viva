@@ -38,15 +38,22 @@ func fachada(sp:Sprite2D):
 	detalhe(sp,"mostruario_tinturaria_cabo",69,1)
 	detalhe(sp,"tecido_tinturaria_cabo",72,2,[5,6])
 
-func montar(no:Node2D,mundo:Node2D):
-	# A sombra das tábuas só entra junto à divisória.
-	for x in [16,72,128]:
-		detalhe(no,PISO,x,64,[],Rect2(3,0,56,80))
-	detalhe(no,PISO,184,64,[],Rect2(72,0,24,80))
+func montar(no:Node2D,mundo:Node2D,luz:Material=null):
+	var primeira:=no.get_child_count()
+	# Pranchas inteiras no vão e na parede. Manter o sombreamento da
+	# fonte só junto à divisória, sem repetir o mesmo nó em três faixas.
+	detalhe(no,PISO,16,64,[],Rect2(0,0,64,80))
+	detalhe(no,PISO,80,64,[],Rect2(10,0,46,80))
+	detalhe(no,PISO,126,64,[],Rect2(14,0,82,80))
 	detalhe(no,PISO,208,128,[],Rect2(2,64,16,16))
-	detalhe(no,PISO,224,64,[],Rect2(32,0,64,80))
+	detalhe(no,PISO,224,64,[],Rect2(0,0,64,80))
 	detalhe(no,"kit_naval_soleira",96,144)
-	detalhe(no,"mov_loja_tapete",96,112)
+	detalhe(no,"mov_loja_tapete",97,117)
+	for base in [Vector3i(48,125,28),Vector3i(96,94,12),Vector3i(168,127,22),Vector3i(200,127,7)]:
+		var apoio:=Sombra.new(base.z,2.5,0.15)
+		apoio.position=Vector2(base.x,base.y)
+		apoio.show_behind_parent=false
+		no.add_child(apoio)
 	detalhe(no,"sementeira_tinturaria_cabo",18,87)
 	for x in [23,48]:
 		detalhe(no,"flor_b",x,87,[1])
@@ -59,6 +66,9 @@ func montar(no:Node2D,mundo:Node2D):
 	detalhe(no,"tecido_tinturaria_cabo",192,93,[5],Rect2(10,0,15,29))
 	detalhe(no,MOVEIS,240,54,[],Rect2(197,27,32,24))
 	detalhe(no,"tecido_tinturaria_cabo",236,18,[5,6])
+	for i in range(primeira,no.get_child_count()):
+		var peca:=no.get_child(i)
+		if peca is Sprite2D: peca.material=luz
 	atriz=Node2D.new()
 	atriz.visible=false
 	mundo.add_child(atriz)

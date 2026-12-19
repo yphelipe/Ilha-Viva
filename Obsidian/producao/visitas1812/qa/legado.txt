@@ -1,0 +1,62 @@
+feminino/casa.json: OK
+feminino/rua.json: OK
+feminino/moega.json: OK
+masculino/casa.json: OK
+masculino/rua.json: OK
+masculino/moega.json: OK
+LEGADO19 pasta=partidas prova=partidas/prova.jQytET
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU feminino toque casa casa pe=(56.0, 110.0) sha256=5695f4ee14f19201dd879554262bfdea2aa35ad790483b58c898625ebd64bb7f
+TRILHA_EXTRA (7, 9) > (60, 19) 07:50 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 09:10 minimo=26 passos=48
+LEGADO19_ABRIU feminino toque rua fazenda pe=(1208.0, 142.0) sha256=b08ae5c01a89aeb25d325a47430a72a9c388d2dfff56cf931bdc43df1f05b2b2
+LEGADO19_ABRIU feminino toque moega moinho pe=(168.0, 122.5) sha256=c3f1f9c0d513c0725acc6c3e9640a740aed2bba1197fb4f7b40922f402939a7b
+M09_REABRIU 72 moinho (10, 7) recarga=1 quadro=0
+TRILHA_EXTRA (75, 8) > (60, 19) 11:00 minimo=26 passos=26
+TRILHA_EXTRA (60, 19) > (7, 8) 12:50 minimo=66 passos=66
+M09_REABRIU 72 casa (8, 9) recarga=2 quadro=0
+LEGADO19_OK feminino toque arquivos=3 recargas=2 travessias=2 celulas_rua=205 quadros_rua=661 toques=85 local=casa galinhas=1 gado=1 ouro=252
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU feminino analogico casa casa pe=(56.0, 110.0) sha256=5695f4ee14f19201dd879554262bfdea2aa35ad790483b58c898625ebd64bb7f
+TRILHA_EXTRA (7, 9) > (60, 19) 07:20 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 08:20 minimo=26 passos=48
+LEGADO19_ABRIU feminino analogico rua fazenda pe=(1208.0, 142.0) sha256=b08ae5c01a89aeb25d325a47430a72a9c388d2dfff56cf931bdc43df1f05b2b2
+LEGADO19_ABRIU feminino analogico moega moinho pe=(168.0, 122.5) sha256=c3f1f9c0d513c0725acc6c3e9640a740aed2bba1197fb4f7b40922f402939a7b
+M09_REABRIU 72 moinho (10, 7) recarga=1 quadro=0
+TRILHA_EXTRA (75, 8) > (60, 19) 10:50 minimo=26 passos=26
+TRILHA_EXTRA (60, 19) > (7, 8) 12:00 minimo=66 passos=66
+M09_REABRIU 72 casa (8, 9) recarga=2 quadro=0
+LEGADO19_OK feminino analogico arquivos=3 recargas=2 travessias=2 celulas_rua=205 quadros_rua=615 toques=43 local=casa galinhas=1 gado=1 ouro=252
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU masculino toque casa casa pe=(56.0, 110.0) sha256=837a2ad862212807bbb4d04aa82341c335bac8b30acac5aafa1ebbb8cce998ef
+TRILHA_EXTRA (7, 9) > (60, 19) 07:50 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 09:10 minimo=26 passos=48
+LEGADO19_ABRIU masculino toque rua fazenda pe=(1208.0, 142.0) sha256=bd00e012800dedf6439d8fb0fd0957ff3da6132c35e15c6daaca970bab592f98
+LEGADO19_ABRIU masculino toque moega moinho pe=(168.0, 122.5) sha256=8e51839bf0cc9247ecd60ce29dfcdbec0fe56736f28670009a474d2c85b3958a
+M09_REABRIU 72 moinho (10, 7) recarga=1 quadro=0
+TRILHA_EXTRA (75, 8) > (60, 19) 11:00 minimo=26 passos=26
+TRILHA_EXTRA (60, 19) > (7, 8) 12:50 minimo=66 passos=66
+M09_REABRIU 72 casa (8, 9) recarga=2 quadro=0
+LEGADO19_OK masculino toque arquivos=3 recargas=2 travessias=2 celulas_rua=205 quadros_rua=661 toques=85 local=casa galinhas=1 gado=1 ouro=252
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU masculino analogico casa casa pe=(56.0, 110.0) sha256=837a2ad862212807bbb4d04aa82341c335bac8b30acac5aafa1ebbb8cce998ef
+TRILHA_EXTRA (7, 9) > (60, 19) 07:20 minimo=65 passos=65
+TRILHA_EXTRA (60, 19) > (75, 8) 08:20 minimo=26 passos=48
+LEGADO19_ABRIU masculino analogico rua fazenda pe=(1208.0, 142.0) sha256=bd00e012800dedf6439d8fb0fd0957ff3da6132c35e15c6daaca970bab592f98
+LEGADO19_ABRIU masculino analogico moega moinho pe=(168.0, 122.5) sha256=8e51839bf0cc9247ecd60ce29dfcdbec0fe56736f28670009a474d2c85b3958a
+M09_REABRIU 72 moinho (10, 7) recarga=1 quadro=0
+TRILHA_EXTRA (75, 8) > (60, 19) 10:50 minimo=26 passos=26
+TRILHA_EXTRA (60, 19) > (7, 8) 12:00 minimo=66 passos=66
+M09_REABRIU 72 casa (8, 9) recarga=2 quadro=0
+LEGADO19_OK masculino analogico arquivos=3 recargas=2 travessias=2 celulas_rua=205 quadros_rua=615 toques=43 local=casa galinhas=1 gado=1 ouro=252
+feminino/casa.json: OK
+feminino/rua.json: OK
+feminino/moega.json: OK
+masculino/casa.json: OK
+masculino/rua.json: OK
+masculino/moega.json: OK
+LEGADO19_QUATRO_ROTAS_OK

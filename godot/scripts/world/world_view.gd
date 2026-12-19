@@ -2,6 +2,7 @@ extends Node2D
 ## Visão da fazenda: terreno por grade dupla (tileset Wang PixelLab), solo/cultivos, objetos ordenados por Y, jogador, câmera e luz do dia.
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
+var anexos_prop := preload("res://scripts/world/fachadas_propriedade.gd").new()
 var fornada=preload("res://scripts/world/fornada_view.gd").new()
 const Art = preload("res://scripts/art.gd")
 const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
@@ -45,6 +46,12 @@ var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
 var encosta_view:=preload("res://scripts/world/encosta_view.gd").new()
 var rota:=preload("res://scripts/world/rota_view.gd").new()
 var serra_view:=preload("res://scripts/world/serra_view.gd").new()
+const TorrePonta = preload("res://scripts/world/torre_ponta.gd")
+var centro_ilha:=preload("res://scripts/world/centro_ilha.gd").new()
+var sul_ilha:=preload("res://scripts/world/sul_ilha.gd").new()
+var vale_ilha:=preload("res://scripts/world/vale_ilha.gd").new()
+var serra_ilha:=preload("res://scripts/world/serra_ilha.gd").new()
+const Cabeceira = preload("res://scripts/world/cabeceira_ilha.gd")
 var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
@@ -72,7 +79,12 @@ var luz: CanvasModulate
 var _ambiente_luz: Dictionary = {}
 var _luzes_locais: Dictionary = {}
 var objetos_nodes: Dictionary = {}
+var _coletas_nodes: Array = []       # Só recursos da lavoura e da natureza.
+var _coletas_vistas: Array = []
+var _safra_vista: Array = []
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
+var _cond_dinamicas: Array = []
+var _obras_vistas: Array = []
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
 ## Distância de um ciclo em pixels lógicos. Velocidade e colisões continuam na simulação.
 const CICLO := {"teo":22.0,"bento":24.0,"lucia":18.0,"fazendeira_b":36.0,"fazendeiro_b":38.0}
@@ -121,11 +133,11 @@ const SPRITES := {
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
 	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
-	"mercearia": {"arte": "sprites/fachada_mercearia_p21", "ancora": "canto", "ox": 12},
+	"mercearia": {"arte": "sprites/venda_verde_1712", "ancora": "canto", "ox": 9},
 	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
 	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
-	"padaria": {"arte":"sprites/oficio_rua_pao_quente", "ancora":"canto", "ox":3},
+	"padaria": {"arte":"sprites/padaria_1812", "ancora":"canto", "ox":11, "oy":7},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
 	"quartzito":{"arte":"sprites/oficio_serra_quartzito","ancora":"pe"},
 	"roselha":{"arte":"sprites/oficio_serra_roselha","ancora":"pe"},
@@ -135,19 +147,22 @@ const SPRITES := {
 	"cura":{"arte":"sprites/oficio_encosta_varanda","ancora":"canto","ox":10},
 	"tutor":{"arte":"sprites/oficio_encosta_latada","ancora":"canto","ox":-2},
 	"terreiro_cura":{"arte":"sprites/oficio_encosta_esteira","ancora":"canto","ox":0},
-	"apiario":{"arte":"sprites/oficio_serra_melaria","ancora":"canto","ox":8},
+	"apiario":{"arte":"sprites/apiario_1812","ancora":"canto","ox":9,"oy":3},
 	"caixa_mel":{"arte":"sprites/oficio_serra_caixa","ancora":"canto","ox":1},
 	"cume":{"arte":"sprites/oficio_serra_mirante","ancora":"canto","ox":-4},
-	"moinho": {"arte":"sprites/oficio_rua_pedra", "ancora":"canto", "ox":-1},
+	"moinho": {"arte":"sprites/moinho_1812", "ancora":"canto", "ox":10, "oy":3},
 	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
 	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
-	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
-	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
-	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
+	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
+	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
+	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
-	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
-	"poco": {"arte": "sprites/poco_f1", "ancora": "canto", "montagem": true},
+	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto", "ox": 2},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
+	"poco": {"arte": "sprites/poco_praca_1712", "ancora": "canto"},
+	"baoba_duplo_1712": {"arte": "sprites/baoba_duplo_1712", "ancora":"pe"},
+	"farol_1712": {"arte": "sprites/farol_1712", "ancora":"pe"},
+	"cerca_vale_1712": {"arte": "sprites/cerca_vale_1712", "ancora":"pe"},
 	"banco": {"arte": "sprites/banco_f1", "ancora": "canto"},
 	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
@@ -242,7 +257,7 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 46.0, "ry": 2.5, "a": 0.22, "dy": 0.0},
 	"oficina": {"rx": 58.0, "ry": 4.0, "a": 0.24, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
-	"padaria":{"rx":59.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"padaria":{"rx":56.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"barranco":{"rx":21,"ry":3,"a":0.30,"dy":0.0},
 	"quartzito":{"rx":11,"ry":3,"a":0.30,"dy":0.0},
 	"roselha":{"rx":8,"ry":2,"a":0.25,"dy":0.0},
@@ -252,10 +267,10 @@ const SOMBRAS := {
 	"cura":{"rx":42.0,"ry":5.0,"a":0.30,"dy":0.0},
 	"tutor":{"rx":16.0,"ry":4.0,"a":0.28,"dy":0.0},
 	"terreiro_cura":{"rx":24.0,"ry":4.0,"a":0.31,"dy":0.0},
-	"apiario":{"rx":40.0,"ry":4.0,"a":0.24,"dy":0.0},
+	"apiario":{"rx":43.0,"ry":4.0,"a":0.24,"dy":0.0},
 	"caixa_mel":{"rx":15.0,"ry":3.0,"a":0.29,"dy":0.0},
 	"cume":{"rx":26.0,"ry":3.0,"a":0.26,"dy":0.0},
-	"moinho":{"rx":46.0,"ry":4.0,"a":0.16,"dy":0.0},
+	"moinho":{"rx":41.0,"ry":4.0,"a":0.16,"dy":0.0},
 	"trancado":{"rx":60.0,"ry":4.5,"a":0.17,"dy":0.0},
 	"secagem":{"rx":59.0,"ry":4.0,"a":0.18,"dy":0.0},
 	"tinturaria": {"rx":52.0,"ry":3.5,"a":0.14,"dy":0.0},
@@ -263,6 +278,9 @@ const SOMBRAS := {
 	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
 	"estufa": {"rx": 40.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"galhada": {"rx": 9.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
+	"baoba_duplo_1712": {"rx": 21.0, "ry": 5.0, "a": 0.26, "dy": -2.0},
+	"farol_1712": {"rx": 21.0, "ry": 4.0, "a": 0.24, "dy": -1.0},
+	"cerca_vale_1712": {"rx": 23.0, "ry": 2.0, "a": 0.17, "dy": -1.0},
 	"poco": {"rx": 14.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"banco": {"rx": 14.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
@@ -374,8 +392,8 @@ func iniciar(s: Object) -> void:
 		if spec.is_empty():
 			continue
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
-		if o.id=="bambu_v2":
-			# Mesmo pé de colisão. A touceira baixa abre a vista das pás.
+		if o.id in ["bambu_v2","bambu_a1"]:
+			# Mesmo pé de colisão. A touceira baixa revela as pás e o pé na pesca.
 			tx=Art.tex("sprites/oficio_mangue_bambuzal")
 		if o.id=="placa":
 			tx=Art.tex("sprites/oficio_mercearia_catalogo")
@@ -385,12 +403,13 @@ func iniciar(s: Object) -> void:
 		var capim_pomar:bool = o.id == "capim_p1"
 		if o.id in ["mb_mangueira_080","mb_mangueira_037","mb_mangueira_118"]: tx=Art.tex("sprites/oficio_rota_ramagem")
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
-		if o.id=="padaria": tx=fornada.telhas(tx)
 		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:
 			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
 			continue
+		if o.id in ["padaria","apiario"]:
+			tx=preload("res://scripts/world/encaixe_fachada.gd").montar(o.id,tx)
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
 		sp.centered = false
@@ -400,7 +419,8 @@ func iniciar(s: Object) -> void:
 		if spec.ancora == "pe":
 			sp.position = Vector2(float(int(o.x) * T) + T * 0.5 - w * 0.5, base_y - h)
 		else:
-			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
+			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h + float(spec.get("oy", 0)))
+		if o.tipo == "mercearia": sp.position.y += 5 # fim do alfa em y=90
 		sp.y_sort_enabled = false
 		if not capim_pomar:
 			_variar(sp, o, w)
@@ -430,21 +450,33 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.tipo == "celeiro":
+			# A palha ocupa a primeira coluna sólida do lote junto ao anexo.
+			var feno := Sprite2D.new()
+			feno.name = "Feno"
+			feno.texture = Art.tex("sprites/feno_baia_m10")
+			feno.centered = false
+			feno.position = Vector2(-14,67)
+			sp.add_child(feno)
+			var sombra_feno := Sombra.new(11,2.5,0.22)
+			sombra_feno.position = Vector2(12,20)
+			feno.add_child(sombra_feno)
 		if o.id in ["secagem","trancado"]: fibras.fachada(sp,o.id)
 		if o.id=="moinho": fornada.instalar_roda(sp)
 		if o.tipo in ["tutor","terreiro_cura"]:
 			sp.position.x=o.x*T+16-w/2
 			encosta_view.detalhe(sp,o.id)
 			if o.id=="terreiro_cura": encosta_view.orla(terreno,materiais_regionais[1])
-		if o.id=="entreposto": rota.por(sp,"claraboia",48,31)
+		if o.id in ["estufim","entreposto"]: rota.fachada(sp,o.id)
+		if o.id=="cura": encosta_view.fachada(sp)
 		if o.id=="junco_fibras": fibras.junco=sp
 		if o.id=="tinturaria": tintura.fachada(sp)
-		if o.tipo in Paisagem.COPAS:
+		if o.tipo == "baoba_duplo_1712" or o.tipo in Paisagem.COPAS or Paisagem.folhagem_manejo(o):
 			paisagem.registrar(sp,base_y)
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
-			sb.unida = String(o.id).begins_with("cabo_")
+			sb.unida = true
 			sb.name = "Sombra"
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
@@ -458,11 +490,14 @@ func iniciar(s: Object) -> void:
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
 		varanda.incluir(String(o.id),sp)
+		if o.id=="casa": reformas.varanda(sp)
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:
 			_aloes.append({"no": no, "sp": sp, "id": String(o.id), "f1": tx, "f2": f2_aloe, "pe": sp.position + Vector2(w * 0.5, h)})
+		elif String(o.get("cond", "")).begins_with("recurso:"):
+			_coletas_nodes.append([String(o.id), no])
 		elif o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
-			_cond_nodes.append([String(o.id), no])
+			_registrar_condicional(o, no)
 		if String(o.tipo) == "composteira":
 			_comp_sp = sp
 			_comp_x = float(int(o.x) * T)
@@ -494,6 +529,9 @@ func iniciar(s: Object) -> void:
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
+	if is_instance_valid(_servico.fardo):
+		varanda.incluir("abrigo",_servico.fardo)
+		varanda.incluir("alpendre",_servico.terreiro.alpendre.get_child(0))
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
 	if sim.lay.mundo.destinos.has("apiario"): serra_view.montar(self)
@@ -518,6 +556,13 @@ func iniciar(s: Object) -> void:
 		_alinhar_sombra_cenario(feira_vila.caixa)
 	if objetos_nodes.has("hibisco_q0"): oficio_view.montar(self)
 	if objetos_nodes.has("cabo_hibisco_120_47"): florada_view.montar(self)
+	if sim.lay.salas.has("farol"):
+		centro_ilha.montar(self)
+		sul_ilha.montar(self)
+		vale_ilha.montar(self)
+		serra_ilha.montar(self)
+		Cabeceira.clareira(self)
+	anexos_prop.montar(self)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -626,6 +671,7 @@ func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 		k += "u" if upper.call(c) else "l"
 	return k
 
+var _cabeceira: Texture2D
 var _grama_tex: ImageTexture = null
 var _grama_chave: int = 0
 var _agua_img: Dictionary = {}   # chave de tile -> Image da lagoa ja tingida com COR_AGUA
@@ -641,7 +687,15 @@ func _compoe_grama(L: Object) -> ImageTexture:
 		if tx != null:
 			var im: Image = tx.get_image()
 			im.convert(Image.FORMAT_RGBA8)
-			imgs.append(im)
+			# Cada uma das três texturas só tem quatro orientações.
+			# Prepará-las uma vez evita duplicar imagens em milhares de células.
+			var giros: Array[Image] = []
+			for giro in 4:
+				var orientada: Image = im if giro == 0 else im.duplicate()
+				if giro & 1: orientada.flip_x()
+				if giro & 2: orientada.flip_y()
+				giros.append(orientada)
+			imgs.append(giros)
 	if imgs.is_empty():
 		return null
 	var base: Image = Image.create(L.w * T, L.h * T, false, Image.FORMAT_RGBA8)
@@ -650,16 +704,15 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			var mancha := _ruido_mato(x*0.68+14.0,y*0.68+7.0)+0.19*(_hash01(x,y,165)-0.5)
 			var pick := 0 if mancha<0.51 else (1 if mancha<0.63 else 2)
 			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
-			var im: Image = imgs[mini(pick, imgs.size() - 1)]
-			if (hsh & 1) == 1 or (hsh & 2) == 2:
-				im = im.duplicate()
-				if (hsh & 1) == 1:
-					im.flip_x()
-				if (hsh & 2) == 2:
-					im.flip_y()
+			var im: Image = imgs[mini(pick, imgs.size() - 1)][hsh & 3]
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
+	var fundo: Image
+	if _cabeceira == null and L.salas.has("farol"):
+		fundo = base.get_region(Rect2i(0,0,(Cabeceira.LESTE-Cabeceira.OESTE)*T,(Cabeceira.ALTURA+Cabeceira.SUL)*T))
 	_assa_terra_agua(L, base)
+	if fundo != null:
+		_cabeceira = Cabeceira.compor(self, fundo)
 	_assa_materiais(L, base)
 	# Piloto B: suaviza apenas as bordas de rua ja transitaveis.
 	VilaAcostamento.compor(L,base)
@@ -674,42 +727,77 @@ func _acabamentos() -> Dictionary:
 		_materiais_piso = MateriaisTerreno.carregar()
 	return _materiais_piso
 
+## A célula entra nos quatro vértices da malha Wang. A ordem de bits
+## coincide com CHAVES. Cada vértice desenha uma área disjunta de 16×16.
+static func _marcar_juntas(mascaras: Dictionary, c: Vector2i) -> void:
+	mascaras[c] = mascaras.get(c, 0) | 1
+	var leste := c + Vector2i.RIGHT
+	mascaras[leste] = mascaras.get(leste, 0) | 2
+	var sul := c + Vector2i.DOWN
+	mascaras[sul] = mascaras.get(sul, 0) | 4
+	var sudeste := c + Vector2i.ONE
+	mascaras[sudeste] = mascaras.get(sudeste, 0) | 8
+
 func _assa_materiais(L: Object, base: Image) -> void:
 	var familias: Dictionary = _acabamentos()
 	var desgaste:=FastNoiseLite.new()
 	desgaste.frequency=0.067
 	desgaste.seed=3618
+	# Só consultar o acabamento de cada célula uma vez. A ordem das
+	# famílias se mantém, inclusive onde praça e serviço se tocam.
+	var juntas := {}
+	for classe in familias:
+		juntas[classe] = {}
+	for y in L.h:
+		for x in L.w:
+			var c := Vector2i(x,y)
+			var tipo := Quintais.piso(c) if x >= 59 and x <= 72 and y >= 11 and y <= 19 else ""
+			if tipo.is_empty():
+				tipo = L.material_terreno(c)
+			if juntas.has(tipo):
+				_marcar_juntas(juntas[tipo], c)
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
-		var upper: Callable = func(c: Vector2i) -> bool:
-			if c.y>=11 and c.y<=19 and c.x>=59 and c.x<=72:
-				var piso:=Quintais.piso(c)
-				if not piso.is_empty():
-					return piso==classe
-			return L.material_terreno(c) == classe
+		var mascaras: Dictionary = juntas[classe]
+		if mascaras.is_empty():
+			continue
 		# A praca assenta numa camada propria para a borda poder se desfiar
 		# sem tocar na terra e na grama ja assadas embaixo.
 		var camada: Image = Image.create(base.get_width(),base.get_height(),false,Image.FORMAT_RGBA8) if classe=="praca" else null
 		var blocos := {}
-		for j in range(L.h + 1):
-			for i in range(L.w + 1):
-				var k: String = _chave_tile({},i,j,upper)
-				if k == "llll":
-					continue
-				var im: Image = mats[k]
-				if classe=="servico" and i>=72 and i<=77 and j>=13 and j<=21:
-					im=VilaAcostamento.carga(im,Vector2i(i,j),desgaste)
-				var destino := Vector2i(i*T-T/2,j*T-T/2)
-				if camada != null:
-					camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
-					for qy in 2:
-						for qx in 2:
-							blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
-				else:
-					base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+		for v: Vector2i in mascaras:
+			var k: String = MateriaisTerreno.CHAVES[mascaras[v]]
+			var im: Image = mats[k]
+			if classe=="servico" and v.x>=72 and v.x<=77 and v.y>=13 and v.y<=21:
+				im=VilaAcostamento.carga(im,v,desgaste)
+			var destino := v * T - Vector2i(T/2,T/2)
+			if camada != null:
+				camada.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
+				for qy in 2:
+					for qx in 2:
+						blocos[Vector2i(destino.x/8+qx,destino.y/8+qy)] = true
+			else:
+				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),destino)
 		if camada != null:
 			MateriaisTerreno.desfiar_borda(camada,blocos)
 			base.blend_rect(camada,Rect2i(Vector2i.ZERO,camada.get_size()),Vector2i.ZERO)
+
+## O rio da crista e a lagoa usam os mesmos pixels e a mesma luz.
+## Não depender de uma dada curva já ter ocorrido no mapa principal.
+func _imagem_agua(kw: String) -> Image:
+	if not _agua_img.has(kw):
+		var tw: Texture2D = _tile_lagoa(kw)
+		if tw == null:
+			_agua_img[kw] = null
+		else:
+			var iw: Image = tw.get_image().duplicate()
+			iw.convert(Image.FORMAT_RGBA8)
+			for y in range(iw.get_height()):
+				for x in range(iw.get_width()):
+					var c: Color = iw.get_pixel(x, y)
+					iw.set_pixel(x, y, Color(c.r * COR_AGUA.r, c.g * COR_AGUA.g, c.b * COR_AGUA.b, c.a))
+			_agua_img[kw] = iw
+	return _agua_img[kw]
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
@@ -719,6 +807,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var praia:=Restinga.new(pisos.tile("uuuu",false,0)) if ponta else null
 	# Cada célula participa de quatro vértices. Avaliar vizinhança só uma vez.
 	var terra := {}
+	var pousio := {}
 	for y in L.h:
 		for x in L.w:
 			var c := Vector2i(x,y)
@@ -729,18 +818,17 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 			if ponta and x>=98 and y>=52 and y<=67:
 				continue
 			if t == "f":
-				# A área disponível permanece no layout. Antes da enxada há
-				# terra clara com recortes de relva, sem sulco nas bordas.
-				var limite := false
-				for d in [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]:
-					if L.terreno(c+d) == "g":
-						limite = true
-						break
-				var pousio := _ruido_mato(x+6.7,y-2.4)
-				if pousio < (0.53 if limite else 0.68):
-					terra[c] = true
+				# Um centro lavrável precisa parecer terra antes da enxadada.
+				# O recorte irregular entre terra e grama pertence à margem.
+				_marcar_juntas(pousio, c)
 			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
+	# Em terra firme os passos continuam onde terminam as pranchas.
+	var vertices_foz:={}
+	if L.mundo.destinos.has("mangue"):
+		mangue_view.trilha(terra,L,vertices_foz)
+	if L.terreno(Vector2i(27,15))=="w" and L.terreno(Vector2i(31,10))=="g":
+		margem_lagoa.trilha(terra,L)
 	# Ombros descontínuos da trilha, sem mudar o caminho lógico.
 	if L.salas.has("estufim"):
 		for c in [Vector2i(27,59),Vector2i(30,61),Vector2i(34,59),Vector2i(80,17),Vector2i(83,16),Vector2i(85,18)]: terra[c]=true
@@ -754,6 +842,10 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				Vector2i(113,21),Vector2i(114,21),Vector2i(115,21),
 				Vector2i(110,23),Vector2i(110,24),Vector2i(111,24)]:
 			terra.erase(c)
+	if L.salas.has("farol"):
+		vale_ilha.margens(L,terra)
+		serra_ilha.contornar_raizes(L,terra)
+		Cabeceira.contorno(terra)
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
 	var trilha := Servico.trilha_lago(L).duplicate()
@@ -770,7 +862,13 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 	var pedras: Dictionary = _acabamentos().get("praca",{})
 	var pedra := func(c: Vector2i) -> bool: return trilha.get(c,false)
 	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)
-	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
+	# A passarela e as pontes são sólidas na simulação. A água continua sob as tábuas.
+	var extensao: bool = L.salas.has("farol")
+	var agua: Callable = func(c: Vector2i) -> bool:
+		return L.terreno(c) == "w" or (extensao and (Rect2i(122,64,3,3).has_point(c)
+			or Rect2i(42,20,2,2).has_point(c) or Rect2i(39,13,2,1).has_point(c)
+			or Rect2i(7,59,2,2).has_point(c) or Rect2i(67,2,3,1).has_point(c)
+			or (c.x == L.w and c.y in [3,4])))
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
@@ -779,12 +877,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				var giro := 0
 				if kd == "uuuu":
 					giro = int(_hash01(i,j,72) < 0.5) + 2 * int(_hash01(i,j,107) < 0.5)
-				var roca := false
-				for c in [Vector2i(i-1,j-1), Vector2i(i,j-1), Vector2i(i-1,j), Vector2i(i,j)]:
-					if L.terreno(c) == "f":
-						roca = true
-						break
-				var imd: Image = pisos.tile(kd,roca,giro)
+				var imd: Image = pisos.tile(kd, false, giro)
 				if imd != null:
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 				if vertices.has(Vector2i(i,j)) and not pedras.is_empty():
@@ -796,28 +889,44 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 							continue
 						var recorte := Rect2i(Vector2i(canto) * (T/2),Vector2i(T/2,T/2))
 						base.blend_rect(pedras[kp],recorte,pos + recorte.position)
-			if ponta and ((i>=99 and i<=123 and j>=52 and j<=68) or (i==98 and j in [60,61])):
+			if ponta and ((i>=99 and i<=127 and j>=52 and j<=68) or (i==98 and j in [60,61])):
 				praia.compor(base,pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
-				if not _agua_img.has(kw):
-					var tw: Texture2D = _tile_lagoa(kw)
-					if tw == null:
-						_agua_img[kw] = null
-					else:
-						var iw: Image = tw.get_image().duplicate()
-						iw.convert(Image.FORMAT_RGBA8)
-						for y in range(iw.get_height()):
-							for x in range(iw.get_width()):
-								var c: Color = iw.get_pixel(x, y)
-								iw.set_pixel(x, y, Color(c.r * COR_AGUA.r, c.g * COR_AGUA.g, c.b * COR_AGUA.b, c.a))
-						_agua_img[kw] = iw
-				var iwt: Variant = _agua_img[kw]
+				var iwt := _imagem_agua(kw)
 				if iwt != null:
-					if ponta and i>=99 and i<=123 and j>=52 and j<=68 and kw!="uuuu" and Restinga.praia(i,j):
+					var desembarque:bool=i>=4 and i<=19 and j>=54 and j<=64 and vertices_foz.has(Vector2i(i,j))
+					if kw!="uuuu" and (desembarque or (ponta and i>=99 and i<=127 and j>=52 and j<=68 and Restinga.praia(i,j))):
 						praia.margens.append(pos)
 						iwt=CostaVivaView.margem(iwt,kw,margem_areia)
 					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)
+			# Outra malha para o solo disponível. Uma trilha de pedra nunca
+			# completa a quina de um canteiro, mesmo com o lote ampliado.
+			var v := Vector2i(i, j)
+			if pousio.has(v):
+				var chave: String = MateriaisTerreno.CHAVES[pousio[v]]
+				var volta := 0
+				if chave == "uuuu":
+					volta = int(_hash01(i,j,72) < 0.5) + 2 * int(_hash01(i,j,107) < 0.5)
+				elif chave in ["lluu","uull","lulu","ulul"]:
+					var eixo := 1 if chave in ["lluu","uull"] else 2
+					volta = eixo if _hash01(i,j,126) < 0.5 else 0
+					var franja := _hash01(i,j,223)
+					if franja < 0.70:
+						volta |= 12 if franja < 0.32 else 4
+				var leito := pisos.pousio(chave, volta)
+				if leito == null:
+					continue
+				if kw == "llll":
+					base.blend_rect(leito, Rect2i(0,0,T,T), pos)
+				else:
+					# A margem da lagoa traz salpicos de relva até o
+					# centro do canteiro leste. Dar prioridade à terra
+					# só no quadrante cultivável, sem cobrir a água.
+					for q in SoloCanteiro.CANTOS:
+						if L.terreno(v - Vector2i.ONE + q) == "f":
+							var area := Rect2i(q * (T / 2), Vector2i(T/2,T/2))
+							base.blend_rect(leito, area, pos + area.position)
 
 	if ponta:
 		praia.molhar(base)
@@ -829,18 +938,22 @@ func _assa_mato(L: Object, base: Image) -> void:
 		_mato_cache = _mato_celulas(L)
 	if _mato_cache.is_empty():
 		return
-	var mato_f: Callable = func(c: Vector2i) -> bool: return _mato_cache.has(c)
-	for j in range(L.h + 1):
-		for i in range(L.w + 1):
-			var km: String = _chave_tile({}, i, j, mato_f)
-			if km == "llll":
-				continue
+	var mascaras := {}
+	for c: Vector2i in _mato_cache:
+		_marcar_juntas(mascaras, c)
+	# Uma única leitura de textura por variante, mesmo numa mancha extensa.
+	var imagens := {}
+	for v: Vector2i in mascaras:
+		var km: String = MateriaisTerreno.CHAVES[mascaras[v]]
+		if not imagens.has(km):
 			var tm: Texture2D = Art.tex("terrain/grama_c/" + km)
 			if tm == null:
 				continue
-			var im: Image = tm.get_image()
-			im.convert(Image.FORMAT_RGBA8)
-			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(i * T - T / 2, j * T - T / 2))
+			var original := tm.get_image()
+			original.convert(Image.FORMAT_RGBA8)
+			imagens[km] = original
+		var im: Image = imagens[km]
+		base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),v * T - Vector2i(T/2,T/2))
 
 ## MM10-2 | Mato alto: manchas organicas (ruido de valor suavizado) sobre gramado livre, longe de caminho/agua/lavoura/objetos. Decoracao de chao (sem colisao).
 ## Tileset PixelLab `grama_c` (superior = mato alto mais escuro e denso, inferior = a propria grama). Dual-grid, desenhado entre a grama e a terra.
@@ -871,6 +984,21 @@ func _hash01(i: int, j: int, o: int) -> float:
 	h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
 	return float((h ^ (h >> 16)) & 0xffff) / 65535.0
 
+func _pode_ter_mato(l: Object, c: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var q := c + Vector2i(dx,dy)
+			if l.terreno(q) != "g" or l.bloqueada(q):
+				return false
+	return true
+
+func _margem_mato(l: Object, c: Vector2i) -> bool:
+	for dy in range(-3,4):
+		for dx in range(-3,4):
+			if l.terreno(c + Vector2i(dx,dy)) == "w":
+				return true
+	return false
+
 func _mato_celulas(L: Object) -> Dictionary:
 	var m: Dictionary = {}
 	for y in range(L.h):
@@ -879,21 +1007,14 @@ func _mato_celulas(L: Object) -> Dictionary:
 			# A restinga tem forração própria e o quintal é mantido.
 			if (x>=98 and y>=52 and y<=67) or (x>=54 and x<=74 and y>=8 and y<=19):
 				continue
-			var limiar: float = MATO_LIMIAR
-			for dy in range(-3, 4):
-				for dx in range(-3, 4):
-					if L.terreno(c + Vector2i(dx, dy)) == "w":
-						limiar = MATO_LIMIAR_MARGEM      # margem de lagoa: vegetacao mais densa junto da agua (ecotono), nunca encostando nela
-			limiar += float(BORDAS[L.regiao(c).id][1])
-			if _ruido_mato(float(x), float(y)) < limiar:
+			# Só a faixa entre os dois limiares depende da busca de água 7×7.
+			var ajuste := float(BORDAS[L.regiao(c).id][1])
+			var ruido := _ruido_mato(float(x), float(y))
+			if ruido < MATO_LIMIAR_MARGEM + ajuste or not _pode_ter_mato(L,c):
 				continue
-			var livre: bool = true
-			for dy in range(-1, 2):
-				for dx in range(-1, 2):
-					var q: Vector2i = c + Vector2i(dx, dy)
-					if L.terreno(q) != "g" or L.bloqueada(q):
-						livre = false
-			if livre and Vector2i(x, y).distance_to(Vector2(L.spawn)) > 4.0:
+			if ruido < MATO_LIMIAR + ajuste and not _margem_mato(L,c):
+				continue
+			if c.distance_to(Vector2(L.spawn)) > 4.0:
 				m[c] = true
 	return m
 
@@ -911,6 +1032,12 @@ func _desenha_terreno() -> void:
 	if _grama_tex == null or chave_terreno != _grama_chave:
 		_grama_tex = _compoe_grama(L)
 		_grama_chave = chave_terreno
+	if _cabeceira != null:
+		var origem := Vector2(Cabeceira.OESTE,-Cabeceira.ALTURA)*T
+		var alto := Rect2(0,0,_cabeceira.get_width(),Cabeceira.ALTURA*T)
+		var lado := Rect2((L.w-Cabeceira.OESTE)*T,Cabeceira.ALTURA*T,(Cabeceira.LESTE-L.w)*T,Cabeceira.SUL*T)
+		terreno.draw_texture_rect_region(_cabeceira,Rect2(origem,alto.size),alto)
+		terreno.draw_texture_rect_region(_cabeceira,Rect2(origem+lado.position,lado.size),lado)
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
 	ninfeias.queue_redraw()
@@ -1022,18 +1149,25 @@ func _muda_canteiro(c: Vector2i) -> Node2D:
 	no.add_child(sp)
 	# Sombra já desenha atrás do pai. Corpo e contato são um único item no Y-sort.
 	var sombra := Sombra.new()
+	sombra.unida = true
 	sombra.name = "Sombra"
 	sp.add_child(sombra)
 	mundo.add_child(no)
 	return no
 
+const LUZ_DO_GRAO := Color(1.62, 1.90, 1.62)
+
 ## As copas podem se encontrar, mas a sombra de cada raiz cabe no seu quadrado.
-func _fase_canteiro(sp: Sprite2D, tx: Texture2D) -> void:
+func _fase_canteiro(sp: Sprite2D, tx: Texture2D, semente: bool) -> void:
 	if sp.texture == tx:
 		return
 	sp.texture = tx
 	sp.position = Apoio.deslocamento(tx)
 	var sombra: Sombra = sp.get_node("Sombra")
+	# A luz temporária pertence ao grão. O tom de cada pé (self_modulate)
+	# acompanha a planta por todo o ciclo e a sombra mantém a luz do chão.
+	sp.modulate = LUZ_DO_GRAO if semente else Color.WHITE
+	sombra.self_modulate = Color.WHITE / sp.modulate
 	sombra.position = -sp.position + Vector2.UP
 	sombra.rx = clampf(roundf(tx.get_width() * 0.44), 4.0, T * 0.5)
 	sombra.ry = 2.5
@@ -1058,7 +1192,7 @@ func _sincroniza_cultivos() -> void:
 			no = _muda_canteiro(c)
 			cultivos_nodes[c] = no
 		var sp: Sprite2D = no.get_child(0)
-		_fase_canteiro(sp, tx)
+		_fase_canteiro(sp, tx, int(st.idade) == 0)
 		# A peça adulta de 26×28 inclui um monte de argila nas linhas
 		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
 		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias
@@ -1237,6 +1371,25 @@ func _atualiza_mudas() -> void:
 		objetos_nodes[Encontros.POSTO].add_child(sp)
 		mudas_posto.append(sp)
 
+## As duas folhas do PNG apontam para as duas células de soleira já existentes.
+## Só responde no vão da obra ativa. A parede e as duas baias não são atalhos.
+const PORTAO_CELEIRO := Rect2(57,52,47,35)
+func porta_celeiro_sob_toque(ponto: Vector2, celula: Vector2i) -> Vector2i:
+	var obra: Dictionary = sim.obras.get("celeiro", {})
+	if obra.get("estado") != "pronta":
+		return celula
+	var grupo: Node2D = objetos_nodes.get("celeiro_" + String(obra.lote))
+	if grupo == null or not grupo.is_visible_in_tree():
+		return celula
+	var sp: Sprite2D = grupo.get_child(-1)
+	var pos := sp.to_local(to_global(ponto))
+	if not PORTAO_CELEIRO.has_point(pos):
+		return celula
+	var eixo := sp.position.x + PORTAO_CELEIRO.get_center().x
+	var coluna := roundi(eixo/T) - (1 if pos.x < PORTAO_CELEIRO.get_center().x else 0)
+	var alvo := Vector2i(coluna, roundi(grupo.position.y/T))
+	return alvo if sim.lay.gatilho(alvo).get("tipo") == "sala:celeiro" else celula
+
 ## Só no início do toque, nunca a cada quadro. Uma folha transparente
 ## deixa o caminho atrás dela acessível. O retorno vazio é o próprio pé.
 func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
@@ -1260,6 +1413,15 @@ func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
 			return c
 	return pe
 
+func _registrar_condicional(o: Dictionary, no: Node2D) -> void:
+	var par := [String(o.id), no]
+	_cond_nodes.append(par)
+	# Só os testes de ObrasProp.cond dependem exclusivamente das obras.
+	# A ampliação das aves e os plantios na margem mudam independentemente.
+	var condicao := String(o.get("cond", "")).trim_prefix("!")
+	if condicao.get_slice(":", 0) not in ["livre", "obra", "andamento"]:
+		_cond_dinamicas.append(par)
+
 func _atualiza_condicionais() -> void:
 	if not _exterior_visivel():
 		return
@@ -1269,10 +1431,30 @@ func _atualiza_condicionais() -> void:
 	var taboa: Node2D = objetos_nodes.get("taboa3")
 	if taboa != null:
 		taboa.visible = sim.lay.terreno(Vector2i(26,16)) != "f"
-	for e in _cond_nodes:
+	# O pedido, o lote e o estado podem mudar dentro do mesmo dicionário.
+	# Guardar os valores, sem observar só o número de obras ou o dia.
+	var atuais := [sim.lay, sim.obras]
+	var mudou := _obras_vistas != atuais
+	if mudou:
+		_obras_vistas = atuais.duplicate(true)
+		_servico.entrada_celeiro(terreno, _acabamentos(), sim.lay)
+	for e in (_cond_nodes if mudou else _cond_dinamicas):
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:
 			e[1].visible = v
+		if mudou and v and String(e[0]).begins_with("celeiro_"):
+			var sp: Sprite2D = e[1].get_child(-1)
+			varanda.incluir("celeiro", sp)
+			if OS.is_debug_build() and OS.has_feature("android") and sp.is_visible_in_tree():
+				print("ILHA_VIVA_FAZENDA_CELEIRO ",sp.texture.resource_path)
+	# FarmSim.recurso_disponivel depende só destes dados. Não guardar
+	# o dicionário por referência, pois colher altera o mesmo objeto.
+	var estado := [sim.lay, sim.day, sim.Pastagem.liberada(sim), sim.recursos_colhidos]
+	if estado == _coletas_vistas:
+		return
+	_coletas_vistas = estado.duplicate(true)
+	for e in _coletas_nodes:
+		e[1].visible = sim.lay.ativo(e[0])
 	for al in _aloes:
 		var alvo: Texture2D = al.f1 if sim.lay.ativo(String(al.id)) else al.f2
 		if al.sp.texture != alvo:
@@ -1323,7 +1505,7 @@ func _desenha_mira_solo() -> void:
 	var tx := Art.tex("ui/painel")
 	if tx == null:
 		return
-	var canto := Vector2(4, 4)
+	var canto := Vector2(5, 5)
 	for d in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
 		var origem := Rect2(d * (tx.get_size() - canto), canto)
 		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
@@ -1335,10 +1517,12 @@ func confirmar_golpe(c: Vector2i) -> void:
 
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
-	if previa.x>=0 and sim.alvo_agricola(previa) and foco_camera == null:
-		mira_solo.visible = true
+	if previa.x >= 0:
+		mira_solo.visible = foco_camera == null and sim.alvo_agricola(previa)
+		if not mira_solo.visible:
+			return
 		mira_solo.position = Vector2(previa*T)
-		mira_solo.modulate = Color(1.85,1.68,1.18)
+		mira_solo.modulate = Color(2.0,2.12,1.90)
 		return
 	if _pulso > 0 and _golpe == c and foco_camera == null and sim.loc == "fazenda":
 		mira_solo.visible = true
@@ -1351,10 +1535,26 @@ func _atualizar_mira_solo() -> void:
 	mira_solo.position = Vector2(c * T)
 	var ctx: Dictionary = sim.contexto()
 	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
-	mira_solo.modulate = Color(1.35, 1.4, 1.45, 0.95) if disponivel else Color(1, 1, 1, 0.42)
+	mira_solo.modulate = Color(1.65, 1.68, 1.6) if disponivel else Color(1.26, 1.3, 1.22, 0.77)
 
 var gesto_horta := preload("res://scripts/world/gesto_horta.gd").new()
 var janela := preload("res://scripts/world/janela_view.gd").new()
+var reformas := preload("res://scripts/world/reformas_lar.gd").new()
+
+## Só as flores dependem exclusivamente do dia e das coletas.
+## A copa e o estágio da árvore podem mudar no próprio dia de colheita.
+func _atualizar_safra() -> void:
+	var estado := [sim.lay, sim.day, sim.flores_colhidas]
+	if estado != _safra_vista:
+		_safra_vista = estado.duplicate(true)
+		for i in range(_flores.size()):
+			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
+	for pm in _pomares:
+		var com: bool = sim.fruta_disponivel(String(pm.id))
+		var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
+		if pm.sp.texture != alvo_tx:
+			pm.sp.texture = alvo_tx
+			_alinhar_sombra_cenario(pm.sp)
 
 func atualizar(dt: float) -> void:
 	if sim == null:
@@ -1363,12 +1563,17 @@ func atualizar(dt: float) -> void:
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
 	fornada.atualizar(sim,dt)
+	reformas.atualizar(sim)
 	rota.atualizar(sim)
 	serra_view.atualizar(sim,dt)
 	encosta_view.atualizar(sim)
 	gesto_horta.atualizar(sim,dt)
 	if sim.loc=="casa":
 		janela.atualizar(sim,dt)
+		# A entrega ocorre durante a noite, sem uma nova troca de sala.
+		var centro := 40 if sim.lay.ala_despensa() else 0
+		if camera != null and camera.offset.x != centro:
+			camera.offset.x = centro
 	_pulso = maxf(0.0,_pulso-dt)
 	if _anim_acao != "":
 		_anim_t += dt
@@ -1402,12 +1607,13 @@ func atualizar(dt: float) -> void:
 				opacidade = minf(opacidade, 0.54)
 		var destino := Color(brilho, brilho, brilho, opacidade)
 		planta.modulate = planta.modulate.lerp(destino, clampf(dt * 12.0, 0.0, 1.0))
-	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
+	paisagem.atualizar(jogador.position, sim.loc == "fazenda", dt,
+		sim.rebanho.donos if sim.rebanho != null else [], sim.bando.birds if sim.bando != null else [])
 	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)
 	aviario.atualizar(sim,dt)
 	if sim.loc=="fazenda": margem_lagoa.nadar(sim,_hen_t)
-	_atualiza_rebanho()
+	_atualiza_rebanho(dt)
 	_atualiza_moradores(dt)
 	_refugios()
 	_atualiza_composteira()
@@ -1415,9 +1621,13 @@ func atualizar(dt: float) -> void:
 	_atualiza_condicionais()
 	_atualiza_previa()
 	_atualiza_estufa_sala()
+	anexos_prop.atualizar(sim)
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = (Vector2(foco_camera) if foco_camera != null else pos_visual(sim.pos)).round()
+		if sim.loc=="fazenda" and (camera.offset!=Vector2.ZERO or (camera.position.y<10*T and camera.position.x>94*T)) and sim.lay.salas.has("farol"):
+			var subida := Vector2.ZERO if foco_camera != null else Cabeceira.desvio(camera.position,vp)
+			if camera.offset != subida: camera.offset = subida
 	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
 	if sim.estacao() == 2 and sim.day != _dia_folhas:
 		_dia_folhas = sim.day
@@ -1433,16 +1643,8 @@ func atualizar(dt: float) -> void:
 		terreno.material.set_shader_parameter("reflexo",0.095 if sim.clima == "sol" else 0.025)
 		_loc_clima = sim.loc
 		clima_view.definir(sim.clima if _exterior_visivel() else "")   # MM15-A: com interior continuo o exterior segue visivel (chuva fora, teto dentro)
-	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)
 	if _exterior_visivel():
-		for i in range(_flores.size()):
-			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
-		for pm in _pomares:
-			var com: bool = sim.fruta_disponivel(String(pm.id))
-			var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
-			if pm.sp.texture != alvo_tx:
-				pm.sp.texture = alvo_tx
-				_alinhar_sombra_cenario(pm.sp)
+		_atualizar_safra()
 	# Iluminação por localização, desacoplada de arte e colisão.
 	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
@@ -1450,11 +1652,18 @@ func atualizar(dt: float) -> void:
 	# Preservar a silhueta sob a luz fria, sem clarear o cenário ou a sombra.
 	var leitura:=1.0+0.60*(1.0-smoothstep(0.38,0.78,c.g)) if sim.loc=="fazenda" else 1.0
 	jogador.self_modulate=Color(leitura,leitura,leitura)
-	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
+	# mostrar_local já desliga todas as luzes de dentro na saída.
+	if not _exterior_visivel():
+		LuzesLocais.atualizar(_luzes_locais, sim.loc, false, sim.minute)
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
-	if _exterior_visivel(): mangue_view.atualizar(sim,dt)
+	if _exterior_visivel():
+		mangue_view.atualizar(sim,dt)
+		if sim.lay.salas.has("farol"):
+			centro_ilha.atualizar(self,dt)
+			sul_ilha.atualizar(self,dt)
+			serra_ilha.atualizar(self,dt)
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
@@ -1588,7 +1797,7 @@ func _cercar_obra(o: Dictionary, tx: Texture2D) -> void:
 	_linha_cerca(grupo, tx, -T, largura)
 	mundo.add_child(grupo)
 	objetos_nodes[String(o.id)] = grupo
-	_cond_nodes.append([String(o.id), grupo])
+	_registrar_condicional(o, grupo)
 
 func _cercas() -> void:
 	var tx: Texture2D = Art.tex("sprites/cerca_h")
@@ -1654,6 +1863,7 @@ func _no_sala(loc: String) -> Node2D:
 	elif loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
 	elif loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
 	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
+	elif loc=="farol": tx=ImageTexture.create_from_image(TorrePonta.sala(sdm))
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)
 	if exclusiva and loc in ["teo","oficina","mercearia"]: _cria_moveis(loc,sdm)
@@ -1669,17 +1879,19 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if exclusiva: fornada.iluminar(loc,sp)
+		if exclusiva or loc in ["casa","aviario","farol","celeiro","estufa","tinturaria"]: fornada.iluminar(loc,sp,_moveis_nodes.get(loc,[]))
 		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)
 		if loc=="apiario": _moveis_nodes[loc]=serra_view.instalar(mundo)
+		if loc=="farol": _moveis_nodes[loc]=TorrePonta.instalar(mundo)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
-		if loc=="tinturaria": tintura.montar(no,mundo)
+		if loc=="tinturaria": tintura.montar(no,mundo,sp.material)
 		if loc in ["secagem","trancado"]: fibras.montar(no,mundo,loc)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
+			reformas.sala(no,sp.material)
 	no.visible = false
 	_salas_nodes[loc] = no
 	return no
@@ -1735,6 +1947,9 @@ func mostrar_local(loc: String) -> void:
 	for id in hortas_nodes:
 		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
 	_vegetacao_sazonal(exterior)
+	_obras_vistas.clear()
+	_safra_vista.clear()
+	_coletas_vistas.clear() # A troca de sala redefine a visibilidade de cada objeto.
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
 	for c in cultivos_nodes.keys():
@@ -1782,7 +1997,7 @@ func mostrar_local(loc: String) -> void:
 		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)
 			var sd: Dictionary = sim.lay.sala_dados(loc)
-			var sw: float = float(int(sd.w) * T)
+			var sw: float = float(int(sd.w if loc!="casa" else sim.lay.interior.w) * T)
 			var sh: float = float(int(sd.h) * T)
 			camera.limit_left = int(minf(0.0, -(vp.x - sw) * 0.5))
 			camera.limit_top = int(minf(0.0, -(vp.y - sh) * 0.5))
@@ -1845,38 +2060,44 @@ func _atualiza_galinhas(dt: float) -> void:
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
 		g.no.visible = _exterior_visivel() and i < _bando.birds.size() and not _bando.birds[i].abrigada
-		if i >= _bando.birds.size():
+		if not g.no.visible and (sim.loc!="aviario" or i>=_bando.birds.size()):
+			g.anterior=Vector2.ZERO
+			g.pata=-1
 			continue
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
 		var pousada:bool=ave.abrigada and sim.loc=="aviario"
 		g.no.z_index=1 if pousada else 0
+		g.no.get_child(0).visible=not pousada
 		if pousada:
 			g.no.visible=true
-			g.no.position=Vector2(169+15*i,35) if i<4 else Vector2(99+15*(i-4),19)
+			g.no.position=aviario.apoio_poleiro(i)
 		var tx_g: Texture2D = g.sp.texture
 		g.sp.position = Apoio.deslocamento(tx_g)
 		if g.no.visible:
 			aviario.animar(g,ave,pousada,_hen_t)
 
-## MM14-C | Zebus da campina: quadros PixelLab reais (repouso + caminhada de 8 quadros por direcao), 48x48 com o pe na linha 44. Quadro da caminhada = distancia percorrida / CICLO_PX.
+## O rebanho usa a mesma animação da mercearia. A raiz continua no pé físico.
+const MarchaZebu := preload("res://scripts/world/marcha_zebu.gd")
 var _zebus: Array = []
+var _provas_zebu := {}
+
 func _inicia_rebanho() -> void:
 	if sim.rebanho == null:
 		return
 	for a in sim.rebanho.animais + sim.rebanho.donos:
-		var no: Node2D = Node2D.new()
+		var no := Node2D.new()
 		no.y_sort_enabled = false
-		var sp: Sprite2D = Sprite2D.new()
+		var sp := Sprite2D.new()
 		sp.centered = false
-		sp.position = Vector2(-24, -44)
-		no.add_child(Sombra.new(12.0, 3.5, 0.22))
+		var sombra := Sombra.new(12.0, 3.5, 0.22)
+		no.add_child(sombra)
 		no.add_child(sp)
 		mundo.add_child(no)
-		_zebus.append({"no": no, "sp": sp})
+		_zebus.append({"no": no, "sp": sp, "sombra": sombra, "marcha": MarchaZebu.new()})
 
-func _atualiza_rebanho() -> void:
+func _atualiza_rebanho(dt: float) -> void:
 	if sim.rebanho == null:
 		return
 	var todos: Array = sim.rebanho.animais + sim.rebanho.donos
@@ -1885,13 +2106,15 @@ func _atualiza_rebanho() -> void:
 		var z: Dictionary = _zebus[i]
 		z.no.visible = _exterior_visivel() and bool(a.get("ativo", true))
 		if not z.no.visible:
+			z.marcha.reiniciar()
 			continue
-		var q: int = sim.rebanho.quadro(a)
-		var tx: Texture2D = Animacoes.por_indice("zebu_f1", "walk", String(a.facing), q)
-		if tx != null:
-			z.sp.texture = tx
-			z.sp.position = Apoio.deslocamento(tx)
 		z.no.position = Vector2(a.pos).round()
+		z.marcha.animar(z.sp, z.sombra, a.pos, a.facing, dt)
+		if OS.is_debug_build() and OS.has_feature("android") and a.get("dono",false) and _provas_zebu.size() < 2:
+			var uso := "repouso" if z.marcha.indice < 0 else "andar"
+			if not _provas_zebu.has(uso) and z.sp.is_visible_in_tree() and get_viewport_rect().has_point(z.no.get_global_transform_with_canvas().origin):
+				_provas_zebu[uso] = true
+				print("ILHA_VIVA_ZEBU ", uso, " ", z.sp.texture.resource_path)
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(_dt: float) -> void:

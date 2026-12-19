@@ -8,6 +8,8 @@ func _init() -> void:
 	var sh: Shader = Shader.new()
 	sh.code = """
 shader_type canvas_item;
+// Esta camada cobre a tela inteira e sempre devolve alfa 1.
+render_mode unshaded, blend_disabled;
 uniform sampler2D tela : hint_screen_texture, filter_nearest;
 uniform float saturacao = 1.28;
 uniform float contraste = 1.06;

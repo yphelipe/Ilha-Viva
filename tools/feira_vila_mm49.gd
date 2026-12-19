@@ -42,7 +42,7 @@ func rodar():
 	assert(feira.caixa.get_node("PeDaBanca").global_position==Vector2(720,287))
 	assert(feira.placa_oeste==w.objetos_nodes.placa_povoado.get_child(-1))
 	assert(feira.estandarte.texture.get_size()==Vector2(21,34))
-	assert(feira.estandarte.global_position+Vector2(19,34)==Vector2(664,320))
+	assert(feira.estandarte.global_position+Vector2(19,34)==Vector2(744,384))
 	for id in ["vbanco2","vpoco"]:
 		sem_sobreposicao(feira.banca,w.objetos_nodes[id].get_child(-1))
 	for x in range(53,56):
@@ -81,7 +81,7 @@ func rodar():
 		assert(feira.laranjas[0].visible==(n>0) and feira.laranjas[1].visible==(n==2))
 		assert(feira.estandarte.is_visible_in_tree()==(n>0))
 		assert(feira.placa_oeste.is_visible_in_tree()==(n==0))
-		var poste:=Vector2i(41,19)
+		var poste:=Vector2i(46,23)
 		assert(s.lay.objeto_em(poste)=="placa_povoado" and s.lay.bloqueada(poste))
 		assert(s.lay.gatilho(poste).is_empty())
 		for direcao in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
@@ -99,12 +99,12 @@ func rodar():
 			await foto("vila_"+cena,CAM)
 	# A passagem sob o pano a oeste é livre e o corpo reaparece diante
 	# da placa. O estoque continua intacto ao passar pelo marco.
-	s.pos=F._centro(Vector2i(40,19))
+	s.pos=F._centro(Vector2i(45,23))
 	st[FV.INICIO]=s.day
 	st[FV.FASE]=FV.Etapa.UMA
 	w.atualizar(0.25)
 	assert(s._pe_livre(s.pos) and feira.estandarte.modulate.a<0.5)
-	s.pos=F._centro(Vector2i(41,20))
+	s.pos=F._centro(Vector2i(46,24))
 	w.atualizar(0.25)
 	assert(s._pe_livre(s.pos) and feira.estandarte.modulate.a==1.0)
 	assert(FV.estoque(s)==1)

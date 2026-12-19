@@ -80,9 +80,27 @@ func rodar() -> void:
 	await process_frame
 	var bot: Node = cat.find_child("item_mel_casa",true,false)
 	check(bot != null and cat.find_child("item_semente_nabo",true,false)==null, "UI mostra obras, nao sementes")
+	var gravacoes: Array = []
+	cat.salvar_animal = func():
+		gravacoes.append(s.para_dict().duplicate(true))
+		return true
+	b = s.para_dict().duplicate(true)
 	if bot != null:
 		bot.emit_signal("pressed")
 		await process_frame
+	check(b==s.para_dict() and gravacoes.is_empty(), "abrir orçamento não paga a obra")
+	var confirmar: Button = cat.find_child("confirmar_reforma",true,false)
+	check(confirmar!=null and not confirmar.disabled, "orçamento aguarda pagamento explícito")
+	if confirmar!=null:
+		confirmar.emit_signal("pressed")
+		await process_frame
+	check(gravacoes.size()==1 and gravacoes[0]==s.para_dict(), "pagamento gravado uma única vez")
+	var voltar: Button = cat.find_child("voltar_reforma",true,false)
+	check(voltar!=null, "recibo depois do pagamento")
+	if voltar!=null:
+		voltar.emit_signal("pressed")
+		await process_frame
+	check(cat.find_child("item_mel_roca",true,false)!=null, "volta à lista da oficina")
 	check(s.gold == 300 and int(s.entregas.get("mel_casa",0)) == 1 and s.prog.nivel_mel("casa")==0, "botao encomenda cobra uma vez, entrega amanha")
 	check(cat.find_child("item_mel_casa",true,false)==null, "encomenda pendente some da lista")
 	b=s.para_dict()

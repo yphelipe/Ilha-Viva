@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const PistasIlha = preload("res://scripts/sim/pistas_ilha.gd")
 const Natureza=preload("res://scripts/sim/rotas_natureza.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 const RedesTeo=preload("res://scripts/sim/pescadores.gd")
@@ -81,7 +82,7 @@ var ovos_prontos: int = 0
 var galinhas: int = 2
 var aves: Array = Aves.ajustar([], 2)
 var bando: RefCounted
-var rebanho: RefCounted                    # MM14-C: fauna ambiente (zebus da campina leste); nao entra no save
+var rebanho: RefCounted                    # Fauna ambiente fora do save. Do gado próprio, só a baia já alcançada.
 var loc: String = "fazenda"               # fazenda | casa
 var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base), no espaço da localização atual
 var facing: String = "baixo"
@@ -187,6 +188,8 @@ func aplicar_inicio(id: String) -> bool:
 
 ## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
 func _cond_layout(c: String) -> bool:
+	if c == "ala_despensa":
+		return prog.nivel_mel("casa") >= 3
 	if c.begins_with("margem:"):
 		return Vale.maduro(prog.stats,day,c.trim_prefix("margem:"))
 	if c == "irrigacao":
@@ -722,7 +725,8 @@ func tick_mundo(dt: float) -> void:
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
 	vizinhos.visita_oficio=prog.stats.has(Oficio.BANHO) and not prog.stats.has(Oficio.TELA)
 	vizinhos.visita_mares=Mares.estado(self) in ["espera","premio","fim"]
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day)
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day,
+		Pegada.humano(pos) if loc == "fazenda" else Rect2())
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	var humanos: Array = _ocupadas_humanos_exterior()
 	var evitar_aves: Array = humanos + _ocupadas_zebus()
@@ -1138,6 +1142,8 @@ func contexto() -> Dictionary:
 			return {"tipo":"conversar","rotulo":"Conversar com Teo","ok":true,"morador":"teo"}
 		if Lar.mesa(self) and (Lar.juntos(self) or prog.stats.has(Lar.FILHA)):
 			return {"tipo":"lar","rotulo":"Mesa da família","ok":true}
+		if Lar.mesa(self):
+			return {"tipo":"lar","rotulo":"Reformas da casa","ok":true,"obras":true}
 		if lay.sala_cama(c):
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		if lay.sala_fogao(c):
@@ -1150,6 +1156,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c in PistasIlha.ALVOS and tool_name() == "mao":
+		var marca := PistasIlha.contexto(self,c)
+		if not marca.is_empty():
+			return marca
 	if c in Oficio.CANTEIROS or c==Tramas.COSTA:
 		var oficio:=Oficio.contexto(self,c)
 		if not oficio.is_empty(): return oficio
@@ -1226,7 +1236,7 @@ func contexto() -> Dictionary:
 	if g.get("servico", "") == "agenda":
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
 	if g.get("servico", "") == "agua" and tool_name() == "regador":
-		return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
+		return _encher_no_poco()
 	if g.get("tipo", "") == "reservatorio" or (c==Irrigacao.BICA+Vector2i.LEFT and tool_name()=="mao" and lay.objeto_em(c)=="reservatorio"):
 		var di: Dictionary = Irrigacao.degrau(prog.nivel_mel("irrigacao"))
 		var ac: int = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), prog.nivel_mel("irrigacao")).size()
@@ -1252,7 +1262,7 @@ func contexto() -> Dictionary:
 			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
 		if cocho:
 			return {"tipo":"nada", "rotulo":"Cocho · bando alimentado" if galinhas + pintos.size() > 0 else "Cocho vazio", "ok":false}
-		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
+		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and _vagas_livres_aves() > 0:
 			return {"tipo": "chocar", "rotulo": "Chocar ovo · %d noites" % incubacao(), "ok": true}
 		if galinhas == 0:
 			var estado := "Galinheiro vazio"
@@ -1292,12 +1302,35 @@ func contexto() -> Dictionary:
 		for q in remessa_disponiveis().values():
 			n += int(q)
 		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
-	var terr: String = lay.terreno(c)
-	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
-		return {"tipo":"gelo","rotulo":"Gelo fino · siga a correnteza a nordeste" if lay.habitat(c) == "mata" else "Gelo fino · vá à fonte da vila","ok":false}
 	if tool_name() == "mao" and folhas_em(c):
 		var cabe := int(composto.residuos) < Compostagem.CAP
 		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
+	var cultivo := contexto_canteiro(c)
+	if cultivo.tipo == "nada" and tool_name() == "mao":
+		var ave_id: int = ave_no_alvo()
+		if ave_id >= 0:
+			return cuidado_no_alvo(ave_id)
+	return cultivo
+
+func cuidado_no_alvo(id: int) -> Dictionary:
+	var perfil: Dictionary = aves[id] if id<aves.size() else Aves.nova(id)
+	var nome: String = Aves.NOMES[id]
+	var livre: bool = int(perfil.ultimo_cuidado)!=day
+	var rotulo := "Cuidar de "+nome if livre else nome+" já recebeu carinho"
+	var estado := "alimentada" if Aves.alimentada(id,galinhas,alimentadas,day) else "falta ração"
+	var detalhe := "Cuidar de "+nome if livre else "%s · vínculo %d" % [nome,perfil.vinculo]
+	return {"tipo":"carinho_ave","rotulo":rotulo,"detalhe_hud":detalhe+" · "+estado,
+		"ok":livre,"ave":id,"nome_ave":nome}
+
+func _encher_no_poco() -> Dictionary:
+	return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
+
+## A prévia usa as mesmas regras de solo, água e estoque do contato,
+## sem virar o jogador nem atribuir a uma célula a ave de outra.
+func contexto_canteiro(c: Vector2i) -> Dictionary:
+	var terr: String = lay.terreno(c)
+	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
+		return {"tipo":"gelo","rotulo":dica_gelo(c),"ok":false}
 	var s: Dictionary = soil.get(c, {})
 	match tool_name():
 		"enxada":
@@ -1306,6 +1339,8 @@ func contexto() -> Dictionary:
 					return {"tipo": "lavrar", "rotulo": "Solo congelado", "ok": false}
 				return {"tipo": "lavrar", "rotulo": "Lavrar", "ok": true}
 		"regador":
+			if lay.gatilho(c).get("servico", "") == "agua":
+				return _encher_no_poco()
 			if terr == "w":
 				if Capitulos.margem(self,c)>0:
 					return {"tipo":"encher","rotulo":"Medir a corrente","ok":true,"medicao":true,
@@ -1357,13 +1392,7 @@ func contexto() -> Dictionary:
 					return {"tipo":"colher","rotulo":"Crescendo (adubado)" if s.get("adubado",false) else "Crescendo",
 						"detalhe_hud":"%s · %d noite(s) · %s" % [Defs.CROPS[cu].nome,noites,dica],"ok":false}
 				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
-			var ave_id: int = ave_no_alvo()
-			if ave_id >= 0:
-				var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
-				var nome_ave: String = String(Aves.NOMES[ave_id])
-				var livre: bool = int(perfil.ultimo_cuidado) != day
-				return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
-	return {"tipo": "nada", "rotulo": "", "ok": false}
+	return {"tipo":"nada","rotulo":"","ok":false}
 
 ## Obra da propriedade no gatilho (ruina ou placa de lote): dialogo de encomenda (ok) ou informacao do andamento.
 func _ctx_estufa() -> Dictionary:
@@ -1590,6 +1619,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if ctx.has("marca_ilha"):
+		return PistasIlha.examinar(self,ctx)
 	if tipo=="natureza": return Natureza.usar(self,ctx)
 	if tipo=="broa": return Broa.usar(self,ctx)
 	if tipo=="reparo": return RedesTeo.usar(self,ctx)
@@ -1628,7 +1659,7 @@ func usar() -> Dictionary:
 		return {"tipo":tipo,"ok":feito,"motivo":"" if feito else "nada_aqui"}
 	if tipo == "carinho_ave":
 		var cuidado: Dictionary = cuidar_ave(int(ctx.ave))
-		if cuidado.ok:
+		if cuidado.ok and loc=="fazenda":
 			bando.receber_carinho(int(ctx.ave))
 		cuidado["tipo"] = tipo
 		return cuidado
@@ -1785,7 +1816,9 @@ func usar() -> Dictionary:
 			if not _receber("adubo", int(composto.pronto)):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Compostagem.recolher(composto)
-		"lar", "encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
+		"lar":
+			return ctx
+		"encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -1882,6 +1915,23 @@ func configurar_remessa(plano: Dictionary) -> Dictionary:
 			remessa.erase(k)
 	_ev("remessa")
 	return {"ok": true, "valor": int(p.valor)}
+
+## Na estante da ala nova, guardar as colheitas em uma única transferência
+## verificada. Compartilha estoque e qualidade com o baú e a cozinha.
+func lote_da_horta() -> Dictionary:
+	var lote := {}
+	if loc == "casa" and lay.ESTANTE.has_point(alvo()) and lay.ala_despensa():
+		for id in inv:
+			if EstoqueTx.cultura(id) and inv[id] > 0:
+				var cabe := mini(inv[id], EstoqueTx.MAX_PILHA - int(despensa.get(id,0)))
+				if cabe > 0:
+					lote[id] = cabe
+	return lote
+
+func guardar_horta(lote: Dictionary) -> bool:
+	if lote.is_empty() or lote != lote_da_horta():
+		return false
+	return EstoqueTx.lotes(self, ["inv","despensa"], [lote,{}], [{},lote], true).ok
 
 ## Guarda ou retira uma quantidade inteira. Sem venda, XP, recompensa ou custo.
 ## O modelo, não a tela, valida alcance, procedência do item e disponibilidade.
@@ -1994,6 +2044,20 @@ func _pesos_pesca(local: String) -> Array:
 		for i in w.size():
 			w[i] *= LagoaPeixes.PERFIS[local][i]
 	return w if LagoaPeixes.cheio(estoque,manejo) else LagoaPeixes.pesos(w,estoque,manejo)
+
+## "Fonte do vale" no mapa é outra região. O olho de água que
+## compartilha o estoque da Lagoa aparece em Rotas como Nascente.
+func dica_gelo(c:Vector2i) -> String:
+	var mata:bool=lay.habitat(c)=="mata"
+	if tool_name()=="regador":
+		return "Gelo · água a nordeste" if mata else "Gelo · fonte da vila (Nascente)"
+	if not pesca_liberada(): return "Gelo · peça a vara a Teo"
+	if pescas_hoje>=prog.limite_pesca(): return "Gelo · cota diária atingida"
+	if mata and _pesos_pesca("mata").max()>0: return "Gelo · pesque a nordeste na correnteza"
+	if _pesos_pesca("lagoa").max()>0: return "Gelo · pesque na Nascente da vila"
+	if _pesos_pesca("enseada").max()>0: return "Gelo · pesque na Enseada"
+	if _pesos_pesca("mata").max()>0: return "Gelo · correnteza a nordeste da Mata"
+	return "Gelo · deixe os peixes voltarem"
 
 ## Expectativa condicional a acertar o duelo, vendendo uma unidade hoje.
 func previsao_pesca(local: String) -> Dictionary:
@@ -2382,6 +2446,9 @@ func abastecer_irrigacao() -> Dictionary:
 
 ## A interacao usa a posicao real da ave na celula a frente, nunca o sprite ou uma lista remota.
 func ave_no_alvo() -> int:
+	if loc=="aviario" and tool_name()=="mao" and facing=="cima":
+		var id := Aves.POSTOS.find(alvo())
+		return id if Aves.pousada(self,id) else -1
 	if loc != "fazenda" or tool_name() != "mao" or bando == null:
 		return -1
 	var alvo_c: Vector2i = alvo()
@@ -2787,6 +2854,43 @@ func _servico_retirar(id: String) -> Dictionary:
 const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "semente_mandioca", "semente_batata_doce", "racao"]
 const ENCOMENDAS_MERCEARIA := ["galinha", "zebu"]
 
+## A última vaga é a mesma para o ninho e para o pedido de Lúcia.
+func _vagas_livres_aves() -> int:
+	return maxi(0, vagas_galinheiro - galinhas - pintos.size() - chocando.size() - int(entregas.get("galinha", 0)))
+
+## A prévia é apenas uma cotação. Não segura dinheiro ou vaga, nem vai ao save.
+func previa_animal(id: String) -> Dictionary:
+	if id in ENCOMENDAS_MERCEARIA:
+		for item in Defs.CATALOGO:
+			if item.id == id:
+				return _cotacao_animal(item)
+	return {"ok": false, "motivo": "item_desconhecido"}
+
+func _cotacao_animal(item: Dictionary) -> Dictionary:
+	var id := String(item.id)
+	var ave := id == "galinha"
+	var preco := int(item.preco)
+	var capacidade: int = vagas_galinheiro if ave else Gado.vagas(obras)
+	var pendentes := int(entregas.get(id, 0))
+	var reservadas := pendentes + (chocando.size() if ave else int(Bercario.reservado(self)))
+	var livres := _vagas_livres_aves() if ave else maxi(0, capacidade - gado.size() - reservadas)
+	var motivo := ""
+	var bloqueio := EstoquesLojas.bloqueio(self, id)
+	if gold < preco:
+		motivo = "sem_moedas"
+	elif not bloqueio.is_empty():
+		motivo = bloqueio.motivo
+	elif not ave and capacidade == 0:
+		motivo = "sem_celeiro"
+	elif livres < int(item.qtd):
+		motivo = "galinheiro_cheio" if ave else "baias_cheias"
+	return {"id": id, "nome": "Galinha" if ave else "Zebu leiteiro",
+		"preco": preco, "saldo": gold, "falta": maxi(0, preco - gold),
+		"dia": day, "prazo": 1, "chegada": day + 1, "abrigo": "Galinheiro" if ave else "Celeiro",
+		"racao": Defs.RACAO_POR_GALINHA if ave else Gado.RACAO_POR_ZEBU,
+		"vagas": livres, "capacidade": capacidade, "reservadas": reservadas,
+		"pendentes": pendentes, "ok": motivo.is_empty(), "motivo": motivo}
+
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():
 		if String(Defs.CROPS[c].semente_item) == id:
@@ -2821,7 +2925,77 @@ func _falando_com_teo() -> bool:
 	var c: Dictionary = contexto()
 	return String(c.get("tipo", "")) == "conversar" and String(c.get("morador", "")) == "teo" and bool(c.get("ok", false))
 
-func comprar_servico(id: String, modo: String) -> Dictionary:
+const REFORMAS := ["mel_casa","mel_cozinha"]
+
+## A ficha pertence a um único degrau, dia e saldo. Uma ficha antiga nunca
+## autoriza a etapa seguinte, nem após a entrega ou a reabertura do jogo.
+func previa_reforma(id: String) -> Dictionary:
+	if id not in REFORMAS or entregas.has(id):
+		return {}
+	var area := id.substr(4)
+	var deg: Dictionary = prog.proximo_degrau(area)
+	if deg.is_empty():
+		return {}
+	var etapa: int = prog.nivel_mel(area)
+	var antes: Dictionary = Defs.MELHORIAS[area].niveis[etapa]
+	var pericia := String(deg.get("pericia", ""))
+	var requisito := int(deg.get("nivel", 0))
+	var atual := nivel(pericia) if pericia != "" else 0
+	var custo := int(deg.preco)
+	var ganho: String
+	var detalhe: String
+	if area == "casa":
+		ganho = "Ao desmaiar às 2h   %d%% → %d%% de energia" % [antes.sono, deg.sono]
+		detalhe = "Após a entrega. Nova ala de despensa." if etapa == 2 else "Repouso melhorado só após a entrega."
+	else:
+		ganho = "Energia dos pratos   +%d%% → +%d%%" % [antes.prato, deg.prato]
+		detalhe = "Fabricação rende +1 unidade por lote." if deg.extra else "Mais fôlego ao comer um prato."
+	return {"id":id, "etapa":etapa, "nome":deg.nome, "anterior":antes.nome,
+		"saldo":gold, "preco":custo, "chegada":day+1, "atual":atual,
+		"pericia":pericia, "nivel":requisito, "ganho":ganho, "detalhe":detalhe,
+		"ok":gold >= custo and atual >= requisito}
+
+func pagar_reforma(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
+	var id := String(previa.get("id", ""))
+	if modo not in ["geral","oficina"] or previa.is_empty() or previa != previa_reforma(id):
+		return {"ok":false,"motivo":"pedido_alterado"}
+	return _pagar_e_salvar(id, modo, {}, salvar_agora)
+
+## Confirma com a mesma cotação que o jogador viu. O registro da compra e o
+## save precisam ter o mesmo resultado, inclusive se _ev liberar uma recompensa.
+func pagar_animal(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
+	var id := String(previa.get("id", ""))
+	if id not in ENCOMENDAS_MERCEARIA or modo not in ["geral", "mercearia"]:
+		return {"ok": false, "motivo": "pedido_alterado"}
+	return _pagar_e_salvar(id, modo, previa, salvar_agora)
+
+func _pagar_e_salvar(id: String, modo: String, previa: Dictionary, salvar_agora: Callable) -> Dictionary:
+	var saldo := gold
+	var pedidos := entregas.duplicate()
+	var lojas := compras_lojas.duplicate()
+	var itens := inv.duplicate()
+	var graus := selecionados.duplicate(true)
+	var progresso: Dictionary = prog.para_dict()
+	var premios: Array = prog.premios.duplicate()
+	var eventos := log.size()
+	var resultado := comprar(id, false, previa) if modo == "geral" else comprar_servico(id, modo, previa)
+	if not resultado.ok or not salvar_agora.is_valid() or salvar_agora.call():
+		return resultado
+	# Restaurar apenas os efeitos da transação, sem reconstruir o mundo nem
+	# reposicionar os animais e moradores que estão em movimento.
+	gold = saldo
+	entregas.assign(pedidos)
+	compras_lojas.assign(lojas)
+	inv.assign(itens)
+	selecionados = graus
+	prog.de_dict(progresso)
+	prog.premios = premios
+	log.resize(eventos)
+	return {"ok": false, "motivo": "falha_save"}
+
+func comprar_servico(id: String, modo: String, previa: Dictionary = {}) -> Dictionary:
+	if not previa.is_empty() and (modo != "mercearia" or id not in ENCOMENDAS_MERCEARIA):
+		return {"ok": false, "motivo": "pedido_alterado"}
 	if modo == "teo":
 		if not _falando_com_teo():
 			return {"ok": false, "motivo": "longe_do_atendimento"}
@@ -2848,10 +3022,10 @@ func comprar_servico(id: String, modo: String) -> Dictionary:
 				no_estoque = true
 		if not no_estoque:
 			return {"ok": false, "motivo": "fora_de_epoca" if id in INSUMOS_MERCEARIA else "fora_do_servico"}
-		return comprar(id, id in INSUMOS_MERCEARIA)
+		return comprar(id, id in INSUMOS_MERCEARIA, previa)
 	return comprar(id)
 
-func comprar(id: String, no_balcao: bool = false) -> Dictionary:
+func comprar(id: String, no_balcao: bool = false, previa: Dictionary = {}) -> Dictionary:
 	var item: Dictionary = {}
 	for e in catalogo():
 		if String(e.id) == id:
@@ -2860,18 +3034,24 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 		return {"ok": false, "motivo": "item_desconhecido"}
 	if item.has("melhoria") and String(item.pericia) != "" and nivel(String(item.pericia)) < int(item.nivel):
 		return {"ok": false, "motivo": "nivel_insuficiente"}
-	if gold < int(item.preco):
-		return {"ok": false, "motivo": "sem_moedas"}
-	if id == "galinha" and galinhas + pintos.size() + chocando.size() + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
-		return {"ok": false, "motivo": "galinheiro_cheio"}
-	var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, id)
-	if not bloqueio.is_empty():
-		return {"ok": false, "motivo": bloqueio.motivo}
-	if id == "zebu":
-		if Gado.vagas(obras) <= 0:
-			return {"ok": false, "motivo": "sem_celeiro"}
-		if gado.size() + int(Bercario.reservado(self)) + int(entregas.get("zebu", 0)) >= Gado.vagas(obras):
-			return {"ok": false, "motivo": "baias_cheias"}
+	if id in ENCOMENDAS_MERCEARIA:
+		# Revalidar imediatamente antes do débito. Um toque repetido traz a
+		# prévia anterior, mesmo se ainda houver dinheiro e outra vaga livre.
+		var atual := _cotacao_animal(item)
+		if not previa.is_empty() and previa != atual:
+			return {"ok": false, "motivo": "pedido_alterado"}
+		if not atual.ok:
+			return {"ok": false, "motivo": atual.motivo}
+		if no_balcao:
+			return {"ok": false, "motivo": "fora_do_servico"}
+	else:
+		if not previa.is_empty():
+			return {"ok": false, "motivo": "pedido_alterado"}
+		if gold < int(item.preco):
+			return {"ok": false, "motivo": "sem_moedas"}
+		var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, id)
+		if not bloqueio.is_empty():
+			return {"ok": false, "motivo": bloqueio.motivo}
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
 	var estoque: int = estoque_restante(id)
@@ -3007,7 +3187,6 @@ func dormir(tarde: bool) -> void:
 	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)
 	vizinhos.novo_dia(day)
 	perdas_estacao = 0
-	ultima_entrega = {}
 	_atualiza_pedido()
 	if estacao() != est_antes:
 		for c in soil.keys():
@@ -3118,6 +3297,7 @@ func para_dict() -> Dictionary:
 		d.silo = silo
 		if not gado.is_empty():
 			d.gado = Gado.normalizar(gado)
+			rebanho.registrar_baias(d.gado, minute)
 	if avatar != Avatares.PADRAO:
 		d.versao = Defs.SAVE_VERSION_AVATAR
 		d.avatar = avatar
@@ -3311,6 +3491,8 @@ static func validar(d: Variant) -> String:
 	if pg != "":
 		return pg
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
+	if not PistasIlha.validar(dados):
+		return "registro de trilha inválido"
 	if not Janela.validar(dados,int(d.dia)):
 		return "estado dos vasos da janela inválido"
 	if not Viveiro.validar(dados,int(d.dia)):
@@ -3448,6 +3630,13 @@ static func validar(d: Variant) -> String:
 		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))), manejo)
 		if eg != "":
 			return eg
+		var ocupadas := {}
+		for z in d.gado:
+			if not z.has("baia"):
+				continue
+			if not EstoqueTx.quantidade_valida(z.baia) or int(z.baia) >= Gado.VAGAS_CELEIRO or ocupadas.has(int(z.baia)):
+				return "baia de repouso inválida"
+			ocupadas[int(z.baia)] = true
 	if d.has("obras"):
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
@@ -3594,6 +3783,8 @@ func de_dict(d: Variant) -> String:
 	vizinhos = Moradores.new(lay)
 	if d.has("amizades"):
 		vizinhos.de_dict(d.amizades)
+	# Uma carga no mesmo objeto não herda o aviso de outro amanhecer.
+	ultima_entrega = {}
 	entregas = {}
 	for k in d.get("entregas", {}).keys():
 		entregas[k] = int(d.entregas[k])
@@ -3625,6 +3816,7 @@ func de_dict(d: Variant) -> String:
 	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
+	rebanho.restaurar_baias(d.get("gado", []), minute)
 	_reposicionar_remessa_se_necessario()
 	# Pés sob a nova bancada vão para o lado de atendimento da mesma
 	# metade. Somente se o acesso estiver ocupado, buscar em anéis.
@@ -3645,6 +3837,18 @@ func de_dict(d: Variant) -> String:
 			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["estufim","entreposto","mb_mangueira_080","mb_jacaranda_115","mb_mangueira_117","mb_mangueira_118","cura","tutor_poente","tutor_leste","terreiro_cura","apiario","caixa_poente","caixa_nascente","cume","padaria","moinho","varv24","varv25","varv26","costa_3","coco_v0","bambu_v1","bambu_v2","rafia_v0","pandano_v0","jacaranda_v1","rafia_v1","vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
+	# A crista, o córrego e o replantio da trilha podem ocupar o antigo
+	# apoio. Considerar a sola inteira e apenas sólidos fixos alterados,
+	# nunca um morador em movimento ou o contorno livre de um tronco.
+	if loc == "fazenda" and lay.salas.has("farol"):
+		const RAIZ := Rect2i(103,10,3,1)
+		const CORREGO := Rect2i(36,13,10,15)
+		var sola := Pegada.humano(pos)
+		for c: Vector2i in Pegada.celulas(sola):
+			if c.y <= 7 or c.y == 37 or RAIZ.has_point(c) or CORREGO.has_point(c) or lay.objeto_em(c) in ["arv19","placa_povoado"]:
+				if _bloqueada_fixa(c,sola):
+					_garantir_pe_livre()
+					break
 	vizinhos.morar(Lar.juntos(self))
 	vizinhos.preparar_residencia(loc, _celulas_do_pe() if loc != "fazenda" else [])
 	return ""

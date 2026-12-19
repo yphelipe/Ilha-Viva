@@ -13,12 +13,16 @@ var cofo: Sprite2D
 var rede: Sprite2D
 var postigo: Sprite2D
 var fornada: Sprite2D
+var forno_aceso: Sprite2D
+var medida: Sprite2D
 var fuba: Sprite2D
 var ferramentas: Sprite2D
 var bancadas:Array[Sprite2D]=[]
 const Pesca=preload("res://scripts/sim/pescadores.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 var anteparos: Array[Sprite2D]=[]
+var setores := {}
+var setor_anterior: Array = []
 var jardim: Array[Sprite2D]=[]
 
 # Deslocamentos em pixels nativos a partir da esquerda e do chão da fachada.
@@ -132,14 +136,14 @@ func montar(w:Object):
 	# pertence à feira e continua legível mesmo após o fim do turno.
 	var loja:=corpo(w,"mercearia")
 	estrado(w.terreno,Vector2i(44*16,17*16-3),8,"loja",7)
-	# Lote 21: a fachada PixelLab ja traz as caixas de produce sob o toldo; a pilha antiga de caixas cobria a porta e foi retirada.
+	# Ilha 1712: a fachada PixelLab ja traz as caixas de produce sob o toldo; a pilha antiga de caixas cobria a porta e foi retirada.
 	meada=anexar(loja,"malha_pendente_mm48",16,-35)
 	meada.self_modulate=Color(1.5,0.65,0.8)
 	vaso=anexar(loja,"oficio_rota_muda",112,-30)
 	vaso.visible=false
 	# Sacaria encostada a direita da porta, sob a placa (soleira livre).
-	sacaria=anexar(loja,"oficio_rua_safra",100,-27)
-	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
+	sacaria=anexar(loja,"oficio_rua_safra",106,-31)
+	veneziana=anexar(loja,"kit_oficina_rosto",15,-33,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
 	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
 	# O estrado sob o peixe usa as tábuas lavadas. M04 (adendo 2): a casa do Teo foi assentada no chão
@@ -157,21 +161,35 @@ func montar(w:Object):
 	ferramentas=anexar(oficina,"oficio_rua_ferragens",8,-44)
 	anexar(oficina,"oficio_rua_tornos",7,-23)
 	# A reserva de toras (antes camada solta sobre a frente da oficina) agora e o objeto condicional v21_reserva_lenha, na lateral oeste.
-	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
+	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria"),corpo(w,"apiario")]
+	for id in ["estufim","entreposto","cura"]:
+		if w.objetos_nodes.has(id): bancadas.append(corpo(w,id))
 	var padaria:=corpo(w,"padaria")
-	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
-	# O balcão da fornada avança cinco pixels a partir do rodapé.
-	# A sombra cai sobre a pedra, separada das fatias na vitrine.
-	fornada=anexar(padaria,"oficio_rua_fornada",50,-15)
+	# Padaria 1812 tem 7 px transparentes sob a base. A vitrine ocupa
+	# x30..63 e o forno de tijolo fica à esquerda do batente (x69..85).
+	postigo=anexar(padaria,"oficio_rua_postigo",30,-44,Rect2(7,0,34,23))
+	anexar(padaria,"oficio_padaria_pas",19,-51,Rect2(0,0,12,33))
+	# Chama da abóbada interna enquadrada na boca do forno, em escala
+	# nativa. Ao terminar, o cesto aparece no apoio abaixo da vitrine.
+	forno_aceso=anexar(padaria,"oficio_padaria_brasa",12,-29,Rect2(16,7,6,8))
+	fornada=anexar(padaria,"oficio_rua_fornada",36,-22)
 	var sombra:=preload("res://scripts/world/sombra.gd").new(14,4,0.49)
 	sombra.position=Vector2(11,18)
 	fornada.add_child(sombra)
-	anexar(padaria,"oficio_rua_manjerona",0,-24)
+	var floreira:=anexar(padaria,"oficio_rua_manjerona",88,-31)
+	var apoio_vaso:=preload("res://scripts/world/sombra.gd").new(15,3,0.39)
+	apoio_vaso.position=Vector2(15,24)
+	floreira.add_child(apoio_vaso)
 	anexar(teo,"oficio_rua_cordame",-15,-23)   # vaso no chao, ao lado da parede esquerda (antes sobre a escada elevada)
 	var moinho:=corpo(w,"moinho")
-	anexar(moinho,"oficio_rua_tina",75,-32)
-	anexar(moinho,"oficio_rua_despejo",10,-28)
-	fuba=anexar(moinho,"oficio_rua_saca",13,-18)
+	anexar(moinho,"oficio_rua_tina",62,-35)
+	anexar(moinho,"oficio_rua_despejo",11,-29)
+	# A medida de milho no alto da bica distingue o moinho sob carga.
+	medida=anexar(moinho,"oficio_moinho_medida",8,-45)
+	fuba=anexar(moinho,"oficio_rua_saca",13,-21)
+	var apoio:=preload("res://scripts/world/sombra.gd").new(12,3,0.34)
+	apoio.position=Vector2(10,22)
+	fuba.add_child(apoio)
 	for fila in [12,14,16,18]:
 		estrado(w.terreno,Vector2i(73*16,(fila+1)*16-7),2,"oficina",10)
 	var paiol:=corpo(w,"vlenha2")
@@ -193,6 +211,20 @@ func montar(w:Object):
 	# Pequenas espécies do corredor não participam da oclusão das copas.
 	for id in ["hibisco_v3","hibisco_v4","hibisco_v5","banana_v1","banana_v2","cafe_v0","cafe_v1","cafe_v2","cafe_v3","varb2"]:
 		jardim.append(corpo(w,id))
+	# Há edifícios até a Encosta. Manter o retângulo nativo e a regra
+	# específica de cada grupo, consultando só o setor dos pés.
+	setores.clear()
+	setor_anterior = []
+	for sp in bancadas+anteparos+jardim:
+		var canto:Vector2=sp.position+sp.get_parent().position
+		var tamanho:Vector2=sp.texture.get_size()
+		var inicio:=Vector2i((canto-Vector2(8,44))/128.0)
+		var fim:=Vector2i((canto+tamanho+Vector2(8,8))/128.0)
+		for y in range(inicio.y,fim.y+1):
+			for x in range(inicio.x,fim.x+1):
+				var k:=Vector2i(x,y)
+				if not setores.has(k): setores[k]=[[],[],[]]
+				setores[k][0 if sp in bancadas else (1 if sp in anteparos else 2)].append(sp)
 
 func atualizar(s:Object):
 	if not is_instance_valid(veneziana):
@@ -203,24 +235,37 @@ func atualizar(s:Object):
 	meada.visible=s.prog.stats.has(s.Oficio.BANHO) and not veneziana.visible
 	cofo.visible=not s.vizinhos.em_casal and not s.vizinhos.presente("teo")
 	postigo.visible=not s.lay.sala_aberta("padaria",s.minute)
-	fornada.visible=Broa.estado(s,Broa.FORNO)==2
-	fuba.visible=Broa.estado(s,Broa.MOAGEM)==2
+	var forno:=Broa.estado(s,Broa.FORNO)
+	var moagem:=Broa.estado(s,Broa.MOAGEM)
+	forno_aceso.visible=forno==1
+	fornada.visible=forno==2
+	medida.visible=moagem==1
+	fuba.visible=moagem==2
 	ferramentas.visible=s.lay.sala_aberta("oficina",s.minute)
 	# A peça do pai só volta ao varal depois da entrega. As redes da
 	# casa seguem no varal até a leitura da carta de Teo.
 	rede.visible=Pesca.fase(s) in [Pesca.CONVITE,Pesca.FEITO] and s.clima!="chuva"
-	for base in bancadas:
-		var d:Vector2=s.pos-base.position-base.get_parent().position
-		var atras:=d.y>6 and d.y<base.texture.get_height()
-		base.modulate.a=0.32 if atras and d.x>=-6 and d.x<=base.texture.get_width()+6 else 1.0
 	recado.visible=not s.pedido_ativo().is_empty()
+	var setor:Array=setores.get(Vector2i(s.pos/128.0),[])
+	if not is_same(setor,setor_anterior):
+		for lista in setor_anterior:
+			for sp in lista: sp.modulate.a=1.0
+		setor_anterior=setor
+	if setor.is_empty():return
+	for base:Sprite2D in setor[0]:
+		# O PNG pode avançar sobre a soleira só com pixels transparentes.
+		# Usar a linha física do prédio para a oclusão, não o fim da imagem.
+		var apoio:Vector2=base.get_parent().position
+		var d:Vector2=s.pos-base.position-apoio
+		var atras:bool=d.y>6 and s.pos.y<apoio.y
+		base.modulate.a=0.32 if atras and d.x>=-6 and d.x<=base.texture.get_width()+6 else 1.0
 	# A cabeça passa atrás do telheiro antes de os pés saírem da fileira.
-	for sp in anteparos:
+	for sp:Sprite2D in setor[1]:
 		var pe:Vector2=sp.position+sp.get_parent().position+Vector2(sp.texture.get_width()*0.5,sp.texture.get_height())
 		var d:Vector2=pe-s.pos
 		var cobre:=d.y>0 and d.y<44 and absf(d.x)<sp.texture.get_width()*0.5+5
 		sp.modulate.a=0.38 if cobre else 1.0
-	for sp in jardim:
+	for sp:Sprite2D in setor[2]:
 		var pe:Vector2=sp.position+sp.get_parent().position+sp.texture.get_size()*Vector2(0.5,1)
 		var d:Vector2=pe-s.pos
 		var cobre:=d.y>=0 and d.y<sp.texture.get_height() and absf(d.x)<sp.texture.get_width()*0.5+4

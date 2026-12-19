@@ -1,0 +1,384 @@
+M05_TRECHO feminino analogico 1 06:10 (9, 14)
+M05_TRECHO feminino analogico 1 06:30 (20, 10)
+M05_TRECHO feminino analogico 1 06:40 (18, 10)
+M05_TRECHO feminino analogico 1 06:50 (18, 8)
+M05_DENTRO aviario (7, 7) analogico
+M05_DENTRO aviario (12, 7) analogico
+M05_DENTRO aviario (12, 4) analogico
+M05_DENTRO aviario (3, 4) analogico
+M05_DENTRO aviario (3, 7) analogico
+M05_DENTRO aviario (7, 7) analogico
+M05_TRECHO feminino analogico 1 07:40 (19, 8)
+M05_TRECHO feminino analogico 1 07:50 (21, 8)
+M05_PORTAS_OK feminino analogico
+M05_TRECHO feminino analogico 1 08:40 (47, 17)
+M05_TRECHO feminino analogico 1 09:30 (9, 14)
+M05_TRECHO feminino analogico 1 10:00 (10, 14)
+M05_TRECHO feminino analogico 1 10:20 (11, 14)
+M05_TRECHO feminino analogico 1 11:00 (7, 9)
+M05_TRECHO feminino analogico 2 06:20 (9, 14)
+M05_TRECHO feminino analogico 2 06:20 (10, 14)
+M05_TRECHO feminino analogico 2 06:20 (11, 14)
+M05_TRECHO feminino analogico 2 06:40 (7, 9)
+M05_TRECHO feminino analogico 3 06:20 (9, 14)
+M05_TRECHO feminino analogico 3 06:30 (10, 14)
+M05_TRECHO feminino analogico 3 06:40 (11, 14)
+M05_TRECHO feminino analogico 3 07:00 (7, 9)
+M05_TRECHO feminino analogico 4 06:20 (9, 14)
+M05_TRECHO feminino analogico 4 06:30 (10, 14)
+M05_TRECHO feminino analogico 4 06:40 (11, 14)
+M05_TRECHO feminino analogico 4 07:00 (7, 9)
+M05_TRECHO feminino analogico 5 06:20 (9, 14)
+M05_TRECHO feminino analogico 5 06:20 (10, 14)
+M05_TRECHO feminino analogico 5 06:20 (11, 14)
+M05_TRECHO feminino analogico 5 06:40 (7, 9)
+M05_TRECHO feminino analogico 6 06:20 (9, 14)
+M05_TRECHO feminino analogico 6 06:20 (10, 14)
+M05_TRECHO feminino analogico 6 06:20 (11, 14)
+M05_TRECHO feminino analogico 6 06:40 (7, 9)
+M05_TRECHO feminino analogico 7 06:20 (9, 14)
+M05_TRECHO feminino analogico 7 06:30 (10, 14)
+M05_TRECHO feminino analogico 7 06:40 (11, 14)
+M05_TRECHO feminino analogico 7 08:10 (75, 8)
+M05_TRECHO feminino analogico 7 08:20 (75, 8)
+M05_DENTRO moinho (3, 7) analogico
+M05_DENTRO moinho (10, 7) analogico
+M05_DENTRO moinho (14, 7) analogico
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (19, 6) analogico
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (14, 4) analogico
+M05_DENTRO moinho (10, 4) analogico
+M05_DENTRO moinho (8, 4) analogico
+M05_DENTRO moinho (8, 7) analogico
+M05_DENTRO moinho (3, 7) analogico
+M05_TRECHO feminino analogico 7 10:40 (58, 28)
+M05_DENTRO padaria (16, 10) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (3, 6) analogico
+M05_DENTRO padaria (9, 6) analogico
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (15, 10) analogico
+M05_DENTRO padaria (15, 12) analogico
+M05_DENTRO padaria (9, 12) analogico
+M05_DENTRO padaria (16, 12) analogico
+M05_TRECHO feminino analogico 7 13:40 (52, 18)
+M05_VENDA_OK feminino analogico valor=360
+M05_TRECHO feminino analogico 7 14:50 (7, 9)
+M05_ROTA_OK feminino vida_livre analogico passos=2346 max_passo=3.5002019405365 erro_pe=0.5 recargas=9 toques_rua=0 toques_sala=0 arrastos=1802 ouro=590
+M05_TRECHO feminino toque 1 06:10 (9, 14)
+M05_TRECHO feminino toque 1 06:40 (20, 10)
+M05_TRECHO feminino toque 1 06:50 (18, 10)
+M05_TRECHO feminino toque 1 06:50 (18, 8)
+M05_TRECHO feminino toque 1 06:50 (18, 8)
+M05_TRECHO feminino toque 1 08:10 (19, 8)
+M05_TRECHO feminino toque 1 08:20 (21, 8)
+M05_PORTAS_OK feminino toque
+M05_TRECHO feminino toque 1 09:10 (47, 17)
+M05_TRECHO feminino toque 1 10:10 (9, 14)
+M05_TRECHO feminino toque 1 10:40 (10, 14)
+M05_TRECHO feminino toque 1 11:10 (11, 14)
+M05_TRECHO feminino toque 1 11:50 (7, 9)
+M05_TRECHO feminino toque 2 06:20 (9, 14)
+M05_TRECHO feminino toque 2 06:20 (10, 14)
+M05_TRECHO feminino toque 2 06:30 (11, 14)
+M05_TRECHO feminino toque 2 06:40 (7, 9)
+M05_TRECHO feminino toque 3 06:20 (9, 14)
+M05_TRECHO feminino toque 3 06:30 (10, 14)
+M05_TRECHO feminino toque 3 06:40 (11, 14)
+M05_TRECHO feminino toque 3 07:00 (7, 9)
+M05_TRECHO feminino toque 4 06:20 (9, 14)
+M05_TRECHO feminino toque 4 06:30 (10, 14)
+M05_TRECHO feminino toque 4 06:40 (11, 14)
+M05_TRECHO feminino toque 4 07:00 (7, 9)
+M05_TRECHO feminino toque 5 06:20 (9, 14)
+M05_TRECHO feminino toque 5 06:20 (10, 14)
+M05_TRECHO feminino toque 5 06:30 (11, 14)
+M05_TRECHO feminino toque 5 06:40 (7, 9)
+M05_TRECHO feminino toque 6 06:20 (9, 14)
+M05_TRECHO feminino toque 6 06:20 (10, 14)
+M05_TRECHO feminino toque 6 06:30 (11, 14)
+M05_TRECHO feminino toque 6 06:40 (7, 9)
+M05_TRECHO feminino toque 7 06:20 (9, 14)
+M05_TRECHO feminino toque 7 06:30 (10, 14)
+M05_TRECHO feminino toque 7 06:40 (11, 14)
+M05_TRECHO feminino toque 7 08:30 (75, 8)
+M05_TRECHO feminino toque 7 08:40 (75, 8)
+M05_DENTRO moinho (3, 7) toque
+M05_DENTRO moinho (10, 7) toque
+M05_DUPLO moinho (10, 6) moer 09:10
+M05_DENTRO moinho (14, 7) toque
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (19, 6) toque
+M05_DUPLO moinho (19, 5) levar 09:50
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (14, 4) toque
+M05_DENTRO moinho (10, 4) toque
+M05_DENTRO moinho (8, 4) toque
+M05_DENTRO moinho (8, 7) toque
+M05_DENTRO moinho (3, 7) toque
+M05_TRECHO feminino toque 7 11:20 (58, 28)
+M05_DENTRO padaria (16, 10) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (3, 6) toque
+M05_DENTRO padaria (9, 6) toque
+M05_DUPLO padaria (9, 5) assar 12:10
+M05_DUPLO padaria (9, 5) tirar 13:20
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (15, 10) toque
+M05_DENTRO padaria (15, 12) toque
+M05_DENTRO padaria (9, 12) toque
+M05_DENTRO padaria (16, 12) toque
+M05_TRECHO feminino toque 7 14:30 (52, 18)
+M05_VENDA_OK feminino toque valor=360
+M05_TRECHO feminino toque 7 15:50 (7, 9)
+M05_ROTA_OK feminino vida_livre toque passos=2631 max_passo=3.50000619888306 erro_pe=0.5 recargas=13 toques_rua=71 toques_sala=38 arrastos=0 ouro=590
+M05_TRECHO masculino analogico 1 06:10 (9, 14)
+M05_TRECHO masculino analogico 1 06:30 (20, 10)
+M05_TRECHO masculino analogico 1 06:40 (18, 10)
+M05_TRECHO masculino analogico 1 06:50 (18, 8)
+M05_DENTRO aviario (7, 7) analogico
+M05_DENTRO aviario (12, 7) analogico
+M05_DENTRO aviario (12, 4) analogico
+M05_DENTRO aviario (3, 4) analogico
+M05_DENTRO aviario (3, 7) analogico
+M05_DENTRO aviario (7, 7) analogico
+M05_TRECHO masculino analogico 1 07:40 (19, 8)
+M05_TRECHO masculino analogico 1 07:50 (21, 8)
+M05_PORTAS_OK masculino analogico
+M05_TRECHO masculino analogico 1 08:40 (47, 17)
+M05_TRECHO masculino analogico 1 09:30 (9, 14)
+M05_TRECHO masculino analogico 1 10:00 (10, 14)
+M05_TRECHO masculino analogico 1 10:20 (11, 14)
+M05_TRECHO masculino analogico 1 11:00 (7, 9)
+M05_TRECHO masculino analogico 2 06:20 (9, 14)
+M05_TRECHO masculino analogico 2 06:20 (10, 14)
+M05_TRECHO masculino analogico 2 06:20 (11, 14)
+M05_TRECHO masculino analogico 2 06:40 (7, 9)
+M05_TRECHO masculino analogico 3 06:20 (9, 14)
+M05_TRECHO masculino analogico 3 06:30 (10, 14)
+M05_TRECHO masculino analogico 3 06:40 (11, 14)
+M05_TRECHO masculino analogico 3 07:00 (7, 9)
+M05_TRECHO masculino analogico 4 06:20 (9, 14)
+M05_TRECHO masculino analogico 4 06:30 (10, 14)
+M05_TRECHO masculino analogico 4 06:40 (11, 14)
+M05_TRECHO masculino analogico 4 07:00 (7, 9)
+M05_TRECHO masculino analogico 5 06:20 (9, 14)
+M05_TRECHO masculino analogico 5 06:20 (10, 14)
+M05_TRECHO masculino analogico 5 06:20 (11, 14)
+M05_TRECHO masculino analogico 5 06:40 (7, 9)
+M05_TRECHO masculino analogico 6 06:20 (9, 14)
+M05_TRECHO masculino analogico 6 06:20 (10, 14)
+M05_TRECHO masculino analogico 6 06:20 (11, 14)
+M05_TRECHO masculino analogico 6 06:40 (7, 9)
+M05_TRECHO masculino analogico 7 06:20 (9, 14)
+M05_TRECHO masculino analogico 7 06:30 (10, 14)
+M05_TRECHO masculino analogico 7 06:40 (11, 14)
+M05_TRECHO masculino analogico 7 08:10 (75, 8)
+M05_TRECHO masculino analogico 7 08:20 (75, 8)
+M05_DENTRO moinho (3, 7) analogico
+M05_DENTRO moinho (10, 7) analogico
+M05_DENTRO moinho (14, 7) analogico
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (19, 6) analogico
+M05_DENTRO moinho (14, 6) analogico
+M05_DENTRO moinho (14, 4) analogico
+M05_DENTRO moinho (10, 4) analogico
+M05_DENTRO moinho (8, 4) analogico
+M05_DENTRO moinho (8, 7) analogico
+M05_DENTRO moinho (3, 7) analogico
+M05_TRECHO masculino analogico 7 10:40 (58, 28)
+M05_DENTRO padaria (16, 10) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (3, 6) analogico
+M05_DENTRO padaria (9, 6) analogico
+M05_DENTRO padaria (12, 6) analogico
+M05_DENTRO padaria (12, 10) analogico
+M05_DENTRO padaria (15, 10) analogico
+M05_DENTRO padaria (15, 12) analogico
+M05_DENTRO padaria (9, 12) analogico
+M05_DENTRO padaria (16, 12) analogico
+M05_TRECHO masculino analogico 7 13:40 (52, 18)
+M05_VENDA_OK masculino analogico valor=360
+M05_TRECHO masculino analogico 7 14:50 (7, 9)
+M05_ROTA_OK masculino historia analogico passos=2346 max_passo=3.5002019405365 erro_pe=0.5 recargas=9 toques_rua=0 toques_sala=0 arrastos=1802 ouro=590
+M05_TRECHO masculino toque 1 06:10 (9, 14)
+M05_TRECHO masculino toque 1 06:40 (20, 10)
+M05_TRECHO masculino toque 1 06:50 (18, 10)
+M05_TRECHO masculino toque 1 06:50 (18, 8)
+M05_TRECHO masculino toque 1 06:50 (18, 8)
+M05_TRECHO masculino toque 1 08:10 (19, 8)
+M05_TRECHO masculino toque 1 08:20 (21, 8)
+M05_PORTAS_OK masculino toque
+M05_TRECHO masculino toque 1 09:10 (47, 17)
+M05_TRECHO masculino toque 1 10:10 (9, 14)
+M05_TRECHO masculino toque 1 10:40 (10, 14)
+M05_TRECHO masculino toque 1 11:10 (11, 14)
+M05_TRECHO masculino toque 1 11:50 (7, 9)
+M05_TRECHO masculino toque 2 06:20 (9, 14)
+M05_TRECHO masculino toque 2 06:20 (10, 14)
+M05_TRECHO masculino toque 2 06:30 (11, 14)
+M05_TRECHO masculino toque 2 06:40 (7, 9)
+M05_TRECHO masculino toque 3 06:20 (9, 14)
+M05_TRECHO masculino toque 3 06:30 (10, 14)
+M05_TRECHO masculino toque 3 06:40 (11, 14)
+M05_TRECHO masculino toque 3 07:00 (7, 9)
+M05_TRECHO masculino toque 4 06:20 (9, 14)
+M05_TRECHO masculino toque 4 06:30 (10, 14)
+M05_TRECHO masculino toque 4 06:40 (11, 14)
+M05_TRECHO masculino toque 4 07:00 (7, 9)
+M05_TRECHO masculino toque 5 06:20 (9, 14)
+M05_TRECHO masculino toque 5 06:20 (10, 14)
+M05_TRECHO masculino toque 5 06:30 (11, 14)
+M05_TRECHO masculino toque 5 06:40 (7, 9)
+M05_TRECHO masculino toque 6 06:20 (9, 14)
+M05_TRECHO masculino toque 6 06:20 (10, 14)
+M05_TRECHO masculino toque 6 06:30 (11, 14)
+M05_TRECHO masculino toque 6 06:40 (7, 9)
+M05_TRECHO masculino toque 7 06:20 (9, 14)
+M05_TRECHO masculino toque 7 06:30 (10, 14)
+M05_TRECHO masculino toque 7 06:40 (11, 14)
+M05_TRECHO masculino toque 7 08:30 (75, 8)
+M05_TRECHO masculino toque 7 08:40 (75, 8)
+M05_DENTRO moinho (3, 7) toque
+M05_DENTRO moinho (10, 7) toque
+M05_DUPLO moinho (10, 6) moer 09:10
+M05_DENTRO moinho (14, 7) toque
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (19, 6) toque
+M05_DUPLO moinho (19, 5) levar 09:50
+M05_DENTRO moinho (14, 6) toque
+M05_DENTRO moinho (14, 4) toque
+M05_DENTRO moinho (10, 4) toque
+M05_DENTRO moinho (8, 4) toque
+M05_DENTRO moinho (8, 7) toque
+M05_DENTRO moinho (3, 7) toque
+M05_TRECHO masculino toque 7 11:20 (58, 28)
+M05_DENTRO padaria (16, 10) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (3, 6) toque
+M05_DENTRO padaria (9, 6) toque
+M05_DUPLO padaria (9, 5) assar 12:10
+M05_DUPLO padaria (9, 5) tirar 13:20
+M05_DENTRO padaria (12, 6) toque
+M05_DENTRO padaria (12, 10) toque
+M05_DENTRO padaria (15, 10) toque
+M05_DENTRO padaria (15, 12) toque
+M05_DENTRO padaria (9, 12) toque
+M05_DENTRO padaria (16, 12) toque
+M05_TRECHO masculino toque 7 14:30 (52, 18)
+M05_VENDA_OK masculino toque valor=360
+M05_TRECHO masculino toque 7 15:50 (7, 9)
+M05_ROTA_OK masculino historia toque passos=2631 max_passo=3.50000619888306 erro_pe=0.5 recargas=13 toques_rua=71 toques_sala=38 arrastos=0 ouro=590
+M05_CONTATO_OK [(48, 10)]
+M05_PORTA mercearia 08:00 mercearia (8, 10) {  }
+M05_DESISTIR mercearia semente_nabo 250
+M05_PORTA mercearia 08:30 fazenda (50, 18) {  }
+M05_PORTA mercearia 08:40 mercearia (8, 10) {  }
+M05_PORTA mercearia 08:40 fazenda (50, 18) {  }
+M05_LENHA (61, 17) bloqueada=(62, 17)
+M05_LENHA (63, 17) bloqueada=(62, 17)
+M05_PORTA oficina 09:30 oficina (11, 8) { "id": "bento", "pos": (129.5, 78.0), "cell": (8, 4), "facing": "dir", "andando": true }
+M05_DESISTIR oficina ampliacao 160
+M05_PORTA oficina 10:00 fazenda (69, 19) {  }
+M05_PORTA oficina 10:10 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_TEO_PARTIDA 12:20 (58, 21)
+M05_TEO_CHEGADA 12:50 (61, 12)
+M05_PORTA teo 13:10 teo (4, 7) {  }
+M05_PORTA teo 13:10 fazenda (60, 12) {  }
+M05_PORTA teo 13:20 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_TEO_SAIDA 14:00 (61, 11)
+M05_PORTA teo 14:00 teo (4, 7) {  }
+M05_PORTA remendos 14:10 remendos (7, 8) {  }
+M05_PORTA remendos 14:30 teo (1, 4) {  }
+M05_PORTA teo 14:40 fazenda (60, 12) {  }
+VILA_M05_OK feminino analogico entradas=8 saidas=8 recargas=5 ouro=160 sementes=17 quadros_celula_teo=10 medicao={ "quadros": 2293, "maior_passo": 3.50021910667419, "pe_erro": 0.5, "parada_max": 0, "bloqueios": [], "cancelamentos": 1, "trocas": 0, "parada_guiada_max": 0, "paredes_esperadas": 0, "recargas": 5, "portas": [], "trechos": [], "taps": 0, "arrastos": 930 }
+M05_CONTATO_OK [(48, 10)]
+M05_PORTA mercearia 08:00 mercearia (8, 10) {  }
+M05_DESISTIR mercearia semente_nabo 250
+M05_PORTA mercearia 08:30 fazenda (50, 18) {  }
+M05_PORTA mercearia 08:40 mercearia (8, 10) {  }
+M05_PORTA mercearia 08:40 fazenda (50, 18) {  }
+M05_LENHA (61, 17) bloqueada=(62, 17)
+M05_LENHA (63, 17) bloqueada=(62, 17)
+M05_PORTA oficina 09:30 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "dir", "andando": false }
+M05_DESISTIR oficina ampliacao 160
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_PORTA oficina 10:10 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_TEO_PARTIDA 12:20 (58, 21)
+M05_TEO_CHEGADA 12:50 (61, 12)
+M05_PORTA teo 13:10 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_PORTA teo 13:20 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_TEO_SAIDA 14:00 (61, 11)
+M05_PORTA teo 14:00 teo (4, 7) {  }
+M05_PORTA remendos 14:10 remendos (7, 8) {  }
+M05_PORTA remendos 14:30 teo (1, 4) {  }
+M05_PORTA teo 14:40 fazenda (60, 12) {  }
+VILA_M05_OK feminino toque entradas=8 saidas=8 recargas=5 ouro=160 sementes=17 quadros_celula_teo=0 medicao={ "quadros": 2357, "maior_passo": 3.5, "pe_erro": 0.5, "parada_max": 1, "bloqueios": [], "cancelamentos": 1, "trocas": 0, "parada_guiada_max": 1, "paredes_esperadas": 0, "recargas": 5, "portas": [], "trechos": [], "taps": 55, "arrastos": 13 }
+M04_ROTA_OK avatar=feminino controle=analogico quadros=2224 maior_passo=3.50 pe_erro=0.50 parada_max=24 parada_guiada_max=1 cancelamentos=1 trocas=1 recargas=3 portas=3 toques=1 arrastos=1912
+M04_ROTA_OK avatar=feminino controle=toque quadros=2604 maior_passo=3.50 pe_erro=0.50 parada_max=24 parada_guiada_max=1 cancelamentos=1 trocas=1 recargas=3 portas=3 toques=49 arrastos=34
+M04_ROTA_OK avatar=masculino controle=analogico quadros=2224 maior_passo=3.50 pe_erro=0.50 parada_max=24 parada_guiada_max=1 cancelamentos=1 trocas=1 recargas=3 portas=3 toques=1 arrastos=1912
+M04_ROTA_OK avatar=masculino controle=toque quadros=2604 maior_passo=3.50 pe_erro=0.50 parada_max=24 parada_guiada_max=1 cancelamentos=1 trocas=1 recargas=3 portas=3 toques=49 arrastos=34
+M05_CONTATO_OK [(48, 10)]
+M05_PORTA mercearia 08:00 mercearia (8, 10) {  }
+M05_DESISTIR mercearia semente_nabo 250
+M05_PORTA mercearia 08:30 fazenda (50, 18) {  }
+M05_PORTA mercearia 08:40 mercearia (8, 10) {  }
+M05_PORTA mercearia 08:40 fazenda (50, 18) {  }
+M05_LENHA (61, 17) bloqueada=(62, 17)
+M05_LENHA (63, 17) bloqueada=(62, 17)
+M05_PORTA oficina 09:30 oficina (11, 8) { "id": "bento", "pos": (129.5, 78.0), "cell": (8, 4), "facing": "dir", "andando": true }
+M05_DESISTIR oficina ampliacao 160
+M05_PORTA oficina 10:00 fazenda (69, 19) {  }
+M05_PORTA oficina 10:10 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_TEO_PARTIDA 12:20 (58, 21)
+M05_TEO_CHEGADA 12:50 (61, 12)
+M05_PORTA teo 13:10 teo (4, 7) {  }
+M05_PORTA teo 13:10 fazenda (60, 12) {  }
+M05_PORTA teo 13:20 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_TEO_SAIDA 14:00 (61, 11)
+M05_PORTA teo 14:00 teo (4, 7) {  }
+M05_PORTA remendos 14:10 remendos (7, 8) {  }
+M05_PORTA remendos 14:30 teo (1, 4) {  }
+M05_PORTA teo 14:40 fazenda (60, 12) {  }
+VILA_M05_OK masculino analogico entradas=8 saidas=8 recargas=5 ouro=160 sementes=17 quadros_celula_teo=10 medicao={ "quadros": 2293, "maior_passo": 3.50021910667419, "pe_erro": 0.5, "parada_max": 0, "bloqueios": [], "cancelamentos": 1, "trocas": 0, "parada_guiada_max": 0, "paredes_esperadas": 0, "recargas": 5, "portas": [], "trechos": [], "taps": 0, "arrastos": 930 }
+M05_CONTATO_OK [(48, 10)]
+M05_PORTA mercearia 08:00 mercearia (8, 10) {  }
+M05_DESISTIR mercearia semente_nabo 250
+M05_PORTA mercearia 08:30 fazenda (50, 18) {  }
+M05_PORTA mercearia 08:40 mercearia (8, 10) {  }
+M05_PORTA mercearia 08:40 fazenda (50, 18) {  }
+M05_LENHA (61, 17) bloqueada=(62, 17)
+M05_LENHA (63, 17) bloqueada=(62, 17)
+M05_PORTA oficina 09:30 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "dir", "andando": false }
+M05_DESISTIR oficina ampliacao 160
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_PORTA oficina 10:10 oficina (11, 8) { "id": "bento", "pos": (136.0, 78.0), "cell": (8, 4), "facing": "baixo", "andando": false }
+M05_PORTA oficina 10:10 fazenda (69, 19) {  }
+M05_TEO_PARTIDA 12:20 (58, 21)
+M05_TEO_CHEGADA 12:50 (61, 12)
+M05_PORTA teo 13:10 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_PORTA teo 13:20 teo (4, 7) {  }
+M05_PORTA teo 13:20 fazenda (60, 12) {  }
+M05_TEO_SAIDA 14:00 (61, 11)
+M05_PORTA teo 14:00 teo (4, 7) {  }
+M05_PORTA remendos 14:10 remendos (7, 8) {  }
+M05_PORTA remendos 14:30 teo (1, 4) {  }
+M05_PORTA teo 14:40 fazenda (60, 12) {  }
+VILA_M05_OK masculino toque entradas=8 saidas=8 recargas=5 ouro=160 sementes=17 quadros_celula_teo=0 medicao={ "quadros": 2357, "maior_passo": 3.5, "pe_erro": 0.5, "parada_max": 1, "bloqueios": [], "cancelamentos": 1, "trocas": 0, "parada_guiada_max": 1, "paredes_esperadas": 0, "recargas": 5, "portas": [], "trechos": [], "taps": 55, "arrastos": 13 }
+SOLEIRAS_M05 salas=17 avatares=2 trocas=144 quadros=1554 recusas=6 falhas=0
+SOLEIRAS_M05_OK

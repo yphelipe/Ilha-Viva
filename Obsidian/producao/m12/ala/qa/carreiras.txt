@@ -1,0 +1,139 @@
+lar_m12.feminino
+LEGADO19_ABRIU feminino analogico madura casa pe=(136.0, 158.0) sha256=50ff7f5a63040c50d1e9ef5b5705694f1fb1d61af411ef23825b6bfd7bb56228
+M10_BALCAO oficina 613 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 613 oficina (12, 5) recarga=1 quadro=0
+M09_REABRIU 614 casa (3, 6) recarga=2 quadro=0
+OMELETE 0 ovos=19→17 ganho=44 energia=98→100
+M09_REABRIU 614 casa (12, 6) recarga=3 quadro=0
+M12_ENTREGA Colchão novo dia=614 ouro=20000
+M10_BALCAO oficina 614 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 614 oficina (12, 5) recarga=4 quadro=0
+M09_REABRIU 615 casa (3, 6) recarga=5 quadro=0
+OMELETE 1 ovos=17→15 ganho=47 energia=98→100
+M09_REABRIU 615 casa (12, 6) recarga=6 quadro=0
+M12_ENTREGA Bancada de pedra dia=615 ouro=19100
+M10_BALCAO oficina 615 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 615 oficina (12, 5) recarga=7 quadro=0
+M09_REABRIU 616 casa (3, 6) recarga=8 quadro=0
+OMELETE 2 ovos=15→13 ganho=47 energia=98→100
+M09_REABRIU 616 casa (12, 6) recarga=9 quadro=0
+M12_ENTREGA Quarto reformado dia=616 ouro=17300
+M10_BALCAO oficina 616 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 616 oficina (12, 5) recarga=10 quadro=0
+M09_REABRIU 617 casa (3, 6) recarga=11 quadro=0
+OMELETE 3 ovos=13→11 ganho=51 energia=98→100
+M09_REABRIU 617 casa (12, 6) recarga=12 quadro=0
+M12_ENTREGA Cozinha completa dia=617 ouro=12300
+M10_BALCAO oficina 617 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 617 oficina (12, 5) recarga=13 quadro=0
+M09_REABRIU 618 casa (3, 6) recarga=14 quadro=0
+OMELETE 4 ovos=11→9 ganho=51 energia=98→100
+M12_ALA feminino analogico guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=15 quadro=0
+M12_ENTREGA Casa ampliada dia=618 ouro=3700
+M12_OK feminino historia dia=619 recargas=15 toques=609 passos=3495 quadros=0
+
+lar_m12.masculino
+LEGADO19_ABRIU masculino analogico madura casa pe=(136.0, 158.0) sha256=a6a57c6952563bad69d9f3e129bb861f917a04b260c25bfe8ce982d0e8f6b2b2
+M10_BALCAO oficina 613 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 613 oficina (12, 5) recarga=1 quadro=0
+M09_REABRIU 614 casa (3, 6) recarga=2 quadro=0
+OMELETE 0 ovos=19→17 ganho=44 energia=98→100
+M09_REABRIU 614 casa (12, 6) recarga=3 quadro=0
+M12_ENTREGA Colchão novo dia=614 ouro=20000
+M10_BALCAO oficina 614 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 614 oficina (12, 5) recarga=4 quadro=0
+M09_REABRIU 615 casa (3, 6) recarga=5 quadro=0
+OMELETE 1 ovos=17→15 ganho=47 energia=98→100
+M09_REABRIU 615 casa (12, 6) recarga=6 quadro=0
+M12_ENTREGA Bancada de pedra dia=615 ouro=19100
+M10_BALCAO oficina 615 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 615 oficina (12, 5) recarga=7 quadro=0
+M09_REABRIU 616 casa (3, 6) recarga=8 quadro=0
+OMELETE 2 ovos=15→13 ganho=47 energia=98→100
+M09_REABRIU 616 casa (12, 6) recarga=9 quadro=0
+M12_ENTREGA Quarto reformado dia=616 ouro=17300
+M10_BALCAO oficina 616 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 616 oficina (12, 5) recarga=10 quadro=0
+M09_REABRIU 617 casa (3, 6) recarga=11 quadro=0
+OMELETE 3 ovos=13→11 ganho=51 energia=98→100
+M09_REABRIU 617 casa (12, 6) recarga=12 quadro=0
+M12_ENTREGA Cozinha completa dia=617 ouro=12300
+M10_BALCAO oficina 617 09:40 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 617 oficina (12, 5) recarga=13 quadro=0
+M09_REABRIU 618 casa (3, 6) recarga=14 quadro=0
+OMELETE 4 ovos=11→9 ganho=51 energia=98→100
+M12_ALA masculino analogico guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=15 quadro=0
+M12_ENTREGA Casa ampliada dia=618 ouro=3700
+M12_OK masculino vida_livre dia=619 recargas=15 toques=600 passos=3495 quadros=0
+
+rua_lar_m12.feminino
+LEGADO19_ABRIU feminino toque madura casa pe=(136.0, 158.0) sha256=50ff7f5a63040c50d1e9ef5b5705694f1fb1d61af411ef23825b6bfd7bb56228
+M10_BALCAO oficina 613 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 613 oficina (12, 5) recarga=1 quadro=0
+M09_REABRIU 614 casa (3, 6) recarga=2 quadro=0
+OMELETE 0 ovos=19→17 ganho=44 energia=98→100
+M09_REABRIU 614 casa (12, 6) recarga=3 quadro=0
+M12_ENTREGA Colchão novo dia=614 ouro=20000
+M10_BALCAO oficina 614 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 614 oficina (12, 5) recarga=4 quadro=0
+M09_REABRIU 615 casa (3, 6) recarga=5 quadro=0
+OMELETE 1 ovos=17→15 ganho=47 energia=98→100
+M09_REABRIU 615 casa (12, 6) recarga=6 quadro=0
+M12_ENTREGA Bancada de pedra dia=615 ouro=19100
+M10_BALCAO oficina 615 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 615 oficina (12, 5) recarga=7 quadro=0
+M09_REABRIU 616 casa (3, 6) recarga=8 quadro=0
+OMELETE 2 ovos=15→13 ganho=47 energia=98→100
+M09_REABRIU 616 casa (12, 6) recarga=9 quadro=0
+M12_ENTREGA Quarto reformado dia=616 ouro=17300
+M10_BALCAO oficina 616 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 616 oficina (12, 5) recarga=10 quadro=0
+M09_REABRIU 617 casa (3, 6) recarga=11 quadro=0
+OMELETE 3 ovos=13→11 ganho=51 energia=98→100
+M09_REABRIU 617 casa (12, 6) recarga=12 quadro=0
+M12_ENTREGA Cozinha completa dia=617 ouro=12300
+M10_BALCAO oficina 617 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 617 oficina (12, 5) recarga=13 quadro=0
+M09_REABRIU 618 casa (3, 6) recarga=14 quadro=0
+OMELETE 4 ovos=11→9 ganho=51 energia=98→100
+M12_ALA feminino toque guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=15 quadro=0
+M12_ENTREGA Casa ampliada dia=618 ouro=3700
+M12_OK feminino historia dia=619 recargas=15 toques=420 passos=12 quadros=0
+
+rua_lar_m12.masculino
+LEGADO19_ABRIU masculino toque madura casa pe=(136.0, 158.0) sha256=a6a57c6952563bad69d9f3e129bb861f917a04b260c25bfe8ce982d0e8f6b2b2
+M10_BALCAO oficina 613 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 613 oficina (12, 5) recarga=1 quadro=0
+M09_REABRIU 614 casa (3, 6) recarga=2 quadro=0
+OMELETE 0 ovos=19→17 ganho=44 energia=98→100
+M09_REABRIU 614 casa (12, 6) recarga=3 quadro=0
+M12_ENTREGA Colchão novo dia=614 ouro=20000
+M10_BALCAO oficina 614 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 614 oficina (12, 5) recarga=4 quadro=0
+M09_REABRIU 615 casa (3, 6) recarga=5 quadro=0
+OMELETE 1 ovos=17→15 ganho=47 energia=98→100
+M09_REABRIU 615 casa (12, 6) recarga=6 quadro=0
+M12_ENTREGA Bancada de pedra dia=615 ouro=19100
+M10_BALCAO oficina 615 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 615 oficina (12, 5) recarga=7 quadro=0
+M09_REABRIU 616 casa (3, 6) recarga=8 quadro=0
+OMELETE 2 ovos=15→13 ganho=47 energia=98→100
+M09_REABRIU 616 casa (12, 6) recarga=9 quadro=0
+M12_ENTREGA Quarto reformado dia=616 ouro=17300
+M10_BALCAO oficina 616 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 616 oficina (12, 5) recarga=10 quadro=0
+M09_REABRIU 617 casa (3, 6) recarga=11 quadro=0
+OMELETE 3 ovos=13→11 ganho=51 energia=98→100
+M09_REABRIU 617 casa (12, 6) recarga=12 quadro=0
+M12_ENTREGA Cozinha completa dia=617 ouro=12300
+M10_BALCAO oficina 617 09:30 { "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true }
+M09_REABRIU 617 oficina (12, 5) recarga=13 quadro=0
+M09_REABRIU 618 casa (3, 6) recarga=14 quadro=0
+OMELETE 4 ovos=11→9 ganho=51 energia=98→100
+M12_ALA masculino toque guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=15 quadro=0
+M12_ENTREGA Casa ampliada dia=618 ouro=3700
+M12_OK masculino vida_livre dia=619 recargas=15 toques=411 passos=12 quadros=0

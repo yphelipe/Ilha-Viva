@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU feminino analogico casa casa pe=(56.0, 110.0) sha256=5695f4ee14f19201dd879554262bfdea2aa35ad790483b58c898625ebd64bb7f
+M10_BALCAO mercearia 72 08:00 { "tipo": "catalogo", "rotulo": "Catálogo", "ok": true }
+DIA 72 09:20 adultas=1 choque=[] crias=[] racao=17 ovos=0 ouro=180
+DIA 73 06:50 adultas=1 choque=[4] crias=[] racao=16 ovos=0 ouro=180
+M09_REABRIU 73 fazenda (18, 8) recarga=1 quadro=0
+DIA 74 06:40 adultas=1 choque=[3] crias=[] racao=15 ovos=1 ouro=180
+DIA 75 06:40 adultas=1 choque=[2] crias=[] racao=14 ovos=2 ouro=180
+DIA 76 06:40 adultas=1 choque=[1] crias=[] racao=13 ovos=3 ouro=180
+DIA 77 06:40 adultas=1 choque=[] crias=[0] racao=11 ovos=4 ouro=180
+M09_REABRIU 77 fazenda (18, 8) recarga=2 quadro=0
+DIA 78 06:40 adultas=1 choque=[] crias=[1] racao=9 ovos=5 ouro=180
+DIA 79 06:40 adultas=1 choque=[] crias=[2] racao=7 ovos=6 ouro=180
+DIA 80 06:40 adultas=1 choque=[] crias=[3] racao=5 ovos=7 ouro=180
+M09_REABRIU 80 fazenda (18, 8) recarga=3 quadro=0
+DIA 81 06:40 adultas=1 choque=[] crias=[4] racao=3 ovos=8 ouro=180
+DIA 82 06:40 adultas=2 choque=[] crias=[] racao=1 ovos=9 ouro=180
+M09_REABRIU 82 fazenda (18, 8) recarga=4 quadro=0
+CRIA_NATURAL_OK feminino dia=82 recargas=4 racao_gasta=17 toques=314

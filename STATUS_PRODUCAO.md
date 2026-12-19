@@ -1,13 +1,80 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 19/12/2026 · M12 · Ala de despensa
+
+[Partidas, comparação 1×, vídeo e medições](Obsidian/M12_ALA_DESPENSA.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Jogo cb813b7e, sobre bddbbd79. A Casa ampliada de 9.000 moedas abre duas células de passagem à direita do fogão e vinte de piso livre. A estante recebe em lote as colheitas da mochila após confirmação, respeitando espaço e qualidade. A caixa de pedra e o fogão compartilham esse estoque. O quarto, a mesa e a saída continuam onde estavam. A obra já entregue aparece ao carregar. O nível novo de repouso vale para o desmaio às 2h após a entrega.
+
+No Godot, os dois avatares concluíram o ciclo por toque e por analógico. Quatro saves antigos da última reforma, incluindo dois com pagamento pendente de entrega, preservaram os valores. A [prova de boot da versão 80](https://github.com/yphelipe/Ilha-Viva/actions/runs/50491970296/artifacts/17311337875) usou 41.948.898 bytes no ARM64 de teste. O resultado do percurso no emulador fica no PR, separado do vídeo de desktop.
+
+Sem consulta ou gasto PixelLab. Trava mantida, 1,6 no último registro. M11 parcial com os 12 ajustes artísticos em aberto. Parecer visual e demais pendências preservados. S23 físico sem medição.
+
+## 18/12/2026 · M12 · Casa e cozinha · PR 42
+
+[Como jogar, vídeo, 24 pares e QA](Obsidian/M12_CASA_COZINHA.md). Base c3da2176. Jogo e3c3b842, pacote de teste 0.1.79. Mesa à esquerda em casa para comparar o próximo custo, a exigência e a data. Oficina de Bento para confirmar ou voltar sem pagar. A gravação e o pagamento precisam ter o mesmo resultado. O próximo nível aparece pela manhã. Três melhorias de repouso e duas de cozinha nas duas carreiras, usando os níveis e as entregas dos saves anteriores. Foram mantidos os 50 destinos.
+
+O teste em cena percorreu as cinco etapas caminhando com o analógico e, em outra partida por carreira, apontando os trechos de rua. Em cada percurso, 15 recargas, dez ovos consumidos e 3.700 moedas ao final. Regressões de berçário, ração, ovos, leite e da prévia animada da galinha. [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357163136) e [prova Android do mesmo commit](https://github.com/yphelipe/Ilha-Viva/actions/runs/50357162973). Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado do pacote assinado.
+
+Continuam a trava de gastos, o saldo registrado de 1,6, a M11 parcial com 12 ajustes artísticos e as pendências anteriores. M12 sem aceite visual e sem ensaio físico no S23. Sem merge.
+
+## 18/12/2026 · M11 parcial e revisão das visitas · PR 42
+
+[Partida, 18 alertas, fila de arte e provas](Obsidian/M11_VISITAS.md). Em f8f34581, tocar na galinha pousada aproxima e uma segunda ação confirma o carinho. O mesmo vínculo e a ração individual acompanham o animal no terreiro e após carregar. O ninho indica a próxima eclosão e o cocho informa as noites alimentadas até a maturidade. A exposição dos serviços obedece ao estado da produção. Portas e prévias seguem os alvos físicos. Os três telhados que encobriam o jogador cedem na passagem. Preservados os 50 destinos e os saves.
+
+Em 74c5772c, a ficha Animais só troca de página depois de processar o toque. Nas duas carreiras, a única vaga livre ficou reservada no dia 79. A bezerra nasceu no dia 86 e passou a adulta no dia 91 após cinco mamadas. A prova no Godot incluiu cinco recargas por partida. Remessas de 9 ovos e 24 leites pagas uma vez em ambas as carreiras. O APK 4c884d5e abriu offline com o mesmo tamanho do anterior, f8f34581. A compra no emulador indicada abaixo é a de f8f34581. O [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) registra o resultado da validação de cada pacote.
+
+**Gasto PixelLab suspenso por Yan**, inclusive após 05/01/2027. Saldo conciliado preservado de 1,6. Zero débitos. Usar só acervo validado até autorização expressa. APK ARM64 de 41.932.343 bytes aprovado no emulador para abertura e compra nas duas carreiras. Sem S23 físico. Picos da lavoura, diversidade da criação, doze frentes de arte, revisões visuais e pendências anteriores seguem abertas. Sem merge.
+
+## 18/12/2026 · Praça, Nascente e Mata • PR 42
+
+[Três fachadas e seus usos](Obsidian/FACHADAS_1812.md) em 88fcf41c. O forno lateral sinaliza a padaria. O moinho mantém a roda ligada ao veio. Na casa de mel a luz acompanha a janela sextavada. O traço da casa inicial orienta todo o jogo. Trocar peças divergentes só após comparar com a cena anterior em 1×, provar escala, acessos, estados, sombras, oclusão, progressão e reabertura. Preservar identidades, recibos e artes compatíveis. PixelLab 17,6 → 1,6, três originais. Confirmar CI, emulador e revisão visual no PR. Pendências anteriores preservadas.
+
+## 17/12/2026 · PR 42 · Revisão da subida e dos caminhos
+
+[Comparações, roteiro e desempenho](Obsidian/REVISAO_TRILHAS_ILHA.md) em b3bc8fa2 sobre f97adef9. Na Mata, o banco e as raízes orientam a subida. Na Serra, a câmera abre para o leito superior e a queda. Preservar as duas escadas, a passagem de x115, o gesto nas marcas da casca e os pés visíveis nas copas. No Vale, guiar pelo uso dos marcos e pela recuperação das margens. Na costa, separar as entradas do deque e da torre. A padaria ainda exige redesenho de contorno e volume. Os 80 percursos passaram na simulação do jogo. Zero créditos gastos. CI, Android e medições no PR 42. Aceite visual e pendências anteriores preservados.
+
+## 17/12/2026 · PR 42 · Oito regiões
+
+[Trilhas da ilha, comparações e recibos](Obsidian/TRILHAS_ILHA_1712.md) · e26d84af, 32afb779, 2764dbe3, 52691a53 e 0e1078f8 sobre 7faef1dc. A placa da feira tem quatro lados livres e o riacho preserva 48 lançamentos em cada maré. A margem de pesca está livre. A saída do Vale preserva a volta dos dois recuos. A malha passou de 5.434 para 5.390 células de guia com os mesmos destinos. A ponte da fazenda chega à Praça do Poço. O caminho alto passa ao norte do moinho, a Serra tem cume próprio e a torre do litoral abre para a lente e as cartas. Dez pares por toque e analógico, 50 destinos preservados. No PixelLab, 120,6 → 17,6 créditos. Vinte originais, um descarte, 19 texturas verificadas no ARM64 de 41.882.676 bytes. Sem medição física. O aceite visual, a validação Android desta revisão e as pendências anteriores seguem separados. A diversidade do rebanho permanece na M11.
+
+## 17/12/2026 · PR 42 · M10 em revisão visual
+
+[Casa, horta, abrigos, pasto e volta](Obsidian/M10_CELEIRO_E_PASSADA.md). Jogo 4f451fce sobre dedf5060, preservando PR 43. Cinco originais integrados. Conferir APK, CI e emulador pelo SHA no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Mantidas as pendências anteriores, o parecer de Yan sobre a arte e a diversidade animal para M11. Sem medição física.
+
+## 17/12/2026 · PR 42 · M10
+
+[Encomendas, apoios e animação](Obsidian/M10_COMPRA_ANIMAIS.md) · 131d8c8f e e987a48f sobre e15759b7. Dois percursos completos no Godot com saldo real da carreira e duas reaberturas. [CI, APK e comparativo com M09](https://github.com/yphelipe/Ilha-Viva/pull/42). Passaram também os três lotes de celeiro com uma e duas zebus. Os 50 destinos permanecem. Aceite visual separado. O S23 físico é opcional para M09 e M10 e não foi medido. Mantidas as demais pendências.
+
+## 17/12/2026 · PR 42 · M09 parcial
+
+[Perfil e revisão de toque e cultivo](Obsidian/M09_DESEMPENHO.md) · 66ac5007 e 11d8ab3c sobre a265e748. Quadro de título mais leve. Variação na caminhada e na carga. Novos pares no outono, provas de obstáculos e filme até a colheita. [CI e Android por revisão](https://github.com/yphelipe/Ilha-Viva/pull/42). Aceite visual e experiência livre no S23 físico continuam em aberto. Sem alteração das outras missões.
+
+## PR 42 · Revisão M09 · 17/12/2026
+
+[Jogo b5ca9223, ajuste sazonal 6fcc52d1 e evidências 1×](Obsidian/M09_REVISAO.md) · três materiais PixelLab, pistas de pedra e chuva, menos trabalho no terreno e nas coletas. [CI, APK e comparativo no mesmo emulador](https://github.com/yphelipe/Ilha-Viva/pull/42). S23 físico, avaliação humana e aceite visual pendentes.
+
+## PR 42 · M09 · 17/12/2026
+
+[Comparações, vídeo e QA](Obsidian/M09_SOLO_E_PLANTIO.md) em 8e39a6b3 sobre d45bd058. Canteiros, mira e estufa. Dois ciclos completos em cena. [Acompanhar CI e Android](https://github.com/yphelipe/Ilha-Viva/pull/42) com comparação ao APK assinado da M08 de 41.748.039 bytes. Sem pedidos PixelLab. Permanecem o teste físico e o aceite visual, inclusive M08, e as demais pendências do painel. Próxima inédita M10.
+
+## PR 42 · M08 · 17/12/2026
+
+[Mapa e interface móvel](Obsidian/M08_MAPA_E_INTERFACE.md) · código 7c99318a sobre 3569c494. Testes em cena com 16∶9, 19,5∶9 e capturas até 2340 × 1080. [CI e APK do commit de entrega](https://github.com/yphelipe/Ilha-Viva/pull/42). A proporção do S23 em desktop não certifica o aparelho. Aceite visual em aberto. Mantidas as pendências de M02, M04, M05, M06 e M07. Próxima inédita M09. A consulta de 17/12 às 00h12 de Brasília retornou 156,6 créditos. Sem geração ou débito na M08.
+
+## PR 42 · Codex · 16/12/2026
+
+[M05, rota e arquitetura](Obsidian/M05_ARQUITETURA.md) e [M06–M07, água e clima](Obsidian/M06_M07_MARGENS_E_CLIMA.md). Quatro partidas até a venda, quatro percursos da vila, 17 interiores separados, 28 interseções do HUD com as saídas eliminadas em 36 pares. Quatro idas e voltas a partir da fazenda nas duas marés. Previsão conferida em 112 amanheceres. Registro feito na entrega para CI. Consultar o [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) para o resultado da revisão final, inclusive pacote e emulador. Sem teste no S23 ou aceite visual definitivo. M08 é a próxima da fila.
+
+O saldo consultado foi 156,6. Nenhuma chamada paga. A diferença histórica de 9 créditos em CONC_001 está explicada no [arquivo de recibos](ledger/ensaio_rocal/README.md). O ledger permanece com um único lançamento. Os saldos anteriores abaixo pertencem a outras datas.
+
 [Diário de bordo e retomada](Obsidian/00_DIARIO_DE_BORDO.md) · Comece por aqui para continuar em outra sessão. Registre trabalho em andamento com `python3 tools/missoes.py --nota "resumo e próximo passo" --revisao "versão"`. Ao registrar OK ou PARCIAL, versione também o diário e os históricos.
 
 [Fila oficial de missões](Obsidian/00_MISSOES.md) · Consulte a próxima missão antes de produzir. Ao terminar a rodada, use `python3 tools/missoes.py` conforme o painel. Marque OK apenas com 100% comprovado ou PARCIAL com a pendência e avance. Versione painel e histórico juntos, atualize as evidências no checkpoint e valide com `python3 tools/missoes.py --check`. A fila define ordem e estado. O GDD define o escopo criativo.
 
-Atualizado em 16/12/2026. Produção principal transferida do Codex para Claude. Este arquivo resume as evidências técnicas de cada etapa publicada.
+Atualizado em 16/12/2026. Yan interrompeu a frente do Claude e direcionou a continuidade ao Codex, no mesmo repositório. [A M05](Obsidian/REFERENCIA_JORNADA.md#vila) abre a retomada. O estado de cada entrega permanece no painel.
 
 ## 1. Branch e commit de referência
-- **Branch de produção:** `claude/producao-ilha-viva` (PR de produção → base `novo-rpg/primeira-pescaria-galinheiro`, para o diff mostrar só o trabalho novo).
+- **Produção Codex** · [`codex/producao-ilha-viva`](https://github.com/yphelipe/Ilha-Viva/tree/codex/producao-ilha-viva) a partir de [c97ece33](https://github.com/yphelipe/Ilha-Viva/commit/c97ece33e46e9df7e12d7f1da2c3e09f6dcbd839) do [PR 40](https://github.com/yphelipe/Ilha-Viva/pull/40). A branch `claude/producao-ilha-viva` preserva a etapa anterior. Conferir o trabalho local e eventuais mudanças posteriores antes de integrar. Sem merge automático.
+- **Revisões anteriores** · As bases, datas e medições abaixo registram o estado observado em cada etapa. Conferir saldo e pedidos diretamente no PixelLab antes de gastar.
 - **Base de continuidade:** `novo-rpg/primeira-pescaria-galinheiro` @ `1e88eb3f` (PR #38). Escolhida por ancestralidade: é descendente direta de `#37 rota-vila-foz-encosta` (0d03af1b), `#35 encosta-baunilha`, `padaria-moinho`, `#33 alas-vila-revisao`, da cadeia G1/G2/Cabo/Tinturaria (`tmp-integracao-cabo-30`, `qa-tinturaria-29`…) e da antiga `claude/novo-rpg-base-limpa` (9c188098, minha MM21-F). Nenhuma branch remota tem avanço posterior ao `1e88eb3f` (verificado com `git merge-base --is-ancestor` e `rev-list --count` em 12 branches).
 - **Plantas da vila** • Conforme seção 2e, as três plantas já evoluíram na produção. Evitar reaplicar 4a8b5877 e 541cf385. O modelo 14440468 conflita com a planta atual.
 - PRs abertas examinadas: #33 (alas da vila), #35 (Encosta da Baunilha, passarelas, apicultura), #37 (rota Foz→Encosta), #38 (primeira pescaria e galinheiro); #11–#32 são a cadeia experimental/QA empilhada (cada uma sobre a anterior).
@@ -117,7 +184,7 @@ Godot 4.6.3 (xvfb, 1170×540, HUD, mesma câmera e hora): `Obsidian/producao/ant
 1. Aceite artístico de Yan/direção para cada arte nova (CI verde não equivale a aceite).
 2. Integrar `arquitetura-vila-3` e `jarbas/plantas-vila-dez14` (plantas distintas de Teo/Bento/Lúcia, alcova/galeria) após conferir conflitos de `farm_layout.json`/`make_layout.py`.
 3. Teste em aparelho físico Android: não realizado.
-4. **CONC_001:** 9,0 créditos de diferença (ledger herdado 455,6 × API 446,6 no início). Origem **não determinada**; não atribuída a ninguém; aguarda confirmação de Yan/Codex (nenhuma chamada desta produção a explica: cada chamada liquidada baixou exatamente 1,0).
+4. **CONC_001 resolvida no PR 42.** [Nove recibos conferidos](ledger/ensaio_rocal/README.md), sem novo débito.
 5. Galinheiro: candidato PixelLab novo aguardando aceite (§2c); `tools/guias/` ainda em `aprovados` (conflito com regra PixelLab); 26 artes divergentes do traço da casa_d (`check_traco.py`), interiores esparsos/repetidos, mato alto em blocos, harmonização de cor por hora, movimento sutil de água/folhas, extensão do critério a vegetação/terreno/personagens/animais/UI.
 6. Passo MM34-H do CI não reproduzido localmente (variáveis de ambiente do espelho); `rota_cabo` (workflow android-boot) não rodado localmente.
 7. Playtest #14 (§2c): abertos F-N3 (1º clique ignorado, hipótese), F-N4 (introdução longa), F-N5 (bolsão de arbusto junto à porta; mexer no layout dispara os hashes), F-N6, F-N7, F-N8, F-N11; NÃO EXECUTADOS: toque real/tap-to-walk, conversa com NPC, galinhas vivas, semana de veterano, aparelho físico.

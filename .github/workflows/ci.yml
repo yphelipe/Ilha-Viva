@@ -1,7 +1,7 @@
 name: Fazenda YNOVIQ - CI
 on:
   push:
-    branches: ['claude/novo-rpg-**', 'claude/producao-**', 'novo-rpg/**']
+    branches: ['codex/producao-ilha-viva', 'claude/novo-rpg-**', 'claude/producao-**', 'novo-rpg/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -103,6 +103,80 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "Propriedade | Acerto das prévias e dois lados de cada entrada"
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
+          grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
+          if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
+      - name: "Ofícios | Seis fachadas, entradas e saídas nas duas carreiras"
+        run: |
+          set -euo pipefail
+          trap 'echo "::error title=Fachadas $ROTA_AVATAR::Etapa $LINENO"; tail -n 12 "$OITO_OUT/qa.log" | sed "s/^/::notice title=Fachadas $ROTA_AVATAR::/"' ERR
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)" OITO_OUT="$RUNNER_TEMP/entradas-$ROTA_AVATAR"
+            mkdir -p "$OITO_OUT"
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_seis_fachadas.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            grep -qx "FACHADAS_OK $ROTA_AVATAR fotos=25" "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$OITO_OUT/qa.log"; then
+              grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$OITO_OUT/qa.log" | sed "s/^/::error title=Fachadas $ROTA_AVATAR::/"
+              exit 1
+            fi
+            echo "::notice title=Fachadas $ROTA_AVATAR::25 capturas, seis visitas e seis retornos"
+          done
+      - name: "M12 | Orçamento, estoque, obras simultâneas, falha de save e apoio das aves"
+        run: |
+          set -eo pipefail
+          XDG_DATA_HOME="$(mktemp -d)" timeout 60 "$GODOT" --headless --path godot -s "$PWD/tools/limites_m12.gd" 2>&1 | tee limites.log
+          grep -qx 'LIMITES_M12 83 falhas=0' limites.log
+          grep -q "^M12_VITRINE_OK 160 " limites.log
+          if grep -E 'SCRIPT ERROR|ERROR:' limites.log; then exit 1; fi
+      - name: "M12 | Piso, oclusão e cinco entregas caminhando por toque nas duas carreiras"
+        run: |
+          set -euo pipefail
+          for a in feminino masculino; do
+            export ROTA_AVATAR="$a" ROTA_CONTROLE=toque SAVES19="$PWD/tools/partidas_m12/$a"
+            for teste in matriz_lar_m12 rua_lar_m12; do
+              XDG_DATA_HOME="$(mktemp -d)" timeout 180 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/$teste.gd" 2>&1 | tee "$teste.log"
+              if grep -E 'SCRIPT ERROR|ERROR:' "$teste.log"; then exit 1; fi
+            done
+            grep -q "^M12_MATRIZ_OK $a combinacoes=12 celulas=192 " matriz_lar_m12.log
+            grep -q "^M12_OK $a .*recargas=15 " rua_lar_m12.log
+          done
+      - name: "M12 | Despensa, graus de seleção e circulação com Teo em seis horários"
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME="$(mktemp -d)" timeout 45 "$GODOT" --headless --path godot -s "$PWD/tools/lote_lar_m12.gd" 2>&1 | tee lote.log
+          for modo in historia vida_livre; do grep -qx "M12_LOTE_OK $modo" lote.log; done
+          if grep -E 'SCRIPT ERROR|ERROR:' lote.log; then exit 1; fi
+          for a in feminino masculino; do
+            for controle in toque analogico; do
+              XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR="$a" ROTA_CONTROLE="$controle" timeout 90 "$GODOT" --headless --resolution 585x270 --path godot -s "$PWD/tools/familia_lar_m12.gd" 2>&1 | tee familia.log
+              grep -qx "M12_FAMILIA_OK $a $controle horas=6 recargas=2" familia.log
+              if grep -E 'SCRIPT ERROR|ERROR:' familia.log; then exit 1; fi
+            done
+          done
+      - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
+        run: |
+          set -euo pipefail
+          # PASSO rege o jogo. A espera de encerramento do driver de áudio
+          # precisa de tempo real, inclusive em uma execução sem tela.
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)"
+            timeout 120 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/criacao_m11.gd" 2>&1 | tee criacao.log
+            grep -qx "M11_CRIACAO $ROTA_AVATAR aves=8 passos=258 toques=41 recargas=2" criacao.log
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' criacao.log; then exit 1; fi
+            echo "::notice title=Poleiro $ROTA_AVATAR::$(grep '^M11_CRIACAO ' criacao.log)"
+          done
+      - name: "M11 | Toque duplo em Animais, reserva e mamada"
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          timeout 60 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/toque_bercario_m11.gd" 2>&1 | tee bercario.log
+          grep -qx "M11_BERCARIO_OK pares=6 reservas=1 mamadas=1 gravacoes=2" bercario.log
+          if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' bercario.log; then exit 1; fi
+          echo "::notice title=Berçário::$(grep '^M11_BERCARIO_OK ' bercario.log)"
       - name: "MM42 | Do terreiro à vila, receitas e retomada no dia seguinte"
         run: |
           mkdir -p qa_out/mm42
@@ -309,6 +383,87 @@ jobs:
           path: |
             qa_out/mm36/
             mm36.log
+      - name: "M08 | Mapa, guia, diário e despensa por toque"
+        run: |
+          set -eo pipefail
+          export MINI_M08="$PWD/qa_out/m08/mini" MENU_M08="$PWD/qa_out/m08/menu"
+          mkdir -p "$MINI_M08" "$MENU_M08"
+          falha_m08() {
+            echo "::error title=M08::Falha em ${log##*/} ($1)"
+            tail -n 14 "$log" | cut -c1-180 | sed 's/^/::notice title=Fim da prova M08::/' || true
+            exit 1
+          }
+          rodar_m08() {
+            export XDG_DATA_HOME="$RUNNER_TEMP/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}"
+            log="$PWD/qa_out/m08/$1-${ROTA_AVATAR:-ui}-${M08_LARGURA:-telas}.log"
+            timeout 240 xvfb-run -a -s "-screen 0 2440x1200x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/$1.gd" 2>&1 | tee "$log" || falha_m08 "processo $?"
+            grep -q "^$2" "$log" || falha_m08 "faltou $2"
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$log"; then falha_m08 "erro do Godot"; fi
+            echo "::notice title=M08::${log##*/} · $(grep -m1 "^$2" "$log")"
+          }
+          rodar_m08 minimapa_m08 MINIMAPA_M08_OK
+          rodar_m08 menu_m08 MENU_M08_OK
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR M08_NATIVO=1 COSTA_OUT="$PWD/qa_out/m08/$ROTA_AVATAR"
+            mkdir -p "$COSTA_OUT"
+            unset M08_LARGURA
+            rodar_m08 mapa_m08 "MAPA_M08_OK $ROTA_AVATAR"
+            test -s "$COSTA_OUT/ilha_${ROTA_AVATAR}_2340.png" || falha_m08 "imagem 2340"
+            rodar_m08 percurso_mapa_m08 VOLTA_OK
+            for M08_LARGURA in 480 585 1170; do
+              export M08_LARGURA M08_OUT="$COSTA_OUT"
+              rodar_m08 despensa_m08 DESPENSA_M08_OK
+              grep -q '^ESTOQUE_OK' "$log" || falha_m08 "estoque"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: M08-mapa-interface, path: qa_out/m08/ }
+      - name: "M09 | Canteiros, precisão do toque, duas carreiras, estações e estufa"
+        run: xvfb-run -a -s "-screen 0 1170x540x24" bash tools/qa_solo_m09.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: M09-solo-e-plantio, path: qa_out/m09/ }
+      - name: "Praça, Nascente e Mata | Portas e oclusão a 1×"
+        run: |
+          python3 -B tools/check_contorno.py --exigir mercearia casa_teo oficina padaria moinho galinheiro apiario
+          for pessoa in feminino masculino; do
+            export ROTA_AVATAR="$pessoa" OITO_OUT="$RUNNER_TEMP/vistas-$pessoa" XDG_DATA_HOME="$(mktemp -d)"
+            mkdir -p "$OITO_OUT"
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_fachadas1812.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            grep -qx "PORTAS_OK $pessoa fotos=26 recargas=3 quadros=0" "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:|POSE_BLOQUEADA' "$OITO_OUT/qa.log"; then exit 1; fi
+          done
+      - name: "M05 | Soleiras, ida e volta aos serviços e produção do milho à feira"
+        run: |
+          python3 tools/missoes.py --check
+          python3 -B ledger/ensaio_rocal/verificar.py
+          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/soleiras_m05.gd" 2>&1 | tee soleiras05.log
+          grep -qx SOLEIRAS_M05_OK soleiras05.log
+          if grep -E 'SCRIPT ERROR|ERROR:' soleiras05.log; then exit 1; fi
+          for par in anexos_m05:ANEXOS_M05_OK margens_m06:MARGENS_M06_OK clima_m07:CLIMA_M07_OK; do
+            roteiro="${par%:*}"
+            timeout 180 "$GODOT" --headless --path godot -s "$PWD/tools/$roteiro.gd" 2>&1 | tee "$roteiro.log"
+            grep -q "^${par#*:}" "$roteiro.log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$roteiro.log"; then exit 1; fi
+          done
+          for ROTA_AVATAR in feminino masculino; do
+            for ROTA_CONTROLE in analogico toque; do
+              export ROTA_AVATAR ROTA_CONTROLE
+              for roteiro in percurso_m05 vila_m05; do
+                base="$RUNNER_TEMP/$roteiro-$ROTA_AVATAR-$ROTA_CONTROLE"
+                export XDG_DATA_HOME="$base/save" M04_OUT="$base/registros"
+                mkdir -p "$XDG_DATA_HOME" "$M04_OUT"
+                timeout 280 "$GODOT" --headless --resolution 1170x540 --path godot -s "$PWD/tools/$roteiro.gd" 2>&1 | tee "$base/rota.log"
+                if grep -E 'SCRIPT ERROR|ERROR:' "$base/rota.log"; then exit 1; fi
+                if [ "$roteiro" = percurso_m05 ]; then
+                  grep -q "^M05_ROTA_OK $ROTA_AVATAR .* $ROTA_CONTROLE " "$base/rota.log"
+                else
+                  grep -q "^VILA_M05_OK $ROTA_AVATAR $ROTA_CONTROLE " "$base/rota.log"
+                fi
+              done
+            done
+          done
       - name: "M04 | Circulação, comandos, portas com moradores, bloqueios e apoio dos pés"
         run: |
           set -eo pipefail
@@ -520,6 +675,21 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log
           grep -qx MATA_BAOBAS_OK mata.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mata.log; then exit 1; fi
+      - name: "Ilha • dez trilhas, pistas, migração e travessias nas duas marés"
+        run: |
+          for prova in res://scripts/tests/test_trilhas_ilha.gd res://scripts/tests/pistas_ilha_tests.gd "$PWD/tools/centro_ilha_colisoes.gd" "$PWD/tools/vale_ilha_marcos.gd" "$PWD/tools/safra_caminhada.gd"; do
+            XDG_DATA_HOME="$(mktemp -d)" timeout 120 "$GODOT" --headless --path godot -s "$prova" 2>&1 | tee -a ilha.log
+          done
+          grep -qx 'SENTIDOS 20' ilha.log
+          grep -Eq '^PISTAS_ILHA checks=[1-9][0-9]* falhas=0$' ilha.log
+          grep -Eq '^CENTRO_ILHA travessias=120 .* falhas=0$' ilha.log
+          grep -Eq '^VALE_ILHA casos=[1-9][0-9]* falhas=0$' ilha.log
+          grep -Eq '^Safra e HUD [1-9][0-9]* verificações, 0 erros$' ilha.log
+          for avatar in feminino masculino; do
+            XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR="$avatar" timeout 120 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/serra_subida.gd" 2>&1 | tee -a ilha.log
+            grep -Eq "^SUBIDA_OK $avatar .* recargas=4$" ilha.log
+          done
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ilha.log; then exit 1; fi
       - name: "MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/rebanho_tests.gd 2>&1 | tee rebanho.log
@@ -860,7 +1030,13 @@ jobs:
           grep -qx MATA_CAPTURA_OK regioes.log
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_estacoes.gd -- --saida="$GITHUB_WORKSPACE/qa_out/mm26" 2>&1 | tee estacoes.log
           grep -qx ESTACOES_CAPTURA_OK estacoes.log
-          python tools/check_capturas_mm26.py qa_out/mm26
+          # Mostrar o local que falhou mesmo quando o motor já salvou as fotos.
+          if ! python -u tools/check_capturas_mm26.py qa_out/mm26 > cores-estacoes.log 2>&1; then
+            cat cores-estacoes.log
+            grep -E 'água / quente|AssertionError' cores-estacoes.log | sed 's/^/::notice title=Contraste sazonal::/' || true
+            exit 1
+          fi
+          cat cores-estacoes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' estacoes.log; then exit 1; fi
           for foto in composto pesqueiros folhas_outono pomar_outono campo_outono lagoa_inverno lago_inverno fonte_inverno lago_degelo; do
             test -s "qa_out/mm26/$foto.png"
@@ -991,6 +1167,9 @@ jobs:
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
           python -m pip install Pillow
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out"
+      - name: "Ilha | Recibos, remapeamentos e pixels das 19 texturas no APK"
+        run: |
+          python -B tools/texturas_ilha1712.py dist/Fazenda.apk boot_out/texturas-ilha1712.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: apk-boot-evidencias, path: boot_out/ }

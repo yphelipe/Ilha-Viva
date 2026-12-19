@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M11_CRIAS alimentação, eclosão e crescimento legado sem carreira
+M11_AVE 0 (10, 4) Pipoca · vínculo 3 · falta ração
+M11_AVE 1 (11, 4) Canela · vínculo 3 · falta ração
+M11_AVE 4 (1, 3) Fubá · vínculo 3 · alimentada
+M11_AVE 5 (5, 4) Mel · vínculo 4 · alimentada
+M11_AVE 6 (9, 3) Nuvem · vínculo 3 · falta ração
+M11_AVE 2 (12, 4) Pérola · vínculo 4 · alimentada
+M11_AVE 3 (13, 4) Amora · vínculo 3 · alimentada
+M11_AVE 7 (14, 3) Jasmim · vínculo 3 · falta ração
+M09_REABRIU 11 aviario (14, 3) recarga=1 quadro=0
+M11_TERREIRO [0, 1, 2, 3, 4]
+M09_REABRIU 12 aviario (3, 4) recarga=2 quadro=0
+M11_NINHO +4 uma única vez
+M11_CRIACAO masculino aves=8 passos=258 toques=41 recargas=2

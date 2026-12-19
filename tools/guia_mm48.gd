@@ -95,6 +95,8 @@ func rodar():
 			assert(Vector2i(mapa.caminho[-1])==pe)
 	print("REDES_MAPA ",mapa.caminho.size()-1," passos")
 	await conferir("mapa")
+	var vista:Vector2=mapa.origem
+	var escala:float=mapa.escala
 	tocar("mapa_lista")
 	await conferir("rotas")
 	tocar("rota_casa_redes",true)
@@ -121,8 +123,16 @@ func rodar():
 		assert(menu.aba=="redes" and s.guia.destino=="" and s.para_dict()==antes)
 		tocar("redes_voltar")
 		assert(menu.aba=="rotas")
+	# O botão de voltar é retirado da árvore depois do despacho do toque.
+	# Limitar a espera à mesma janela de renderização usada nas outras telas.
+	var salvo:Dictionary=s.para_dict().duplicate(true)
 	tocar("voltar_rotas")
+	await conferir("volta_mapa")
 	assert(menu.aba=="mapa")
+	var volta:Control=menu.corpo.get_node("MapaIlha")
+	assert(volta.escala==escala and volta.origem==vista and volta.alvo==pe)
+	assert(volta.previa.destino=="casa_redes" and not volta.selecionar.disabled)
+	assert(Vector2i(volta.caminho[-1])==pe and s.guia.destino=="" and s.para_dict()==salvo)
 	menu.queue_free()
 	await process_frame
 	s.inv.madeira=999

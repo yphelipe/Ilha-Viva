@@ -1,6 +1,9 @@
 extends RefCounted
 const Art=preload("res://scripts/art.gd")
 const Sombra=preload("res://scripts/world/sombra.gd")
+const Aves = preload("res://scripts/sim/aves.gd")
+const POLEIRO := Aves.POLEIRO
+const ALAS := Aves.ALAS
 var saco:Sprite2D
 var cocho:Sprite2D
 var postura:Sprite2D
@@ -17,16 +20,34 @@ func sala()->Image:
 	var parede:Image=kit.carregar("parede")
 	var esteio:Image=kit.carregar("poleiro")
 	kit.pavimentar(base,parede,Rect2i(16,0,224,48))
-	for x in [82,146]:
+	for x in [88,156]:
 		kit.por(base,"veneziana",x,39)
 	for faixa in [Rect2i(16,48,224,80),Rect2i(48,128,160,32),Rect2i(112,160,16,16)]:
-		kit.pavimentar(base,piso,faixa)
+		# As pranchas continuam entre o salão e o recuo. Alternar a
+		# origem por fiada quebra as colunas de nós a cada 48 pixels.
+		for y in range(faixa.position.y,faixa.end.y,16):
+			var fiada:=int(y/16)
+			var x:int=faixa.position.x
+			while x<faixa.end.x:
+				var u:=posmod(x+fiada*17,piso.get_width())
+				var w:=mini(piso.get_width()-u,faixa.end.x-x)
+				base.blit_rect(piso,Rect2i(u,(fiada%3)*16,w,16),Vector2i(x,y))
+				x+=w
 		for x in [faixa.position.x-6,faixa.end.x]:
 			kit.pavimentar(base,esteio,Rect2i(x,faixa.position.y,6,faixa.size.y),Vector2i(3,9),Vector2i(6,14))
 	for x in [10,234]:
 		kit.pavimentar(base,esteio,Rect2i(x,0,6,48),Vector2i(3,9),Vector2i(6,14))
 	for t in [[10,128,38],[208,128,38],[42,160,70],[128,160,86]]:
 		kit.pavimentar(base,parede,Rect2i(t[0],t[1],t[2],6),Vector2i(0,42),Vector2i(64,6))
+	# Reforços da travessa entre os setores. Não projetam postes
+	# fictícios sobre os 3 corredores livres da planta.
+	for x in [60,122,182]:
+		kit.pavimentar(base,esteio,Rect2i(x,4,5,43),Vector2i(3,9),Vector2i(5,14))
+	for x in [16,76,136,196]:
+		var largura:=mini(60,240-x)
+		base.blend_rect(esteio,Rect2i(3,0,largura,7),Vector2i(x,0))
+	# A faixa de 16 px termina exatamente na célula de transição.
+	base.blit_rect(esteio,Rect2i(15,0,16,7),Vector2i(112,167))
 	return base
 
 func peca(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
@@ -40,7 +61,7 @@ func peca(pai:Node2D,id:String,x:int,y:int)->Sprite2D:
 
 func montar(mundo:Node2D)->Array:
 	var nos:=[]
-	for d in [["palhada",56,64],["poleiro",192,64],["graos",120,112]]:
+	for d in [["palhada",56,64],["poleiro",POLEIRO.x,POLEIRO.y],["graos",120,112]]:
 		var no:=Node2D.new()
 		no.position=Vector2(d[1],d[2])
 		no.add_child(Sombra.new(21,3,0.32))
@@ -63,10 +84,15 @@ func montar(mundo:Node2D)->Array:
 		nos.append(dec)
 	# A reserva fica sobre a travessa no topo do ninho. Nenhum objeto no chão livre.
 	saco=peca(nos[0],"milheto",-14,-25)
-	for x in [122]:
+	# Prateleiras adicionais no espaço vertical das baias, uma
+	# por melhoria. Antes a segunda entrega não mudava o interior.
+	for apoio in ALAS:
 		var no:=Node2D.new()
-		no.position=Vector2(x,48)
+		no.position=apoio
 		var sp:=peca(no,"poleiro",0,0)
+		# Suporte de parede: terminar os pés antes da travessa de baixo.
+		sp.region_enabled=true
+		sp.region_rect=Rect2(0,0,66,17)
 		extensoes.append(sp)
 		mundo.add_child(no)
 		nos.append(no)
@@ -74,6 +100,11 @@ func montar(mundo:Node2D)->Array:
 	animacao.z_index=3
 	animacao.hide()
 	return nos
+
+## Os quatro lugares de base ficam na travessa de baixo. Cada ampliação
+## acrescenta duas vagas na respectiva ala, longe das janelas centrais.
+static func apoio_poleiro(i:int)->Vector2:
+	return Aves.apoio_poleiro(i)
 
 func atualizar(s:Object,dt:float):
 	impulso=maxf(0,impulso-dt)
@@ -99,13 +130,26 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	var patas:Sprite2D=g.patas
 	var delta:float=g.anterior.distance_to(ave.pos)
 	g.anterior=ave.pos
-	if delta<5: g.andou+=delta
+	# Não acumular viagens entre o pátio e o poleiro, nem continuar
+	# sobre uma pata quando a rota parou diante de outro animal.
+	var move:bool=not pousada and ave.estado=="andando" and delta>0.001 and delta<5
+	if move:
+		g.andou=fposmod(g.andou+delta,10.0)
+	elif pousada or delta>=5 or ave.estado!="andando":
+		g.andou=0.0
 	var passo:=int(g.andou/2.5)%4
-	var anda:bool=not pousada and ave.estado=="andando" and passo%2==1
-	var bica:=impulso>0 and sin(impulso*14.0+ave.id)>0
+	var anda:bool=move and passo%2==1
+	var bica:=not pousada and impulso>0 and sin(impulso*14.0+ave.id)>0
 	corpo.region_enabled=anda or pousada or bica
 	patas.visible=anda or bica
+	if not anda:g.pata=-1
 	if not corpo.region_enabled: return
+	if pousada:
+		# A respiração levanta a cabeça, mantendo a base sobre a madeira.
+		var altura := 10 if sin(tempo*2.3+ave.id)>-0.85 else 11
+		corpo.region_rect=Rect2(0,0,11,altura)
+		corpo.position.y=-altura
+		return
 	corpo.region_rect=Rect2(0,0,11,10)
 	patas.flip_h=corpo.flip_h
 	var x:=3 if passo==1 else 7
@@ -113,10 +157,16 @@ func animar(g:Dictionary,ave:Dictionary,pousada:bool,tempo:float):
 	if not anda: x=3
 	patas.region_rect=Rect2(x,10,largura,2)
 	patas.position=corpo.position+Vector2(11-x-largura if corpo.flip_h else x,10)
+	if anda and not bica:
+		# Apoiar a pata sobre a mesma coluna de solo durante o passo curto.
+		if g.get("pata",-1)!=x:
+			g.marca=g.no.position.x
+		g.pata=x
+		patas.position.x+=clampf(g.marca-g.no.position.x,-1,1)
+	else:
+		g.pata=-1
 	if bica:
 		corpo.position+=Vector2(-1 if corpo.flip_h else 1,1)
-	elif pousada:
-		corpo.position.y+=2 if sin(tempo*2.3+ave.id)>-0.85 else 1
 
 ## A mesma silhueta da cena alimenta a prova de identidade. Sem redimensionar.
 static func fachada(base:Texture2D)->Image:

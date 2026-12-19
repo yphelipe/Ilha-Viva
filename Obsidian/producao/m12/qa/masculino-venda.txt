@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGADO19_ABRIU masculino analogico ovo fazenda pe=(296.0, 138.5) sha256=7fbdb4df52f865c9030ac4e048773d55fd00330445604e7914ac2422c1493a8d
+M09_REABRIU 82 fazenda (4, 11) recarga=1 quadro=0
+VENDA masculino ovo 9 dia=83 antes=180 cotacao=108 depois=288
+M09_REABRIU 83 casa (3, 6) recarga=2 quadro=0
+PAGAMENTO_UNICO ovo dia=84 saldo=288
+LEGADO19_ABRIU masculino analogico leite casa pe=(56.0, 110.0) sha256=17d5a97ed4bb7c4e83a2602f092d7737aaa3cc36cb87a1ee86e606e3e4a7a32c
+M09_REABRIU 91 fazenda (4, 11) recarga=3 quadro=0
+VENDA masculino leite 24 dia=92 antes=84 cotacao=1420 depois=1504
+M09_REABRIU 92 casa (3, 6) recarga=4 quadro=0
+PAGAMENTO_UNICO leite dia=93 saldo=1504
+VENDA_OK masculino recargas=4 toques=49

@@ -6,6 +6,7 @@ const N=preload("res://scripts/sim/rotas_natureza.gd")
 var plantas:Array[Sprite2D]=[]
 var bancos:Array[Sprite2D]=[]
 var copas:Array[Sprite2D]=[]
+var rizoforas:Array[Sprite2D]=[]
 var caranguejo:Sprite2D
 var estacas:Array[Sprite2D]=[]
 var tempo:=0.0
@@ -37,6 +38,19 @@ func encontro(chao:Node2D,x:int,y:int):
 	chao.add_child(sp)
 	estacas.append(sp)
 
+# Pistas de areia entre os quatro tabuleiros. Usar a máscara de terra e
+# retirar a junta de relva apenas na água que toca um desembarque.
+func trilha(terra:Dictionary,lay:Object,borda:Dictionary):
+	for c in [Vector2i(19,52),Vector2i(19,53),Vector2i(18,53),Vector2i(17,54),
+			Vector2i(15,57),Vector2i(14,57),Vector2i(14,56),Vector2i(13,56),
+			Vector2i(13,57),Vector2i(12,57),Vector2i(10,57),Vector2i(10,56),
+			Vector2i(9,56),Vector2i(9,57),Vector2i(8,57),Vector2i(8,58),
+			Vector2i(8,61),Vector2i(7,61),Vector2i(7,62),Vector2i(6,62),Vector2i(6,61)]:
+		if lay.terreno(c)!="g" or lay.bloqueada(c): continue
+		terra[c]=true
+		for canto in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+			borda[c+canto]=true
+
 func montar(w:Object):
 	var chao:Node2D=w.terreno
 	var mundo:Node2D=w.mundo
@@ -45,7 +59,10 @@ func montar(w:Object):
 		var base:=preload("res://scripts/world/sombra.gd").new(27 if c.y==928 else 20,6,0.34)
 		base.position=c
 		chao.add_child(base)
+	var curva: bool = w.sim.lay.salas.has("farol") and Art.existe("sprites/passadico_1712")
 	for pos in [Vector2i(18,56),Vector2i(8,60)]:
+		if curva and pos.x==8:
+			continue # o passadiço sul é uma peça inteira apoiada sobre o canal
 		var piso:=plantar(chao,"passarela",pos.x*16,pos.y*16+8)
 		piso.offset=Vector2(-26,-12)
 		piso.rotation=PI/2
@@ -56,13 +73,29 @@ func montar(w:Object):
 	plantar(chao,"passarela",11*16+8,58*16)
 	for c in [Vector2i(161,933),Vector2i(205,933),Vector2i(258,933),Vector2i(306,933),
 			Vector2i(279,891),Vector2i(307,891),Vector2i(119,956),Vector2i(120,997),Vector2i(146,997)]:
+		if curva and c.x<150:
+			continue
 		encontro(chao,c.x,c.y)
 	for xy in [Vector2i(270,897),Vector2i(188,923),Vector2i(149,969)]:
+		if curva and xy.x==149:
+			continue
 		plantar(mundo,"pontal",xy.x,xy.y)
 	for xy in [Vector2i(80,935),Vector2i(192,989),Vector2i(61,1069),Vector2i(192,894),Vector2i(259,963)]:
-		copas.append(plantar(mundo,"rizofora",xy.x,xy.y))
+		var arvore:=plantar(mundo,"rizofora",xy.x,xy.y)
+		copas.append(arvore)
+		if xy.y in [935,989,963]:
+			rizoforas.append(arvore)
 	for xy in [Vector2i(47,978),Vector2i(153,891),Vector2i(167,1052),Vector2i(219,960)]:
 		copas.append(plantar(mundo,"toiceira",xy.x,xy.y))
+	# Arbustos salinos na borda oposta à coleta. As raízes ficam na água,
+	# as moitas só avançam na grama. A areia de chegada permanece livre.
+	for c in [Vector2i(84,1017),Vector2i(319,868)]:
+		var moita:=Sprite2D.new()
+		moita.texture=Art.tex("sprites/moita_salina_mm48")
+		moita.centered=false
+		moita.position=c-Vector2i(16,28)
+		moita.flip_h=c.x%2==0
+		chao.add_child(moita)
 	for c in N.RAMOS:
 		bancos.append(plantar(chao,"lodo",c.x*16+8,c.y*16+18))
 		var broto:=plantar(mundo,"suculenta",c.x*16+8,c.y*16+12)

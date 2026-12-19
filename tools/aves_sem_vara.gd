@@ -34,6 +34,12 @@ func comprar(item:String,custo:int):
 		if comprar_item!=null:
 			assert(comprar_item.is_visible_in_tree() and not comprar_item.disabled)
 			comprar_item.pressed.emit()
+			if item == "galinha":
+				await quadros(2)
+				assert(s.gold == antes)
+				var confirmar:Button = menu.find_child("confirmar_animal",true,false)
+				assert(confirmar != null and not confirmar.disabled)
+				confirmar.pressed.emit()
 			break
 		var seguinte:Button=menu.find_child("seguinte",true,false)
 		assert(seguinte and not seguinte.disabled)

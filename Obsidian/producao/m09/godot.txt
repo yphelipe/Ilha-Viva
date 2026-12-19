@@ -1,0 +1,224 @@
+Godot 4.6.3 · d45bd058 → 8e39a6b3 · 17/12/2026 · QA desktop, saves isolados
+
+pre-feminino.log
+DESLIZE_M09 feminino local=(8, 13) pe=(8, 12) tela=(143.0, 138.0)->(145.0, 136.0) energia=100->96 lavrado=[(8, 13)]
+
+pre-masculino.log
+DESLIZE_M09 masculino local=(8, 13) pe=(8, 12) tela=(143.0, 138.0)->(145.0, 136.0) energia=100->96 lavrado=[(8, 13)]
+
+quina.log
+DESLIZE_M09 feminino local=(8, 13) pe=(8, 12) tela=(143.0, 138.0)->(145.0, 136.0) energia=100->100 lavrado=[]
+DESLIZE_M09 masculino local=(8, 13) pe=(8, 12) tela=(143.0, 138.0)->(145.0, 136.0) energia=100->100 lavrado=[]
+
+integrado.log
+M09_BORDAS eixos=48 alturas=[19, 17, 16, 18] larguras=[19, 17, 16, 18]
+CANTEIRO_M09_OK base=false
+EMENDA_MM45_OK
+HORTA_LOTE_OK 60
+HORTA_LOTE_OK 70
+HORTA_LOTE_OK 80
+HORTA_MM45_OK
+::notice title=M09::horta_mm45-ui-1170x540.log · HORTA_MM45_OK
+ESTUFA_M09 (480, 270) interseção=(0.0, 0.0)
+ESTUFA_M09_OK (480, 270) vasos=6 dia=89
+ESTUFA_M09 (585, 270) interseção=(0.0, 0.0)
+ESTUFA_M09_OK (585, 270) vasos=6 dia=89
+ESTUFA_M09 (1170, 540) interseção=(0.0, 0.0)
+ESTUFA_M09_OK (1170, 540) vasos=6 dia=89
+CAMPO_M09 ["feminino", "milho", 26, 32, "seguro"]
+CAMPO_M09 ["feminino", "milho", 50, 56, "seguro"]
+CAMPO_M09 ["feminino", "milho", 51, 57, "risco_estacao"]
+CAMPO_M09 ["feminino", "abobora", 76, 84, "seguro"]
+CAMPO_M09 ["feminino", "abobora", 77, 85, "risco_estacao"]
+CAMPO_M09 ["masculino", "milho", 26, 32, "seguro"]
+CAMPO_M09 ["masculino", "milho", 50, 56, "seguro"]
+CAMPO_M09 ["masculino", "milho", 51, 57, "risco_estacao"]
+CAMPO_M09 ["masculino", "abobora", 76, 84, "seguro"]
+CAMPO_M09 ["masculino", "abobora", 77, 85, "risco_estacao"]
+JANELAS_M09_OK colhidas=6 perdidas=4 estufa=4 chuvas=22 regas=46 recargas=112 lotes=6
+BORDA_M09 feminino alvo=(8, 13) soltura=(9, 12) lavradas=[] energia=100->100
+ENXADA_M09 nivel=0 alvo=(8, 13) custo=4 vizinhos_preservados=true
+ENXADA_M09 nivel=1 alvo=(9, 13) custo=3 vizinhos_preservados=true
+ENXADA_M09 nivel=2 alvo=(10, 13) custo=2 vizinhos_preservados=true
+ENXADA_M09 nivel=3 alvo=(11, 13) custo=1 vizinhos_preservados=true
+TOQUE_M09_OK feminino recusas=26
+M09_INICIO feminino historia (7, 9) fazenda sol
+M09_ACAO 1 (8, 12) lavrar sol energia=96 agua=16 sementes=12 nabos=0 quadro=0
+M09_ACAO 1 (8, 12) plantar sol energia=95 agua=16 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (8, 12) regar sol energia=93 agua=15 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) lavrar sol energia=89 agua=15 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) plantar sol energia=88 agua=15 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) regar sol energia=86 agua=14 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) lavrar sol energia=82 agua=14 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) plantar sol energia=81 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) regar sol energia=79 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 1 fazenda (10, 11) recarga=1 quadro=0
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=0
+M09_CHUVA 2 (8, 12) agua=16 energia=100 quadro=0
+M09_CHUVA 2 (9, 12) agua=16 energia=100 quadro=0
+M09_CHUVA 2 (10, 12) agua=16 energia=100 quadro=0
+M09_REABRIU 3 casa (3, 6) recarga=3 quadro=0
+M09_ACAO 3 (8, 12) regar sol energia=98 agua=15 sementes=9 nabos=0 quadro=0
+M09_ACAO 3 (9, 12) regar sol energia=96 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 3 (10, 12) regar sol energia=94 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 4 casa (3, 6) recarga=4 quadro=0
+M09_ACAO 4 (8, 12) regar nublado energia=98 agua=15 sementes=9 nabos=0 quadro=0
+M09_ACAO 4 (9, 12) regar nublado energia=96 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 4 (10, 12) regar nublado energia=94 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 5 casa (3, 6) recarga=5 quadro=0
+M09_ACAO 5 (8, 12) colher chuva energia=100 agua=16 sementes=9 nabos=1 quadro=0
+M09_ACAO 5 (9, 12) colher chuva energia=100 agua=16 sementes=9 nabos=2 quadro=0
+M09_ACAO 5 (10, 12) colher chuva energia=100 agua=16 sementes=9 nabos=3 quadro=0
+M09_REABRIU 5 fazenda (10, 11) recarga=6 quadro=0
+CICLO_M09_OK feminino historia dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=116 frames=0
+BORDA_M09 masculino alvo=(8, 13) soltura=(9, 12) lavradas=[] energia=100->100
+ENXADA_M09 nivel=0 alvo=(8, 13) custo=4 vizinhos_preservados=true
+ENXADA_M09 nivel=1 alvo=(9, 13) custo=3 vizinhos_preservados=true
+ENXADA_M09 nivel=2 alvo=(10, 13) custo=2 vizinhos_preservados=true
+ENXADA_M09 nivel=3 alvo=(11, 13) custo=1 vizinhos_preservados=true
+TOQUE_M09_OK masculino recusas=26
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+M09_ACAO 1 (8, 12) lavrar sol energia=96 agua=16 sementes=12 nabos=0 quadro=0
+M09_ACAO 1 (8, 12) plantar sol energia=95 agua=16 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (8, 12) regar sol energia=93 agua=15 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) lavrar sol energia=89 agua=15 sementes=11 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) plantar sol energia=88 agua=15 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (9, 12) regar sol energia=86 agua=14 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) lavrar sol energia=82 agua=14 sementes=10 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) plantar sol energia=81 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 1 (10, 12) regar sol energia=79 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 1 fazenda (10, 11) recarga=1 quadro=0
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=0
+M09_CHUVA 2 (8, 12) agua=16 energia=100 quadro=0
+M09_CHUVA 2 (9, 12) agua=16 energia=100 quadro=0
+M09_CHUVA 2 (10, 12) agua=16 energia=100 quadro=0
+M09_REABRIU 3 casa (3, 6) recarga=3 quadro=0
+M09_ACAO 3 (8, 12) regar sol energia=98 agua=15 sementes=9 nabos=0 quadro=0
+M09_ACAO 3 (9, 12) regar sol energia=96 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 3 (10, 12) regar sol energia=94 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 4 casa (3, 6) recarga=4 quadro=0
+M09_ACAO 4 (8, 12) regar nublado energia=98 agua=15 sementes=9 nabos=0 quadro=0
+M09_ACAO 4 (9, 12) regar nublado energia=96 agua=14 sementes=9 nabos=0 quadro=0
+M09_ACAO 4 (10, 12) regar nublado energia=94 agua=13 sementes=9 nabos=0 quadro=0
+M09_REABRIU 5 casa (3, 6) recarga=5 quadro=0
+M09_ACAO 5 (8, 12) colher chuva energia=100 agua=16 sementes=9 nabos=1 quadro=0
+M09_ACAO 5 (9, 12) colher chuva energia=100 agua=16 sementes=9 nabos=2 quadro=0
+M09_ACAO 5 (10, 12) colher chuva energia=100 agua=16 sementes=9 nabos=3 quadro=0
+M09_REABRIU 5 fazenda (10, 11) recarga=6 quadro=0
+CICLO_M09_OK masculino vida_livre dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=111 frames=0
+
+reg.log
+SIM_TESTES {"falhas":0}
+SIM_TESTES_OK
+FLUXO_CONTROLES checks=146 falhas=0
+FLUXO_CONTROLES_OK
+MM04 checks=2037 falhas=0
+MM04_TESTES_OK
+MANEJO_SOLO checks=47 falhas=0
+MANEJO_SOLO_OK
+ENXADA_SOLO_OK
+MM32 checks=246 falhas=0
+HUD_LEITURA checks=348 falhas=0
+HUD_MM36 checks=546 falhas=0
+HUD_MM36_OK
+
+final-f.log
+M09_INICIO feminino historia (7, 9) fazenda sol
+M09_ACAO 1 (8, 12) lavrar sol energia=96 agua=16 sementes=12 nabos=0 quadro=68
+M09_ACAO 1 (8, 12) plantar sol energia=95 agua=16 sementes=11 nabos=0 quadro=92
+M09_ACAO 1 (8, 12) regar sol energia=93 agua=15 sementes=11 nabos=0 quadro=116
+M09_ACAO 1 (9, 12) lavrar sol energia=89 agua=15 sementes=11 nabos=0 quadro=152
+M09_ACAO 1 (9, 12) plantar sol energia=88 agua=15 sementes=10 nabos=0 quadro=176
+M09_ACAO 1 (9, 12) regar sol energia=86 agua=14 sementes=10 nabos=0 quadro=200
+M09_ACAO 1 (10, 12) lavrar sol energia=82 agua=14 sementes=10 nabos=0 quadro=236
+M09_ACAO 1 (10, 12) plantar sol energia=81 agua=14 sementes=9 nabos=0 quadro=260
+M09_ACAO 1 (10, 12) regar sol energia=79 agua=13 sementes=9 nabos=0 quadro=284
+M09_REABRIU 1 fazenda (10, 11) recarga=1 quadro=296
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=438
+M09_CHUVA 2 (8, 12) agua=16 energia=100 quadro=524
+M09_CHUVA 2 (9, 12) agua=16 energia=100 quadro=548
+M09_CHUVA 2 (10, 12) agua=16 energia=100 quadro=572
+M09_REABRIU 3 casa (3, 6) recarga=3 quadro=674
+M09_ACAO 3 (8, 12) regar sol energia=98 agua=15 sementes=9 nabos=0 quadro=772
+M09_ACAO 3 (9, 12) regar sol energia=96 agua=14 sementes=9 nabos=0 quadro=808
+M09_ACAO 3 (10, 12) regar sol energia=94 agua=13 sementes=9 nabos=0 quadro=844
+M09_REABRIU 4 casa (3, 6) recarga=4 quadro=946
+M09_ACAO 4 (8, 12) regar nublado energia=98 agua=15 sementes=9 nabos=0 quadro=1044
+M09_ACAO 4 (9, 12) regar nublado energia=96 agua=14 sementes=9 nabos=0 quadro=1080
+M09_ACAO 4 (10, 12) regar nublado energia=94 agua=13 sementes=9 nabos=0 quadro=1116
+M09_REABRIU 5 casa (3, 6) recarga=5 quadro=1218
+M09_ACAO 5 (8, 12) colher chuva energia=100 agua=16 sementes=9 nabos=1 quadro=1313
+M09_ACAO 5 (9, 12) colher chuva energia=100 agua=16 sementes=9 nabos=2 quadro=1343
+M09_ACAO 5 (10, 12) colher chuva energia=100 agua=16 sementes=9 nabos=3 quadro=1397
+M09_REABRIU 5 fazenda (10, 11) recarga=6 quadro=1409
+CICLO_M09_OK feminino historia dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=116 frames=1426
+
+final-m.log
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+M09_ACAO 1 (8, 12) lavrar sol energia=96 agua=16 sementes=12 nabos=0 quadro=68
+M09_ACAO 1 (8, 12) plantar sol energia=95 agua=16 sementes=11 nabos=0 quadro=92
+M09_ACAO 1 (8, 12) regar sol energia=93 agua=15 sementes=11 nabos=0 quadro=116
+M09_ACAO 1 (9, 12) lavrar sol energia=89 agua=15 sementes=11 nabos=0 quadro=152
+M09_ACAO 1 (9, 12) plantar sol energia=88 agua=15 sementes=10 nabos=0 quadro=176
+M09_ACAO 1 (9, 12) regar sol energia=86 agua=14 sementes=10 nabos=0 quadro=200
+M09_ACAO 1 (10, 12) lavrar sol energia=82 agua=14 sementes=10 nabos=0 quadro=236
+M09_ACAO 1 (10, 12) plantar sol energia=81 agua=14 sementes=9 nabos=0 quadro=260
+M09_ACAO 1 (10, 12) regar sol energia=79 agua=13 sementes=9 nabos=0 quadro=284
+M09_REABRIU 1 fazenda (10, 11) recarga=1 quadro=296
+M09_REABRIU 2 casa (3, 6) recarga=2 quadro=403
+M09_CHUVA 2 (8, 12) agua=16 energia=100 quadro=489
+M09_CHUVA 2 (9, 12) agua=16 energia=100 quadro=513
+M09_CHUVA 2 (10, 12) agua=16 energia=100 quadro=537
+M09_REABRIU 3 casa (3, 6) recarga=3 quadro=639
+M09_ACAO 3 (8, 12) regar sol energia=98 agua=15 sementes=9 nabos=0 quadro=737
+M09_ACAO 3 (9, 12) regar sol energia=96 agua=14 sementes=9 nabos=0 quadro=773
+M09_ACAO 3 (10, 12) regar sol energia=94 agua=13 sementes=9 nabos=0 quadro=809
+M09_REABRIU 4 casa (3, 6) recarga=4 quadro=911
+M09_ACAO 4 (8, 12) regar nublado energia=98 agua=15 sementes=9 nabos=0 quadro=1009
+M09_ACAO 4 (9, 12) regar nublado energia=96 agua=14 sementes=9 nabos=0 quadro=1045
+M09_ACAO 4 (10, 12) regar nublado energia=94 agua=13 sementes=9 nabos=0 quadro=1081
+M09_REABRIU 5 casa (3, 6) recarga=5 quadro=1183
+M09_ACAO 5 (8, 12) colher chuva energia=100 agua=16 sementes=9 nabos=1 quadro=1278
+M09_ACAO 5 (9, 12) colher chuva energia=100 agua=16 sementes=9 nabos=2 quadro=1308
+M09_ACAO 5 (10, 12) colher chuva energia=100 agua=16 sementes=9 nabos=3 quadro=1338
+M09_REABRIU 5 fazenda (10, 11) recarga=6 quadro=1350
+CICLO_M09_OK masculino vida_livre dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=111 frames=1367
+
+PNG já usados em d45bd058. SHA-256 verificado contra godot/art/MANIFEST.json
+sprites/cultura_nabo_0 A_cultura_nabo_0x ca498d7064cc6cb1dbc7875cf8b62267aff1ee36337a6c72a2cb412687f846d7
+sprites/cultura_nabo_1 A_cultura_nabo_1w fa32dfa2acbc4cd38257d9fb71f2273dd9ccca411e449ccd02244f3a11383b15
+sprites/cultura_nabo_2 A_cultura_nabo_2v2 764fb97609bbde540a215b29387a3a84c96859d56e972f620d10286dec7d97e2
+sprites/cultura_nabo_3 A_cultura_nabo_3x 8939132f1ff99f4b327494cfa355708e5b1bae6580d92a3f851e7e11dfb5c34c
+terrain/solo_molhado/llll A_tileset_solo_molhado 774950bfeee187c6858bbc78a88bf0601cccf8378b432dec44de0306f96c0e92
+terrain/solo_molhado/lllu A_tileset_solo_molhado 7c315d5231f94fb7d5e06dc9b13def64bafe0d8d0b13e776556a9f9b0a73bd3e
+terrain/solo_molhado/llul A_tileset_solo_molhado 1fadb6afac566412fb0e4986a40ed44dcb701ed0a90b777b3c14ac7363dcee62
+terrain/solo_molhado/lluu A_tileset_solo_molhado e5fc50272362c3619874e67fb3bf8a2c356ddd6179056b714d0db27cb59d5ddf
+terrain/solo_molhado/lull A_tileset_solo_molhado af4eede90cc5e6111cdd42ecaa372b35be0d4ce5f73e878b729fcee941f6a14c
+terrain/solo_molhado/lulu A_tileset_solo_molhado 094424c253d45f3b092934b82fcaf6cb6bd5437dfc138a3507ee9b200662eb10
+terrain/solo_molhado/luul A_tileset_solo_molhado 55d1976eb89d96d2d40ed12b3a7d59f2bbf98c36958471ee7e787620480e1a8f
+terrain/solo_molhado/luuu A_tileset_solo_molhado edf4f307a4cb272ee5a38e0b2da46f02b22a124add9c06f5854c0d4b36f88e28
+terrain/solo_molhado/ulll A_tileset_solo_molhado 02b123ca081dfd7f5e6db51ec0745bf26d09cb2d24cefcdd93f9057ecbf6ad42
+terrain/solo_molhado/ullu A_tileset_solo_molhado eb74424fba27973cde03d397b68f1066dbbe641a0e57e215c9f695b6ecbdeb0a
+terrain/solo_molhado/ulul A_tileset_solo_molhado e49c8114b44d53bbe293881584c6a5934dd8325c32b116506da11e4ec942f27a
+terrain/solo_molhado/uluu A_tileset_solo_molhado eaef621d145034979277e391f880ad9bcd4fb3b13d6c1f04af39bd7373e5af29
+terrain/solo_molhado/uull A_tileset_solo_molhado 206a3092f19947ac93c819f5c8df233e97f96b66c27e2e05624728ba6701c6ff
+terrain/solo_molhado/uulu A_tileset_solo_molhado f677180e35560f99180619e768401d29c6716117ef5bb21a685dec7c0e9f8a04
+terrain/solo_molhado/uuul A_tileset_solo_molhado 167bb5d38733d8da5e03df8b830563465abe8fa5485531ee826b784c6cb4d0b4
+terrain/solo_molhado/uuuu A_tileset_solo_molhado d0b797088eee08d2333c94f0945e2a1b9dcfee6d02f6cc1772a952c33f642263
+terrain/solo_seco/llll A_tileset_solo_seco3 a5cc385963e5ba3ef1731628f7b9458326978fd6b6dbd581fea4db6b30bdb93c
+terrain/solo_seco/lllu A_tileset_solo_seco3 a8fc0d16775d2e4c61c93082382709442e264adf22ca526082ebb4168e9ab47f
+terrain/solo_seco/llul A_tileset_solo_seco3 4ecb5cacd7be8609aea719f5ce0f854002829d61ab5c4e8e44989a933a79b75a
+terrain/solo_seco/lluu A_tileset_solo_seco3 016e37fcaa2f602759b8cc1418362e106038e22417c87da189ed0b498650f9b4
+terrain/solo_seco/lull A_tileset_solo_seco3 a522f28f37f1e8c2e98c438ffba0e603fa8e7947700bf31a72b9f21470c6f003
+terrain/solo_seco/lulu A_tileset_solo_seco3 5c23b808ca95b3db03ee898c0476af6b212eaea865407057bb0fcd901bab7c0c
+terrain/solo_seco/luul A_tileset_solo_seco3 786ce045303b3700bed0e6228684dee95a43e49a8a19c1a6373bd9f350e05f7a
+terrain/solo_seco/luuu A_tileset_solo_seco3 e5c4daef49ab89cee1b6708f2dba73c8d6f4d03d3569a7328d0c962666d9bbbb
+terrain/solo_seco/ulll A_tileset_solo_seco3 6c0d7ec81fa026476fccea5178603a364cf9fca556b1b7294ea217e6e3af05f0
+terrain/solo_seco/ullu A_tileset_solo_seco3 c47ad1561ab68c5d9ea7af19901c6f67ddb1e96b2f11f6bea2e58345c23b0cd7
+terrain/solo_seco/ulul A_tileset_solo_seco3 2d6f1ba7b805f182398eedfdeb9052bcd1ed30791c95e37ecd7159008b78944c
+terrain/solo_seco/uluu A_tileset_solo_seco3 1a767ff0e951a9aa5fa2363f767ced9933ce7cb797e2fb9e98e46b707e2a1d36
+terrain/solo_seco/uull A_tileset_solo_seco3 50ca576088576e1a6e8b57b8468b46452aa4b83cf1bea5e7adeb27317efbb28c
+terrain/solo_seco/uulu A_tileset_solo_seco3 7e7e99e1e11e7c2c5a9e091261414f553f676899033c37624b234fc16394c801
+terrain/solo_seco/uuul A_tileset_solo_seco3 d769f57061286836917b7d8451ef35ec82e5c5b540d9595b5ac5fa98601626dc
+terrain/solo_seco/uuuu A_tileset_solo_seco3 38924d0beaaf1096fe3dd12020de3a8e0a2359ef1a20a9353abf83fb05ac42ba
+ui/painel A_painel 88cd05c4c160af9a8528299f9436a10465178a0bec1e1bf6a8422506e6510f8f

@@ -1,0 +1,29 @@
+DESTOA  fachada  apiario      sprites/oficio_serra_melaria               cores= 28 escuro=0.00 borda=0.05 denso=0.65
+OK      fachada  baoba_duplo_1712 sprites/baoba_duplo_1712                   cores= 69 escuro=0.17 borda=0.87 denso=0.08
+DESTOA  fachada  cabana       sprites/casa_vila_b_f4                     cores= 30 escuro=0.00 borda=0.09 denso=0.70
+OK      fachada  casa         sprites/casa_d                             cores= 90 escuro=0.32 borda=0.75 denso=0.43
+OK      fachada  casa_teo     sprites/fachada_casa_teo_p21_chao          cores= 64 escuro=0.34 borda=0.79 denso=0.36
+OK      fachada  celeiro      sprites/celeiro_m10                        cores=100 escuro=0.16 borda=0.77 denso=0.22
+DESTOA  fachada  cura         sprites/oficio_encosta_varanda             cores= 30 escuro=0.00 borda=0.21 denso=0.48
+DESTOA  fachada  entreposto   sprites/oficio_rota_alfandega              cores= 22 escuro=0.00 borda=0.09 denso=0.82
+DESTOA  fachada  estufa       sprites/estufa_f3                          cores= 26 escuro=0.00 borda=0.00 denso=0.49
+DESTOA  fachada  estufim      sprites/oficio_rota_orquidario             cores= 24 escuro=0.00 borda=0.16 denso=0.53
+OK      fachada  galinheiro   sprites/galinheiro_casa_poedeiras          cores= 87 escuro=0.31 borda=0.88 denso=0.27
+OK      fachada  mercearia    sprites/venda_verde_1712                   cores= 77 escuro=0.24 borda=0.61 denso=0.32
+DESTOA  fachada  moinho       sprites/oficio_rua_pedra                   cores= 18 escuro=0.00 borda=0.23 denso=0.65
+OK      fachada  oficina      sprites/fachada_oficina_p21                cores= 88 escuro=0.34 borda=1.00 denso=0.31
+DESTOA  fachada  padaria      sprites/oficio_rua_pao_quente              cores= 21 escuro=0.00 borda=0.00 denso=0.78
+DESTOA  fachada  ruina        sprites/ruina_f2                           cores= 20 escuro=0.00 borda=0.88 denso=0.65
+DESTOA  fachada  secagem      sprites/galpao_enseada_fibras              cores= 13 escuro=0.00 borda=0.00 denso=0.84
+DESTOA  fachada  tinturaria   sprites/fachada_casad_tinturaria_cabo_empena cores= 15 escuro=0.00 borda=0.22 denso=0.80
+DESTOA  fachada  trancado     sprites/trancaria_enseada_fibras           cores= 10 escuro=0.00 borda=0.00 denso=0.86
+DESTOA  interior celeiro      sprites/interior_celeiro_f1                cores= 25 escuro=0.00 borda=0.06 denso=0.86
+DESTOA  interior estufa       sprites/interior_estufa_f1                 cores= 30 escuro=0.00 borda=0.96 denso=0.85
+DESTOA  interior mercearia    sprites/interior_mercearia_f1              cores= 44 escuro=0.03 borda=0.05 denso=0.48
+DESTOA  interior oficina      sprites/interior_oficina_f1                cores= 54 escuro=0.04 borda=0.31 denso=0.44
+DESTOA  interior remendos     sprites/abrigo_pescadores                  cores= 26 escuro=0.00 borda=0.98 denso=0.91
+DESTOA  interior secagem      sprites/ventilado_enseada_fibras           cores= 14 escuro=0.00 borda=0.97 denso=0.87
+DESTOA  interior teo          sprites/interior_teo_f1                    cores= 44 escuro=0.01 borda=0.00 denso=0.61
+DESTOA  interior tinturaria   sprites/interior_tinturaria_cabo           cores= 23 escuro=0.00 borda=0.97 denso=0.91
+DESTOA  interior trancado     sprites/saleta_enseada_fibras              cores= 22 escuro=0.00 borda=0.97 denso=0.92
+TRACO: 21 arte(s) destoante(s) da casa_d

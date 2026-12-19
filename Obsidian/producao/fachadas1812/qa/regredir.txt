@@ -1,0 +1,9 @@
+SENTIDOS 20
+PISTAS_ILHA checks=214 falhas=0
+MATA_BAOBAS_OK
+COMPOSICAO_VILA_OK
+APOIO_CENARIO_OK
+ESTACOES_MUNDO_OK
+CENTRO_ILHA travessias=120 passos=5760 laterais=24 retomadas=8 falhas=0
+VALE_ILHA casos=292 falhas=0
+Safra e HUD 2318 verificações, 0 erros

@@ -13,6 +13,8 @@ var terreiro := preload("res://scripts/world/terreiro_view.gd").new()
 var fixas: Array[Node2D] = []
 var _aberta := false
 var _batente: Sprite2D
+var _acesso_celeiro: Array[Sprite2D] = []
+var _barro := {}
 
 # Composição aprovada para teste na revisão 5b47f45. Só madeira e
 # palha do acervo ativo. Nenhum pixel da fachada rejeitada.
@@ -37,15 +39,15 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	cocho=Sprite2D.new()
 	cocho.texture=_madeira_cocho()
 	cocho.centered=false
-	cocho.position=Vector2(316,129)   # 3 px a esquerda: nao cobre mais o primeiro degrau da rampa da portinhola
-	cocho.offset=Vector2(-16,-14)
+	cocho.position=Vector2(316,130)   # 3 px a esquerda: nao cobre mais o primeiro degrau da rampa da portinhola
+	cocho.offset=Vector2(-16,-15) # ordenar à frente da fachada ampliada sem deslocar arte nem toque
 	cocho.modulate=Color(0.86,0.76,0.66)   # madeira/feno no tom das tabuas da casa_d
 	mundo.add_child(cocho)
 	fixas.append(cocho)
 	var miolo:=Rect2i(142,65,28,4)
 	var tx:=Art.tex("sprites/interior_celeiro_f1")
-	_parte(cocho,tx,miolo,Vector2(-14,-12)).self_modulate=Color(0.19,0.15,0.14)
-	racao_servida=_parte(cocho,tx,miolo,Vector2(-14,-12))
+	_parte(cocho,tx,miolo,Vector2(-14,-13)).self_modulate=Color(0.19,0.15,0.14)
+	racao_servida=_parte(cocho,tx,miolo,Vector2(-14,-13))
 	racao_servida.self_modulate=Color(1.0,0.86,0.58)   # feno/racao na paleta da casa_d (antes 1.26,1.07,0.62: amarelo saturado destoava)
 	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
 	# continua visível e a palha não avança sobre a trilha da esquerda.
@@ -54,13 +56,45 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	# Terra batida entre a pedra da coleta e a saída das aves. Passar
 	# apenas pelo chão existente e deixar livres pastagem e canteiros.
 	var piso := preload("res://scripts/world/piso_rural.gd").new()
-	var barro := {}
 	for chave in mats.praca:
-		barro[chave] = piso.leito(chave)
-	_piso(terreno,barro,[Vector2i(19,9),Vector2i(19,8),Vector2i(20,8),Vector2i(21,8),Vector2i(21,9),Vector2i(22,9)],lay).self_modulate.a = 0.58
-	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
+		_barro[chave] = piso.leito(chave)
+	_piso(terreno,_barro,[Vector2i(19,9),Vector2i(19,8),Vector2i(20,8),Vector2i(21,8),Vector2i(21,9),Vector2i(22,9)],lay).self_modulate.a = 0.58
+	# A entrada da horta em (8,11) era uma barra inteira de grama.
+	# A curva desgastada termina no limite da primeira fileira livre.
+	_piso(terreno,_barro,[Vector2i(8,10),Vector2i(8,11),Vector2i(9,11)],lay).self_modulate.a = 0.72
+	# Pedra só dos dois lados do portão. O intervalo sob a folha fica
+	# livre e o desvio ao sul não recebe obstáculo decorativo.
+	_piso(terreno,mats.praca,[Vector2i(18,10),Vector2i(20,10)],lay).self_modulate.a = 0.78
+	# Passos da estrada até o gado. Terra nas duas curvas de serviço,
+	# pedra na bifurcação mais movimentada. Nenhuma cerca no corredor.
+	var campina := [Vector2i(66,20),Vector2i(66,21),Vector2i(66,22),Vector2i(67,22),
+		Vector2i(68,22),Vector2i(73,21),Vector2i(73,22),Vector2i(74,22),Vector2i(75,22)]
+	_piso(terreno,_barro,campina,lay).self_modulate.a = 0.72
+	_piso(terreno,mats.praca,[Vector2i(65,20),Vector2i(66,20),Vector2i(66,21)],lay).self_modulate.a = 0.70
+	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
 	_piso(terreno,mats.praca,vila,lay)
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
+
+## Soleira de saída no lote efetivamente construído. Recalcula apenas
+## quando uma obra ou o mapa muda, inclusive ao trocar de partida.
+func entrada_celeiro(terreno: Node2D, mats: Dictionary, lay: Object) -> void:
+	for sp in _acesso_celeiro:
+		sp.hide()
+		sp.queue_free()
+	_acesso_celeiro.clear()
+	var p: Dictionary = lay.portal_sala("celeiro")
+	if p.is_empty() or _barro.is_empty():return
+	var entrada: Vector2i = p.retorno
+	var leste := entrada + Vector2i.RIGHT
+	var acesso := [entrada+Vector2i.DOWN,entrada,leste,leste+Vector2i.RIGHT]
+	# A lateral de terra sob as duas baias continua transitável.
+	for baia: Vector2i in [p.portas[0]+2*Vector2i.LEFT,p.portas[1]+2*Vector2i.RIGHT]:
+		acesso.append_array([baia,baia+Vector2i.DOWN])
+	var desgaste := _piso(terreno,_barro,acesso,lay)
+	desgaste.self_modulate.a = 0.78
+	var soleira := _piso(terreno,mats.praca,p.portas+[entrada],lay)
+	soleira.self_modulate.a = 0.94
+	_acesso_celeiro.assign([desgaste,soleira])
 
 ## Todas as casas recebem terra batida. As marcadas com true recebem pedra.
 ## Antes de ampliar a roça, o acesso fica entre a porteira e a cerca sul.

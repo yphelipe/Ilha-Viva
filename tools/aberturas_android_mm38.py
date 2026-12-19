@@ -39,7 +39,10 @@ def ensaiar():
     act=adb("shell","cmd","package","resolve-activity","--brief","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",pacote).decode().strip().splitlines()[-1]
     condicao(act.startswith(pacote+'/'),act)
     quadros=[]
-    for avatar,x in [('feminino',277),('masculino',481)]:
+    perfis = [('feminino',277),('masculino',481)]
+    if os.getenv("M09_SOLO") == "1":
+        perfis.insert(0, ("solo_m09", None))
+    for avatar,x in perfis:
         pasta=raiz/avatar
         pasta.mkdir(parents=True,exist_ok=True)
         adb("logcat","-c")
@@ -52,6 +55,12 @@ def ensaiar():
             raise RuntimeError('Não chegou à tela de criação')
         time.sleep(10)
         preparar(pasta)
+        if avatar == "solo_m09":
+            from solo_android_m09 import ensaiar_toque
+            ensaiar_toque(pasta, pacote)
+            adb("shell", "am", "force-stop", pacote)
+            adb("shell", "run-as", pacote, "mv", "files/save_slot1.json", "files/qa_solo_m09.json")
+            continue
         adb("shell","input","tap",x,390)
         time.sleep(3)
         perfil=foto(pasta,"perfil")

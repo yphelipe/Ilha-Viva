@@ -1,0 +1,14 @@
+casa_d 128 104 candidato A_casa_d 23f62bef91
+estufa_f3 90 68 candidato H1_estufa_f3 6f3d0daec6
+ruina_f2 90 74 candidato F_ruina_f2 01c508e32a
+casa_vila_b_f4 118 89 candidato H1_casa_vila_b_f4 eb6edbb4c5
+arco_praca_1712 80 56 integrado H4_arco_praca_1712 996f4aaab1
+oficio_encosta_trave 34 30 aprovado_em_cena H3_oficio_encosta_trave 5f17ba246b
+oficio_rota_brotos 24 24 aprovado_em_cena H3_oficio_rota_brotos 91e56ec759
+oficio_rota_pilar 9 44 aprovado_em_cena H3_oficio_rota_pilar 64106dfb37
+oficio_rota_regador 22 32 aprovado_em_cena H3_oficio_rota_regador 56dcbfc538
+oficio_rota_samambaia 40 40 aprovado_em_cena H3_oficio_rota_samambaia 9d0d68e04c
+oficio_rua_luzeiro 12 25 aprovado_em_cena H2_oficio_rua_luzeiro 518b807d0e
+oficio_rua_saca 22 24 aprovado_em_cena H2_oficio_rua_saca 2df8f6427c
+oficio_rua_safra 28 25 aprovado_em_cena H2_oficio_rua_safra 9de285c646
+oficio_rua_veio 44 12 aprovado_em_cena H2_oficio_rua_veio 221996dd80

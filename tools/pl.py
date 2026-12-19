@@ -11,6 +11,7 @@ LEDGER = ROOT / "ledger/pixellab_ledger.json"
 MANIFEST = ROOT / "godot/art/MANIFEST.json"
 BASE = "https://api.pixellab.ai/v2"
 RESERVA = 0.0
+TRAVA_DEBITOS = "Débitos PixelLab suspensos até nova autorização expressa de Yan."
 TOKEN_ENV = "PIXELLAB_HTTP_TOKEN1"
 
 
@@ -19,6 +20,9 @@ TOKEN_ENV = "PIXELLAB_HTTP_TOKEN1"
 def _request(path, data=None, method=None, json_body=False):
     if not path.startswith("/") or path.startswith("//"):
         raise ValueError("Endpoint PixelLab deve ser relativo a /v2")
+    # Uma chamada HTTP direta também passa pela trava. urllib assume POST se houver dados.
+    if (method or ("POST" if data is not None else "GET")).upper() != "GET" and debitos_suspensos(load_ledger()):
+        raise PermissionError(TRAVA_DEBITOS)
     token = os.environ.get(TOKEN_ENV)
     if not token or not token.isascii() or not token.isprintable() or " " in token:
         raise ValueError(f"{TOKEN_ENV} vazio ou invalido; revisar segredo HTTP")
@@ -57,8 +61,14 @@ def balance():
     return float(value)
 
 
+def debitos_suspensos(ledger):
+    """Só uma liberação explícita habilita novos débitos. Sem prazo nem gatilho de saldo."""
+    politica = ledger.get("politica_creditos", {})
+    return not isinstance(politica, dict) or politica.get("novos_debitos") is not True
+
+
 def saldo_integral(ledger):
-    """Os tetos numéricos ficam preservados para reproduzir as auditorias antigas."""
+    """Regime histórico das cotas para auditoria. A permissão de gasto é independente."""
     regra = ledger.get("politica_creditos", {})
     return (regra.get("modo") == "saldo_disponivel" and regra.get("autorizacao") == "Yan"
             and ledger.get("reserve") == 0)
@@ -118,6 +128,8 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     """Uma chamada paga sob trava. Devolve (ok, resposta, entrada). Chamadas sincronas (pixen) e com job (tileset/personagem) sao tratadas.
     MM06: (1) o corpo e VALIDADO (schema oficial + regras de familia, pl_metodo.validar) antes de qualquer outra coisa: erro = nada e pago;
     (2) DRY-RUN POR PADRAO: sem PL_GO=1 so mostra o corpo validado e o custo estimado (nenhuma chamada, nenhum gasto)."""
+    if os.environ.get("PL_GO") == "1" and debitos_suspensos(load_ledger()):
+        return False, {"trava": [TRAVA_DEBITOS]}, None
     import pl_metodo
     contexto = pl_metodo.contexto_geracao(entry_id, lot, category, path, familia)
     erros_metodo = pl_metodo.validar(path, body, familia, origens, contexto=contexto)
@@ -132,7 +144,7 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     if os.environ.get("PL_GO") != "1":
         resumo = {k: (v if not isinstance(v, (dict, list)) or len(json.dumps(v)) < 200 else "<%d bytes>" % len(json.dumps(v))) for k, v in body.items()}
         fonte = f" fonte_custo={pl_metodo.CUSTOS[custo_chave]['fonte']}" if custo_chave else ""
-        print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate}{fonte} (defina PL_GO=1 SO apos autorizacao explicita do Yan)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
+        print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate}{fonte} (validação local sem envio)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
         return False, {"dry_run": True}, None
     # Exclusão entre processos: não medir o delta de saldo de duas chamadas ao mesmo tempo.
     lock = LEDGER.with_name(LEDGER.name + ".paid.lock")
@@ -151,6 +163,8 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
 def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chave):
     import pl_metodo
     l = load_ledger()
+    if debitos_suspensos(l):
+        return False, {"trava": [TRAVA_DEBITOS]}, None
     regras = l["lots"].get(lot)
     erros = []
     if not regras or not regras.get("authorized") or not regras.get("aceite_yan") or regras.get("encerrado"):

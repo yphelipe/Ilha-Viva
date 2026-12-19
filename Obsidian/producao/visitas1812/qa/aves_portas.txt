@@ -1,0 +1,133 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PROPRIEDADE_19 alvos=20 trocas=24 falhas=0
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+M09_INICIO feminino historia (7, 9) fazenda sol
+PORTA cura (109, 18) retorno (109, 19) entrada (6, 9) sprite (1706.0, -90.0) alvo (46.0, 90.0) sombra (1752.0, 288.0)
+OITO_VISTA cura_sol (109, 19) 10:10 (1752.0, 318.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA cura_noite (109, 19) 20:50 (1752.0, 318.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA cura_arca (109, 19) 10:10 (1752.0, 318.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA cura_costas (109, 14) 10:10 (1752.0, 238.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS cura 0.31999999284744
+VISITA feminino cura (109, 18) → (6, 9) → (109, 19)
+PORTA estufim (30, 58) retorno (30, 59) entrada (8, 10) sprite (435.0, -84.0) alvo (53.0, 84.0) sombra (488.0, 928.0)
+OITO_VISTA estufim_sol (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_noite (30, 59) 20:50 (488.0, 958.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA estufim_plantada (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_enraizada (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_costas (30, 55) 10:10 (488.0, 894.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS estufim 0.31999999284744
+VISITA feminino estufim (30, 58) → (8, 10) → (30, 59)
+PORTA entreposto (82, 15) retorno (82, 16) entrada (5, 9) sprite (1266.0, -71.0) alvo (54.0, 71.0) sombra (1320.0, 240.0)
+OITO_VISTA entreposto_sol (82, 16) 10:10 (1320.0, 270.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA entreposto_noite (82, 16) 20:50 (1320.0, 270.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA entreposto_aguardando (82, 16) 10:10 (1320.0, 270.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA entreposto_costas (82, 12) 10:10 (1320.0, 206.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS entreposto 0.31999999284744
+VISITA feminino entreposto (82, 15) → (5, 9) → (82, 16)
+PORTA tinturaria (101, 41) retorno (101, 42) entrada (6, 8) sprite (1587.0, -40.0) alvo (37.0, 40.0) sombra (1648.0, 656.0)
+OITO_VISTA tinturaria_sol (101, 42) 10:10 (1624.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA tinturaria_noite (101, 42) 20:50 (1624.0, 686.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA tinturaria_vitrine (101, 42) 10:10 (1624.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+VISITA feminino tinturaria (101, 41) → (6, 8) → (101, 42)
+PORTA secagem (85, 41) retorno (85, 42) entrada (7, 8) sprite (1312.0, -69.0) alvo (56.0, 69.0) sombra (1372.0, 656.0)
+OITO_VISTA secagem_sol (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_noite (85, 42) 20:50 (1368.0, 686.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA secagem_umida (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_seca (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_costas (85, 36) 10:10 (1368.0, 590.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS secagem 1.0
+VISITA feminino secagem (85, 41) → (7, 8) → (85, 42)
+PORTA trancado (73, 47) retorno (73, 48) entrada (7, 8) sprite (1136.0, -86.0) alvo (40.0, 86.0) sombra (1196.0, 752.0)
+OITO_VISTA trancado_sol (73, 48) 10:10 (1176.0, 782.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA trancado_noite (73, 48) 20:50 (1176.0, 782.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA trancado_faixa (73, 48) 10:10 (1176.0, 782.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA trancado_costas (73, 41) 10:10 (1176.0, 670.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS trancado 1.0
+VISITA feminino trancado (73, 47) → (7, 8) → (73, 48)
+FACHADAS_OK feminino fotos=25
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M11_CRIAS alimentação, eclosão e crescimento legado sem carreira
+M11_AVE 0 (10, 4) Pipoca · vínculo 3 · falta ração
+M11_AVE 1 (11, 4) Canela · vínculo 3 · falta ração
+M11_AVE 4 (1, 3) Fubá · vínculo 3 · alimentada
+M11_AVE 5 (5, 4) Mel · vínculo 4 · alimentada
+M11_AVE 6 (9, 3) Nuvem · vínculo 3 · falta ração
+M11_AVE 2 (12, 4) Pérola · vínculo 4 · alimentada
+M11_AVE 3 (13, 4) Amora · vínculo 3 · alimentada
+M11_AVE 7 (14, 3) Jasmim · vínculo 3 · falta ração
+M09_REABRIU 11 aviario (14, 3) recarga=1 quadro=0
+M11_TERREIRO [0, 1, 2, 3, 4]
+M09_REABRIU 12 aviario (3, 4) recarga=2 quadro=0
+M11_NINHO +4 uma única vez
+M11_CRIACAO feminino aves=8 passos=258 toques=41 recargas=2
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+PORTA cura (109, 18) retorno (109, 19) entrada (6, 9) sprite (1706.0, -90.0) alvo (46.0, 90.0) sombra (1752.0, 288.0)
+OITO_VISTA cura_sol (109, 19) 10:10 (1752.0, 318.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA cura_noite (109, 19) 20:50 (1752.0, 318.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA cura_arca (109, 19) 10:10 (1752.0, 318.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA cura_costas (109, 14) 10:10 (1752.0, 238.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS cura 0.31999999284744
+VISITA masculino cura (109, 18) → (6, 9) → (109, 19)
+PORTA estufim (30, 58) retorno (30, 59) entrada (8, 10) sprite (435.0, -84.0) alvo (53.0, 84.0) sombra (488.0, 928.0)
+OITO_VISTA estufim_sol (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_noite (30, 59) 20:50 (488.0, 958.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA estufim_plantada (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_enraizada (30, 59) 10:10 (488.0, 958.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA estufim_costas (30, 55) 10:10 (488.0, 894.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS estufim 0.31999999284744
+VISITA masculino estufim (30, 58) → (8, 10) → (30, 59)
+PORTA entreposto (82, 15) retorno (82, 16) entrada (5, 9) sprite (1266.0, -71.0) alvo (54.0, 71.0) sombra (1320.0, 240.0)
+OITO_VISTA entreposto_sol (82, 16) 10:10 (1320.0, 270.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA entreposto_noite (82, 16) 20:50 (1320.0, 270.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA entreposto_aguardando (82, 16) 10:10 (1320.0, 270.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA entreposto_costas (82, 12) 10:10 (1320.0, 206.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS entreposto 0.31999999284744
+VISITA masculino entreposto (82, 15) → (5, 9) → (82, 16)
+PORTA tinturaria (101, 41) retorno (101, 42) entrada (6, 8) sprite (1587.0, -40.0) alvo (37.0, 40.0) sombra (1648.0, 656.0)
+OITO_VISTA tinturaria_sol (101, 42) 10:10 (1624.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA tinturaria_noite (101, 42) 20:50 (1624.0, 686.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA tinturaria_vitrine (101, 42) 10:10 (1624.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+VISITA masculino tinturaria (101, 41) → (6, 8) → (101, 42)
+PORTA secagem (85, 41) retorno (85, 42) entrada (7, 8) sprite (1312.0, -69.0) alvo (56.0, 69.0) sombra (1372.0, 656.0)
+OITO_VISTA secagem_sol (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_noite (85, 42) 20:50 (1368.0, 686.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA secagem_umida (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_seca (85, 42) 10:10 (1368.0, 686.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA secagem_costas (85, 36) 10:10 (1368.0, 590.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS secagem 1.0
+VISITA masculino secagem (85, 41) → (7, 8) → (85, 42)
+PORTA trancado (73, 47) retorno (73, 48) entrada (7, 8) sprite (1136.0, -86.0) alvo (40.0, 86.0) sombra (1196.0, 752.0)
+OITO_VISTA trancado_sol (73, 48) 10:10 (1176.0, 782.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA trancado_noite (73, 48) 20:50 (1176.0, 782.0) (0.8126, 0.6578, 0.6467, 1.0)
+OITO_VISTA trancado_faixa (73, 48) 10:10 (1176.0, 782.0) (1.0, 1.0, 1.0, 1.0)
+OITO_VISTA trancado_costas (73, 41) 10:10 (1176.0, 670.0) (1.0, 1.0, 1.0, 1.0)
+ATRAS trancado 1.0
+VISITA masculino trancado (73, 47) → (7, 8) → (73, 48)
+FACHADAS_OK masculino fotos=25
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M11_CRIAS alimentação, eclosão e crescimento legado sem carreira
+M11_AVE 0 (10, 4) Pipoca · vínculo 3 · falta ração
+M11_AVE 1 (11, 4) Canela · vínculo 3 · falta ração
+M11_AVE 4 (1, 3) Fubá · vínculo 3 · alimentada
+M11_AVE 5 (5, 4) Mel · vínculo 4 · alimentada
+M11_AVE 6 (9, 3) Nuvem · vínculo 3 · falta ração
+M11_AVE 2 (12, 4) Pérola · vínculo 4 · alimentada
+M11_AVE 3 (13, 4) Amora · vínculo 3 · alimentada
+M11_AVE 7 (14, 3) Jasmim · vínculo 3 · falta ração
+M09_REABRIU 11 aviario (14, 3) recarga=1 quadro=0
+M11_TERREIRO [0, 1, 2, 3, 4]
+M09_REABRIU 12 aviario (3, 4) recarga=2 quadro=0
+M11_NINHO +4 uma única vez
+M11_CRIACAO masculino aves=8 passos=258 toques=41 recargas=2

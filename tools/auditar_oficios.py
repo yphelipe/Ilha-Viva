@@ -11,14 +11,39 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIBOS = ROOT / "ledger" / "oficios_exclusivos"
+# Os 202 usos originais continuam auditáveis. Só estas peças podem migrar
+# para fora do jogo na troca das fachadas, sem apagar a aprovação histórica.
+ARQUIVAVEIS = {
+    "H2_oficio_rua_pao_quente", "H2_oficio_rua_ceramica",
+    "H2_oficio_rua_pedra", "H3_oficio_serra_melaria",
+}
+ARQUIVO = "arquivados/oficios_exclusivos/"
 
 
 def ler(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def inventario(manifesto):
+    arquivados = set()
+    for key, a in manifesto.items():
+        if not key.startswith(ARQUIVO):
+            continue
+        nome = key.removeprefix(ARQUIVO)
+        assert a["ledger_id"] in ARQUIVAVEIS and nome == a["ledger_id"].split("_", 1)[1]
+        assert a["status"] == "aprovado_em_cena" and a["retirado_em"] == "fachadas1812"
+        assert a["file"] == f"art_arquivados/oficios_exclusivos/{nome}.png"
+        assert "sprites/" + nome not in manifesto and not (ROOT / f"godot/art/sprites/{nome}.png").exists()
+        arquivados.add(nome)
+    fontes = {"res://art/"+k+".png" for k, a in manifesto.items()
+              if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
+    assert len(fontes) + len(arquivados) == 202
+    return fontes, arquivados
+
+
 def verificar():
     manifesto = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
+    fontes, arquivados = inventario(manifesto)
     ledger = ler(ROOT / "ledger/pixellab_ledger.json")
     salas = ler(ROOT / "tools/oficios_exclusivos.json")
     pedidos = {}
@@ -56,7 +81,10 @@ def verificar():
         assert e["job_id"] == ativo["pixellab_job"] == chave + ":sync"
         png = ROOT / ativo["file"]
         if ativo["status"] == "aprovado_em_cena":
-            assert png.parent == ROOT / "godot/art/sprites"
+            prefixo = ARQUIVO if png.stem in arquivados else "sprites/"
+            assert manifesto[prefixo + png.stem] is ativo
+            if prefixo == "sprites/":
+                assert png.parent == ROOT / "godot/art/sprites"
             assert ativo["comparacao_stardew"]["veredito"] == "comparavel"
         else:
             diretorio = {"rejeitado": "art_rejeitados", "candidato": "art_candidatos"}[ativo["status"]]
@@ -73,6 +101,7 @@ def verificar():
         custo[e["lot"]] += e["actual"]
         por_sala[chave.split("_")[2]] += 1
     assert not pedidos and anterior >= ledger["reserve"]
+    print("OFICIOS_ACERVO", len(fontes), "no jogo,", len(arquivados), "arquivadas")
     print("OFICIOS_OK", len(hashes), "PNGs", dict(por_sala), dict(custo), "saldo após lote", round(anterior, 1))
 
 
@@ -96,14 +125,15 @@ def pacote(arquivo):
     from zipfile import ZipFile
     from auditar_tinturaria_apk import resolver
     m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
-    fontes = {"res://art/"+k+".png" for k, a in m.items()
-              if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
-    assert len(fontes) == 202
+    fontes, arquivados = inventario(m)
     resumo = {}
     with ZipFile(arquivo) as z:
         imports = {"res://" + k[7:-7] for k in z.namelist()
                    if k.startswith("assets/art/sprites/oficio_") and k.endswith(".png.import")}
         assert imports == fontes, imports ^ fontes
+        for nome in arquivados:
+            prefixo = f"assets/.godot/imported/{nome}.png-"
+            assert not any(k.startswith(prefixo) and k.endswith(".ctex") for k in z.namelist()), nome
         for res in sorted(fontes):
             for nome, digest in resolver(z, res).items():
                 assert digest not in resumo

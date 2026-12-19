@@ -1,0 +1,42 @@
+p.masculino.1
+LEGADO19_ABRIU masculino toque masculino_oficina oficina pe=(200.0, 90.5) sha256=5e96ec68ba0adae1c6e3b0da2100af09968e2a41f5b97e06faa987f65bd07245
+M09_REABRIU 618 casa (3, 6) recarga=1 quadro=0
+M12_PERCURSO_OK masculino base=true quadros=0
+
+p.masculino.0
+LEGADO19_ABRIU masculino toque masculino_oficina oficina pe=(200.0, 90.5) sha256=5e96ec68ba0adae1c6e3b0da2100af09968e2a41f5b97e06faa987f65bd07245
+M09_REABRIU 618 casa (3, 6) recarga=1 quadro=0
+M12_ALA masculino toque guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=2 quadro=0
+LEGADO19_ABRIU masculino toque masculino_paga oficina pe=(200.0, 90.5) sha256=d55b4805dce5453e00a4ba3909a890902bcbe2545fe0bba034a023951e548b1b
+LEGADO19_ABRIU masculino toque masculino_entregue casa pe=(56.0, 110.0) sha256=ea83d4ef7a8a670ef672f8309bc54b5acb08a1e9045982bf1312b4d8c8fcc214
+M12_LEGADO_OK masculino paga e entregue
+M12_PERCURSO_OK masculino base=false quadros=0
+
+fam.masculino.toque
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+M09_REABRIU 12 casa (3, 6) recarga=1 quadro=0
+M09_REABRIU 12 casa (18, 5) recarga=2 quadro=0
+M12_TEO 395 (6, 8)
+M12_TEO 480 (108, 10)
+M12_TEO 730 (108, 10)
+M12_TEO 1150 (10, 6)
+M12_TEO 1250 (10, 6)
+M12_TEO 1300 (6, 5)
+M12_FAMILIA_OK masculino toque horas=6 recargas=2
+
+fam.masculino.analogico
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+M09_REABRIU 12 casa (3, 6) recarga=1 quadro=0
+M09_REABRIU 12 casa (18, 5) recarga=2 quadro=0
+M12_TEO 395 (6, 8)
+M12_TEO 480 (108, 10)
+M12_TEO 730 (108, 10)
+M12_TEO 1150 (10, 6)
+M12_TEO 1250 (10, 6)
+M12_TEO 1300 (6, 5)
+M12_FAMILIA_OK masculino analogico horas=6 recargas=2
+
+matriz_lar_m12.masculino
+M09_INICIO masculino vida_livre (7, 9) fazenda sol
+M12_MATRIZ_OK masculino combinacoes=12 celulas=192 oclusoes=69

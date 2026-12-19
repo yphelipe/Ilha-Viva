@@ -1,0 +1,75 @@
+{
+  "alterados": [
+    "META-INF/ANDROIDD.RSA",
+    "META-INF/ANDROIDD.SF",
+    "META-INF/MANIFEST.MF",
+    "assets/.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn",
+    "assets/.godot/uid_cache.bin",
+    "assets/assets.sparsepck",
+    "assets/data/farm_layout.json",
+    "assets/data/projetos_propriedade.json",
+    "assets/scripts/main.gdc",
+    "assets/scripts/sim/aves.gdc",
+    "assets/scripts/sim/farm_sim.gdc",
+    "assets/scripts/sim/primeiros_oficios.gdc",
+    "assets/scripts/world/aviario_view.gdc",
+    "assets/scripts/world/encosta_view.gdc",
+    "assets/scripts/world/fibras_view.gdc",
+    "assets/scripts/world/fornada_view.gdc",
+    "assets/scripts/world/gradacao.gdc",
+    "assets/scripts/world/luz_oficios.gdshader",
+    "assets/scripts/world/luz_varanda.gdc",
+    "assets/scripts/world/quadra_vila.gdc",
+    "assets/scripts/world/rota_view.gdc",
+    "assets/scripts/world/sombra.gdc",
+    "assets/scripts/world/tinturaria_view.gdc",
+    "assets/scripts/world/world_view.gdc"
+  ],
+  "delta_bytes": 20667,
+  "delta_comprimido_por_extensao": {
+    ".MF": 83,
+    ".RSA": 1,
+    ".SF": 82,
+    ".bin": 29,
+    ".gdc": 20518,
+    ".gdshader": 143,
+    ".json": 3,
+    ".remap": 63,
+    ".sparsepck": 164
+  },
+  "delta_pct": 0.04931,
+  "f8f34581": {
+    "bytes": 41932343,
+    "sha256": "7b7aada798c7e8ec5b9bae6f7f1e20f65e10e55a1569d899d39e1fccdc119ff1"
+  },
+  "fb2e80cb": {
+    "bytes": 41911676,
+    "sha256": "d9d3b2a65f257d1575caf60659d8744da71466f4fde1e9a47afa56ca282235fa"
+  },
+  "iguais_sha256": {
+    "": 1,
+    ".arsc": 1,
+    ".bin": 1,
+    ".binary": 1,
+    ".cfg": 1,
+    ".ctex": 1370,
+    ".dex": 14,
+    ".gdc": 176,
+    ".import": 1426,
+    ".json": 39,
+    ".kotlin_builtins": 8,
+    ".oggvorbisstr": 12,
+    ".png": 15,
+    ".remap": 192,
+    ".sample": 44,
+    ".so": 2,
+    ".svg": 1,
+    ".webp": 24,
+    ".xml": 31
+  },
+  "novos": [
+    "assets/scripts/world/fachadas_propriedade.gd.remap",
+    "assets/scripts/world/fachadas_propriedade.gdc"
+  ],
+  "origem": "exportações locais ARM64 debug assinadas, não são os artefatos de Actions"
+}

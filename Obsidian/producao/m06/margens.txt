@@ -1,0 +1,9 @@
+CIRCUITO_M06 feminino alta=false hora=11:20 volta=(7, 9) passos=1263 lancamentos=2
+CIRCUITO_M06 masculino alta=false hora=11:20 volta=(7, 9) passos=1263 lancamentos=2
+BORDAS_M06 alta=false lancamentos=927 { "lagoa_fazenda": 21, "mar_sul": 844, "olho_agua": 14, "riacho_mata": 48 }
+APOIOS_M06 alta=false ancoras=9 pontas={ 184.0: 3, 280.0: 3, 904.0: 3, 968.0: 3 }
+CIRCUITO_M06 feminino alta=true hora=17:20 volta=(7, 9) passos=1263 lancamentos=2
+CIRCUITO_M06 masculino alta=true hora=17:20 volta=(7, 9) passos=1263 lancamentos=2
+BORDAS_M06 alta=true lancamentos=928 { "lagoa_fazenda": 21, "mar_sul": 845, "olho_agua": 14, "riacho_mata": 48 }
+APOIOS_M06 alta=true ancoras=9 pontas={ 184.0: 3, 280.0: 3, 904.0: 3, 968.0: 3 }
+MARGENS_M06_OK avatares=2 mares=2 voltas=4 quadros=5052

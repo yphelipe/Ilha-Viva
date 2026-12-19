@@ -2,6 +2,15 @@ shader_type canvas_item;
 // Luz incidente na superfície PixelLab do cômodo. Não cria contorno,
 // cobertura, cor sólida, textura de efeito nem pixels fora da sala.
 uniform bool maquina = false;
+uniform bool camadas = false;
+varying vec2 posicao_sala;
+
+void vertex() {
+	// A luz de uma janela atravessa fundo, piso recortado e móveis
+	// no mesmo eixo. O UV de cada Sprite2D recomeçaria junto à peça.
+	posicao_sala = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
 uniform vec2 corpo = vec2(-100.0);
 uniform vec4 abertura_a;
 uniform vec4 abertura_b;
@@ -24,7 +33,7 @@ float abertura(vec2 p, vec4 janela) {
 }
 
 void fragment() {
-	vec2 p = floor(UV / TEXTURE_PIXEL_SIZE);
+	vec2 p = floor(camadas ? posicao_sala : UV / TEXTURE_PIXEL_SIZE);
 	if (maquina) {
 		// Transparência de oclusão só na interseção com o corpo. O pé
 		// e as laterais da moega continuam opacos durante a travessia.

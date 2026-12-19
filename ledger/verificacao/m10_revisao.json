@@ -1,0 +1,191 @@
+[
+ {
+  "id": "H4_celeiro_empena_m10",
+  "job_id": "645c7930-bf8e-45dc-8ba0-5075fb874b6f",
+  "status": "settled",
+  "created": "2026-12-17T19:29:42.886673+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "4888512d76639396285dc53dd19c0a7f8ff8c266095a04395b4ea5e44f767c57",
+  "actual": 6.0,
+  "balance_before": 152.6,
+  "balance_after": 146.6,
+  "usage": {
+   "type": "generations",
+   "generations": 6.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/celeiro_empena_m10.png",
+   "sha256": "499eefba42115b81e652638edab9edc5e350252ea7a30b436a04cd37f2c5e985",
+   "w": 144,
+   "h": 88,
+   "status": "candidato"
+  },
+  "jogo": {
+   "file": "godot/art/sprites/celeiro_m10.png",
+   "sha256": "499eefba42115b81e652638edab9edc5e350252ea7a30b436a04cd37f2c5e985",
+   "w": 144,
+   "h": 88,
+   "status": "integrado"
+  }
+ },
+ {
+  "id": "H4_zebu_tres_m10",
+  "job_id": "2bce9d73-23b1-40d6-909d-7c20867b8871",
+  "status": "settled",
+  "created": "2026-12-17T19:30:48.499169+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "6a08188c8f6c4c7fb1c9e1a7c7a17d13c98afd8ff959c51612aa4a4887ac9435",
+  "actual": 5.0,
+  "balance_before": 146.6,
+  "balance_after": 141.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/zebu_tres_m10.png",
+   "sha256": "c41236325f72075a05505bb4af0568532d360205bc79d4d79ac7f39cda56d453",
+   "w": 96,
+   "h": 32,
+   "status": "rejeitado"
+  }
+ },
+ {
+  "id": "H4_zebu_perfil_m10",
+  "job_id": "9541b03f-8527-4e55-94a5-31ab76b29f7e",
+  "status": "settled",
+  "created": "2026-12-17T19:32:00.062781+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "457c49b858e37d99860d49954faf52ca8f8e467db8ca3fb7785933d01b7a43e7",
+  "actual": 5.0,
+  "balance_before": 141.6,
+  "balance_after": 136.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/zebu_perfil_m10.png",
+   "sha256": "1f9a9c28d5ab96313a9f1566b5cb5babec59687fd16e004da8efd82e3d8e0270",
+   "w": 32,
+   "h": 28,
+   "status": "candidato"
+  },
+  "jogo": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_east.png",
+   "sha256": "68a79cdfe6c8e90090d9327b760f1235c1e95d9e31b3814aceed7430053c9896",
+   "w": 48,
+   "h": 48,
+   "status": "integrado"
+  }
+ },
+ {
+  "id": "H4_feno_baia_m10",
+  "job_id": "84840013-27af-4c22-b51a-3bdcc34a4351",
+  "status": "settled",
+  "created": "2026-12-17T19:33:56.491291+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "c79b8b052e7306076ffd3c165474280ba3dd915f25385bf548a3ed2a27831f0d",
+  "actual": 5.0,
+  "balance_before": 136.6,
+  "balance_after": 131.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/feno_baia_m10.png",
+   "sha256": "15f2bc4d1a30ad4909ecdfe1ff5374f0e8c6ccf34957cdf962f10892ae60b086",
+   "w": 24,
+   "h": 24,
+   "status": "candidato"
+  },
+  "jogo": {
+   "file": "godot/art/sprites/feno_baia_m10.png",
+   "sha256": "15f2bc4d1a30ad4909ecdfe1ff5374f0e8c6ccf34957cdf962f10892ae60b086",
+   "w": 24,
+   "h": 24,
+   "status": "integrado"
+  }
+ },
+ {
+  "id": "H4_zebu_frente_m10",
+  "job_id": "55ae1a1c-4f26-4b50-9886-8d370bbb8ab4",
+  "status": "settled",
+  "created": "2026-12-17T19:34:45.129162+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "31823f21703e5e5aef6f95eb04634b010fcd1b5a83e9d574005b932c7e316313",
+  "actual": 5.0,
+  "balance_before": 131.6,
+  "balance_after": 126.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/zebu_frente_m10.png",
+   "sha256": "afddeef7a710641b0f73f258d9594aaf7c92deb6a9e719b78f4ffc01e57b8349",
+   "w": 24,
+   "h": 28,
+   "status": "candidato"
+  },
+  "jogo": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_south.png",
+   "sha256": "16d77be7c61b2f436d5b9a5112a7acb618da8701045a5828c9ca8bd4fc75325d",
+   "w": 48,
+   "h": 48,
+   "status": "integrado"
+  }
+ },
+ {
+  "id": "H4_zebu_dorso_m10",
+  "job_id": "1e4c26af-637a-4f83-8b20-de602a9d56a6",
+  "status": "settled",
+  "created": "2026-12-17T19:36:05.628159+00:00",
+  "endpoint": "/create-image-pro-flash",
+  "request_sha256": "d3b912290e9ce210200a113ed0f33ab42ab321321cafd845de8a7b0f52811735",
+  "actual": 5.0,
+  "balance_before": 126.6,
+  "balance_after": 121.6,
+  "usage": {
+   "type": "generations",
+   "generations": 5.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/zebu_dorso_m10.png",
+   "sha256": "6a720d3b95753439d15c4336f4799bb18e9315d85f14215719060430a72cbb32",
+   "w": 24,
+   "h": 28,
+   "status": "rejeitado"
+  }
+ },
+ {
+  "id": "H4_zebu_norte_m10",
+  "job_id": "H4_zebu_norte_m10:sync",
+  "status": "settled",
+  "created": "2026-12-17T19:37:13.785868+00:00",
+  "endpoint": "/create-image-pixen",
+  "request_sha256": "f785d7cf528338c94d6ef947085c368a43657fb29a6b702e5a3faedeb047604a",
+  "actual": 1.0,
+  "balance_before": 121.6,
+  "balance_after": 120.6,
+  "usage": {
+   "type": "generations",
+   "generations": 1.0
+  },
+  "original": {
+   "file": "art_candidatos/m10/zebu_norte_m10.png",
+   "sha256": "dcdd320a887ad398a2104c8e9b28cf1ce2d77d842bbfc91b3723835a3e874ff3",
+   "w": 28,
+   "h": 28,
+   "status": "candidato"
+  },
+  "jogo": {
+   "file": "godot/art/animals/zebu_m10/Idle_rotations_north.png",
+   "sha256": "4ee4b73cf85ab67d37b212c2da23d30677e408a64d4744677d7616a48c53ee8a",
+   "w": 48,
+   "h": 48,
+   "status": "integrado"
+  }
+ }
+]

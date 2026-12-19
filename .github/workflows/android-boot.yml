@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/primeira-pescaria-galinheiro', 'novo-rpg/rota-vila-foz-encosta', 'novo-rpg/alas-vila-revisao', 'novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras', 'novo-rpg/caminho-dos-pescadores', 'novo-rpg/padaria-moinho', 'novo-rpg/encosta-baunilha']
+    branches: ['codex/producao-ilha-viva', 'novo-rpg/primeira-pescaria-galinheiro', 'novo-rpg/rota-vila-foz-encosta', 'novo-rpg/alas-vila-revisao', 'novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras', 'novo-rpg/caminho-dos-pescadores', 'novo-rpg/padaria-moinho', 'novo-rpg/encosta-baunilha']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
         with: { packages: 'platform-tools platforms;android-35 build-tools;35.0.0' }
       - name: Testar medição de APK e comparação com a MM48
         run: python -B tools/test_apk_mm49.py
+      - name: "M09 | Prova da célula, imagem e custos do cultivo"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: python -B tools/test_solo_android_m09.py
       - name: Godot e templates
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -49,10 +52,81 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' boot_out/import.log; then exit 1; fi
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
+          echo "::notice title=APK ARM64::$(stat -c %s dist/Fazenda.apk) bytes SHA256 $(sha256sum dist/Fazenda.apk | cut -d' ' -f1)"
           python -B tools/medir_apk_mm45.py dist/Fazenda.apk --codigo HEAD --aviso > boot_out/medidas.json
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: "M10 | Conferir remaps, pixels e SHA-256 das texturas do APK"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          python -B tools/test_texturas_m10.py
+          python -B tools/texturas_m10.py dist/Fazenda.apk boot_out/texturas-m10.json
+          python -B tools/texturas_ilha1712.py dist/Fazenda.apk boot_out/texturas-ilha1712.json
+      - name: "Fachadas | Conferir CTEX, recibos e identificadores contra f97adef9"
+        if: github.ref_name == 'codex/producao-ilha-viva' && contains(github.event.head_commit.message, '[fachadas-1812]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B tools/test_texturas_fachadas1812.py
+          base="$RUNNER_TEMP/codex-f97adef9"
+          gh run download 50170598778 -n Fazenda-APK-Android-boot-validado -D "$base"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+          python -B tools/texturas_fachadas1812.py "$base/Fazenda.apk" dist/Fazenda.apk boot_out/texturas-fachadas1812.json
+      - name: "M05 | Comparar pacote da produção com a base assinada do PR 40"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$RUNNER_TEMP/claude-c97ece33"
+          if gh run download 49917401211 -n Fazenda-APK-debug -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk
+          else
+            echo "::warning::APK c97ece33 indisponível. O tamanho do ZIP não mede o APK."
+          fi
+          base="$RUNNER_TEMP/codex-423c171e"
+          if gh run download 49929176436 -n Fazenda-APK-Android-boot-validado -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --m08
+          else
+            echo "::warning::Base M08 indisponível. Medir separadamente."
+          fi
+          base="$RUNNER_TEMP/codex-d45bd058"
+          if gh run download 49969594804 -n Fazenda-APK-Android-boot-validado -D "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+            python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --m09
+          else
+            echo "::warning::APK d45bd058 indisponível. Comparar tamanho físico com o registro assinado de 41.748.039 bytes."
+          fi
+      # Separar os avisos das bases antigas para o GitHub também exibir
+      # a medição das texturas e a comparação com o APK anterior da M09.
+      - name: "M09 | Verificar importações e comparar com 0e7bbce1"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$RUNNER_TEMP/codex-0e7bbce1"
+          gh run download 50042381749 -n Fazenda-APK-Android-boot-validado -D "$base"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base/Fazenda.apk"
+          python -B tools/medida_producao_m05.py "$base/Fazenda.apk" dist/Fazenda.apk --revisao
+      - name: "M09 | Preparar a mesma carreira para os dois APKs"
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          set -euo pipefail
+          export ROTA_AVATAR=masculino XDG_DATA_HOME="$RUNNER_TEMP/partida-m09"
+          mkdir -p "$RUNNER_TEMP/entrada-m09" "$XDG_DATA_HOME"
+          export M09_PERF_SLOT="$RUNNER_TEMP/entrada-m09/roca.json"
+          sha256sum dist/Fazenda.apk | cut -d' ' -f1 > "$RUNNER_TEMP/entrada-m09/sha256.txt"
+          timeout 240 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/perf_android_m09_slot.gd" 2>&1 | tee boot_out/partida-m09.log
+          grep -qx PERF_M09_SLOT_OK boot_out/partida-m09.log
+          if grep -E 'SCRIPT ERROR|ERROR:' boot_out/partida-m09.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'codex/producao-ilha-viva'
+        with:
+          name: M09-entrada-desempenho
+          path: ${{ runner.temp }}/entrada-m09/
+          if-no-files-found: error
       - name: Arquitetura da vila em carreira livre
         if: github.ref_name == 'novo-rpg/alas-vila-revisao' || github.ref_name == 'novo-rpg/rota-vila-foz-encosta' || github.ref_name == 'novo-rpg/primeira-pescaria-galinheiro'
         run: |
@@ -254,7 +328,9 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
-            MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            M08_MAPA=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} M09_SOLO=${{ github.ref_name == 'codex/producao-ilha-viva' && '1' || '0' }} MM60_VIGIA=1 bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+            if [ "$GITHUB_REF_NAME" = "codex/producao-ilha-viva" ]; then grep -qx ANDROID_MAPA_M08_OK boot_out/android/percurso.log; fi
+            if [ "$GITHUB_REF_NAME" = "codex/producao-ilha-viva" ]; then grep -q '^ANDROID_SOLO_M09_OK masculino ' boot_out/android/percurso.log && grep -q '^ANDROID_SOLO_M09_OK feminino ' boot_out/android/aberturas.log; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/g2b-quadra-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/g2-integracao-vila" ] || [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cestos-da-mare" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/praca.json" boot_out/android; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-cabo-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/cabo.json" boot_out/android --cabo; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/experimento-oficio-das-flores" ]; then python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/oficio.json" boot_out/android --oficio; fi
@@ -280,6 +356,11 @@ jobs:
           if test -s boot_out/android/memoria.txt; then
             awk '/TOTAL PSS:/ {print "::notice title=PSS em KiB::" $3; exit}' boot_out/android/memoria.txt
           fi
+          for log in boot_out/android/{percurso,aberturas}.log; do
+            if test -f "$log"; then
+              awk '/^ANDROID_LEITURA_PARADA /{print "::" ($4>=6000?"warning":"notice") " title=Parada " FILENAME "::gesto_ms=" $2 " leituras=" $3 " espera_log_ms=" $4 " sinais=" $5}' "$log"
+            fi
+          done
           if test -f boot_out/android/percurso.log; then
             grep -m2 -E '^(AssertionError|RuntimeError|TimeoutError):' boot_out/android/percurso.log | cut -c1-130 | sed 's/^/::notice title=Falha no percurso::/' || true
             awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO|VIGIA|PAINEL|PERFIL) [a-z0-9_]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
@@ -294,6 +375,23 @@ jobs:
           if test -f boot_out/android/percurso.log; then
             awk '/^ANDROID_(CENA [a-z_]+ [0-9]+ [0-9]+|CULTIVO_OK)$/ {etapa=$0} END {if (etapa) print "::notice title=Última etapa::" etapa}' boot_out/android/percurso.log
           fi
+      - name: M09 | Evidência dos dois canteiros no APK
+        if: always() && github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          for log in boot_out/android/{percurso,aberturas}.log; do
+            if test -f "$log"; then
+              grep '^ANDROID_SOLO_M09_OK ' "$log" | sed 's/^/::notice title=Android M09::/' || true
+              grep -m2 -E '^(AssertionError|RuntimeError|TimeoutError|KeyError|IndexError):' "$log" | cut -c1-180 | sed 's/^/::notice title=Erro Android M09::/' || true
+            fi
+          done
+      - name: M08 | Evidência de toque no pacote
+        if: always() && github.ref_name == 'codex/producao-ilha-viva'
+        run: |
+          if grep -qx ANDROID_MAPA_M08_OK boot_out/android/percurso.log; then
+            echo "::notice title=Android M08::Modo avião, jogo, mapa, mercearia, dois níveis de zoom, retorno, Vigia e troca de guia confirmados."
+          elif [ -f boot_out/android/percurso.log ]; then
+            tail -n 8 boot_out/android/percurso.log | while read -r linha; do echo "::warning::$linha"; done
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-boot-evidencias, path: boot_out/ }
@@ -305,3 +403,212 @@ jobs:
     uses: ./.github/workflows/marcha-mirante.yml
     with:
       candidata: true
+  carreiras_m10:
+    if: github.ref_name == 'codex/producao-ilha-viva' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android-boot]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      GODOT_VERSION: 4.6.3-stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importar o jogo com a mesma versão da exportação
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" --headless --path godot --import
+      - name: Duas partidas novas até o pasto, mais limites de compra e de animação
+        run: |
+          set -eo pipefail
+          M10_SLOTS="$RUNNER_TEMP/slots" xvfb-run -a bash tools/qa_animais_m10.sh 2>&1 | tee "$RUNNER_TEMP/m10.log"
+      - if: always()
+        run: |
+          grep -E '^(ESTADO_ANIMAIS_M10_OK|OTIMIZA_M10_OK|CORREDOR_M10_OK|M10_MARCHA_OK|CELEIRO_M10_OK|ROTINA_M10_OK|LOTACAO_M10_OK|M10_(CARREIRA_OK|ANIMAIS|VITRINE_OK|RECOLHER_OK)|SCRIPT ERROR|ERROR:)' "$RUNNER_TEMP/m10.log" | tail -34 | sed 's/^/::notice title=Godot M10::/' || true
+      - name: "M12 | Cinco obras, prato e recarga pelos controles"
+        run: |
+          set -eo pipefail
+          for a in feminino masculino; do
+            export XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR="$a" ROTA_CONTROLE=analogico
+            export SAVES19="$PWD/tools/partidas_m12/$a" M10_SLOTS="$RUNNER_TEMP/slots"
+            timeout 360 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/lar_m12.gd" 2>&1 | tee lar.log
+            grep -E "^M12_OK $a .*recargas=15 " lar.log
+            if grep -E 'SCRIPT ERROR|ERROR:' lar.log; then exit 1; fi
+            echo "::notice title=Casa e cozinha::$(grep '^M12_OK ' lar.log)"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
+  animais_m10:
+    needs: [boot, carreiras_m10]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          python -m pip install Pillow
+          python -B tools/test_animais_android_m10.py
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platform-tools' }
+      - uses: actions/download-artifact@v4
+        with: { name: M10-carreiras, path: slots }
+      - uses: actions/download-artifact@v4
+        with: { name: Fazenda-APK-Android-boot-validado, path: apk }
+      - name: Preparar o emulador de compra e entrega
+        run: |
+          mkdir -p saida
+          if test -c /dev/kvm; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+          fi
+      - name: "M10 | Lúcia, cancelamento, compra, recargas e entrega nos dois jogos"
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 2
+          ram-size: 3072M
+          emulator-options: -no-snapshot-load -no-snapshot-save -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          disable-linux-hw-accel: auto
+          emulator-boot-timeout: 1200
+          script: |
+            adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
+            adb shell cmd connectivity airplane-mode enable
+            python3 -B tools/animais_android_m10.py apk/Fazenda.apk slots saida/animais > saida/log 2>&1
+            python3 -B tools/lar_android_m12.py slots saida/lar > saida/lar.log 2>&1
+      - name: "M12 | Trajeto contínuo no mesmo slot e gravação do AVD"
+        if: always()
+        run: |
+          if test -f saida/lar.log; then
+            grep -E '^M12_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12::/' || true
+            tail -9 saida/lar.log | cut -c1-360 | sed 's/%/%25/g;s/^/::notice title=Rota M12::/'
+            find saida/lar -name '*.mp4' -printf '::notice title=Vídeo AVD::%p %s bytes\n'
+          fi
+      - name: Resumo da validação no aparelho emulado
+        if: always()
+        run: |
+          if test -f saida/animais/avisos.txt; then sed 's/^/::notice title=Android M10::/' saida/animais/avisos.txt; fi
+          if test -f saida/log; then tail -12 saida/log | cut -c1-360 | sed 's/%/%25/g;s/^/::notice title=Percurso M10::/'; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: animais-M10-Android, path: saida/ }
+  perfil_m10:
+    # Um ensaio do coletor pode usar o pacote já validado, sem repetir o boot
+    # nem confundir uma nova exportação com o APK distribuído da M10.
+    if: >-
+      (!cancelled()) && github.ref_name == 'codex/producao-ilha-viva' &&
+      (needs.boot.result == 'success' ||
+       (needs.boot.result == 'skipped' && contains(github.event.head_commit.message, '[perfil-675e5f48]')))
+    needs: boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    # Um único ensaio reutiliza o APK do boot e a base solicitada no commit.
+    # O coletor histórico e os demais pushes continuam com a base M09.
+    env:
+      ILHA_PERFIL_BASE: >-
+        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-e3c3b842]') && 'e3c3b842' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-4c884d5e]') && '4c884d5e' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' ||
+            'e15759b7' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          python -m pip install Pillow
+          ILHA_PERFIL_BASE=e3c3b842 python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=4c884d5e python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=f97adef9 python -B tools/perf_android_m09_test.py
+          ILHA_PERFIL_BASE=fb2e80cb python -B tools/perf_android_m09_test.py
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platform-tools build-tools;35.0.0' }
+      - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
+        with: { name: M09-entrada-desempenho, path: entrada }
+      - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
+        with: { name: Fazenda-APK-Android-boot-validado, path: apk/atual }
+      - name: "M10 | Recuperar APK e save da segunda execução do boot 50142719464"
+        if: needs.boot.result == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p entrada apk/atual
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17156888897/zip" > "$RUNNER_TEMP/apk.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17158996700/zip" > "$RUNNER_TEMP/roca.zip"
+          unzip -p "$RUNNER_TEMP/apk.zip" Fazenda.apk > apk/atual/Fazenda.apk
+          unzip -p "$RUNNER_TEMP/roca.zip" roca.json > entrada/roca.json
+          unzip -p "$RUNNER_TEMP/roca.zip" sha256.txt > entrada/sha256.txt
+          echo '017629a0162d8a68ed5a987fec747ae83993c02ddbee3930d05677e492787b80  apk/atual/Fazenda.apk' | sha256sum -c -
+          echo '00fb6b558246c463012621e698887e65a8c9eaf68031b376560fd9e0beb344b1  entrada/roca.json' | sha256sum -c -
+      - name: Comparar o APK assinado ${{ env.ILHA_PERFIL_BASE }} com o aprovado no boot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_base="$(python -B tools/perf_android_m09.py --run-base)"
+          artefato="$(python -B tools/perf_android_m09.py --artefato-base)"
+          if [[ -n "$artefato" ]]; then
+            # Fixar também o ID distingue o APK assinado de outra tentativa do mesmo run.
+            mkdir -p "apk/$ILHA_PERFIL_BASE"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artefato/zip" > "$RUNNER_TEMP/referencia.zip"
+            unzip -p "$RUNNER_TEMP/referencia.zip" Fazenda.apk > "apk/$ILHA_PERFIL_BASE/Fazenda.apk"
+          else
+            gh run download "$run_base" -n Fazenda-APK-Android-boot-validado -D "apk/$ILHA_PERFIL_BASE"
+          fi
+          for pacote in "apk/$ILHA_PERFIL_BASE/Fazenda.apk" apk/atual/Fazenda.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$pacote"
+          done
+          python -B tools/perf_android_m09.py --pacotes
+          if test -c /dev/kvm; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+          fi
+      - name: "M10 | Processo, título e marcha aquecida em pares AB, BA e AB"
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 2
+          ram-size: 3072M
+          emulator-options: -no-snapshot-load -no-snapshot-save -no-window -gpu swangle -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          disable-linux-hw-accel: auto
+          emulator-boot-timeout: 1200
+          script: |
+            adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
+            adb shell cmd connectivity airplane-mode enable
+            python3 -B tools/perf_android_m09.py
+      - name: Publicar estatísticas e eventuais erros de medição
+        if: always()
+        run: |
+          if test -f perfil/releituras.txt; then
+            wc -l perfil/releituras.txt | sed 's/^/::notice title=Releituras ADB::/'
+          fi
+          if test -f perfil/avisos.txt; then
+            sed -e 's/%/%25/g' -e 's/^/::notice title=Perfil Android M10::/' perfil/avisos.txt
+          fi
+      - name: "M10 | Etapas por quadro do título e da marcha aquecida"
+        if: always()
+        run: |
+          if test -s perfil/etapas.txt; then
+            sed 's/^/::notice title=Etapas Android M10::/' perfil/etapas.txt
+          else
+            echo "::notice title=Etapas Android M10::LACUNA sem resumo por quadro"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desempenho-M10-${{ env.ILHA_PERFIL_BASE }}
+          path: perfil/

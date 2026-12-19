@@ -1,0 +1,35 @@
+M07 varanda_primavera dia=11 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_primavera dia=11 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_verao dia=39 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_verao dia=39 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_outono dia=67 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_outono dia=67 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_inverno dia=95 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_inverno dia=95 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Gelo · pesque na Nascente da vila
+M07 lagoa_regador dia=95 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Gelo · fonte da vila (Nascente)
+M07 varanda_chuva dia=11 minuto=675 tempo=chuva centro=(288.0, 158.0) HUD=–
+M07 varanda_noite dia=11 minuto=1260 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_chuva dia=11 minuto=675 tempo=chuva centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 lagoa_noite dia=11 minuto=1260 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 lagoa_chuva_noite dia=11 minuto=1260 tempo=chuva centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+VISTAS_M07_OK feminino
+M07 varanda_primavera dia=11 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_primavera dia=11 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_verao dia=39 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_verao dia=39 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_outono dia=67 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_outono dia=67 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 varanda_inverno dia=95 minuto=675 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_inverno dia=95 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Gelo · pesque na Nascente da vila
+M07 lagoa_regador dia=95 minuto=675 tempo=sol centro=(424.0, 254.0) HUD=Gelo · fonte da vila (Nascente)
+M07 varanda_chuva dia=11 minuto=675 tempo=chuva centro=(288.0, 158.0) HUD=–
+M07 varanda_noite dia=11 minuto=1260 tempo=sol centro=(288.0, 158.0) HUD=–
+M07 lagoa_chuva dia=11 minuto=675 tempo=chuva centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 lagoa_noite dia=11 minuto=1260 tempo=sol centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+M07 lagoa_chuva_noite dia=11 minuto=1260 tempo=chuva centro=(424.0, 254.0) HUD=Pescar · Lagoa e nascente · 2 energia
+VISTAS_M07_OK masculino
+AMANHECERES 112 viradas=4 { "chuva": 25, "sol": 53, "nublado": 21, "neve": 13 }
+MARGEM nascente (66, 9) { "tipo": "pescar", "rotulo": "Pescar · Lagoa e nascente", "habitat": "lagoa", "ok": true }
+MARGEM enseada (93, 27) { "tipo": "pescar", "rotulo": "Pescar · Enseada", "habitat": "enseada", "ok": true }
+BRISA { "sol": 3.3, "nublado": 4.3, "chuva": 6.39999999999999, "neve": 2.5 }
+CLIMA_M07_OK

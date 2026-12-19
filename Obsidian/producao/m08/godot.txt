@@ -1,0 +1,42 @@
+MAPA_M08 feminino (585, 270) 5
+MAPA_M08 feminino (1170, 540) 10
+MAPA_M08 feminino (480, 270) 15
+MAPA_M08_OK feminino toques=15 base=true
+MAPA_M08 masculino (585, 270) 5
+MAPA_M08 masculino (1170, 540) 10
+MAPA_M08 masculino (480, 270) 15
+MAPA_M08_OK masculino toques=15 base=true
+M08_ALVOS 52 fachadas=16
+MAPA_M08 feminino (585, 270) 90
+MAPA_M08 feminino (1170, 540) 111
+MAPA_M08 feminino (480, 270) 132
+MAPA_M08 feminino (2340, 1080) 153
+MAPA_M08_OK feminino toques=156 base=false
+M08_ALVOS 52 fachadas=16
+MAPA_M08 masculino (585, 270) 90
+MAPA_M08 masculino (1170, 540) 111
+MAPA_M08 masculino (480, 270) 132
+MAPA_M08 masculino (2340, 1080) 153
+MAPA_M08_OK masculino toques=156 base=false
+MENU_M08 (585, 270) lógico=585 toques=19
+MENU_M08 (1170, 540) lógico=585 toques=38
+MENU_M08 (480, 270) lógico=480 toques=57
+MENU_M08_OK toques=62
+MINIMAPA_M08 (480, 270) área=[P: (260.0, 4.0), S: (106.0, 58.0)]
+MINIMAPA_M08 (585, 270) área=[P: (365.0, 4.0), S: (106.0, 58.0)]
+MINIMAPA_M08 (1170, 540) área=[P: (365.0, 4.0), S: (106.0, 58.0)]
+MINIMAPA_M08_OK
+GUARDAR (480, 270) Cabem 3 de 10.   Depois: mochila 7, casa 2.147.483.647.
+RETIRAR (480, 270) Cabem 2 de 6.   Depois: mochila 2.147.483.647, casa 4.
+ESTOQUE_OK guardar=3 excesso=7 retirar=2 excesso=4 selecionados=7+1 recargas=2
+DESPENSA_M08_OK (480, 270) feminino antes=false toques=32
+GUARDAR (585, 270) Cabem 3 de 10.   Depois: mochila 7, casa 2.147.483.647.
+RETIRAR (585, 270) Cabem 2 de 6.   Depois: mochila 2.147.483.647, casa 4.
+ESTOQUE_OK guardar=3 excesso=7 retirar=2 excesso=4 selecionados=7+1 recargas=2
+DESPENSA_M08_OK (585, 270) feminino antes=false toques=32
+GUARDAR (1170, 540) Cabem 3 de 10.   Depois: mochila 7, casa 2.147.483.647.
+RETIRAR (1170, 540) Cabem 2 de 6.   Depois: mochila 2.147.483.647, casa 4.
+ESTOQUE_OK guardar=3 excesso=7 retirar=2 excesso=4 selecionados=7+1 recargas=2
+DESPENSA_M08_OK (1170, 540) feminino antes=false toques=32
+ROTULOS_MAPA checks=38138 falhas=0
+ROTULOS_MAPA_OK

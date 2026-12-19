@@ -1,0 +1,15 @@
+canteiro_m09-ui-585x270.log · CANTEIRO_M09_OK base=false
+ciclo_m09-feminino-1170x540.log · CICLO_M09_OK feminino historia dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=116 frames=0
+ciclo_m09-masculino-1170x540.log · CICLO_M09_OK masculino vida_livre dia=5 ouro=330 nabos=3 sementes=9 regas=9 chuva=3 energia_gasta=33 recargas=6 passos=597 toques=111 frames=0
+coletas_m09-ui-1170x540.log · COLETAS_OK 2506
+estufa_m09-ui-1170x540.log · ESTUFA_M09_OK (1170, 540) vasos=6 dia=89
+estufa_m09-ui-480x270.log · ESTUFA_M09_OK (480, 270) vasos=6 dia=89
+estufa_m09-ui-585x270.log · ESTUFA_M09_OK (585, 270) vasos=6 dia=89
+horta_mm45-ui-1170x540.log · HORTA_MM45_OK
+janelas_m09-ui-1170x540.log · JANELAS_M09_OK colhidas=6 perdidas=4 estufa=4 chuvas=22 regas=46 recargas=112 lotes=6
+margens_m09-ui-585x270.log · MARGENS_M09_OK
+mira_solo_m09-feminino-585x270.log · MIRA_SOLO_M09_OK feminino
+mira_solo_m09-masculino-585x270.log · MIRA_SOLO_M09_OK masculino
+pista_chuva_m09-feminino-585x270.log · PISTA_CHUVA_M09_OK
+toque_m09-feminino-1170x540.log · TOQUE_M09_OK feminino recusas=26
+toque_m09-masculino-1170x540.log · TOQUE_M09_OK masculino recusas=26

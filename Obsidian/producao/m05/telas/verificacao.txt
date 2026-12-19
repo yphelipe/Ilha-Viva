@@ -1,0 +1,84 @@
+TELA 480
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+VISTA tinturaria610 minuto=610.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem610 minuto=610.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado610 minuto=610.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario610 minuto=610.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura610 minuto=610.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim610 minuto=610.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto610 minuto=610.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa610 minuto=610.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro610 minuto=610.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTA tinturaria1260 minuto=1260.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem1260 minuto=1260.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado1260 minuto=1260.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario1260 minuto=1260.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura1260 minuto=1260.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim1260 minuto=1260.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto1260 minuto=1260.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa1260 minuto=1260.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro1260 minuto=1260.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTAS_ANEXOS_M05_OK feminino sobreposicoes=0
+TELA 480
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+VISTA tinturaria610 minuto=610.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem610 minuto=610.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado610 minuto=610.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario610 minuto=610.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura610 minuto=610.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim610 minuto=610.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto610 minuto=610.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa610 minuto=610.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro610 minuto=610.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTA tinturaria1260 minuto=1260.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem1260 minuto=1260.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado1260 minuto=1260.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario1260 minuto=1260.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura1260 minuto=1260.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim1260 minuto=1260.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto1260 minuto=1260.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa1260 minuto=1260.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro1260 minuto=1260.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTAS_ANEXOS_M05_OK masculino sobreposicoes=0
+TELA 585
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+VISTA tinturaria610 minuto=610.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem610 minuto=610.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado610 minuto=610.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario610 minuto=610.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura610 minuto=610.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim610 minuto=610.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto610 minuto=610.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa610 minuto=610.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro610 minuto=610.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTA tinturaria1260 minuto=1260.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem1260 minuto=1260.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado1260 minuto=1260.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario1260 minuto=1260.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura1260 minuto=1260.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim1260 minuto=1260.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto1260 minuto=1260.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa1260 minuto=1260.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro1260 minuto=1260.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTAS_ANEXOS_M05_OK feminino sobreposicoes=0
+TELA 585
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+VISTA tinturaria610 minuto=610.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem610 minuto=610.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado610 minuto=610.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario610 minuto=610.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura610 minuto=610.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim610 minuto=610.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto610 minuto=610.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa610 minuto=610.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro610 minuto=610.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTA tinturaria1260 minuto=1260.0 pe=(40.0, 142.0) centro=(152.0, 80.0) Semear com 1 flor
+VISTA secagem1260 minuto=1260.0 pe=(168.0, 126.0) centro=(144.0, 80.0) Fale com Kanto na Tinturaria
+VISTA trancado1260 minuto=1260.0 pe=(56.0, 126.0) centro=(168.0, 80.0) Fale com Kanto na Tinturaria
+VISTA apiario1260 minuto=1260.0 pe=(72.0, 110.0) centro=(128.0, 88.0) Centrífuga
+VISTA cura1260 minuto=1260.0 pe=(104.0, 110.0) centro=(136.0, 88.0) Tina · 1 vagem
+VISTA estufim1260 minuto=1260.0 pe=(72.0, 126.0) centro=(144.0, 96.0) Mesa de estaquia
+VISTA entreposto1260 minuto=1260.0 pe=(88.0, 94.0) centro=(160.0, 96.0) Balança de mudas
+VISTA estufa1260 minuto=1260.0 pe=(56.0, 142.0) centro=(112.0, 80.0) Estufa de mudas (0/6 vasos)
+VISTA celeiro1260 minuto=1260.0 pe=(40.0, 126.0) centro=(120.0, 80.0) Abastecer silo (0/60)
+VISTAS_ANEXOS_M05_OK masculino sobreposicoes=0

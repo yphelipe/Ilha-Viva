@@ -40,6 +40,8 @@ def conferir(d):
     novo = d
     d = json.loads(json.dumps(novo))
     import rota_mudas, vila21
+    import oito_ilha
+    oito_ilha.desfazer(d)
     vila21.desfazer(d)   # lote 21: folhosas acrescentadas depois da cadeia historica
     rota_mudas.desfazer(d)
     encosta=json.loads(json.dumps(d))
@@ -52,6 +54,7 @@ def conferir(d):
     assert json.loads(json.dumps(copia))==encosta
     rota_mudas.montar(copia)
     vila21.montar(copia)
+    oito_ilha.montar(copia)
     assert json.loads(json.dumps(copia))==novo
     import arquitetura_vila
     arquitetura_vila.desfazer(d["salas"])
@@ -139,6 +142,7 @@ def conferir(d):
     rota_mudas.montar(copia)
     import vila21
     vila21.montar(copia)
+    oito_ilha.montar(copia)
     # F-L20-1: unica mudanca posterior ao historico reconstituido: pedra vruped 47,10 -> 42,10.
     movidas = [o for o in copia["objects"] if o.get("id") == "vruped"]
     assert len(movidas) == 1 and (movidas[0]["x"], movidas[0]["y"]) == (47, 10)

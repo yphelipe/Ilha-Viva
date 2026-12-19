@@ -15,8 +15,10 @@ signal selecionar(i: int)
 signal menu
 signal mapa
 var seletor_slot: Callable
+var toque_minimapa: Callable
 signal fim_mira
 var toque_solo: Callable
+var dentro_da_mira: Callable
 var _alvo_solo := Callable()
 var _dedo_solo: int = -99
 var _inicio_solo := Vector2.ZERO
@@ -55,11 +57,18 @@ func _layout() -> void:
 	rect_menu = Rect2(Vector2(vp.x - MARGEM - ATALHO.x, MARGEM), ATALHO)
 	rect_mapa = Rect2(Vector2(rect_menu.position.x, rect_menu.end.y + INTERVALO), ATALHO)
 
+## A origem do arrasto é registrada ao pressionar. O disco só se
+## desloca depois que o toque curto deixar de apontar uma ação.
+func centro_direcional() -> Vector2:
+	if _dedo == -1 or (_dedo == _dedo_solo and _alvo_solo.is_valid()):
+		return Vector2(52, ctl.size.y - 56)
+	return _origem
+
 func _desenha() -> void:
 	_layout()
 	var base: Color = Color(0.2, 0.12, 0.07, 0.45)
 	var aro: Color = Color(0.98, 0.93, 0.78, 0.8)
-	var c: Vector2 = _origem if _dedo != -1 else Vector2(52, ctl.size.y - 56)
+	var c := centro_direcional()
 	ctl.draw_circle(c, RAIO, base)
 	ctl.draw_arc(c, RAIO, 0, TAU, 32, aro, 1.0)
 	ctl.draw_circle(c + vetor * (RAIO * 0.6), 8.0, Color(0.98, 0.93, 0.78, 0.7))
@@ -95,6 +104,10 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		limpar_entrada()
 
+## A tolerância ao tremor do dedo nunca deve alcançar o canteiro vizinho.
+func _mantem_alvo(p: Vector2) -> bool:
+	return p.distance_to(_inicio_solo) <= 4.0 and (not dentro_da_mira.is_valid() or dentro_da_mira.call(p))
+
 func _input(e: InputEvent) -> void:
 	if not ativo or not is_instance_valid(ctl):
 		return
@@ -116,10 +129,11 @@ func _input(e: InputEvent) -> void:
 				ctl.queue_redraw()
 			if idx == _dedo_solo:
 				var usar := _alvo_solo
+				var confirma: bool = not e.canceled and usar.is_valid() and _mantem_alvo(p)
 				_dedo_solo = -99
 				_alvo_solo = Callable()
 				fim_mira.emit()
-				if not e.canceled and usar.is_valid() and p.distance_to(_inicio_solo) <= 4.0:
+				if confirma:
 					usar.call()
 			if conhecido:
 				get_viewport().set_input_as_handled()
@@ -145,7 +159,7 @@ func _input(e: InputEvent) -> void:
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true
 			trocar.emit()
-		elif rect_mapa.has_point(p):
+		elif rect_mapa.has_point(p) or (toque_minimapa.is_valid() and toque_minimapa.call(p)):
 			_pressoes[idx] = true
 			mapa.emit()
 		elif rect_menu.has_point(p):
@@ -172,7 +186,7 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif e is InputEventScreenDrag or e is InputEventMouseMotion:
 		var idx2: int = e.index if e is InputEventScreenDrag else MOUSE_ID
-		if idx2 == _dedo_solo and e.position.distance_to(_inicio_solo) > 4.0:
+		if idx2 == _dedo_solo and _alvo_solo.is_valid() and not _mantem_alvo(e.position):
 			_alvo_solo = Callable()
 			fim_mira.emit()
 		if idx2 == _dedo:

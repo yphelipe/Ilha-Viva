@@ -1,4 +1,4 @@
-extends Sprite2D
+extends Node2D
 ## Uma textura pequena sob o solo. Não repinta o atlas da ilha a cada toque.
 const Piso = preload("res://scripts/sim/passagens_roca.gd")
 const PisoRural = preload("res://scripts/world/piso_rural.gd")
@@ -18,7 +18,6 @@ func montar(materiais: Dictionary) -> void:
 	position = Vector2(RECORTE.position * T)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	use_parent_material = true
-	centered = false
 	_tiles = materiais.get("praca", {})
 	_imagem = Image.create(RECORTE.size.x * T, RECORTE.size.y * T, false, Image.FORMAT_RGBA8)
 
@@ -68,7 +67,10 @@ func _pedra_gasta(id: String) -> Image:
 		for y in T:
 			for x in T:
 				var cor := im.get_pixel(x, y)
-				cor.a *= 0.58
+				# O atlas da praça já limita o alfa a 0,64. Na argila clara
+				# manter a sombra das juntas e destacar as faces na chuva,
+				# deixando terra visível até sob a pedra mais clara.
+				cor.a = minf(0.84, cor.a * lerpf(0.22, 1.30, smoothstep(0.32, 0.48, cor.v)))
 				im.set_pixel(x, y, cor)
 		_transicao[id] = im
 	return _transicao[id]
@@ -98,7 +100,7 @@ func _vertice(v: Vector2i, ativas: Dictionary, lay: Object) -> void:
 		if externa and leito != null:
 			_imagem.blend_rect(leito, fonte, canto + q)
 		if _com_pedra(c):
-			_imagem.blend_rect(_pedra_gasta(pedra) if externa else _tiles[pedra], fonte, canto + q)
+			_imagem.blend_rect(_pedra_gasta(pedra), fonte, canto + q)
 
 func sincronizar(s: Object) -> void:
 	var linhas := Piso.ler(s)
@@ -123,6 +125,22 @@ func sincronizar(s: Object) -> void:
 		_vertice(v, ativas, s.lay)
 	if _textura == null:
 		_textura = ImageTexture.create_from_image(_imagem)
-		texture = _textura
 	else:
 		_textura.update(_imagem)
+	queue_redraw()
+
+func _draw() -> void:
+	# O shader do terreno combina iluminação e estação a cada fragmento.
+	# Desenhar apenas as faixas ocupadas, conservando a posição das juntas.
+	if _textura == null:
+		return
+	for y in range(RECORTE.position.y, RECORTE.end.y):
+		var inicio := -1
+		for x in range(RECORTE.position.x, RECORTE.end.x + 1):
+			if x < RECORTE.end.x and _assentadas.has(Vector2i(x,y)):
+				if inicio < 0:
+					inicio = x
+			elif inicio >= 0:
+				var faixa := Rect2((Vector2i(inicio,y)-RECORTE.position)*T, Vector2i(x-inicio,1)*T)
+				draw_texture_rect_region(_textura, faixa, faixa)
+				inicio = -1

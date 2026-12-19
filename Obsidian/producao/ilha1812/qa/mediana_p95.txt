@@ -1,0 +1,18 @@
+1 A titulo processo, quadro (ms) [[0.02, 0.043], [3.664, 10.173]]
+1 A marcha processo, quadro (ms) [[1.564, 2.847], [15.78, 21.61]]
+2 B titulo processo, quadro (ms) [[0.018, 0.058], [3.315, 6.641]]
+2 B marcha processo, quadro (ms) [[1.286, 1.842], [13.941, 19.451]]
+3 B titulo processo, quadro (ms) [[0.018, 0.029], [3.278, 7.016]]
+3 B marcha processo, quadro (ms) [[1.298, 2.008], [14.207, 20.873]]
+4 A titulo processo, quadro (ms) [[0.019, 0.053], [6.198, 11.016]]
+4 A marcha processo, quadro (ms) [[1.518, 2.248], [13.586, 19.323]]
+5 A titulo processo, quadro (ms) [[0.019, 0.098], [3.29, 6.217]]
+5 A marcha processo, quadro (ms) [[1.495, 2.251], [13.566, 19.143]]
+6 B titulo processo, quadro (ms) [[0.021, 0.062], [3.231, 8.531]]
+6 B marcha processo, quadro (ms) [[1.336, 1.986], [13.969, 22.272]]
+volta 1 hashes
+titulo 1 hashes
+titulo A 360 em ms [('controlador_us', [0.019, 0.056]), ('preparo_us', [0.174, 0.918]), ('render_us', [3.592, 9.261]), ('quadro_us', [3.877, 9.974]), ('draws', [6.0, 6.0])]
+marcha A 630 em ms [('controlador_us', [1.526, 2.472]), ('preparo_us', [0.277, 0.981]), ('render_us', [12.455, 17.665]), ('quadro_us', [14.432, 20.983]), ('draws', [264.0, 270.0])]
+titulo B 360 em ms [('controlador_us', [0.019, 0.048]), ('preparo_us', [0.166, 0.411]), ('render_us', [3.058, 7.866]), ('quadro_us', [3.288, 8.095]), ('draws', [6.0, 6.0])]
+marcha B 630 em ms [('controlador_us', [1.305, 1.986]), ('preparo_us', [0.28, 0.808]), ('render_us', [12.288, 17.842]), ('quadro_us', [14.031, 20.383]), ('draws', [265.0, 271.0])]

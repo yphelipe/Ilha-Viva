@@ -13,9 +13,20 @@ const LUZ=preload("res://scripts/world/luz_oficios.gdshader")
 var materiais:Dictionary={}
 var candeia:Sprite2D
 
-func iluminar(loc:String,fundo:Sprite2D):
+const Sombra = preload("res://scripts/world/sombra.gd")
+
+func iluminar(loc:String,fundo:Sprite2D,moveis:Array=[]):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
 	var posto:Vector2=Oficios.POSTO.get(loc,Vector2(144,68))
+	if loc=="farol":
+		pontos=[[49,35],[126,35]]
+		posto=Vector2(88,45)
+	if loc=="aviario":
+		pontos=[[88,40],[156,40]]
+		posto=Vector2(120,92)
+	if loc=="casa":
+		pontos=[[128,40]]
+		posto=Vector2(207,71)
 	if loc=="estufim": pontos=[[50,73],[138,73],[230,43]]
 	if loc=="entreposto": pontos=[[92,42],[197,92],[275,92]]
 	if loc=="cura":
@@ -24,8 +35,21 @@ func iluminar(loc:String,fundo:Sprite2D):
 	if loc=="apiario":
 		pontos=[[42,43],[104,43],[168,76]]
 		posto=Vector2(72,80)
-	if loc=="mercearia": pontos=[[109,62],[312,32]]
-	if loc=="secagem": pontos=[[72,44],[184,44]]
+	# Centros e peitoris medidos nas plantas ativas. A sala de cartas
+	# tem uma rede e um fogão à esquerda, só há janela na alcova.
+	if loc=="mercearia": pontos=[[114,51],[362,29]]
+	if loc=="teo": pontos=[[228,40]]
+	if loc=="oficina": pontos=[[124,42],[326,41]]
+	if loc=="celeiro":
+		pontos=[[120,43]]
+		posto=Vector2(52,96)
+	if loc=="estufa":
+		pontos=[[42,51],[111,51],[180,51]]
+		posto=Vector2(96,80)
+	if loc=="tinturaria":
+		pontos=[[48,50]]
+		posto=Vector2(158,92)
+	if loc=="secagem": pontos=[[64,39],[176,39]]
 	if loc=="padaria": pontos=[[54,54],[198,54]]
 	var material:=ShaderMaterial.new()
 	material.shader=LUZ
@@ -33,6 +57,7 @@ func iluminar(loc:String,fundo:Sprite2D):
 		var vao:=Vector4(-500,-500,1,50)
 		if i<pontos.size() and pontos[i][0]<fundo.texture.get_width():
 			vao=Vector4(pontos[i][0],pontos[i][1]-14,15,72)
+		if loc=="estufa": vao.z=34
 		if loc=="padaria" and i==1: vao=Vector4(198,40,14,74)
 		material.set_shader_parameter(["abertura_a","abertura_b","abertura_c"][i],vao)
 	material.set_shader_parameter("posto",posto)
@@ -43,11 +68,21 @@ func iluminar(loc:String,fundo:Sprite2D):
 		candeia.position=Vector2(210,47)
 		candeia.visible=false
 		fundo.add_child(candeia)
+	if loc in ["teo","oficina","mercearia","tinturaria"]:
+		material.set_shader_parameter("camadas",true)
+		for movel in moveis:
+			var peca: Sprite2D = movel.get_child(0)
+			peca.material=material
+			# Apenas no apoio do pé do móvel. Os itens de balcão assentam
+			# sobre o tampo já sombreado na textura, fora deste conjunto.
+			if movel.position.y<96 and not peca.texture.resource_path.ends_with("/cofo_redes_mm48.png"): continue
+			var largura:=peca.texture.get_width()
+			var apoio:=Sombra.new(0.43*largura,2,0.10)
+			apoio.position=Vector2(largura*0.5,peca.texture.get_height()-1)
+			peca.add_child(apoio)
 	fundo.material=material
 	materiais[loc]=material
 
-# Os canais de barro vêm da água esquerda da peça cerâmica. Só
-# preencher as fiadas lisas atrás da chaminé e da empena originais.
 var fontes:Dictionary={}
 func colar(dst:Image,nome:String,x:int,y:int,w:int,h:int,u:int,v:int):
 	if not fontes.has(nome):
@@ -62,18 +97,6 @@ func recorte(origem:String,r:Rect2i)->Texture2D:
 	var parte:=Image.create(r.size.x,r.size.y,false,Image.FORMAT_RGBA8)
 	colar(parte,origem,r.position.x,r.position.y,r.size.x,r.size.y,0,0)
 	return ImageTexture.create_from_image(parte)
-
-func telhas(base:Texture2D)->Texture2D:
-	var a:=base.get_image()
-	var telha:=Art.tex("sprites/oficio_rua_ceramica").get_image()
-	a.convert(Image.FORMAT_RGBA8)
-	telha.convert(Image.FORMAT_RGBA8)
-	for y in range(16,41):
-		for x in range(1,117):
-			if (x>=8 and x<=19 and y<26) or abs(x-85)<=(y+2)*0.63: continue
-			if a.get_pixel(x,y).to_rgba32()!=0x702e2bff: continue
-			a.set_pixel(x,y,telha.get_pixel(12+(x+3*(y/6))%10,6+y%6))
-	return ImageTexture.create_from_image(a)
 
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 	if loc in ["teo","oficina","mercearia"]:
@@ -154,11 +177,18 @@ var velocidade:=0.48
 var roda:Sprite2D
 
 func instalar_roda(fachada:Sprite2D):
-	var centro:=Vector2(-17,fachada.texture.get_height()-23)
+	# O eixo mantém o centro sobre o canal. A calha chega à escora
+	# da esquerda em x16 e as pás mergulham 2 px abaixo do pé y93.
+	var centro:=Vector2(-28,70)
 	var veio:=Sprite2D.new()
+	veio.name="Veio"
 	veio.texture=Art.tex("sprites/oficio_rua_veio")
 	veio.position=centro+Vector2(22,0)
 	fachada.add_child(veio)
+	# A sombra toca a lâmina de água e não gira junto com as pás.
+	var apoio:=preload("res://scripts/world/sombra.gd").new(16,4,0.30)
+	apoio.position=centro+Vector2(0,22)
+	fachada.add_child(apoio)
 	roda=Sprite2D.new()
 	roda.name="Roda"
 	roda.texture=Art.tex("sprites/oficio_rua_palhetas")

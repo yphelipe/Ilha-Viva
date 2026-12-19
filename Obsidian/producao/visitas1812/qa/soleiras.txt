@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SOLEIRAS_M05 salas=18 avatares=2 trocas=148 quadros=1574 recusas=6 falhas=0
+SOLEIRAS_M05_OK

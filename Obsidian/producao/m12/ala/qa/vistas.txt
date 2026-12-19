@@ -1,0 +1,8 @@
+M12_VISTA feminino 630 (168.0, 96.0) (585, 270)
+M12_VISTA feminino 1260 (168.0, 96.0) (585, 270)
+M12_VISTA feminino 630 (168.0, 96.0) (585, 270)
+M12_VISTA feminino 1260 (168.0, 96.0) (585, 270)
+M12_VISTA masculino 630 (168.0, 96.0) (585, 270)
+M12_VISTA masculino 1260 (168.0, 96.0) (585, 270)
+M12_VISTA masculino 630 (168.0, 96.0) (585, 270)
+M12_VISTA masculino 1260 (168.0, 96.0) (585, 270)

@@ -23,6 +23,14 @@ const PLANTIO={
 	"mb_girassol_317":"hibisco","mb_arbusto_110":"samambaia",
 	"mb_arbusto_113":"samambaia","mb_hibisco_119":"quartzito",
 	"mb_palmeira_rafia_067":"tamarindo","mb_ravenala_071":"acacia",
+	# Garganta do lago. A mata perde as touceiras altas na subida.
+	# Urze, pedra e roselha só nas raízes já sólidas. Juncos livres.
+	"mb_bananeira_003":"urze","mb_tamarindo_063":"quartzito",
+	"mb_ravenala_027":"urze","serra_orla_0":"quartzito",
+	"mb_arbusto_107":"urze","mb_samambaia_240":"roselha",
+	"serra_orla_2":"quartzito","mb_bambu_019":"urze",
+	"mb_arbusto_104":"roselha","mb_palmeira_rafia_044":"urze",
+	"mb_bananeira_016":"quartzito","mb_palmeira_rafia_055":"roselha",
 	# Lago doce. Pontas altas nas reentrâncias, juncos curtos no pesqueiro.
 	"mb_junco_258":"taboa","mb_junco_262":"taboa","mb_junco_265":"taboa",
 	"mb_ravenala_009":"pandano","mb_bambu_077":"palmeira_rafia",

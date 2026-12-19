@@ -1,0 +1,111 @@
+{
+  "teto_jogo_bytes": 2130806,
+  "meta_mm49_bytes": 60660407,
+  "faltam_mm49_fisicos": 18777731,
+  "faltam_40_bytes": 0,
+  "catalogos": {
+    "destinos": 50,
+    "interiores": 17,
+    "cartas": 50,
+    "pedidos": 49,
+    "tecnicas": 30,
+    "profissoes": 8,
+    "agendas": 12
+  },
+  "musicas": {
+    "musica_dia.wav": 21.82,
+    "musica_noite.wav": 29.09,
+    "ilha/rio.ogg": 56.842,
+    "ilha/banca.ogg": 54.34,
+    "ilha/primavera.ogg": 62.609,
+    "ilha/verao.ogg": 51.429,
+    "ilha/outono.ogg": 52.683,
+    "ilha/inverno.ogg": 82.286,
+    "ilha/canto_pomar.ogg": 106.667,
+    "ilha/canto_lago.ogg": 109.367,
+    "ilha/canto_praca.ogg": 100.174,
+    "ilha/canto_nascente.ogg": 106.667,
+    "ilha/canto_enseada.ogg": 112.941,
+    "ilha/canto_clareira.ogg": 112.208
+  },
+  "cancoes_mm46_sha256": {
+    "ilha/canto_pomar.ogg": "4d6b20aa58f7c9dfb4fbbda93ccf80db1352766f7e8e9266e2d4bab9703583b3",
+    "ilha/canto_lago.ogg": "bec8e25fec8fb384bde6dd235c98d6ab0efd03a99f74a3dcf81fa405b7fb5e76",
+    "ilha/canto_praca.ogg": "1687d7025597802fc5ebfe21e2b40598a34bbee272db4864c10833cb11de333d",
+    "ilha/canto_nascente.ogg": "17d11a34c5170d6ae2e0154fec2513d193807827f499c30c2506cf2d4f1f4760",
+    "ilha/canto_enseada.ogg": "da3069ad9ef7cc9872b4a389dc35d053babfb3ec2f78bc9cabe2e795f540fbc4",
+    "ilha/canto_clareira.ogg": "143720a51926a76ac74121457b7446f3bb335e759c18bafb3a266b98e958f67f"
+  },
+  "bytes": 41882676,
+  "meta_bytes": 400000000,
+  "faltam_bytes": 358117324,
+  "sha256": "2bec817d585c33afd8c034750c824beda7f7f2e2ac25fc64df6e0475b9918b89",
+  "abis": [
+    "arm64-v8a"
+  ],
+  "permissao_internet": null,
+  "indevidos": [],
+  "grupos": {
+    "nativo": {
+      "bytes": 25192038,
+      "brutos": 76720264,
+      "entradas": 2
+    },
+    "dex": {
+      "bytes": 2207734,
+      "brutos": 6277060,
+      "entradas": 14
+    },
+    "scripts": {
+      "bytes": 1274282,
+      "brutos": 1280127,
+      "entradas": 188
+    },
+    "arte": {
+      "bytes": 823419,
+      "brutos": 823501,
+      "entradas": 1372
+    },
+    "audio": {
+      "bytes": 10285193,
+      "brutos": 11050604,
+      "entradas": 56
+    },
+    "dados": {
+      "bytes": 65175,
+      "brutos": 446863,
+      "entradas": 23
+    },
+    "recibos": {
+      "bytes": 0,
+      "brutos": 0,
+      "entradas": 0
+    },
+    "metadados": {
+      "bytes": 541693,
+      "brutos": 2020539,
+      "entradas": 1633
+    },
+    "resto": {
+      "bytes": 808489,
+      "brutos": 1504563,
+      "entradas": 90
+    },
+    "estrutura": {
+      "bytes": 684653,
+      "brutos": null,
+      "entradas": 0
+    }
+  },
+  "midia_sha256": {
+    "arte": "a7bc579e9514057006ccb5fb48d13001ca17776ebacf72216d8433a31597b528",
+    "audio": "62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe"
+  },
+  "mapa": [
+    128,
+    72
+  ],
+  "destinos_layout": 50,
+  "destinos_guia": 52,
+  "codigo": "0e1078f82845d600b9c1e95ad5ef21347a0860aa"
+}

@@ -10,10 +10,27 @@ var tufos: Array[Node2D] = []
 var taboa: Node2D
 var _ultimo: Array = []
 
+# O rastro do pomar termina entre as duas estacas do trapiche.
+# A volta junto à lavoura continua sob a regra de expansão do lote.
+func trilha(terra:Dictionary,lay:Object):
+	for c in [Vector2i(28,8),Vector2i(29,8),Vector2i(30,8),Vector2i(30,9),
+			Vector2i(31,9),Vector2i(31,10),Vector2i(34,17),Vector2i(35,16)]:
+		if lay.terreno(c)=="g" and not lay.bloqueada(c): terra[c]=true
+	# Sob a cerca volta a crescer relva nas curvas menos pisadas.
+	# Conservar a faixa contínua da estrada (y=20), as passagens norte-sul
+	# e o canteiro ampliado. Os caminhos de pedra têm prioridade na montagem.
+	for c in [Vector2i(7,21),Vector2i(8,21),Vector2i(11,19),Vector2i(12,19),
+			Vector2i(13,19),Vector2i(17,21),Vector2i(18,21),Vector2i(23,19),
+			Vector2i(27,21),Vector2i(28,21),Vector2i(30,19),Vector2i(31,19)]:
+		if lay.terreno(c)=="p" and lay.gatilho(c).is_empty(): terra.erase(c)
+
 func montar(mundo: Node2D, lay: Object, objetos: Dictionary, folhas: Material) -> void:
 	if lay.terreno(AGUA)!="w" or not objetos.has("taboa3"):
 		return
 	taboa=objetos.taboa3
+	# Deslocar corpo e sombra para o lado da linha de pesca. A base do
+	# grupo continua no limite da célula, inclusive após remontar o lote.
+	taboa.position.x=6.0
 	trapiche(mundo,folhas)
 	# Na grama, junto da raiz de uma taboa existente. Manter a entrada
 	# oeste livre, os dois acessos pelo sul e as pedras recolhíveis.
@@ -53,7 +70,7 @@ func atualizar(s: Object, exterior: bool) -> void:
 	# A taboa da ponta do caminho fica em primeiro plano. Atenuar o
 	# corpo e a sombra juntos quando os pés passam pelo acesso inicial.
 	var perto: bool=exterior and not sul and s.pos.distance_to(Vector2(424,260))<24.0
-	taboa.modulate.a=0.23 if perto else 1.0
+	taboa.modulate.a=0.12 if perto else 1.0
 	var minuto:=int(s.minute)
 	if _ultimo==[minuto,s.clima,sul,exterior]:
 		return
@@ -69,9 +86,10 @@ func atualizar(s: Object, exterior: bool) -> void:
 		luz.energy=energia
 
 var cardume:Sprite2D
+var nenufar:Sprite2D
 
 func trapiche(mundo:Node2D,folhas:Material):
-	for v in [["trapiche",504,183],["seixos",476,187],["canico",458,161],["papiro",553,187],["nenufar",537,232],["truta",492,203]]:
+	for v in [["trapiche",504,183],["seixos",476,187],["seixos",565,253],["canico",458,161],["papiro",553,187],["nenufar",537,232],["truta",492,203]]:
 		var no:=Node2D.new()
 		no.position=Vector2(v[1],v[2])
 		var sp:=Sprite2D.new()
@@ -80,6 +98,7 @@ func trapiche(mundo:Node2D,folhas:Material):
 		sp.offset=Vector2(-floorf(sp.texture.get_width()*0.5),-sp.texture.get_height())
 		no.add_child(sp)
 		if v[0]=="papiro": sp.material=folhas
+		if v[0]=="seixos" and v[1]==565: sp.flip_h=true
 		if v[0] in ["trapiche","seixos","nenufar","truta"]: no.z_index=-1
 		if v[0]=="trapiche":
 			for x in [-17,17]:
@@ -88,12 +107,14 @@ func trapiche(mundo:Node2D,folhas:Material):
 				no.add_child(contato)
 				no.move_child(contato,0)
 		if v[0]=="truta": cardume=sp
+		if v[0]=="nenufar": nenufar=sp
 		mundo.add_child(no)
 		tufos.append(no)
 
 func nadar(s:Object,tempo:float):
 	if not is_instance_valid(cardume): return
-	cardume.visible=s.estacao()!=3 and s.lagoa_peixes("truta")>0
+	nenufar.visible=s.estacao()!=3
+	cardume.visible=nenufar.visible and s.lagoa_peixes("truta")>0
 	var fase:=tempo*0.83
 	cardume.position=Vector2(roundf(24*sin(fase)),roundf(6*cos(fase)))
 	cardume.flip_h=cos(fase)<0

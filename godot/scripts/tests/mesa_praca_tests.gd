@@ -38,7 +38,11 @@ func _init() -> void:
 
 func rodar() -> void:
 	# Oclusão de uma copa real em ambos os sentidos. Sem alterar a pegada.
+	# A copa só cobre o jogador numa camada visível da cena, como no mapa.
+	var camada := Node2D.new()
+	root.add_child(camada)
 	var sp := Sprite2D.new()
+	camada.add_child(sp)
 	sp.texture = load("res://art/sprites/mangueira_f1.png")
 	sp.position = Vector2(60,-sp.texture.get_height())
 	var paisagem := Paisagem.new()
@@ -50,7 +54,16 @@ func rodar() -> void:
 	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"copa opaca na frente")
 	paisagem.atualizar(Vector2(centro,89),false,0.2)
 	testar(sp.self_modulate.a == 1.0,"sem transparência em sala")
-	sp.free()
+	camada.hide()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"camada oculta não cobre o jogador")
+	camada.show()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a < 0.4 and paisagem.atenuadas.has(sp),"copa volta a ceder ao reabrir a camada")
+	camada.hide()
+	paisagem.atualizar(Vector2(centro,89),true,0.2)
+	testar(sp.self_modulate.a == 1.0 and paisagem.atenuadas.is_empty(),"ocultar a camada libera a copa")
+	camada.free()
 	var luz := Paisagem.luz(s.lay)
 	testar(luz.get_size() == Vector2i(s.lay.w,s.lay.h),"grade de iluminação")
 	testar(luz.get_pixel(110,50).r > luz.get_pixel(20,53).r,"profundidade")
@@ -146,6 +159,21 @@ func toque(tela: Node, id: String) -> void:
 		evento.pressed = true
 		botao.gui_input.emit(evento)
 
+func toque_duplo_cocho(menu: Node) -> void:
+	var botao := menu.find_child("ajustar_cocho",true,false) as Button
+	testar(botao != null and not botao.disabled,"botão ajustar_cocho")
+	if botao == null: return
+	var centro := botao.get_global_rect().get_center()
+	for i in 2:
+		for baixo in [true,false]:
+			var evento := InputEventScreenTouch.new()
+			evento.position = centro
+			evento.pressed = baixo
+			root.push_input(evento,true)
+	testar(botao.is_inside_tree() and botao.disabled,"bloqueia repetição até sair do despacho")
+	await process_frame
+	await process_frame
+
 var fundo: Node2D
 
 func foto(nome: String) -> void:
@@ -211,9 +239,14 @@ func cocho() -> void:
 	root.add_child(menu)
 	menu.abrir(s,ThemeDB.fallback_font,{})
 	toque(menu,"aba_aves")
-	toque(menu,"ajustar_cocho")
+	# Instalar e trocar são duas intenções. A tela só é reconstruída após
+	# o despacho do toque. Uma segunda pressão imediata não troca a vez.
+	await process_frame
+	await toque_duplo_cocho(menu)
+	testar(s.prog.stats.has(Divisoria.INSTALADA),"divisória instalada após confirmar")
 	testar(not Divisoria.crias_primeiro(s),"instalar não muda a prioridade")
-	toque(menu,"ajustar_cocho")
+	await toque_duplo_cocho(menu)
+	testar(Divisoria.crias_primeiro(s),"segundo gesto alterna a prioridade uma vez")
 	await foto("cocho_pintos")
 	menu.fechar_menu()
 	await process_frame

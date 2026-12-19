@@ -1,5 +1,13 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## 17/12/2026 · O que significa tocar no animal
+
+[Obras na jornada](REFERENCIA_JORNADA.md#obras) mostra a importância da vaga antes da compra. Na M09, o primeiro toque para conhecer a galinha já gastava 300. Na [M10](M10_COMPRA_ANIMAIS.md), a ficha deixa o saldo intacto e a cobrança ocorre no botão separado. A prova mede o dinheiro gravado após o toque duplo e após duas recargas. A ida ao abrigo ainda revelou a copa que escondia a galinha e a falta de apoio nas vagas de ampliação.
+
+## 17/12/2026 · M09 · O dedo e o primeiro dia de cultivo
+
+As vistas 16, 24 e 76 das 83 referências orientaram a separação entre planta, corredor e borda. A comparação com a casa em 1× e HUD revelou um problema na fileira de abóbora de outono. A primeira imagem já ultrapassava o espaço de plantio e disfarçava a rega. O jogo agora separa a semeadura do broto e mede o contraste sob a própria semente, além do sulco vazio. A previsão de custo segue o toque mesmo quando o alvo é bloqueado. [Comparações, método e resultados](M09_DESEMPENHO.md).
+
 ## 16/12/2026 · O primeiro peixe e a última conquista
 
 **Observação.** No [vídeo estudado](REFERENCIA_JORNADA.md#continuidade), o medidor do jogo mostra 100% às 03:01:31. O contador sobreposto ainda indica 48/49. A fazenda aparece com controles às 03:06:30. São marcos distintos. Em Ilha Viva, o código também distingue capturar, vender e entregar o peixe. O quadro consulta a mesma vaga de pedido que o restante da vila.

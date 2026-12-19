@@ -1,0 +1,42 @@
+p.feminino.1
+LEGADO19_ABRIU feminino toque feminino_oficina oficina pe=(200.0, 90.5) sha256=ec2b0347eccbcc3c404ac0eea69cde2414fb7bbb3aafa529966fc6484577a662
+M09_REABRIU 618 casa (3, 6) recarga=1 quadro=0
+M12_PERCURSO_OK feminino base=true quadros=0
+
+p.feminino.0
+LEGADO19_ABRIU feminino toque feminino_oficina oficina pe=(200.0, 90.5) sha256=ec2b0347eccbcc3c404ac0eea69cde2414fb7bbb3aafa529966fc6484577a662
+M09_REABRIU 618 casa (3, 6) recarga=1 quadro=696
+M12_ALA feminino toque guardou=80 sementes=2
+M09_REABRIU 618 casa (17, 5) recarga=2 quadro=886
+LEGADO19_ABRIU feminino toque feminino_paga oficina pe=(200.0, 90.5) sha256=06f463b5aeae7cff1e917a27c7f8f409fca9c062c7bbbc5dc1e4b829f6697d20
+LEGADO19_ABRIU feminino toque feminino_entregue casa pe=(56.0, 110.0) sha256=127a5bfa760df893fbf0aaaa74d2be4a22d571457b0fdf84f7cbbd4101d4a74e
+M12_LEGADO_OK feminino paga e entregue
+M12_PERCURSO_OK feminino base=false quadros=1032
+
+fam.feminino.toque
+M09_INICIO feminino historia (7, 9) fazenda sol
+M09_REABRIU 12 casa (3, 6) recarga=1 quadro=0
+M09_REABRIU 12 casa (18, 5) recarga=2 quadro=0
+M12_TEO 395 (6, 8)
+M12_TEO 480 (108, 10)
+M12_TEO 730 (108, 10)
+M12_TEO 1150 (10, 6)
+M12_TEO 1250 (10, 6)
+M12_TEO 1300 (6, 5)
+M12_FAMILIA_OK feminino toque horas=6 recargas=2
+
+fam.feminino.analogico
+M09_INICIO feminino historia (7, 9) fazenda sol
+M09_REABRIU 12 casa (3, 6) recarga=1 quadro=0
+M09_REABRIU 12 casa (18, 5) recarga=2 quadro=0
+M12_TEO 395 (6, 8)
+M12_TEO 480 (108, 10)
+M12_TEO 730 (108, 10)
+M12_TEO 1150 (10, 6)
+M12_TEO 1250 (10, 6)
+M12_TEO 1300 (6, 5)
+M12_FAMILIA_OK feminino analogico horas=6 recargas=2
+
+matriz_lar_m12.feminino
+M09_INICIO feminino historia (7, 9) fazenda sol
+M12_MATRIZ_OK feminino combinacoes=12 celulas=192 oclusoes=69

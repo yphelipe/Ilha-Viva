@@ -33,6 +33,8 @@ func marcar(s: Object, c: Vector2i, titulo: String = "Marcação", chegada: Stri
 	definir(s, MARCA)
 
 func definir(s: Object, id: String, horta: bool = false) -> void:
+	etapas.clear()
+	_livres = {}
 	if id != MARCA:
 		marca = Vector2i(-1,-1)
 		nome_marca = "Marcação"
@@ -82,13 +84,17 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 		if dia!=s.day or marca!=s.Primeiros.local_teo(s):
 			s.Primeiros.guiar(s)
 	if dia != s.day:
-		if caderno=="semana":
+		if not etapas.is_empty():
+			pela_ponte(s,s.celula(),destino,etapas.duplicate())
+		elif caderno=="semana":
 			preload("res://scripts/sim/roteiro_semana.gd").avancar(s)
 			if destino=="":
 				return ""
 		else:
 			definir(s,destino,caderno=="horta")
 	var c: Vector2i = s.celula()
+	if not etapas.is_empty():
+		return _seguir_trilha(s,c,considerar_atores)
 	var passos := int(distancias.get(c,-1))
 	if caderno=="horta" and passos in [0,1]:
 		if passos==0:
@@ -153,3 +159,106 @@ func _contornar(s: Object, inicio: Vector2i, passos: int, corpos: Array) -> void
 			if distancias.has(v) and not pais.has(v) and _livre(s,c,v,corpos):
 				pais[v] = c
 				fila.append(v)
+
+## Só a ligação Fazenda–Mata escolhe o caminho alto. O destino continua a
+## ser a casa ou a clareira. Os desvios não entram no save nem movem o pé.
+const NORTE := [Vector2i(36,19),Vector2i(39,17),Vector2i(39,13),Vector2i(39,8),Vector2i(40,2),
+	Vector2i(59,2),Vector2i(68,2),Vector2i(80,3),Vector2i(93,5),Vector2i(94,10)]
+var etapas: Array[Vector2i] = []
+var _livres := {}
+
+func pela_ponte(s:Object, inicio:Vector2i, id:String, restantes:Array=[]) -> void:
+	definir(s,id)
+	if id not in ["clareira","casa"] or not distancias.has(inicio):
+		return
+	if restantes.is_empty():
+		etapas.assign(NORTE)
+		if id == "casa":
+			etapas.reverse()
+		var xy:Array = s.lay.mundo.destinos[id]
+		etapas.append(Vector2i(xy[0],xy[1]))
+	else:
+		etapas.assign(restantes)
+	# Uma consulta no próprio marco continua adiante. Não voltar para um
+	# checkpoint já pisado nem consumir uma etapa que ainda não foi vista.
+	var j := etapas.find(inicio)
+	if j >= 0:
+		etapas = etapas.slice(j+1)
+	if etapas.is_empty():
+		return
+	_livres = distancias
+	distancias = {}
+	if not _ligar(s,inicio,[]):
+		_abandonar_desvio()
+
+func _abandonar_desvio() -> void:
+	etapas.clear()
+	desvio.clear()
+	distancias = _livres
+	_livres = {}
+
+func _ligar(s:Object, inicio:Vector2i, corpos:Array) -> bool:
+	var rota: Array[Vector2i] = [inicio]
+	var de := inicio
+	for fim in etapas:
+		# A busca para no próximo marco. A máscara original já exclui a água,
+		# as portas, os troncos e as demais colisões do mapa deste dia.
+		if not _livres.has(fim):
+			return false
+		var pais := {de:de}
+		var fila: Array[Vector2i] = [de]
+		var k := 0
+		while k < fila.size() and not pais.has(fim):
+			var c := fila[k]
+			k += 1
+			for d:Vector2i in RUMOS:
+				var v := c+d
+				if pais.has(v) or not _livres.has(v):
+					continue
+				if not corpos.is_empty() and de==inicio and c.distance_squared_to(inicio)<=9 and not _livre(s,c,v,corpos):
+					continue
+				pais[v] = c
+				fila.append(v)
+		if not pais.has(fim):
+			return false
+		var trecho: Array[Vector2i] = []
+		var p := fim
+		while p!=de:
+			trecho.push_front(p)
+			p=pais[p]
+		rota.append_array(trecho)
+		de=fim
+	desvio=rota
+	_proxima_curva()
+	return true
+
+func _proxima_curva() -> void:
+	# Limitar a projeção do toque ao trecho atual. Assim um toque longo não
+	# corta a volta do lago saltando a entrada da ponte pelo lado errado.
+	distancias.clear()
+	distancias[etapas.back()] = 0
+	for i in desvio.size():
+		distancias[desvio[i]] = desvio.size()-i-1
+		if desvio[i] == etapas.front():
+			break
+
+func _seguir_trilha(s:Object,c:Vector2i,considerar_atores:bool) -> String:
+	if c == etapas.back():
+		_abandonar_desvio()
+		return "Chegou · "+nome()
+	var passou:bool = c == etapas.front()
+	if passou:
+		etapas.pop_front()
+	if c!=desvio[0]:
+		if desvio.size()>1 and desvio[1]==c:
+			desvio.pop_front()
+			if passou:
+				_proxima_curva()
+		elif not _ligar(s,c,[]):
+			return "Volte à trilha"
+	var corpos:Array = s._corpos_exteriores() if considerar_atores else []
+	if not _livre(s,c,desvio[1],corpos):
+		if desvio[1]==etapas.front() or not _ligar(s,c,corpos):
+			return "Espere a passagem liberar"
+	var trecho := "Ponte norte" if Vector2i(68,2) in etapas else nome()
+	return "%s · %s · %d" % [trecho,RUMOS[desvio[1]-c],desvio.size()-1]

@@ -115,6 +115,9 @@ func rodar() -> void:
 			if cu == "nabo":
 				raios[fase] = sombra.rx
 			if fase == 0:
+				var grao := sp.texture.get_image().get_used_rect()
+				exigir(grao.size.x <= D.TILE - 4 and grao.size.y <= 12, cu + " grão dentro do sulco")
+				exigir(D.arte_estagio(cu, 0) != D.arte_estagio(cu, 1), cu + " broto distinto")
 				aparencia[c] = [sp.flip_h, sp.self_modulate]
 			exigir(aparencia[c] == [sp.flip_h, sp.self_modulate], "orientação estável ao crescer")
 			lados[[cu, sp.flip_h]] = true

@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+VISTA ruina_dia (46, 10) 10:30 (744.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+VISTA ruina_noite (46, 10) 20:40 (744.0, 174.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA obra_dia (46, 10) 10:30 (744.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+VISTA obra_noite (46, 10) 20:40 (744.0, 174.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA cabana_dia (46, 10) 10:30 (744.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+VISTA cabana_noite (46, 10) 20:40 (744.0, 174.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA estufa_dia (16, 33) 10:30 (292.5, 542.0) (1.0, 1.0, 1.0, 1.0)
+VISTA estufa_noite (16, 33) 20:40 (292.5, 542.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA canteiro_dia (16, 33) 10:30 (292.5, 542.0) (1.0, 1.0, 1.0, 1.0)
+VISTA canteiro_noite (16, 33) 20:40 (292.5, 542.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA lote_dia (46, 10) 10:30 (744.0, 174.0) (1.0, 1.0, 1.0, 1.0)
+VISTA lote_noite (46, 10) 20:40 (744.0, 174.0) (0.857, 0.6779, 0.6316, 1.0)
+VISTA vaso_dia (16, 33) 10:30 (292.5, 542.0) (1.0, 1.0, 1.0, 1.0)
+VISTA vaso_noite (16, 33) 20:40 (292.5, 542.0) (0.857, 0.6779, 0.6316, 1.0)
+PROPRIEDADE_FOTOS_OK

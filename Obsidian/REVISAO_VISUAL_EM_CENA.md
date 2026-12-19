@@ -1,5 +1,34 @@
 # Revisão visual em cena | Ilha Viva
 
+## M10 · Celeiro e movimento
+
+[Prévia, confirmação, três luzes e vídeos](M10_CELEIRO_E_PASSADA.md). Rever com Yan a leitura da porta dupla, o porte junto ao protagonista, o encontro dos contornos das patas distantes e as trocas de vista ao virar. Usar a rotina casa, canteiros, cocho, abrigo e pasto em ambas as direções. Manter diversidade animal para M11.
+
+## M09 · Leitura do canteiro
+
+[Comparações a 1×](M09_SOLO_E_PLANTIO.md). Conferir no Galaxy S23 se o dedo deixa visíveis a mira e a faixa de umidade. Observar a semente no sulco à noite e a repetição em margens muito longas. Verificar em sessão livre se dá para perceber a diferença entre tocar para agir e arrastar para andar. Acompanhamento pendente junto à M08.
+
+## M08 · Comparações em aberto para M12 e M26
+
+- [Varanda e HUD](producao/m08/depois/guia_585.png) · comparar com a casa as grandes manchas claras das copas e a sombra da base do galinheiro em sol, chuva e fim da tarde. A M08 mudou a orientação na tela, mantendo a arte do campo.
+- [Rua pelo mapa](producao/m08/depois/zoom_feminino_585.png) · padaria com fiadas muito contínuas e moinho com frontão liso. Rever ambos em escala da cena antes de trocar também as miniaturas. A ampliação cartográfica reduz os detalhes das venezianas e dos telhados. Conferir ainda a mata atrás de Teo e a transição para o quintal da oficina.
+- [Despensa](producao/m08/depois/despensa_585_guardar.png) · manter aberta a reprovação anterior da sala da primeira casa. Avaliar luz, planta e circulação no ambiente completo. Referência obrigatória também para retratos, personagens, vegetação, ícones e menus. Testar em aparelho físico os menores textos e a separação dos controles junto ao recorte da câmera.
+
+
+## Pixel art 2D da ilha | Direção de Yan, 16/12/2026
+
+A [fachada da casa do jogador](producao/m05/depois/varanda610.png) é a referência de traço para toda a ilha. Observar em 1× as quinas do telhado, o contorno escuro das esquadrias, as telhas agrupadas, a sombra sob o beiral e o encontro da varanda com o chão. Aplicar a mesma escala de detalhe e lógica de luz à arquitetura, móveis, objetos e ambiente. Manter a silhueta, os materiais e as cores próprios de cada lugar. A vegetação precisa continuar legível atrás dos edifícios sem ganhar a mesma espessura de linha de uma viga.
+
+### Revisão de fachadas M05 e M26 | Pendente
+
+Comparação das capturas da M05 às 10h10. A referência 83 do catálogo orienta a separação de planos. O modelo de desenho é a casa da ilha.
+
+1. [Padaria](producao/m05/depois/pracinha610.png). Quebrar as faixas claras contínuas do telhado em grupos de telhas com sombra, aproximar o contraste do beiral e da porta ao da casa. Preservar arco, trigo na vitrine e reboco claro.
+2. [Moinho](producao/m05/depois/ribeirao610.png). Rever as grandes superfícies planas do frontão, a junção das tábuas e a sombra da cobertura. Manter a roda legível em movimento e o acesso ao ensaque.
+3. Conferir em conjunto [galinheiro](producao/m05/depois/terreiro610.png), [mercearia e casa de Teo](producao/m05/depois/teo610.png) e [oficina](producao/m05/depois/bento610.png). Conservar as portas das aves, toldo, anexo de redes e bancada. Revisar as demais regiões com a mesma amostra da casa.
+
+Antes de aprovar cada substituição PixelLab, mostrar casa, versão anterior e candidata em escala nativa sob a mesma luz e estação. Repetir à noite e em chuva, conferir contato com o solo e testar entrada e saída por toque e analógico. Registrar divergências mesmo quando a circulação passar. Esta análise de capturas não aprova nem substitui arte.
+
 ## Procedimento permanente
 
 1. Escolher no catálogo referências da mesma função e registrar números, origem e limitações. Separar estudo de material, planta e cena jogável. Quando houver dúvida técnica ou falha recorrente, consultar fonte primária, registrar a descoberta e testar a hipótese na engine. Preservar arte original PixelLab e universo fictício.

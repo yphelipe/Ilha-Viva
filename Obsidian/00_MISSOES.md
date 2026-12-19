@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M05 · Arquitetura restante**
+**Próxima missão: M13 · Obras rurais**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 2 parcial · 28 a fazer · 32 no total
+2 OK · 10 parcial · 20 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -14,6 +14,14 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 
 - **M02 · Vila de Lúcia, Bento e Teo** · Liberar a soleira de Lúcia, verificar a escada de Teo e a cobertura de Bento, comparar interiores e fachadas em condições iguais e provar ida e volta e testes por peça.
 - **M04 · Circulação e comandos** · Teste físico em aparelho, aceite visual do Yan, tamanhos APK/ZIP das revisões novas
+- **M06 · Terreno e regiões** · Revisar também cachoeira, relevo, praia e demais áreas abertas, com Wiki acessível e prova visual.
+- **M05 · Arquitetura restante** · Aceite visual e prova física no S23. Wiki direta indisponível. Sobrado continua proposta sem pavimento jogável.
+- **M07 · Estações, clima e luz** · Revisão visual no aparelho físico e confirmação dos materiais sazonais, com Wiki acessível.
+- **M08 · Mapa e interface móvel** · Verificar no S23 físico a leitura, o recorte de câmera e o alcance do polegar. Revisão visual em aberto. Acesso direto à Wiki retornou 403.
+- **M09 · Solo e plantio** · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
+- **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
+- **M11 · Criação e diversidade** · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
+- **M12 · Casa e cozinha** · Aceite visual da casa e cozinha e acompanhamento do p95 na lavoura. Sem medição física no S23.
 
 ## Direção e diagnóstico
 
@@ -60,48 +68,88 @@ Registro de 2026-12-16 · a3d36350+adendo2 (CI 7782b194 verde)
 - A. Rotas por avatar e controle (simulação): M04_ROTA_OK x4 (feminino/masculino x analógico 2224 quadros / toque 2604) em vila, ruína, costa e fazenda nos dois sentidos; portas com moradores em posições distintas (543 casos), cancelamento/retomada do toque, troca de comando, saída e recarga (447 casos); saída ocupada por morador libera em 0,05 a 0,30 s, ave/zebu 4,10 s, após recarga 0,05 a 0,10 s sem teleporte; bugs reproduzidos e corrigidos na causa (porta muda, paredes invisíveis nos cantos de telhado, saída bloqueada por animal); pés flutuantes: 608 quadros, <=1 px, nenhum encontrado. Adendo 2: casa do Teo assentada no chão (derivado de arte PixelLab, candidato), reserva de lenha do Bento na lateral livre, antes/depois com interface móvel visível ao meio-dia e à noite nos dois avatares. CI 7782b194 verde; espelho local do CI 86 passos OK.
 - B. Falta, sem prova: teste físico em aparelho Android com toque real (issue #14), aceite visual do Yan nas fachadas do Teo e da oficina, classificação do toque corretivo e células inalcançáveis da tinturaria. Tudo acima é simulação em Godot sem cabeça, não teste físico. Gasto PixelLab: 0.
 
-### M05 · Arquitetura restante · A FAZER
+### M05 · Arquitetura restante · PARCIAL
 
 - A. Diferenciar casa inicial, padaria, moinho e demais serviços por silhueta e função. Da varanda localizar canteiro, trilha e galinheiro. Demonstrar a função de cada prédio por fora e por dentro, inclusive roda do moinho e forno da padaria.
 - B. Conferir plantas, escadas, anexos, quintais, portões e acesso em cena. Nos dois avatares, levar milho ao moinho e fubá à padaria, contornar balcões e voltar. Comparar entrada, volume e piso a 1× de dia e à noite. [Referência](REFERENCIA_JORNADA.md#vila)
 
-### M06 · Terreno e regiões · A FAZER
+Registro de 2026-12-16 · PR #42 · 9eab04ed, 8d98a2a5 e prova final dos anexos
+
+- A. [Casa e ofícios](M05_ARQUITETURA.md). Três capacidades do galinheiro, moinho, padaria, casas e nove anexos nas duas luzes. 28 interseções do HUD com a saída caíram a zero.
+- B. Quatro rotas do milho à venda, quatro na vila. 144 passagens, 6 recusas, 558 células conectadas, 26 ações, 18 recargas dos anexos e três estados da ruína.
+
+### M06 · Terreno e regiões · PARCIAL
 
 - A. Revisar trilhas, relevo, rio, cachoeira, praia, lagoa e áreas abertas por habitat. Orientar pela abertura da mata até a Lagoa e pela mudança de vegetação até a Foz.
 - B. Verificar margens, transições, repetição e rotas sem obstáculos invisíveis. Ir e voltar nas duas marés, verificar apoios das passarelas e lançar a linha em cada margem pescável sem atravessar juncos. [Referência](REFERENCIA_JORNADA.md#paisagem)
 
-### M07 · Estações, clima e luz · A FAZER
+Registro de 2026-12-16 · Rota das margens · PR #42
+
+- A. [10 pares da Lagoa à Foz](M06_M07_MARGENS_E_CLIMA.md). Trilha até o trapiche, beira oeste, desembarques e vegetação salina, sem alterar a malha caminhável.
+- B. Quatro voltas pelos dois avatares nas duas marés. 5.052 quadros, 8 lances, 9 apoios e 4 tabuleiros. Varredura isolada de 927 e 928 pares de pesca.
+
+### M07 · Estações, clima e luz · PARCIAL
 
 - A. Mostrar quatro estações, outono alaranjado e lago congelado no inverno. Repetir a vista da varanda e da água em cada estação com a mesma câmera.
 - B. Validar previsão, chuva, vento, transição dia/noite e leitura das interações. Comparar previsão com o amanhecer, rega e pesca disponíveis. Conferir porta iluminada, morador, boia e indicação de gelo. [Referência](REFERENCIA_JORNADA.md#paisagem)
 
-### M08 · Mapa e interface móvel · A FAZER
+Registro de 2026-12-16 · PR #42 · 8d98a2a5 e inspeção da agenda
+
+- A. [Quatro estações, acessos e gelo](M06_M07_MARGENS_E_CLIMA.md). Varanda, água, porta e alcova com o mesmo morador. Aviso conforme uso, vara, cota e estoque.
+- B. 112 previsões confirmadas, 25 chuvas, vento, quatro viradas com recarga, boia e gelo. Nas quatro segundas de sol, Teo voltou à porta às 19h20 e às 21h30 estava em casa.
+
+### M08 · Mapa e interface móvel · PARCIAL
 
 - A. Testar minimapa, zoom, mochila, diário e menus com textos longos. No toque, inspecionar alvo sem gastar e voltar do mapa ao mesmo ponto. Indicar o que cabe ao transferir entre baú e mochila.
 - B. Conferir alcance dos botões e legibilidade com HUD no S23. Com pilhas quase cheias, conferir excedente, saldo dos dois lados, cancelamento e retomada. Manter nomes e prazos legíveis em PT-BR. [Referência](REFERENCIA_JORNADA.md#lavoura)
 
+Registro de 2026-12-17 · PR 42 · 7c99318a
+
+- A. [Mapa e interface móvel](M08_MAPA_E_INTERFACE.md). Dois protagonistas, 52 alvos, 16 fachadas, minimapa, lista, volta ao mesmo local e inspeção sem gasto. Diário, mochila, prazos e saldos.
+- B. Godot 4.6.3 em 16∶9 e 19,5∶9. Mapa até 2340 × 1080. Sobras 7 e 4, cancelamento, duas recargas por cenário e saldos conferidos.
+
 
 ## Fazenda e economia
 
-### M09 · Solo e plantio · A FAZER
+### M09 · Solo e plantio · PARCIAL
 
 - A. Cavar, regar, plantar e colher com bordas contínuas e solo coerente. Destacar só a célula sob a ferramenta e informar umidade, estágio e prazo. Recusar ação inválida sem consumir item ou energia.
 - B. Recarregar canteiros e conferir crescimento e virada de estação. Comparar milho e abóbora dentro e fora da janela de colheita, incluindo chuva, cantos, diagonais e transição para a estufa quando disponível. [Referência](REFERENCIA_JORNADA.md#lavoura)
 
-### M10 · Compra de animais · A FAZER
+Registro de 2026-12-17 · PR 42 · 66ac5007 e 11d8ab3c
+
+- A. M09_DESEMPENHO.md · revisão dos 18 pares, chuva e outono, mira e vídeo novo. As 17 provas passaram no Godot com dois ciclos completos e seis reaberturas cada.
+- B. Seis pares de perfil e dez pares de abertura no desktop. P95 do título 73,38 → 18,56 ms e da marcha 55,36 → 54,24 ms. Resultados da CI, APK e emulador no PR #42.
+
+### M10 · Compra de animais · PARCIAL
 
 - A. Encomendar galinha e zebu em carreira normal com custo, prazo e vaga visíveis. Com Lúcia, mostrar abrigo e vaga antes de pagar. Cancelar sem débito e indicar quanto falta no saldo real.
 - B. Testar entrega, falta de vaga, saldo insuficiente e recarga sem duplicação. Verificar reserva da última vaga e chegada única ao abrigo correto, inclusive após reabrir na véspera. [Referência](REFERENCIA_JORNADA.md#obras)
 
-### M11 · Criação e diversidade · A FAZER
+Registro de 2026-12-17 · 4f451fce
+
+- A. M10_CELEIRO_E_PASSADA.md · Celeiro nas três cenas, porta dupla e entrega única nas duas carreiras. Dia 147 com seis aves e duas baias ocupadas após reabrir.
+- B. Passada por distância, apoio mediano aparente 7,07 → 0 px, p95 8,50 → 1,50. Percurso casa, horta, cocho, silo, pasto e retorno noturno. Cinco artes integradas.
+
+### M11 · Criação e diversidade · PARCIAL
 
 - A. Conferir espécies previstas no GDD, abrigo, alimentação, crescimento e vínculo. Conferir o mesmo animal no pasto e no abrigo, respeitando seu estado e identidade.
 - B. Validar produção, reprodução aplicável, venda, rotinas e animações por espécie. Alimentar dentro, conferir fora e recolher o produto uma vez. Testar a rota de aves sem obter a vara. [Referência](REFERENCIA_JORNADA.md#obras)
 
-### M12 · Casa e cozinha · A FAZER
+Registro de 2026-12-18 · 4c884d5e
+
+- A. M11_VISITAS.md · 8 aves no poleiro. Nos dois saves M10, galinha adulta no dia 82 e bezerra adulta no 91, com quatro e cinco recargas respectivamente.
+- B. Gestação, cinco mamadas e vaga reservada. Caixa de remessa por toque. Nove ovos e 24 leites com cancelamento, retomada e pagamento único nas duas carreiras. Android por versão no PR 42.
+
+### M12 · Casa e cozinha · PARCIAL
 
 - A. Comprar cada reforma com efeito útil e mudança visível dentro e fora. Distinguir colchão, quarto, ampliação e cozinha. Mostrar custo, prazo e ganho antes de confirmar.
 - B. Testar cama, fogão, portas, móveis e persistência por nível. Comparar a mesma porta antes e depois. Cozinhar com ingredientes da partida e conferir consumo e energia ao comer. [Referência](REFERENCIA_JORNADA.md#obras)
+
+Registro de 2026-12-19 · cb813b7e
+
+- A. Casa ampliada com 22 células livres adicionais, colheitas em lote, orçamento e repouso após entrega. Obsidian/M12_ALA_DESPENSA.md.
+- B. Quatro percursos em carreira, 60 recargas, quatro saves legados, Teo em seis horários, dia e noite a 1×, 36 medições de caminhada. Boot ARM64 offline v80. Evidências Android no PR 42.
 
 ### M13 · Obras rurais · A FAZER
 

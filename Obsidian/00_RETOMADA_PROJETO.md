@@ -1,5 +1,11 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
+## 16/12/2026 · Retomada no Codex
+
+Seguir a ponta de [`codex/producao-ilha-viva`](https://github.com/yphelipe/Ilha-Viva/tree/codex/producao-ilha-viva), que contém a produção publicada em [#40](https://github.com/yphelipe/Ilha-Viva/pull/40) até `c97ece33`. Abrir [diário](00_DIARIO_DE_BORDO.md), [fila](00_MISSOES.md) e [critérios por cena](REFERENCIA_JORNADA.md). As instruções de branches abaixo registram etapas anteriores.
+
+**Primeira ação da M05.** Na sessão Configurar Ilha-Viva, conferir o que ficou local no galinheiro, inclusive a ampliação, a cumeeira e as duas portas. Comparar com o estado integrado antes de aproveitar diferenças. Preservar arquivos locais, saves e recibos. Conferir a fila paga antes de pedir PixelLab. Prosseguir pela varanda, moinho, padaria e demais serviços. Em M04, a soleira de Teo foi assentada no chão e a lenha de Bento deslocada para a lateral. Provar a passagem nos dois sentidos. Manter as pendências de M02 e M04.
+
 ## MM54 | Versão interna unificada
 
 13/12/2026. Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`. O código do jogo validado em Android é 0a4dfe1. A revisão c36481b conserva a mesma árvore `godot/` e atualiza a verificação das oficinas. Aplicativo único. Manter os testes internos. [Evidências, alcance e pendências](MM54_VALIDACAO.md).

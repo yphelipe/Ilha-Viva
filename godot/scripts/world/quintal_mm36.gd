@@ -18,14 +18,43 @@ static func montar(terreno: Node2D, lay: Object, materiais: Dictionary = {}) -> 
 	var piso := Image.create(tamanho.x, tamanho.y, false, Image.FORMAT_RGBA8)
 	_assentar(piso, lay, (materiais if not materiais.is_empty() else Materiais.carregar()).get("praca", {}))
 	_soleira(piso)
-	var quintal := Sprite2D.new()
+	var quintal := Piso.new(piso)
 	quintal.name = "Quintal"
-	quintal.centered = false
 	quintal.position = ORIGEM
-	quintal.texture = ImageTexture.create_from_image(piso)
-	quintal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	quintal.use_parent_material = true
 	terreno.add_child(quintal)
+
+## O material da estação lê duas tabelas de luz por pixel, inclusive
+## nos vãos do quintal. Conservar os texels e omitir só blocos vazios.
+class Piso extends Sprite2D:
+	const BLOCO := 16
+	var faixas: Array[Rect2] = []
+
+	func _init(im: Image) -> void:
+		texture = ImageTexture.create_from_image(im)
+		centered = false
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		use_parent_material = true
+		for y in range(0, im.get_height(), BLOCO):
+			var faixa := Rect2i()
+			for x in range(0, im.get_width(), BLOCO):
+				var bloco := im.get_region(Rect2i(x, y, BLOCO, BLOCO)).get_used_rect()
+				if bloco.has_area():
+					bloco.position += Vector2i(x, y)
+					faixa = faixa.merge(bloco) if faixa.has_area() else bloco
+				elif faixa.has_area():
+					faixas.append(Rect2(faixa))
+					faixa = Rect2i()
+			if faixa.has_area():
+				faixas.append(Rect2(faixa))
+		if not faixas.is_empty():
+			# O próprio Sprite2D desenha a primeira faixa.
+			region_rect = faixas[0]
+			offset = region_rect.position
+			region_enabled = true
+
+	func _draw() -> void:
+		for i in range(1, faixas.size()):
+			draw_texture_rect_region(texture, faixas[i], faixas[i])
 
 ## Exigir o trecho inteiro livre evita sugerir passagem por um obstáculo.
 static func _faixa(lay: Object, pedras: Dictionary, trecho: Rect2i) -> bool:

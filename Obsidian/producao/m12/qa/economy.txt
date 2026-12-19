@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ECONOMIA_TESTES checks=221 falhas=0
+ECONOMIA_TESTES_OK
