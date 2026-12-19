@@ -1570,6 +1570,10 @@ func atualizar(dt: float) -> void:
 	gesto_horta.atualizar(sim,dt)
 	if sim.loc=="casa":
 		janela.atualizar(sim,dt)
+		# A entrega ocorre durante a noite, sem uma nova troca de sala.
+		var centro := 40 if sim.lay.ala_despensa() else 0
+		if camera != null and camera.offset.x != centro:
+			camera.offset.x = centro
 	_pulso = maxf(0.0,_pulso-dt)
 	if _anim_acao != "":
 		_anim_t += dt
@@ -1887,7 +1891,7 @@ func _no_sala(loc: String) -> Node2D:
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
-			reformas.sala(no)
+			reformas.sala(no,sp.material)
 	no.visible = false
 	_salas_nodes[loc] = no
 	return no
@@ -1993,7 +1997,7 @@ func mostrar_local(loc: String) -> void:
 		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)
 			var sd: Dictionary = sim.lay.sala_dados(loc)
-			var sw: float = float(int(sd.w) * T)
+			var sw: float = float(int(sd.w if loc!="casa" else sim.lay.interior.w) * T)
 			var sh: float = float(int(sd.h) * T)
 			camera.limit_left = int(minf(0.0, -(vp.x - sw) * 0.5))
 			camera.limit_top = int(minf(0.0, -(vp.y - sh) * 0.5))

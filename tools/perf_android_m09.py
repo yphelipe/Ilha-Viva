@@ -25,13 +25,14 @@ PASTA = Path("perfil")
 SLOT = Path("entrada/roca.json")
 # ID de execução, SHA-256 do APK descompactado e bytes físicos do arquivo.
 REFERENCIAS = {
+    "e3c3b842": (50357162973, "e22003bf1b97b15c50f06271045a68b67d8fedfe3973fc3cf7a9f9b6bfad0654", 41_944_802),
     "4c884d5e": (50287951294, "d94a5e8a7f4eeec4e470efcf401d5ded6288aeb12864878df988e69e11b3d40b", 41_932_343),
     "e15759b7": (50095290446, "b8ce8a2a129e6c41bdaf510bf637aabe1f1a67fd75c181f50b972b8767fffbd5", 41_794_049),
     "f97adef9": (50170598778, "a599c15d5704e1a2c00ceb180d47a1444ae3c00d893bb6c6389abe2fb082af3c", 41_882_676),
     "fb2e80cb": (50190394371, "74f18b830ec9bff94ea67e462691d14415de92e2f55d96ffd38c5a6dc06f98ca", 41_911_676),
 }
 # Quando conhecido, recuperar o arquivo pelo ID do artefato da execução.
-ARTEFATOS = {50287951294: 17222432782, 50190394371: 17179757963}
+ARTEFATOS = {50357162973: 17255955075, 50287951294: 17222432782, 50190394371: 17179757963}
 BASE = os.environ.get("ILHA_PERFIL_BASE", "e15759b7")
 RUN_BASE, SHA_BASE, BYTES_BASE = REFERENCIAS[BASE]
 VERSOES = (BASE, "atual")

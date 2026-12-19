@@ -24,6 +24,7 @@ var modo: Button
 var previa: Button
 var confirmar: Button
 var cancelar: Button
+var horta: Button
 var prev: Button
 var prox: Button
 var pagina: int = 0
@@ -62,6 +63,9 @@ func abrir(s: Object, f: Font) -> void:
 	cancelar.name = "cancelar"
 	confirmar = Estilo.botao(painel, fonte, Vector2(123, 223), Vector2(154, 25), "", _confirmar, false)
 	confirmar.name = "confirmar"
+	if sim.lay.ESTANTE.has_point(sim.alvo()) and sim.lay.ala_despensa():
+		horta = Estilo.botao(painel, fonte, Vector2(227,223), Vector2(94,25), "Colheitas", _horta, false)
+		horta.name = "colheitas"
 	Estilo.botao(painel, fonte, Vector2(327, 223), Vector2(99, 25), "Fechar", fechar_menu, false).name = "fechar"
 	Estilo.entrada(painel)
 	_refazer()
@@ -90,6 +94,9 @@ func _refazer() -> void:
 	var em_previa := not pendente.is_empty()
 	for controle in [prev, pg, prox]:
 		controle.visible = not em_previa
+	if horta != null:
+		horta.visible = not em_previa
+		horta.disabled = sim.lote_da_horta().is_empty()
 	confirmar.visible = em_previa
 	cancelar.visible = em_previa
 	modo.text = "Mover: tudo" if tudo else "Mover: 1"
@@ -185,6 +192,20 @@ func _mover_item(id: String, guardar: bool) -> void:
 	confirmar.disabled = p.cabe == 0
 	confirmar.text = "%s %s" % ["Guardar" if guardar else "Retirar", _numero(p.cabe)] if p.cabe > 0 else "Pilha cheia"
 
+func _horta() -> void:
+	var lote: Dictionary = sim.lote_da_horta()
+	if encerrando or not pendente.is_empty() or lote.is_empty():
+		return
+	pendente = {"lote":lote}
+	_refazer()
+	var total := 0
+	for q in lote.values():
+		total += int(q)
+	resumo.text = "Guardar todas as colheitas que cabem na despensa?"
+	status.text = "%d tipos   ·   %s unidades. As sementes ficam na mochila." % [lote.size(), _numero(total)]
+	confirmar.disabled = false
+	confirmar.text = "Guardar colheitas"
+
 func _cancelar() -> void:
 	pendente = {}
 	_refazer()
@@ -195,6 +216,11 @@ func _confirmar() -> void:
 		return
 	var p := pendente
 	pendente = {}
+	if p.has("lote"):
+		var guardou: bool = sim.guardar_horta(p.lote)
+		_refazer()
+		status.text = "Colheitas guardadas." if guardou else "O estoque ou o acesso mudou."
+		return
 	if p != _plano(p.id, p.guardar) or p.cabe <= 0:
 		_refazer()
 		status.text = "O estoque mudou. Confira a pilha novamente."

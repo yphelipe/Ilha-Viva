@@ -42,9 +42,9 @@ func refeicao(i:int):
 	print("OMELETE ",i," ovos=",ovos,"→",s.inv.ovo," ganho=",ganho," energia=",inicial,"→",s.energy)
 	await escolher("fechar")
 
-func prova_android(i:int, local:String):
-	if slots.is_empty() or i!=(0 if avatar=="feminino" else 1):return
-	var arq:=slots.path_join(avatar+"_"+local+".json")
+func prova_android(i:int):
+	if slots.is_empty() or i!=4:return
+	var arq:=slots.path_join(avatar+"_oficina.json")
 	assert(s.salvar(arq))
 
 func mesa(i:int):
@@ -70,6 +70,58 @@ func mesa(i:int):
 	else: await escolher("fechar")
 	assert(not m.pausado and s.gold==saldo)
 
+func cruzar_ala(c:Vector2i):
+	if controle=="toque":
+		await andar(c,"casa",c)
+		return
+	var origem:Vector2=m.touch.centro_direcional()
+	dedo(origem,true)
+	for i in 90:
+		var gesto:=InputEventScreenDrag.new()
+		gesto.position=origem+s.pos.direction_to(Farm._centro(c))*48
+		root.push_input(gesto,true)
+		await pulso()
+		if s.pos.distance_to(Farm._centro(c))<=2:break
+	dedo(origem,false)
+	await passar(2)
+	assert(s.celula()==c and s._pe_livre(s.pos),str([s.celula(),c]))
+
+func arrumar_colheita():
+	await ferramenta("mao")
+	var c:=Vector2i(17,4)
+	assert(s.celula()==Vector2i(12,6))
+	if controle=="toque":
+		await andar(c,"casa",c+Vector2i.DOWN)
+		assert(not m.pausado)
+		tocar(tela(c))
+	else:
+		await cruzar_ala(Vector2i(17,6))
+		await cruzar_ala(Vector2i(17,5))
+		await frente()
+		assert(s.contexto().tipo=="despensa")
+		tocar(m.touch.rect_a.get_center())
+	await process_frame
+	await process_frame
+	var quantidade:int=s.inv.nabo
+	var guardados:int=s.despensa.get("nabo",0)
+	var sementes:int=s.inv.semente_nabo
+	assert(quantidade>0)
+	await escolher("colheitas")
+	await foto_menu("conferir_horta")
+	await escolher("cancelar")
+	assert(s.inv.nabo==quantidade and s.despensa.get("nabo",0)==guardados)
+	await escolher("colheitas")
+	var confirmar:Button=m.find_child("confirmar",true,false)
+	var toque:=confirmar.get_global_rect().get_center()
+	tocar(toque)
+	tocar(toque)
+	await process_frame
+	await process_frame
+	assert(s.despensa.nabo==guardados+quantidade and s.inv.nabo==0 and s.inv.semente_nabo==sementes)
+	await escolher("fechar")
+	await registrar("ala")
+	print("M12_ALA ",avatar," ",controle," guardou=",quantidade," sementes=",sementes)
+
 func comprar_obra(i:int):
 	var area:String=OBRAS[i]
 	var nivel:int=s.prog.nivel_mel(area)
@@ -77,7 +129,7 @@ func comprar_obra(i:int):
 	await sair()
 	await loja("oficina",BENTO,Vector2i(12,5),571)
 	assert(s.contexto().tipo=="oficina" and s.contexto().ok)
-	prova_android(i,"oficina")
+	prova_android(i)
 	tocar(m.touch.rect_a.get_center())
 	await process_frame
 	var saldo:=s.gold
@@ -108,7 +160,6 @@ func comprar_obra(i:int):
 	await andar(pe,"oficina",pe)
 	await andar(pe+Vector2i.DOWN,"fazenda",BENTO)
 	await cama()
-	prova_android(i,"casa")
 	await noite()
 	await recarregar(true)
 	saldo+={0:60,4:400}.get(i,0) # metas Dormir melhor e Lar completo
@@ -129,8 +180,15 @@ func comprar_obra(i:int):
 	await ferramenta("mao")
 	await cama()
 	await refeicao(i)
+	if i==4:await arrumar_colheita()
 	filme=""
+	var guardados:int=s.despensa.get("nabo",0)
 	await recarregar(false)
+	if i==4:
+		assert(s.despensa.nabo==guardados and s.inv.nabo==0 and s.celula()==Vector2i(17,5))
+		await cruzar_ala(Vector2i(17,9))
+		await cruzar_ala(Vector2i(17,7))
+		await cruzar_ala(Vector2i(12,7))
 	assert(s.prog.nivel_mel(area)==nivel+1 and s.entregas.is_empty())
 	print("M12_ENTREGA ",ficha.nome," dia=",s.day," ouro=",s.gold)
 

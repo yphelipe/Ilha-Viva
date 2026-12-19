@@ -480,7 +480,15 @@ jobs:
             adb shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
             adb shell cmd connectivity airplane-mode enable
             python3 -B tools/animais_android_m10.py apk/Fazenda.apk slots saida/animais > saida/log 2>&1
-            python3 -B tools/lar_android_m12.py slots saida/lar >> saida/log 2>&1
+            python3 -B tools/lar_android_m12.py slots saida/lar > saida/lar.log 2>&1
+      - name: "M12 | Trajeto contínuo no mesmo slot e gravação do AVD"
+        if: always()
+        run: |
+          if test -f saida/lar.log; then
+            grep -E '^M12_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12::/' || true
+            tail -9 saida/lar.log | cut -c1-360 | sed 's/%/%25/g;s/^/::notice title=Rota M12::/'
+            find saida/lar -name '*.mp4' -printf '::notice title=Vídeo AVD::%p %s bytes\n'
+          fi
       - name: Resumo da validação no aparelho emulado
         if: always()
         run: |
@@ -503,7 +511,8 @@ jobs:
     # O coletor histórico e os demais pushes continuam com a base M09.
     env:
       ILHA_PERFIL_BASE: >-
-        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-4c884d5e]') && '4c884d5e' ||
+        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-e3c3b842]') && 'e3c3b842' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-4c884d5e]') && '4c884d5e' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' ||
             'e15759b7' }}
@@ -513,6 +522,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           python -m pip install Pillow
+          ILHA_PERFIL_BASE=e3c3b842 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=4c884d5e python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=f97adef9 python -B tools/perf_android_m09_test.py

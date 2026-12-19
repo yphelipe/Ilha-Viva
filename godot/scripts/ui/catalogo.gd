@@ -181,7 +181,7 @@ func _marcar_botoes() -> void:
 		return
 	if modo == "oficina":
 		for b: Button in painel.find_children("*","Button",true,false):
-			if not b.disabled and b.name in ["item_mel_casa","item_mel_cozinha","cancelar_reforma","confirmar_reforma","voltar_reforma"]:
+			if not b.disabled and b.name in ["item_mel_casa","item_mel_cozinha","cancelar_reforma","confirmar_reforma","voltar_reforma","fechar"]:
 				var xy:=Vector2i((b.get_global_rect().get_center()*2).round())
 				print("ILHA_VIVA_OBRA ",b.name," ",xy.x," ",xy.y)
 		return

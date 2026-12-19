@@ -46,7 +46,7 @@ func criar_matriz():
 	var mapa:=piso(s)
 	assert(mapa[6*16+3] and mapa[6*16+12])
 	var r: Object=m.world.reformas
-	assert(r.partes.size()==10)
+	assert(r.partes.size()==24)
 	var combinacoes:=0
 	for cozinha in [2,0,1]:
 		for casa in [0,3,1,2]:
@@ -55,7 +55,21 @@ func criar_matriz():
 			dados.progresso.melhorias.cozinha=cozinha
 			var salvo=Farm.new()
 			assert(salvo.de_dict(JSON.parse_string(JSON.stringify(dados,"",true,true)))=="")
-			assert(salvo.loc=="casa" and piso(salvo)==mapa)
+			var esperado:=mapa.duplicate()
+			if casa==3:
+				for y in [6,7]:esperado[16*y+15]=true
+			assert(salvo.loc=="casa" and piso(salvo)==esperado)
+			for y in 12:
+				for x in range(16,22):
+					var c:=Vector2i(x,y)
+					assert(salvo._pe_livre(Farm._centro(c))==(casa==3 and x<20 and y>=5 and y<=9))
+					assert(salvo.lay.sala_despensa(c)==(casa==3 and x<20 and y==4))
+			if casa==3:
+				salvo.pos=Farm._centro(Vector2i(18,5))
+				salvo.facing="cima"
+				assert(salvo.contexto().tipo=="despensa")
+				var novo=Farm.new()
+				assert(novo.de_dict(salvo.para_dict())=="" and novo.pos==salvo.pos and novo._pe_livre(novo.pos))
 			var antes:Dictionary=salvo.para_dict().duplicate(true)
 			r.atualizar(salvo)
 			for parte in r.partes:

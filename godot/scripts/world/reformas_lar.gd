@@ -33,7 +33,27 @@ func varanda(pai: Sprite2D) -> void:
 	_instalar(pai,"cozinha",1,"oficio_rua_manjerona",13,67,Rect2(),11)
 	_instalar(pai,"cozinha",2,"oficio_rota_muda",98,65,Rect2(),6)
 
-func sala(pai: Node2D) -> void:
+func sala(pai: Node2D, luz: ShaderMaterial) -> void:
+	# Vão entre a lareira e a caixa. A caixilharia, piso, tábuas de borda
+	# e testas dos pilares vêm da própria sala, pixel a pixel, sem escala.
+	var inicio := partes.size()
+	luz.set_shader_parameter("camadas",true)
+	luz.set_shader_parameter("abertura_b",Vector4(288,26,15,72))
+	_instalar(pai,"casa",3,"interior_casa_d",254,0,Rect2(94,0,68,160))
+	_instalar(pai,"casa",3,"interior_casa_d",254,160,Rect2(149,169,52,7))
+	_instalar(pai,"casa",3,"interior_casa_d",306,160,Rect2(155,169,16,7))
+	_instalar(pai,"casa",3,"interior_casa_d",238,0,Rect2(91,0,16,64))
+	_instalar(pai,"casa",3,"interior_casa_d",238,64,Rect2(93,33,11,32))
+	_instalar(pai,"casa",3,"interior_casa_d",238,96,Rect2(112,96,16,32))
+	_instalar(pai,"casa",3,"interior_casa_d",238,128,Rect2(93,21,11,44))
+	_instalar(pai,"casa",3,"interior_casa_d",322,0,Rect2(231,0,8,64))
+	for y in [64,96,128]:
+		_instalar(pai,"casa",3,"interior_casa_d",322,y,Rect2(231,93,8,32))
+	_instalar(pai,"casa",3,"interior_casa_d",322,160,Rect2(231,169,8,7))
+	_instalar(pai,"casa",3,"oficio_mercearia_estoque",257,54,Rect2(0,0,26,25),12)
+	_instalar(pai,"casa",3,"oficio_mercearia_conservas",286,49,Rect2(),14)
+	for i in range(inicio,partes.size()):
+		partes[i][0].material = luz
 	# Segundo travesseiro da própria cama. Não há troca de kit nem de escala.
 	_instalar(pai,"casa",1,"interior_casa_d",38,46,Rect2(28,46,14,28))
 	_instalar(pai,"casa",2,"oficio_rua_luzeiro",26,13)

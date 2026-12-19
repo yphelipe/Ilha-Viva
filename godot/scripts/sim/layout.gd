@@ -190,11 +190,32 @@ func gatilho(c: Vector2i) -> Dictionary:
 			return acao.duplicate()
 	return {}
 
+# A planta-base fica intacta. O nível entregue (inclusive nos saves antigos)
+# abre duas células na parede leste. A caixa de pedra continua no mesmo lugar.
+var _casa_maior: Dictionary = {}
+const ESTANTE := Rect2i(16,4,4,1)
+
+func ala_despensa() -> bool:
+	return cond_fn.is_valid() and bool(cond_fn.call("ala_despensa"))
+
+func _com_despensa() -> Dictionary:
+	if _casa_maior.is_empty():
+		_casa_maior = interior.duplicate(true)
+		_casa_maior.w = 21
+		for y in int(_casa_maior.h):
+			var fila: String = interior.rows[y]
+			if y in [6,7]:
+				fila = fila.left(15) + "f"
+			_casa_maior.rows[y] = fila + ("ffff#" if y >= 4 and y <= 9 else "#####")
+		_casa_maior.objetos.append({"id":"estante","x":ESTANTE.position.x,"y":ESTANTE.position.y,
+			"bloqueia":[[0,0],[1,0],[2,0],[3,0]]})
+	return _casa_maior
+
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
 func sala_dados(loc: String) -> Dictionary:
 	if loc=="aviario": return preload("res://scripts/sim/primeiros_oficios.gd").SALA
 	if loc == "casa":
-		return interior
+		return _com_despensa() if ala_despensa() else interior
 	return salas.get(loc, {})
 
 func eh_sala(loc: String) -> bool:
@@ -428,6 +449,8 @@ func sala_fogao(c: Vector2i) -> bool:
 ## A caixa de pedra existente na sala serve de despensa nesta fatia.
 ## Derivar a interação da pegada do móvel, sem duplicar coordenadas.
 func sala_despensa(c: Vector2i) -> bool:
+	if ESTANTE.has_point(c) and ala_despensa():
+		return true
 	for o in interior.get("objetos", []):
 		if String(o.get("id", "")) != "caixa_pedra":
 			continue

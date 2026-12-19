@@ -188,6 +188,8 @@ func aplicar_inicio(id: String) -> bool:
 
 ## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
 func _cond_layout(c: String) -> bool:
+	if c == "ala_despensa":
+		return prog.nivel_mel("casa") >= 3
 	if c.begins_with("margem:"):
 		return Vale.maduro(prog.stats,day,c.trim_prefix("margem:"))
 	if c == "irrigacao":
@@ -1914,6 +1916,23 @@ func configurar_remessa(plano: Dictionary) -> Dictionary:
 	_ev("remessa")
 	return {"ok": true, "valor": int(p.valor)}
 
+## Na estante da ala nova, guardar as colheitas em uma única transferência
+## verificada. Compartilha estoque e qualidade com o baú e a cozinha.
+func lote_da_horta() -> Dictionary:
+	var lote := {}
+	if loc == "casa" and lay.ESTANTE.has_point(alvo()) and lay.ala_despensa():
+		for id in inv:
+			if EstoqueTx.cultura(id) and inv[id] > 0:
+				var cabe := mini(inv[id], EstoqueTx.MAX_PILHA - int(despensa.get(id,0)))
+				if cabe > 0:
+					lote[id] = cabe
+	return lote
+
+func guardar_horta(lote: Dictionary) -> bool:
+	if lote.is_empty() or lote != lote_da_horta():
+		return false
+	return EstoqueTx.lotes(self, ["inv","despensa"], [lote,{}], [{},lote], true).ok
+
 ## Guarda ou retira uma quantidade inteira. Sem venda, XP, recompensa ou custo.
 ## O modelo, não a tela, valida alcance, procedência do item e disponibilidade.
 func transferir_despensa(item: String, quantidade: Variant, guardar: bool) -> Dictionary:
@@ -2926,8 +2945,8 @@ func previa_reforma(id: String) -> Dictionary:
 	var ganho: String
 	var detalhe: String
 	if area == "casa":
-		ganho = "Energia ao virar a noite   %d%% → %d%%" % [antes.sono, deg.sono]
-		detalhe = "Ao desmaiar às 2h, depois da entrega."
+		ganho = "Ao desmaiar às 2h   %d%% → %d%% de energia" % [antes.sono, deg.sono]
+		detalhe = "Após a entrega. Nova ala de despensa." if etapa == 2 else "Repouso melhorado só após a entrega."
 	else:
 		ganho = "Energia dos pratos   +%d%% → +%d%%" % [antes.prato, deg.prato]
 		detalhe = "Fabricação rende +1 unidade por lote." if deg.extra else "Mais fôlego ao comer um prato."

@@ -31,6 +31,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-19T10:07-03:00 · bddbbd79
+
+Codex • Revisão M12. Conferir área útil e despensa, preservar acessos e obras pagas, esclarecer repouso, medir desenho e provar no Android o trajeto sem troca de save. Zero gastos. M11 e aceite visual pendentes.
+
 ### 2026-12-18T14:33-03:00 · c3da2176
 
 Codex M12 • Casa e cozinha. Comparar a mesma entrada e os efeitos das cinco reformas, confirmar a proposta de Bento, cozinhar com colheita da carreira e testar recarga nas duas aberturas. Medir caminhada contra c3da2176 e revisar apoio dos animais. Referências 26, 41, 38, 48 e 51. Wiki Farmhouse e Cooking indisponíveis (403). Manter M11 parcial e trava de pedidos.

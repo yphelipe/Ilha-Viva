@@ -271,7 +271,7 @@ func _medir_marcha(movendo: bool) -> void:
 			_marcha_ms.append((agora - _ultimo_passo_us)/1000.0)
 		_ultimo_passo_us = agora
 	else:
-		if _ultimo_passo_us>0 and sim.loc in ["fazenda","mercearia","casa"]:
+		if _ultimo_passo_us>0 and sim.loc in ["fazenda","mercearia","casa","oficina"]:
 			var pe: Vector2i = sim.celula()
 			print("ILHA_VIVA_ANIMAL_PARADA ",sim.loc," ",pe.x," ",pe.y)
 		if _ultimo_passo_us>0 and sim.loc=="fazenda":
@@ -468,6 +468,14 @@ func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int,pousada:int=-
 					else: trajeto.planejar(sim,pe)
 					return
 		if sala=="casa":
+			if sim.lay.ala_despensa() and c.x in range(16,20) and c.y in [3,4]:
+				if origem.y == 5 and origem.x in range(16,20):
+					trajeto.pontos.clear()
+					sim.facing="cima"
+					_agir()
+				else:
+					trajeto.planejar(sim,Vector2i(c.x,5))
+				return
 			if sim.lay.sala_cama(c) or sim.lay.sala_cama(c+Vector2i.DOWN):
 				# Mirar a colcha só orienta os pés. Dormir exige A.
 				if sim.lay.sala_cama(origem+Vector2i.UP):

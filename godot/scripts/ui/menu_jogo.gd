@@ -1689,11 +1689,13 @@ func _reformas() -> void:
 		var nivel: int = sim.prog.nivel_mel(area)
 		var lista: Array = Defs.MELHORIAS[area].niveis
 		var y := 21+i*70
-		var efeito := "Energia às 2h   %d%%" % lista[nivel].sono if i==0 else "Pratos   +%d%%" % lista[nivel].prato
+		var efeito := "Desmaio às 2h   %d%%" % lista[nivel].sono if i==0 else "Pratos   +%d%%" % lista[nivel].prato
 		if i==1 and lista[nivel].extra: efeito+="   ·   fabricação +1"
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s   ·   %s" % [lista[nivel].nome,efeito],Color("c6efa4"))
 		var proxima := "Todas as etapas concluídas"
 		var dica := ""
+		if i==0 and nivel==3:
+			dica="À direita do fogão, guarde colheitas em lote."
 		if sim.entregas.has(id):
 			proxima="Já paga   ·   %s chega amanhã" % lista[nivel+1].nome
 		elif nivel+1<lista.size():
