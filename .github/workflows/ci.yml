@@ -144,6 +144,19 @@ jobs:
             grep -q "^M12_MATRIZ_OK $a combinacoes=12 celulas=192 " matriz_lar_m12.log
             grep -q "^M12_OK $a .*recargas=15 " rua_lar_m12.log
           done
+      - name: "M12 | Despensa, graus de seleção e circulação com Teo em seis horários"
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME="$(mktemp -d)" timeout 45 "$GODOT" --headless --path godot -s "$PWD/tools/lote_lar_m12.gd" 2>&1 | tee lote.log
+          for modo in historia vida_livre; do grep -qx "M12_LOTE_OK $modo" lote.log; done
+          if grep -E 'SCRIPT ERROR|ERROR:' lote.log; then exit 1; fi
+          for a in feminino masculino; do
+            for controle in toque analogico; do
+              XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR="$a" ROTA_CONTROLE="$controle" timeout 90 "$GODOT" --headless --resolution 585x270 --path godot -s "$PWD/tools/familia_lar_m12.gd" 2>&1 | tee familia.log
+              grep -qx "M12_FAMILIA_OK $a $controle horas=6 recargas=2" familia.log
+              if grep -E 'SCRIPT ERROR|ERROR:' familia.log; then exit 1; fi
+            done
+          done
       - name: "M11 | Oito postos, 41 toques e duas reaberturas por carreira"
         run: |
           set -euo pipefail

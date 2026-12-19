@@ -1,0 +1,14 @@
+Grade de 128 px. A jogo, B experimento. Mediana e p95 em ms.
+marcha A 840 em ms [('controlador_us', [1.189, 1.71]), ('preparo_us', [0.238, 0.571]), ('render_us', [11.029, 15.007]), ('quadro_us', [12.61, 17.251]), ('draws', [258.0, 264.0])]
+marcha B 840 em ms [('controlador_us', [1.172, 1.623]), ('preparo_us', [0.227, 0.527]), ('render_us', [10.321, 14.886]), ('quadro_us', [11.802, 16.727]), ('draws', [257.0, 269.0])]
+A cedo 276 [12.699   16.14725] 264.0
+A dia 532 [10.143   13.65395] 258.0
+B cedo 276 [11.8875  16.63725] 269.0
+B dia 532 [ 9.9075  12.93745] 257.0
+Cinco faixas. A jogo, B experimento. Mediana e p95 em ms.
+marcha B 1680 em ms [('controlador_us', [1.179, 1.743]), ('preparo_us', [0.237, 0.912]), ('render_us', [10.548, 16.571]), ('quadro_us', [12.068, 18.829]), ('draws', [257.0, 265.0])]
+marcha A 1680 em ms [('controlador_us', [1.189, 1.681]), ('preparo_us', [0.227, 0.574]), ('render_us', [10.78, 15.909]), ('quadro_us', [12.344, 17.686]), ('draws', [258.0, 264.0])]
+A cedo 552 [12.6895  17.50125] 264.0
+A dia 1064 [10.1125 14.1039] 258.0
+B cedo 552 [11.5065  18.38265] 265.0
+B dia 1064 [10.161   16.12225] 257.0

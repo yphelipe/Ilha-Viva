@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 19/12/2026 · M12 · Ala de despensa
+
+[Partidas, comparação 1×, vídeo e medições](M12_ALA_DESPENSA.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Jogo cb813b7e, sobre bddbbd79. A Casa ampliada de 9.000 moedas abre duas células de passagem à direita do fogão e vinte de piso livre. A estante recebe em lote as colheitas da mochila após confirmação, respeitando espaço e qualidade. A caixa de pedra e o fogão compartilham esse estoque. O quarto, a mesa e a saída continuam onde estavam. A obra já entregue aparece ao carregar. O nível novo de repouso vale para o desmaio às 2h após a entrega.
+
+No Godot, os dois avatares concluíram o ciclo por toque e por analógico. Quatro saves antigos da última reforma, incluindo dois com pagamento pendente de entrega, preservaram os valores. A [prova de boot da versão 80](https://github.com/yphelipe/Ilha-Viva/actions/runs/50491970296/artifacts/17311337875) usou 41.948.898 bytes no ARM64 de teste. O resultado do percurso no emulador fica no PR, separado do vídeo de desktop.
+
+Sem consulta ou gasto PixelLab. Trava mantida, 1,6 no último registro. M11 parcial com os 12 ajustes artísticos em aberto. Parecer visual e demais pendências preservados. S23 físico sem medição.
+
 ## 18/12/2026 · M12 · Casa e cozinha · PR 42
 
 [Como jogar, vídeo, 24 pares e QA](M12_CASA_COZINHA.md). Base c3da2176. Jogo e3c3b842, pacote de teste 0.1.79. Mesa à esquerda em casa para comparar o próximo custo, a exigência e a data. Oficina de Bento para confirmar ou voltar sem pagar. A gravação e o pagamento precisam ter o mesmo resultado. O próximo nível aparece pela manhã. Três melhorias de repouso e duas de cozinha nas duas carreiras, usando os níveis e as entregas dos saves anteriores. Foram mantidos os 50 destinos.

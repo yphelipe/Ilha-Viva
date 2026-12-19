@@ -1,5 +1,7 @@
 # M12 · Casa e cozinha
 
+[Revisão jogável da ala de despensa](M12_ALA_DESPENSA.md) · Os testes e comparações desta página registram a entrega anterior.
+
 [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Jogo bea1bd0d](https://github.com/yphelipe/Ilha-Viva/commit/bea1bd0d) · [Testes 7ba31e65](https://github.com/yphelipe/Ilha-Viva/commit/7ba31e65) · [Vídeo do Godot](producao/m12/casa-cozinha.mp4) · [Registros](producao/m12/qa)
 
 ## Onde jogar
@@ -12,9 +14,9 @@ Com a mão livre, use a mesa à esquerda dentro da casa. Confira quanto falta e 
 | Bancada de pedra | 900 | culinária 2 | bônus de 10% nos pratos | prateleira / ervas |
 | Quarto reformado | 1.800 | agricultura 3 | repouso tardio de 70% para 85% | luz junto à cama / lamparina na varanda |
 | Cozinha completa | 5.000 | culinária 5 | bônus de 20% nos pratos e uma unidade extra por lote de fabricação | pote / muda |
-| Casa ampliada | 9.000 | agricultura 6 | repouso tardio de 85% para 100% | segunda janela / água-furtada |
+| Casa ampliada | 9.000 | agricultura 6 | repouso tardio de 85% para 100% | ala de despensa, nova janela e água-furtada |
 
-Casa e cozinha evoluem separadamente. O repouso melhorado vale para quem desmaia às 2h. A primeira noite ainda usa a cama anterior. A ampliação mantém a planta, os móveis sólidos e o espaço de circulação. Não foi criado um novo andar. Os níveis existentes continuam em `progresso.melhorias`, com pedidos em `entregas`. O jogo reconstitui a cena de saves antigos sem cobrar ou entregar de novo.
+Casa e cozinha evoluem separadamente. O repouso melhorado vale para quem desmaia às 2h. A primeira noite ainda usa a cama anterior. Desde cb813b7e a ampliação abre uma ala lateral no mesmo andar. Os móveis e caminhos anteriores permanecem livres para a família. Os níveis existentes continuam em `progresso.melhorias`, com pedidos em `entregas`. O jogo reconstitui a cena de saves antigos sem cobrar ou entregar de novo.
 
 ![Consulta em casa](producao/m12/carreira/mesa0.png)
 ![Orçamento](producao/m12/carreira/previa0.png)

@@ -27,7 +27,7 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M09 · Aceite visual do Yan e partida livre com uma pessoa no S23 físico. Medir fluidez e picos no aparelho. Manter pendências anteriores.
 - M10 · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 - M11 · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
-- M12 · Aceite visual da casa e da cozinha, acompanhar picos da lavoura e prova Android vinculada no PR 42. Sem teste físico no S23.
+- M12 · Aceite visual da casa e cozinha e acompanhamento do p95 na lavoura. Sem medição física no S23.
 
 ## Notas de trabalho, mais recentes primeiro
 
@@ -176,6 +176,14 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-19 · M12 · Casa e cozinha · PARCIAL
+
+Revisão cb813b7e
+
+- A. Casa ampliada com 22 células livres adicionais, colheitas em lote, orçamento e repouso após entrega. Obsidian/M12_ALA_DESPENSA.md.
+- B. Quatro percursos em carreira, 60 recargas, quatro saves legados, Teo em seis horários, dia e noite a 1×, 36 medições de caminhada. Boot ARM64 offline v80. Evidências Android no PR 42.
+- Faltou na entrega: Aceite visual da casa e cozinha e acompanhamento do p95 na lavoura. Sem medição física no S23.
 
 ### 2026-12-18 · M12 · Casa e cozinha · PARCIAL
 

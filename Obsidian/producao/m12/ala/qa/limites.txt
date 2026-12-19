@@ -1,0 +1,7 @@
+limites_m12.feminino
+M12_VITRINE_OK 160 apoios=[19, 19] paradas=122
+LIMITES_M12 83 falhas=0
+
+lote.log
+M12_LOTE_OK historia
+M12_LOTE_OK vida_livre
