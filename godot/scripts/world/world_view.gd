@@ -401,7 +401,7 @@ func iniciar(s: Object) -> void:
 			tx=Art.tex("sprites/oficio_mercearia_feirinha")
 		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
-		if o.id in ["mb_mangueira_080","mb_mangueira_037","mb_mangueira_118"]: tx=Art.tex("sprites/oficio_rota_ramagem")
+		if o.id=="mb_mangueira_037": tx=Art.tex("sprites/oficio_rota_ramagem")
 		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
 		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
 		if capim_pomar:

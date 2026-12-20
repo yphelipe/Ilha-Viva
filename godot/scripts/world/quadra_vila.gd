@@ -155,7 +155,7 @@ func montar(w:Object):
 	# A arte assentada tem 76 px (a anterior, 95): os anexos baixam 19 px de referência e o cesto pousa no chão.
 	rede=anexar(teo,"oficio_rua_arrasto",61,-24)
 	# O cofo repousa sob o varal, dentro da pegada do alpendre.
-	cofo=anexar(teo,"cofo_redes_mm48",75,-26)
+	cofo=anexar(teo,"cofo_redes_mm48",55,-26)
 	var contato=preload("res://scripts/world/sombra.gd").new(12,3,0.24)
 	contato.position=Vector2(14,25)
 	cofo.add_child(contato)

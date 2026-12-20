@@ -64,7 +64,7 @@ func _monta(msg: String) -> void:
 	for e in entradas:
 		var id: String = String(e.id)
 		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "tile_" + id, _consultar.bind(id))
-		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA and not _tem_orcamento(id)
+		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA and not _tem_orcamento(id) and not id.begins_with("semente_")
 		tile.mostrar(_dados_tile(e))
 		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id), true, true)
 		b.name = "item_" + id
@@ -104,7 +104,7 @@ func _monta(msg: String) -> void:
 	if modo in ["mercearia","geral"] and msg in ["","Animais chegam amanhã.","Entrega na manhã seguinte."]:
 		for entrada in entradas:
 			if String(entrada.id).begins_with("semente_"):
-				msg = ("Balcão hoje · " if modo=="mercearia" else "Entrega amanhã · ") + Defs.ESTACOES[sim.estacao()] + "\nPrevisão com rega diária"
+				msg = ("Balcão hoje · " if modo=="mercearia" else "Entrega amanhã · ") + Defs.ESTACOES[sim.estacao()] + "\nToque no saco para ver"
 				break
 	status = Estilo.rotulo(painel, fonte, Vector2(14, y + 4), msg)
 	status.size = Vector2(LARG - 230 if paginas > 1 else LARG - 100, 20)
@@ -127,10 +127,37 @@ func _pag(d: int) -> void:
 
 func _consultar(id: String) -> void:
 	# A ficha só abre após o slot concluir o toque. O ícone nunca confirma.
-	if id in sim.ENCOMENDAS_MERCEARIA and _oferta.is_empty():
+	if id.begins_with("semente_"):
+		_sementes.call_deferred(id)
+	elif id in sim.ENCOMENDAS_MERCEARIA and _oferta.is_empty():
 		_ficha.call_deferred(id)
 	elif _tem_orcamento(id) and _oferta.is_empty():
 		_reforma.call_deferred(id)
+
+func _sementes(id:String):
+	# O ícone consulta. Só o botão de compra do balcão faz o pedido.
+	if not is_inside_tree() or not painel.has_node("tile_"+id):return
+	for e in entradas:
+		if e.id!=id:continue
+		var imediato := modo=="mercearia"
+		var lote:Dictionary=sim.lote_sementes(id,imediato)
+		if lote.is_empty():return
+		var plano:Dictionary=sim.janela_semente(id,imediato)
+		var saldo:=int(sim.gold)-int(e.preco)
+		_painel(Vector2(330,200))
+		var texto := [
+			"%s ×%d   ·   %s"%[lote.nome,e.qtd,"Retire hoje" if imediato else "Entrega amanhã"],
+			"Na mochila   %d   ·   A caminho   %d"%[sim.inv.get(id,0),sim.entregas.get(id,0)],
+			"Preço   %d   ·   Saldo   %d   ·   %s"%[e.preco,sim.gold,("Sobram %d"%saldo if saldo>=0 else "Faltam %d"%(-saldo))],
+			"Campo   ·   %d noites com rega diária"%plano.dias,
+			"Plante de %s até %s"%[plano.inicio,plano.fim],
+			"Primeira colheita possível   ·   %s"%plano.colheita,
+			"Pode plantar ao receber." if lote.estado=="seguro" else "Guarde até a próxima janela de plantio."
+		]
+		for i in texto.size():
+			Estilo.rotulo(painel,fonte,Vector2(16,13+i*20),texto[i],DOURADO if i in [0,5] else CLARO)
+		Estilo.botao(painel,fonte,Vector2(16,157),Vector2(140,29),"Voltar à lista",_monta.bind(""),false,true).name="voltar_semente"
+		return
 
 func _dados_tile(e: Dictionary) -> Dictionary:
 	var id: String = String(e.id)

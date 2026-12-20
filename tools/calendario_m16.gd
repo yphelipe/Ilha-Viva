@@ -24,6 +24,12 @@ func _initialize():
 						assert(lote.safra.ends_with("%s %d"%[F.Defs.ESTACOES[s.estacao(safra)],s.dia_da_estacao(safra)]))
 					n+=1
 		assert(s.lote_sementes("racao",true).is_empty())
+		s.day=80
+		assert(s.janela_semente("semente_nabo",true)=={"inicio":"Outono 24","fim":"Outono 24","colheita":"Outono 28","dias":4})
+		assert(s.janela_semente("semente_nabo",false)=={"inicio":"Primavera 1","fim":"Outono 24","colheita":"Primavera 5","dias":4})
+		s.day=52
+		assert(s.janela_semente("semente_milho",true).inicio=="Primavera 1")
+		assert(s.janela_semente("semente_tomate",true).colheita=="Outono 2")
 		s.day=1
 		s.loc="fazenda"
 		s.pos=F._centro(Vector2i(31,10))

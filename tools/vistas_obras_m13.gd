@@ -23,6 +23,8 @@ func rodar():
 		s.loc=local
 		s.pos=Farm._centro(Vector2i(8,9) if local=="casa" else p.entrada)
 		m.world.redesenhar()
+		# Esperar o véu de 220 ms antes de avaliar a luz do primeiro interior.
+		for i in 7:await process_frame
 		for h in [MANHA,NOITE]:
 			s.minute=h
 			for i in 12:m.world.atualizar(PASSO)

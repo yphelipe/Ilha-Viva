@@ -21,6 +21,8 @@ func rodar():
 		assert(s.energy==energia_antes and m.pesca==null)
 		await registrar(caso)
 		await passar(25)
+	# A transição de cena direta não inclui a caminhada entre os locais.
+	for i in 68:await process_frame
 	s.loc="mercearia"
 	s.pos=Farm._centro(Vector2i(7,8))
 	s.facing="cima"
@@ -33,6 +35,15 @@ func rodar():
 		await process_frame
 		assert(m.find_child("item_semente_nabo",true,false))
 		await registrar("sementes"+str(dia))
+		if s.has_method("janela_semente"):
+			var consulta:Dictionary=s.para_dict().duplicate(true)
+			var saco:Button=m.find_child("tile_semente_nabo",true,false)
+			tocar(saco.get_global_rect().get_center())
+			await process_frame
+			await process_frame
+			await registrar("saco"+str(dia))
+			await escolher("voltar_semente")
+			assert(s.para_dict()==consulta)
 		await escolher("fechar")
 	print("VISTAS_M16_OK ",avatar)
 	await preload("encerrar_m08.gd").liberar(m,true)

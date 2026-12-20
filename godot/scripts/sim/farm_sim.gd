@@ -2913,8 +2913,29 @@ func lote_sementes(id: String, imediato: bool) -> Dictionary:
 			safra = "Colheita · %s %d" % [Defs.ESTACOES[estacao(d)],dia_da_estacao(d)]
 		elif plano.estado=="risco_estacao":
 			safra = "Perda na virada"
-		return {"nome":Defs.CROPS[cu].nome,"safra":safra,"estado":plano.estado,"inicio":inicio}
+		return {"cultura":cu,"nome":Defs.CROPS[cu].nome,"safra":safra,"estado":plano.estado,"inicio":inicio}
 	return {}
+
+## A consulta detalhada só é feita ao tocar no saco. Uma janela pode
+## cruzar estações e a próxima pode cair no ano seguinte.
+func janela_semente(id:String,imediato:bool)->Dictionary:
+	var lote:=lote_sementes(id,imediato)
+	if lote.is_empty():return {}
+	var cu:String=lote.cultura
+	var inicio:int=lote.inicio
+	var ano:=Defs.DIAS_ESTACAO*Defs.ESTACOES.size()
+	while inicio<day+ano+1 and previsao_plantio(cu,inicio).estado!="seguro":
+		inicio+=1
+	var plano:=previsao_plantio(cu,inicio)
+	if plano.estado!="seguro":return {}
+	var fim:=inicio
+	while fim<inicio+ano and previsao_plantio(cu,fim+1).estado=="seguro":
+		fim+=1
+	var dados:Dictionary={"dias":plano.noites}
+	for k in ["inicio","fim","colheita"]:
+		var d:int=inicio if k=="inicio" else (fim if k=="fim" else plano.colheita_dia)
+		dados[k]="%s %d"%[Defs.ESTACOES[estacao(d)],dia_da_estacao(d)]
+	return dados
 
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():
