@@ -162,6 +162,8 @@ func ampliar() -> void:
 	var catalogo=botao.get_parent().get_parent()
 	assert(catalogo.modo=="oficina")
 	botao.pressed.emit()
+	assert(s.gold==antes)
+	m.find_child("confirmar_reforma",true,false).pressed.emit()
 	assert(s.entregas.ampliacao==1 and s.gold==antes-CAPITAL)
 	await quadros(12)
 	if saida!="" and cinema=="":

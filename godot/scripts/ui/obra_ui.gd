@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## MM17-H1 | Dialogo de obra da propriedade (ruina ou placa de lote). Mostra custo com o que o jogador tem, prazo, motivo de recusa e
 ## uma PREVIA translucida da construcao no proprio terreno (o mundo continua visivel atras do painel). A encomenda passa por ObrasProp.
+const FarmGado = preload("res://scripts/sim/gado.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
@@ -10,11 +11,15 @@ var fonte: Font
 var projeto: String = ""
 var lote: String = ""
 var status: Label
+var salvar: Callable
+var enviada := false
 var construir: Button
 var painel: NinePatchRect
-const LARG: float = 330.0
-const ALT: float = 132.0
+const LARG: float = 380.0
+const ALT: float = 146.0
 const MOTIVOS := {
+	"falha_save": "Não foi possível salvar. Nada foi cobrado.",
+	"sem_acesso": "Entrada sem passagem até a trilha.",
 	"pre_dia": "Ainda é cedo: o povoado precisa de alguns dias.",
 	"pre_vagas": "Amplie o galinheiro para 6 vagas antes de construir.",
 	"sem_moedas": "Faltam moedas.",
@@ -63,16 +68,22 @@ func _monta() -> void:
 		var bx: float = LARG - 14.0
 		for i in range(cand.size() - 1, -1, -1):
 			var cid: String = String(cand[i])
-			var bw: float = 56.0
+			var bw: float = 68.0
 			bx -= bw
-			var sel: Button = Estilo.botao(painel, fonte, Vector2(bx, 5), Vector2(bw - 4, 14), String(ObrasProp.projeto(cid).get("curto", cid)), func() -> void: _trocar(cid), false)
+			var sel: Button = Estilo.botao(painel, fonte, Vector2(bx, 3), Vector2(bw - 4, 22), String(ObrasProp.projeto(cid).get("curto", cid)), func() -> void: _trocar(cid), false)
 			sel.name = "proj_" + cid
 			sel.disabled = cid == projeto
-	var res: Label = Estilo.rotulo(painel, fonte, Vector2(14, 22), String(p.resumo), Color(0.8, 0.74, 0.6))
+	var efeito := "Reforma · Beneficiamento para %d lotes de cada vez" % ObrasProp.capacidade_beneficio()
+	if lote!="":
+		var a := ObrasProp.acesso(s,projeto,lote)
+		var uso := "%d vasos sem rega" % ObrasProp.est_cap() if projeto=="estufa" else "%d baias e silo para %d rações" % [FarmGado.VAGAS_CELEIRO,ObrasProp.silo_cap()]
+		efeito = "%s · %s" % [s.lay.lotes[lote].nome,uso]
+		Estilo.rotulo(painel,fonte,Vector2(14,39),"Base %d × %d   ·   Entrada ao sul   ·   %d acessos à trilha" % [a.area.size.x,a.area.size.y,a.livres])
+	var res: Label = Estilo.rotulo(painel, fonte, Vector2(14, 26), efeito, Color(0.82,0.94,0.74))
 	res.size = Vector2(LARG - 28, 22)
 	res.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var c: Dictionary = p.custo
-	var y: float = 48.0
+	var y: float = 55.0
 	var linhas: Array = [["Moedas", int(c.get("ouro", 0)), s.gold]]
 	for m in ObrasProp.MATERIAIS:
 		if int(c.get(m, 0)) > 0:
@@ -81,17 +92,21 @@ func _monta() -> void:
 	for l in linhas:
 		var ok: bool = int(l[2]) >= int(l[1])
 		Estilo.rotulo(painel, fonte, Vector2(x, y), "%s %d/%d" % [String(l[0]), int(l[2]), int(l[1])], Color(0.75, 0.95, 0.65) if ok else Color(1, 0.62, 0.5))
-		x += 96.0
-	Estilo.rotulo(painel, fonte, Vector2(14, y + 12), "Prazo: %d dias depois do pedido." % int(p.prazo), Color(0.98, 0.93, 0.78))
-	status = Estilo.rotulo(painel, fonte, Vector2(14, ALT - 38), "")
+		x += 119.0
+	var fim := int(s.day+p.prazo)
+	var saldo := int(s.gold)-int(c.ouro)
+	var caixa := "Sobram %d" % saldo if saldo>=0 else "Faltam %d" % -saldo
+	Estilo.rotulo(painel, fonte, Vector2(14,y+14),"Entrega em %d dias   ·   %s %d   ·   %s moedas" % [p.prazo,Defs.ESTACOES[s.estacao(fim)],s.dia_da_estacao(fim),caixa], Color(0.98, 0.93, 0.78))
+	status = Estilo.rotulo(painel, fonte, Vector2(14, ALT - 59), "")
 	status.size = Vector2(LARG - 28, 14)
-	construir = Estilo.botao(painel, fonte, Vector2(14, ALT - 22), Vector2(96, 16), "Construir", _construir, false)
+	construir = Estilo.botao(painel, fonte, Vector2(14, ALT - 38), Vector2(124, 27), "Pagar e construir", _construir, false)
 	construir.name = "construir"
-	Estilo.botao(painel, fonte, Vector2(LARG - 70, ALT - 22), Vector2(56, 16), "Fechar", fechar_menu, false).name = "fechar"
+	Estilo.botao(painel, fonte, Vector2(LARG - 103, ALT - 38), Vector2(89, 27), "Cancelar", fechar_menu, false).name = "fechar"
 	_previa(p)
 	_atualiza()
 
 func _trocar(pid: String) -> void:
+	if enviada:return
 	projeto = pid
 	sim.previa_obra = {}
 	_monta()
@@ -112,10 +127,16 @@ func _atualiza() -> void:
 	status.text = String(MOTIVOS.get(m, "Pronta para encomendar." if m == "" else "Não dá agora."))
 
 func _construir() -> void:
-	var r: Dictionary = ObrasProp.encomendar(sim, projeto, lote)
+	if enviada:return
+	var r: Dictionary = ObrasProp.encomendar(sim, projeto, lote, salvar)
 	if r.ok:
 		var p: Dictionary = ObrasProp.projeto(projeto)
-		status.text = "Encomendada. Fica pronta em %d dias." % int(p.prazo)
+		enviada = true
+		for b in painel.get_children():
+			if b is Button:
+				b.disabled = b.name!="fechar"
+		painel.get_node("fechar").text="Fechar"
+		status.text = "Obra paga · %d dias até a entrega." % int(p.prazo)
 		construir.disabled = true
 		sim.previa_obra = {}
 	else:

@@ -99,6 +99,9 @@ func comprar(item:String,custo:int):
 	var catalogo=botao.get_parent().get_parent()
 	assert(catalogo.modo==s.loc)
 	botao.pressed.emit()
+	if item=="ampliacao":
+		assert(s.gold==antes)
+		m.find_child("confirmar_reforma",true,false).pressed.emit()
 	await quadros(12)
 	assert(s.gold==antes-custo,str(s.gold))
 	await gravar(item)

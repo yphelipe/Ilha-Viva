@@ -2929,7 +2929,62 @@ const REFORMAS := ["mel_casa","mel_cozinha"]
 
 ## A ficha pertence a um único degrau, dia e saldo. Uma ficha antiga nunca
 ## autoriza a etapa seguinte, nem após a entrega ou a reabertura do jogo.
-func previa_reforma(id: String) -> Dictionary:
+func previa_reforma(id: String, modo: String = "geral") -> Dictionary:
+	if id == "ampliacao":
+		var cotado := vagas_galinheiro + 2 * int(entregas.get(id,0))
+		var preco := 0
+		for item in Defs.CATALOGO:
+			if item.id == id:
+				preco = item.preco
+		var cabe := cotado + 2 <= Defs.VAGAS_GALINHEIRO_MAX
+		return {"id":id,"nome":"Ampliar galinheiro" if cabe else "Galinheiro completo",
+			"anterior":"Reforma", "etapa":cotado, "nivel":0,"atual":0,"pericia":"",
+			"saldo":gold,"preco":preco,"chegada":day+1,
+			"ganho":"Vagas   %d → %d   ·   %d livres hoje" % [cotado,cotado+2,_vagas_livres_aves()] if cabe else "Limite de %d vagas já reservado." % cotado,
+			"detalhe":"Bento fornece a madeira. Mesmo terreno.",
+			"ok":cabe and preco>0 and gold>=preco}
+	if modo=="oficina" and id.begins_with("mel_") and id not in REFORMAS:
+		return _previa_oficio(id)
+	return _previa_lar(id)
+
+func _previa_oficio(id: String) -> Dictionary:
+	var area := id.substr(4)
+	if id not in OBRAS_BENTO or entregas.has(id) or prog.servicos.has(area):
+		return {}
+	var deg: Dictionary = prog.proximo_degrau(area)
+	if deg.is_empty():
+		return {}
+	var n: int = prog.nivel_mel(area)
+	var antiga: Dictionary = Defs.MELHORIAS[area].niveis[n]
+	var pericia := String(deg.get("pericia",""))
+	var exigido := int(deg.get("nivel",0))
+	var atual := nivel(pericia) if pericia!="" else 0
+	var servico: bool = area in prog.FERRAMENTAS_SERVICO
+	var preco := servico_preco(deg.preco) if servico else int(deg.preco)
+	var dias := int(SERVICO_PRAZO[n+1]) if servico else 1
+	var ganho: String
+	var detalhe := "Até retirar aqui, use a ferramenta básica."
+	match area:
+		"roca":
+			ganho = "Roça do leste   %d → %d canteiros extras" % [antiga.extra,deg.extra]
+			detalhe = "Atravesse a trilha a leste da horta."
+		"irrigacao":
+			ganho = "Reserva   %d → %d   ·   Até %d regas por dia" % [antiga.cap,deg.cap,deg.limite]
+			detalhe = "Marque o centro e abasteça o reservatório."
+		"regador":
+			ganho = "Capacidade de água   %d → %d" % [antiga.cap,deg.cap]
+		_:
+			var oficio := "agricultura" if area=="enxada" else "coleta"
+			var custo := int(Defs.ENERGY_COST[area]) - nivel(oficio)/3
+			ganho = "Energia por uso   %d → %d" % [_energia_perfil(maxi(1,custo-antiga.reducao)),_energia_perfil(maxi(1,custo-deg.reducao))]
+			if deg.get("extra",0)>antiga.get("extra",0):
+				ganho += "   ·   +1 por coleta"
+	return {"id":id,"nome":deg.nome,"anterior":antiga.nome,"etapa":n,
+		"saldo":gold,"preco":preco,"chegada":day+dias,"retirar":servico,
+		"pericia":pericia,"atual":atual,"nivel":exigido,"ganho":ganho,"detalhe":detalhe,
+		"ok":gold>=preco and atual>=exigido}
+
+func _previa_lar(id: String) -> Dictionary:
 	if id not in REFORMAS or entregas.has(id):
 		return {}
 	var area := id.substr(4)
@@ -2957,7 +3012,7 @@ func previa_reforma(id: String) -> Dictionary:
 
 func pagar_reforma(previa: Dictionary, modo: String, salvar_agora: Callable) -> Dictionary:
 	var id := String(previa.get("id", ""))
-	if modo not in ["geral","oficina"] or previa.is_empty() or previa != previa_reforma(id):
+	if modo not in ["geral","oficina"] or previa.is_empty() or previa != previa_reforma(id,modo) or not previa.ok:
 		return {"ok":false,"motivo":"pedido_alterado"}
 	return _pagar_e_salvar(id, modo, {}, salvar_agora)
 
@@ -2971,6 +3026,7 @@ func pagar_animal(previa: Dictionary, modo: String, salvar_agora: Callable) -> D
 
 func _pagar_e_salvar(id: String, modo: String, previa: Dictionary, salvar_agora: Callable) -> Dictionary:
 	var saldo := gold
+	var agua := water
 	var pedidos := entregas.duplicate()
 	var lojas := compras_lojas.duplicate()
 	var itens := inv.duplicate()
@@ -2984,6 +3040,7 @@ func _pagar_e_salvar(id: String, modo: String, previa: Dictionary, salvar_agora:
 	# Restaurar apenas os efeitos da transação, sem reconstruir o mundo nem
 	# reposicionar os animais e moradores que estão em movimento.
 	gold = saldo
+	water = agua
 	entregas.assign(pedidos)
 	compras_lojas.assign(lojas)
 	inv.assign(itens)

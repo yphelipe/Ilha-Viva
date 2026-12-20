@@ -406,7 +406,7 @@ jobs:
   carreiras_m10:
     if: github.ref_name == 'codex/producao-ilha-viva' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android-boot]'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 30
     env:
       GODOT_VERSION: 4.6.3-stable
     steps:
@@ -441,7 +441,7 @@ jobs:
   animais_m10:
     needs: [boot, carreiras_m10]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -485,7 +485,7 @@ jobs:
         if: always()
         run: |
           if test -f saida/lar.log; then
-            grep -E '^M12_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12::/' || true
+            grep -E '^M1[23]_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12::/' || true
             tail -9 saida/lar.log | cut -c1-360 | sed 's/%/%25/g;s/^/::notice title=Rota M12::/'
             find saida/lar -name '*.mp4' -printf '::notice title=Vídeo AVD::%p %s bytes\n'
           fi
@@ -511,7 +511,8 @@ jobs:
     # O coletor histórico e os demais pushes continuam com a base M09.
     env:
       ILHA_PERFIL_BASE: >-
-        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-e3c3b842]') && 'e3c3b842' ||
+        ${{ needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-cb813b7e]') && 'cb813b7e' ||
+            needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-e3c3b842]') && 'e3c3b842' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-4c884d5e]') && '4c884d5e' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-fb2e80cb]') && 'fb2e80cb' ||
             needs.boot.result == 'success' && contains(github.event.head_commit.message, '[perfil-f97adef9]') && 'f97adef9' ||
@@ -522,6 +523,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           python -m pip install Pillow
+          ILHA_PERFIL_BASE=cb813b7e python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=e3c3b842 python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=4c884d5e python -B tools/perf_android_m09_test.py
           ILHA_PERFIL_BASE=e15759b7 python -B tools/perf_android_m09_test.py

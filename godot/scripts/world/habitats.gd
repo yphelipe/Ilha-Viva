@@ -2,6 +2,10 @@ extends RefCounted
 ## Composição visual sobre as âncoras do mapa. Preserva os identificadores
 ## de coleta, a altura de ordenação e a categoria física de cada apoio.
 const PLANTIO={
+	# Pátio de descarga. Uma copa ao fundo e porte baixo nas duas
+	# bordas do acesso. Os três pés sólidos e a trilha ficam no lugar.
+	"mb_mangueira_080":"cafeeiro","mb_mangueira_118":"hibisco",
+	"varv15":"pandano",
 	# Ribeirão. Quebra da cortina de copas entre a água e a mata.
 	# Só âncoras sem ação. Cada pé continua na mesma célula sólida.
 	"vleste1":"ravenala","coco_v0":"cafeeiro","vleste4":"acacia",

@@ -172,6 +172,16 @@ func obra():
 	await process_frame
 	var ouro:=s.gold
 	await item("ampliacao")
+	assert(s.gold==ouro and not s.entregas.has("ampliacao"))
+	await escolher("cancelar_reforma")
+	assert(s.gold==ouro and not s.entregas.has("ampliacao"))
+	await item("ampliacao")
+	var xy:= (m.find_child("confirmar_reforma",true,false) as Button).get_global_rect().get_center()
+	tocar(xy)
+	tocar(xy)
+	await process_frame
+	assert(s.gold==ouro-600 and s.entregas.ampliacao==1)
+	await escolher("voltar_reforma")
 	for id in ["madeira","pedra"]:
 		for i in 4:await item(id)
 	assert(s.gold==ouro-600-4*72-4*84)

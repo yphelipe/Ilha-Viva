@@ -1076,6 +1076,7 @@ func _abrir_remessa() -> void:
 func _abrir_obra(pid: String, lt: String) -> void:
 	var o: CanvasLayer = preload("res://scripts/ui/obra_ui.gd").new()
 	_abrir_tela(o)
+	o.salvar = _salvar_sessao
 	o.abrir(sim, fonte, pid, lt)
 
 func _abrir_estufa() -> void:

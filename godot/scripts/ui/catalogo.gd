@@ -45,6 +45,9 @@ func _painel(tam: Vector2) -> void:
 	painel = Estilo.painel(self, ((vp-tam)*0.5).round(),tam)
 	botoes.clear()
 
+func _tem_orcamento(id: String) -> bool:
+	return id in sim.REFORMAS or id=="ampliacao" or (modo=="oficina" and id.begins_with("mel_"))
+
 func _monta(msg: String) -> void:
 	_oferta = {}
 	entradas = sim.catalogo_oficina() if modo == "oficina" else sim.catalogo_teo() if modo == "teo" else (sim.catalogo_mercearia() if modo == "mercearia" else sim.catalogo())
@@ -61,7 +64,7 @@ func _monta(msg: String) -> void:
 	for e in entradas:
 		var id: String = String(e.id)
 		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "tile_" + id, _consultar.bind(id))
-		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA and id not in sim.REFORMAS
+		tile.disabled = id not in sim.ENCOMENDAS_MERCEARIA and not _tem_orcamento(id)
 		tile.mostrar(_dados_tile(e))
 		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id), true, true)
 		b.name = "item_" + id
@@ -70,9 +73,9 @@ func _monta(msg: String) -> void:
 			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
 		if e.has("bloqueio_rotulo"):
 			b.text = "Zebu: " + String(e.bloqueio_rotulo) if id == "zebu" else String(e.bloqueio_rotulo)
-		if id in sim.REFORMAS:
-			var obra: Dictionary = sim.previa_reforma(id)
-			b.text = "%s   ·   Ver obra" % obra.nome
+		if _tem_orcamento(id):
+			var obra: Dictionary = sim.previa_reforma(id,modo)
+			b.text = "%s   ·   Ver custo" % obra.nome
 		if id in sim.ENCOMENDAS_MERCEARIA:
 			var ficha: Dictionary = sim.previa_animal(id)
 			var pista := "Ver abrigo"
@@ -115,7 +118,7 @@ func _consultar(id: String) -> void:
 	# A ficha só abre após o slot concluir o toque. O ícone nunca confirma.
 	if id in sim.ENCOMENDAS_MERCEARIA and _oferta.is_empty():
 		_ficha.call_deferred(id)
-	elif id in sim.REFORMAS and _oferta.is_empty():
+	elif _tem_orcamento(id) and _oferta.is_empty():
 		_reforma.call_deferred(id)
 
 func _dados_tile(e: Dictionary) -> Dictionary:
@@ -137,7 +140,7 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:
-	if id in sim.REFORMAS:
+	if _tem_orcamento(id):
 		_reforma(id)
 		return
 	if id in sim.ENCOMENDAS_MERCEARIA:
@@ -162,9 +165,12 @@ func _atualiza() -> void:
 	ouro.text = "%d moedas" % sim.gold
 	for i in range(botoes.size()):
 		var e: Dictionary = entradas[i]
-		if String(e.id) in sim.ENCOMENDAS_MERCEARIA or String(e.id) in sim.REFORMAS:
+		if String(e.id) in sim.ENCOMENDAS_MERCEARIA or (String(e.id)!="ampliacao" and _tem_orcamento(String(e.id))):
 			# A consulta continua disponível mesmo se a compra está bloqueada.
 			botoes[i].disabled = false
+			continue
+		if e.id=="ampliacao" and not sim.previa_reforma("ampliacao").ok:
+			botoes[i].disabled=true
 			continue
 		var trava: bool = e.has("melhoria") and String(e.pericia) != "" and sim.nivel(String(e.pericia)) < int(e.nivel)
 		botoes[i].disabled = sim.gold < int(e.preco) or trava or bool(e.get("desabilitado", false))
@@ -181,7 +187,7 @@ func _marcar_botoes() -> void:
 		return
 	if modo == "oficina":
 		for b: Button in painel.find_children("*","Button",true,false):
-			if not b.disabled and b.name in ["item_mel_casa","item_mel_cozinha","cancelar_reforma","confirmar_reforma","voltar_reforma","fechar"]:
+			if not b.disabled and b.name in ["item_ampliacao","item_mel_casa","item_mel_cozinha","cancelar_reforma","confirmar_reforma","voltar_reforma","fechar"]:
 				var xy:=Vector2i((b.get_global_rect().get_center()*2).round())
 				print("ILHA_VIVA_OBRA ",b.name," ",xy.x," ",xy.y)
 		return
@@ -274,7 +280,7 @@ func _confirmar_animal() -> void:
 
 func _reforma(id: String, recibo := {}, erro := "") -> void:
 	var paga := not recibo.is_empty()
-	var p: Dictionary = recibo if paga else sim.previa_reforma(id)
+	var p: Dictionary = recibo if paga else sim.previa_reforma(id,modo)
 	if p.is_empty():
 		_monta("Confira as obras disponíveis.")
 		return
@@ -286,16 +292,16 @@ func _reforma(id: String, recibo := {}, erro := "") -> void:
 	var troco := "Saldo após pagar   %d" % restante if restante >= 0 else "Faltam %d moedas" % -restante
 	var req := "Sem nível mínimo"
 	if p.nivel:
-		var oficio := "Agricultura" if p.pericia == "agricultura" else "Culinária"
+		var oficio := String({"agricultura":"Agricultura","coleta":"Coleta"}.get(p.pericia,"Culinária"))
 		req = "%s   %d  /  %d exigido" % [oficio,p.atual,p.nivel]
 	var linhas := [
-		["Obra encomendada" if paga else "Orçamento de Bento", VERDE if paga else CLARO],
+		["Pedido confirmado" if paga else "Orçamento de Bento", VERDE if paga else CLARO],
 		["%s   →   %s" % [p.anterior,p.nome], DOURADO],
-		["Amanhã ao acordar   ·   "+data, CLARO],
+		[(("Retire com Bento   ·   " if p.get("retirar",false) else "Amanhã ao acordar   ·   ")+data), CLARO],
 		[p.ganho, VERDE], [p.detalhe, CLARO],
 		[req, ALERTA if p.atual<p.nivel else CLARO],
 		[("Pago   %d moedas    ·    Saldo   %d" % [p.preco,sim.gold]) if paga else ("Custo   %d moedas    ·    Saldo   %d" % [p.preco,p.saldo]), DOURADO],
-		["A obra já está salva." if paga else (troco if erro.is_empty() else erro), VERDE if paga or (erro.is_empty() and restante>=0) else ALERTA]]
+		["Pedido salvo." if paga else (troco if erro.is_empty() else erro), VERDE if paga or (erro.is_empty() and restante>=0) else ALERTA]]
 	for i in linhas.size():
 		Estilo.rotulo(painel,fonte,Vector2(16,13+19*i),linhas[i][0],linhas[i][1])
 	var voltar := Estilo.botao(painel,fonte,Vector2(16,169),Vector2(114,28),"Voltar" if paga else "Cancelar",_monta.bind(""),false,true)

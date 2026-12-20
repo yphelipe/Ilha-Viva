@@ -121,6 +121,7 @@ static func carga(w:Object):
 
 	# Os mesmos vértices das trilhas existentes recortam os patamares.
 	# O assentamento ignora água, cultivo, árvore ou célula de colisão.
+	w._servico._piso(w.terreno,terra,[Vector2i(81,15),Vector2i(82,15),Vector2i(83,15),Vector2i(82,16),Vector2i(82,17),Vector2i(81,18),Vector2i(82,18),Vector2i(82,19)],w.sim.lay)
 	for acesso in [
 		["praca", [Vector2i(56,27),Vector2i(57,27),Vector2i(58,27),Vector2i(58,28),Vector2i(59,27)]],
 		["servico", [Vector2i(73,7),Vector2i(74,7),Vector2i(75,7),Vector2i(75,8),Vector2i(76,7)]],
@@ -153,7 +154,11 @@ func montar(w:Object):
 	var teo:=corpo(w,"casa_teo")
 	# A arte assentada tem 76 px (a anterior, 95): os anexos baixam 19 px de referência e o cesto pousa no chão.
 	rede=anexar(teo,"oficio_rua_arrasto",61,-24)
-	cofo=anexar(teo,"teo_int_cesto",53,-19)
+	# O cofo repousa sob o varal, dentro da pegada do alpendre.
+	cofo=anexar(teo,"cofo_redes_mm48",75,-26)
+	var contato=preload("res://scripts/world/sombra.gd").new(12,3,0.24)
+	contato.position=Vector2(14,25)
+	cofo.add_child(contato)
 	anexar(corpo(w,"vbarco"),"moirao_amarra_mm48",30,-32)
 	# Bento tem dois fluxos. Balcão junto à porta e pátio de carga a leste.
 	var oficina:=corpo(w,"oficina")

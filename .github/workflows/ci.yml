@@ -8,7 +8,7 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 42
     defaults:
       run:
         shell: bash                # -eo pipefail: o codigo de saida do Godot nao pode ser engolido pelo tee (crash no encerramento ja passou batido)
@@ -128,6 +128,9 @@ jobs:
       - name: "M12 | Orçamento, estoque, obras simultâneas, falha de save e apoio das aves"
         run: |
           set -eo pipefail
+          XDG_DATA_HOME="$(mktemp -d)" timeout 60 "$GODOT" --headless --path godot -s "$PWD/tools/obras_m13.gd" 2>&1 | tee obras.log
+          grep -q '^M13_FIM casos=300 falhas=0$' obras.log
+          if grep -E 'SCRIPT ERROR|ERROR:' obras.log; then exit 1; fi
           XDG_DATA_HOME="$(mktemp -d)" timeout 60 "$GODOT" --headless --path godot -s "$PWD/tools/limites_m12.gd" 2>&1 | tee limites.log
           grep -qx 'LIMITES_M12 83 falhas=0' limites.log
           grep -q "^M12_VITRINE_OK 160 " limites.log

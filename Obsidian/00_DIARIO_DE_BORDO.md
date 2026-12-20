@@ -31,6 +31,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-19T21:31-03:00 · c0968480
+
+M13 · 03, 12, 24, 41, 51, 52, 67 e 70 • preservar o trajeto da porta ao trabalho. Comparar Teo e o Entreposto ao moinho e à casa. Testar orçamento, persistência, toras, lotes, silo e estufa nas duas carreiras. Avançar na prévia das ferramentas e auditar os oito ambientes sem geração.
+
 ### 2026-12-19T10:07-03:00 · bddbbd79
 
 Codex • Revisão M12. Conferir área útil e despensa, preservar acessos e obras pagas, esclarecer repouso, medir desenho e provar no Android o trajeto sem troca de save. Zero gastos. M11 e aceite visual pendentes.

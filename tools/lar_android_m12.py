@@ -147,6 +147,36 @@ def provar(slots, pasta, atividade, avatar):
           f"{ouro}→{ouro-custo}→{novo} dia={dia+1}", flush=True)
 
 
+def galinheiro(slots, pasta, atividade, avatar):
+    """Ramo independente do mesmo save de carreira antes da última reforma da casa."""
+    pasta.mkdir(parents=True)
+    item = "item_ampliacao"
+    d = importar(pasta, atividade, slots / f"{avatar}_oficina.json", "oficina")
+    dia, ouro = d["dia"], d["ouro"]
+    condicao(d["vagas"] == 6 and not d["entregas"], "Vagas iniciais")
+    loja = abrir(pasta, "loja", A, item)
+    ficha = abrir(pasta, "proposta", loja[item], "cancelar_reforma")
+    loja = abrir(pasta, "cancelou", ficha["cancelar_reforma"], item)
+    ficha = abrir(pasta, "segunda", loja[item], "confirmar_reforma")
+    recibo = abrir(pasta, "recibo", ficha["confirmar_reforma"], "voltar_reforma", True)
+    pago = conferir(pasta, "reserva", ouro-600, dia, {"ampliacao": 1}, 2, "casa")
+    condicao(pago["vagas"] == 6 and pago["inv"] == d["inv"], "Capacidade antecipada ou materiais")
+    lista = abrir(pasta, "voltar", recibo["voltar_reforma"], "fechar")
+    condicao(item not in lista, "Segunda ampliação indevida")
+    tocar(lista["fechar"])
+    time.sleep(2)
+    percurso(pasta, ROTA)
+    foco(pasta, "dormir")
+    adb("shell", "input", "swipe", *A, *A, 120)
+    manha = conferir(pasta, "entrega", ouro-600, dia+1, {}, 2, "casa")
+    condicao(manha["vagas"] == 8 and manha["loc"] == "casa", "Entrega")
+    time.sleep(2)
+    continuar(pasta, atividade, "depois", "casa (3, 6)")
+    fim = conferir(pasta, "retomada", ouro-600, dia+1, {}, 2, "casa")
+    condicao(fim["vagas"] == 8 and fim["carreira"] == d["carreira"], "Recarga")
+    print(f"M13_ANDROID_OK {avatar} vagas=6→8 caixa={ouro}→{ouro-600} dia={dia+1}", flush=True)
+
+
 if __name__ == "__main__":
     condicao(os.environ.get("GITHUB_ACTIONS") == "true"
              and adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1"
@@ -159,3 +189,5 @@ if __name__ == "__main__":
     condicao(act.startswith(PKG + "/"), act)
     for nome in MODOS:
         provar(Path(sys.argv[1]), Path(sys.argv[2]) / nome, act, nome)
+    for nome in MODOS:
+        galinheiro(Path(sys.argv[1]), Path(sys.argv[2]) / ("galinheiro_" + nome), act, nome)

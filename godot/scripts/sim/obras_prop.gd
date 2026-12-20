@@ -83,6 +83,33 @@ static func custo_texto(id: String) -> String:
 			t.append("%d %s" % [int(c[m]), m])
 	return ", ".join(t)
 
+## As duas últimas linhas do lote são o patamar e a trilha. Projetar
+## as portas da planta final, ignorando só a placa que sai com a entrega.
+static func acesso(s: Object, id: String, lote: String) -> Dictionary:
+	var r: Array = s.lay.lotes[lote].rect
+	var portas := []
+	var livres := 0
+	var area := Rect2i()
+	for o in s.lay.objects:
+		if o.id != id + "_" + lote:
+			continue
+		var base := Vector2i(o.x,o.y)
+		for b in o.bloqueia:
+			var c := base + Vector2i(b[0],b[1])
+			area = area.merge(Rect2i(c,Vector2i.ONE)) if area.has_area() else Rect2i(c,Vector2i.ONE)
+		for gat in o.gatilhos:
+			if gat.tipo != "sala:" + id:
+				continue
+			var porta := base + Vector2i(gat.dx,gat.dy)
+			portas.append(porta)
+			var obstaculo: String = s.lay.objeto_em(porta)
+			if s.lay.bloqueada(porta) and obstaculo != "placa_lote_" + lote.right(1):
+				continue
+			if porta.y+1==int(r[3]) and not s.lay.bloqueada(porta+Vector2i.DOWN):
+				livres+=1
+		break
+	return {"area":area,"portas":portas,"livres":livres}
+
 ## Motivo que impede a encomenda ("" = pode). Ordem fixa: o primeiro motivo vence, sem efeito colateral.
 static func bloqueio(s: Object, id: String, lote: String) -> String:
 	var p: Dictionary = projeto(id)
@@ -105,6 +132,8 @@ static func bloqueio(s: Object, id: String, lote: String) -> String:
 	if s.vagas_galinheiro < int(pre.get("vagas_min", 0)):
 		return "pre_vagas"
 	if local == "lote":
+		if acesso(s,id,lote).livres==0:
+			return "sem_acesso"
 		var r: Array = s.lay.lotes[lote].rect
 		for c in s.soil.keys():
 			if c.x >= int(r[0]) and c.x <= int(r[2]) and c.y >= int(r[1]) and c.y <= int(r[3]) and (bool(s.soil[c].get("lavrado", false)) or String(s.soil[c].get("cultura", "")) != ""):
@@ -125,7 +154,7 @@ static func bloqueio(s: Object, id: String, lote: String) -> String:
 			return "sem_" + m
 	return ""
 
-static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
+static func encomendar(s: Object, id: String, lote: String = "", salvar := Callable()) -> Dictionary:
 	var g: Dictionary = s.lay.gatilho(s.alvo())
 	if s.loc != "fazenda" or not String(g.get("tipo", "")) in ["obra", "obra_lote"]:
 		return {"ok": false, "motivo": "longe_da_obra"}
@@ -147,6 +176,12 @@ static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
 	for mat in MATERIAIS:
 		if int(c.get(mat, 0)) > 0:
 			custo[mat] = c[mat]
+	var itens: Dictionary = s.inv.duplicate()
+	var graus: Dictionary = s.selecionados.duplicate(true)
+	var saldo: int = s.gold
+	var progresso: Dictionary = s.prog.para_dict()
+	var premios: Array = s.prog.premios.duplicate()
+	var n: int = s.log.size()
 	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [custo], [{}])
 	if not tx.ok:
 		return tx
@@ -154,6 +189,15 @@ static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
 	s.prog.somar("gasto_obra", int(c.get("ouro", 0)))
 	s.obras[id] = {"estado": "andamento", "lote": lote, "pedido": s.day, "pronta": s.day + int(p.prazo)}
 	s._ev("obra_encomendada")
+	if salvar.is_valid() and not salvar.call():
+		s.obras.erase(id)
+		s.gold = saldo
+		s.inv.assign(itens)
+		s.selecionados = graus
+		s.prog.de_dict(progresso)
+		s.prog.premios = premios
+		s.log.resize(n)
+		return {"ok":false,"motivo":"falha_save"}
 	return {"ok": true, "motivo": ""}
 
 ## Chamado ao virar o dia (depois de day += 1): conclui o que venceu. Devolve os ids concluidos.
