@@ -76,3 +76,19 @@ SO_PESCA_OK masculino 337 dia 3
 QUADRA_G2B_OK feminino passos 1008 toques 13 filme 0
 RECADOS_SEMANA_MM50_OK rotas=2 bilhetes=2 releituras=2
 SEMANA_VILA_MM50_OK rotas=2 acoes=38 toques=18 recargas=5 pedidos_save=5
+M10_ANIMAIS feminino passos=[-1, 0, 1, 2, 3, 4, 5, 6, 7] em_cena=[-1, 2, 3, 4, 5, 6, 7, 0, 1] patas=[3.0, 7.0] falhas=0
+M10_ANIMAIS masculino passos=[-1, 0, 1, 2, 3, 4, 5, 6, 7] em_cena=[-1, 2, 3, 4, 5, 6, 7, 0, 1] patas=[3.0, 7.0] falhas=0
+M10_MARCHA_OK testes=3779 desvio_px=0.0 pico_px=3.16227769851685 quadros=0 solas=0 apoio_na_curva_px=0.0 reprojecao_px=13.0384044647217 erros=0
+M11_CRIACAO feminino aves=8 passos=258 toques=41 recargas=2
+M11_CRIACAO masculino aves=8 passos=258 toques=41 recargas=2
+M14_TEMPO vida_livre oficina=false gasto=12 quadros_60hz=117 contato=[22, 22, 22]
+M14_TEMPO vida_livre oficina=true gasto=9 quadros_60hz=117 contato=[22, 22, 22]
+M14_TEMPO historia oficina=false gasto=12 quadros_60hz=117 contato=[22, 22, 22]
+M14_TEMPO historia oficina=true gasto=9 quadros_60hz=117 contato=[22, 22, 22]
+M16_CAPITAL_OK
+RECADOS_SEMANA_MM50_OK rotas=2 bilhetes=2 releituras=2
+SEMANA_VILA_MM50_OK rotas=2 acoes=38 toques=18 recargas=5 pedidos_save=5
+M17_AGENDA_OK feminino
+M17_AGENDA_OK masculino
+UI_CHECKS=467
+UI_TESTES_OK

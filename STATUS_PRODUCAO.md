@@ -1,5 +1,17 @@
 # STATUS DE PRODUÇÃO · Ilha Viva
 
+## 19/12/2026 • M13 a M17 • A rotina antes do gasto
+
+[Guia, parecer por ambiente, capturas, vídeo e resultados](Obsidian/M13_OBRAS_E_ROTINAS.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Base da despensa c0968480. Jogo em b9acf191, 807ac284, 733777e5 e v84. Testes de safra e economia em 6d1b83d8.
+
+- **M13**. Bento e placas do sul distinguem reforma e construção. Mostrar o efeito, vagas, saída física e prazo antes de cobrar. Cancelar é gratuito. Revalidar a proposta e restaurar o estado se o save falhar. As toras somem com a colisão. A capacidade chega ao acordar.
+- **M14**. Ofícios com previsão de custo, retirada e economia de energia. Três usos de enxada caem de 12 para 9 de energia no mesmo tempo. Do milho à broa, as alternativas de venda e encomenda excluem umas às outras.
+- **M15 e M16**. Previsão de reposição da margem e ficha agrícola pelo saco. Distinguir dia da compra, dia do recebimento e colheita mais cedo. Na simulação de 112 dias a pesca chega às 600 moedas na manhã do dia 6, a roça de três células nos dias 25 ou 26 e as aves com coleta no dia 33. Verificar mais estratégias e a lacuna de inverno antes de mudar preços.
+- **M17**. Amigos mostra presença real, aniversário e expediente de Teo, Lúcia e Bento. O HUD indica recolher quando há ovo pronto. Em Vida livre não se impõe objetivo. Comparar os seis rótulos com a fonte e os botões reais.
+- **Arte e circulação**. Cofo com sombra em Teo, acesso ao Entreposto e vegetação por habitat. Aguardar o redesenho das telhas do Entreposto e do relevo em Teo. Nenhuma geração ou consulta PixelLab, 1,6 no último registro. Manter a trava, as 12 pendências da M11, a despensa da M12 e a revisão visual independente. Sem medição em S23 físico.
+
+M13–M17 parciais. Próxima ficha M18, confrontar as duas origens com as provas de semana, aves sem vara e pesca sem lavoura já produzidas. O pacote de teste v83 de 41.957.090 bytes abriu no emulador API 35. Para a v84, consultar as execuções e o recibo próprios no PR.
+
 ## 19/12/2026 · M12 · Ala de despensa
 
 [Partidas, comparação 1×, vídeo e medições](Obsidian/M12_ALA_DESPENSA.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Jogo cb813b7e, sobre bddbbd79. A Casa ampliada de 9.000 moedas abre duas células de passagem à direita do fogão e vinte de piso livre. A estante recebe em lote as colheitas da mochila após confirmação, respeitando espaço e qualidade. A caixa de pedra e o fogão compartilham esse estoque. O quarto, a mesa e a saída continuam onde estavam. A obra já entregue aparece ao carregar. O nível novo de repouso vale para o desmaio às 2h após a entrega.

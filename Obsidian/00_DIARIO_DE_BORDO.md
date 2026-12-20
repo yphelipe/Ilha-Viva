@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M13 · Obras rurais**
+**Próxima na fila: M18 · Origens e primeira semana**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -28,8 +28,17 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M10 · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 - M11 · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 - M12 · Aceite visual da casa e cozinha e acompanhamento do p95 na lavoura. Sem medição física no S23.
+- M13 · Revisão visual dos encaixes, plantas e fachadas. Preservar os 12 ajustes da M11.
+- M14 · Medir também o ciclo de reabastecimento com irrigação no campo e concluir revisão visual das máquinas.
+- M15 · Repetir em cena com mudança de estação em todos os habitats e fechamento de prazo. Aceite de leitura da margem.
+- M16 · Comparar mais áreas e estratégias de inverno antes de mudar a economia. Teste de leitura em tela pequena e revisão visual.
+- M17 · Revisar expressões e trajeto físico de todo o elenco sob cada clima, festa e mudança de residência. Aceite visual pendente.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-19T22:14-03:00 · 6d1b83d8
+
+M17 • 12, 41, 51, casa_d e interior_casa_d. Preservar trajetos de Teo e Lúcia. A ficha de Lúcia foi cortada e o objetivo não indicou recolha no ninho pronto. Conferir aniversário, agenda, larguras e retorno nos dois perfis em 1×.
 
 ### 2026-12-19T21:31-03:00 · c0968480
 
@@ -180,6 +189,46 @@ Jarbas · M04 iniciada em cópia isolada. Godot 4.8 sem janela. circulacao_vila_
 Jarbas · Produção paralela. Claude trabalhava nas fachadas e interiores do lote 21 na última conferência. Consultar o PR 40 antes de editar e preservar as alterações de ambos. Não reaplicar plantas antigas. A história A Última Travessia permanece em estudo. O último saldo no checkpoint P3a era 183,6 créditos, consultar o saldo real antes de gerar. Nenhum APK desta correção foi validado em aparelho.
 
 ## Histórico de entregas, mais recentes primeiro
+
+### 2026-12-19 · M17 · Elenco e rotinas · PARCIAL
+
+Revisão v84
+
+- A. Amigos informa local, expediente e aniversário. Perfis sem truncamento. Primeiro ovo pronto agora indica recolha em História e preserva o modo livre.
+- B. Duas carreiras, HUD de dia e à noite, seis linhas medidas na fonte, agenda e portas dos moradores, 467 verificações da interface.
+- Faltou na entrega: Revisar expressões e trajeto físico de todo o elenco sob cada clima, festa e mudança de residência. Aceite visual pendente.
+
+### 2026-12-19 · M16 · Comércio e equilíbrio · PARCIAL
+
+Revisão 6d1b83d8
+
+- A. Ficha no ícone do saco com estoque, saldo, prazo, safra e janela. A estrada entrega amanhã, Lúcia entrega hoje.
+- B. 2.688 combinações de plantio. Primeira manhã com 600 moedas em 12 simulações anuais, dia 6 pela pesca, 25 ou 26 pela lavoura e 33 por aves com coleta. Feiras e caixa após recarga.
+- Faltou na entrega: Comparar mais áreas e estratégias de inverno antes de mudar a economia. Teste de leitura em tela pequena e revisão visual.
+
+### 2026-12-19 · M15 · Pesca, coleta e exploração · PARCIAL
+
+Revisão 733777e5
+
+- A. Aviso de cota e previsão para a margem em repouso. Diário, mapa, posição de Teo, pedido e pagamento por remessa.
+- B. Dois avatares sem plantar chegaram ao terceiro dia com 337 moedas. Seis limites da lagoa e circuitos nas oito regiões.
+- Faltou na entrega: Repetir em cena com mudança de estação em todos os habitats e fechamento de prazo. Aceite de leitura da margem.
+
+### 2026-12-19 · M14 · Ferramentas e ofícios · PARCIAL
+
+Revisão 6d1b83d8
+
+- A. Oficina mostra consumo e reserva, desconto, retirada e ferramenta provisória. Enxada em três células, 12 → 9 de energia com os mesmos 117 quadros a 60 Hz.
+- B. Duas carreiras até o dia 7 em cena. Compra de sementes, moagem, mel, forno, limite de pilha e recarga. Broa simples 360, fornada de mel 720, encomenda 900 em ramos separados.
+- Faltou na entrega: Medir também o ciclo de reabastecimento com irrigação no campo e concluir revisão visual das máquinas.
+
+### 2026-12-19 · M13 · Obras rurais · PARCIAL
+
+Revisão 733777e5
+
+- A. Bento e lotes do sul. Prévia de reforma e construção, materiais, prazo, capacidade, pegada e saída. Reserva e pagamento com reversão em caso de falha. Obsidian/M13_OBRAS_E_ROTINAS.md.
+- B. 300 verificações. Cancelar, confirmar duas vezes, recarregar e passar de seis para oito vagas. Estufa e celeiro nos três lotes, silo, toras e colisões. Vídeo de desktop.
+- Faltou na entrega: Revisão visual dos encaixes, plantas e fachadas. Preservar os 12 ajustes da M11.
 
 ### 2026-12-19 · M12 · Casa e cozinha · PARCIAL
 

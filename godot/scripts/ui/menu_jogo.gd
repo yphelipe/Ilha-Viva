@@ -1258,6 +1258,17 @@ func _dica(p: Vector2, t: String) -> void:
 	l.custom_minimum_size = Vector2(corpo.size.x, 0)
 	l.size = Vector2(corpo.size.x, 24)
 
+## A posição atual precede o horário nominal, inclusive na volta da feira.
+func _local_amigo(id:String) -> String:
+	if sim.vizinhos.presente(id):
+		return sim.lay.regiao(sim.vizinhos.celula(id)).get("nome","Na rua")
+	if id=="teo":
+		return "Em casa na fazenda" if sim.vizinhos.em_casal else "Casa de Teo"
+	var local:String=Moradores.DADOS[id].fixo.sala
+	if not sim.lay.sala_aberta(local,sim.minute):
+		return "Fora do expediente"
+	return "Mercearia" if local=="mercearia" else "Oficina"
+
 func _amigos() -> void:
 	const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 	var y: float = 0.0
@@ -1273,8 +1284,12 @@ func _amigos() -> void:
 		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
 		var descricao: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+11),String(d.descricao),Color(0.8,0.74,0.6))
 		descricao.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		descricao.name="perfil_"+String(id)
 		descricao.size.x = 312
-		var gostos: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+24),"Aniversário: %s %d · Gostos: %d" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), MemoriaPresentes.conhecidos(sim.prog.stats,id)],Color(0.8,0.74,0.6))
+		var hoje:bool=d.aniversario==[sim.estacao(),sim.dia_da_estacao()]
+		var data:= "Aniversário hoje" if hoje else "Aniversário: %s %d"%[Defs.ESTACOES[int(d.aniversario[0])],int(d.aniversario[1])]
+		var gostos:Label=Estilo.rotulo(corpo,fonte,Vector2(0,y+24),"%s · Gostos: %d · %s"%[data,MemoriaPresentes.conhecidos(sim.prog.stats,id),_local_amigo(id)],Color(1,0.86,0.45) if hoje else Color(0.8,0.74,0.6))
+		gostos.name="data_"+String(id)
 		gostos.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		gostos.size.x = 312
 		Estilo.botao(corpo,fonte,Vector2(322,y+20),Vector2(90,19),"Presentes",_abrir_presentes.bind(String(id)),false).name = "presentes_"+String(id)
@@ -1488,11 +1503,7 @@ func _familia() -> void:
 		var item: String = C.PAGINAS[id][0]
 		var pronta := st.has("caderno_"+id)
 		var local: String = {"lucia":"mercearia","bento":"oficina","teo":"teo"}[id]
-		var nota := "Em casa" if local == "teo" else "Fora do expediente"
-		if sim.vizinhos.presente(id):
-			nota = sim.lay.regiao(sim.vizinhos.celula(id)).get("nome","Na rua")
-		elif local != "teo" and sim.lay.sala_aberta(local,sim.minute):
-			nota = "No balcão"
+		var nota := _local_amigo(id)
 		var tarefa := "Aprendi" if pronta else "%s   %d/1" % [Defs.ITENS[item].nome,sim.inv.get(item,0)]
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),Moradores.DADOS[id].nome+"   ·   "+nota,Ouro)
 		Estilo.rotulo(corpo,fonte,Vector2(0,y+14),C.PAGINAS[id][2]+"    ·    "+tarefa)

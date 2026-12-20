@@ -1,12 +1,12 @@
 # Ilha Viva | Fila de produção
 
-**Próxima missão: M13 · Obras rurais**
+**Próxima missão: M18 · Origens e primeira semana**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
 Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso
 
-2 OK · 10 parcial · 20 a fazer · 32 no total
+2 OK · 15 parcial · 15 a fazer · 32 no total
 
 A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.
 
@@ -22,6 +22,11 @@ A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM an
 - **M10 · Compra de animais** · Parecer de Yan sobre o novo celeiro e movimento. Revisar troca de projeção em curvas e encontro de contornos. S23 físico opcional, sem medição. CI e Android registrados por SHA no PR 42. Diversidade reservada para M11.
 - **M11 · Criação e diversidade** · Diversidade com arte própria, revisão de rotinas e animação por espécie. Aceite visual e pendências anteriores. Zero débito sem nova autorização expressa.
 - **M12 · Casa e cozinha** · Aceite visual da casa e cozinha e acompanhamento do p95 na lavoura. Sem medição física no S23.
+- **M13 · Obras rurais** · Revisão visual dos encaixes, plantas e fachadas. Preservar os 12 ajustes da M11.
+- **M14 · Ferramentas e ofícios** · Medir também o ciclo de reabastecimento com irrigação no campo e concluir revisão visual das máquinas.
+- **M15 · Pesca, coleta e exploração** · Repetir em cena com mudança de estação em todos os habitats e fechamento de prazo. Aceite de leitura da margem.
+- **M16 · Comércio e equilíbrio** · Comparar mais áreas e estratégias de inverno antes de mudar a economia. Teste de leitura em tela pequena e revisão visual.
+- **M17 · Elenco e rotinas** · Revisar expressões e trajeto físico de todo o elenco sob cada clima, festa e mudança de residência. Aceite visual pendente.
 
 ## Direção e diagnóstico
 
@@ -151,33 +156,58 @@ Registro de 2026-12-19 · cb813b7e
 - A. Casa ampliada com 22 células livres adicionais, colheitas em lote, orçamento e repouso após entrega. Obsidian/M12_ALA_DESPENSA.md.
 - B. Quatro percursos em carreira, 60 recargas, quatro saves legados, Teo em seis horários, dia e noite a 1×, 36 medições de caminhada. Boot ARM64 offline v80. Evidências Android no PR 42.
 
-### M13 · Obras rurais · A FAZER
+### M13 · Obras rurais · PARCIAL
 
 - A. Conferir galinheiro, celeiro, silo, estufa e demais instalações previstas. Distinguir reforma de obra nova. Mostrar materiais, prazo e capacidade. Em obra posicionável, prever área ocupada, acesso à porta e rota de saída.
 - B. Provar custo, construção, uso recorrente e capacidade após recarga. Cancelar sem cobrar. Testar a última vaga, canteiros da estufa e a remoção simultânea das toras e da colisão na ampliação do galinheiro. [Referência](REFERENCIA_JORNADA.md#obras)
 
-### M14 · Ferramentas e ofícios · A FAZER
+Registro de 2026-12-19 · 733777e5
+
+- A. Bento e lotes do sul. Prévia de reforma e construção, materiais, prazo, capacidade, pegada e saída. Reserva e pagamento com reversão em caso de falha. Obsidian/M13_OBRAS_E_ROTINAS.md.
+- B. 300 verificações. Cancelar, confirmar duas vezes, recarregar e passar de seis para oito vagas. Estufa e celeiro nos três lotes, silo, toras e colisões. Vídeo de desktop.
+
+### M14 · Ferramentas e ofícios · PARCIAL
 
 - A. Validar progressão de ferramentas, irrigação e processamento. Expor efeitos dos avanços antes da escolha e medir o ganho na próxima tarefa equivalente.
 - B. Comparar tempo de trabalho antes e depois e uso dos produtos. Produzir e vender a broa simples e a fornada com mel com insumos obtidos em jogo. Reabrir durante moagem, centrifugação e forno, inclusive com mochila cheia. [Referência](REFERENCIA_JORNADA.md#economia)
 
-### M15 · Pesca, coleta e exploração · A FAZER
+Registro de 2026-12-19 · 6d1b83d8
+
+- A. Oficina mostra consumo e reserva, desconto, retirada e ferramenta provisória. Enxada em três células, 12 → 9 de energia com os mesmos 117 quadros a 60 Hz.
+- B. Duas carreiras até o dia 7 em cena. Compra de sementes, moagem, mel, forno, limite de pilha e recarga. Broa simples 360, fornada de mel 720, encomenda 900 em ramos separados.
+
+### M15 · Pesca, coleta e exploração · PARCIAL
 
 - A. Testar habitats, reposição da lagoa e rotas de coleta sem combate. Guiar até Teo, obter a vara a partir do dia 2 e separar captura, remessa, pagamento e encomenda. Quadro e diário consultam o mesmo pedido.
 - B. Demonstrar alternativas sazonais para progresso sem especialização obrigatória. Sem plantar, vender o primeiro peixe, entregar outro exemplar válido uma vez e retomar. Testar lagoa esgotada, pedido ativo, prazo e pista de reposição. [Referência](REFERENCIA_JORNADA.md#pesca)
 
-### M16 · Comércio e equilíbrio · A FAZER
+Registro de 2026-12-19 · 733777e5
+
+- A. Aviso de cota e previsão para a margem em repouso. Diário, mapa, posição de Teo, pedido e pagamento por remessa.
+- B. Dois avatares sem plantar chegaram ao terceiro dia com 337 moedas. Seis limites da lagoa e circuitos nas oito regiões.
+
+### M16 · Comércio e equilíbrio · PARCIAL
 
 - A. Validar estoques, entregas, preços, feira e encomendas. Antes da compra mostrar preço, saldo, época e primeira colheita possível. Separar remessas de pagamentos diretos.
 - B. Simular iniciante e veterano por estações, corrigir travas e falta de objetivos tardios. Conciliar o caixa ao amanhecer e após recarga. Comparar dias até a primeira melhoria por cultivo, pesca e criação, inclusive sob chuva e feira. [Referência](REFERENCIA_JORNADA.md#economia)
 
+Registro de 2026-12-19 · 6d1b83d8
+
+- A. Ficha no ícone do saco com estoque, saldo, prazo, safra e janela. A estrada entrega amanhã, Lúcia entrega hoje.
+- B. 2.688 combinações de plantio. Primeira manhã com 600 moedas em 12 simulações anuais, dia 6 pela pesca, 25 ou 26 pela lavoura e 33 por aves com coleta. Feiras e caixa após recarga.
+
 
 ## Moradores e narrativa
 
-### M17 · Elenco e rotinas · A FAZER
+### M17 · Elenco e rotinas · PARCIAL
 
 - A. Diferenciar moradores por retratos, expressões, profissão e agenda. Localizar Teo pelo diário e encontrá-lo em rota. Distinguir conversa, presente e reação de aniversário.
 - B. Verificar conversa, horários, chuva, trabalho e retorno para casa sem duplicação. Conferir mudança de destino ao fechar a loja e presença única em casa, na rua ou na festa. [Referência](REFERENCIA_JORNADA.md#vizinhos)
+
+Registro de 2026-12-19 · v84
+
+- A. Amigos informa local, expediente e aniversário. Perfis sem truncamento. Primeiro ovo pronto agora indica recolha em História e preserva o modo livre.
+- B. Duas carreiras, HUD de dia e à noite, seis linhas medidas na fonte, agenda e portas dos moradores, 467 verificações da interface.
 
 ### M18 · Origens e primeira semana · A FAZER
 

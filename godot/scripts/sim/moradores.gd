@@ -162,7 +162,7 @@ const DADOS := {
 		"reacao_presente": {"adora": "Isso... é perfeito. Obrigado!", "gosta": "Que gentileza. Gostei.", "neutro": "Ah. Obrigado.", "nao_gosta": "Hm. Não é bem pra mim."},
 	},
 	"bento": {
-		"nome": "Bento", "descricao": "Marceneiro da vila: mede duas vezes, corta uma, e conhece cada viga da região.",
+		"nome": "Bento", "descricao": "Marceneiro da vila. Mede duas vezes, corta uma e conhece cada viga.",
 		"entrada": [69, 19], "aniversario": [3, 20], "fixo": {"sala": "oficina"},
 		"gosta": ["ensopado", "caldo_peixe", "batata_doce"], "adora": ["bolinho_bagre"], "nao_gosta": ["tomate"],
 		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
@@ -177,7 +177,7 @@ const DADOS := {
 		"reacao_presente": {"adora": "Isso... é o melhor que me deram em anos.", "gosta": "Ora, obrigado. Vai bem com a tarde.", "neutro": "Hum. Obrigado.", "nao_gosta": "Obrigado, mas isso eu deixo para outro."},
 	},
 	"lucia": {
-		"nome": "Lúcia", "descricao": "Dona da mercearia: atende no balcão, anota tudo no caderno e sabe a vida de todo mundo.",
+		"nome": "Lúcia", "descricao": "Na mercearia, Lúcia anota as contas e guarda os segredos da vila.",
 		"entrada": [50, 18], "aniversario": [2, 5], "fixo": {"sala": "mercearia", "sai_fora_do_horario": true},
 		"gosta": ["tomate", "omelete", "salada", "batata_doce"], "adora": ["sopa_tomate"], "nao_gosta": ["bagre"],
 		# H1: no horario da loja (08h-20h) ela e do balcao (cell null = fora do mapa); ao fechar, sai pela porta e passeia pela praca; com chuva/neve fica dentro.

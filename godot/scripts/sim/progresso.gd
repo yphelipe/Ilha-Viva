@@ -204,6 +204,8 @@ static func paginas_historia(s: Object, chave: String) -> Array:
 	return Origens.paginas(s,chave,HISTORIAS.get(chave,[]))
 
 static func titulo_missao(s: Object, m: Dictionary) -> String:
+	if m.get("id") == "galinheiro" and s.ovos_prontos>0:
+		return "Recolher ovo"
 	if m.get("id") == "chegada" and Origens.guiada(s):
 		return Origens.ROTAS[s.avatar].objetivo
 	return String(m.get("titulo",""))
@@ -257,6 +259,8 @@ func ativas(sim: Object, so_primeira: bool = false) -> Array:
 				texto = "Fale com o Teo a partir do dia 2: ele entrega a vara e ensina a lagoa."
 			if m.id == "galinheiro" and sim.galinhas + int(sim.entregas.get("galinha", 0)) + sim.pintos.size() + sim.chocando.size() == 0:
 				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
+			if m.id == "galinheiro" and sim.ovos_prontos>0:
+				texto = "Há ovo no ninho. Use a mão no ninho ou na porta dos ovos."
 			var titulo := titulo_missao(sim,m)
 			if m.id == "regar" and sim.clima == "chuva":
 				titulo = "Regar em dia seco"

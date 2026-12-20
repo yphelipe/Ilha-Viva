@@ -202,6 +202,23 @@ func _menu() -> void:
 	_clica(_achar(m, "aba_amigos"))
 	await process_frame
 	check(_textos(m).contains("Teo - Desconhecido (0)") and _textos(m).contains("Verão 12"), "aba de amigos mostra Teo, amizade e aniversario")
+	for id in ["lucia","teo","bento"]:
+		for prefixo in ["perfil_","data_"]:
+			var linha:Label=_achar(m,prefixo+id)
+			check(linha!=null and linha.get_theme_font("font").get_string_size(linha.text,HORIZONTAL_ALIGNMENT_LEFT,-1,linha.get_theme_font_size("font_size")).x<=312,"Amigos: linha completa "+prefixo+id)
+	var inicio_dia:int=s.day
+	var inicio_hora:float=s.minute
+	s.day=61
+	s.minute=610
+	m._ir("amigos")
+	await process_frame
+	check(_achar(m,"data_lucia").text.contains("Aniversário hoje") and m._local_amigo("lucia")=="Mercearia","Lúcia no balcão e aniversário em outono 5")
+	s.minute=1250
+	check(m._local_amigo("bento")=="Fora do expediente","Bento fechou a oficina")
+	s.day=inicio_dia
+	s.minute=inicio_hora
+	m._ir("amigos")
+	await process_frame
 	var antes_mem: Dictionary = s.para_dict().duplicate(true)
 	_clica(_achar(m,"presentes_teo"))
 	await process_frame
@@ -577,6 +594,11 @@ func _diario_historia_catalogo() -> void:
 	check(tx.contains("4 / %d" % Progresso.MISSOES.size()) and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
 	check(not tx.contains("Conhecer a casa"), "missao cumprida some da lista")
 	_layout_ok(m, m.corpo.get_parent(), "menu/diario_meio")
+	s.ovos_prontos=1
+	m._ir("diario")
+	await process_frame
+	check(_textos(m).contains("Recolher ovo   0/1") and s.ovos_prontos==1,"ninho pronto orienta recolha sem retirar o ovo")
+	s.ovos_prontos=0
 	s.prog.missoes_ok = Progresso_tutorial()
 	m._ir("diario")
 	await process_frame
