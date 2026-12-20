@@ -763,16 +763,27 @@ func h1_cena(sim: RefCounted) -> void:
 	ok(main.tocar_cena("chegada_teo", true) == "" and main.cena != null, "reproducao forcada inicia")
 	await quadros(2)
 	main.cena.pular()
-	await quadros(2)
+	# Pular restaura de forma síncrona. Dois quadros livres já incluem
+	# a agenda normal e podem deslocar Teo em mais de meia célula.
 	var t2: Dictionary = sim.vizinhos.estado.teo
-	ok(main.cena == null and not main.pausado and sim.pos == p0 and (t2.pos as Vector2).distance_to(teo0.pos) < 8.0 and t2.presente == teo0.presente, "pular encerra na hora e restaura o estado (jogador %s/%s, Teo %s/%s)" % [str(sim.pos), str(p0), str(t2.pos), str(teo0.pos)])
+	ok(main.cena == null and not main.pausado and sim.pos == p0 and t2.pos == teo0.pos and t2.caminho == teo0.caminho and t2.facing == teo0.facing and t2.presente == teo0.presente, "pular encerra na hora e restaura o estado (jogador %s/%s, Teo %s/%s)" % [str(sim.pos), str(p0), str(t2.pos), str(teo0.pos)])
+	await quadros(2)
+	ok(main.cena == null and not main.pausado and sim.pos == p0, "controle mantido ao retomar a rotina")
 	await foto("c5_03_depois")
 
 # ---------------------------------------------------------------- MM17-H1: obras da propriedade em cena real (caminhando, telas e botoes de verdade)
 func h1_pressiona(tela: Node, nome: String) -> bool:
+	# Em --qa a raiz protege os slots do jogador. A prova de obra exige
+	# gravação real no perfil isolado antes de validar a baixa.
+	if nome == "construir" and tela != null:
+		tela.salvar = main.sim.salvar.bind("user://qa_obra_%d.json" % OS.get_process_id())
 	var b: Node = tela.find_child(nome, true, false) if tela != null else null
 	if b is Button and not (b as Button).disabled:
 		(b as Button).pressed.emit()
+		if nome == "construir":
+			var disco := FarmSim.new()
+			var erro := disco.carregar("user://qa_obra_%d.json" % OS.get_process_id())
+			ok(erro=="" and disco.obras==main.sim.obras and disco.gold==main.sim.gold and disco.inv==main.sim.inv, "obra salva com caixa e materiais conciliados "+erro)
 		return true
 	return false
 

@@ -882,6 +882,8 @@ func _aplicar(ctx: Dictionary) -> void:
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
 			_novo_dia()
+	elif r.motivo in ["lagoa_quieta","lagoa_vazia"]:
+		hud.retorno_campo(sim.descanso_pesca(sim.lay.habitat(sim.alvo())))
 	elif r.motivo=="sem_vara":
 		sim.prog.stats[sim.Primeiros.PISTA]=sim.day
 		if sim.guia.destino=="": sim.Primeiros.guiar(sim)

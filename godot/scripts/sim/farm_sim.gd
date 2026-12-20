@@ -2047,6 +2047,14 @@ func _pesos_pesca(local: String) -> Array:
 
 ## "Fonte do vale" no mapa é outra região. O olho de água que
 ## compartilha o estoque da Lagoa aparece em Rotas como Nascente.
+func descanso_pesca(local:String) -> String:
+	if pescas_hoje>=prog.limite_pesca():
+		return "Cota do dia atingida · volte amanhã."
+	var p:=previsao_pesca(local)
+	if p.is_empty():return "Procure outra margem."
+	if p.amanha==0:return "Sem peixes amanhã · descanse esta água."
+	return "%s · previsão de %d amanhã." % [p.nome,p.amanha]
+
 func dica_gelo(c:Vector2i) -> String:
 	var mata:bool=lay.habitat(c)=="mata"
 	if tool_name()=="regador":
@@ -2890,6 +2898,23 @@ func _cotacao_animal(item: Dictionary) -> Dictionary:
 		"racao": Defs.RACAO_POR_GALINHA if ave else Gado.RACAO_POR_ZEBU,
 		"vagas": livres, "capacidade": capacidade, "reservadas": reservadas,
 		"pendentes": pendentes, "ok": motivo.is_empty(), "motivo": motivo}
+
+## Data mais cedo no campo, se o jogador semear no recebimento e regar
+## todos os dias. A estufa é independente da estação.
+func lote_sementes(id: String, imediato: bool) -> Dictionary:
+	for cu in Defs.CROPS:
+		if Defs.CROPS[cu].semente_item != id:
+			continue
+		var inicio := day if imediato else day+1
+		var plano := previsao_plantio(cu,inicio)
+		var safra := "Fora de época"
+		if plano.estado=="seguro":
+			var d:int = plano.colheita_dia
+			safra = "Colheita · %s %d" % [Defs.ESTACOES[estacao(d)],dia_da_estacao(d)]
+		elif plano.estado=="risco_estacao":
+			safra = "Perda na virada"
+		return {"nome":Defs.CROPS[cu].nome,"safra":safra,"estado":plano.estado,"inicio":inicio}
+	return {}
 
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():

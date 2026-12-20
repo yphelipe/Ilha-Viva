@@ -435,6 +435,10 @@ jobs:
             grep -E "^M12_OK $a .*recargas=15 " lar.log
             if grep -E 'SCRIPT ERROR|ERROR:' lar.log; then exit 1; fi
             echo "::notice title=Casa e cozinha::$(grep '^M12_OK ' lar.log)"
+            XDG_DATA_HOME="$(mktemp -d)" timeout 120 "$GODOT" --headless --path godot --resolution 585x270 -s "$PWD/tools/visita_m13.gd" 2>&1 | tee visita.log
+            grep -E "^M13_VISITA_OK $a .*vagas=8 ouro=11700 dia=618 " visita.log
+            if grep -E 'SCRIPT ERROR|ERROR:' visita.log; then exit 1; fi
+            echo "::notice title=Ampliação::$(grep '^M13_VISITA_OK ' visita.log)"
           done
       - uses: actions/upload-artifact@v4
         with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
@@ -485,7 +489,7 @@ jobs:
         if: always()
         run: |
           if test -f saida/lar.log; then
-            grep -E '^M1[23]_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12::/' || true
+            grep -E '^M1[23]_ANDROID_OK' saida/lar.log | sed 's/^/::notice title=Android M12 e M13::/' || true
             tail -9 saida/lar.log | cut -c1-360 | sed 's/%/%25/g;s/^/::notice title=Rota M12::/'
             find saida/lar -name '*.mp4' -printf '::notice title=Vídeo AVD::%p %s bytes\n'
           fi

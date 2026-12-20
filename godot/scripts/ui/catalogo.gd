@@ -71,6 +71,12 @@ func _monta(msg: String) -> void:
 		if e.has("estoque_restante"):
 			var restantes: int = int(e.estoque_restante)
 			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
+		if id.begins_with("semente_"):
+			var lote: Dictionary = sim.lote_sementes(id,modo=="mercearia")
+			if not lote.is_empty():
+				b.text = "%s ×%d   ·   %s" % [lote.nome,e.qtd,lote.safra]
+				if lote.estado!="seguro":
+					b.add_theme_color_override("font_color",ALERTA)
 		if e.has("bloqueio_rotulo"):
 			b.text = "Zebu: " + String(e.bloqueio_rotulo) if id == "zebu" else String(e.bloqueio_rotulo)
 		if _tem_orcamento(id):
@@ -95,6 +101,11 @@ func _monta(msg: String) -> void:
 		preco.size = Vector2(40, 10)
 		botoes.append(b)
 		y += LINHA
+	if modo in ["mercearia","geral"] and msg in ["","Animais chegam amanhã.","Entrega na manhã seguinte."]:
+		for entrada in entradas:
+			if String(entrada.id).begins_with("semente_"):
+				msg = ("Balcão hoje · " if modo=="mercearia" else "Entrega amanhã · ") + Defs.ESTACOES[sim.estacao()] + "\nPrevisão com rega diária"
+				break
 	status = Estilo.rotulo(painel, fonte, Vector2(14, y + 4), msg)
 	status.size = Vector2(LARG - 230 if paginas > 1 else LARG - 100, 20)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -1,8 +1,8 @@
 extends "vistas_oito_ilha.gd"
 ## Câmera 585x270, Godot em janela a 20 Hz, OITO_OUT em diretório isolado.
 const PONTOS := {"varanda":[7,9],"vila":[55,20],"teo":[60,12],"moinho":[75,8],
-	"entreposto":[82,16],"mata":[88,15],"serra":[108,4],"vale":[22,39],
-	"mangue":[8,58],"litoral":[124,62],"bento":[62,18],"lote":[6,33]}
+	"entreposto":[82,16],"jardim":[88,15],"mata":[99,11],"serra":[108,4],"vale":[22,39],
+	"fonte":[11,43],"mangue":[8,58],"litoral":[124,62],"bento":[62,18],"lote":[6,33]}
 
 func rodar():
 	seed(1301)
