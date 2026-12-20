@@ -1,0 +1,78 @@
+irrigacao 0 IRRIGACAO_OK
+servico_ferramenta 0 SERVICO_FERRAMENTA_OK
+servicos_povoado 0 SERVICOS_POVOADO_OK
+obras_prop 0 OBRAS_PROP_OK
+rotina_animais 0 ROTINA_ANIMAIS_OK
+lagoa_estoque 0 lagoa_estoque: falhas=0
+sim 0 SIM_TESTES_OK
+economy 0 ECONOMIA_TESTES_OK
+economia_mm23 0 ECONOMIA_MM23_OK
+culinaria_economia 0 CULINARIA_ECONOMIA_OK
+pedidos_dados 0 PEDIDOS_DADOS_OK
+sala_save 0 SALA_SAVE_OK
+ui 0 UI_TESTES_OK
+agenda_povoado 0 AGENDA_POVOADO_OK
+lucia_rotina 0 LUCIA_ROTINA_OK
+cena_social 0 CENA_SOCIAL_OK
+inicio_carreira 0 INICIO_CARREIRA_OK
+diario_origem 0 DIARIO_ORIGEM_OK
+feira_evento 0 FEIRA_EVENTO_TESTES_OK
+portas_moradores 0 PORTAS_MORADORES_OK
+mapa_ilha 0 MAPA_ILHA_OK
+rotulos_mapa 0 ROTULOS_MAPA_OK
+memoria_presentes 0 MEMORIA_PRESENTES_OK
+memorias_lugar 0 MEMORIAS_LUGAR_OK
+ARTE_FALTANDO 0 []
+QA_FIM falhas=0
+ROTAS_OITO_OK feminino analogico sentidos=20 celulas=1541 ponte=2 norte=2 colisoes=3 quadros=4639 recargas=8 ms=74435
+ROTAS_OITO_OK feminino toque sentidos=20 celulas=1539 ponte=2 norte=2 colisoes=3 quadros=4964 recargas=8 ms=60509
+SUL_ILHA_OK feminino vida_livre passos=1654 toques=3 destinos=50 guia=5390 17:20
+ROTAS_OITO_OK masculino analogico sentidos=20 celulas=1541 ponte=2 norte=2 colisoes=3 quadros=4639 recargas=8 ms=32661
+ROTAS_OITO_OK masculino toque sentidos=20 celulas=1539 ponte=2 norte=2 colisoes=3 quadros=4964 recargas=8 ms=90655
+SUL_ILHA_OK masculino historia passos=1654 toques=3 destinos=50 guia=5390 17:20
+M10_CARREIRA_OK feminino historia dia=72 saldo=252 passos=6653 toques=993 recargas=2 frames=0 inicio=menu
+M10_CARREIRA_OK masculino vida_livre dia=72 saldo=252 passos=6653 toques=991 recargas=2 frames=0 inicio=menu
+M12_OK feminino historia dia=619 recargas=15 toques=609 passos=3495 quadros=0
+M12_OK masculino vida_livre dia=619 recargas=15 toques=600 passos=3495 quadros=0
+M14_OFICINA historia custo=340 energia=4→3
+M13_LOTE historia estufa sul_a [P: (4, 28), S: (6, 4)] [(6, 32), (7, 32)] → (6, 33)
+M13_LOTE historia estufa sul_b [P: (14, 28), S: (6, 4)] [(16, 32), (17, 32)] → (16, 33)
+M13_LOTE historia estufa sul_c [P: (30, 28), S: (6, 4)] [(32, 32), (33, 32)] → (32, 33)
+M13_LOTE historia celeiro sul_a [P: (3, 26), S: (9, 6)] [(8, 32), (9, 32)] → (8, 33)
+M13_LOTE historia celeiro sul_b [P: (13, 26), S: (9, 6)] [(18, 32), (19, 32)] → (18, 33)
+M13_LOTE historia celeiro sul_c [P: (29, 26), S: (9, 6)] [(34, 32), (35, 32)] → (34, 33)
+M14_OFICINA vida_livre custo=340 energia=4→3
+M13_LOTE vida_livre estufa sul_a [P: (4, 28), S: (6, 4)] [(6, 32), (7, 32)] → (6, 33)
+M13_LOTE vida_livre estufa sul_b [P: (14, 28), S: (6, 4)] [(16, 32), (17, 32)] → (16, 33)
+M13_LOTE vida_livre estufa sul_c [P: (30, 28), S: (6, 4)] [(32, 32), (33, 32)] → (32, 33)
+M13_LOTE vida_livre celeiro sul_a [P: (3, 26), S: (9, 6)] [(8, 32), (9, 32)] → (8, 33)
+M13_LOTE vida_livre celeiro sul_b [P: (13, 26), S: (9, 6)] [(18, 32), (19, 32)] → (18, 33)
+M13_LOTE vida_livre celeiro sul_c [P: (29, 26), S: (9, 6)] [(34, 32), (35, 32)] → (34, 33)
+M13_FIM casos=300 falhas=0
+M13_VISITA_OK feminino historia vagas=8 ouro=11700 dia=618 toques=82 quadros=0
+M16_CALENDARIO_OK lotes=2688 margens=6
+PRIMEIROS_OK feminino vida_livre 9 298
+M14_SEMENTES feminino saldo=110
+M14_VENDA_SIMPLES feminino valor=360
+MEL_VENDIDO feminino valor=720
+M14_SAFRA_OK feminino vida_livre passos=5694 dia=7 ouro=1130
+PRIMEIROS_OK masculino historia 9 298
+M14_SEMENTES masculino saldo=110
+M14_VENDA_SIMPLES masculino valor=360
+MEL_VENDIDO masculino valor=720
+M14_SAFRA_OK masculino historia passos=5694 dia=7 ouro=1130
+VOLTA_OK historia feminino celulas=109 curvas=22 passos=736 mini=736 fotos=0
+VOLTA_OK vida_livre masculino celulas=109 curvas=22 passos=736 mini=736 fotos=0
+ONDE_TEO 09:50 (65, 9)
+ONDE_TEO 13:10 (61, 12)
+ONDE_TEO 16:10 (30, 17)
+ONDE_TEO 19:20 (57, 11)
+SO_PESCA_OK feminino 337 dia 3
+ONDE_TEO 09:50 (65, 9)
+ONDE_TEO 13:10 (61, 12)
+ONDE_TEO 16:10 (30, 17)
+ONDE_TEO 19:20 (57, 11)
+SO_PESCA_OK masculino 337 dia 3
+QUADRA_G2B_OK feminino passos 1008 toques 13 filme 0
+RECADOS_SEMANA_MM50_OK rotas=2 bilhetes=2 releituras=2
+SEMANA_VILA_MM50_OK rotas=2 acoes=38 toques=18 recargas=5 pedidos_save=5

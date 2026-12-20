@@ -131,6 +131,10 @@ jobs:
           XDG_DATA_HOME="$(mktemp -d)" timeout 60 "$GODOT" --headless --path godot -s "$PWD/tools/calendario_m16.gd" 2>&1 | tee agenda.log
           grep -qx 'M16_CALENDARIO_OK lotes=2688 margens=6' agenda.log
           if grep -E 'SCRIPT ERROR|ERROR:' agenda.log; then exit 1; fi
+          XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$GODOT" --headless --path godot -s "$PWD/tools/capital_m16.gd" 2>&1 | tee capital.log
+          grep -qx M16_CAPITAL_OK capital.log
+          test "$(grep -c '^M16_SALDO ' capital.log)" = 48
+          if grep -E 'SCRIPT ERROR|ERROR:' capital.log; then exit 1; fi
       - name: "M12 a M14 | Orçamento, estoque, obras simultâneas, falha de save e apoio das aves"
         run: |
           set -eo pipefail
