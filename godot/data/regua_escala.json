@@ -39,23 +39,23 @@
   },
   "r21_copa_pinheiro_0": {
    "w": [
-    31,
-    31
+    30,
+    30
    ],
    "h": [
-    63,
-    63
+    64,
+    64
    ],
    "nota": "Copa pinheiro • raiz e escala preservadas • variação 1"
   },
   "r21_copa_pinheiro_1": {
    "w": [
-    31,
-    31
+    29,
+    29
    ],
    "h": [
-    63,
-    63
+    64,
+    64
    ],
    "nota": "Copa pinheiro • raiz e escala preservadas • variação 2"
   },
@@ -65,8 +65,8 @@
     30
    ],
    "h": [
-    63,
-    63
+    64,
+    64
    ],
    "nota": "Copa pinheiro • raiz e escala preservadas • variação 3"
   },
@@ -241,19 +241,19 @@
     33
    ],
    "h": [
-    51,
-    51
+    56,
+    56
    ],
    "nota": "Copa coqueiro • raiz e escala preservadas • variação 1"
   },
   "r21_copa_coqueiro_1": {
    "w": [
-    32,
-    32
+    34,
+    34
    ],
    "h": [
-    48,
-    48
+    52,
+    52
    ],
    "nota": "Copa coqueiro • raiz e escala preservadas • variação 2"
   },
@@ -263,8 +263,8 @@
     33
    ],
    "h": [
-    50,
-    50
+    54,
+    54
    ],
    "nota": "Copa coqueiro • raiz e escala preservadas • variação 3"
   },
@@ -336,34 +336,34 @@
   },
   "r21_copa_bananeira_0": {
    "w": [
-    33,
-    33
+    35,
+    35
    ],
    "h": [
-    49,
-    49
+    46,
+    46
    ],
    "nota": "Copa bananeira • raiz e escala preservadas • variação 1"
   },
   "r21_copa_bananeira_1": {
    "w": [
-    32,
-    32
+    34,
+    34
    ],
    "h": [
-    46,
-    46
+    45,
+    45
    ],
    "nota": "Copa bananeira • raiz e escala preservadas • variação 2"
   },
   "r21_copa_bananeira_2": {
    "w": [
-    33,
-    33
+    34,
+    34
    ],
    "h": [
-    46,
-    46
+    45,
+    45
    ],
    "nota": "Copa bananeira • raiz e escala preservadas • variação 3"
   },

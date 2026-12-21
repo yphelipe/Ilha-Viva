@@ -1009,12 +1009,72 @@ def copas():
                     line(a-1,j,a+1,j-1,lenho[1])
                     dot(a,j+1,lenho[3])
             if k=='pinheiro':
-                for j in reversed(range(8)):
-                    y=4+j*5
-                    for s in [-1,1]:
-                        for i in range(j+2):
-                            a=x+i*s*1.6+(v-1)*(7-j)*.35
-                            folha(round(a),y+i+(v if s==1 else 0),max(2,5-i//3-(s==1)))
+                # Galhos em leques sobrepostos, com sombra fria sob cada andar.
+                p=cores('16172a 112634 124039 1a6244 349647 77bc42 b9dc52')
+                for j in reversed(range(7)):
+                    y=2+j*6
+                    a=x+round((v-1)*(6-j)*.38)
+                    for side in [-1,1]:
+                        n=4+j*2-r.randrange(2)
+                        for i in range(4):
+                            b=a+side*round(n*i/4)
+                            u=y+4+i+r.randrange(2)
+                            e=b+side*(2+i//2)
+                            f=u+5+r.randrange(3)
+                            d.polygon([(a,y),(b+side*2,u-2),(e,f),(b-side*3,f-3),(a,y+8)],p[1],p[0])
+                            d.line([(a,y+1),(b,u-1),(e-side,f-2)],p[4+(side<0)],2)
+                            line(b,u,b-side,u+3,p[2])
+                            line(a,y+1,b,u-2,p[4+(side<0)])
+                            dot(b,u-1,p[5])
+                for j in reversed(range(7)):
+                    y=3+j*6
+                    a=x+round((v-1)*(6-j)*.38)
+                    for side in (-1,1):
+                        for t in range(1,4):
+                            u=a+side*round((3+1.55*j)*t/4)
+                            b=y+t+2+r.randrange(2)
+                            d.line([(a,y),(u,b),(u+side,b+3)],p[3+(side<0)],2)
+                            line(u-side,b-1,u,b+1,p[4+(side<0)])
+                            dot(u-side,b-1,p[5])
+                line(c,1,c,6,p[4])
+            elif k in ('bananeira','coqueiro'):
+                banana=k=='bananeira'
+                p=verde if banana else azul
+                for i in range(9):
+                    side=(-1)**i
+                    tier=i//2
+                    reach=[6,13,16,12,5][tier]+r.randint(-1,1)
+                    end=[-13,-5,4,11,15][tier]+r.randint(-2,2)
+                    vein=[]
+                    for j in range(19):
+                        q=j/18
+                        u=round(c+side*reach*math.sin(q*1.51))
+                        y=round(alto-3+end*q-(5 if banana else 8)*math.sin(q*math.pi))
+                        vein.append((u,y))
+                    d.line(vein,p[0],3)
+                    for j,(u,y) in enumerate(vein):
+                        n=round(math.sin(j*math.pi/18)*(6 if banana else 4))
+                        if not banana and j%4==2: n=max(0,n-2)
+                        if banana and j in [7+v,14]:n=1
+                        t=4+(side<0)
+                        line(u,y,u-side*n,y+n+1,p[0])
+                        d.line((u,y,u-side*n,y+n),p[t-2],3 if banana else 2)
+                        line(u,y,u+side*round(n*.6),y-n//2,p[t-1])
+                        if j%3==0:line(u,y,u-side*(n//2),y+n//2,p[t])
+                    d.line(vein,p[4+(side<0)])
+                    d.line(vein[4:9],p[5+(side<0)])
+                if banana:
+                    for j in range(3):
+                        for i in range(3):
+                            u=c-6+i*2+j%2
+                            y=alto+j*3
+                            d.line([(u,y),(u,y+2),(u+1,y+3)],deep,3)
+                            line(u,y,u,y+2,straw)
+                            dot(u+1,y+2,pine)
+                else:
+                    for u,y in [(c-3,alto),(c+1,alto-1),(c,alto+2)]:
+                        oval(u-2,y-2,u+2,y+2,cedar,deep)
+                        line(u-1,y,u,y-1,pine)
             elif k=='bambu':
                 for i in range(-2,3):
                     a=x+i*3
@@ -1030,7 +1090,7 @@ def copas():
                         for f in range(3):
                             line(u,j,u+s*(4+f*2),j-6+f*3,pal[1])
                             folha(u+s*(4+f),j-6+f*3,r.randint(2,5))
-            elif k in ('ravenala','coqueiro','bananeira','palmeira_rafia','pandano'):
+            elif k in ('ravenala','palmeira_rafia','pandano'):
                 fan=k=='ravenala'
                 if k=='pandano':
                     for off in [-8,-5,5,8]:galho([(x,h-15),(x+off,h-2)],1)
@@ -1055,10 +1115,6 @@ def copas():
                         if (u+y)%4!=1:line(u,y,u-s*size,y+size,pal[t-1])
                         line(u,y,u-s,y+1,pal[t-1])
                         dot(u,y,pal[t])
-                if k in ('coqueiro','bananeira'):
-                    for a,b in [(0,0),(3,1),(1,4)]:
-                        oval(c+a-3,alto+b,c+a,alto+b+3,oak if k=='coqueiro' else straw,deep)
-                        dot(c+a-2,alto+b+1,sun)
             else:
                 flat=k in ('acacia','baoba','flamboyant')
                 flores={'jacaranda':'231c39 412751 604089 8054b6 b080de d69af3 f5d7ff',
