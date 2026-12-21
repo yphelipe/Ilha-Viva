@@ -8,6 +8,7 @@ const REVESTIMENTOS := {
 	"entreposto":"sprites/r21_casa_despacho",
 	"oficina":"sprites/r21_ferros_bento",
 }
+var margens := preload("res://scripts/world/margens_2112.gd").new()
 var anexos_prop := preload("res://scripts/world/fachadas_propriedade.gd").new()
 var fornada=preload("res://scripts/world/fornada_view.gd").new()
 const Art = preload("res://scripts/art.gd")
@@ -540,6 +541,7 @@ func iniciar(s: Object) -> void:
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
+	margens.montar(terreno,mundo,materiais_regionais[1])
 	if is_instance_valid(_servico.fardo):
 		varanda.incluir("abrigo",_servico.fardo)
 		varanda.incluir("alpendre",_servico.terreiro.alpendre.get_child(0))
@@ -1491,6 +1493,11 @@ func _atualiza_previa() -> void:
 		spv.name = "sp"
 		spv.centered = false
 		_previa.add_child(spv)
+		var sotao := Sprite2D.new()
+		sotao.name="Sotao"
+		sotao.centered=false
+		sotao.texture=Art.tex(REVESTIMENTOS.celeiro)
+		spv.add_child(sotao)
 		mundo.add_child(_previa)
 	var spr: Sprite2D = _previa.get_node("sp")
 	var tx: Texture2D = Art.tex(String(pv.arte))
@@ -1498,6 +1505,7 @@ func _atualiza_previa() -> void:
 		_previa.visible = false
 		return
 	spr.texture = tx
+	spr.get_node("Sotao").visible = pv.arte == SPRITES.celeiro.arte
 	spr.position = Vector2(float(int(pv.x) * T) + float(pv.get("ox", 0)), float((int(pv.y) + 1) * T) - tx.get_height())
 	spr.modulate = Color(0.75, 0.95, 1.0, 0.62)
 	_previa.visible = true
@@ -1621,6 +1629,7 @@ func atualizar(dt: float) -> void:
 	paisagem.atualizar(jogador.position, sim.loc == "fazenda", dt,
 		sim.rebanho.donos if sim.rebanho != null else [], sim.bando.birds if sim.bando != null else [])
 	_servico.atualizar(sim)
+	margens.atualizar(sim,_hen_t)
 	_atualiza_galinhas(dt)
 	aviario.atualizar(sim,dt)
 	if sim.loc=="fazenda": margem_lagoa.nadar(sim,_hen_t)
@@ -1953,6 +1962,7 @@ func mostrar_local(loc: String) -> void:
 	var continuo: bool = not _continuo_visivel.is_empty()
 	var exterior: bool = not sala or continuo
 	terreno.visible = exterior
+	for grupo in margens.grupos:grupo.visible=exterior
 	_servico.mostrar_exterior(exterior,sim)
 	mundo.visible = true
 	for id in hortas_nodes:

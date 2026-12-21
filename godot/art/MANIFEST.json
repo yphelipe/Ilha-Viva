@@ -32146,7 +32146,7 @@
    "file": "godot/art/sprites/r21_casa_despacho.png",
    "w": 108,
    "h": 71,
-   "sha256": "8ef9207fba06d6909ec19c0d5ada1a95e7bc51c0a23baa794c4325eb15d60078",
+   "sha256": "654c8848778b911707157cae3719e10ead2c48ef9e2f4ff4fa6814bd4f79c0da",
    "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
    "cost": 0,
    "status": "pendente_em_cena",
@@ -32166,7 +32166,7 @@
    "file": "godot/art/sprites/r21_ferros_bento.png",
    "w": 108,
    "h": 76,
-   "sha256": "75f9d8a4120e423b61fd482d8277e7b72b3900ab88a2ad2a02df43655ecf8d6f",
+   "sha256": "a8db019b18a7551af2b682baebf701c4f17d915f326b2c1940ab6e877a01bd17",
    "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
    "cost": 0,
    "status": "pendente_em_cena",
@@ -32191,6 +32191,146 @@
    "cost": 0,
    "status": "pendente_em_cena",
    "note": "Estufa. Bancada de cerâmica, cestos suspensos, seis pontos de plantio e dois leitos"
+  },
+  "sprites/r21_acessos": {
+   "file": "godot/art/sprites/r21_acessos.png",
+   "w": 96,
+   "h": 70,
+   "sha256": "607d6ff047753823a0cbdef97bba8f7ddfeeeded0cef90c4479ff0b41ec5822d",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Galinheiro, entrada em 18,7 e rampa em 21,7. Comedouro livre no centro"
+  },
+  "sprites/r21_portinhola": {
+   "file": "godot/art/sprites/r21_portinhola.png",
+   "w": 11,
+   "h": 9,
+   "sha256": "6c9180f70f7db4bc29a381413b4ddce0d31d063f48271152dcc1783ff59a908e",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Vão das aves quando a simulação libera o terreiro"
+  },
+  "sprites/r21_aloes": {
+   "file": "godot/art/sprites/r21_aloes.png",
+   "w": 36,
+   "h": 22,
+   "sha256": "b029a782c5e2d000e3daae3176eceb2f0a7ee83ce35c17977e5d7375da18268d",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Fazenda, aloés entre o muro e o caminho"
+  },
+  "sprites/r21_arco_poco": {
+   "file": "godot/art/sprites/r21_arco_poco.png",
+   "w": 54,
+   "h": 22,
+   "sha256": "fcd9a49d00b0160de2ae259b8f148ffa01ef2a9aa01254df5ebededf76ea7297",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Vila, calçamento meia-lua junto ao poço"
+  },
+  "sprites/r21_espigas": {
+   "file": "godot/art/sprites/r21_espigas.png",
+   "w": 38,
+   "h": 29,
+   "sha256": "2cc7be860786b46f6e3bb410e434011d818883d85d1602e68a28939357f4b6cb",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Nascente, espigas e ondas baixas na enseada do moinho"
+  },
+  "sprites/r21_orquideas": {
+   "file": "godot/art/sprites/r21_orquideas.png",
+   "w": 35,
+   "h": 34,
+   "sha256": "add2983d479360befc0e85b1f0fbed6ec216446031f4a4abeed716db86ae40b2",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Mata, orquídeas na sombra do baobá"
+  },
+  "sprites/r21_liquens": {
+   "file": "godot/art/sprites/r21_liquens.png",
+   "w": 43,
+   "h": 22,
+   "sha256": "eb6fd500714ba460940b3338ae7d7790187cc1565b5275b81c3e31f0959512b5",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Serra, lajes fraturadas e líquens no sopé"
+  },
+  "sprites/r21_capim": {
+   "file": "godot/art/sprites/r21_capim.png",
+   "w": 46,
+   "h": 16,
+   "sha256": "45922ca2826db4bd6cb42b9b78f976f46eab3c2f36d65e5f77da5fbd6651e671",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Vale, capim de semente no pasto"
+  },
+  "sprites/r21_raizes": {
+   "file": "godot/art/sprites/r21_raizes.png",
+   "w": 47,
+   "h": 20,
+   "sha256": "fbd253ab711ea8c8d68bdf24a891c09292dad43cde56ccdc348e5af635bd853a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Manguezal, raízes respiratórias no lodo"
+  },
+  "sprites/r21_conchas": {
+   "file": "godot/art/sprites/r21_conchas.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "f4bb0dcfb21e11d258de13e59b36dd6628415038ff1b599aaf5a5adb3a17c5ee",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Litoral, linha de conchas após a maré"
+  },
+  "sprites/r21_chama_mare": {
+   "file": "godot/art/sprites/r21_chama_mare.png",
+   "w": 64,
+   "h": 16,
+   "sha256": "ee4a85d1d18a58ee79529856fcfae872ad9a37f1909b0bde73393a62375d00e7",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Caranguejo do mangue, marcha lateral e aceno, quatro fases"
+  },
+  "sprites/r21_oficio_teo": {
+   "file": "godot/art/sprites/r21_oficio_teo.png",
+   "w": 16,
+   "h": 16,
+   "sha256": "fe5a24f996d29a179da23685c4d4efd17bb78ccc02b91e8baf0cc3f60433ea23",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Amigos, símbolo do ofício de teo"
+  },
+  "sprites/r21_oficio_bento": {
+   "file": "godot/art/sprites/r21_oficio_bento.png",
+   "w": 16,
+   "h": 16,
+   "sha256": "fc7c76d38755c2ad81b699a3a34858b89bd3fafb05bf717711a26ec13a3ed208",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Amigos, símbolo do ofício de bento"
+  },
+  "sprites/r21_oficio_lucia": {
+   "file": "godot/art/sprites/r21_oficio_lucia.png",
+   "w": 16,
+   "h": 16,
+   "sha256": "dbd84594d41933ad7e3ed61f842b29f8891bb3bdb35988a6649de3c6c34b720e",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Amigos, símbolo do ofício de lucia"
   }
  },
  "verificacao_mm27": {

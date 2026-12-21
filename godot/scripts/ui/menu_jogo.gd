@@ -1277,21 +1277,30 @@ func _amigos() -> void:
 			continue
 		var d: Dictionary = Moradores.DADOS[id]
 		var pts: int = int(sim.vizinhos.amizades[id].pontos)
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s - %s (%d)" % [d.nome, NOMES_TIER[sim.vizinhos.tier(id)], pts])
+		# Identidade e ofício no espaço entre as linhas, fora dos botões.
+		if id in ["teo","bento","lucia"]:
+			var ator:=preload("res://scripts/world/catalogo_animacoes.gd").por_tempo(id,"","baixo",0.0)
+			for par in [[ator,Vector2(34,y+2)],[Art.tex("sprites/r21_oficio_"+id),Vector2(9,y+35)]]:
+				var figura:=TextureRect.new()
+				figura.texture=par[0]
+				figura.position=par[1]
+				figura.mouse_filter=Control.MOUSE_FILTER_IGNORE
+				corpo.add_child(figura)
+		Estilo.rotulo(corpo, fonte, Vector2(34, y), "%s - %s (%d)" % [d.nome, NOMES_TIER[sim.vizinhos.tier(id)], pts])
 		var laco: Dictionary = sim.vizinhos.amizades[id]
 		var presente := "Presente entregue" if laco.presenteou_hoje else ("Limite semanal" if laco.presentes_semana >= 2 else "Pode presentear")
 		var conversa := "Conversaram" if laco.falou_hoje else "Por conversar"
-		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
-		var descricao: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+11),String(d.descricao),Color(0.8,0.74,0.6))
+		Estilo.rotulo(corpo,fonte,Vector2(190,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
+		var descricao: Label = Estilo.rotulo(corpo,fonte,Vector2(34,y+11),String(d.descricao),Color(0.8,0.74,0.6))
 		descricao.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		descricao.name="perfil_"+String(id)
 		descricao.size.x = 312
 		var hoje:bool=d.aniversario==[sim.estacao(),sim.dia_da_estacao()]
 		var data:= "Aniversário hoje" if hoje else "Aniversário: %s %d"%[Defs.ESTACOES[int(d.aniversario[0])],int(d.aniversario[1])]
-		var gostos:Label=Estilo.rotulo(corpo,fonte,Vector2(0,y+24),"%s · Gostos: %d · %s"%[data,MemoriaPresentes.conhecidos(sim.prog.stats,id),_local_amigo(id)],Color(1,0.86,0.45) if hoje else Color(0.8,0.74,0.6))
+		var gostos:Label=Estilo.rotulo(corpo,fonte,Vector2(34,y+24),"%s · Gostos: %d · %s"%[data,MemoriaPresentes.conhecidos(sim.prog.stats,id),_local_amigo(id)],Color(1,0.86,0.45) if hoje else Color(0.8,0.74,0.6))
 		gostos.name="data_"+String(id)
 		gostos.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		gostos.size.x = 312
+		gostos.size.x = 286
 		Estilo.botao(corpo,fonte,Vector2(322,y+20),Vector2(90,19),"Presentes",_abrir_presentes.bind(String(id)),false).name = "presentes_"+String(id)
 		if Mesa.MENU.has(id):
 			var servido := int(sim.prog.stats.get(Mesa.SERVIDO+id,0))
@@ -1300,7 +1309,7 @@ func _amigos() -> void:
 				msg = "Prato entregue · Converse com "+Mesa.NOMES[id]
 			elif servido > 0 and Mesa.temporada(servido) == Mesa.temporada(sim.day):
 				msg = "Refeição partilhada nesta estação"
-			Estilo.rotulo(corpo,fonte,Vector2(0,y+37),msg,Color(1,0.86,0.45))
+			Estilo.rotulo(corpo,fonte,Vector2(34,y+37),msg,Color(1,0.86,0.45))
 		y += 57.0
 
 	if not sim.carreira.is_empty():

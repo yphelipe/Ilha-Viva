@@ -27,7 +27,7 @@ const CASAS := {
 # O UV continua no espaço da textura inteira. Dispensa executar o shader
 # transparente sobre telhado, paredes e jardim em cada quadro do crepúsculo.
 const VAOS := [
-	Rect2(30,62,68,12), Rect2(15,10,37,49), Rect2(10,25,35,36),
+	Rect2(30,62,68,12), Rect2(38,34,19,13), Rect2(10,25,35,36),
 	Rect2(12,25,79,45), Rect2(41,50,11,9), Rect2(75,26,27,40),
 	Rect2(40,27,11,7), Rect2(25,59,8,10), Rect2(67,43,12,12),
 	Rect2(63,54,6,8), Rect2(46,57,14,6), Rect2(26,47,10,9)
@@ -67,14 +67,11 @@ void fragment(){
 		janela=lado && p.x!=35. && p.x!=93. && p.y!=67. && base.r<0.16;
 		alto=(74.-p.y)/12.;
 	}else if(casa==1){
-		// As poedeiras têm ripas. O abrigo ampliado acrescenta 2 px
-		// à esquerda. A soleira quente é a da porta humana, nunca a rampa.
-		vec2 q=p-vec2(TEXTURE_PIXEL_SIZE.x<1./94. ? 2. : 0.,0.);
-		bool respiro=dentro(q,vec4(40.,10.,49.,12.)) && base.r<0.12;
-		bool fresta=dentro(q,vec4(15.,58.,27.,59.)) && base.r<0.27;
-		janela=respiro || fresta;
-		intensidade=respiro ? 0.51 : 0.66;
-		alto=respiro ? 0.55 : 0.2;
+		// Nas três coberturas de 21/12 o vidro fica abaixo da cumeeira.
+		// Acender só o vão escuro entre as ripas, nunca a telha ou o caixilho.
+		janela=dentro(p,vec4(38.,34.,57.,47.)) && base.r<0.19 && base.g<0.13 && base.b<0.10;
+		intensidade=0.71;
+		alto=0.58;
 	}else if(casa==7){
 		// Quatro vidros do anexo. Reservar a espessura das travessas.
 		janela=dentro(p,vec4(25.,59.,33.,69.)) && p.x!=28. && p.y!=63.;

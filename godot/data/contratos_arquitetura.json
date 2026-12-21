@@ -1511,7 +1511,7 @@
   "estufa": {
    "funcao": "Estufa de mudas: seis pontos de plantio em dois canteiros elevados, independentes de estacao e de rega; colheita pela mao no canteiro.",
    "implantacao": "Construida em lote do Sul (celeiro/estufa disputam os mesmos lotes); porta dupla sul alinhada ao corredor central; retorno ao exterior pela celula em frente a porta.",
-   "relacao_fachada": "Fachada envidracada (estufa_f3, candidata) corresponde a parede de vidro do fundo da sala; a porta dupla da fachada e a unica entrada.",
+   "relacao_fachada": "Fachada envidracada (r21_vidraria, candidata) corresponde a parede de vidro do fundo da sala; a porta dupla da fachada e a unica entrada.",
    "expansao": "Nivel futuro de irrigacao/ampliacao acrescenta canteiros por revisao de planta com migracao de save; sala unica por ora.",
    "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/estufa.png",
    "zonas": [

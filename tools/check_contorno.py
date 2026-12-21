@@ -8,7 +8,7 @@ from PIL import Image
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 F = {"casa_d": "casa_d", "mercearia": "venda_verde_1712", "casa_teo": "fachada_casa_teo_p21_chao", "oficina": "fachada_oficina_p21", "galinheiro": "galinheiro_casa_poedeiras",
-     "celeiro": "celeiro_m10", "estufa": "estufa_f3", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "padaria_1812", "moinho": "moinho_1812",
+     "celeiro": "celeiro_m10", "estufa": "r21_vidraria", "ruina": "ruina_f2", "cabana": "casa_vila_b_f4", "padaria": "padaria_1812", "moinho": "moinho_1812",
      "entreposto": "oficio_rota_alfandega", "cura": "oficio_encosta_varanda", "apiario": "apiario_1812", "estufim": "oficio_rota_orquidario"}
 LIMIAR = 0.06
 # Comparar o perfil efetivamente montado no jogo. --originais audita o

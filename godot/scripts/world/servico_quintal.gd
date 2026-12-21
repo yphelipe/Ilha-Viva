@@ -39,7 +39,7 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	cocho=Sprite2D.new()
 	cocho.texture=_madeira_cocho()
 	cocho.centered=false
-	cocho.position=Vector2(316,130)   # 3 px a esquerda: nao cobre mais o primeiro degrau da rampa da portinhola
+	cocho.position=Vector2(319,130)   # x303..334, entre a soleira e a rampa
 	cocho.offset=Vector2(-16,-15) # ordenar à frente da fachada ampliada sem deslocar arte nem toque
 	cocho.modulate=Color(0.86,0.76,0.66)   # madeira/feno no tom das tabuas da casa_d
 	mundo.add_child(cocho)
@@ -248,12 +248,10 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var tabuas := Art.tex("sprites/interior_celeiro_f1")
 	var frente := _grupo(mundo,Vector2(272,130))
 	fixas.append(frente)
-	# A cobertura e a janela são as do original. Só a folha baixa se move.
-	# 15/12/2026: Casa das Poedeiras PixelLab pro-flash (arte 92x67, origem no canto de (17,7)+2px, topo em y=-67 da base). O vao da portinhola das aves fica em x 62..67, y 49..55 da arte.
-	# Aberto, o proprio vao escurece com tom quente; fechado, vale o desenho. A rampa e a soleira ja sao do desenho (as tiras de tabua antigas foram removidas).
-	var casa := Art.tex("sprites/galinheiro_casa_poedeiras")
-	abertura = _parte(frente,casa,Rect2i(62,49,6,7),Vector2(64,-20))
-	abertura.self_modulate = Color(0.34,0.24,0.21)
+	# Soleiras a x=295 e 342. A plataforma desce até y=130, o passo termina
+	# em (21,8) e as duas células do meio dão acesso ao comedouro.
+	_parte(frente,Art.tex("sprites/r21_acessos"),Rect2i(0,0,96,70),Vector2(0,-69))
+	abertura = _parte(frente,Art.tex("sprites/r21_portinhola"),Rect2i(0,0,11,9),Vector2(65,-19))
 	# Ampliação de 21/12: estados completos da Casa das Poedeiras (96x68, mesmo canvas de H3_galinheiro_pf_c5; origem no canto (17,7)-2px, topo em y=-68 da base).
 	# O abrigo (1a ampliacao) e o conjunto abrigo+alpendre (2a) substituem a fachada inteira; nada das pecas antigas do G8 e usado.
 	abrigo = _grupo(mundo,Vector2(272,129))

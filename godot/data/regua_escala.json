@@ -3666,12 +3666,12 @@
   },
   "r21_ferros_bento": {
    "w": [
-    57,
-    57
+    68,
+    68
    ],
    "h": [
-    40,
-    40
+    41,
+    41
    ],
    "nota": "Bento, ferragens de correr, trave e placa da plaina"
   },
@@ -3697,16 +3697,159 @@
    ],
    "nota": "Estufa. Bancada de cerâmica, cestos suspensos, seis pontos de plantio e dois leitos"
   },
-  "frontao_duplo": {
+  "r21_acessos": {
    "w": [
-    74,
-    74
+    65,
+    65
    ],
    "h": [
-    46,
-    46
+    32,
+    32
    ],
-   "nota": "Casa nível 3. Alfa útil dentro de 76 × 48."
+   "nota": "Galinheiro, entrada em 18,7 e rampa em 21,7. Comedouro livre no centro"
+  },
+  "r21_portinhola": {
+   "w": [
+    11,
+    11
+   ],
+   "h": [
+    9,
+    9
+   ],
+   "nota": "Vão das aves quando a simulação libera o terreiro"
+  },
+  "r21_aloes": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Fazenda, aloés entre o muro e o caminho"
+  },
+  "r21_arco_poco": {
+   "w": [
+    52,
+    52
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Vila, calçamento meia-lua junto ao poço"
+  },
+  "r21_espigas": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Nascente, espigas e ondas baixas na enseada do moinho"
+  },
+  "r21_orquideas": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    28,
+    28
+   ],
+   "nota": "Mata, orquídeas na sombra do baobá"
+  },
+  "r21_liquens": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "Serra, lajes fraturadas e líquens no sopé"
+  },
+  "r21_capim": {
+   "w": [
+    41,
+    41
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Vale, capim de semente no pasto"
+  },
+  "r21_raizes": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Manguezal, raízes respiratórias no lodo"
+  },
+  "r21_conchas": {
+   "w": [
+    36,
+    36
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "Litoral, linha de conchas após a maré"
+  },
+  "r21_chama_mare": {
+   "w": [
+    63,
+    63
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Caranguejo do mangue, marcha lateral e aceno, quatro fases"
+  },
+  "r21_oficio_teo": {
+   "w": [
+    16,
+    16
+   ],
+   "h": [
+    10,
+    10
+   ],
+   "nota": "Amigos, símbolo do ofício de teo"
+  },
+  "r21_oficio_bento": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    15,
+    15
+   ],
+   "nota": "Amigos, símbolo do ofício de bento"
+  },
+  "r21_oficio_lucia": {
+   "w": [
+    12,
+    12
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Amigos, símbolo do ofício de lucia"
   }
  },
  "ativos": {
@@ -4280,7 +4423,20 @@
   "sprites/r21_ferros_bento": "r21_ferros_bento",
   "sprites/r21_sala_feno": "r21_sala_feno",
   "sprites/r21_viveiro_vidro": "r21_viveiro_vidro",
-  "sprites/lar_sotao_duplo": "frontao_duplo"
+  "sprites/r21_acessos": "r21_acessos",
+  "sprites/r21_portinhola": "r21_portinhola",
+  "sprites/r21_aloes": "r21_aloes",
+  "sprites/r21_arco_poco": "r21_arco_poco",
+  "sprites/r21_espigas": "r21_espigas",
+  "sprites/r21_orquideas": "r21_orquideas",
+  "sprites/r21_liquens": "r21_liquens",
+  "sprites/r21_capim": "r21_capim",
+  "sprites/r21_raizes": "r21_raizes",
+  "sprites/r21_conchas": "r21_conchas",
+  "sprites/r21_chama_mare": "r21_chama_mare",
+  "sprites/r21_oficio_teo": "r21_oficio_teo",
+  "sprites/r21_oficio_bento": "r21_oficio_bento",
+  "sprites/r21_oficio_lucia": "r21_oficio_lucia"
  },
  "regras": {
   "crescimento_monotonico": [

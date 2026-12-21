@@ -239,7 +239,7 @@ def greenhouse():
 def village():
     start(108,71)
     # Casa de despacho. Telhas curtas e frechal sob a claraboia existente.
-    tiles(16,0,90,10,0,0,clay)
+    tiles(16,0,90,10,0,0,["#35171b","#632821","#873922","#aa4d27","#d57c42"])
     wood(13,39,93,43)
     for x in [7,39,67,96]:
         wood(x,45,x+4,69,True)
@@ -275,12 +275,12 @@ def village():
     for x in (52,96):
         box(x,37,x+4,41,iron)
         dot(x+2,38,pearl)
-    box(69,28,85,38,ink)
-    box(70,29,84,37,sea[1])
-    line(71,30,83,30,sea[3])
-    line(73,35,81,35,straw)
-    line(75,35,79,31,sun)
-    line(73,32,75,35,pine)
+    box(37,27,53,37,ink)
+    box(38,28,52,36,sea[1])
+    line(39,29,51,29,sea[3])
+    line(41,34,49,34,straw)
+    line(43,34,47,30,sun)
+    line(41,31,43,34,pine)
     save("ferros_bento","Bento, ferragens de correr, trave e placa da plaina")
 
 
@@ -401,9 +401,170 @@ def room(glass):
         save("sala_feno","Celeiro. Cocho, arreios, sacaria, palha atada, balde e soleira")
 
 
+def coop():
+    start(96,70)
+    # Aberturas nos mesmos eixos da simulação. Madeira chanfrada e vãos independentes.
+    for x in [15,29]:wood(x,40,x+3,65,True)
+    boards(18,42,29,65,5)
+    wood(15,38,32,42)
+    wood(16,63,31,66)
+    box(20,44,27,51,ink)
+    for x in [21,24,26]:line(x,45,x,50,oak)
+    for y in (52,59):
+        line(18,y,22,y,deep)
+        dot(19,y,pearl)
+    dot(26,56,sun)
+    # Parede abaixo da janela, a parte de trás do comedouro.
+    for y in [49,54,59]:wood(32,y,63,y+5)
+    wood(61,46,78,50)
+    boards(63,50,76,61,7)
+    wood(61,49,64,62,True)
+    wood(76,49,79,62,True)
+    for x in [64,72]:
+        line(x,52,x+3,52,ink)
+        dot(x,52,pearl)
+    # Degraus abaixo da portinhola, sem avançar nos pés em y=142.
+    for i in range(3):
+        wood(63-i,59+3*i,76+i,63+3*i)
+    save("acessos","Galinheiro, entrada em 18,7 e rampa em 21,7. Comedouro livre no centro")
+    start(11,9)
+    box(0,0,10,8,ink)
+    box(1,4,9,8,deep)
+    line(1,7,7,7,umber)
+    for x in [1,2,6,8]:dot(x,8,pine)
+    save("portinhola","Vão das aves quando a simulação libera o terreiro")
+
+
+def habitat():
+    # Cada grupo tem uma pegada baixa entre solo e primeiro plano.
+    start(36,22)
+    for a in [4,19,29]:
+        oval(a-4,18,a+5,20,"#59432c","#57422e")
+        for u in [-5,4,-2,2]:
+            t=rng.randrange(5,14)
+            line(a,18,a+u,t,leaf[0])
+            line(a+1,18,a+u+1,t+1,leaf[2])
+            dot(a+u,t,leaf[3])
+        x=a+1
+        for t in range(3,9,2):
+            oval(x-2,t-1,x+1,t+2,clay[3])
+            dot(x-1,t,sun)
+            x+=1
+    save("aloes","Fazenda, aloés entre o muro e o caminho")
+    start(54,22)
+    for a,b in [(2,10),(11,15),(20,17),(29,17),(38,15),(46,10),(5,2),(43,2)]:
+        oval(a,b,a+7,b+4,"#b88151","#795341")
+        line(a+2,b+1,a+5,b+1,"#eaba73")
+        dot(a+3,b+3,"#96633a")
+    save("arco_poco","Vila, calçamento meia-lua junto ao poço")
+    start(38,29)
+    for x in [7,14,24,29]:
+        y=rng.randrange(3,13)
+        line(x,22,x-2,y,leaf[1])
+        for i in range(4):
+            v=1 if i%2 else -1
+            line(x,23,x+v*(3+i),13+i,leaf[0])
+            line(x,22,x+v*(3+i),12+i,leaf[2])
+        oval(x-4,y,x-1,y+7,umber)
+        line(x-3,y+1,x-3,y+4,pine)
+        line(x-5,25,x+5,25,sea[2])
+        line(x-3,25,x+1,25,sea[4])
+    save("espigas","Nascente, espigas e ondas baixas na enseada do moinho")
+    start(35,34)
+    for x in (7,21,27):
+        for j in range(7):
+            u=x+rng.randrange(-9,9)
+            t=rng.randrange(13,27)
+            d.polygon([(x,32),(u-2,t+3),(u,t),(u+2,t+3)],leaf[1],leaf[0])
+            line(x,31,u,t+2,leaf[2])
+        y=rng.randrange(3,13)
+        line(x,25,x,y,leaf[1])
+        for k in range(4):
+            a=x+(2 if k%2 else -2)
+            oval(a-2,y+k*3,a+2,y+k*3+4,"#9c375b")
+            line(a-1,y+k*3+1,a,y+k*3+1,"#ff9487")
+            dot(x,y+k*3+2,straw)
+    save("orquideas","Mata, orquídeas na sombra do baobá")
+    start(43,22)
+    for a,b in [(1,13),(13,6),(23,10),(31,13)]:
+        d.polygon([(a,b+6),(a+3,b),(a+8,b-2),(a+12,b+3),(a+10,b+7)],slate,ink)
+        line(a+2,b+4,a+5,b,zinc)
+        line(a+5,b,a+8,b-1,pearl)
+        for x in range(3,9):
+            line(a+x,b-1,a+x,b+rng.randrange(1,4),leaf[1])
+            dot(a+x,b-1,rng.choice([leaf[2],leaf[3]]))
+    save("liquens","Serra, lajes fraturadas e líquens no sopé")
+    start(46,16)
+    for x in range(5,43,2):
+        y=rng.randrange(2,12)
+        line(x,14,x-3,y,leaf[1])
+        line(x+1,14,x-2,y,leaf[3])
+        if x%6==1:
+            oval(x-5,y-1,x-2,y+2,straw,oak)
+            dot(x-4,y,sun)
+    save("capim","Vale, capim de semente no pasto")
+    start(47,20)
+    for x in [4,11,15,27,34,39]:
+        y=rng.randrange(1,11)
+        d.polygon([(x-2,16),(x,y),(x+2,16)],cedar,deep)
+        line(x,13,x,y+1,pine)
+        line(x-4,16,x+4,16,sea[1])
+        line(x-3,16,x,16,sea[3])
+    save("raizes","Manguezal, raízes respiratórias no lodo")
+    start(42,20)
+    for a,b in [(3,8),(10,3),(32,10),(22,14),(15,9)]:
+        oval(a,b,a+5,b+4,"#dc9260",cedar)
+        line(a+1,b+1,a+3,b+1,"#fff2be")
+        dot(a+3,b+3,clay[1])
+        dot(a-1,b+4,"#c7814a")
+    save("conchas","Litoral, linha de conchas após a maré")
+    start(64,16)
+    for j in range(4):
+        x=j*16+7
+        y=[9,8,9,8][j]
+        for k in (-1,1):
+            u=x+5*k
+            for i in range(2):
+                line(u,y+i,u+k*(1+j%2),y+3+i,ink)
+            line(x+4*k,y,u+k,5,clay[2])
+            t=4 if (j==1 and k==1) or (j==3 and k==-1) else 6
+            oval(u-2,t-2,u+2,t+1,clay[3])
+            dot(u,t-1,sun)
+        oval(x-5,y-3,x+5,y+3,clay[2])
+        line(x-2,y-2,x+3,y-2,clay[3])
+        for k in (-2,2):
+            box(x+k-1,y-4,x+k,y-2,ink)
+            dot(x+k,y-3,sun)
+    save("chama_mare","Caranguejo do mangue, marcha lateral e aceno, quatro fases")
+
+
+def trades():
+    for name in ["teo","bento","lucia"]:
+        start(16,16)
+        if name=="teo":
+            d.polygon([(0,4),(5,7),(12,4),(15,7),(14,11),(8,12),(5,10),(1,13)],sea[2],ink)
+            line(5,8,12,5,sea[4])
+            line(6,10,11,11,pearl)
+            dot(12,7,ink)
+        elif name=="bento":
+            line(3,14,11,4,ink)
+            line(1,13,10,4,ink)
+            line(2,13,10,4,pine)
+            line(3,13,10,5,oak)
+            d.polygon([(6,2),(9,0),(15,6),(12,9)],slate,ink)
+            line(8,2,12,6,pearl)
+        else:
+            box(3,3,12,13,ink)
+            box(4,5,11,12,clay[1])
+            box(5,6,10,11,clay[3])
+            box(6,7,10,9,sun)
+            box(2,2,13,4,deep)
+            line(3,3,12,3,leaf[3])
+            dot(4,6,sun)
+        save("oficio_"+name,"Amigos, símbolo do ofício de "+name)
+
+
 def publish():
-    ruler["classes"]["frontao_duplo"]={"w":[74,74],"h":[46,46],"nota":"Casa nível 3. Alfa útil dentro de 76 × 48."}
-    ruler["ativos"]["sprites/lar_sotao_duplo"]="frontao_duplo"
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
 
@@ -415,4 +576,7 @@ if __name__=="__main__":
     village()
     room(False)
     room(True)
+    coop()
+    habitat()
+    trades()
     publish()

@@ -63,6 +63,7 @@ func _draw() -> void:
 			draw_texture(Art.tex("terrain/grass_dirt/"+piso), Vector2(x*16,y*16))
 	if _ave:
 		draw_texture(_casa, Vector2((160-_casa.get_width())/2,88-_casa.get_height()).round())
+		draw_texture(Art.tex("sprites/r21_acessos"),Vector2(32,20))
 	else:
 		draw_texture(_casa, Vector2(16,0))
 		draw_texture(Art.tex("sprites/r21_sotao_feno"),Vector2(16,0))
