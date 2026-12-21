@@ -36,6 +36,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-21T09:41-03:00 · 2749a114
+
+Codex • Redesenho 21/12 no PR 42. 22 texturas locais próprias e 6 preservadas da frente paralela. Em cena, cinco etapas das aves com 51/59 pixels de contraste, duas salas e dez travessias nos dois sentidos com os dois controles e protagonistas. Ver REDESENHO_2112. Android e CI da v87 a conferir no PR, sem teste físico nem aceite visual. Mantidas M18 e pendências, custo zero.
+
 ### 2026-12-21T09:06-03:00 · 99a52ea3
 
 Codex • Redesenho autoral 21/12 na base 99a52ea3. Investigar CI, validar frontão e abrigos, trabalhar fachadas, interiores e leitura regional por lotes, testar rotas, saves e Android. M18 e pendências preservadas. Zero serviços de arte.

@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 21/12/2026 • Casa, terreiro e caminho dos ofícios
+
+[Comparações 1×, origem e provas](REDESENHO_2112.md) · jogo até 2749a114 no PR 42. **M18 continua próxima.** M11 parcial, 12 ajustes e demais pendências mantidos. Zero crédito e nenhuma consulta ao PixelLab. Aceite visual pendente.
+
+- A casa ampliada usa frontão duplo. Quatro, seis e oito vagas e dois andaimes preservam o acesso ao ninho, a cuba e a saída das aves. No sul o celeiro separa cocho e feno, e a estufa deixa livres seis cultivos e o corredor. A simulação decide o estado exibido.
+- Na vila, a cobertura de Bento ventila a bancada. Teo e o Entreposto têm acabamentos próprios. Oito agrupamentos de terreno. Na maré baixa, as raízes aparecem e o chama-maré sai durante o dia. Em Amigos, três marcas visuais acompanham as profissões. A broa tem desenho próprio na mochila.
+- Rodada parcial. As travessias, a reabertura e a visibilidade são verificações técnicas. Manter escala nativa e rever em cena antes de estender o desenho às famílias restantes.
+
 ## 19/12/2026 • M13 a M17 • A rotina antes do gasto
 
 [Guia, parecer por ambiente, capturas, vídeo e resultados](M13_OBRAS_E_ROTINAS.md) · [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42). Base da despensa c0968480. Jogo em b9acf191, 807ac284, 733777e5 e v84. Testes de safra e economia em 6d1b83d8.
