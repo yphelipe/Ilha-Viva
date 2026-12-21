@@ -456,106 +456,124 @@ def coop():
     save("portinhola","Vão das aves quando a simulação libera o terreiro")
 
 
+def blade(x,y,u,v,tone=leaf):
+    side=1 if u>=x else -1
+    m=(x+u)//2
+    n=(y+v)//2
+    d.polygon([(x-side*2,y),(m-2*side,n),(u,v),(m+side,n),(x+side,y)],tone[2],tone[0])
+    line(x,y-1,m,n,tone[1])
+    line(m,n,u,v,tone[3])
+    dot(u,v,tone[4])
+
+
 def habitat():
-    # Cada grupo tem uma pegada baixa entre solo e primeiro plano.
+    # Coordenadas locais fixas. Nada depende da ordem das outras famílias.
     start(36,22)
-    for a in [4,19,29]:
-        oval(a-4,18,a+5,20,"#59432c","#57422e")
-        for u in [-5,4,-2,2]:
-            t=rng.randrange(5,14)
-            line(a,18,a+u,t,leaf[0])
-            line(a+1,18,a+u+1,t+1,leaf[2])
-            dot(a+u,t,leaf[3])
-        x=a+1
-        for t in range(3,9,2):
-            oval(x-2,t-1,x+1,t+2,clay[3])
-            dot(x-1,t,sun)
-            x+=1
+    for a,t in [(5,6),(18,1),(29,4)]:
+        oval(a-5,17,a+5,20,"#66432c","#503529")
+        for dx,h in [(-5,5),(5,7),(-3,9),(2,11),(0,6)]:
+            blade(a,18,a+dx,18-h)
+        line(a,14,a,t,leaf[1])
+        for i in range(4):
+            u=a+(-1 if i%2 else 1)
+            b=t+i*2
+            line(a,b,u*2-a,b+1,clay[1])
+            line(a,b,u,b,clay[3])
+            dot(u,b+1,straw)
+        dot(a,t,sun)
     save("aloes","Fazenda, aloés entre o muro e o caminho")
     start(54,22)
-    for a,b in [(2,10),(11,15),(20,17),(29,17),(38,15),(46,10),(5,2),(43,2)]:
-        oval(a,b,a+7,b+4,"#b88151","#795341")
-        line(a+2,b+1,a+5,b+1,"#eaba73")
-        dot(a+3,b+3,"#96633a")
+    for a,b,w in [(1,9,8),(10,14,7),(19,16,8),(29,15,8),(39,13,6),(46,8,7),(5,1,7),(42,2,8)]:
+        d.polygon([(a,b+2),(a+2,b),(a+w-2,b),(a+w,b+2),(a+w-1,b+5),(a+1,b+5)],"#885039","#613c34")
+        box(a+1,b+2,a+w-1,b+3,"#c48b65")
+        line(a+2,b+1,a+w-2,b+1,"#f2bd80")
+        dot(a+1,b+2,sun)
+        dot(a+w-2,b+3,"#a2684b")
     save("arco_poco","Vila, calçamento meia-lua junto ao poço")
     start(38,29)
-    for x in [7,14,24,29]:
-        y=rng.randrange(3,13)
-        line(x,22,x-2,y,leaf[1])
-        for i in range(4):
-            v=1 if i%2 else -1
-            line(x,23,x+v*(3+i),13+i,leaf[0])
-            line(x,22,x+v*(3+i),12+i,leaf[2])
-        oval(x-4,y,x-1,y+7,umber)
-        line(x-3,y+1,x-3,y+4,pine)
-        line(x-5,25,x+5,25,sea[2])
-        line(x-3,25,x+1,25,sea[4])
+    for x,y in [(6,5),(13,1),(23,9),(30,3)]:
+        for u,h in [(-5,9),(4,7),(2,12)]:
+            blade(x,23,x+u,23-h)
+        line(x,22,x-1,y+2,leaf[1])
+        oval(x-3,y+1,x+1,y+9,cedar,deep)
+        line(x-2,y+3,x-2,y+6,pine)
+        dot(x-1,y+2,straw)
+        dot(x-1,y,umber)
+        line(x-5,24,x+3,24,sea[2])
+        line(x-3,24,x,24,sea[4])
+        line(x+1,26,x+5,26,sea[3])
     save("espigas","Nascente, espigas e ondas baixas na enseada do moinho")
     start(35,34)
-    for x in (7,21,27):
-        for j in range(7):
-            u=x+rng.randrange(-9,9)
-            t=rng.randrange(13,27)
-            d.polygon([(x,32),(u-2,t+3),(u,t),(u+2,t+3)],leaf[1],leaf[0])
-            line(x,31,u,t+2,leaf[2])
-        y=rng.randrange(3,13)
-        line(x,25,x,y,leaf[1])
-        for k in range(4):
-            a=x+(2 if k%2 else -2)
-            oval(a-2,y+k*3,a+2,y+k*3+4,"#9c375b")
-            line(a-1,y+k*3+1,a,y+k*3+1,"#ff9487")
-            dot(x,y+k*3+2,straw)
+    for x,y in [(8,7),(19,2),(27,12)]:
+        for u,h in [(-7,9),(5,13),(-3,15),(7,6),(0,9)]:
+            blade(x,31,x+u,31-h)
+        line(x,28,x-2,y+3,leaf[0])
+        for a,b in [(x-3,y+3),(x+1,y+8),(x-2,y+13)]:
+            for dx,dy in [(-2,0),(2,0),(0,-2),(0,2)]:
+                oval(a+dx-1,b+dy-1,a+dx+1,b+dy+1,"#fc97ad","#952f62")
+            dot(a,b,sun)
+            dot(a,b+1,clay[3])
     save("orquideas","Mata, orquídeas na sombra do baobá")
     start(43,22)
-    for a,b in [(1,13),(13,6),(23,10),(31,13)]:
+    for a,b in [(0,13),(12,5),(22,10),(30,13)]:
         d.polygon([(a,b+6),(a+3,b),(a+8,b-2),(a+12,b+3),(a+10,b+7)],slate,ink)
-        line(a+2,b+4,a+5,b,zinc)
-        line(a+5,b,a+8,b-1,pearl)
-        for x in range(3,9):
-            line(a+x,b-1,a+x,b+rng.randrange(1,4),leaf[1])
-            dot(a+x,b-1,rng.choice([leaf[2],leaf[3]]))
+        d.polygon([(a+1,b+5),(a+4,b),(a+8,b-1),(a+6,b+4)],zinc)
+        line(a+2,b+3,a+4,b,pearl)
+        line(a+7,b+4,a+10,b+2,iron)
+        for dx,dy in [(4,0),(6,-1),(8,0),(7,1),(9,2),(4,2)]:
+            line(a+dx,b+dy,a+dx+1,b+dy+1,leaf[1])
+            dot(a+dx,b+dy,leaf[3] if dx%2==0 else leaf[2])
     save("liquens","Serra, lajes fraturadas e líquens no sopé")
     start(46,16)
-    for x in range(5,43,2):
-        y=rng.randrange(2,12)
-        line(x,14,x-3,y,leaf[1])
-        line(x+1,14,x-2,y,leaf[3])
-        if x%6==1:
-            oval(x-5,y-1,x-2,y+2,straw,oak)
-            dot(x-4,y,sun)
+    for x,t in [(5,4),(12,1),(21,6),(28,2),(39,4)]:
+        for dx,h in [(-4,5),(5,7),(-2,9),(2,5)]:
+            blade(x,14,x+dx,14-h)
+        line(x,13,x-2,t,oak)
+        for i in range(5):
+            a=x-2+(i%2)*2-1
+            line(a,t+i,a+1,t+i+1,oak)
+            dot(a,t+i,sun if i<3 else straw)
     save("capim","Vale, capim de semente no pasto")
     start(47,20)
-    for x in [4,11,15,27,34,39]:
-        y=rng.randrange(1,11)
-        d.polygon([(x-2,16),(x,y),(x+2,16)],cedar,deep)
-        line(x,13,x,y+1,pine)
+    for x,y in [(5,6),(12,1),(18,8),(29,4),(35,9),(41,2)]:
+        d.polygon([(x-4,15),(x-1,y+2),(x+1,y),(x+2,12),(x+4,16)],cedar,deep)
+        line(x-2,13,x+1,y+1,pine)
+        line(x,13,x+1,10,umber)
         line(x-4,16,x+4,16,sea[1])
         line(x-3,16,x,16,sea[3])
+        line(x+1,18,x+3,18,sea[2])
     save("raizes","Manguezal, raízes respiratórias no lodo")
     start(42,20)
-    for a,b in [(3,8),(10,3),(32,10),(22,14),(15,9)]:
-        oval(a,b,a+5,b+4,"#dc9260",cedar)
-        line(a+1,b+1,a+3,b+1,"#fff2be")
-        dot(a+3,b+3,clay[1])
-        dot(a-1,b+4,"#c7814a")
+    for a,b,c in [(2,7,"#ffb68c"),(11,1,"#f7d7ab"),(31,9,"#ffc6aa"),(22,12,"#f4c27f"),(15,7,"#ff9b84")]:
+        d.polygon([(a,b+3),(a+2,b),(a+6,b),(a+8,b+3),(a+5,b+6),(a+3,b+6)],c,"#965344")
+        for j in (2,4,6):
+            line(a+j,b+2,a+4,b+5,"#d77754")
+            dot(a+j,b+2,"#fffbcd")
+        dot(a+1,b+6,"#ca8b58")
     save("conchas","Litoral, linha de conchas após a maré")
     start(64,16)
     for j in range(4):
         x=j*16+7
-        y=[9,8,9,8][j]
+        y=9-j%2
         for k in (-1,1):
-            u=x+5*k
-            for i in range(2):
-                line(u,y+i,u+k*(1+j%2),y+3+i,ink)
-            line(x+4*k,y,u+k,5,clay[2])
-            t=4 if (j==1 and k==1) or (j==3 and k==-1) else 6
-            oval(u-2,t-2,u+2,t+1,clay[3])
-            dot(u,t-1,sun)
+            for leg in range(2):
+                a=x+k*(4+2*leg)
+                line(x+k*3,y+1,a,y+2,deep)
+                line(a,y+2,a+k*((j+leg)%2),y+4,ink)
+                dot(a,y+2,clay[3])
         oval(x-5,y-3,x+5,y+3,clay[2])
-        line(x-2,y-2,x+3,y-2,clay[3])
+        line(x-3,y+1,x+3,y+1,clay[3])
+        line(x-2,y+2,x+2,y+2,straw)
         for k in (-2,2):
-            box(x+k-1,y-4,x+k,y-2,ink)
-            dot(x+k,y-3,sun)
+            box(x+k-1,y-5,x+k+1,y-3,ink)
+            dot(x+k,y-4,sun)
+        t=[5,2,4,6][j]
+        line(x+4,y,x+6,t+1,clay[1])
+        oval(x+3,t,x+8,t+4,clay[3])
+        line(x+4,t+1,x+6,t+1,sun)
+        line(x+6,t+2,x+8,t+2,deep)
+        oval(x-7,y-2,x-4,y+1,clay[3])
+        dot(x-6,y-1,straw)
     save("chama_mare","Caranguejo do mangue, marcha lateral e aceno, quatro fases")
 
 
@@ -567,6 +585,11 @@ def trades():
             line(5,8,12,5,sea[4])
             line(6,10,11,11,pearl)
             dot(12,7,ink)
+            line(7,6,9,3,sea[1])
+            line(8,7,10,6,sea[3])
+            line(7,10,11,10,sea[4])
+            dot(13,8,sun)
+            dot(3,8,sea[3])
         elif name=="bento":
             line(3,14,11,4,ink)
             line(1,13,10,4,ink)
@@ -574,6 +597,10 @@ def trades():
             line(3,13,10,5,oak)
             d.polygon([(6,2),(9,0),(15,6),(12,9)],slate,ink)
             line(8,2,12,6,pearl)
+            line(9,1,14,6,zinc)
+            line(12,8,14,6,pearl)
+            line(3,11,5,13,umber)
+            dot(4,12,straw)
         else:
             box(3,3,12,13,ink)
             box(4,5,11,12,clay[1])
@@ -582,6 +609,12 @@ def trades():
             box(2,2,13,4,deep)
             line(3,3,12,3,leaf[3])
             dot(4,6,sun)
+            line(5,7,5,10,straw)
+            line(6,11,9,11,clay[2])
+            line(4,4,11,4,leaf[2])
+            box(6,7,10,10,pearl)
+            line(7,9,9,8,leaf[1])
+            dot(8,8,leaf[2])
         save("oficio_"+name,"Amigos, símbolo do ofício de "+name)
 
 
@@ -601,6 +634,11 @@ def bread():
     for x,y in [(6,6),(5,7),(8,3),(13,3),(18,6),(12,11),(5,13),(8,13),(15,12),(1,16),(19,17)]:
         dot(x,y,sun)
         dot(x+1,y+1,oak)
+    for a,b in [(4,6),(9,4),(12,3),(18,7),(8,12),(14,11),(5,10)]:
+        dot(a,b,pine)
+        dot(a-1,b-1,sun)
+    line(6,14,14,15,cedar)
+    line(15,14,18,13,cedar)
     save("broa","Broa de milho na mochila, despensa e venda")
 
 

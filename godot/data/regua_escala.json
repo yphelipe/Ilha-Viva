@@ -3703,37 +3703,37 @@
     35
    ],
    "h": [
-    19,
-    19
+    20,
+    20
    ],
    "nota": "Fazenda, aloés entre o muro e o caminho"
   },
   "r21_arco_poco": {
    "w": [
-    52,
-    52
-   ],
-   "h": [
-    20,
-    20
-   ],
-   "nota": "Vila, calçamento meia-lua junto ao poço"
-  },
-  "r21_espigas": {
-   "w": [
-    34,
-    34
+    53,
+    53
    ],
    "h": [
     21,
     21
    ],
+   "nota": "Vila, calçamento meia-lua junto ao poço"
+  },
+  "r21_espigas": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    26,
+    26
+   ],
    "nota": "Nascente, espigas e ondas baixas na enseada do moinho"
   },
   "r21_orquideas": {
    "w": [
-    35,
-    35
+    34,
+    34
    ],
    "h": [
     30,
@@ -3743,19 +3743,19 @@
   },
   "r21_liquens": {
    "w": [
-    42,
-    42
+    43,
+    43
    ],
    "h": [
-    17,
-    17
+    18,
+    18
    ],
    "nota": "Serra, lajes fraturadas e líquens no sopé"
   },
   "r21_capim": {
    "w": [
-    41,
-    41
+    44,
+    44
    ],
    "h": [
     14,
@@ -3765,30 +3765,30 @@
   },
   "r21_raizes": {
    "w": [
-    44,
-    44
+    45,
+    45
    ],
    "h": [
-    15,
-    15
+    18,
+    18
    ],
    "nota": "Manguezal, raízes respiratórias no lodo"
   },
   "r21_conchas": {
    "w": [
-    36,
-    36
+    38,
+    38
    ],
    "h": [
-    16,
-    16
+    18,
+    18
    ],
    "nota": "Litoral, linha de conchas após a maré"
   },
   "r21_chama_mare": {
    "w": [
-    63,
-    63
+    64,
+    64
    ],
    "h": [
     12,
@@ -3802,8 +3802,8 @@
     16
    ],
    "h": [
-    10,
-    10
+    11,
+    11
    ],
    "nota": "Amigos, símbolo do ofício de teo"
   },
