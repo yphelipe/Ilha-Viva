@@ -12,15 +12,14 @@
       "geracao": "exec-70cfd2cb-a8f7-4c08-8b58-2917f222f2eb"
     },
     "sprites/galinheiro_casa_poedeiras": {
-      "sha256": "b01d04ffc9085b3f6ad5fc09b157a010f4acff0ebbfd43ae5e7771df4b36cead",
       "w": 92,
       "h": 67,
+      "sha256": "3181eaab1bd5758112f1ffdf77762473443c27c822f1ce9ff2d23bc1925c6e1f",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
       "originais": [
-        "sprites/galinheiro_casa_poedeiras",
-        "Referência visual do usuário: Buildings/Coop, Big Coop e Deluxe Coop. Sem extração de pixels para o jogo."
+        "sprites/galinheiro_casa_poedeiras"
       ],
-      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
-      "geracao": "exec-93e7f5ed-88a4-40e2-a19e-213bf2f00bc4"
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
     },
     "sprites/galinheiro_casa_amp_abrigo": {
       "sha256": "b1ba5e709bb426ac1d29ebcee4d383b3aca71b2ee544b41eaadb5b9b6b2f974f",
@@ -45,26 +44,24 @@
       "geracao": "exec-93e7f5ed-88a4-40e2-a19e-213bf2f00bc4"
     },
     "sprites/celeiro_m10": {
-      "sha256": "ac06029d51a11699285154d1073048aed719ed3001ee18efe5aaa50d16d5d06d",
       "w": 144,
       "h": 88,
+      "sha256": "7ac4b6147f88a7bcd86d54d159417f558a1b523343e333b88c5f80941e216832",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
       "originais": [
-        "sprites/celeiro_m10",
-        "Estudo de volume de Buildings/Barn"
+        "sprites/celeiro_m10"
       ],
-      "base": "e1d451e2d0ef0239c106e75cd898c2adce0e104e",
-      "geracao": "exec-79c2d1be-4ff7-4a10-b08e-5017b56e58c9"
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
     },
     "sprites/estufa_f3": {
-      "sha256": "e7c19ea224393e39577dfda30d6f39412db50378ddb7007bbfe64f936889004f",
       "w": 90,
       "h": 68,
+      "sha256": "55a96d4738bc57a655a7b50961f0f25057e83abc0643e42cdc1b00c463d901bc",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
       "originais": [
-        "sprites/estufa_f3",
-        "Estudo de cobertura de Buildings/Greenhouse"
+        "sprites/estufa_f3"
       ],
-      "base": "e1d451e2d0ef0239c106e75cd898c2adce0e104e",
-      "geracao": "exec-79c2d1be-4ff7-4a10-b08e-5017b56e58c9"
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
     },
     "sprites/r21_escora": {
       "w": 96,
@@ -1935,6 +1932,36 @@
       ],
       "geracao": "tools/desenho_2112.py::horta_abobora_3",
       "fonte_sha256": "ef1f3414bdc7ab3e159a8c8162aff39291b2d9cbd50cb64810a794b85b9ae492"
+    },
+    "sprites/casa_d": {
+      "w": 128,
+      "h": 104,
+      "sha256": "6644fb2fea550f546cbff8778bcbeecaa3e33a3d75a4c96d9e5dbf6b0523def1",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
+      "originais": [
+        "sprites/casa_d"
+      ],
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
+    },
+    "sprites/venda_verde_1712": {
+      "w": 124,
+      "h": 96,
+      "sha256": "c8505c67dde8d1319344b4462bc2bf88b61a79ca4dc7aace126dea1b479199e5",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
+      "originais": [
+        "sprites/venda_verde_1712"
+      ],
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
+    },
+    "sprites/fachada_oficina_p21": {
+      "w": 116,
+      "h": 77,
+      "sha256": "a93681f5d652dd1184d1041ebb0a18311fd0b5b490e5b22382c4dbaee50ad347",
+      "base": "c04a3d718a4c99235b94b22fc1deb8d3f4d1a4e5",
+      "originais": [
+        "sprites/fachada_oficina_p21"
+      ],
+      "geracao": "exec-a378366b-0385-41e7-8479-94df33560eb9 + simplepixelart-mcp 0.2.0"
     }
   }
 }

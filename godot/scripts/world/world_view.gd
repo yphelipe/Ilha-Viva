@@ -5,7 +5,6 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const REVESTIMENTOS := {
 	"casa_teo":"sprites/r21_telha_mare",
 	"entreposto":"sprites/r21_casa_despacho",
-	"oficina":"sprites/r21_ferros_bento",
 }
 var margens := preload("res://scripts/world/margens_2112.gd").new()
 var anexos_prop := preload("res://scripts/world/fachadas_propriedade.gd").new()
@@ -158,7 +157,7 @@ const SPRITES := {
 	# Lote 21 (16/12/2026): tres fachadas PixelLab com silhueta, volumes e cor proprios (empena escalonada + toldo; empena alta + galpao das redes; volume lateral baixo + area coberta). Substituem as do lote 20 (mercearia_f5 / *_p20), sem pos-processo por codigo.
 	"mercearia": {"arte": "sprites/venda_verde_1712", "ancora": "canto", "ox": 9},
 	"casa_teo": {"arte":"sprites/fachada_casa_teo_p21_chao", "ancora":"canto", "ox":2},   # M04 adendo 2: derivada assentada no chao (tools/assentar_casa_teo.py), sem palafitas nem escada elevada
-	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":6},
+	"oficina": {"arte":"sprites/fachada_oficina_p21", "ancora":"canto", "ox":29},
 	"junco_fibras":{"arte":"sprites/junco_enseada_fibras","ancora":"pe"},
 	"padaria": {"arte":"sprites/padaria_1812", "ancora":"canto", "ox":11, "oy":7},
 	"barranco":{"arte":"sprites/oficio_serra_barranco","ancora":"pe"},
