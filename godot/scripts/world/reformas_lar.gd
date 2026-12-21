@@ -26,10 +26,10 @@ func _instalar(pai: Node2D, area: String, nivel: int, nome: String, x: int, y: i
 	ultimo = Vector2i(-1,-1)
 
 func varanda(pai: Sprite2D) -> void:
-	# Roupa de cama ao ar, luz na ombreira e água-furtada sobre a ala leste.
-	_instalar(pai,"casa",1,"oficio_padaria_linho",12,52)
+	# Roupa de cama ao ar, luz na ombreira e frontão duplo da ampliação.
+	_instalar(pai,"casa",1,"oficio_padaria_linho",14,55,Rect2(0,15,36,12))
 	_instalar(pai,"casa",2,"oficio_rua_luzeiro",73,55)
-	_instalar(pai,"casa",3,"oficio_rota_claraboia",78,10)
+	_instalar(pai,"casa",3,"lar_sotao_duplo",25,5)
 	_instalar(pai,"cozinha",1,"oficio_rua_manjerona",13,67,Rect2(),11)
 	_instalar(pai,"cozinha",2,"oficio_rota_muda",98,65,Rect2(),6)
 

@@ -1,6 +1,16 @@
 {
  "schema": 1,
  "assets": {
+  "sprites/lar_sotao_duplo": {
+   "file": "godot/art/sprites/lar_sotao_duplo.png",
+   "w": 76,
+   "h": 48,
+   "sha256": "739565e74c4ba825da62f8e14a4057e9d8d1647c07bf33f2659a0c1c3fb69c24",
+   "source": "ImageGen + acabamento em grade nativa, referência casa_d, autorização de Yan em 21/12/2026",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Frontão duplo para casa nível 3. Sem uso de PixelLab ou inclusão de pixels do ZIP."
+  },
   "terrain/grass_dirt/ulll": {
    "file": "godot/art/terrain/grass_dirt/ulll.png",
    "w": 16,
