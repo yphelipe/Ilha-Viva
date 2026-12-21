@@ -43,6 +43,28 @@
       ],
       "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
       "geracao": "exec-93e7f5ed-88a4-40e2-a19e-213bf2f00bc4"
+    },
+    "sprites/celeiro_m10": {
+      "sha256": "ac06029d51a11699285154d1073048aed719ed3001ee18efe5aaa50d16d5d06d",
+      "w": 144,
+      "h": 88,
+      "originais": [
+        "sprites/celeiro_m10",
+        "Estudo de volume de Buildings/Barn"
+      ],
+      "base": "e1d451e2d0ef0239c106e75cd898c2adce0e104e",
+      "geracao": "exec-79c2d1be-4ff7-4a10-b08e-5017b56e58c9"
+    },
+    "sprites/estufa_f3": {
+      "sha256": "e7c19ea224393e39577dfda30d6f39412db50378ddb7007bbfe64f936889004f",
+      "w": 90,
+      "h": 68,
+      "originais": [
+        "sprites/estufa_f3",
+        "Estudo de cobertura de Buildings/Greenhouse"
+      ],
+      "base": "e1d451e2d0ef0239c106e75cd898c2adce0e104e",
+      "geracao": "exec-79c2d1be-4ff7-4a10-b08e-5017b56e58c9"
     }
   }
 }

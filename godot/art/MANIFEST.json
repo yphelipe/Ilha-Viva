@@ -11982,13 +11982,11 @@
    "file": "godot/art/sprites/estufa_f3.png",
    "w": 90,
    "h": 68,
-   "sha256": "6f3d0daec6e6ba3588658ad224018a2419e767a1800972c4021d2fd0e54c4998",
-   "pixellab_job": "H1_estufa_f3:sync",
-   "ledger_id": "H1_estufa_f3",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a small garden greenhouse with white wooden frame, glass panel walls and a pitched glass roof, a wooden double door in t | NAO aprovado por Yan; elevacao frontal coerente com celeiro_f3/casa_vila_b_f4"
+   "sha256": "e7c19ea224393e39577dfda30d6f39412db50378ddb7007bbfe64f936889004f",
+   "source": "ImageGen + composição nativa Ilha Viva",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Redesenho original. Referência anterior preservada em e1d451e2d0ef0239c106e75cd898c2adce0e104e"
   },
   "sprites/interior_estufa_f1": {
    "file": "godot/art/sprites/interior_estufa_f1.png",
@@ -31358,13 +31356,11 @@
    "file": "godot/art/sprites/celeiro_m10.png",
    "w": 144,
    "h": 88,
-   "sha256": "499eefba42115b81e652638edab9edc5e350252ea7a30b436a04cd37f2c5e985",
-   "pixellab_job": "645c7930-bf8e-45dc-8ba0-5075fb874b6f",
-   "ledger_id": "H4_celeiro_empena_m10",
-   "cost": 6.0,
-   "source": "PixelLab /create-image-pro-flash · casa_d autorizada como estilo. Original íntegro m10/original/celeiro_empena_m10.",
-   "status": "integrado",
-   "note": "Avaliação de uso M10. Parecer de Yan em aberto."
+   "sha256": "ac06029d51a11699285154d1073048aed719ed3001ee18efe5aaa50d16d5d06d",
+   "source": "ImageGen + composição nativa Ilha Viva",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Redesenho original. Referência anterior preservada em e1d451e2d0ef0239c106e75cd898c2adce0e104e"
   },
   "m10/original/zebu_tres_m10": {
    "file": "art_candidatos/m10/zebu_tres_m10.png",
