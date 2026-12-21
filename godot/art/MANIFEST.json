@@ -32101,6 +32101,96 @@
    },
    "selecao_oficios": "Jogo",
    "retirado_em": "fachadas1812"
+  },
+  "sprites/r21_escora": {
+   "file": "godot/art/sprites/r21_escora.png",
+   "w": 96,
+   "h": 68,
+   "sha256": "766a68be8da42b15e7731d35f3ca3ea4e755ff0556872d251a12a99ce5c0c39f",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Obra do ninho"
+  },
+  "sprites/r21_estaleiro": {
+   "file": "godot/art/sprites/r21_estaleiro.png",
+   "w": 96,
+   "h": 68,
+   "sha256": "0a57650d4a47a73140ce1ad99b3ac0b5f2d20219929c70232736439cc6b6a775",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Obra do alpendre"
+  },
+  "sprites/r21_sotao_feno": {
+   "file": "godot/art/sprites/r21_sotao_feno.png",
+   "w": 144,
+   "h": 88,
+   "sha256": "940c9ccb1c1c03dad06ac16a96627f9288d9254bffe536f56d22338d16d2ddd0",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Celeiro, portas de correr, roldana, venezianas e meia-água. Fazenda e Lúcia"
+  },
+  "sprites/r21_vidraria": {
+   "file": "godot/art/sprites/r21_vidraria.png",
+   "w": 90,
+   "h": 68,
+   "sha256": "41675d9d2b1f5fee452942ac6bfaa7fcad287bdc09d04fca173d75f4e0fd74b2",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Estufa, coberturas de vidro e base de tijolos, porta dupla central"
+  },
+  "sprites/r21_casa_despacho": {
+   "file": "godot/art/sprites/r21_casa_despacho.png",
+   "w": 108,
+   "h": 71,
+   "sha256": "8ef9207fba06d6909ec19c0d5ada1a95e7bc51c0a23baa794c4325eb15d60078",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Entreposto, telhas sobrepostas, esquadrias e guichês de despacho"
+  },
+  "sprites/r21_telha_mare": {
+   "file": "godot/art/sprites/r21_telha_mare.png",
+   "w": 108,
+   "h": 76,
+   "sha256": "37320a792ceb4bed575f2bd53a87b17e4eddea38cffbc888213d6125c1ae6ad4",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Teo, telhas de ardósia, caibros e beiral da baia"
+  },
+  "sprites/r21_ferros_bento": {
+   "file": "godot/art/sprites/r21_ferros_bento.png",
+   "w": 108,
+   "h": 76,
+   "sha256": "75f9d8a4120e423b61fd482d8277e7b72b3900ab88a2ad2a02df43655ecf8d6f",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bento, ferragens de correr, trave e placa da plaina"
+  },
+  "sprites/r21_sala_feno": {
+   "file": "godot/art/sprites/r21_sala_feno.png",
+   "w": 240,
+   "h": 160,
+   "sha256": "e4f24bcc3ee6dfea735877a6201f39e2cd3664b15ba56d03bfea646db2ae4553",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Celeiro. Cocho, arreios, sacaria, palha atada, balde e soleira"
+  },
+  "sprites/r21_viveiro_vidro": {
+   "file": "godot/art/sprites/r21_viveiro_vidro.png",
+   "w": 224,
+   "h": 160,
+   "sha256": "5b5a7ab07cc8f7724cd795ed7fac19c027b0d052b6569378494b3dc045213482",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Estufa. Bancada de cerâmica, cestos suspensos, seis pontos de plantio e dois leitos"
   }
  },
  "verificacao_mm27": {

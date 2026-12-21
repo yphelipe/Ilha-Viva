@@ -39,7 +39,13 @@ for k, a in man.items():
         erros.append(f"{k}: hash difere (arte alterada fora do pipeline)")
     if k in locais:
         registro = locais[k]
-        if (a.get("source") != "ImageGen + composição nativa Ilha Viva" or
+        procedural = k.startswith("sprites/r21_")
+        esperado = "Ilha Viva • desenho em pixels por coordenadas (Pillow)" if procedural else "ImageGen + composição nativa Ilha Viva"
+        if procedural and (registro.get("originais") != ["tools/desenho_2112.py"] or
+                           registro.get("geracao") != "tools/desenho_2112.py::" + k.removeprefix("sprites/r21_") or
+                           registro.get("fonte_sha256") != hashlib.sha256((ROOT/"tools/desenho_2112.py").read_bytes()).hexdigest()):
+            erros.append(f"{k}: receita local ou hash da ferramenta inconsistente")
+        if (a.get("source") != esperado or
                 a.get("cost") != 0 or a.get("pixellab_job") or a.get("ledger_id") or
                 not registro.get("geracao") or not registro.get("originais") or not registro.get("base") or
                 a["file"] != f"godot/art/{k}.png" or

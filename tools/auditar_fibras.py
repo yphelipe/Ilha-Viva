@@ -40,7 +40,7 @@ def conferir(pasta, avatar):
         assert saldo == round(e["balance_before"],3)
         saldo = round(saldo-e["actual"],3)
         assert saldo == round(e["balance_after"],3)
-        arquivos = [a for a in man.values() if a["ledger_id"] == e["id"]]
+        arquivos = [a for a in man.values() if a.get("ledger_id") == e["id"]]
         assert arquivos
         for a in arquivos:
             p = Path(a["file"])

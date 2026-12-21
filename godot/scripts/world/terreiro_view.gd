@@ -28,9 +28,10 @@ func montar(servico: Object, mundo: Node2D) -> void:
 	# a este pé, nunca ao chão em que o bando e a pessoa andam.
 	_frente = servico._grupo(mundo, Vector2(272,129))
 	servico.fixas.append(_frente)
-	# Estados de obra e ampliacao: edicoes PixelLab da propria fachada (96x68, mesma origem do abrigo). O alpendre mostra o conjunto abrigo + alpendre.
-	obra_ninho = _estado(servico,"sprites/galinheiro_casa_amp_obra1")
-	obra_saida = _estado(servico,"sprites/galinheiro_casa_amp_obra2")
+	# Andaimes vazados sobre a casa já entregue. A diagonal nunca cruza os acessos.
+	obra_ninho = _estado(servico,"sprites/r21_escora")
+	obra_saida = _estado(servico,"sprites/galinheiro_casa_amp_abrigo")
+	servico._parte(obra_saida,Art.tex("sprites/r21_estaleiro"),Rect2i(0,0,96,68),Vector2(0,-68))
 	alpendre = _estado(servico,"sprites/galinheiro_casa_amp_completo")
 	var piso := Art.tex("sprites/interior_celeiro_f1")
 	# Uma parte da ração pode ter sido servida antes de faltar estoque.
@@ -61,7 +62,7 @@ func atualizar(s: Object, exterior: bool) -> void:
 	var vagas: int = s.vagas_galinheiro
 	var entrega := vagas + 2 * int(s.entregas.get("ampliacao",0))
 	obra_ninho.visible = exterior and vagas == base and entrega > base
-	# Cada estado e uma fachada inteira (arte PixelLab): com 4 vagas e duas encomendas a obra do ninho vem primeiro; a da saida so com o abrigo pronto (6 vagas).
+	# Sequência física: com 4 vagas e duas encomendas a obra do ninho vem primeiro; a da saida so com o abrigo pronto (6 vagas).
 	obra_saida.visible = exterior and vagas == base+2 and entrega >= base+4
 	alpendre.visible = exterior and vagas >= base+4
 	ovos.visible = exterior and s.ovos_prontos > 0

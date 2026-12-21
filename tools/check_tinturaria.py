@@ -35,7 +35,7 @@ def conferir():
         assert recibo["actual"] == pedido["actual"] == pedido["estimate"]
         saldo = round(saldo - recibo["actual"], 3)
         assert saldo == round(pedido["balance_after"], 3) == round(recibo["balance_after"], 3)
-        fotos = {k: v for k, v in origem.items() if v["ledger_id"] == chave}
+        fotos = {k: v for k, v in origem.items() if v.get("ledger_id") == chave}
         assert sorted(a["sha256"] for a in fotos.values()) == sorted(recibo["sha256"])
         for k, a in fotos.items():
             p = ROOT / a["file"]

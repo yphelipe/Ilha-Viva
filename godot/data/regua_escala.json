@@ -3597,6 +3597,116 @@
     92
    ],
    "exemplo": "Mata. Soleira em (98,9), potes à esquerda e favo à direita. Caixa alfa do PNG em 1×. Protagonista de 28 px."
+  },
+  "r21_escora": {
+   "w": [
+    36,
+    36
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Obra do ninho"
+  },
+  "r21_estaleiro": {
+   "w": [
+    43,
+    43
+   ],
+   "h": [
+    52,
+    52
+   ],
+   "nota": "Obra do alpendre"
+  },
+  "r21_sotao_feno": {
+   "w": [
+    124,
+    124
+   ],
+   "h": [
+    85,
+    85
+   ],
+   "nota": "Celeiro, portas de correr, roldana, venezianas e meia-água. Fazenda e Lúcia"
+  },
+  "r21_vidraria": {
+   "w": [
+    84,
+    84
+   ],
+   "h": [
+    67,
+    67
+   ],
+   "nota": "Estufa, coberturas de vidro e base de tijolos, porta dupla central"
+  },
+  "r21_casa_despacho": {
+   "w": [
+    94,
+    94
+   ],
+   "h": [
+    71,
+    71
+   ],
+   "nota": "Entreposto, telhas sobrepostas, esquadrias e guichês de despacho"
+  },
+  "r21_telha_mare": {
+   "w": [
+    105,
+    105
+   ],
+   "h": [
+    71,
+    71
+   ],
+   "nota": "Teo, telhas de ardósia, caibros e beiral da baia"
+  },
+  "r21_ferros_bento": {
+   "w": [
+    57,
+    57
+   ],
+   "h": [
+    40,
+    40
+   ],
+   "nota": "Bento, ferragens de correr, trave e placa da plaina"
+  },
+  "r21_sala_feno": {
+   "w": [
+    240,
+    240
+   ],
+   "h": [
+    160,
+    160
+   ],
+   "nota": "Celeiro. Cocho, arreios, sacaria, palha atada, balde e soleira"
+  },
+  "r21_viveiro_vidro": {
+   "w": [
+    224,
+    224
+   ],
+   "h": [
+    160,
+    160
+   ],
+   "nota": "Estufa. Bancada de cerâmica, cestos suspensos, seis pontos de plantio e dois leitos"
+  },
+  "frontao_duplo": {
+   "w": [
+    74,
+    74
+   ],
+   "h": [
+    46,
+    46
+   ],
+   "nota": "Casa nível 3. Alfa útil dentro de 76 × 48."
   }
  },
  "ativos": {
@@ -4160,7 +4270,17 @@
   "sprites/torre_cartas_1712": "torre_cartas_1712",
   "sprites/padaria_1812": "padaria_1812",
   "sprites/moinho_1812": "moinho_1812",
-  "sprites/apiario_1812": "apiario_1812"
+  "sprites/apiario_1812": "apiario_1812",
+  "sprites/r21_escora": "r21_escora",
+  "sprites/r21_estaleiro": "r21_estaleiro",
+  "sprites/r21_sotao_feno": "r21_sotao_feno",
+  "sprites/r21_vidraria": "r21_vidraria",
+  "sprites/r21_casa_despacho": "r21_casa_despacho",
+  "sprites/r21_telha_mare": "r21_telha_mare",
+  "sprites/r21_ferros_bento": "r21_ferros_bento",
+  "sprites/r21_sala_feno": "r21_sala_feno",
+  "sprites/r21_viveiro_vidro": "r21_viveiro_vidro",
+  "sprites/lar_sotao_duplo": "frontao_duplo"
  },
  "regras": {
   "crescimento_monotonico": [

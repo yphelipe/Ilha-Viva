@@ -2,6 +2,12 @@ extends Node2D
 ## Visão da fazenda: terreno por grade dupla (tileset Wang PixelLab), solo/cultivos, objetos ordenados por Y, jogador, câmera e luz do dia.
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
+const REVESTIMENTOS := {
+	"celeiro":"sprites/r21_sotao_feno",
+	"casa_teo":"sprites/r21_telha_mare",
+	"entreposto":"sprites/r21_casa_despacho",
+	"oficina":"sprites/r21_ferros_bento",
+}
 var anexos_prop := preload("res://scripts/world/fachadas_propriedade.gd").new()
 var fornada=preload("res://scripts/world/fornada_view.gd").new()
 const Art = preload("res://scripts/art.gd")
@@ -156,7 +162,7 @@ const SPRITES := {
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
-	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
+	"estufa": {"arte": "sprites/r21_vidraria", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto", "ox": 2},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
 	"poco": {"arte": "sprites/poco_praca_1712", "ancora": "canto"},
@@ -450,6 +456,11 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.tipo in REVESTIMENTOS:
+			var plano := Sprite2D.new()
+			plano.texture = Art.tex(REVESTIMENTOS[o.tipo])
+			plano.centered = false
+			sp.add_child(plano)
 		if o.tipo == "celeiro":
 			# A palha ocupa a primeira coluna sólida do lote junto ao anexo.
 			var feno := Sprite2D.new()

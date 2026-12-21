@@ -36,6 +36,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-21T09:06-03:00 · 99a52ea3
+
+Codex • Redesenho autoral 21/12 na base 99a52ea3. Investigar CI, validar frontão e abrigos, trabalhar fachadas, interiores e leitura regional por lotes, testar rotas, saves e Android. M18 e pendências preservadas. Zero serviços de arte.
+
 ### 2026-12-19T22:14-03:00 · 6d1b83d8
 
 M17 • 12, 41, 51, casa_d e interior_casa_d. Preservar trajetos de Teo e Lúcia. A ficha de Lúcia foi cortada e o objetivo não indicou recolha no ninho pronto. Conferir aniversário, agenda, larguras e retorno nos dois perfis em 1×.
