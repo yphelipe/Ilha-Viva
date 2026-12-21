@@ -6,6 +6,7 @@ Sem flags: retorna 1 ao encontrar qualquer arte ausente/rejeitada/placeholder.
 --baseline-temporaria: aceita apenas dívida já registrada por chave/hash, sem novos defeitos.
 """
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -54,10 +55,56 @@ def auditar(culturas, assets):
     return erros, pendencias, total
 
 
-def comparar_baseline(erros, assets, baseline, culturas):
+def auditar_horta(culturas, assets, locais, raiz=ROOT):
+    """Conferir os mesmos quatro arquivos por espécie que Defs.arte_estagio usa."""
+    erros, pendencias, vistos = [], [], set()
+    rejeitados = {a.get("sha256") for a in assets.values() if a.get("status") in ("rejeitado", "placeholder")}
+    for cid, cultura in culturas.items():
+        fases = cultura.get("arte")
+        if fases != [0, 1, 2, 3] or any(type(n) is not int for n in fases):
+            erros.append(f"{cid}: sequencia de quatro fases proprias invalida")
+            continue
+        for i in fases:
+            chave = f"sprites/r21_horta_{cid}_{i}"
+            registro = locais.get(chave, {})
+            meta = assets.get(chave, {})
+            arquivo = f"godot/art/{chave}.png"
+            caminho = raiz / arquivo
+            digest = hashlib.sha256(caminho.read_bytes()).hexdigest() if caminho.is_file() else ""
+            if not digest or digest in rejeitados or digest in vistos:
+                erros.append(f"{chave}: PNG ausente, recusado ou repetido")
+            elif (meta.get("file") != arquivo or meta.get("cost") != 0 or meta.get("ledger_id")
+                  or registro.get("geracao") != f"tools/desenho_2112.py::horta_{cid}_{i}"
+                  or meta.get("sha256") != digest or registro.get("sha256") != digest):
+                erros.append(f"{chave}: divergencia de origem ou hash")
+            elif meta.get("status") not in ("pendente_em_cena", "aprovado_em_cena", "em_revisao_diretriz"):
+                erros.append(f"{chave}: status invalido {meta.get('status')}")
+            elif meta["status"] != "aprovado_em_cena":
+                pendencias.append(f"{chave}: {meta['status']} (nao implica aceite visual)")
+            vistos.add(digest)
+    return erros, pendencias, len(vistos)
+
+
+def testar_horta():
+    cid = "nabo"
+    culturas = {cid: {"arte": [0, 1, 2, 3]}}
+    assets = json.loads((ROOT / "godot/art/MANIFEST.json").read_text())["assets"]
+    locais = json.loads((ROOT / "ledger/arte_local.json").read_text())["assets"]
+    chave = "sprites/r21_horta_nabo_0"
+    assert not auditar_horta(culturas, assets, locais)[0]
+    assert auditar_horta(culturas, assets, {})[0]
+    for mudanca in ({"sha256": "0"}, {"file": "outra.png"}, {"cost": 1}, {"status": "rejeitado"}):
+        alterado = {**assets, chave: {**assets[chave], **mudanca}}
+        assert auditar_horta(culturas, alterado, locais)[0]
+    recusado = {**assets, "historico": dict(status="rejeitado", sha256=assets[chave]["sha256"])}
+    assert auditar_horta(culturas, recusado, locais)[0]
+    assert auditar_horta({cid: {"arte": [0, 0, 2, 3]}}, assets, locais)[0]
+
+
+def comparar_baseline(erros, assets, baseline, culturas, prefixo="sprites/cultura_"):
     """Nao deixa crescer a divida e detecta simples troca de status dos mesmos bytes."""
     novos, existentes = [], []
-    ativos = {f"sprites/cultura_{cid}_{i}" for cid, crop in culturas.items()
+    ativos = {f"{prefixo}{cid}_{i}" for cid, crop in culturas.items()
               for i in crop.get("arte", []) if type(i) is int}
     for erro in erros:
         k = erro.split(":", 1)[0]
@@ -106,12 +153,14 @@ def main():
     p.add_argument("--baseline-temporaria", action="store_true")
     args = p.parse_args()
     if args.test:
+        testar_horta()
         ok = selftest()
         print("CULTURAS_GATE_TESTE_OK" if ok else "CULTURAS_GATE_TESTE_FALHA")
         return 0 if ok else 1
     d = carregar_culturas((ROOT / "godot/scripts/sim/defs.gd").read_text(encoding="utf-8"))
     a = json.loads((ROOT / "godot/art/MANIFEST.json").read_text(encoding="utf-8"))["assets"]
-    erros, pendencias, total = auditar(d, a)
+    locais = json.loads((ROOT / "ledger/arte_local.json").read_text(encoding="utf-8"))["assets"]
+    erros, pendencias, total = auditar_horta(d, a, locais)
     print(f"CULTURAS_ATIVAS {len(d)} culturas, {total} sprites de estagio, {len(erros)} defeitos, {len(pendencias)} pendencias visuais")
     for e in erros:
         print("DEFEITO", e)
@@ -121,7 +170,7 @@ def main():
         base = json.loads((ROOT / "godot/data/divida_arte_culturas.json").read_text(encoding="utf-8"))
         if base.get("schema") != 1 or not isinstance(base.get("ativos"), dict):
             raise ValueError("baseline de divida invalida")
-        novos, existentes = comparar_baseline(erros, a, base["ativos"], d)
+        novos, existentes = comparar_baseline(erros, a, base["ativos"], d, "sprites/r21_horta_")
         for e in novos:
             print("REGRESSAO", e)
         print(f"DIVIDA_TEMPORARIA {len(existentes)} existentes; {len(novos)} novas regressões")

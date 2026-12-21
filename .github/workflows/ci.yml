@@ -122,6 +122,12 @@ jobs:
           }
           export ROTA_AVATAR=feminino
           ensaio qa_estufa_visual ESTUFA_OK
+          for t in horta_ilha feira_icones; do
+            timeout 60 "$GODOT" --headless --path godot -s "res://qa_$t.gd" 2>&1 | tee "$t.log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$t.log"; then exit 1; fi
+          done
+          grep -q '^HORTA_OK artes=24 ' horta_ilha.log
+          grep -qx 'FEIRA_OK 37' feira_icones.log
           ensaio qa_lote_ilha LOTE_OK
           timeout 100 "$GODOT" --headless --path godot -s res://qa_copas_ilha.gd 2>&1 | tee copas.log
           grep -qx 'DISTRIBUICAO_OK objetos=295 coordenadas=295 texturas=45' copas.log

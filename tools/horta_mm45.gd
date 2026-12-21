@@ -67,7 +67,7 @@ func parcela(nivel:int) -> void:
 	var p:=ponto(c)
 	var base:Texture2D=m.world._grama_tex
 	var madura:Sprite2D=m.world.cultivos_nodes[vizinho].get_child(0)
-	assert(madura.texture==m.world.Art.tex("sprites/cultura_nabo_3"))
+	assert(madura.texture==m.world.Art.tex(D.arte_estagio("nabo",3)))
 	cancelar(p)
 	tocar(p)
 	tocar(p)
@@ -82,7 +82,7 @@ func parcela(nivel:int) -> void:
 	await process_frame
 	await process_frame
 	var spr:Sprite2D=m.world.cultivos_nodes[c].get_child(0)
-	assert(spr.texture==m.world.Art.tex("sprites/cultura_nabo_0"))
+	assert(spr.texture==m.world.Art.tex(D.arte_estagio("nabo",0)))
 	s.tool_idx=1
 	s.water=0
 	tocar(p)
@@ -108,7 +108,7 @@ func parcela(nivel:int) -> void:
 	m.world.redesenhar()
 	await process_frame
 	await process_frame
-	assert(spr.texture==m.world.Art.tex("sprites/cultura_nabo_1"))
+	assert(spr.texture==m.world.Art.tex(D.arte_estagio("nabo",1)))
 	concluidas+=1
 	print("HORTA_LOTE_OK ",60+10*nivel)
 

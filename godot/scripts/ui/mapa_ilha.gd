@@ -92,14 +92,15 @@ func preparar(m: CanvasLayer, solo: Texture2D, janela: Vector2) -> void:
 		if not leitura.is_empty():
 			pista=leitura.celula
 			nome_pista=leitura.nome
-	for o in s.lay.objects:
+	for original in s.lay.objects:
+		var o := World.Habitats.visual(original)
 		if not s.lay.ativo(o.id) or not World.SPRITES.has(o.tipo):
 			continue
 		var sede: bool=FACHADAS.has(o.tipo) or ANEXOS.has(o.tipo)
 		if not sede and o.tipo not in World.Paisagem.COPAS and o.tipo not in ["poco","baoba_duplo_1712"]:
 			continue
 		var spec: Dictionary=World.SPRITES[o.tipo]
-		var tex:=Art.tex(spec.arte)
+		var tex:=World.textura_objeto(o,spec)
 		if tex==null:
 			continue
 		var tam:=tex.get_size()/16.0

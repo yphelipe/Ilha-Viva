@@ -62,7 +62,7 @@ func _marcos(s: Object) -> void:
 		if not Mapa.World.SPRITES.has(o.tipo):
 			continue
 		var ficha: Dictionary = Mapa.World.SPRITES[o.tipo]
-		var tex := Art.tex(ficha.arte)
+		var tex := Mapa.World.textura_objeto(o, ficha)
 		if tex == null:
 			continue
 		var tam := tex.get_size() / Defs.TILE

@@ -63,6 +63,17 @@ func medir():
 	assert(not mapa.legenda.get_global_rect().intersects(menu.status.get_global_rect()))
 
 func percorrer():
+	# O poço e as copas em miniatura precisam vir do mesmo conjunto do cenário.
+	var copas:={}
+	var poco:=false
+	for marco in mapa.marcos:
+		var caminho:String=marco[0].resource_path
+		if caminho.begins_with("res://art/sprites/r21_copa_"):
+			copas[caminho]=true
+		if caminho=="res://art/sprites/r21_poco_barro.png":poco=true
+		assert(caminho.get_file() not in ["arvore_a.png","pinheiro_a.png","coqueiro_f1.png","baoba_f1.png","poco_praca_1712.png"], caminho)
+	assert(poco and copas.size()==45, str(copas.size()))
+	print("MAPA_ATLAS copas=",copas.size()," poco=",poco)
 	assert(mapa.alvos.size()==52 and s.lay.mundo.destinos.size()==50)
 	for id in mapa.alvos:
 		await toque(mapa.global_position+mapa.tela(mapa.alvos[id]))

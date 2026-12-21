@@ -171,3 +171,13 @@ Comparações em Godot 4.6.3, 585 × 270 por lado, escala de um pixel por pixel 
 | Litoral | [dia](redesenho2112/copas/litoral610.png) | [noite](redesenho2112/copas/litoral1250.png) |
 
 O mapa com a travessia passou em 120 travessias de controle, 5.760 passos, 24 verificações laterais e oito retomadas. Na revisão das nove copas, a subida foi repetida com toque e analógico até a gruta e quatro recargas por protagonista. A prova anterior falhava ao exigir as quatro árvores antigas. A nova prova registrou 683 verificações de uso e contato e 3.589 de apoio sem falha. No sopé, o encontro com a cachoeira permanece denso. A separação de planos à noite, os encontros de copas e a revisão por estação precisam de inspeção visual. O redesenho integral continua em aberto.
+
+## Cartografia e horta
+
+A frente paralela trouxe 37 ícones de comércio em 837222c9 e 24 estágios para seis culturas em 2fd7e21c. Os desenhos locais estão em [arte_local.json](../ledger/arte_local.json), com fonte e SHA-256. A contagem integrada é de 176 PNGs locais, sem somar novamente os 22 desenhados nesta frente. Nenhuma chamada ao PixelLab ou compra.
+
+Corrigi o mapa e o minimapa para consultarem a seleção do mundo, inclusive habitat, poço e variantes. O mapa carregava texturas antigas ao abrir. No Godot 4.6.3, as 45 copas e o poço passaram com 52 alvos, 50 destinos, 17 fachadas e 157 toques por protagonista em quatro resoluções. [Ilha](redesenho2112/horta/ilha.png) e [bairro](redesenho2112/horta/zoom.png) com HUD a 1×, antes em 2fd7e21c à esquerda e depois à direita.
+
+[Horta às 10h10](redesenho2112/horta/horta610.png) e [às 20h50](redesenho2112/horta/horta1250.png) no mesmo enquadramento de 585 × 270 por lado. À esquerda 119c043e e à direita as novas fases em cena. O ensaio controlado em tools/vistas_culturas_2112.gd posiciona as 24 fases simultaneamente, com linhas por idade e colunas de nabo, tomate, milho, mandioca, batata-doce e abóbora. A fileira inicial é pequena na terra clara. À noite os frutos se destacam mais que as folhas. O aviso da mandioca ainda toca a coluna da direita durante o dia. Persistem a revisão visual das 24 fases e a densidade de nomes no mapa.
+
+A prova de uso da horta e a auditoria apontavam para os arquivos substituídos. Agora conferem textura em uso, origem, hash, repetição e rejeição. A prova de jogo separada em horta_mm45.gd preservou vizinhos, insumos, cancelamento, toque duplo e recarga em lotes de 60, 70 e 80. As provas de 37 ícones e 47 idades entraram na CI. A validação visual de Yan continua pendente. M11 parcial, 12 ajustes mantidos e M18 na fila.

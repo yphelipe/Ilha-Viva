@@ -100,6 +100,21 @@ var _passo := 0.0
 var _ultimo_pe := Vector2.INF
 var _local_pe := ""
 
+## A mesma fonte para a cena e a cartografia. Recebe o tipo já resolvido
+## pelo habitat. Não carregar o desenho legado antes de selecionar a variante.
+static func textura_objeto(o:Dictionary, spec:Dictionary) -> Texture2D:
+	match o.id:
+		"bambu_v2", "bambu_a1": return Art.tex("sprites/oficio_mangue_bambuzal")
+		"placa": return Art.tex("sprites/oficio_mercearia_catalogo")
+		"placa_povoado": return Art.tex("sprites/oficio_mercearia_feirinha")
+		"mb_mangueira_037": return Art.tex("sprites/oficio_rota_ramagem")
+		"tutor_leste": return Art.tex("sprites/oficio_encosta_sombreiro")
+		"capim_p1": return Art.tex("sprites/capim_limao_mm49")
+	if spec.get("montagem",false):
+		return Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo)
+	return Art.tex(CopasIlha.chave(o,LotePraca.chave(o,String(spec.arte))))
+
+
 static func fase_passo(id: String, anterior: float, distancia: float) -> float:
 	if not is_finite(distancia) or distancia>20.0:
 		return 0.0
@@ -399,21 +414,8 @@ func iniciar(s: Object) -> void:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
 			continue
-		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(CopasIlha.chave(o,LotePraca.chave(o,String(spec.arte))))
-		if o.id in ["bambu_v2","bambu_a1"]:
-			# Mesmo pé de colisão. A touceira baixa revela as pás e o pé na pesca.
-			tx=Art.tex("sprites/oficio_mangue_bambuzal")
-		if o.id=="placa":
-			tx=Art.tex("sprites/oficio_mercearia_catalogo")
-		elif o.id=="placa_povoado":
-			tx=Art.tex("sprites/oficio_mercearia_feirinha")
-		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
-		if o.id=="mb_mangueira_037": tx=Art.tex("sprites/oficio_rota_ramagem")
-		if o.id=="tutor_leste": tx=Art.tex("sprites/oficio_encosta_sombreiro")
-		# 15/12/2026: Casa das Poedeiras e arte completa (a capoeira de telhado vermelho foi reprovada); aviario_view.fachada fica como legado
-		if capim_pomar:
-			tx = Art.tex("sprites/capim_limao_mm49")
+		var tx := textura_objeto(o, spec)
 		if tx == null:
 			continue
 		if o.id in ["padaria","apiario"]:
