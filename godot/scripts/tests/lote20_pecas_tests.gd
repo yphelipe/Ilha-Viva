@@ -17,8 +17,8 @@ var casos := 0
 const OBJETOS := {
 	# lote 21: as tres fachadas PixelLab novas substituem as do lote 20 e sao desenhadas SEM pos-processo por codigo.
 	"mercearia": "venda_verde_1712", "casa_teo": "fachada_casa_teo_p21_chao", "oficina": "fachada_oficina_p21",
-	"poco": "poco_praca_1712", "lenha": "lenha_f1", "banco": "banco_f1", "composteira": "composteira_vazia",
-	"pinheiro": "pinheiro_a", "arvore": "arvore_a", "arbusto": "arbusto_c", "junco": "junco_b", "coqueiro": "coqueiro_f1", "baoba": "baoba_f1",
+	"poco": "r21_poco_barro", "lenha": "lenha_f1", "banco": "banco_f1", "composteira": "composteira_vazia",
+	"pinheiro": "pinheiro_a", "arvore": "arvore_a", "coqueiro": "coqueiro_f1", "baoba": "baoba_f1",
 	"viveiro_canteiro": "mov_rural_cocho",
 }
 const ARQUIVOS := ["venda_verde_1712", "fachada_casa_teo_p21_chao", "fachada_oficina_p21", "mercearia_f5", "interior_mercearia_f1", "interior_teo_f1", "interior_oficina_f1",
@@ -53,8 +53,18 @@ func rodar() -> void:
 		exigir(Vector2i(e.get("w", 0), e.get("h", 0)) == Vector2i(t.get_width(), t.get_height()), id + ": tamanho = manifesto")
 		var h := FileAccess.get_sha256("res://art/sprites/" + id + ".png")
 		exigir(h == String(e.get("sha256", "")), id + ": sha256 = manifesto")
+	# Preservar a procedência dos PNGs históricos em ARQUIVOS acima.
+	# Na cena atual, exigir os dois desenhos e o contato físico para cada espécie.
+	var ativos: Array = []
 	for tipo in OBJETOS:
-		var arte: Texture2D = Art.tex("sprites/" + OBJETOS[tipo])
+		ativos.append([tipo, OBJETOS[tipo]])
+	for tipo in ["arbusto", "junco", "aloe"]:
+		for i in 2:
+			ativos.append([tipo, "r21_ilha_%s_%d" % [tipo, i]])
+	for par in ativos:
+		var tipo: String = par[0]
+		var nome: String = par[1]
+		var arte: Texture2D = Art.tex("sprites/" + nome)
 		var n := 0
 		for o in s.lay.objects:
 			if o.tipo != tipo:
@@ -75,7 +85,7 @@ func rodar() -> void:
 					break
 			if achou:
 				n += 1
-		exigir(n > 0, "%s: nenhum objeto do mundo desenha %s" % [tipo, OBJETOS[tipo]])
+		exigir(n > 0, "%s: nenhum objeto do mundo desenha %s" % [tipo, nome])
 	print("LOTE20_PECAS casos=%d falhas=%d" % [casos, falhas])
 	if falhas == 0:
 		print("LOTE20_PECAS_OK")

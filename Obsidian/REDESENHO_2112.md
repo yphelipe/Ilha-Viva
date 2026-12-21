@@ -125,3 +125,28 @@ Godot 4.6.3 em janela com HUD, 585 × 270 por metade. Os registros de posição,
 - Três roteiros ainda liam a largura de portões móveis removidos. Agora conferem se há chão caminhável em cada coluna do vão e se não há portão sobre a passagem. A prova de Teo observa as duas cercas de café durante a caminhada, exige que o vão entre elas permaneça livre e acompanha a agenda do morador. Na CI entram também os 17 espaços das cinco passagens, as 14 texturas e a estufa.
 - Na quadra, cada protagonista completou 1.008 passos de simulação e 13 toques, comprou sementes, visitou Lúcia, Teo e Bento e reabriu a partida com 160 moedas e 17 sementes. Na rota separada da Vigia, cada protagonista completou 4.790 passos em quatro dias, com pesca e volta à casa. As tomadas com HUD não são teste em aparelho físico.
 - [CI do primeiro lote](https://github.com/yphelipe/Ilha-Viva/actions/runs/50809947257) e [Android v87](https://github.com/yphelipe/Ilha-Viva/actions/runs/50802945381) passaram. No emulador a etapa de compra passou na repetição isolada com o mesmo APK. O binário de 41.990.127 bytes antecede os desenhos desta seção. [Atualizações do APK e da CI no PR](https://github.com/yphelipe/Ilha-Viva/pull/42#issuecomment-7912620413). A M18 continua em espera. Nenhum aceite visual presumido.
+
+
+## Praça e margens em jogo
+
+O lote paralelo d1c8e6e6 recebeu o refinamento 3059219b. A comparação liga diretamente a versão anterior aos 38 desenhos (d40e5794) ao refinamento. O mesmo desenho em mais de uma tela ou revisto em dois commits só conta uma vez. Consulte o [registro dos estudos do traço pela outra frente](REVISAO_TRACO_38.md), o [lote](PRACA_MARGENS_38.md) e os [hashes](../ledger/arte_local.json).
+
+Godot 4.6.3, HUD ativo, tempo de primavera com sol, sem redimensionamento. À esquerda a cena anterior. À direita, a cena depois da troca. As três séries de 74 capturas têm o mesmo registro de câmera e iluminação. Seleção das diferenças a 1× com 585 × 270 px de cada lado.
+
+| Composição | 10h10 | 20h50 |
+|---|---|---|
+| Frontão junto ao terreiro | [dia](redesenho2112/praca/base610.png) | [noite](redesenho2112/praca/base1250.png) |
+| Casa e abrigo de oito vagas | [dia](redesenho2112/praca/alpendre610.png) | [noite](redesenho2112/praca/alpendre1250.png) |
+| Poço, bancos e caminho da feira | [dia](redesenho2112/praca/vila610.png) | [noite](redesenho2112/praca/vila1250.png) |
+| Tonel, ofícios e estoque | [dia](redesenho2112/praca/bento610.png) | [noite](redesenho2112/praca/bento1250.png) |
+| Varal e acessos | [dia](redesenho2112/praca/teo610.png) | [noite](redesenho2112/praca/teo1250.png) |
+| Nascente | [dia](redesenho2112/praca/moinho610.png) | [noite](redesenho2112/praca/moinho1250.png) |
+| Baobás | [dia](redesenho2112/praca/mata610.png) | [noite](redesenho2112/praca/mata1250.png) |
+| Serra | [dia](redesenho2112/praca/serra610.png) | [noite](redesenho2112/praca/serra1250.png) |
+| Pasto | [dia](redesenho2112/praca/vale610.png) | [noite](redesenho2112/praca/vale1250.png) |
+| Mangue | [dia](redesenho2112/praca/mangue610.png) | [noite](redesenho2112/praca/mangue1250.png) |
+| Litoral | [dia](redesenho2112/praca/litoral610.png) | [noite](redesenho2112/praca/litoral1250.png) |
+
+No poço o balde deixa visíveis a manivela e a alvenaria. Os três encaixes usam uma peça de 12 × 14 px. Na praça, o banco tem apoios distintos do piso e a banca não cobre pixels opacos do banco. Os canteiros da mercearia ainda precisam de revisão sazonal. A distribuição estável abrange 540 registros em 537 coordenadas incluindo estados condicionais. Não significa que todos estejam simultaneamente em tela.
+
+Em ambas as revisões da praça e com os dois protagonistas, a rota por toque e analógico voltou ao quadro com 160 moedas e 17 sementes após a compra e a verificação do save. A falha reproduzida no MM34-H exigia artes antigas em uso. Agora há prova da retirada do aloé e do retorno da mesma variante adulta, duas variantes por espécie na cena, perfil histórico do poço em isolamento e perfil do poço instalado com hash, vão, pilares, cobertura e base próprios. Em 3059219b com a correção da prova, 3.589 verificações de apoio, 404 de peças, 62 de soleiras, 3.925 de composição e visitas sem falhas. Os originais históricos permanecem auditados. Comparações e verificações técnicas não encerram o aceite visual nem a revisão do restante do acervo.

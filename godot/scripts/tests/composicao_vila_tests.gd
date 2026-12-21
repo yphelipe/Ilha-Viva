@@ -133,23 +133,27 @@ func montagens() -> void:
 ## recibo e a mesma textura na cena, sem inventar uma paleta por aproximação.
 func originais_praca() -> void:
 	for dado in [
-		["vpoco", "sprites/poco_praca_1712", "4169a1252ba587ef0e930153706f099494151bb14d1d708a634ffc8b1fa8d6ac", Vector2i(32,40)],
+		["vpoco", "sprites/r21_poco_barro", "28f9a54c23a34ad2828e7f8f0a7417f8a1c12dd0b67e798c0e23f60d334128f1", Vector2i(32,40)],
 		["mercearia", "sprites/venda_verde_1712", "8b117d03a171ac5f5d357808f419edd0e10824cacf8e8aebe685f785c5c069f4", Vector2i(124,96)]
 	]:
 		var sp: Sprite2D = pecas[dado[0]]
 		var fonte := "res://art/%s.png" % dado[1]
-		exigir(FileAccess.get_sha256(fonte) == dado[2], "Origem PixelLab de " + fonte)
+		exigir(FileAccess.get_sha256(fonte) == dado[2], "SHA-256 do original de " + fonte)
 		exigir(sp.texture == World.Art.tex(dado[1]) and sp.texture.resource_path == fonte, "Textura em cena de " + fonte)
 		exigir(not sp.region_enabled and not sp.flip_h and not sp.flip_v and Vector2i(sp.texture.get_size()) == dado[3], "Original inteiro de " + fonte)
-	var im: Image = pecas.vpoco.texture.get_image()
-	# Beiral em 30 px, cumeeira em 22 px. No centro da peça há agora
-	# uma roldana e uma corda. O vão passa por cima da travessa.
-	for faixa in [[1,5,26], [8,1,30], [39,10,21]]:
+	# O perfil anterior continua sendo verificado em isolamento.
+	var origem := "sprites/poco_praca_1712"
+	exigir(FileAccess.get_sha256("res://art/"+origem+".png")=="4169a1252ba587ef0e930153706f099494151bb14d1d708a634ffc8b1fa8d6ac", "Poço histórico íntegro")
+	perfil_poco(World.Art.tex(origem).get_image(), [[1,5,26],[8,1,30],[39,10,21]], 7)
+	perfil_poco(pecas.vpoco.texture.get_image(), [[1,6,25],[8,2,29],[39,12,19]], 8)
+
+func perfil_poco(im: Image, faixas: Array, poste: int) -> void:
+	for faixa in faixas:
 		for x in im.get_width():
 			var dentro: bool = x >= faixa[1] and x <= faixa[2]
 			exigir((im.get_pixel(x,faixa[0]).a > 0.9) == dentro, "Perfil do poço %d,%d" % [x,faixa[0]])
 	for x in range(5,27):
-		var esteio := x <= 7 or x >= 24
+		var esteio := x <= poste or x >= 31-poste
 		exigir((im.get_pixel(x,13).a > 0.9) == esteio, "Vão entre esteios em %d" % x)
 	exigir(im.get_pixel(16,20).a > 0.9 and im.get_pixel(16,37).a > 0.9, "Corda e alvenaria do poço")
 

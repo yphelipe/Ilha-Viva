@@ -71,6 +71,10 @@ func rodar() -> void:
 		exigir(tipos.has(tipo), "Cobertura de " + tipo)
 	# Mudanças reais de largura, altura e presença de fruta sem reconstruir a cena.
 	var aloe: String = w._aloes[0].id
+	# A colheita continua usando a folha sem flor. A rebrota precisa
+	# recuperar a mesma variante que a planta tinha na partida inicial.
+	var adulta := "r21_ilha_aloe_%d" % (aloe.hash() % 2)
+	conferir(aloe, "aloe", adulta)
 	var pomar: String = w._pomares[0].id
 	s.composto.noites = 2
 	s.irrigacao.agua = 1
@@ -88,7 +92,7 @@ func rodar() -> void:
 	w.atualizar(0.0)
 	conferir("composteira", "composteira", "composteira_pronta")
 	conferir("reservatorio", "reservatorio", "reservatorio_vazio")
-	conferir(aloe, "aloe", "aloe_f1")
+	conferir(aloe, "aloe", adulta)
 	conferir(pomar, "pomar", "arvore_fruta_f1")
 	# Exercita margem transparente na troca apenas nesta cena isolada.
 	w._aloes[0].f2 = World.Art.tex("sprites/arvore_a")

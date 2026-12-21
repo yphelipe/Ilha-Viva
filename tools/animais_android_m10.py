@@ -114,7 +114,12 @@ def foco(pasta, etapa):
         time.sleep(.5)
     (pasta / f"foco_{etapa}.txt").write_text("\n".join(
         l for l in janela.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l))
-    condicao(foco_do_jogo(janela), f"Janela do jogo sem foco em {etapa}")
+    # No AVD descartável, identificar a janela sobreposta na
+    # última leitura. Registrar o diagnóstico sem repetir a ação de compra.
+    if not foco_do_jogo(janela):
+        atual = next((l.strip() for l in janela.splitlines() if "mCurrentFocus=" in l),
+                     "mCurrentFocus ausente")
+        condicao(False, f"Janela do jogo sem foco em {etapa} • {atual[:180]}")
 
 
 def painel(pasta, etapa, xy, marco, compra=None):
