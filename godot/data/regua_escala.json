@@ -4,6 +4,424 @@
  "prot_altura_px": 28,
  "tile_px": 16,
  "classes": {
+  "r21_poco_barro": {
+   "w": [
+    29,
+    29
+   ],
+   "h": [
+    39,
+    39
+   ],
+   "nota": "Praça, poço com telha de barro, corda e manivela"
+  },
+  "r21_banco_ipe": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Banco de tábuas com sapatas de ferro"
+  },
+  "r21_toras": {
+   "w": [
+    28,
+    28
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Lenha empilhada com anéis de crescimento"
+  },
+  "r21_varal_brisa": {
+   "w": [
+    45,
+    45
+   ],
+   "h": [
+    35,
+    35
+   ],
+   "nota": "Varal com corda tensionada e três tecidos"
+  },
+  "r21_caixa_feira": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Caixote de hortaliças da venda"
+  },
+  "r21_tonel": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    27,
+    27
+   ],
+   "nota": "Tonel aberto com duas cintas e bica"
+  },
+  "r21_divisa_caida": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Divisa antiga da cabana, vão e madeira partida"
+  },
+  "r21_balde_praca": {
+   "w": [
+    12,
+    12
+   ],
+   "h": [
+    13,
+    13
+   ],
+   "nota": "Balde com aro e alça para o poço, varal e tonel"
+  },
+  "r21_ilha_capim_alto_0": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Ilha, capim_alto em escala nativa, variante 0"
+  },
+  "r21_ilha_capim_alto_1": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, capim_alto em escala nativa, variante 1"
+  },
+  "r21_ilha_flor_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Ilha, flor em escala nativa, variante 0"
+  },
+  "r21_ilha_flor_1": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Ilha, flor em escala nativa, variante 1"
+  },
+  "r21_ilha_flor2_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Ilha, flor2 em escala nativa, variante 0"
+  },
+  "r21_ilha_flor2_1": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Ilha, flor2 em escala nativa, variante 1"
+  },
+  "r21_ilha_samambaia_0": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, samambaia em escala nativa, variante 0"
+  },
+  "r21_ilha_samambaia_1": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, samambaia em escala nativa, variante 1"
+  },
+  "r21_ilha_pervinca_0": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, pervinca em escala nativa, variante 0"
+  },
+  "r21_ilha_pervinca_1": {
+   "w": [
+    25,
+    25
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, pervinca em escala nativa, variante 1"
+  },
+  "r21_ilha_junco_0": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Ilha, junco em escala nativa, variante 0"
+  },
+  "r21_ilha_junco_1": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Ilha, junco em escala nativa, variante 1"
+  },
+  "r21_ilha_taboa_0": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, taboa em escala nativa, variante 0"
+  },
+  "r21_ilha_taboa_1": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, taboa em escala nativa, variante 1"
+  },
+  "r21_ilha_aloe_0": {
+   "w": [
+    16,
+    16
+   ],
+   "h": [
+    27,
+    27
+   ],
+   "nota": "Ilha, aloe em escala nativa, variante 0"
+  },
+  "r21_ilha_aloe_1": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, aloe em escala nativa, variante 1"
+  },
+  "r21_ilha_hibisco_0": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, hibisco em escala nativa, variante 0"
+  },
+  "r21_ilha_hibisco_1": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, hibisco em escala nativa, variante 1"
+  },
+  "r21_ilha_cafeeiro_0": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Ilha, cafeeiro em escala nativa, variante 0"
+  },
+  "r21_ilha_cafeeiro_1": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Ilha, cafeeiro em escala nativa, variante 1"
+  },
+  "r21_ilha_girassol_0": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    43,
+    43
+   ],
+   "nota": "Ilha, girassol em escala nativa, variante 0"
+  },
+  "r21_ilha_girassol_1": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    43,
+    43
+   ],
+   "nota": "Ilha, girassol em escala nativa, variante 1"
+  },
+  "r21_ilha_salina_0": {
+   "w": [
+    31,
+    31
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, salina em escala nativa, variante 0"
+  },
+  "r21_ilha_salina_1": {
+   "w": [
+    29,
+    29
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Ilha, salina em escala nativa, variante 1"
+  },
+  "r21_ilha_duna_0": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Ilha, duna em escala nativa, variante 0"
+  },
+  "r21_ilha_duna_1": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Ilha, duna em escala nativa, variante 1"
+  },
+  "r21_ilha_arbusto_0": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "Ilha, arbusto em escala nativa, variante 0"
+  },
+  "r21_ilha_arbusto_1": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Ilha, arbusto em escala nativa, variante 1"
+  },
+  "r21_ilha_pedra_0": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Ilha, pedra em escala nativa, variante 0"
+  },
+  "r21_ilha_pedra_1": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Ilha, pedra em escala nativa, variante 1"
+  },
   "protagonista": {
    "h": [
     26,
@@ -3842,6 +4260,44 @@
   }
  },
  "ativos": {
+  "sprites/r21_poco_barro": "r21_poco_barro",
+  "sprites/r21_banco_ipe": "r21_banco_ipe",
+  "sprites/r21_toras": "r21_toras",
+  "sprites/r21_varal_brisa": "r21_varal_brisa",
+  "sprites/r21_caixa_feira": "r21_caixa_feira",
+  "sprites/r21_tonel": "r21_tonel",
+  "sprites/r21_divisa_caida": "r21_divisa_caida",
+  "sprites/r21_balde_praca": "r21_balde_praca",
+  "sprites/r21_ilha_capim_alto_0": "r21_ilha_capim_alto_0",
+  "sprites/r21_ilha_capim_alto_1": "r21_ilha_capim_alto_1",
+  "sprites/r21_ilha_flor_0": "r21_ilha_flor_0",
+  "sprites/r21_ilha_flor_1": "r21_ilha_flor_1",
+  "sprites/r21_ilha_flor2_0": "r21_ilha_flor2_0",
+  "sprites/r21_ilha_flor2_1": "r21_ilha_flor2_1",
+  "sprites/r21_ilha_samambaia_0": "r21_ilha_samambaia_0",
+  "sprites/r21_ilha_samambaia_1": "r21_ilha_samambaia_1",
+  "sprites/r21_ilha_pervinca_0": "r21_ilha_pervinca_0",
+  "sprites/r21_ilha_pervinca_1": "r21_ilha_pervinca_1",
+  "sprites/r21_ilha_junco_0": "r21_ilha_junco_0",
+  "sprites/r21_ilha_junco_1": "r21_ilha_junco_1",
+  "sprites/r21_ilha_taboa_0": "r21_ilha_taboa_0",
+  "sprites/r21_ilha_taboa_1": "r21_ilha_taboa_1",
+  "sprites/r21_ilha_aloe_0": "r21_ilha_aloe_0",
+  "sprites/r21_ilha_aloe_1": "r21_ilha_aloe_1",
+  "sprites/r21_ilha_hibisco_0": "r21_ilha_hibisco_0",
+  "sprites/r21_ilha_hibisco_1": "r21_ilha_hibisco_1",
+  "sprites/r21_ilha_cafeeiro_0": "r21_ilha_cafeeiro_0",
+  "sprites/r21_ilha_cafeeiro_1": "r21_ilha_cafeeiro_1",
+  "sprites/r21_ilha_girassol_0": "r21_ilha_girassol_0",
+  "sprites/r21_ilha_girassol_1": "r21_ilha_girassol_1",
+  "sprites/r21_ilha_salina_0": "r21_ilha_salina_0",
+  "sprites/r21_ilha_salina_1": "r21_ilha_salina_1",
+  "sprites/r21_ilha_duna_0": "r21_ilha_duna_0",
+  "sprites/r21_ilha_duna_1": "r21_ilha_duna_1",
+  "sprites/r21_ilha_arbusto_0": "r21_ilha_arbusto_0",
+  "sprites/r21_ilha_arbusto_1": "r21_ilha_arbusto_1",
+  "sprites/r21_ilha_pedra_0": "r21_ilha_pedra_0",
+  "sprites/r21_ilha_pedra_1": "r21_ilha_pedra_1",
   "sprites/casa_teo_v2": "casa_empena",
   "sprites/oficina_f1": "oficina",
   "sprites/ruina_f1": "ruina",

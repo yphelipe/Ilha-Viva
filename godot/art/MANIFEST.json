@@ -1,6 +1,386 @@
 {
  "schema": 1,
  "assets": {
+  "sprites/r21_poco_barro": {
+   "file": "godot/art/sprites/r21_poco_barro.png",
+   "w": 32,
+   "h": 40,
+   "sha256": "cfe2005153ff863acb4e718f54e2c9116d385d0d16986294197c66609791d8af",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Praça, poço com telha de barro, corda e manivela"
+  },
+  "sprites/r21_banco_ipe": {
+   "file": "godot/art/sprites/r21_banco_ipe.png",
+   "w": 37,
+   "h": 27,
+   "sha256": "0ed9669a66d7738183e21b39fbff239d8834c3e0ac5c21742e625e770ac7d40a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Banco de tábuas com sapatas de ferro"
+  },
+  "sprites/r21_toras": {
+   "file": "godot/art/sprites/r21_toras.png",
+   "w": 28,
+   "h": 23,
+   "sha256": "cd6cc79baff555910ab03f5790a545ec0de47899383ccba3dcbb457286ee0e7c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Lenha empilhada com anéis de crescimento"
+  },
+  "sprites/r21_varal_brisa": {
+   "file": "godot/art/sprites/r21_varal_brisa.png",
+   "w": 48,
+   "h": 37,
+   "sha256": "fd015036ac5fe5675bf66b95f1aa687ccf4b60ca2c8dd07ed3b8d8fd60363109",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Varal com corda tensionada e três tecidos"
+  },
+  "sprites/r21_caixa_feira": {
+   "file": "godot/art/sprites/r21_caixa_feira.png",
+   "w": 26,
+   "h": 23,
+   "sha256": "54877658288e9f369eed6d05511801a40734e4320465e81157839f2b2aac1c0c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Caixote de hortaliças da venda"
+  },
+  "sprites/r21_tonel": {
+   "file": "godot/art/sprites/r21_tonel.png",
+   "w": 25,
+   "h": 28,
+   "sha256": "6d2c172581a09dde522a0051836353b7459743373e5115ee34a4ff6571749af5",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Tonel aberto com duas cintas e bica"
+  },
+  "sprites/r21_divisa_caida": {
+   "file": "godot/art/sprites/r21_divisa_caida.png",
+   "w": 42,
+   "h": 27,
+   "sha256": "25202b983b44d7f63ac9ba800ced4a18c35769a92897e9124c694f5052d8e46c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Divisa antiga da cabana, vão e madeira partida"
+  },
+  "sprites/r21_balde_praca": {
+   "file": "godot/art/sprites/r21_balde_praca.png",
+   "w": 12,
+   "h": 14,
+   "sha256": "31b856ab3b1a02e9d94d4095358b96bd2f1d8e0a05e3434adf0ed89528f93d62",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Balde com aro e alça para o poço, varal e tonel"
+  },
+  "sprites/r21_ilha_capim_alto_0": {
+   "file": "godot/art/sprites/r21_ilha_capim_alto_0.png",
+   "w": 29,
+   "h": 27,
+   "sha256": "b632709416d3203bf473066cdc7d13bb977374af20d744a6557a4fc8d0e99fa6",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, capim_alto em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_capim_alto_1": {
+   "file": "godot/art/sprites/r21_ilha_capim_alto_1.png",
+   "w": 29,
+   "h": 27,
+   "sha256": "08c6972c29978845576a4a9859ff8ef382309c306e8a7577923fd8c78f8b0f32",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, capim_alto em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_flor_0": {
+   "file": "godot/art/sprites/r21_ilha_flor_0.png",
+   "w": 10,
+   "h": 14,
+   "sha256": "173b37557d003866e96845cd76ba7e51ac49d7c871c00ea23c8ac8d0f7498f92",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, flor em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_flor_1": {
+   "file": "godot/art/sprites/r21_ilha_flor_1.png",
+   "w": 10,
+   "h": 14,
+   "sha256": "ab3e33b0fc20530a013295c29ca39bcd2bd2905d1f5d178926914271b81b7356",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, flor em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_flor2_0": {
+   "file": "godot/art/sprites/r21_ilha_flor2_0.png",
+   "w": 10,
+   "h": 12,
+   "sha256": "2e7681cafd75434fa040bdef416aa16d31c65919ede60d919bed85397876bd4b",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, flor2 em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_flor2_1": {
+   "file": "godot/art/sprites/r21_ilha_flor2_1.png",
+   "w": 10,
+   "h": 12,
+   "sha256": "9aad2892660f564d94a48ab0776b8f442ca1baccd8f1d69794d1c4befc55c763",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, flor2 em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_samambaia_0": {
+   "file": "godot/art/sprites/r21_ilha_samambaia_0.png",
+   "w": 30,
+   "h": 29,
+   "sha256": "69c292ea198accbc17ad0059232d8cade4a8b17d842482ab104b1d7afca3c221",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, samambaia em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_samambaia_1": {
+   "file": "godot/art/sprites/r21_ilha_samambaia_1.png",
+   "w": 30,
+   "h": 29,
+   "sha256": "77dc75672770a491b3010df5043e8bc614b00f598a5c74605a32fd84d627746c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, samambaia em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_pervinca_0": {
+   "file": "godot/art/sprites/r21_ilha_pervinca_0.png",
+   "w": 25,
+   "h": 27,
+   "sha256": "2fbfdef4b302e51ce0294670b83a996aac0d70bcddc637923a22356306a3ce76",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, pervinca em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_pervinca_1": {
+   "file": "godot/art/sprites/r21_ilha_pervinca_1.png",
+   "w": 25,
+   "h": 27,
+   "sha256": "c5612d31dfdb1d4184b526536b38fa46a1317734a4a73372f48dab18cc9c27f8",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, pervinca em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_junco_0": {
+   "file": "godot/art/sprites/r21_ilha_junco_0.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "270d39fcdb6aa62f2238de04539899456c2dde6db1591b310dc08c10f2a5b7a2",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, junco em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_junco_1": {
+   "file": "godot/art/sprites/r21_ilha_junco_1.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "b0a706180605466770cac14ee32f312f75aefc029c829d8b8206fef810dd10d4",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, junco em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_taboa_0": {
+   "file": "godot/art/sprites/r21_ilha_taboa_0.png",
+   "w": 26,
+   "h": 28,
+   "sha256": "3c4eb9fffd4f1916ddf86f1e4bb1488b199f0334436ede51925ac79ff625813e",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, taboa em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_taboa_1": {
+   "file": "godot/art/sprites/r21_ilha_taboa_1.png",
+   "w": 26,
+   "h": 28,
+   "sha256": "2c7ff5daa051e5b1413067b12a0d22790a1f1b93573583bba9a4b531643db641",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, taboa em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_aloe_0": {
+   "file": "godot/art/sprites/r21_ilha_aloe_0.png",
+   "w": 22,
+   "h": 30,
+   "sha256": "1fc10544b8a08101eddd97595b6a8c1debea3069c51d5f00f5bb154a247555ce",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, aloe em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_aloe_1": {
+   "file": "godot/art/sprites/r21_ilha_aloe_1.png",
+   "w": 22,
+   "h": 30,
+   "sha256": "9e0017ab5a61bc9a05620f598ac538cb6e1335171ba7252404acdabb6847fde8",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, aloe em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_hibisco_0": {
+   "file": "godot/art/sprites/r21_ilha_hibisco_0.png",
+   "w": 27,
+   "h": 27,
+   "sha256": "9a7706e715e9e7a1522b180b6f3a4022c42cefee4d71de60f3188780ad302306",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, hibisco em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_hibisco_1": {
+   "file": "godot/art/sprites/r21_ilha_hibisco_1.png",
+   "w": 27,
+   "h": 27,
+   "sha256": "bf0b90ba0c3e741551ead91d111c980de524b470c910de07fb3a6bd22febd233",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, hibisco em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_cafeeiro_0": {
+   "file": "godot/art/sprites/r21_ilha_cafeeiro_0.png",
+   "w": 24,
+   "h": 29,
+   "sha256": "6d50e77bacfc072b3458b524786f4876cf1966647dbba23d16b401d9db6f1c35",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, cafeeiro em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_cafeeiro_1": {
+   "file": "godot/art/sprites/r21_ilha_cafeeiro_1.png",
+   "w": 24,
+   "h": 29,
+   "sha256": "ec2f6c40cbb1ebc3f127e862e432653d7cab47fb787b9e958c389e33d796c81a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, cafeeiro em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_girassol_0": {
+   "file": "godot/art/sprites/r21_ilha_girassol_0.png",
+   "w": 22,
+   "h": 44,
+   "sha256": "954ed2cdf9b7b6452087a849de32714bebcf3c919551204c928d05efc20d7c13",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, girassol em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_girassol_1": {
+   "file": "godot/art/sprites/r21_ilha_girassol_1.png",
+   "w": 22,
+   "h": 44,
+   "sha256": "3859c0155c6ccdb27e10e67d85f84eb2efc96d198023a04811a6d1f7d40a0cce",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, girassol em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_salina_0": {
+   "file": "godot/art/sprites/r21_ilha_salina_0.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "910052680a9077e9f96a84030a8776bed2d648ed80f2f4a729be7f6b22a85fbf",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, salina em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_salina_1": {
+   "file": "godot/art/sprites/r21_ilha_salina_1.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "a7300f44634b31b113bb0ec71a9ea9756a70d46a2af602045e080f509a611adb",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, salina em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_duna_0": {
+   "file": "godot/art/sprites/r21_ilha_duna_0.png",
+   "w": 30,
+   "h": 28,
+   "sha256": "5a4acd4547536539934a96187379ca5b54a00dfa5f7c1580ec69b8e9c4425928",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, duna em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_duna_1": {
+   "file": "godot/art/sprites/r21_ilha_duna_1.png",
+   "w": 30,
+   "h": 28,
+   "sha256": "99cb6640a1e447b87e2a4b0bb5abcd7a0ff09e396dd73bee56c26cebbe0ebfb8",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, duna em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_arbusto_0": {
+   "file": "godot/art/sprites/r21_ilha_arbusto_0.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "6c111cc1827014046d9eb049463ded9c6dd751e4d3dd24ddfaacdb5370fe1f6a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, arbusto em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_arbusto_1": {
+   "file": "godot/art/sprites/r21_ilha_arbusto_1.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "90b4031f6709a43ba4effe77d245838add5ffec65ea8dacbd85bd0808e0d78a9",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, arbusto em escala nativa, variante 1"
+  },
+  "sprites/r21_ilha_pedra_0": {
+   "file": "godot/art/sprites/r21_ilha_pedra_0.png",
+   "w": 26,
+   "h": 16,
+   "sha256": "d1f897d8448e1ed840d1ea8a38a413710d45f078f1d3e3477f9bf1072e029b91",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, pedra em escala nativa, variante 0"
+  },
+  "sprites/r21_ilha_pedra_1": {
+   "file": "godot/art/sprites/r21_ilha_pedra_1.png",
+   "w": 26,
+   "h": 16,
+   "sha256": "74fee76cf7b4b608ba15047bc611a46f850f0bff79d94671ad8de920ce389838",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Ilha, pedra em escala nativa, variante 1"
+  },
   "sprites/lar_sotao_duplo": {
    "file": "godot/art/sprites/lar_sotao_duplo.png",
    "w": 76,

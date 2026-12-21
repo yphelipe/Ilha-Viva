@@ -642,6 +642,266 @@ def bread():
     save("broa","Broa de milho na mochila, despensa e venda")
 
 
+def quintais_da_praca():
+    rng.seed(2188)
+    start(32,40)
+    # Cinta de pedra com juntas alternadas. A manivela fica à direita do balde.
+    for y in (34,29,24):
+        oval(3,y-4,28,y+5,"#655956")
+        box(4,y-1,27,y+2,"#928477")
+        for x in range(5+(y%2)*3,28,7):
+            b=y+round(3-abs(x-15)/4)
+            line(x,b-2,x,b+1,"#55474b")
+            line(x+1,b-2,min(26,x+4),b-2,pearl)
+    oval(2,21,29,30,"#c0a47d")
+    oval(5,22,26,28,sea[1],deep)
+    line(10,26,22,26,sea[2])
+    line(12,26,15,26,sea[4])
+    for x in [5,23]:
+        wood(x,7,x+3,24,True)
+    wood(4,14,28,17)
+    for x in [13,15,17]:
+        line(x,14,x,17,straw)
+    line(16,17,16,25,umber)
+    line(15,18,15,24,pine)
+    line(28,16,28,20,iron)
+    line(27,20,30,20,oak)
+    for row in range(3):
+        y=1+row*3
+        a=6-2*row
+        box(a,y,31-a,y+5,deep)
+        for x in range(a+1,30-a,4):
+            box(x,y+1,min(x+2,30-a),y+3,clay[2])
+            line(x,y+1,x,y+3,clay[3])
+            dot(x,y+1,clay[4])
+    line(6,1,25,1,pine)
+    save("poco_barro","Praça, poço com telha de barro, corda e manivela")
+
+    start(37,27)
+    for x in (4,28):
+        wood(x,2,x+4,25,True)
+        box(x,22,x+4,24,iron)
+        dot(x+2,23,zinc)
+    for y in (3,9):
+        wood(2,y,34,y+5)
+        for x in (6,30):
+            dot(x,y+2,iron)
+    for y in (15,18):
+        wood(1,y,35,y+3)
+        line(4,y+1,15,y+1,straw)
+    for x in (2,31):
+        wood(x,12,x+3,17,True)
+    save("banco_ipe","Banco de tábuas com sapatas de ferro")
+
+    start(28,23)
+    for i in range(3):
+        for j in range(3-i):
+            x=4+i*4+j*8
+            y=18-i*6
+            for k in range(5,-1,-1):
+                oval(x-4+k,y-4-k,x+4+k,y+4-k,cedar if k%2 else oak,umber)
+            oval(x-4,y-4,x+4,y+4,straw,deep)
+            oval(x-2,y-2,x+2,y+2,pine,oak)
+            dot(x,y,umber)
+            line(x-2,y-2,x,y-3,sun)
+    save("toras","Lenha empilhada com anéis de crescimento")
+
+    start(48,37)
+    for x in (2,42):
+        wood(x,2,x+4,36,True)
+        box(x,7,x+4,8,straw)
+        dot(x+2,3,sun)
+    line(6,7,24,11,deep)
+    line(24,11,42,7,deep)
+    for x,y,w,h,c1,c2 in [(8,8,12,11,pearl,"#fff2cb"),(22,11,8,13,sea[2],sea[3]),(32,9,7,9,clay[2],"#ff9362")]:
+        box(x,y,x+w,y+h,deep)
+        box(x+1,y+1,x+w-1,y+h-1,c1)
+        box(x+2,y+1,x+w-3,y+h-2,c2)
+        line(x+1,y+h-3,x+w-1,y+h-3,c1)
+        for u in [x+1,x+w-1]:
+            line(u,y-1,u,y+1,oak)
+            dot(u,y-1,straw)
+    save("varal_brisa","Varal com corda tensionada e três tecidos")
+
+    start(26,23)
+    box(1,9,24,21,deep)
+    for x,y,c in [(6,10,leaf),(12,8,clay),(19,10,leaf)]:
+        oval(x-4,y-4,x+4,y+4,c[2],c[0])
+        oval(x-2,y-2,x+2,y+2,c[3],c[1])
+        dot(x-1,y-1,c[4])
+        line(x,y-3,x+1,y-6,leaf[1])
+    for y in [12,17]:
+        wood(1,y,24,y+5)
+    for x in [1,21]:
+        wood(x,10,x+3,22,True)
+    save("caixa_feira","Caixote de hortaliças da venda")
+
+    start(25,28)
+    oval(2,17,22,27,umber)
+    box(2,5,22,23,ink)
+    for x in range(3,22,3):
+        box(x,6,x+1,23,oak if x<13 else cedar)
+    for y in (9,19):
+        for j,c in enumerate((ink,zinc,slate,ink)):
+            line(2,y+j,8,y+j+2,c)
+            line(8,y+j+2,16,y+j+2,c)
+            line(16,y+j+2,22,y+j,c)
+        dot(9,y+3,pearl)
+    oval(1,1,23,10,pine)
+    oval(3,2,21,8,sea[2],umber)
+    line(6,5,18,5,sea[3])
+    line(7,5,10,5,sea[4])
+    line(4,18,4,22,straw)
+    line(2,21,5,21,oak)
+    save("tonel","Tonel aberto com duas cintas e bica")
+
+    start(42,27)
+    for x,h in [(4,4),(33,1)]:
+        wood(x,h,x+5,25,True)
+        box(x+1,h+1,x+4,h+2,straw)
+    for a,b,u,v in [(9,9,20,13),(24,9,33,7),(9,17,18,19),(22,23,33,16)]:
+        beam(a,b,u,v)
+        dot(a,b,slate)
+    for x in (2,12,23,35):
+        blade(x,25,x-2,21)
+        blade(x,25,x+4,20)
+    save("divisa_caida","Divisa antiga da cabana, vão e madeira partida")
+
+
+    start(12,14)
+    for x in (1,10):
+        line(x,6,x,3,iron)
+    line(2,2,3,1,iron)
+    line(8,1,9,2,iron)
+    line(4,1,7,1,zinc)
+    d.polygon([(0,5),(11,5),(9,13),(2,13)],cedar,deep)
+    for x in (2,4,6):
+        line(x,7,x+1,11,pine if x==2 else oak)
+    oval(0,4,11,8,sea[1],ink)
+    line(3,6,8,6,sea[3])
+    dot(4,6,sea[4])
+    line(2,11,9,11,slate)
+    line(3,11,5,11,pearl)
+    save("balde_praca","Balde com aro e alça para o poço, varal e tonel")
+
+# Cada par usa a mesma base e escala. Varia a silhueta e o ritmo das folhas.
+MARGENS = {
+    "capim_alto": (29,27),
+    "flor": (10,14),
+    "flor2": (10,12),
+    "samambaia": (30,29),
+    "pervinca": (25,27),
+    "junco": (26,26),
+    "taboa": (26,28),
+    "aloe": (22,30),
+    "hibisco": (27,27),
+    "cafeeiro": (24,29),
+    "girassol": (22,44),
+    "salina": (32,28),
+    "duna": (30,28),
+    "arbusto": (22,20),
+    "pedra": (26,16),
+}
+
+
+def relva(nome, w, h, variante):
+    start(w,h)
+    r=Random(nome+str(variante))
+    x,y=w//2,h-2
+    pal=leaf
+    if nome in ("salina","junco","taboa"):
+        pal=["#19333a","#256051","#408858","#90bd65","#cadd84"]
+    if nome=="duna":
+        pal=["#40372d","#776031","#aa933d","#d5bc65","#ffdb85"]
+    def folha(a,b,sign):
+        for j in range(4):
+            u=a+j*sign
+            line(u,b-j-1,u,b-j+1,pal[0])
+            line(u,b-j,u,b-j+1,pal[2])
+            dot(u,b-j,pal[3] if j<3 else pal[4])
+    def flor(a,b,cores):
+        for u,v in [(0,-2),(-2,0),(2,0),(-1,2),(1,2)]:
+            oval(a+u-1,b+v-1,a+u+1,b+v+1,cores[1],cores[0])
+            dot(a+u,b+v-1,cores[2])
+        dot(a,b,sun)
+        dot(a,b+1,oak)
+    if nome=="pedra":
+        for a,b,wid,alt in [(1,14,16,12),(14,15,10,7)]:
+            t=a+wid//2+variante*2
+            d.polygon([(a,b-4),(t-3,b-alt),(t+2,b-alt),(a+wid,b-5),(a+wid-1,b-1),(a+3,b)],slate,iron)
+            d.polygon([(a+1,b-4),(t-3,b-alt+1),(t+1,b-alt+1),(t+2,b-6),(a+4,b-2)],zinc)
+            line(a+2,b-5,t-3,b-alt+1,pearl)
+            line(t-3,b-alt+1,t,b-alt+1,"#e5cf9f")
+            line(t+2,b-6,t+1,b-3,iron)
+            for j in range(5):
+                dot(a+3+r.randrange(4),b-3+r.randrange(2),leaf[r.randrange(1,4)])
+    elif nome in ("flor","flor2","girassol"):
+        a=x+variante-1
+        b=9 if nome=="girassol" else 3
+        line(x,y,a,b,leaf[0])
+        line(x+1,y,a+1,b,leaf[2])
+        for offset in range(0,y-b-3,6):
+            folha(x,y-offset,1 if offset%12 else -1)
+        if nome=="girassol":
+            for u,v in [(0,6),(0,-6),(4,4),(-4,4),(4,-4),(-4,-4),(6,0),(-6,0)]:
+                oval(a+u-2,b+v-2,a+u+2,b+v+2,"#ffbf23","#b96419")
+                dot(a+u,b+v-1,sun)
+            oval(a-4,b-4,a+4,b+4,umber,deep)
+            for j in range(7): dot(a+r.randrange(-2,3),b+r.randrange(-2,3),oak)
+        else:
+            flor(a,b,["#863854","#fc8377","#ffddb0"] if nome=="flor" else ["#775796","#cbb0ed","#ffefee"])
+    elif nome=="samambaia":
+        for k in (-1,1):
+            for i in range(3):
+                for j in range(11):
+                    a=x+k*round(j*(1.15-.31*i))
+                    b=y-round(j*(2+i*.6)-j*j*.105)+variante*k
+                    line(a,b,a+k,b+2,pal[0])
+                    if j%2:
+                        line(a-k,b,a+2*k,b+1,pal[2])
+                        dot(a+2*k,b+1,pal[3])
+                    dot(a,b,pal[3] if j>6 else pal[1])
+    elif nome in ("arbusto","pervinca","salina","hibisco","cafeeiro"):
+        oval(3,y-6,w-4,y,pal[1],pal[0])
+        for i in range(4):
+            n=5-i
+            for j in range(n):
+                a=round(4+(w-9)*(j+i/2)/4)+r.randrange(-1,2)
+                b=y-4-round(i*(h-11)/3)+r.randrange(-1,2)
+                oval(a-3,b-3,a+3,b+3,pal[1],pal[0])
+                oval(a-2,b-3,a+2,b,pal[2],pal[1])
+                line(a-1,b-2,a+1,b-2,pal[3])
+                dot(a-1,b-2,pal[4])
+        if nome in ("pervinca","hibisco"):
+            for a,b in [(6,12+variante*3),(x+variante,6),(w-7,14-variante*3)]:
+                flor(a,b,["#86233a","#f24e3e","#ff9e69"] if nome=="hibisco" else ["#654581","#c898e8","#ffe5ed"])
+        if nome=="cafeeiro":
+            for a,b in [(5,12),(12,17),(16,7),(18,20)]:
+                oval(a-1,b-1,a+2,b+2,"#bb3021","#52192c")
+                dot(a,b,"#ff8865")
+    else:
+        for i in range(10):
+            a=r.randrange(2,w-2)
+            blade(x+r.randrange(-4,5),y,a,r.randrange(5 if nome=="capim_alto" else 9,y-2),pal)
+        for j in range(3):
+            a=x+(j-1)*(w//4)+variante
+            b=r.randrange(2,9)
+            line(a,b+3,a-2,y-3,pal[1])
+            if nome in ("taboa","aloe"):
+                oval(a-1,b,a+2,b+7,clay[3] if nome=="aloe" else cedar,deep)
+                line(a,b+1,a,b+4,straw if nome=="aloe" else pine)
+            else:
+                for t in range(5):
+                    dot(a+t%2,b+t,pal[4] if t%2 else pal[3])
+    save("ilha_"+nome+"_"+str(variante),"Ilha, "+nome+" em escala nativa, variante "+str(variante))
+
+
+def paisagens_ilha():
+    for nome,(w,h) in MARGENS.items():
+        for v in (0,1):
+            relva(nome,w,h,v)
+
+
 def publish():
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
@@ -658,4 +918,6 @@ if __name__=="__main__":
     habitat()
     trades()
     bread()
+    quintais_da_praca()
+    paisagens_ilha()
     publish()

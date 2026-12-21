@@ -146,7 +146,7 @@ func montar(w:Object):
 	sacaria=anexar(loja,"oficio_rua_safra",106,-31)
 	veneziana=anexar(loja,"kit_oficina_rosto",15,-33,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
-	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
+	anexar(corpo(w,"vvaral"),"r21_balde_praca",6,-14)
 	# O estrado sob o peixe usa as tábuas lavadas. M04 (adendo 2): a casa do Teo foi assentada no chão
 	# (soleira no nível do caminho), então o estrado e a saia de terra da escada elevada saíram.
 	saia_de_terra(w.terreno,Rect2i(54*16-10,9*16-10,3*16+22,16+10),71)
@@ -201,7 +201,7 @@ func montar(w:Object):
 	telheiro(paiol,28,-38)
 	anexar(paiol,"oficio_rua_folhas",0,-13)
 	corpo(w,"vlenha1").flip_h=true
-	anexar(corpo(w,"vbarril3"),"mov_rural_balde",14,-29)
+	anexar(corpo(w,"vbarril3"),"r21_balde_praca",13,-14)
 	anexar(corpo(w,"vbanco2"),"mov_oficina_escrivaninha",17,-16,Rect2(7,0,10,9))
 	# O painel de madeira aproveita o pé da placa. A folha aparece com o pedido.
 	var quadro:=corpo(w,"vquadro")
@@ -210,7 +210,7 @@ func montar(w:Object):
 	anexar(quadro,"mov_oficina_prateleira",-1,-14,Rect2(0,0,24,5))
 	anexar(quadro,"mov_loja_escritorio",1,-23,Rect2(8,7,9,9))
 	recado=anexar(quadro,"mov_oficina_escrivaninha",11,-24,Rect2(7,0,10,9))
-	anexar(corpo(w,"vpoco"),"mov_rural_balde",0,-28)
+	anexar(corpo(w,"vpoco"),"r21_balde_praca",0,-15)
 	anteparos=[quadro,paiol,corpo(w,"vrack"),corpo(w,"vbarco"),corpo(w,"vvaral")]
 
 	# Pequenas espécies do corredor não participam da oclusão das copas.
