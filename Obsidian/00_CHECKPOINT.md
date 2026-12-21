@@ -1,4 +1,6 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## Horta • 24 desenhos
+TileSheets/crops consultado para silhueta em fases, luz superior, contorno frio, folhas em grupos e contraste quente na colheita. Mandioca e batata-doce por analogia com raízes. Sem recorte legado na mandioca. Mesmos prazos, estações e preços. Fases distintas chamadas por Defs.arte_estagio na fazenda, vila e estufa. Godot isolado qa_horta_ilha passou em 47 combinações, junto com qa_feira_icones, qa_copas_ilha e qa_mapa_praca. 176 PNGs no registro local. Pendentes cena junto à casa, recarga e Android.
 ## Inventário • 37 desenhos de feira
 Maps/springobjects.pt-BR consultado diretamente para alimentos, sementes, peixes, recursos e produtos da fazenda. Silhueta pequena, luz no alto à esquerda, sombra colorida, contorno escuro, nervuras e escamas em grupos curtos. Galinha em miniatura por analogia. Arte autoral e dimensões dos ícones mantidas. Chaves icone32 resolvidas no carregador, sem madeira_b rejeitada. 152 PNGs no registro local, sem certificar uso integral. Testes isolados qa_feira_icones, qa_copas_ilha e qa_mapa_praca passaram. Pendente menus em cena, legibilidade na escala do telefone e Android.
 ## 21/12 • Acervo integral

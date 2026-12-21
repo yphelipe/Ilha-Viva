@@ -1,6 +1,246 @@
 {
  "schema": 1,
  "assets": {
+  "sprites/r21_horta_nabo_0": {
+   "file": "godot/art/sprites/r21_horta_nabo_0.png",
+   "w": 8,
+   "h": 8,
+   "sha256": "3e350fd3adb6e2f9355944ce1e33b6c3668664b9daf77531eed9f8810ad6a40c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • nabo • fase 0"
+  },
+  "sprites/r21_horta_nabo_1": {
+   "file": "godot/art/sprites/r21_horta_nabo_1.png",
+   "w": 10,
+   "h": 10,
+   "sha256": "18852e658b62bcc2c4b27d5d38ab7fcbcfa76496f9fbc05fe5ecf74f43138f88",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • nabo • fase 1"
+  },
+  "sprites/r21_horta_nabo_2": {
+   "file": "godot/art/sprites/r21_horta_nabo_2.png",
+   "w": 12,
+   "h": 14,
+   "sha256": "0b0715eb076c93c2231b9561244fab39d8a8ff4fcd5f83629b390adbd2b9bbe4",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • nabo • fase 2"
+  },
+  "sprites/r21_horta_nabo_3": {
+   "file": "godot/art/sprites/r21_horta_nabo_3.png",
+   "w": 18,
+   "h": 20,
+   "sha256": "db546ab939d76e6d96f9dbeb0a5ea62d9c8a5a4dfdb02684a58bb546c8b09396",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • nabo • fase 3"
+  },
+  "sprites/r21_horta_tomate_0": {
+   "file": "godot/art/sprites/r21_horta_tomate_0.png",
+   "w": 8,
+   "h": 10,
+   "sha256": "d1ad2b98143f017d683679b4d27682b1174caf1bc09401b3c359c0ebd2087a9d",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • tomate • fase 0"
+  },
+  "sprites/r21_horta_tomate_1": {
+   "file": "godot/art/sprites/r21_horta_tomate_1.png",
+   "w": 12,
+   "h": 12,
+   "sha256": "1a6137037940d86743ed06a6070bbb03c317135d96320c85e812b95dccaab976",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • tomate • fase 1"
+  },
+  "sprites/r21_horta_tomate_2": {
+   "file": "godot/art/sprites/r21_horta_tomate_2.png",
+   "w": 14,
+   "h": 18,
+   "sha256": "f17ebb3ac2d55d18c4b2e1c5fc212f18d616fe7a3688c4c304574b658c796a7d",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • tomate • fase 2"
+  },
+  "sprites/r21_horta_tomate_3": {
+   "file": "godot/art/sprites/r21_horta_tomate_3.png",
+   "w": 18,
+   "h": 20,
+   "sha256": "65826d64b9f3792f5f7bd1dae6d90453daedfb166acc5d9d5f9b57c15f35c161",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • tomate • fase 3"
+  },
+  "sprites/r21_horta_milho_0": {
+   "file": "godot/art/sprites/r21_horta_milho_0.png",
+   "w": 10,
+   "h": 8,
+   "sha256": "133d7797eaa87fc22c04395b9e2d0a330bbeb37ad0f6edc83f356c1af238f881",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • milho • fase 0"
+  },
+  "sprites/r21_horta_milho_1": {
+   "file": "godot/art/sprites/r21_horta_milho_1.png",
+   "w": 12,
+   "h": 14,
+   "sha256": "73fce1c1efe3bf0bc9a3a0346a1722de2acdcdc77112352f3b9e1d366006c285",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • milho • fase 1"
+  },
+  "sprites/r21_horta_milho_2": {
+   "file": "godot/art/sprites/r21_horta_milho_2.png",
+   "w": 16,
+   "h": 24,
+   "sha256": "a945ec028328020a743837f8f4070df7492a10c067530753c06212eabac1fc92",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • milho • fase 2"
+  },
+  "sprites/r21_horta_milho_3": {
+   "file": "godot/art/sprites/r21_horta_milho_3.png",
+   "w": 20,
+   "h": 27,
+   "sha256": "782e6b5ba47667aec7ba3738bc5d50c2ab8bfafe3efe5575ca4e6d7e05d39514",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • milho • fase 3"
+  },
+  "sprites/r21_horta_mandioca_0": {
+   "file": "godot/art/sprites/r21_horta_mandioca_0.png",
+   "w": 10,
+   "h": 9,
+   "sha256": "4077a586a1ed4852d9498fb558200858bb6ffd54fbc9f79050f3072d4a54eb0b",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • mandioca • fase 0"
+  },
+  "sprites/r21_horta_mandioca_1": {
+   "file": "godot/art/sprites/r21_horta_mandioca_1.png",
+   "w": 14,
+   "h": 13,
+   "sha256": "26178a215b6acb9f486916825bf8a5b101c0c3eca6e65b40334f1f91c24b5f42",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • mandioca • fase 1"
+  },
+  "sprites/r21_horta_mandioca_2": {
+   "file": "godot/art/sprites/r21_horta_mandioca_2.png",
+   "w": 20,
+   "h": 22,
+   "sha256": "29882aecd42b2fc17f6dfe2a9024929022a636788bf94722c9b0a38c8408f4b2",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • mandioca • fase 2"
+  },
+  "sprites/r21_horta_mandioca_3": {
+   "file": "godot/art/sprites/r21_horta_mandioca_3.png",
+   "w": 24,
+   "h": 28,
+   "sha256": "6b6dfc58599fbae818d1ea1b5b5647aeedd664eaca2db4a3effaa37e31e50827",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • mandioca • fase 3"
+  },
+  "sprites/r21_horta_batata_doce_0": {
+   "file": "godot/art/sprites/r21_horta_batata_doce_0.png",
+   "w": 10,
+   "h": 8,
+   "sha256": "b3670d517082df4d55c2fcbdd269ad700f41aa59504387c63ee74381bf066003",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • batata_doce • fase 0"
+  },
+  "sprites/r21_horta_batata_doce_1": {
+   "file": "godot/art/sprites/r21_horta_batata_doce_1.png",
+   "w": 12,
+   "h": 10,
+   "sha256": "28be2c2e447df14759fff4876535aba14585c48bc232ac61520fe50e5e89dfed",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • batata_doce • fase 1"
+  },
+  "sprites/r21_horta_batata_doce_2": {
+   "file": "godot/art/sprites/r21_horta_batata_doce_2.png",
+   "w": 20,
+   "h": 14,
+   "sha256": "efbb7bf4772b2780f09d6cc12c8ba8bde59c77e99458e497b628a324a71b0f88",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • batata_doce • fase 2"
+  },
+  "sprites/r21_horta_batata_doce_3": {
+   "file": "godot/art/sprites/r21_horta_batata_doce_3.png",
+   "w": 22,
+   "h": 18,
+   "sha256": "86276d54a47d69a4b9649a911e625b87b74612f695cbc32c76d63e7bec1fe7d8",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • batata_doce • fase 3"
+  },
+  "sprites/r21_horta_abobora_0": {
+   "file": "godot/art/sprites/r21_horta_abobora_0.png",
+   "w": 10,
+   "h": 8,
+   "sha256": "993ea75a201288775f18afa7e8ad2abe1daca8db4e003eba652bba452cd10467",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • abobora • fase 0"
+  },
+  "sprites/r21_horta_abobora_1": {
+   "file": "godot/art/sprites/r21_horta_abobora_1.png",
+   "w": 12,
+   "h": 12,
+   "sha256": "85d3c5dc5b3dc9d6d6811e98c905118b84dc793d5b7413c52d7b2ae7740008c8",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • abobora • fase 1"
+  },
+  "sprites/r21_horta_abobora_2": {
+   "file": "godot/art/sprites/r21_horta_abobora_2.png",
+   "w": 20,
+   "h": 16,
+   "sha256": "fc8ca7142fec7656ef245bfb2320404863e6f33a0d6eef7ccbf3e6a6d56b4b8e",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • abobora • fase 2"
+  },
+  "sprites/r21_horta_abobora_3": {
+   "file": "godot/art/sprites/r21_horta_abobora_3.png",
+   "w": 26,
+   "h": 22,
+   "sha256": "bd8c4ed28a73c13d27b26471a6b0ce4c16b67f53638d3d79fa308ba244ceb6d4",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Horta • abobora • fase 3"
+  },
   "sprites/r21_feira_carpa": {
    "file": "godot/art/sprites/r21_feira_carpa.png",
    "w": 28,

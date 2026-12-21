@@ -1207,12 +1207,7 @@ func _sincroniza_cultivos() -> void:
 			cultivos_nodes[c] = no
 		var sp: Sprite2D = no.get_child(0)
 		_fase_canteiro(sp, tx, int(st.idade) == 0)
-		# A peça adulta de 26×28 inclui um monte de argila nas linhas
-		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
-		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias
-		if sp.region_enabled:
-			sp.region_rect = Rect2(0,0,tx.get_width(),21)
-		sp.offset.y = 7 if sp.region_enabled else 0
+		# Todas as culturas usam a linha de apoio do PNG completo.
 	for c in cultivos_nodes.keys():
 		if not vivos.has(c):
 			cultivos_nodes[c].queue_free()

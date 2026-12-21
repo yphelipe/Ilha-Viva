@@ -1361,6 +1361,134 @@ def feira_ilha():
         save('feira_'+n,'Inventário • '+n.replace('_',' ')+' • dimensão original')
 
 
+# TileSheets/crops: germinação, crescimento e colheita em escala de canteiro.
+def horta_ilha():
+    def colors(s): return ['#'+v for v in s.split()]
+    greens=colors('152523 22502c 429035 87c733 cdec68')
+    cool=colors('112933 185343 269451 71bc44 b6e95b')
+    fruit=colors('511529 99212a e63921 ff7736 ffdd86')
+    pumpkin=colors('62232a b34816 f57d17 ffb638 ffee81')
+    root=colors('563142 99515c da98a0 ffe4b1 fff9d8')
+    sweet=colors('3a1c32 703146 ad4663 df7081 fbc699')
+    def globe(a,b,q,p):
+        oval(a-q,b-q,a+q,b+q,p[1],p[0])
+        oval(a-q+1,b-q+1,a+q-1,b+q-2,p[2],p[2])
+        line(a-q+1,b,a,b-q+1,p[3])
+        dot(a-1,b-q+1,p[4])
+    for k,sz in {
+        'nabo':[(8,8),(10,10),(12,14),(18,20)],
+        'tomate':[(8,10),(12,12),(14,18),(18,20)],
+        'milho':[(10,8),(12,14),(16,24),(20,27)],
+        'mandioca':[(10,9),(14,13),(20,22),(24,28)],
+        'batata_doce':[(10,8),(12,10),(20,14),(22,18)],
+        'abobora':[(10,8),(12,12),(20,16),(26,22)],
+    }.items():
+        for stage,(w,h) in enumerate(sz):
+            start(w,h)
+            x=w//2
+            y=h-2
+            p=cool if k in ('tomate','batata_doce','mandioca') else greens
+            def blade(a,b,u,v,fat=1):
+                m=(a+u)//2
+                t=min(b,v)-1
+                d.polygon([(a,b),(m,t-fat),(u,v),(m,t+fat+2)],p[2],p[0])
+                line(a,b,m,t+1,p[1])
+                line(m,t,u,v,p[3])
+                dot(m,t,p[4])
+            def pair(a,b,rise,span):
+                for side in (-1,1):
+                    blade(a,b,a+span*side,b-rise+(side==1),1 if span<6 else 2)
+            def fan(a,b):
+                for dx,dy in [(-4,0),(-3,-3),(0,-4),(3,-3),(4,0)]:
+                    d.line((a,b,a+dx,b+dy),p[0],3)
+                    line(a,b,a+dx,b+dy,p[2 if dx>0 else 3])
+                dot(a,b,p[4])
+                dot(a-2,b-2,p[3])
+            if stage==0:
+                q={'nabo':root,'tomate':fruit,'milho':pumpkin,'abobora':root,'mandioca':sweet,'batata_doce':sweet}[k]
+                for a,b in [(x-2,y-1),(x+2,y-2),(x+(1 if k in ("tomate","batata_doce") else -1),y-4)]:
+                    if k=='mandioca':
+                        line(a-1,b+1,a+1,b-1,deep)
+                        line(a-1,b,a+1,b-2,pine)
+                    else:
+                        oval(a-1,b-1,a+1,b+1,q[2],q[0])
+                        dot(a,b-1,q[4])
+                        if k in ('abobora','batata_doce'): dot(a-1,b,q[3])
+            elif stage==1:
+                line(x,y,x,4,p[0]);line(x-1,y-1,x-1,5,p[3])
+                if k=='mandioca':fan(x,6);blade(x,9,2,7)
+                elif k=='milho':
+                    line(x,9,x+1,1,p[1]);pair(x,10,5,5)
+                elif k=='batata_doce':
+                    pair(x,y-1,3,4);dot(x,y,sweet[2])
+                elif k=='abobora':
+                    for a in [3,8]:globe(a,5,2,p)
+                    line(4,6,6,8,p[1]);line(8,7,6,8,p[1])
+                else:
+                    pair(x,6,3,x-2)
+                    if k=='tomate':pair(x,9,2,5)
+            elif k=='milho':
+                box(x-1,4,x+1,y,p[0]);line(x,4,x,y,p[3])
+                for j in range(4):
+                    pair(x,y-2-j*4,2+j%2,min(x-2,8-j))
+                for i in [-2,0,2]:line(x,6,x+i,1+abs(i),straw if stage==3 else p[2])
+                if stage==3:
+                    for a,b in [(x-4,13),(x+3,18)]:
+                        oval(a-2,b-5,a+2,b+3,pumpkin[3],pumpkin[0])
+                        for t in range(b-3,b+2,2):
+                            line(a-1,t,a+1,t,pumpkin[2]);dot(a-1,t-1,sun)
+                        blade(a,b+4,a+3,b)
+            elif k=='mandioca':
+                for s in (-1,1):
+                    a=x+s*(x-6)
+                    d.line([(x,y),(x,y-8),(a,8)],umber,3)
+                    line(x-1,y,x-1,y-8,pine);line(x,y-8,a,8,oak)
+                    fan(a,8);fan(a,14)
+                fan(x,5)
+                if stage==3:
+                    fan(x,12)
+                    for u in [-4,0,4]:
+                        d.line((x,y-5,x+u,y-1),deep,4)
+                        line(x,y-5,x+u,y-1,pine)
+                        dot(x+u,y-2,straw)
+            elif k=='tomate':
+                line(x+1,y,x+1,2,umber);line(x,y,x,3,p[2])
+                for b in (6,10,14):pair(x,b,2,x-2)
+                if stage==3:
+                    for a,b in [(5,9),(13,12),(7,15)]:
+                        globe(a,b,3,fruit);line(a-1,b-3,a+1,b-3,p[1])
+                else:
+                    for a,b in [(3,9),(10,6)]:line(a-1,b,a+1,b,sun);dot(a,b+1,pine)
+            elif k=='nabo':
+                if stage==3:globe(x,y-5,5,root)
+                else:line(x,y,x,6,p[1])
+                for b in [9,6]:pair(x,b,3,x-2)
+                line(x,6,x-1,1,p[1])
+                if stage==3:line(x-2,y-4,x+2,y-4,sun)
+            else:
+                for a,b in [(4,8),(w-5,7),(x,5),(x-3,y-3),(x+4,y-3)]:
+                    line(x,y,a,b,p[1])
+                    if k=='abobora':
+                        d.polygon([(a-3,b),(a-3,b-2),(a-1,b-2),(a,b-4),(a+1,b-2),(a+3,b-2),(a+3,b+1),(a,b+3)],p[2],p[0])
+                        line(a-2,b-1,a,b+1,p[3]);line(a,b+1,a+2,b-1,p[1])
+                        dot(a,b-2,p[4])
+                    else:
+                        d.polygon([(a,b+3),(a-3,b-1),(a-2,b-3),(a,b-2),(a+2,b-3),(a+3,b)],p[2],p[0])
+                        line(a-2,b-2,a,b+1,p[3]);dot(a+1,b-1,p[1])
+                if stage==3 and k=='abobora':
+                    for u in [-4,4,0]:globe(x+u,y-6,5,pumpkin)
+                    line(x,y-11,x+1,y-14,umber)
+                    line(x+1,y-11,x+2,y-14,p[2])
+                elif stage==3:
+                    for u in [-3,3]:
+                        globe(x+u,y-3,3,sweet)
+                        line(x+u,y-1,x+u-2,y,sweet[1])
+                else:
+                    line(x-2,6,x,6,straw if k=='abobora' else sweet[3])
+                    dot(x-1,5,sun)
+            save('horta_'+k+'_'+str(stage),'Horta • '+k+' • fase '+str(stage))
+
+
 def publish():
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
@@ -1382,4 +1510,5 @@ if __name__=="__main__":
     copas()
     garganta()
     feira_ilha()
+    horta_ilha()
     publish()

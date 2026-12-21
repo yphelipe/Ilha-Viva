@@ -4,6 +4,270 @@
  "prot_altura_px": 28,
  "tile_px": 16,
  "classes": {
+  "r21_horta_nabo_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    6,
+    6
+   ],
+   "nota": "Horta • nabo • fase 0"
+  },
+  "r21_horta_nabo_1": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    8,
+    8
+   ],
+   "nota": "Horta • nabo • fase 1"
+  },
+  "r21_horta_nabo_2": {
+   "w": [
+    9,
+    9
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Horta • nabo • fase 2"
+  },
+  "r21_horta_nabo_3": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Horta • nabo • fase 3"
+  },
+  "r21_horta_tomate_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    6,
+    6
+   ],
+   "nota": "Horta • tomate • fase 0"
+  },
+  "r21_horta_tomate_1": {
+   "w": [
+    11,
+    11
+   ],
+   "h": [
+    10,
+    10
+   ],
+   "nota": "Horta • tomate • fase 1"
+  },
+  "r21_horta_tomate_2": {
+   "w": [
+    11,
+    11
+   ],
+   "h": [
+    15,
+    15
+   ],
+   "nota": "Horta • tomate • fase 2"
+  },
+  "r21_horta_tomate_3": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Horta • tomate • fase 3"
+  },
+  "r21_horta_milho_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    6,
+    6
+   ],
+   "nota": "Horta • milho • fase 0"
+  },
+  "r21_horta_milho_1": {
+   "w": [
+    11,
+    11
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Horta • milho • fase 1"
+  },
+  "r21_horta_milho_2": {
+   "w": [
+    13,
+    13
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Horta • milho • fase 2"
+  },
+  "r21_horta_milho_3": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Horta • milho • fase 3"
+  },
+  "r21_horta_mandioca_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    7,
+    7
+   ],
+   "nota": "Horta • mandioca • fase 0"
+  },
+  "r21_horta_mandioca_1": {
+   "w": [
+    10,
+    10
+   ],
+   "h": [
+    10,
+    10
+   ],
+   "nota": "Horta • mandioca • fase 1"
+  },
+  "r21_horta_mandioca_2": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Horta • mandioca • fase 2"
+  },
+  "r21_horta_mandioca_3": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Horta • mandioca • fase 3"
+  },
+  "r21_horta_batata_doce_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    6,
+    6
+   ],
+   "nota": "Horta • batata_doce • fase 0"
+  },
+  "r21_horta_batata_doce_1": {
+   "w": [
+    9,
+    9
+   ],
+   "h": [
+    7,
+    7
+   ],
+   "nota": "Horta • batata_doce • fase 1"
+  },
+  "r21_horta_batata_doce_2": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    11,
+    11
+   ],
+   "nota": "Horta • batata_doce • fase 2"
+  },
+  "r21_horta_batata_doce_3": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    15,
+    15
+   ],
+   "nota": "Horta • batata_doce • fase 3"
+  },
+  "r21_horta_abobora_0": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    6,
+    6
+   ],
+   "nota": "Horta • abobora • fase 0"
+  },
+  "r21_horta_abobora_1": {
+   "w": [
+    10,
+    10
+   ],
+   "h": [
+    8,
+    8
+   ],
+   "nota": "Horta • abobora • fase 1"
+  },
+  "r21_horta_abobora_2": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Horta • abobora • fase 2"
+  },
+  "r21_horta_abobora_3": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Horta • abobora • fase 3"
+  },
   "r21_feira_carpa": {
    "w": [
     26,
@@ -5206,6 +5470,30 @@
   }
  },
  "ativos": {
+  "sprites/r21_horta_nabo_0": "r21_horta_nabo_0",
+  "sprites/r21_horta_nabo_1": "r21_horta_nabo_1",
+  "sprites/r21_horta_nabo_2": "r21_horta_nabo_2",
+  "sprites/r21_horta_nabo_3": "r21_horta_nabo_3",
+  "sprites/r21_horta_tomate_0": "r21_horta_tomate_0",
+  "sprites/r21_horta_tomate_1": "r21_horta_tomate_1",
+  "sprites/r21_horta_tomate_2": "r21_horta_tomate_2",
+  "sprites/r21_horta_tomate_3": "r21_horta_tomate_3",
+  "sprites/r21_horta_milho_0": "r21_horta_milho_0",
+  "sprites/r21_horta_milho_1": "r21_horta_milho_1",
+  "sprites/r21_horta_milho_2": "r21_horta_milho_2",
+  "sprites/r21_horta_milho_3": "r21_horta_milho_3",
+  "sprites/r21_horta_mandioca_0": "r21_horta_mandioca_0",
+  "sprites/r21_horta_mandioca_1": "r21_horta_mandioca_1",
+  "sprites/r21_horta_mandioca_2": "r21_horta_mandioca_2",
+  "sprites/r21_horta_mandioca_3": "r21_horta_mandioca_3",
+  "sprites/r21_horta_batata_doce_0": "r21_horta_batata_doce_0",
+  "sprites/r21_horta_batata_doce_1": "r21_horta_batata_doce_1",
+  "sprites/r21_horta_batata_doce_2": "r21_horta_batata_doce_2",
+  "sprites/r21_horta_batata_doce_3": "r21_horta_batata_doce_3",
+  "sprites/r21_horta_abobora_0": "r21_horta_abobora_0",
+  "sprites/r21_horta_abobora_1": "r21_horta_abobora_1",
+  "sprites/r21_horta_abobora_2": "r21_horta_abobora_2",
+  "sprites/r21_horta_abobora_3": "r21_horta_abobora_3",
   "sprites/r21_feira_carpa": "r21_feira_carpa",
   "sprites/r21_feira_nabo": "r21_feira_nabo",
   "sprites/r21_feira_semente_tomate": "r21_feira_semente_tomate",
