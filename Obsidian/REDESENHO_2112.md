@@ -2,7 +2,7 @@
 
 [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Mapa de trabalho](00_MISSOES.md) · [Acervo local e hashes](../ledger/arte_local.json) · [Direção visual](DIRECAO_VISUAL_ILHA.md)
 
-**Lote parcial em revisão visual.** Base sincronizada em 99a52ea3. Mantidos f3ce6a29, e1d451e2 e f6d2b588 da frente paralela. Código até 2749a114, versão de teste 87. A M18 continua à frente da fila. Permanecem a M11 parcial, as 12 pendências anteriores e as demais ressalvas do painel.
+**Lote parcial em revisão visual.** Base sincronizada em 99a52ea3. Mantidos f3ce6a29, e1d451e2 e f6d2b588 da frente paralela. Código até 2749a114, versão de teste 87. A M18 fica em espera até concluir o redesenho do acervo. Permanecem a M11 parcial, as 12 pendências anteriores e as demais ressalvas do painel.
 
 ## O que mudou no jogo
 

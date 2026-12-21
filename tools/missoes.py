@@ -11,6 +11,8 @@ LOG = ROOT / "Obsidian/missoes.jsonl"
 BOARD = ROOT / "Obsidian/00_MISSOES.md"
 
 
+# Remover a pausa somente após a revisão do acervo descrita no checkpoint.
+REDESENHO_ATIVO = True
 MODEL = "Referência e fonte | Acerto a preservar | Problema ou oportunidade local | Solução original | Teste antes/depois e critério de sucesso"
 GUIDE = "[A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado."
 
@@ -36,6 +38,8 @@ def render(scope, events):
     queue = pending + partial
     label = lambda i: f"M{i:02} · {scope[i][1]}"
     nxt = label(queue[0]) if queue else "Escopo concluído"
+    if REDESENHO_ATIVO:
+        nxt = "Redesenho integral do acervo existente · novas missões em espera"
     rows = ["# Ilha Viva | Fila de produção", "", f"**Próxima missão: {nxt}**", "", GUIDE, "", MODEL, "",
             f"{len(scope)-len(queue)} OK · {len(partial)} parcial · {len(pending)} a fazer · {len(scope)} no total", "",
             "A numeração M01–M32 organiza a produção daqui em diante. Os códigos MM antigos permanecem como histórico. A fazer significa que falta conferir o conjunto, mesmo quando parte do código já existe.", "",
@@ -53,7 +57,7 @@ def render(scope, events):
              "Modelo de registro, substituindo os valores entre sinais de menor e maior.", "",
              "```sh", 'python3 tools/missoes.py <numero> PARCIAL --revisao "<versão>" --a "<resultado A>" --b "<resultado B>" --falta "<ação pendente>"',
              'python3 tools/missoes.py <numero> OK --revisao "<versão>" --a "<prova A>" --b "<prova B>"', "```", "",
-             "OK exige 100% dos critérios, com testes e aceite aplicáveis. Em caso de falha ou bloqueio, marcar PARCIAL, explicar o que falta e seguir. A fila passa pelas inéditas e depois retoma as parciais por ordem do último registro. Corrigir pendências antes se necessário. Se uma regressão invalidar uma entrega, registrar PARCIAL sem apagar o OK anterior. M31 e M32 não fecham com lacunas anteriores.", "",
+             "OK exige 100% dos critérios, com testes e aceite aplicáveis. Em caso de falha ou bloqueio, marcar PARCIAL, explicar o que falta e seguir. Enquanto o redesenho estiver ativo, seguir para o próximo lote do acervo existente. Após a revisão, a fila passa pelas inéditas e depois retoma as parciais por ordem do último registro. Corrigir pendências antes se necessário. Se uma regressão invalidar uma entrega, registrar PARCIAL sem apagar o OK anterior. M31 e M32 não fecham com lacunas anteriores.", "",
              "[Diário](00_DIARIO_DE_BORDO.md) · [GDD](GDD_FAZENDA.md) · [Checkpoint](00_CHECKPOINT.md) · [Histórico](missoes.jsonl) · [Escopo](../tools/escopo_ilha_viva.txt)", ""]
     return nxt, "\n".join(rows)
 
@@ -113,6 +117,8 @@ def main():
         now = datetime.now(ZoneInfo("America/Sao_Paulo"))
         notes.append(dict(data=now.isoformat(timespec="minutes"), revisao=args["revisao"], nota=note.strip()))
     elif args["id"] is not None:
+        if REDESENHO_ATIVO and args["id"] not in {e["id"] for e in events}:
+            p.error("Missão nova em espera até concluir o redesenho do acervo. Use --nota para registrar o lote.")
         if check:
             p.error("--check é somente leitura")
         args["data"] = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()

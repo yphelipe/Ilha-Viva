@@ -1,5 +1,7 @@
 # Instruções permanentes do projeto
 
+**Prioridade de 21/12/2026.** Antes de iniciar novas missões, concluir o redesenho integral do acervo existente em lotes. M18 em espera. Incluir cercas, quintais e ambientação de cada tela conforme [revisão das oito regiões e dez ligações](Obsidian/AMBIENTACAO_POR_TELA.md). Conferir também interiores, personagens, fauna, culturas, animações, itens e interface em jogo. Entregar comparações por arquivo. Só desativar REDESENHO_ATIVO em tools/missoes.py e regenerar o painel e diário quando a revisão integral estiver concluída.
+
 **Direção de arte de todo o Ilha Viva, 21/12/2026.** Usar o modo de desenhar estudado no pacote de referência do usuário em todas as categorias, inclusive no conteúdo antigo. Ver Obsidian/DIRECAO_VISUAL_ILHA.md. Criar desenhos próprios e preservar a identidade da ilha. PixelLab fora da produção, sem chamadas, recargas ou gastos. Manter registros históricos. Registrar artes novas no MANIFEST e em ledger/arte_local.json com origem, dimensões e hash.
 
 **A rotina da fazenda guia a organização da ilha.** Percorrer em jogo casa, horta, porteira, cocho, abrigos e pasto. Testar a volta com tudo ocupado, ao escurecer e ao recarregar. Conservar o terreno cultivável. Por cena, abrir os originais pertinentes do catálogo das 83 referências, anotar IDs, problema, correção e captura a 1× com HUD em condições equivalentes. Para locomoção, filmar e medir cada apoio contra terreno fixo descontando a câmera. Separar retas, curvas, paradas e oclusões. [Exemplo aplicado à M10](Obsidian/M10_CELEIRO_E_PASSADA.md).

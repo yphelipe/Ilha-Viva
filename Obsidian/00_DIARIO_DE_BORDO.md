@@ -1,6 +1,6 @@
 # Ilha Viva | Diário de bordo
 
-**Próxima na fila: M18 · Origens e primeira semana**
+**Próxima na fila: Redesenho integral do acervo existente · novas missões em espera**
 
 [A mente do jogo](MENTE_DO_JOGO.md) · Antes de cada tarefa, registre no diário com `--nota` e `--revisao` o plano abaixo. Ao encerrar, registre o resultado observado.
 
@@ -35,6 +35,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 - M17 · Revisar expressões e trajeto físico de todo o elenco sob cada clima, festa e mudança de residência. Aceite visual pendente.
 
 ## Notas de trabalho, mais recentes primeiro
+
+### 2026-12-21T10:42-03:00 · 8d62d8ee
+
+Direção de Yan. Redesenhar e integrar todo o acervo visual existente em lotes antes de iniciar novas missões. M18 em espera. Registrar comparações em arquivos e pendências por cena. O lote de 14 artes é parcial.
 
 ### 2026-12-21T09:41-03:00 · 2749a114
 

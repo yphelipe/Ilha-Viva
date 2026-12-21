@@ -1,5 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+**Prioridade de 21/12/2026.** Redesenhar e integrar em lotes o acervo visual já existente antes de iniciar qualquer missão nova. M18 em espera. Cobrir as oito regiões, construções e interiores, terrenos e estações, vegetação, culturas, animais, personagens, retratos, animações, objetos e interface. Registrar por cena o que foi substituído, conferir em partida e entregar comparações em arquivo. Corrigir pendências do redesenho sem abrir conteúdo novo. O lote de 14 artes é parcial. Só desativar REDESENHO_ATIVO em tools/missoes.py e regenerar painel e diário após concluir essa revisão. Depois aplicar a mesma técnica às novidades.
+
 ## 21/12/2026 • Casa, terreiro e caminho dos ofícios
 
 [Comparações 1×, origem e provas](REDESENHO_2112.md) · jogo até 2749a114 no PR 42. **M18 continua próxima.** M11 parcial, 12 ajustes e demais pendências mantidos. Zero crédito e nenhuma consulta ao PixelLab. Aceite visual pendente.
