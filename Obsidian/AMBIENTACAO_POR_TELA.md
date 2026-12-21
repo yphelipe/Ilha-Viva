@@ -1,5 +1,7 @@
 # Ambientação do acervo existente
 
+[Índice dos quatro pacotes e testes por sistema](REFERENCIAS_POR_SISTEMA.md)
+
 Stardew Valley é o patamar mínimo de acabamento e legibilidade. A ilha terá geografia, desenhos e histórias próprios. O redesenho inclui a composição de cada tela, os limites de propriedade e os dois lados de cada passagem. A M18 permanece em espera.
 
 ## Primeiro lote de cenas
