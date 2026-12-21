@@ -113,6 +113,7 @@ jobs:
       - name: "Redesenho | Visibilidade na vazante e item de padaria"
         run: |
           set -euo pipefail
+          trap 'echo "::error title=2112::Etapa $LINENO, saída $?"; grep -H -E "ERROR|^COCHO|^MANGUE|^BROA" "$RUNNER_TEMP"/*_2112/qa.log | tail -n 10 | sed "s/^/::notice title=2112::/"' ERR
           for caso in visibilidade_mangue_2112 broa_2112 cocho_2112; do
             export XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR=feminino
             export OITO_OUT="$RUNNER_TEMP/$caso" M10_OUT="$RUNNER_TEMP/$caso"
@@ -453,7 +454,7 @@ jobs:
         with: { name: M09-solo-e-plantio, path: qa_out/m09/ }
       - name: "Praça, Nascente e Mata | Portas e oclusão a 1×"
         run: |
-          python3 -B tools/check_contorno.py --exigir mercearia casa_teo oficina padaria moinho galinheiro apiario
+          python3 -B tools/check_contorno.py --exigir mercearia casa_teo oficina padaria moinho galinheiro apiario celeiro estufa entreposto
           for pessoa in feminino masculino; do
             export ROTA_AVATAR="$pessoa" OITO_OUT="$RUNNER_TEMP/vistas-$pessoa" XDG_DATA_HOME="$(mktemp -d)"
             mkdir -p "$OITO_OUT"

@@ -182,7 +182,37 @@ def village():
     wood(24,43,52,47)
     wood(25,71,51,74)
     save("telha_mare","Teo, telhas de ardósia, caibros e beiral da baia")
-    start(108,76)
+    start(116,77)
+    # Lanternim de ventilação acima da baia de serra. Venezianas e vidro
+    # voltados para a bancada, em água baixa sob o cumeeiro da oficina.
+    for x in (9,30):
+        box(x,15,x+4,38-x//2,ink)
+        line(x+1,16,x+1,37-x//2,pine)
+        line(x+2,16,x+2,37-x//2,cedar)
+    d.polygon([(8,13),(36,12),(36,24),(8,37)],ink)
+    d.polygon([(10,18),(34,18),(34,23),(10,34)],umber)
+    for x in range(12,34,4):
+        line(x,20,x,37-x//2,cedar)
+    for x in (8,16,24):
+        box(x,12,x+8,23,ink)
+        box(x+1,13,x+7,21,cedar)
+        box(x+2,14,x+6,20,sea[1])
+        line(x+2,16,x+6,16,sea[2])
+        line(x+2,18,x+6,18,sea[3])
+        line(x+2,20,x+6,20,sea[2])
+        dot(x+2,17,sea[4])
+    for y in range(4):
+        line(6,22+y,34,22+y,[ink,pine,cedar,ink][y])
+    for j in range(3):
+        y=6+j*3
+        a,b=10-2*j,32+2*j
+        box(a,y,b,y+3,ink)
+        for x in range(a+1,b,5):
+            box(x,y+1,min(x+3,b-1),y+2,clay[1])
+            line(x,y+1,min(x+3,b-1),y+1,clay[3])
+            dot(x,y+1,pine)
+    beam(5,14,37,14)
+    beam(13,34,40,20)
     # Plaina e cunhas sobre lintel. O eixo dos portões fica preservado.
     for x in (55,80):
         for y in (49,64):
@@ -199,7 +229,7 @@ def village():
     line(41,34,49,34,straw)
     line(43,34,47,30,sun)
     line(41,31,43,34,pine)
-    save("ferros_bento","Bento, ferragens de correr, trave e placa da plaina")
+    save("ferros_bento","Bento, lanternim, ferragens de correr, trave e placa da plaina")
 
 
 def barrel(x,y,bucket=False):

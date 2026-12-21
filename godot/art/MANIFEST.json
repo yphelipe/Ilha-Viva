@@ -32144,13 +32144,13 @@
   },
   "sprites/r21_ferros_bento": {
    "file": "godot/art/sprites/r21_ferros_bento.png",
-   "w": 108,
-   "h": 76,
-   "sha256": "161d9da2d59129a79eb2f5cc1030b0b63d5d40229d137cf7a69822c7cf1538b1",
+   "w": 116,
+   "h": 77,
+   "sha256": "8ee185c0f6e1f5b2e9558d887421fc259c60f8774ed30b57b37876cc7cef7845",
    "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
    "cost": 0,
    "status": "pendente_em_cena",
-   "note": "Bento, ferragens de correr, trave e placa da plaina"
+   "note": "Bento, lanternim, ferragens de correr, trave e placa da plaina"
   },
   "sprites/r21_sala_feno": {
    "file": "godot/art/sprites/r21_sala_feno.png",

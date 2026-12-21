@@ -2,7 +2,7 @@
 Mede, entre todas as fachadas de predios do jogo, (a) a diferenca media do perfil de altura da linha de telhado (48 colunas, alturas relativas) e
 (b) a diferenca de proporcao. Informativo por padrao; com --exigir NOME... falha se a fachada tiver vizinho com perfil < LIMIAR (0,06) E proporcao < 0,10.
   python tools/check_contorno.py [--exigir mercearia casa_teo oficina]"""
-import itertools, json, sys
+import itertools, json, sys, re
 import numpy as np
 from PIL import Image
 from pathlib import Path
@@ -14,6 +14,11 @@ LIMIAR = 0.06
 # Comparar o perfil efetivamente montado no jogo. --originais audita o
 # contorno do PNG bruto. Só a matriz de ocupação é lida, sem editar PNGs.
 encaixes = {} if "--originais" in sys.argv else json.loads((R / "godot/data/encaixes_fachadas.json").read_text())
+# A cena compõe as lâminas sem escala, no canto (0,0) do sprite.
+# Ler a mesma lista que o Godot usa. --originais mantém a análise sem montagem.
+mundo = (R / "godot/scripts/world/world_view.gd").read_text()
+mapa = re.search(r"const REVESTIMENTOS := (\{[^}]+\})", mundo).group(1)
+planos = {} if "--originais" in sys.argv else json.loads(re.sub(r",\s*}", "}", mapa))
 P, A = {}, {}
 for k, v in F.items():
     a = np.array(Image.open(R / f"godot/art/sprites/{v}.png").convert("RGBA"))[..., 3] > 25
@@ -21,12 +26,18 @@ for k, v in F.items():
         x, y, w, h = encaixes[k]["fonte"]
         dx, dy = encaixes[k]["destino"]
         a[dy:dy+h, dx:dx+w] = a[y:y+h, x:x+w].copy()
+    if k in planos:
+        detalhe = np.array(Image.open(R / ("godot/art/" + planos[k] + ".png")).convert("RGBA"))[..., 3] > 25
+        if detalhe.shape != a.shape:
+            raise ValueError("Desencaixe na fachada de " + k)
+        a |= detalhe
     ys, xs = np.where(a); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = a.shape
     top = np.array([(np.argmax(a[:, x]) if a[:, x].any() else h) for x in range(w)], float)
     P[k] = np.interp(np.linspace(0, w - 1, 48), np.arange(w), (h - top) / h); A[k] = w / h
 par = {(a, b): (float(np.abs(P[a] - P[b]).mean()), abs(A[a] - A[b])) for a, b in itertools.combinations(P, 2)}
+# Um vizinho de outra proporção não pode mascarar uma colisão com o segundo.
 def viz(n):
-    return min(((par[(a, b)][0], par[(a, b)][1], b if a == n else a) for (a, b) in par if n in (a, b)), key=lambda t: t[0])
+    return min(((par[(a, b)][0], par[(a, b)][1], b if a == n else a) for (a, b) in par if n in (a, b)), key=lambda t: (not (t[0] < LIMIAR and t[1] < 0.10), t[0]))
 exig = sys.argv[sys.argv.index("--exigir") + 1:] if "--exigir" in sys.argv else []
 falhas = []
 for n in F:

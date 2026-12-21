@@ -12,6 +12,9 @@ func rodar():
 	slot="user://cocho_2112.json"
 	await criar()
 	s.galinhas=2
+	s.minute=610
+	s.tick_mundo(0.05)
+	assert(s.bando.birds.size()==s.galinhas)
 	var provas:=0
 	for etapa in [[4,0],[4,1],[6,0],[6,1],[8,0]]:
 		s.vagas_galinheiro=etapa[0]
