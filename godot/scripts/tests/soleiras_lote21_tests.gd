@@ -38,6 +38,30 @@ func porta_rect(o: Dictionary) -> Rect2:
 	var base: float = float(int(o.y) + 1) * 16.0
 	return Rect2(Vector2(x0 * 16, base - ALTURA_PORTA), Vector2((x1 - x0) * 16, ALTURA_PORTA))
 
+## O retângulo transparente de uma camada nativa ocupa a fachada inteira.
+## A própria folha só recebe moldura/soleira em Teo e ferragens em Bento.
+## Rejeitar deslocamento, outra peça ou mesmo um pixel a mais sobre a porta.
+func acabamento_da_folha(sp: Sprite2D, corpo: Sprite2D, o: Dictionary, alvo: Rect2) -> bool:
+	if sp.get_parent()!=corpo or not World.REVESTIMENTOS.has(o.tipo):
+		return false
+	if sp.texture!=World.Art.tex(World.REVESTIMENTOS[o.tipo]) or caixa(sp)!=caixa(corpo):
+		return false
+	if sp.transform!=Transform2D.IDENTITY or sp.flip_h or sp.flip_v or sp.region_enabled:
+		return false
+	var im:=sp.texture.get_image()
+	var topo:=Vector2i(alvo.position-caixa(sp).position)
+	var visiveis:=0
+	for y in int(alvo.size.y):
+		for x in int(alvo.size.x):
+			if im.get_pixelv(topo+Vector2i(x,y)).a==0.0:continue
+			if o.tipo=="casa_teo" and (y<2 or (y>=25 and y<=28)):
+				visiveis+=1
+			elif o.tipo=="oficina" and (x<=1 or (x>=6 and x<=26)) and (y in [2,3,4,5,17,18,19,20]):
+				visiveis+=1
+			else:
+				return false
+	return visiveis==(96 if o.tipo=="casa_teo" else 184)
+
 func cobrem_porta(o: Dictionary) -> Array:
 	var alvo := porta_rect(o)
 	var achados := []
@@ -55,6 +79,8 @@ func cobrem_porta(o: Dictionary) -> Array:
 			var r := caixa(sp)
 			var inter := r.intersection(alvo)
 			if inter.size.x > 1.0 and inter.size.y > 1.0:
+				if id==o.id and acabamento_da_folha(sp,corpo,o,alvo):
+					continue
 				achados.append([id, sp.texture.resource_path.get_file(), inter])
 	return achados
 
@@ -74,6 +100,17 @@ func rodar() -> void:
 				if ob.tipo == tipo:
 					o = ob
 			exigir(not o.is_empty() and o.gatilhos.size() >= 1, tipo + " tem gatilho de porta")
+			if World.REVESTIMENTOS.has(tipo):
+				var corpo: Sprite2D = w.objetos_nodes[o.id].get_child(-1)
+				var aplicado := 0
+				for parte in corpo.get_children():
+					if parte is Sprite2D and parte.texture == World.Art.tex(World.REVESTIMENTOS[tipo]):
+						aplicado += 1
+						var origem: Vector2 = parte.position
+						parte.position.x += 1
+						exigir(not cobrem_porta(o).is_empty(), "deslocar o acabamento de %s em 1 px deve falhar" % tipo)
+						parte.position = origem
+				exigir(aplicado == 1, "uma camada nativa em %s" % tipo)
 			var cob := cobrem_porta(o)
 			exigir(cob.is_empty(), "porta de %s coberta (min %d): %s" % [tipo, minuto, str(cob)])
 			for g in o.gatilhos:
