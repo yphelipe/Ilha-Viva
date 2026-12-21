@@ -2,7 +2,7 @@
 
 [Arquivo, uso, medidas em pixels, quadros e SHA-256](../ledger/Cobertura_Atelies.csv) · [Inventário original](../ledger/Ilha_Viva_Tres_Pastas.csv)
 
-254 PNGs locais distintos associados por função a 33 entradas visuais. 1004 entradas ainda sem associação. Uma folha pode servir de régua para várias peças ou estados. A associação indica o que comparar, sem atestar cobertura integral da folha. A divisão em quadros na tabela é do Ilha Viva. O CSV original só mede a imagem inteira.
+261 PNGs locais distintos associados por função a 35 entradas visuais. 1002 entradas ainda sem associação. Uma folha pode servir de régua para várias peças ou estados. A associação indica o que comparar, sem atestar cobertura integral da folha. A divisão em quadros na tabela é do Ilha Viva. O CSV original só mede a imagem inteira.
 
 ## Todos os caminhos por tipo
 
@@ -120,10 +120,11 @@
 | `Buildings/Well.xnb` | 64 × 128 | 1 |
 | `Buildings/houses.xnb` | 512 × 512 | 1 |
 | `Maps/fall_outdoorsTileSheet.xnb` | 512 × 2048 | 8 |
-| `Maps/farmhouse_tiles.xnb` | 256 × 512 | 6 |
+| `Maps/farmhouse_tiles.xnb` | 256 × 512 | 7 |
 | `Maps/spring_outdoorsTileSheet.xnb` | 512 × 2048 | 57 |
-| `Maps/springobjects.xnb` | 512 × 1024 | 38 |
+| `Maps/springobjects.xnb` | 512 × 1024 | 42 |
 | `Maps/summer_outdoorsTileSheet.xnb` | 512 × 2048 | 8 |
+| `Maps/townInterior.xnb` | 512 × 2048 | 1 |
 | `Maps/walls_and_floors.xnb` | 256 × 1024 | 5 |
 | `Maps/winter_outdoorsTileSheet.xnb` | 512 × 2048 | 8 |
 | `Portraits/Clint.xnb` | 128 × 256 | 2 |
@@ -137,4 +138,5 @@
 | `TileSheets/critters.xnb` | 512 × 1024 | 5 |
 | `TileSheets/crops.xnb` | 256 × 1024 | 24 |
 | `TileSheets/furniture.xnb` | 512 × 2048 | 15 |
+| `TileSheets/furniture_2.xnb` | 256 × 512 | 1 |
 | `TileSheets/tools.xnb` | 512 × 512 | 7 |

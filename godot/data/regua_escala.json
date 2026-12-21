@@ -6325,6 +6325,83 @@
     20
    ],
    "nota": "Ficha de zebu • aguarda ração"
+  },
+  "r92_secagem_veneziana": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Baia sem lote • veneziana de dupla folha e trinco"
+  },
+  "r92_conservas_sala": {
+   "w": [
+    236,
+    236
+   ],
+   "h": [
+    163,
+    163
+   ],
+   "nota": "Beneficiamento • balcões, viga interrompida e expedição"
+  },
+  "r92_conservas_preparo": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Bancada • preparo"
+  },
+  "r92_conservas_farinha": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Bancada • farinha"
+  },
+  "r92_conservas_fuba": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "Bancada • fuba"
+  },
+  "r92_conservas_achard": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Bancada • achard"
+  },
+  "r92_conservas_queijo_fresco": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Bancada • queijo_fresco"
   }
  },
  "ativos": {
@@ -7136,7 +7213,14 @@
   "sprites/r92_manejo_galinha_ok": "r92_manejo_galinha_ok",
   "sprites/r92_manejo_galinha_saco": "r92_manejo_galinha_saco",
   "sprites/r92_manejo_zebu_ok": "r92_manejo_zebu_ok",
-  "sprites/r92_manejo_zebu_saco": "r92_manejo_zebu_saco"
+  "sprites/r92_manejo_zebu_saco": "r92_manejo_zebu_saco",
+  "sprites/r92_secagem_veneziana": "r92_secagem_veneziana",
+  "sprites/r92_conservas_sala": "r92_conservas_sala",
+  "sprites/r92_conservas_preparo": "r92_conservas_preparo",
+  "sprites/r92_conservas_farinha": "r92_conservas_farinha",
+  "sprites/r92_conservas_fuba": "r92_conservas_fuba",
+  "sprites/r92_conservas_achard": "r92_conservas_achard",
+  "sprites/r92_conservas_queijo_fresco": "r92_conservas_queijo_fresco"
  },
  "regras": {
   "crescimento_monotonico": [

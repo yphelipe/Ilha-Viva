@@ -27,7 +27,9 @@ func rodar():
 		if not conferir(sp!=null and sp.is_visible_in_tree(),"fachada"):continue
 		var porta:=sp.global_position+Vector2(a[1],sp.texture.get_height())
 		conferir(sp.global_scale==Vector2.ONE and porta==Vector2(a[2]*16+8,a[3]*16),"apoio "+str(porta))
-		if id!="cabana":
+		if id=="cabana":
+			conferir(s.lay.portal_sala("beneficiamento").portas.size()==2,"vão duplo")
+		else:
 			conferir(Vector2i(a[2],a[3]) in s.lay.portal_sala(id).portas,"portal real")
 	var m:=w.margens
 	var folhas:Dictionary={}
@@ -65,6 +67,38 @@ func rodar():
 		m.ciclo_local(s,0.1)
 		conferir(not ave.visible,"horário")
 		s.day=95
+	conservas(s,w)
 	print("ATELIES_92 portas=",PORTAS.size()," plantas=",folhas.size()," visitantes=",m.visitantes.size()," falhas=",falhas)
 	w.free()
 	quit(int(falhas>0))
+
+func conservas(s:Object,w:Object):
+	caso="beneficiamento"
+	s.day=11
+	s.loc=caso
+	w.mostrar_local(s.loc)
+	s.pos=F._centro(Vector2i(7,5))
+	s.facing="cima"
+	w.atualizar(0)
+	var sala=w._no_sala(s.loc)
+	for par in [["farinha","fuba"],["achard","queijo_fresco"]]:
+		for rid in par:
+			var receita:Dictionary=F.ObrasProp.receitas()[rid]
+			s.inv.merge(receita.ing,true)
+			conferir(F.ObrasProp.ben_iniciar(s,rid).ok,rid)
+		for etapa in ["preparo","pronto"]:
+			w.atualizar(0)
+			for i in 2:
+				var sp:Sprite2D=sala.get_node("Bancada"+str(i))
+				var nome:String=par[i] if etapa=="pronto" else "preparo"
+				conferir(sp.is_visible_in_tree() and sp.texture.resource_path.ends_with("r92_conservas_"+nome+".png"),nome)
+			if etapa=="preparo":s.day+=1
+		conferir(F.ObrasProp.ben_recolher(s).ok and not F.ObrasProp.ben_recolher(s).ok,"retirada única")
+		w.atualizar(0)
+		for i in 2:conferir(not sala.get_node("Bancada"+str(i)).visible,"retirada")
+	for defeito in ["reforma","parede"]:
+		var d:Dictionary=s.para_dict().duplicate(true)
+		if defeito=="parede":d.pos=[4,4]
+		else:d.obras.erase("reforma_cabana")
+		var outro=F.new()
+		conferir(outro.de_dict(d)!="" and outro.loc=="fazenda","recusar "+defeito)

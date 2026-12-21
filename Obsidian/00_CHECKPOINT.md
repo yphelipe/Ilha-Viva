@@ -2,9 +2,13 @@
 
 ## 21/12/2026 • v92 • Ateliês e vida nas margens
 
-[Comparações 1× e movimentos](ATELIES_92.md) · [Cobertura do inventário](COBERTURA_92.md). Quatro fachadas, três interiores reformulados, Beneficiamento por balcão, oito pontos sazonais, quatro voos, ferramentas, perfis e manejo. Acompanhar o junco pela veneziana da Secagem, ver a faixa no Trançado e entregar a Kanto. A prévia da cabana usa a mesma fachada da reforma entregue. Sem alteração de preço, prazo, colisão ou esquema de save.
+[Comparações 1× e movimentos](ATELIES_92.md) · [Cobertura do inventário](COBERTURA_92.md). Quatro fachadas, três interiores reformulados e uma sala nova no Beneficiamento, oito pontos sazonais, quatro voos, ferramentas, perfis e manejo. Acompanhar o junco pela veneziana da Secagem, ver a faixa no Trançado e entregar a Kanto. A prévia da cabana usa a mesma fachada da reforma entregue. Sem alteração de preço, prazo, colisão ou esquema de save.
 
-78 PNGs locais adicionais, 254 no ledger. Sem gasto ou chamada externa de arte. M18 em espera pelo redesenho. M11 parcial, 12 ajustes e aceite visual continuam pendentes. Acompanhar CI e validação do pacote no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42).
+A cabana reformada mantém o serviço pelo botão A na estrada. Toque na porta ou avance para o norte em 45 ou 46 da linha 9. As duas bancadas e o posto lateral de retirada usam a mesma fila de dois lotes do balcão. Entrar não gasta ingredientes. Sem alteração de preço, duração ou formato do save. A sala só aceita retomada com a reforma pronta e os pés no piso livre. Testes com dois avatares, quatro receitas, retirada única e 156 trocas em 19 salas.
+
+Em e0085fdf, a CI detectou a veneziana ausente e luzes desalinhadas. A revisão corrigiu os encaixes e repetiu as seis visitas nas duas carreiras. O primeiro APK abriu, mas falhou na confirmação do perfil no emulador. Acompanhar a nova execução no PR.
+
+85 PNGs locais adicionais, 261 no ledger. Sem gasto ou chamada externa de arte. M18 em espera pelo redesenho. M11 parcial, 12 ajustes e aceite visual continuam pendentes. Acompanhar CI e validação do pacote no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42).
 
 Consulta privada na conversa Configurar Ilha-Viva de 21/12. Localizar em anexos as mensagens com engenharia reversa stardew.zip (58 arquivos), config stardew.zip (83) e assets.part00.zip a assets.part09.zip. Em /workspace/attachments os subdiretórios são temporários. Se ausentes, recuperar pelos anexos da conversa. Ler apenas o fragmento assets.partNN de cada ZIP e juntar em ordem 00 a 09 fora do Git. assets stardew.zip deve ter 279.693.278 bytes, SHA-256 `a45c75fe8caa7be0d1fc6b8eb48a38e6195044c23372ab03e4d69165a37ef4cc` e 3.561 arquivos. Para casar com ledger/Ilha_Viva_Tres_Pastas.csv de 9c1dd173 remover apenas o prefixo `assets stardew/assets/Content/` dos nomes que o contêm. CRC, contagem e comparação dos 3.702 nomes passaram. Sem executar ou distribuir os pacotes. O ZIP de 83 imagens de ambiente das 17h12 é separado.
 

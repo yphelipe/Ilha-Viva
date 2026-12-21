@@ -514,6 +514,12 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 	if loc == "fazenda":
 		var g: Dictionary = lay.gatilho(c)
 		var tipo: String = String(g.get("tipo", ""))
+		if tipo=="beneficio" and pos.y<antes.y:
+			var casa_ben:Dictionary=lay.portal_sala("beneficiamento")
+			if not casa_ben.is_empty() and _transicao_separada("beneficiamento",_centro(casa_ben.entrada),antes):
+				facing="cima"
+				_ev("entrou_beneficiamento")
+			return
 		if tipo=="galinheiro" and pos.y<antes.y:
 			var abrigo:Dictionary=lay.portal_sala("aviario")
 			if not abrigo.is_empty() and _transicao_separada("aviario",_centro(abrigo.entrada),antes):
@@ -1077,6 +1083,13 @@ func vao_ocupado() -> bool:
 			return true
 	return false
 
+func _ctx_beneficiamento() -> Dictionary:
+	var pr:=ObrasProp.ben_prontos(self)
+	if pr>0:
+		return {"tipo":"ben_recolher","rotulo":"Recolher do beneficiamento (%d)"%pr,"ok":true}
+	var nome:="Processar" if loc=="beneficiamento" else "Processar · suba para entrar"
+	return {"tipo":"beneficio","rotulo":"%s (%d/%d)"%[nome,beneficio.size(),ObrasProp.capacidade_beneficio()],"ok":true}
+
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
 	if loc=="aviario": return Primeiros.contexto(self,c)
@@ -1123,6 +1136,7 @@ func contexto() -> Dictionary:
 		if loc == "cozinha_comunitaria" and gs == "mesa_praca":
 			var atende: bool = lay.sala_aberta(loc,minute) and feira_do_dia().is_empty()
 			return {"tipo":"mesa_praca","rotulo":"Servir à vila" if atende else "Cozinha fechada","ok":atende}
+		if gs=="beneficio": return _ctx_beneficiamento()
 		if gs == "estufa":
 			return _ctx_estufa()
 		if gs == "silo":
@@ -1278,10 +1292,7 @@ func contexto() -> Dictionary:
 	if g.get("tipo", "") == "obra" or g.get("tipo", "") == "obra_lote":
 		return _ctx_obra(String(g.get("projeto", "")), String(g.get("lote", "")))
 	if g.get("tipo", "") == "beneficio":
-		var pr: int = ObrasProp.ben_prontos(self)
-		if pr > 0:
-			return {"tipo": "ben_recolher", "rotulo": "Recolher do beneficiamento (%d)" % pr, "ok": true}
-		return {"tipo": "beneficio", "rotulo": "Casa de Beneficiamento (%d/%d em curso)" % [beneficio.size(), ObrasProp.capacidade_beneficio()], "ok": true}
+		return _ctx_beneficiamento()
 	if g.get("tipo", "") == "estufa":
 		return _ctx_estufa()
 	if g.get("tipo", "") == "silo":
@@ -3744,6 +3755,9 @@ static func validar(d: Variant) -> String:
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
 			return eo
+	if d.loc=="beneficiamento":
+		if not ObrasProp.pronta(ObrasProp.normalizar(d.get("obras",{})),"reforma_cabana"):
+			return "beneficiamento sem reforma"
 	if not Bercario.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),manejo,d.get("gado",[]),Gado.vagas(ObrasProp.normalizar(d.get("obras",{}))),int(ent.get("zebu",0))):
 		return "berçário incompatível"
 	if ent.has("zebu") and int(ent.zebu) + d.get("gado", []).size() > Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))):
@@ -3811,6 +3825,8 @@ func de_dict(d: Variant) -> String:
 	if motivo != "":
 		return motivo
 	# Preflight espacial antes de qualquer mutação do estado atual.
+	if d.loc=="beneficiamento" and not SalaSave._pe_livre(lay,d.loc,Vector2(d.pos[0],d.pos[1])):
+		return "posição inválida no beneficiamento"
 	var ajuste: Dictionary = SalaSave.preparar(lay, d)
 	if String(ajuste.erro) != "":
 		return String(ajuste.erro)

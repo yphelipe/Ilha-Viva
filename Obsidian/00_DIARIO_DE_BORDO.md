@@ -36,6 +36,10 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-21T17:35-03:00 · PR 42 · v92 · Beneficiamento
+
+Codex ampliou e0085fdf com o quarto interior, duas bancadas e anexo de retirada. 85 novos desenhos na v92. Corrigidos luz, veneziana, toque e passagem. Obsidian/ATELIES_92.md documenta vídeo e quatro retomadas. CI e Android no PR. Sem gasto, M18 em espera.
+
 ### 2026-12-21T16:51-03:00 · PR 42 · v92 · lote em cena
 
 Quatro fachadas e três interiores com 78 PNGs de custo zero. Prévia do Beneficiamento corrigida. Foram conferidos 3.702 nomes dos ZIPs e os tamanhos de 1.019 texturas e 24 PNGs. Oitenta travessias, 148 trocas de sala e os dois percursos de quatro dias passaram em Godot. [Evidências e limites](ATELIES_92.md). M18 em espera.

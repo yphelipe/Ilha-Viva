@@ -4,6 +4,7 @@ var tabuleiro:Sprite2D
 var guarda:Sprite2D
 var faixa:Sprite2D
 var faixa_rua:Sprite2D
+var veneziana:Sprite2D
 var varal_rua:Sprite2D
 var varal_pronto:Sprite2D
 var sombra:Node2D
@@ -41,6 +42,7 @@ func atualizar(s:Object,exterior:bool):
 	if is_instance_valid(varal_rua):
 		varal_rua.visible=f==F.MOLHADA
 		varal_pronto.visible=f==F.RETIRAR
+		veneziana.visible=not varal_rua.visible and not varal_pronto.visible
 	if is_instance_valid(faixa_rua):
 		faixa_rua.visible=f==F.TROCAR
 	if is_instance_valid(seco):
@@ -131,6 +133,7 @@ func animar_bako(s:Object):
 func fachada(sp:Sprite2D,id:String):
 	# A porta fica livre mesmo com o lote pendurado.
 	if id=="secagem":
+		veneziana=exposicao(sp,"secagem_veneziana",23,41)
 		varal_rua=exposicao(sp,"secagem_umida",23,39,Rect2(0,0,33,29))
 		varal_pronto=exposicao(sp,"secagem_seca",23,39,Rect2(0,0,29,26))
 	else:

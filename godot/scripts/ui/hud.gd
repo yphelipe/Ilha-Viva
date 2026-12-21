@@ -42,7 +42,7 @@ var _fade_campo: Tween
 var _recusa_alcance := false
 var _faixa_superior := false
 var _sala_avisos := ""
-const SALAS_AVISOS := ["casa","farol","aviario","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
+const SALAS_AVISOS := ["casa","farol","aviario","beneficiamento","padaria","moinho","remendos","teo","secagem","trancado","mercearia",
 	"tinturaria","estufim","entreposto","cura","apiario","estufa","celeiro","oficina"]
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}

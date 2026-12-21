@@ -442,6 +442,16 @@ func _andar_na_sala(c:Vector2i,sala:String,origem:Vector2i,dia:int,pousada:int=-
 			return
 		if sala in ["padaria","moinho"] and _tocar_producao(c,origem):
 			return
+		if sala=="beneficiamento":
+			var bancada:Vector2i=sim.ObrasProp.alvo_bancada(c)
+			if bancada.x>=0:
+				var frente:=bancada+Vector2i.DOWN
+				if origem==frente:
+					trajeto.pontos.clear()
+					sim.facing="cima"
+					_agir()
+				else: trajeto.planejar(sim,frente)
+				return
 		if sala=="aviario":
 			if pousada>=0:
 				if not sim.Aves.pousada(sim,pousada): return
@@ -542,6 +552,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 	var c := Vector2i((local / Defs.TILE).floor())
 	if sim.tool_name()=="mao":
 		c = world.porta_celeiro_sob_toque(local,c)
+		if c.x in [45,46] and c.y in [7,8] and sim.lay.ativo("cabana"):
+			return _ir_ate.bind(Vector2i(c.x,9),sim.day)
 	# A parte alta da porta é a entrada. A soleira mantém a coleta.
 	if sim.tool_name()=="mao" and c==Vector2i(18,6) and (local.y<108.0 or sim.celula()!=Vector2i(18,8)):
 		return _ir_ate.bind(Vector2i(18,7),sim.day)

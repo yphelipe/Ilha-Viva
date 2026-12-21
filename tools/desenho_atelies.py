@@ -1038,6 +1038,139 @@ def rebanho():
                  'Ficha de '+nome+' • '+('já comeu' if comeu else 'aguarda ração'),
                  'Animals/'+('White Chicken' if ave else 'Brown Cow')+'.xnb')
 
+
+def conservas():
+    # Fecho móvel da baia. As venezianas embutidas continuam atrás do junco.
+    canvas(27,23,'fecho duplo')
+    for x in (0,14):
+        for y in range(0,21,4):
+            box(x,y,x+12,y+3,sea[1])
+            line(x+1,y+1,x+11,y+1,sea[3])
+            line(x+1,y+2,x+11,y+2,sea[2])
+        for y in (3,16):
+            line(x+1,y,x+11,y,coffee)
+            pt(x+3,y,stone[4])
+        post(x+10 if x==0 else x,0,22,3)
+    line(10,12,15,12,palm[4])
+    keep('secagem_veneziana','Baia sem lote • veneziana de dupla folha e trinco',ROOM)
+
+    # Galeria dos tachos, dois postos e alcova de retirada rebaixada.
+    canvas(256,176,'cooperativa de conservas')
+    for x,u,b,f in [(16,159,64,159),(160,239,80,143)]:
+        box(10 if x==16 else x,b-50,u+6,f+6,night)
+        box(x,b-47,u,b-2,'#b77552')
+        for y in range(b-45,b-5,5):
+            for i in range(x+1+(y%2)*4,u-7,9):
+                box(i,y,i+7,y+3,r.choice(cores('c08058 c18059 bb7952 b87451')))
+                line(i,y,i+6,y,'#cf9467')
+        beam(x-5,b-51,u+5,b-51)
+        beam(x,b-5,u,b-5)
+        for j in range(b,f,8):
+            line(x,j,u,j,stone[2])
+            for i in range(x-(j//8%2)*8,u,16):
+                lo=max(x,i)
+                hi=min(i+15,u)
+                box(lo,j+1,hi,j+7,r.choice(cores('a1765c a47a5f 9c725c 9f755d')))
+                line(lo,j+1,hi,j+1,'#b68869')
+                line(lo,j+1,lo,j+7,'#795049')
+                for t in range(2):
+                    k=r.randint(lo+1,hi-1)
+                    pt(k,j+r.randint(2,6),'#946954')
+        beam(x-4,f+1,u+4,f+1)
+    for x,b,f in [(10,13,165),(154,13,79),(154,144,165),(239,29,149)]:
+        post(x,b,f,7)
+    # Soleira dupla e encaixe do corredor, livres de máquinas.
+    for y in range(160,176,4):
+        box(96,y,127,y+3,bark)
+        line(96,y,127,y,palm[4])
+        line(96,y+1,127,y+1,palm[2])
+    for x in (91,128):post(x,159,175,5)
+    clerestory(71,22,4,27,sea)
+    # Pratos de cobre, chaleira e potes secos da alcova.
+    beam(20,22,62,22)
+    for x,y,w in [(26,37,5),(40,39,7),(55,34,5)]:
+        line(x,24,x,y,bark)
+        ell(x-w,y-w,x+w,y+w,brick[2])
+        ell(x-w+1,y-w+1,x+w-2,y+w-2,palm[3],brick[1])
+        line(x-w+2,y-2,x-1,y-w+2,flax)
+    boards(111,23,150,49,sea,False)
+    for x,c in [(113,olive),(126,brick),(137,stone)]:
+        ell(x,30,x+10,43,c[2])
+        box(x+1,28,x+9,31,coffee)
+        line(x+2,29,x+8,29,palm[4])
+        line(x+2,33,x+2,38,c[4])
+    beam(109,43,152,43)
+    for x in [169,214]:post(x,33,76,6)
+    for y in [40,57]:
+        for n,x in enumerate([177,187,197,206]):
+            c=[olive,brick,sea,palm][(n+y)%4]
+            box(x,y,x+7,y+11,ink)
+            box(x+1,y+1,x+6,y+10,c[2])
+            line(x+1,y+2,x+1,y+8,c[4])
+            line(x+2,y+6,x+5,y+6,cream)
+            line(x,y,x+7,y,honey)
+        beam(174,y+12,216,y+12)
+    for x,y in [(32,80),(96,80),(176,96)]:
+        ell(x-1,y-2,x+48,y+2,'#704e46',None)
+        ell(x+4,y-1,x+45,y+1,'#583d3d',None)
+        for u in (x,x+42):post(u,y-19,y-1,6)
+        boards(x+4,y-14,x+43,y-3,sea,True)
+        box(x,y-22,x+47,y-12,coffee)
+        for j in (y-21,y-17):
+            box(x+1,j,x+46,j+2,palm[3])
+            line(x+1,j,x+45,j,palm[4])
+        beam(x,y-14,x+47,y-14)
+    # Bancada do recibo e balança suspensa no anexo.
+    box(183,75,195,82,coffee)
+    for i in range(3):line(184,75+2*i,193,75+2*i,cream)
+    line(200,79,214,79,ink)
+    line(207,78,207,61,coffee)
+    line(202,64,212,64,honey)
+    ell(200,69,205,72,palm[3])
+    ell(210,69,215,72,palm[3])
+    keep('conservas_sala','Beneficiamento • balcões, viga interrompida e expedição', 'Maps/townInterior.xnb')
+
+    for tipo in ('preparo','farinha','fuba','achard','queijo_fresco'):
+        canvas(42,20,tipo)
+        ell(4,14,37,19,coffee,None)
+        if tipo=='preparo':
+            for x in [5,32]:ell(x,10,x+5,13,stone[2])
+            ell(9,6,32,18,brick[2])
+            line(12,12,15,15,brick[4])
+            ell(7,4,34,10,stone[2])
+            line(10,7,30,7,stone[4])
+            box(19,2,22,5,ink)
+            pt(20,2,cream)
+        elif tipo=='farinha':
+            for x,y in [(7,0),(18,1)]:
+                ell(x,y+3,x+14,y+16,stone[4])
+                line(x+3,y+1,x+11,y,coffee)
+                line(x+5,y+3,x+10,y+3,rust)
+                line(x+2,y+7,x+2,y+12,cream)
+                line(x+5,y+7,x+10,y+12,sea[2])
+        elif tipo=='fuba':
+            basket(4,7,24)
+            ell(6,4,27,10,flax,palm[2])
+            line(12,5,20,5,cream)
+            for x in [25,29]:
+                ell(x,6,x+5,17,honey)
+                for y in (8,11,14):line(x+1,y,x+2,y,flax)
+        elif tipo=='achard':
+            for x,y in [(8,1),(20,0)]:
+                ell(x,y+3,x+11,y+17,brick[2])
+                for j in [6,10,13]:
+                    line(x+3,y+j,x+8,y+j-1,brick[4])
+                box(x,y+1,x+11,y+4,coffee)
+                line(x+1,y+2,x+10,y+2,palm[4])
+                line(x+2,y+7,x+2,y+10,cream)
+        else:
+            ell(6,9,35,18,sea[3])
+            ell(9,5,32,15,palm[4])
+            ell(9,2,32,10,cream)
+            line(19,6,27,8,flax)
+            for x in [12,22,26]:pt(x,12,palm[2])
+        keep('conservas_'+tipo,'Bancada • '+tipo,'TileSheets/furniture_2.xnb' if tipo=='preparo' else 'Maps/springobjects.xnb')
+
 def publish():
     paths=[ROOT/'MANIFEST.json',Path('godot/data/regua_escala.json'),Path('ledger/arte_local.json')]
     man,reg,led=[json.loads(p.read_text()) for p in paths]
@@ -1067,4 +1200,5 @@ if __name__=='__main__':
     ferramentas()
     retratos()
     rebanho()
+    conservas()
     publish()

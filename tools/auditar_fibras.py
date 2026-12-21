@@ -64,7 +64,7 @@ def conferir(pasta, avatar):
         desenhos = json.loads(Path("ledger/arte_local.json").read_text())["assets"]
         esperados = {f"res://art/{k}.png" for k in desenhos if k.startswith(
             ("sprites/r92_trancado_", "sprites/r92_secagem_")) or k in {"sprites/r92_varanda_bako","sprites/r92_brisa"}}
-        assert locais == esperados and len(locais)==17 and len(fontes)==13
+        assert locais == esperados and len(locais)==18 and len(fontes)==13
         for res in sorted(locais):
             k=res.removeprefix("res://art/").removesuffix(".png")
             reg=desenhos[k]
@@ -76,7 +76,7 @@ def conferir(pasta, avatar):
         assert len(fontes) == 20
         fontes.update(em_cena(man, vistas, {"trancado":8, "secagem":7}))
     assert set(fontes)=={p for grupo in vistas.values() for p in grupo}
-    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==(30 if locais else 35 if atuais else 26)
+    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==(31 if locais else 35 if atuais else 26)
     return dict(avatar=avatar, saldo=saldo, debito=round(747.6-saldo,3), pedidos=len(pedidos),fontes=fontes)
 
 

@@ -6,7 +6,7 @@ const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
 var desvios := 0
 var origem := ""
-const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario",
+const ALAS = ["casa","mercearia","teo","oficina","cura","estufim","entreposto","aviario","beneficiamento",
 	"estufa","celeiro","tinturaria","trancado","secagem","remendos","padaria","moinho","apiario","farol"]
 
 static func bloqueada(s:Object,c:Vector2i)->bool:
@@ -30,7 +30,7 @@ static func _porta(s: Object, c: Vector2i) -> bool:
 	if s.loc=="teo" and c==Vector2i(1,3): return true
 	if s.loc in ALAS: return s.lay.sala_saida(c,s.loc)
 	var tipo := String(s.lay.gatilho(c).get("tipo",""))
-	return tipo in ["entrar_casa","galinheiro"] or tipo.begins_with("sala:")
+	return tipo in ["entrar_casa","galinheiro","beneficio"] or tipo.begins_with("sala:")
 
 static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	var c: Vector2i = s.celula()

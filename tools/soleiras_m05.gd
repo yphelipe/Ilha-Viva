@@ -51,6 +51,9 @@ func preparar(avatar: String, id: String, lote: String) -> Object:
 	s.avatar = avatar
 	s.tool_idx = F.Defs.TOOLS.find("mao")
 	s.minute = 720.0
+	if id=="beneficiamento":
+		s.day=6
+		s.obras.reforma_cabana={"estado":"pronta","pedido":3,"pronta":6,"lote":""}
 	if lote != "":
 		s.obras[id] = {"estado":"pronta", "lote":lote, "pedido":1, "pronta":5}
 		s.day = 5
@@ -127,7 +130,7 @@ func recusas(avatar: String) -> void:
 
 func _init() -> void:
 	var salas: Array = F.new().lay.salas.keys()
-	for id in ["casa", "aviario"]:
+	for id in ["casa", "aviario", "beneficiamento"]:
 		if not salas.has(id): salas.append(id)
 	conferir(salas.size() >= 17 and salas.has("teo") and salas.has("remendos"), "salas esperadas")
 	for avatar in ["feminino", "masculino"]:

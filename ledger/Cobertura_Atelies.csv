@@ -253,3 +253,10 @@ godot/art/sprites/r92_manejo_galinha_ok.png;Ficha de galinha • já comeu;22;22
 godot/art/sprites/r92_manejo_galinha_saco.png;Ficha de galinha • aguarda ração;22;22;1;1;22;22;81cfd347f42fe91d6d5ce741259b0e0b4ecc0934bed64e37374a3eb4973b53d7;32;Animals/White Chicken.xnb;64;128
 godot/art/sprites/r92_manejo_zebu_ok.png;Ficha de zebu • já comeu;22;22;1;1;22;22;693adf8e1d54c2a1c5ae880617249cdc0abaf10ee21d55507caadc151cca3e06;20;Animals/Brown Cow.xnb;128;256
 godot/art/sprites/r92_manejo_zebu_saco.png;Ficha de zebu • aguarda ração;22;22;1;1;22;22;7a45e1c429919eb31e2633be40127ef16c9156b2571f7a2048fb80ff7dc8d9a2;20;Animals/Brown Cow.xnb;128;256
+godot/art/sprites/r92_secagem_veneziana.png;Baia sem lote • veneziana de dupla folha e trinco;27;23;1;1;27;23;de2691b44f1eec9400b4ab3c2da32cdf3da209212a06a2da553ff0459a5fbfbd;2426;Maps/farmhouse_tiles.xnb;256;512
+godot/art/sprites/r92_conservas_sala.png;Beneficiamento • balcões, viga interrompida e expedição;256;176;1;1;256;176;ba44d742bcc9126431c68534f0fd1337c3b63856fa9a6c0a17f6e7ae1b6c4385;2546;Maps/townInterior.xnb;512;2048
+godot/art/sprites/r92_conservas_preparo.png;Bancada • preparo;42;20;1;1;42;20;f1dc62b161e2d83c407fc4f6a16d695a3c77e038a23392783d3dc2747478f64a;3540;TileSheets/furniture_2.xnb;256;512
+godot/art/sprites/r92_conservas_farinha.png;Bancada • farinha;42;20;1;1;42;20;84eca96ad02b376141858323479f8dcba0dc3542a22bc4fd2b323b6e6625b126;2495;Maps/springobjects.xnb;512;1024
+godot/art/sprites/r92_conservas_fuba.png;Bancada • fuba;42;20;1;1;42;20;ad3c65e607d06ccbf2be902b54555653a03cb89284348d43249f0d5bec4bbf8b;2495;Maps/springobjects.xnb;512;1024
+godot/art/sprites/r92_conservas_achard.png;Bancada • achard;42;20;1;1;42;20;c91bc63288d050df2b35792b7ac5520ddd1605efc3f4ac05456890bea2c494c2;2495;Maps/springobjects.xnb;512;1024
+godot/art/sprites/r92_conservas_queijo_fresco.png;Bancada • queijo_fresco;42;20;1;1;42;20;0600ef264dd84e00018d766696346d2687b080e81857df81a306d1ad02d9742d;2495;Maps/springobjects.xnb;512;1024

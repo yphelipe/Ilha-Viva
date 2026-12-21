@@ -213,13 +213,14 @@ func _com_despensa() -> Dictionary:
 
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
 func sala_dados(loc: String) -> Dictionary:
+	if loc=="beneficiamento": return preload("res://scripts/sim/obras_prop.gd").SALA
 	if loc=="aviario": return preload("res://scripts/sim/primeiros_oficios.gd").SALA
 	if loc == "casa":
 		return _com_despensa() if ala_despensa() else interior
 	return salas.get(loc, {})
 
 func eh_sala(loc: String) -> bool:
-	return loc in ["casa","aviario"] or salas.has(loc)
+	return loc in ["casa","aviario","beneficiamento"] or salas.has(loc)
 
 ## MM15-I: ligação porta/sala derivada dos gatilhos reais. O envelope projetado
 ## de colisão NÃO é a planta física. Ainda não habilita recorte de cobertura.
@@ -229,6 +230,7 @@ func portal_sala(loc: String) -> Dictionary:
 		return {}
 	var tipo: String = "entrar_casa" if loc == "casa" else "sala:" + loc
 	if loc=="aviario": tipo="galinheiro"
+	if loc=="beneficiamento": tipo="beneficio"
 	var portas: Array[Vector2i] = []
 	var edificio: Dictionary = {}
 	for o in objects:

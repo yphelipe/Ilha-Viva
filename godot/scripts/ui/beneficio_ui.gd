@@ -19,7 +19,7 @@ var confirmacao: Dictionary = {}
 var fila_pagina: int = 0
 const LARG: float = 360.0
 const PASSO: float = 34.0       # linha com icone 32 em 1:1
-const MOTIVOS := {"maquina_cheia": "Todas as bancadas estão em uso.", "faltam_ingredientes": "Faltam ingredientes.", "casa_fechada": "A casa ainda não foi reformada.", "longe_da_maquina": "Fique de frente para a porta."}
+const MOTIVOS := {"maquina_cheia": "Todas as bancadas estão em uso.", "faltam_ingredientes": "Faltam ingredientes.", "casa_fechada": "A casa ainda não foi reformada.", "longe_da_maquina": "Aproxime-se da porta ou bancada."}
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
@@ -105,7 +105,8 @@ func _monta() -> void:
 func _iniciar(rid: String) -> void:
 	var r: Dictionary = ObrasProp.ben_iniciar(sim, rid, lotes)
 	status.text = "Na bancada: %d un. para o dia %d." % [r.qtd, r.pronto] if r.ok else String(MOTIVOS.get(String(r.motivo), "Não deu."))
-	_monta()
+	# O botão ainda trata a soltura do dedo nesta pilha.
+	_monta.call_deferred()
 	if r.ok:
 		salvar_pedido.emit()
 
@@ -118,7 +119,8 @@ func _recolher() -> void:
 		status.text = "Recolhido: " + ", ".join(t)
 	else:
 		status.text = "Libere espaço ou recolha uma bancada." if r.motivo == "limite_quantidade" else "Nada pronto."
-	_monta()
+	# O botão ainda trata a soltura do dedo nesta pilha.
+	_monta.call_deferred()
 	if r.ok:
 		salvar_pedido.emit()
 

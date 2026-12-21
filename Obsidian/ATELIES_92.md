@@ -24,7 +24,25 @@
 - **Trançado**. Cobertura de latânia atada, varanda, cestos apoiados e porta centralizada no vão de x40 da imagem. Contraste frio entre tear e lambril. A passagem à bancada do nicho continua livre.
 - **Secagem**. A empena antiga deixava um buraco escuro. Agora o lanternim descarrega nos dois panos do teto, as venezianas têm ferragens, travessa e folhas separadas. A exposição muda com o junco. Porta x56. O varal interno usa ganchos acima dos feixes e deixa o corredor transversal livre.
 - **Tinturaria**. Porta x37, amostras na vitrine, sombra do bastidor e quina iluminada da empena. A sala ganhou piso lavável, cuba, canteiro com pá, tear e potes. A produção e a passagem lateral a Kanto continuam nas posições anteriores.
-- **Beneficiamento**. Reforma da cabana da estrada, porta x38, reboco de cal, chaminé, balcão de compotas e caixas sob a bancada. O teste flagrou a prévia antiga com os dois avatares. Corrigida a chave da obra em projetos_propriedade.json. [Prévia e entrega](atelies92/projeto.png) · [Serviço aberto por A](atelies92/balcao.png). A frente ocupa as duas células 45 e 46 da linha 9. O serviço continua externo. Falta criar uma quarta sala caminhável. Três interiores receberam arte nova sobre as plantas existentes.
+- **Beneficiamento**. Reforma da cabana da estrada, porta x38, reboco de cal, chaminé, balcão de compotas e caixas sob a bancada. O teste flagrou a prévia antiga com os dois avatares. Corrigida a chave da obra em projetos_propriedade.json. [Prévia e entrega](atelies92/projeto.png) · [Serviço aberto por A](atelies92/balcao.png). A frente ocupa as duas células 45 e 46 da linha 9. O balcão continua disponível. Após a reforma também se pode entrar.
+
+## Da cabana à Casa de Beneficiamento
+
+[Percurso em movimento](atelies92/conservas/percurso.mp4) · [Veneziana fechada e junco exposto](atelies92/conservas/veneziana.png)
+
+![Sala de Beneficiamento](atelies92/conservas/feminino_sala_dia.png)
+![Produto pronto](atelies92/conservas/masculino_pronto.png)
+
+| Rota | Balcão externo | Sala | Em produção | Noite | Retirada |
+|---|---|---|---|---|---|
+| [História](atelies92/conservas/feminino.csv) | [A](atelies92/conservas/feminino_balcao.png) | [Entrar](atelies92/conservas/feminino_sala_dia.png) | [Tacho](atelies92/conservas/feminino_preparo.png) | [Luz](atelies92/conservas/feminino_sala_noite.png) | [Fubá](atelies92/conservas/feminino_pronto.png) |
+| [Vida livre](atelies92/conservas/masculino.csv) | Testado | [Entrar](atelies92/conservas/masculino_sala_dia.png) | [Tacho](atelies92/conservas/masculino_preparo.png) | [Luz](atelies92/conservas/masculino_sala_noite.png) | [Fubá](atelies92/conservas/masculino_pronto.png) |
+
+Na v91 e em e0085fdf só existia o serviço ao ar livre. Não havia um interior anterior para fotografar. A nova planta de 16 × 11 células tem duas bancadas, um vão contínuo para o anexo de retirada e uma saída dupla. A faixa escura que cortava o piso durante o ensaio saiu. O botão de processamento agora aguarda o fim do toque para reconstruir a lista. A veneziana da Secagem libera a vista das fibras. A iluminação da Secagem e da Tinturaria usa as novas dimensões. Os 32 pares foram recompostos com as mesmas câmeras.
+
+No teste, as duas carreiras começam com obra pronta e recebem três milhos para isolar o serviço. Toque na parte alta da porta, nas duas bancadas e no posto lateral. Um toque distante aproxima e o próximo abre. Duas reaberturas pelo título, antes e depois de recolher os dois fubás, preservam a fila e o estoque. Dia e hora controlados. O vídeo tem 326 quadros a 20 Hz de simulação, com cortes de menu e avanço controlado do relógio. A prova do salão em tools/qa_atelies.gd cobre os quatro produtos, as duas posições de cada lote e a recusa de saves sem obra ou fora do piso.
+
+O primeiro vídeo abaixo documenta e0085fdf, antes da correção de luz e da veneziana.
 
 [Filme](atelies92/visita.mp4) de 30,65 s, 613 quadros do Godot a 20 Hz. Uma coluna preta à direita completa a largura par do vídeo sem ampliar pixels. São seis tomadas com início controlado. Libélula na Nascente, nectarínia na Mata, mariposa na Vila à noite e andorinha no Litoral ocupam 84 quadros cada. Aos 16,8 s a protagonista caminha do Trançado até Kanto pela ponte. Aos 25,75 s retorna à Secagem à noite. [Limites das tomadas de caminhada](atelies92/trechos.csv). O guia caminha na célula diante da porta, um passo ao sul da soleira. Usar a própria soleira como destino automático falhou na primeira gravação porque ela requer interação explícita.
 
@@ -74,6 +92,7 @@ Foram lidas como dados as 1.019 Texture2D Android XNB com LZ4. As dimensões fí
 
 | Fonte | Leitura | Decisão aplicada |
 |---|---|---|
+| Buildings/Mill e recortes de Maps/townInterior, Maps/walls_and_floors e TileSheets/furniture_2 | Espessura de balcões, recuo do piso e leitura lateral de utensílios. | Na sala nova, potes, pratos de cobre e balança têm espaços próprios. O estoque em andamento e os quatro produtos ocupam camadas separadas do piso. |
 | Buildings/Beach Cabin, Plank Cabin, Stone Cabin, Shed, Coop, Barn, Well e trecho de houses | Nas cabanas, 256 × 128 contêm três frentes de 80 × 112. Há margens transparentes e partes separadas para acesso nos abrigos. Telhas com quinas e sombras internas mais suaves que a silhueta. | Comparar a porta e o volume útil com casa_d. Preservar quatro arquivos com pivôs próprios, dar apoio ao lanternim, juntas coloridas às telhas, sombra sob o balcão e sob a palha da varanda. |
 | Maps/farmhouse_tiles e trecho de TileSheets/furniture | Parede, quina de piso e objetos têm módulos distintos. O objeto tem frente, tampo e sombra de apoio. | Pisos de tamarindo, ripas drenantes e lajota separam as salas. Bancada de semear com utensílio, corda na parede e objetos distintos no nicho. Estados sobrepostos ao equipamento, sem mudar os obstáculos. |
 | Maps/spring, summer, fall e winter_outdoorsTileSheet, recortes de 400 px da área útil | Bordas fragmentadas e transformação do volume e da folhagem com o clima. | Oito posições com porte, folhas, sementes e cobertura distintos. Troca de textura ao mudar a estação, sem multiplicar o número de instâncias. |
@@ -83,11 +102,11 @@ Foram lidas como dados as 1.019 Texture2D Android XNB com LZ4. As dimensões fí
 
 Também foram vistas as 83 referências de cena em prancha. Em tamanho original foram abertas 01, 04, 07, 37, 41, 51, 75, 78 e 83 para esquadrias, entrada, expressões, setores, circulação e volumes. A referência de traço local é casa_d e interior_casa_d. Houve correção de sufixo duplicado no leitor temporário de comparação e nova montagem das quatro pranchas privadas. Sem importar as imagens de referência no projeto.
 
-**Alcance do inventário.** A tabela associa os 254 PNGs locais a 33 referências por função, incluindo associações históricas feitas nesta revisão. Restam 1.004 entradas visuais únicas sem associação. O catálogo inclui folhas de dados, objetos e elementos sem equivalente obrigatório na ilha. Os demais registros e trechos sem inspeção visual servem só como índice de cobertura. O conjunto de 254 arquivos preserva integralmente os 176 anteriores. Não há certificação de uso individual de todos os 176. Faltam pelo menos 2.746 desenhos para a meta de 3.000 aplicados. Os 16 quadros das quatro animações contam como quatro arquivos.
+**Alcance do inventário.** A tabela associa os 261 PNGs locais a 35 referências por função, incluindo associações históricas feitas nesta revisão. Restam 1.002 entradas visuais únicas sem associação. O catálogo inclui folhas de dados, objetos e elementos sem equivalente obrigatório na ilha. Os demais registros e trechos sem inspeção visual servem só como índice de cobertura. O conjunto de 261 arquivos preserva integralmente os 176 anteriores. Não há certificação de uso individual de todos os 176. Faltam pelo menos 2.739 desenhos para a meta de 3.000 aplicados. Os 16 quadros das quatro animações contam como quatro arquivos.
 
 ## Provas e limites
 
-- Godot desktop 4.6.3 com vídeo em janela virtual e lógica em execução sem janela. Dez rotas, dois sentidos, dois protagonistas e dois controles deram 80 travessias com 32 recargas. Sul com 50 destinos. Soleiras de 18 salas, 148 trocas e seis recusas esperadas. Teste de propriedade com 20 alvos e 24 trocas. Nove interiores de dia e à noite por protagonista.
+- Godot desktop 4.6.3 com vídeo em janela virtual e lógica em execução sem janela. Dez rotas, dois sentidos, dois protagonistas e dois controles deram 80 travessias com 32 recargas. Sul com 50 destinos. Soleiras de 19 salas, 156 trocas e seis recusas esperadas. Teste de propriedade com 20 alvos e 24 trocas. Nove interiores de dia e à noite por protagonista.
 - Limites da Enseada com 14 casos válidos, 114 recusas e oito retomadas. Prova de ponte, Bako e Kanto nos dois avatares. São percursos instrumentados, não uma sessão livre com uma pessoa.
 - 110 verificações de estado animal, 47 idades de horta, 37 ícones da feira, 45 copas em 295 posições. Quatro portas, 32 floradas e quatro visitantes verificados por tools/qa_atelies.gd. Procedência, escala, contorno, inventário e fila passaram localmente.
 - Para reproduzir, importar godot no Godot 4.6.3. Usar pastas de save isoladas em XDG_DATA_HOME. As provas tools/vistas_atelies.gd, vistas_beneficio_92.gd, vistas_estacoes_92.gd e filme_atelies.gd recebem OITO_OUT. painel_atelies.gd recebe M10_OUT. Resolução 585 × 270, ROTA_AVATAR=feminino, ROTA_CONTROLE=analogico e --fixed-fps 20. Rotas de jogo em tools/qa_rotas_oito.sh, qa_fibras.sh e rota_tinturaria.gd.

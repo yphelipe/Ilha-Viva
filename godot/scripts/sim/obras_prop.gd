@@ -10,6 +10,28 @@ const ESTADOS := ["andamento", "pronta"]
 const MATERIAIS := ["madeira", "pedra"]
 static var _cache: Dictionary = {}
 
+# As duas bancadas dão acesso à mesma fila da fachada. O anexo começa
+# um degrau abaixo do salão e termina antes da saída, sem criar um atalho.
+const SALA := {
+	"nome":"Casa de Beneficiamento", "w":16, "h":11, "fora":[46,10],
+	"spawn":[7,9],"saida":[[6,10],[7,10]],"abre":0,"fecha":1600,
+	"arte":"sprites/r92_conservas_sala",
+	"rows":["################","################","################","################",
+		"#fffffffff######","#ffffffffffffff#","#ffffffffffffff#","#ffffffffffffff#",
+		"#ffffffffffffff#","#fffffffff######","######ff########"],
+	"objetos":[
+		{"id":"pilao","x":2,"y":4,"bloqueia":[[0,0],[1,0],[2,0]]},
+		{"id":"caçarola","x":6,"y":4,"bloqueia":[[0,0],[1,0],[2,0]]},
+		{"id":"expedicao","x":11,"y":5,"bloqueia":[[0,0],[1,0],[2,0]]}],
+	"gatilhos":[{"tipo":"beneficio","cells":[[2,4],[3,4],[4,4],[6,4],[7,4],[8,4],[11,5],[12,5],[13,5]]}]
+}
+
+static func alvo_bancada(c:Vector2i)->Vector2i:
+	for obj in SALA.objetos:
+		if c.x>=obj.x and c.x<obj.x+obj.bloqueia.size() and c.y>=obj.y-1 and c.y<=obj.y:
+			return Vector2i(c.x,obj.y)
+	return Vector2i(-1,-1)
+
 static func dados() -> Dictionary:
 	if _cache.is_empty():
 		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMINHO))
@@ -353,11 +375,8 @@ static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
 	var r: Dictionary = receitas().get(rid, {})
 	if r.is_empty():
 		return "receita_desconhecida"
-	if not pronta(s.obras, "reforma_cabana"):
-		return "casa_fechada"
-	var g: Dictionary = s.lay.gatilho(s.alvo())
-	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
-		return "longe_da_maquina"
+	var acesso:=ben_acesso(s)
+	if acesso!="": return acesso
 	if s.beneficio.size() + int(lotes) > capacidade_beneficio():
 		return "maquina_cheia"
 	for k in r.ing.keys():
@@ -370,7 +389,10 @@ static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
 static func ben_acesso(s: Object) -> String:
 	if not pronta(s.obras, "reforma_cabana"):
 		return "casa_fechada"
-	if s.loc != "fazenda" or String(s.lay.gatilho(s.alvo()).get("tipo","")) != "beneficio" or not s._pe_livre(s.pos):
+	if not s._pe_livre(s.pos): return "longe_da_maquina"
+	if s.loc=="beneficiamento":
+		if s.lay.sala_gatilho(s.alvo(),s.loc)!="beneficio": return "longe_da_maquina"
+	elif s.loc!="fazenda" or s.lay.gatilho(s.alvo()).get("tipo","")!="beneficio":
 		return "longe_da_maquina"
 	return ""
 

@@ -1624,6 +1624,16 @@ func atualizar(dt: float) -> void:
 	margens.atualizar(sim,_hen_t)
 	_atualiza_galinhas(dt)
 	aviario.atualizar(sim,dt)
+	if sim.loc=="beneficiamento" and _salas_nodes.has(sim.loc):
+		for i in 2:
+			var carga:Sprite2D=_salas_nodes[sim.loc].get_node("Bancada"+str(i))
+			carga.visible=i<sim.beneficio.size()
+			if not carga.visible:continue
+			var lote:Dictionary=sim.beneficio[i]
+			var nome:String="preparo" if sim.day<int(lote.pronto) else lote.r
+			if carga.get_meta("produto","")!=nome:
+				carga.set_meta("produto",nome)
+				carga.texture=Art.tex("sprites/r92_conservas_"+nome)
 	if sim.loc=="fazenda": margem_lagoa.nadar(sim,_hen_t)
 	_atualiza_rebanho(dt)
 	_atualiza_moradores(dt)
@@ -1892,7 +1902,14 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
-		if exclusiva or loc in ["casa","aviario","farol","celeiro","estufa","tinturaria"]: fornada.iluminar(loc,sp,_moveis_nodes.get(loc,[]))
+		if exclusiva or loc in ["casa","aviario","farol","celeiro","estufa","tinturaria","beneficiamento"]: fornada.iluminar(loc,sp,_moveis_nodes.get(loc,[]))
+		if loc=="beneficiamento":
+			for i in 2:
+				var carga:=Sprite2D.new()
+				carga.centered=false
+				carga.name="Bancada"+str(i)
+				carga.position=Vector2(35+i*64,45)
+				no.add_child(carga)
 		if loc=="aviario": _moveis_nodes[loc]=aviario.montar(mundo)
 		if loc in rota.SALAS: _moveis_nodes[loc]=rota.instalar(mundo,loc)
 		if loc=="cura": _moveis_nodes[loc]=encosta_view.instalar(mundo)

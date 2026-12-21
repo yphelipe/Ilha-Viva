@@ -171,6 +171,17 @@ jobs:
             fi
             echo "::notice title=Fachadas $ROTA_AVATAR::25 capturas, seis visitas e seis retornos"
           done
+      - name: "Beneficiamento | Entrada, produção, retirada e retomadas por toque"
+        run: |
+          set -euo pipefail
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR XDG_DATA_HOME="$(mktemp -d)" OITO_OUT="$RUNNER_TEMP/conservas-$ROTA_AVATAR"
+            mkdir -p "$OITO_OUT"
+            timeout 180 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/vistas_beneficio_92.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            grep -q "^SALA_92_OK $ROTA_AVATAR 2 " "$OITO_OUT/qa.log"
+            grep -qx 'PREVIA_92_OK' "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:|ObjectDB instances leaked' "$OITO_OUT/qa.log"; then exit 1; fi
+          done
       - name: "M15 e M16 | Reposição de pesca e colheita nos 112 dias"
         run: |
           set -eo pipefail

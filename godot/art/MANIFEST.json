@@ -34581,6 +34581,76 @@
    "cost": 0,
    "status": "pendente_em_cena",
    "note": "Ficha de zebu • aguarda ração"
+  },
+  "sprites/r92_secagem_veneziana": {
+   "file": "godot/art/sprites/r92_secagem_veneziana.png",
+   "w": 27,
+   "h": 23,
+   "sha256": "de2691b44f1eec9400b4ab3c2da32cdf3da209212a06a2da553ff0459a5fbfbd",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Baia sem lote • veneziana de dupla folha e trinco"
+  },
+  "sprites/r92_conservas_sala": {
+   "file": "godot/art/sprites/r92_conservas_sala.png",
+   "w": 256,
+   "h": 176,
+   "sha256": "ba44d742bcc9126431c68534f0fd1337c3b63856fa9a6c0a17f6e7ae1b6c4385",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Beneficiamento • balcões, viga interrompida e expedição"
+  },
+  "sprites/r92_conservas_preparo": {
+   "file": "godot/art/sprites/r92_conservas_preparo.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "f1dc62b161e2d83c407fc4f6a16d695a3c77e038a23392783d3dc2747478f64a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bancada • preparo"
+  },
+  "sprites/r92_conservas_farinha": {
+   "file": "godot/art/sprites/r92_conservas_farinha.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "84eca96ad02b376141858323479f8dcba0dc3542a22bc4fd2b323b6e6625b126",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bancada • farinha"
+  },
+  "sprites/r92_conservas_fuba": {
+   "file": "godot/art/sprites/r92_conservas_fuba.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "ad3c65e607d06ccbf2be902b54555653a03cb89284348d43249f0d5bec4bbf8b",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bancada • fuba"
+  },
+  "sprites/r92_conservas_achard": {
+   "file": "godot/art/sprites/r92_conservas_achard.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "c91bc63288d050df2b35792b7ac5520ddd1605efc3f4ac05456890bea2c494c2",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bancada • achard"
+  },
+  "sprites/r92_conservas_queijo_fresco": {
+   "file": "godot/art/sprites/r92_conservas_queijo_fresco.png",
+   "w": 42,
+   "h": 20,
+   "sha256": "0600ef264dd84e00018d766696346d2687b080e81857df81a306d1ad02d9742d",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Bancada • queijo_fresco"
   }
  },
  "verificacao_mm27": {
