@@ -246,6 +246,69 @@ def barrel(x,y,bucket=False):
     line(x-4,y-h-2,x+2,y-h-2,sea[4] if bucket else straw)
 
 
+def vidro_vivo(x):
+    # Fundo em planos de luz, vegetação distante vista através da vidraça.
+    for y,c in [(10,"#8cd4cd"),(21,"#73bdbe"),(32,"#65aeb3"),(44,"#579b9c")]:
+        box(x+2,y,x+15,57,c)
+    r=Random(280+x)
+    for a in range(x+2,x+16):
+        h=48+int(4*((a//9)%3))-r.randrange(5)
+        line(a,h,a,57,"#4c9690")
+        line(a,h+5,a,57,"#39777a")
+        dot(a,h,"#86c6a0")
+    for t in (0,4,5):
+        line(x+3,26+t,x+14,15+t,"#aaead8")
+    line(x+2,10,x+2,57,"#326270")
+    line(x+3,10,x+15,10,sea[1])
+    line(x+3,11,x+15,11,sea[3])
+    line(x+3,56,x+15,56,sea[3])
+
+
+def cisterna():
+    # Base de pedra dentro das quatro células ocupadas (80..111,64..95).
+    box(80,70,111,95,deep)
+    for y in (71,83):
+        for x in (81,96):
+            box(x,y,x+13,y+10,"#756064")
+            line(x,y,x+13,y,"#c99a70")
+            line(x,y+1,x,y+9,"#98756b")
+    oval(82,82,110,94,deep)
+    oval(82,77,109,92,umber)
+    box(82,61,109,85,ink)
+    for i,c in enumerate((oak,pine,oak,cedar,cedar,umber)):
+        x=84+i*4
+        box(x,63,x+2,86,c)
+        line(x,78,x,83,straw if i<2 else oak)
+    for y in (68,81):
+        for i,c in enumerate((ink,zinc,slate,ink)):
+            line(82,y+i,88,y+i+3,c)
+            line(88,y+i+3,103,y+i+3,c)
+            line(103,y+i+3,109,y+i,c)
+        line(88,y+4,93,y+4,pearl)
+        dot(99,y+5,pearl)
+    oval(82,54,109,68,pine)
+    oval(84,56,107,66,umber)
+    oval(85,58,106,66,"#267481")
+    line(88,62,103,62,"#3eb3b5")
+    line(90,61,93,61,"#bdebd6")
+    line(96,64,101,64,sea[3])
+
+
+def folhagem(x,y,n):
+    r=Random(x)
+    for i in range(n):
+        a=x+r.randrange(-9,10)
+        b=y+r.randrange(-9,4)
+        line(x,y+3,a,b,leaf[1])
+        oval(a-2,b-2,a+2,b+2,leaf[1+i%2],leaf[0])
+        line(a-1,b-1,a,b-1,leaf[3])
+        dot(a-1,b,leaf[2])
+    for a,b in ((x-5,y-3),(x+3,y-7),(x+6,y)):
+        oval(a-2,b-2,a+2,b+2,"#ff8950","#9b3832")
+        dot(a,b,sun)
+        dot(a-1,b-1,"#ffeaae")
+
+
 def room(glass):
     w=224 if glass else 240
     start(w,160)
@@ -270,6 +333,7 @@ def room(glass):
     for x in range(10,w-12,17 if glass else 12):
         if glass:
             panes(x,7,x+16,60)
+            vidro_vivo(x)
         else:
             wood(x,7,x+12,60,True)
     wood(3,2,w-4,9)
@@ -289,7 +353,7 @@ def room(glass):
             sprig(x,24,x==43)
         wood(17,66,77,77)
         for x in range(25,74,14):pot(x,65)
-        barrel(95,89,True)
+        cisterna()
         for x in (17,145):
             box(x-1,85,x+62,129,deep)
             box(x,80,x+60,125,ink)
@@ -305,6 +369,15 @@ def room(glass):
             for j in (-4,4):line(x,9,x+j,y-6,umber)
             pot(x,y)
             sprig(x,y-8,x==167)
+        for x,y in ((130,30),(167,37),(196,30),(43,23)):
+            folhagem(x,y,14)
+        for x in (25,39,53,67):
+            sprig(x,58)
+        for x in (17,145):
+            for a in (x+2,x+58):
+                for b in (81,122):
+                    box(a-1,b-1,a+1,b+1,umber)
+                    dot(a,b,pearl)
         save("viveiro_vidro","Estufa. Bancada de cerâmica, cestos suspensos, seis pontos de plantio e dois leitos")
     else:
         for x in (99,120):
