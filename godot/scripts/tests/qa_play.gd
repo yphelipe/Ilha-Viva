@@ -163,7 +163,7 @@ func _morador_em(c: Vector2i) -> bool:
 			return true
 	return false
 var distancia_andada: float = 0.0
-func caminhar(c: Vector2i, local_final: String = "") -> bool:
+func caminhar(c: Vector2i, local_final: String = "", limite_passo: float = INF) -> bool:
 	var s: RefCounted = main.sim
 	var origem: String = s.loc
 	espera_morador = 0
@@ -202,9 +202,9 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 					break
 				var antes: Vector2 = s.pos
 				var dt: float = maxf(get_process_delta_time(), 0.001)
-				# O ensaio verifica o pé entre colisores a cada quadro. Em renderização
-				# lenta, comandar no máximo 1/4 de célula por amostra do analógico.
-				var passo := minf(d.length(), 4.0)
+				# Só o canteiro exige amostras de 1/4 de célula. Na estrada,
+				# manter a marcha normal para acompanhar a agenda da praça.
+				var passo := minf(d.length(), limite_passo)
 				main.touch.vetor = d.normalized() * minf(1.0, passo / (70.0 * dt))
 				await get_tree().process_frame
 				distancia_andada += antes.distance_to(s.pos)
@@ -294,7 +294,7 @@ func rodar(m: Node) -> void:
 	for fase in [["enxada", 0], ["sementes", 2], ["regador", 1]]:
 		for c in celulas:
 			var base: Vector2i = Vector2i(c.x, c.y - 1) if c.y == 12 else Vector2i(c.x, c.y + 1)
-			ok(await caminhar(base, "fazenda"), "anda ate %s para %s" % [str(base), fase[0]])
+			ok(await caminhar(base, "fazenda", 4.0), "anda ate %s para %s" % [str(base), fase[0]])
 			await virar("baixo" if c.y == 12 else "cima")
 			var r: Dictionary = await usar_ferramenta(fase[1])
 			if fase[0] == "enxada" and r.ok:
@@ -610,11 +610,15 @@ func mm03(sim: RefCounted) -> void:
 	var pt: Array = vizinha_livre(vz.celula("teo"))
 	ok(not pt.is_empty() and await caminhar(pt[0], "fazenda"), "anda ate o Teo com o peixe")
 	await virar(pt[1])
-	sim.minute = 11.5 * 60.0
+	var contato: Dictionary = sim.contexto()
+	print("QA_ALMOCO ", sim.hora_texto(), " jogador=", sim.celula(), " Teo=", vz.celula("teo"), " acao=", contato.tipo)
+	ok(contato.tipo == "conversar" and contato.get("morador","") == "teo", "chegou com o peixe antes da saída de Teo")
 	main._agir()
 	await quadros(4)
 	dlg = tela_com("_menu_presentes")
 	ok(dlg != null, "dialogo de novo")
+	if dlg == null:
+		return
 	var pts0: int = int(vz.amizades.teo.pontos)
 	dlg._menu_presentes()
 	await quadros(2)

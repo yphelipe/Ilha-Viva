@@ -83,4 +83,12 @@ Controles sem par duplicado. [Aviário de dia](redesenho2112/sala_aviario610.png
 - Rodar as provas específicas com Godot em janela 585 × 270, OpenGL, --fixed-fps 20, ROTA_AVATAR, OITO_OUT e M10_OUT apontando para pastas isoladas e XDG_DATA_HOME exclusivo. Ferramentas em tools/vistas_lar_2112.gd, vistas_obras_m13.gd, agenda_m17.gd, broa_2112.gd, cocho_2112.gd e visibilidade_mangue_2112.gd. OITO_FILME=1 grava a sequência da vazante.
 - A validação Android do PR usa emulador API 35 e APK ARM64. O resultado de abertura de a36e56fd vale só para a versão 85, 41.989.924 bytes. Consulte as execuções e o comentário do PR para a versão final. Sem medição no S23 físico.
 
+## Fechamento do percurso
+
+[Varanda → galinheiro → cocho → rampa → varanda](redesenho2112/entrada.mp4). Captura de desktop com a protagonista, 260 quadros a 20 Hz. A prova monta o cenário de oito vagas no início e segue por analógico e toques, sem reposicionamento até o fim. A parte alta da porta recebe o toque de entrada, a soleira continua reservada aos ovos. Os dois avatares voltaram ao ponto inicial e reabriram o save no jogo. O vídeo termina antes da recarga, registrada pela asserção de retorno em [entrada_2112.gd](../tools/entrada_2112.gd).
+
+No resgate da planta 88f246aa, os identificadores das duas salas novas precisavam voltar aos nomes antigos somente na cópia histórica. Mantido o hash original da planta. Teste de seis interiores com 1.696 movimentos, 172 posições migradas e zero falha.
+
+Na prova geral local em renderização por software, o limite de quatro pixels por comando atrasava a visita à praça. O intervalo curto agora só vale no canteiro medido. Na estrada o teste voltou ao analógico normal. Às 12h20 o jogador encontrou Teo na praça, presenteou com uma carpa e ganhou 45 pontos, sem voltar o relógio na interação. A correção é do condutor da prova, excluído do APK por scripts/tests/*. O pacote de e0a41f8b contém a última mudança do jogo.
+
 **Falta revisar** o restante das fachadas e interiores, os conjuntos completos de terreno por estação, retratos e marcha dos moradores, espécies de criação, demais itens e menus. As marcas de Amigos não substituem o trabalho de corpo e expressão. Os agrupamentos de chão são intervenções localizadas. Falta também o aceite visual da direção.

@@ -114,7 +114,7 @@ jobs:
         run: |
           set -euo pipefail
           trap 'echo "::error title=2112::Etapa $LINENO, saída $?"; grep -H -E "ERROR|^COCHO|^MANGUE|^BROA" "$RUNNER_TEMP"/*_2112/qa.log | tail -n 10 | sed "s/^/::notice title=2112::/"' ERR
-          for caso in visibilidade_mangue_2112 broa_2112 cocho_2112; do
+          for caso in visibilidade_mangue_2112 broa_2112 cocho_2112 entrada_2112; do
             export XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR=feminino
             export OITO_OUT="$RUNNER_TEMP/$caso" M10_OUT="$RUNNER_TEMP/$caso"
             mkdir -p "$OITO_OUT"
@@ -124,6 +124,7 @@ jobs:
           grep -q '^MANGUE_2112_OK feminino poses=4 ' "$RUNNER_TEMP/visibilidade_mangue_2112/qa.log"
           grep -qx 'BROA_2112_OK feminino' "$RUNNER_TEMP/broa_2112/qa.log"
           grep -qx 'COCHO_2112_OK feminino casos=10' "$RUNNER_TEMP/cocho_2112/qa.log"
+          grep -q '^ENTRADA_2112_OK feminino recargas=1 ' "$RUNNER_TEMP/entrada_2112/qa.log"
       - name: "Ofícios | Seis fachadas, entradas e saídas nas duas carreiras"
         run: |
           set -euo pipefail
