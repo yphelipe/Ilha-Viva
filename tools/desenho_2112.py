@@ -1188,6 +1188,179 @@ def garganta():
     save('travessia','Serra • tábuas apoiadas em ambas as margens')
 
 
+# Maps/springobjects.pt-BR: volumes curtos, contraste e luz no topo esquerdo.
+ITENS={"carpa":[28,16],"nabo":[22,22],"semente_tomate":[26,26],"racao":[18,22],"tomate":[28,28],"ovo":[16,20],"flor":[17,22],"bagre":[27,19],"omelete":[26,17],"ensopado":[24,22],"salada":[24,20],"truta_ervas":[28,20],"bolinho_bagre":[28,22],"sopa_tomate":[24,20],"adubo":[26,22],"caldo_peixe":[24,22],"molho_peixe":[20,28],"truta":[28,14],"milho":[22,27],"abobora":[26,26],"laranja":[23,24],"semente_abobora":[25,25],"semente_milho":[23,25],"mandioca":[28,28],"semente_mandioca":[25,25],"batata_doce":[23,25],"semente_batata_doce":[20,22],"galinha":[24,28],"madeira":[19,16],"pedra":[25,22],"farinha":[22,24],"fuba":[19,23],"achard":[17,26],"leite":[14,25],"aloe":[15,23],"queijo_fresco":[22,20],"semente_nabo":[24,24]}
+
+def feira_ilha():
+    def pal(s):return ['#'+c for c in s.split()]
+    milk=pal('493242 9a6870 d5a686 ffe4b3 fff9de')
+    red=pal('421e30 8d2633 ce382a f37337 ffca63')
+    gold=pal('51232a a64a1c e58d1e ffd34e fff4ad')
+    violet=pal('301835 642855 a8486c e3838a fbc5ae')
+    jade=pal('132631 185548 29985e 8dd244 dbf176')
+    lake=pal('221c36 35446a 468caf 79dccc d9f7ef')
+    nut=[deep,umber,cedar,pine,straw]
+    def roundel(x,y,u,v,p):
+        oval(x,y,u,v,p[1],p[0])
+        oval(x+1,y+1,u-1,v-2,p[2],p[2])
+        oval(x+2,y+1,(x+u)//2+1,(y+v)//2,p[3],p[3])
+        line(x+2,y+3,x+3,y+2,p[4])
+    def sprig(x,y,k=1):
+        for s in [-1,1]:
+            d.polygon([(x,y),(x+s*2,y-4),(x+s*5,y-5),(x+s*4,y-1)],jade[2],jade[0])
+            line(x+s,y-1,x+s*4,y-4,jade[3])
+        line(x,y,x+k,y-6,jade[1])
+    def fish(x,y,w,p):
+        d.polygon([(x,y),(x+w-2,y-4),(x+w-4,y),(x+w-2,y+4),(x+4,y+2)],p[2],ink)
+        d.polygon([(x+4,y-2),(x+8,y-6),(x+12,y-6),(x+14,y-1)],p[1],ink)
+        roundel(x,y-4,x+w-7,y+5,p)
+        line(x+4,y+3,x+w-12,y+3,milk[3])
+        for j in range(8,w-10,3):
+            line(x+j,y-2,x+j+1,y,p[1])
+        oval(x+2,y-2,x+5,y+1,ink,ink)
+        dot(x+3,y-2,milk[4])
+        d.polygon([(x+7,y),(x+12,y+1),(x+10,y+4)],p[3],p[0])
+    for n,(w,h) in ITENS.items():
+        start(w,h)
+        x=w//2
+        y=h//2
+        b=h-2
+        r=Random(n)
+        if n in ('carpa','bagre','truta'):
+            fish(1,y,w-1,{'carpa':gold,'bagre':[ink,iron,slate,zinc,pearl],'truta':lake}[n])
+            if n=='bagre':
+                for j in [2,5]:line(4,y+2,j-2,b,deep)
+            if n=='truta':line(9,y,18,y+1,violet[3])
+        elif n.startswith('semente_'):
+            fruit=n[8:]
+            p=dict(tomate=red,nabo=milk,abobora=[deep,clay[2],pine,straw,sun],milho=gold,mandioca=nut,batata_doce=violet)[fruit]
+            wood(2,2,w-3,b,True)
+            box(4,5,w-5,b-2,milk[3])
+            box(3,3,w-4,5,p[1])
+            line(4,3,w-5,3,p[3])
+            for u in range(5,w-4,3):dot(u,b-1,straw)
+            line(5,6,w-6,6,straw)
+            for u in range(5,w-4,3):dot(u,4,milk[3])
+            if fruit=='milho':
+                roundel(x-3,y-4,x+3,y+5,gold)
+                for k in [-1,1]:
+                    line(x,y+5,x+k*5,y,jade[1])
+                    line(x+k,y+4,x+k*4,y+1,jade[3])
+            elif fruit=='abobora':
+                for u in [-3,3,0]:roundel(x+u-3,y-1,x+u+3,y+5,p)
+                line(x,y-2,x+1,y-4,jade[1])
+            elif fruit in ('mandioca','batata_doce'):
+                d.line((x+3,y-2,x-3,y+4),p[0],6)
+                d.line((x+3,y-2,x-3,y+4),p[2],4)
+                line(x+1,y-2,x-3,y+2,p[3])
+                oval(x+1,y-4,x+5,y,p[3] if fruit=='batata_doce' else milk[3],p[0])
+            else:
+                roundel(x-4,y-1,x+4,y+6,p)
+                sprig(x,y)
+            if fruit=='milho':
+                for j in range(3):line(x-2+j*2,y+1,x-2+j*2,y+4,oak)
+            if fruit=='abobora':
+                for j in [-2,2]:line(x+j,y+1,x+j,y+5,clay[1])
+        elif n in ('racao','adubo','farinha','fuba'):
+            p=dict(racao=nut,adubo=jade,farinha=milk,fuba=gold)[n]
+            roundel(1,6,w-2,b,[deep,cedar,oak,straw,sun])
+            d.polygon([(x-4,7),(x-6,2),(x-1,3),(x+4,1),(x+5,4),(x+3,8)],straw,deep)
+            box(x-4,6,x+4,7,p[0])
+            line(x-3,6,x+2,6,p[2])
+            oval(x-5,10,x+5,b-2,p[3],p[0])
+            if n=='adubo':sprig(x,b-3)
+            else:
+                for u in (-2,0,2):line(x+u,13+abs(u),x+u+1,12+abs(u),cedar)
+        elif n in ('leite','molho_peixe','achard'):
+            p=dict(leite=milk,achard=gold,molho_peixe=nut)[n]
+            box(x-3,2,x+3,10,deep);box(x-2,3,x+2,10,p[3])
+            roundel(1,7,w-2,b,lake)
+            box(3,11,w-4,b-3,p[2])
+            box(4,11,x,b-4,p[3])
+            line(3,10,3,b-5,milk[4])
+            box(x-4,1,x+4,5,deep);box(x-3,2,x+3,4,red[2] if n!='achard' else jade[2])
+            line(x-3,2,x+1,2,straw)
+            if n=='achard':
+                for j in range(9):line(r.randrange(5,12),12+j,r.randrange(5,12),13+j,r.choice([jade[1],red[2],gold[3]]))
+            if n=='molho_peixe':oval(5,14,14,19,straw,deep);dot(7,16,ink)
+        elif n in ('ensopado','salada','sopa_tomate','caldo_peixe','omelete','truta_ervas','bolinho_bagre'):
+            oval(1,5,w-2,b,lake[1],ink)
+            oval(1,3,w-2,b-3,milk[4],lake[0])
+            oval(3,5,w-4,b-5,dict(ensopado=oak,caldo_peixe=gold[2],sopa_tomate=red[2],salada=jade[2]).get(n,milk[2]),milk[1])
+            if n=='truta_ervas':fish(4,10,20,lake);sprig(19,8)
+            elif n=='omelete':
+                d.polygon([(4,9),(9,4),(17,4),(22,9),(14,12),(6,12)],gold[3],gold[1]);line(7,8,13,5,sun)
+                for i in [9,12,15]:dot(i,9,jade[1])
+            elif n=='bolinho_bagre':
+                for a,t in [(9,7),(18,8),(13,12)]:roundel(a-4,t-4,a+4,t+3,[deep,umber,oak,pine,straw])
+            elif n=='sopa_tomate':
+                d.arc((6,6,16,11),10,280,milk[4]);sprig(16,8)
+            else:
+                for i in range(12):
+                    a=r.randint(6,w-7);t=r.randint(6,b-6)
+                    oval(a-2,t-2,a+1,t+1,r.choice([jade[3],milk[3],red[3],gold[3]]),jade[1] if n=='salada' else cedar)
+                if n=='salada':sprig(9,7);sprig(16,8)
+                if n=='caldo_peixe':line(7,7,14,9,milk[4]);dot(12,8,ink)
+        elif n in ('abobora','tomate','laranja','nabo'):
+            p=dict(abobora=gold,tomate=red,laranja=gold,nabo=milk)[n]
+            if n=='abobora':
+                for j in (-5,5,0):roundel(x+j-6,7,x+j+6,b-abs(j)//3,p)
+            else:roundel(2,6,w-3,b-1,p)
+            sprig(x,7)
+            if n in ('tomate','laranja','abobora'):
+                line(x-6,11,x-4,9,milk[4])
+                dot(x-6,12,milk[3])
+                for a in range(-4,5,2):dot(x+a,b-3,red[1] if n=='tomate' else gold[1])
+            if n=='nabo':line(x,b-2,x+1,b,milk[1])
+            if n=='laranja':
+                for u,t in [(13,14),(17,11),(15,17)]:dot(u,t,oak)
+        elif n=='milho':
+            roundel(5,2,17,b,gold)
+            for j in range(6,20,3):
+                for u in (8,11,14):line(u,j,u+1,j,gold[1]);dot(u,j-1,sun)
+            for s in [-1,1]:
+                d.polygon([(x,b),(x+s*9,11),(x+s*8,22),(x+s*3,b)],jade[2],jade[0])
+                line(x+s*3,b-3,x+s*7,17,jade[3])
+        elif n in ('mandioca','batata_doce'):
+            p=nut if n=='mandioca' else violet
+            for j in (0,6):
+                a=x-1+j;t=5+j//2
+                for l,col in [(10,p[0]),(8,p[2]),(4,p[3])]:
+                    d.line([(a,t),(a-4,t+7),(a-5,b-4)],col,l)
+                oval(a-4,t-3,a+3,t+3,milk[3] if n=='mandioca' else p[2],p[0])
+                for i in range(3):line(a-i-3,t+5+i*3,a-i-1,t+6+i*3,p[1])
+        elif n=='ovo':roundel(2,1,w-3,b,milk)
+        elif n=='galinha':
+            roundel(2,10,21,24,milk);roundel(7,4,21,17,milk)
+            for u in (10,14,17):oval(u-2,1,u+2,6,red[2],red[0])
+            d.polygon([(19,10),(23,12),(19,14)],gold[3],deep)
+            oval(14,8,16,10,ink,ink);dot(14,8,sun)
+            oval(4,14,12,20,milk[3],milk[1])
+            for u in (8,14):line(u,24,u+2,26,oak)
+        elif n=='madeira':
+            for i in range(1):
+                u=5+(i%2)*9;t=b-4-i*4
+                d.line((u,t,u+7,t-6),deep,10);d.line((u,t,u+7,t-6),cedar,8)
+                line(u,t-3,u+6,t-9,pine);oval(u-4,t-4,u+4,t+4,straw,deep);oval(u-2,t-2,u+2,t+2,pine,cedar)
+        elif n=='flor':
+            line(x,6,x,b,jade[1]);sprig(x,b-2)
+            for a,t in [(8,4),(4,7),(12,7),(6,10),(10,10)]:roundel(a-3,t-3,a+3,t+3,violet)
+            oval(6,5,10,9,gold[3],gold[1])
+        elif n=='aloe':
+            for j in [-6,5,-3,3,0]:
+                t=2+abs(j)*2
+                d.polygon([(x-2,b),(x+j,t),(x+3,b-2)],jade[2],jade[0]);line(x,b-2,x+j,t+2,jade[3])
+        elif n=='queijo_fresco':
+            d.polygon([(2,9),(14,3),(20,6),(20,15),(3,18)],milk[2],deep)
+            d.polygon([(2,9),(14,3),(20,6),(12,11)],milk[4],milk[1]);line(12,11,12,16,milk[1]);dot(7,13,milk[1])
+        elif n=='pedra':
+            d.polygon([(1,14),(6,5),(14,2),(22,9),(23,17),(13,20),(3,18)],slate,ink)
+            d.polygon([(2,14),(6,6),(14,3),(19,8),(10,13)],zinc,iron)
+            line(6,7,13,4,pearl);line(10,13,12,18,iron)
+        else: raise ValueError(n)
+        save('feira_'+n,'Inventário • '+n.replace('_',' ')+' • dimensão original')
+
+
 def publish():
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
@@ -1208,4 +1381,5 @@ if __name__=="__main__":
     paisagens_ilha()
     copas()
     garganta()
+    feira_ilha()
     publish()

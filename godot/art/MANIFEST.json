@@ -1,6 +1,376 @@
 {
  "schema": 1,
  "assets": {
+  "sprites/r21_feira_carpa": {
+   "file": "godot/art/sprites/r21_feira_carpa.png",
+   "w": 28,
+   "h": 16,
+   "sha256": "815e9401c7f7059007c1d0ec7a16080404bdcaef6c3e0b5be9f1b182f4804637",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • carpa • dimensão original"
+  },
+  "sprites/r21_feira_nabo": {
+   "file": "godot/art/sprites/r21_feira_nabo.png",
+   "w": 22,
+   "h": 22,
+   "sha256": "0ada437fe41a71a67e4d18cdedf4fbfca8b4d682557e979f806a575fa0bcfd49",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • nabo • dimensão original"
+  },
+  "sprites/r21_feira_semente_tomate": {
+   "file": "godot/art/sprites/r21_feira_semente_tomate.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "a9866f023d5a56123941c1b770056f0c4c229cdd687f290257a962d785ccc045",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente tomate • dimensão original"
+  },
+  "sprites/r21_feira_racao": {
+   "file": "godot/art/sprites/r21_feira_racao.png",
+   "w": 18,
+   "h": 22,
+   "sha256": "4c683e481154c77c2fc1fa5cc1e5958709e7c5d5f0f3409707d2b96d7f6aa306",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • racao • dimensão original"
+  },
+  "sprites/r21_feira_tomate": {
+   "file": "godot/art/sprites/r21_feira_tomate.png",
+   "w": 28,
+   "h": 28,
+   "sha256": "d60ae0bd79a6fd31e4b8ef0e3f2384eba6a6c07af0f6c218e8e6f95d94ebb69c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • tomate • dimensão original"
+  },
+  "sprites/r21_feira_ovo": {
+   "file": "godot/art/sprites/r21_feira_ovo.png",
+   "w": 16,
+   "h": 20,
+   "sha256": "94813c76d3a20708c1881e8620491637e9b853f239a719c4ad7e77f2da91edf6",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • ovo • dimensão original"
+  },
+  "sprites/r21_feira_flor": {
+   "file": "godot/art/sprites/r21_feira_flor.png",
+   "w": 17,
+   "h": 22,
+   "sha256": "a914f638a7d1ba46d723b56d847594192b02a9920963cff2f8acfedf353c564c",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • flor • dimensão original"
+  },
+  "sprites/r21_feira_bagre": {
+   "file": "godot/art/sprites/r21_feira_bagre.png",
+   "w": 27,
+   "h": 19,
+   "sha256": "347209bb72ff290cc58d4f5fc09029266e59adcf2de1b3bfcc2751d10eb18ad3",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • bagre • dimensão original"
+  },
+  "sprites/r21_feira_omelete": {
+   "file": "godot/art/sprites/r21_feira_omelete.png",
+   "w": 26,
+   "h": 17,
+   "sha256": "8bc504cc41f6b5deb4e6aaa510bf441b3685f86b9e76bed06fa9265175f00528",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • omelete • dimensão original"
+  },
+  "sprites/r21_feira_ensopado": {
+   "file": "godot/art/sprites/r21_feira_ensopado.png",
+   "w": 24,
+   "h": 22,
+   "sha256": "f3ca424ee276df3b3ae860369e1075c1d67e738f83d2dcb650d3a545e844ad93",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • ensopado • dimensão original"
+  },
+  "sprites/r21_feira_salada": {
+   "file": "godot/art/sprites/r21_feira_salada.png",
+   "w": 24,
+   "h": 20,
+   "sha256": "63a0653d9c8eddcf14c52d6516063b08bd50ef11f916980fd6dfabb4aaef6fbb",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • salada • dimensão original"
+  },
+  "sprites/r21_feira_truta_ervas": {
+   "file": "godot/art/sprites/r21_feira_truta_ervas.png",
+   "w": 28,
+   "h": 20,
+   "sha256": "8633b85098b36376e67f02dd252dac789821ed2cce7debbda06cdcef8c593021",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • truta ervas • dimensão original"
+  },
+  "sprites/r21_feira_bolinho_bagre": {
+   "file": "godot/art/sprites/r21_feira_bolinho_bagre.png",
+   "w": 28,
+   "h": 22,
+   "sha256": "25861372024d9dba8e3e370a9e15f1a210ee225ad7f56aee2fe43516682067a6",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • bolinho bagre • dimensão original"
+  },
+  "sprites/r21_feira_sopa_tomate": {
+   "file": "godot/art/sprites/r21_feira_sopa_tomate.png",
+   "w": 24,
+   "h": 20,
+   "sha256": "dc6db2089331975c7f9991651fe29f45e75205711101d90941cc1a7eba098e3b",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • sopa tomate • dimensão original"
+  },
+  "sprites/r21_feira_adubo": {
+   "file": "godot/art/sprites/r21_feira_adubo.png",
+   "w": 26,
+   "h": 22,
+   "sha256": "89e14cc0a5feb80945571e6510e45ea04a484c2baf660024d847e85c0a14c9ed",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • adubo • dimensão original"
+  },
+  "sprites/r21_feira_caldo_peixe": {
+   "file": "godot/art/sprites/r21_feira_caldo_peixe.png",
+   "w": 24,
+   "h": 22,
+   "sha256": "9faf88afb6a0907c75d455e6131d96ca7f75fa58e5bf32a87f001d71e56a1f71",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • caldo peixe • dimensão original"
+  },
+  "sprites/r21_feira_molho_peixe": {
+   "file": "godot/art/sprites/r21_feira_molho_peixe.png",
+   "w": 20,
+   "h": 28,
+   "sha256": "897415569131d8b48301379681b8438b901a91a32df2ec35d674a493b9e28324",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • molho peixe • dimensão original"
+  },
+  "sprites/r21_feira_truta": {
+   "file": "godot/art/sprites/r21_feira_truta.png",
+   "w": 28,
+   "h": 14,
+   "sha256": "ca70a36c7fe0e1c9ba63613479ee4a3bc04100a5d917313675827a3de69d9e38",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • truta • dimensão original"
+  },
+  "sprites/r21_feira_milho": {
+   "file": "godot/art/sprites/r21_feira_milho.png",
+   "w": 22,
+   "h": 27,
+   "sha256": "5e2b8216d80759fbd244cd50cfe1fdfa77212efc82efe9a31c6ad7157d49a02b",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • milho • dimensão original"
+  },
+  "sprites/r21_feira_abobora": {
+   "file": "godot/art/sprites/r21_feira_abobora.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "82708b4be53ecc85a828267b7b78a801aaf8fe86efcaebdabb417b15ba2df2a9",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • abobora • dimensão original"
+  },
+  "sprites/r21_feira_laranja": {
+   "file": "godot/art/sprites/r21_feira_laranja.png",
+   "w": 23,
+   "h": 24,
+   "sha256": "3bfbfa3bdffb4de133681865c197283ad98a2fde7e1154763d6b98d0d8078475",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • laranja • dimensão original"
+  },
+  "sprites/r21_feira_semente_abobora": {
+   "file": "godot/art/sprites/r21_feira_semente_abobora.png",
+   "w": 25,
+   "h": 25,
+   "sha256": "c93fadc347905df05f91221440e6b9f097674fa39f83495e332f6812669ea486",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente abobora • dimensão original"
+  },
+  "sprites/r21_feira_semente_milho": {
+   "file": "godot/art/sprites/r21_feira_semente_milho.png",
+   "w": 23,
+   "h": 25,
+   "sha256": "bd1f5c42f80728f66e71ee90f798512411af283cc830c0eed1d80cca3b3a9179",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente milho • dimensão original"
+  },
+  "sprites/r21_feira_mandioca": {
+   "file": "godot/art/sprites/r21_feira_mandioca.png",
+   "w": 28,
+   "h": 28,
+   "sha256": "8aea55e2d41302b92f881875eb1393ddeeb548398750e1d400e84aebc95d3a00",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • mandioca • dimensão original"
+  },
+  "sprites/r21_feira_semente_mandioca": {
+   "file": "godot/art/sprites/r21_feira_semente_mandioca.png",
+   "w": 25,
+   "h": 25,
+   "sha256": "3fbd1984dd7fee952b1f8751b87bd7f7fb84bd22cda708af1462f9fd03db8d19",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente mandioca • dimensão original"
+  },
+  "sprites/r21_feira_batata_doce": {
+   "file": "godot/art/sprites/r21_feira_batata_doce.png",
+   "w": 23,
+   "h": 25,
+   "sha256": "63485b41752e28d75381b7b9ceb2e2b67b6e74f54f9f5bc3deb16bfcc061c600",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • batata doce • dimensão original"
+  },
+  "sprites/r21_feira_semente_batata_doce": {
+   "file": "godot/art/sprites/r21_feira_semente_batata_doce.png",
+   "w": 20,
+   "h": 22,
+   "sha256": "706898ca3a6d84f3d9f21146ad43da057ccd97dc69f54a71061adfb7700f9d07",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente batata doce • dimensão original"
+  },
+  "sprites/r21_feira_galinha": {
+   "file": "godot/art/sprites/r21_feira_galinha.png",
+   "w": 24,
+   "h": 28,
+   "sha256": "55fd278b7121cdcb063699bd73faa5af5404ec9616f2d72e8225c5476ecbdd8a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • galinha • dimensão original"
+  },
+  "sprites/r21_feira_madeira": {
+   "file": "godot/art/sprites/r21_feira_madeira.png",
+   "w": 19,
+   "h": 16,
+   "sha256": "8aa5b0bb691d75efa1157dffd4917a697627ea68e9b4fc0196e3e8ca6e5e2c94",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • madeira • dimensão original"
+  },
+  "sprites/r21_feira_pedra": {
+   "file": "godot/art/sprites/r21_feira_pedra.png",
+   "w": 25,
+   "h": 22,
+   "sha256": "bcf40b612ec7e57812f4a35bc790c0cb94c0f86c5438bdb6015ae439e90d5c30",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • pedra • dimensão original"
+  },
+  "sprites/r21_feira_farinha": {
+   "file": "godot/art/sprites/r21_feira_farinha.png",
+   "w": 22,
+   "h": 24,
+   "sha256": "e5fb9e9f381db4575b259f69c5ce3a400570b5a0d28530dbef307692ca30d2d1",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • farinha • dimensão original"
+  },
+  "sprites/r21_feira_fuba": {
+   "file": "godot/art/sprites/r21_feira_fuba.png",
+   "w": 19,
+   "h": 23,
+   "sha256": "25c0c251418af37b1347ed16bec591f2d713dbd340c541ea6fb346d22460596a",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • fuba • dimensão original"
+  },
+  "sprites/r21_feira_achard": {
+   "file": "godot/art/sprites/r21_feira_achard.png",
+   "w": 17,
+   "h": 26,
+   "sha256": "ac07afb0f87d8c4b297770d94a10ae282322f1e422c27cf32a53ef625227faca",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • achard • dimensão original"
+  },
+  "sprites/r21_feira_leite": {
+   "file": "godot/art/sprites/r21_feira_leite.png",
+   "w": 14,
+   "h": 25,
+   "sha256": "03a0b158d36269154380a270ca585b5a6c84391d1b690fb24b3bdef37f8cff3f",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • leite • dimensão original"
+  },
+  "sprites/r21_feira_aloe": {
+   "file": "godot/art/sprites/r21_feira_aloe.png",
+   "w": 15,
+   "h": 23,
+   "sha256": "1ab7e436a84880a91487c39f28faa3eae6ec570280a9ef1db8956d3b77390f07",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • aloe • dimensão original"
+  },
+  "sprites/r21_feira_queijo_fresco": {
+   "file": "godot/art/sprites/r21_feira_queijo_fresco.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "32f9ff30273fd9c3e29b93036f6b008ddb056370d725bdce9a76b8cedf4024d3",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • queijo fresco • dimensão original"
+  },
+  "sprites/r21_feira_semente_nabo": {
+   "file": "godot/art/sprites/r21_feira_semente_nabo.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "0576671808d4556c193dea2b5a84276e8b989f41166b8a011abc84fd1d60f68f",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Inventário • semente nabo • dimensão original"
+  },
   "sprites/r21_copa_arvore_0": {
    "file": "godot/art/sprites/r21_copa_arvore_0.png",
    "w": 48,

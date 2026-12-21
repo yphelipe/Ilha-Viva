@@ -4,6 +4,413 @@
  "prot_altura_px": 28,
  "tile_px": 16,
  "classes": {
+  "r21_feira_carpa": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Inventário • carpa • dimensão original"
+  },
+  "r21_feira_nabo": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Inventário • nabo • dimensão original"
+  },
+  "r21_feira_semente_tomate": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Inventário • semente tomate • dimensão original"
+  },
+  "r21_feira_racao": {
+   "w": [
+    16,
+    16
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Inventário • racao • dimensão original"
+  },
+  "r21_feira_tomate": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Inventário • tomate • dimensão original"
+  },
+  "r21_feira_ovo": {
+   "w": [
+    12,
+    12
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Inventário • ovo • dimensão original"
+  },
+  "r21_feira_flor": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Inventário • flor • dimensão original"
+  },
+  "r21_feira_bagre": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    15,
+    15
+   ],
+   "nota": "Inventário • bagre • dimensão original"
+  },
+  "r21_feira_omelete": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    13,
+    13
+   ],
+   "nota": "Inventário • omelete • dimensão original"
+  },
+  "r21_feira_ensopado": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Inventário • ensopado • dimensão original"
+  },
+  "r21_feira_salada": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Inventário • salada • dimensão original"
+  },
+  "r21_feira_truta_ervas": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "Inventário • truta ervas • dimensão original"
+  },
+  "r21_feira_bolinho_bagre": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Inventário • bolinho bagre • dimensão original"
+  },
+  "r21_feira_sopa_tomate": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "Inventário • sopa tomate • dimensão original"
+  },
+  "r21_feira_adubo": {
+   "w": [
+    24,
+    24
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Inventário • adubo • dimensão original"
+  },
+  "r21_feira_caldo_peixe": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Inventário • caldo peixe • dimensão original"
+  },
+  "r21_feira_molho_peixe": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Inventário • molho peixe • dimensão original"
+  },
+  "r21_feira_truta": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    12,
+    12
+   ],
+   "nota": "Inventário • truta • dimensão original"
+  },
+  "r21_feira_milho": {
+   "w": [
+    19,
+    19
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Inventário • milho • dimensão original"
+  },
+  "r21_feira_abobora": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Inventário • abobora • dimensão original"
+  },
+  "r21_feira_laranja": {
+   "w": [
+    19,
+    19
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Inventário • laranja • dimensão original"
+  },
+  "r21_feira_semente_abobora": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Inventário • semente abobora • dimensão original"
+  },
+  "r21_feira_semente_milho": {
+   "w": [
+    19,
+    19
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Inventário • semente milho • dimensão original"
+  },
+  "r21_feira_mandioca": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Inventário • mandioca • dimensão original"
+  },
+  "r21_feira_semente_mandioca": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Inventário • semente mandioca • dimensão original"
+  },
+  "r21_feira_batata_doce": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Inventário • batata doce • dimensão original"
+  },
+  "r21_feira_semente_batata_doce": {
+   "w": [
+    16,
+    16
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Inventário • semente batata doce • dimensão original"
+  },
+  "r21_feira_galinha": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "Inventário • galinha • dimensão original"
+  },
+  "r21_feira_madeira": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Inventário • madeira • dimensão original"
+  },
+  "r21_feira_pedra": {
+   "w": [
+    23,
+    23
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Inventário • pedra • dimensão original"
+  },
+  "r21_feira_farinha": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "Inventário • farinha • dimensão original"
+  },
+  "r21_feira_fuba": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Inventário • fuba • dimensão original"
+  },
+  "r21_feira_achard": {
+   "w": [
+    15,
+    15
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Inventário • achard • dimensão original"
+  },
+  "r21_feira_leite": {
+   "w": [
+    12,
+    12
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Inventário • leite • dimensão original"
+  },
+  "r21_feira_aloe": {
+   "w": [
+    12,
+    12
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Inventário • aloe • dimensão original"
+  },
+  "r21_feira_queijo_fresco": {
+   "w": [
+    19,
+    19
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "Inventário • queijo fresco • dimensão original"
+  },
+  "r21_feira_semente_nabo": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Inventário • semente nabo • dimensão original"
+  },
   "r21_copa_arvore_0": {
    "w": [
     47,
@@ -4799,6 +5206,43 @@
   }
  },
  "ativos": {
+  "sprites/r21_feira_carpa": "r21_feira_carpa",
+  "sprites/r21_feira_nabo": "r21_feira_nabo",
+  "sprites/r21_feira_semente_tomate": "r21_feira_semente_tomate",
+  "sprites/r21_feira_racao": "r21_feira_racao",
+  "sprites/r21_feira_tomate": "r21_feira_tomate",
+  "sprites/r21_feira_ovo": "r21_feira_ovo",
+  "sprites/r21_feira_flor": "r21_feira_flor",
+  "sprites/r21_feira_bagre": "r21_feira_bagre",
+  "sprites/r21_feira_omelete": "r21_feira_omelete",
+  "sprites/r21_feira_ensopado": "r21_feira_ensopado",
+  "sprites/r21_feira_salada": "r21_feira_salada",
+  "sprites/r21_feira_truta_ervas": "r21_feira_truta_ervas",
+  "sprites/r21_feira_bolinho_bagre": "r21_feira_bolinho_bagre",
+  "sprites/r21_feira_sopa_tomate": "r21_feira_sopa_tomate",
+  "sprites/r21_feira_adubo": "r21_feira_adubo",
+  "sprites/r21_feira_caldo_peixe": "r21_feira_caldo_peixe",
+  "sprites/r21_feira_molho_peixe": "r21_feira_molho_peixe",
+  "sprites/r21_feira_truta": "r21_feira_truta",
+  "sprites/r21_feira_milho": "r21_feira_milho",
+  "sprites/r21_feira_abobora": "r21_feira_abobora",
+  "sprites/r21_feira_laranja": "r21_feira_laranja",
+  "sprites/r21_feira_semente_abobora": "r21_feira_semente_abobora",
+  "sprites/r21_feira_semente_milho": "r21_feira_semente_milho",
+  "sprites/r21_feira_mandioca": "r21_feira_mandioca",
+  "sprites/r21_feira_semente_mandioca": "r21_feira_semente_mandioca",
+  "sprites/r21_feira_batata_doce": "r21_feira_batata_doce",
+  "sprites/r21_feira_semente_batata_doce": "r21_feira_semente_batata_doce",
+  "sprites/r21_feira_galinha": "r21_feira_galinha",
+  "sprites/r21_feira_madeira": "r21_feira_madeira",
+  "sprites/r21_feira_pedra": "r21_feira_pedra",
+  "sprites/r21_feira_farinha": "r21_feira_farinha",
+  "sprites/r21_feira_fuba": "r21_feira_fuba",
+  "sprites/r21_feira_achard": "r21_feira_achard",
+  "sprites/r21_feira_leite": "r21_feira_leite",
+  "sprites/r21_feira_aloe": "r21_feira_aloe",
+  "sprites/r21_feira_queijo_fresco": "r21_feira_queijo_fresco",
+  "sprites/r21_feira_semente_nabo": "r21_feira_semente_nabo",
   "sprites/r21_copa_arvore_0": "r21_copa_arvore_0",
   "sprites/r21_copa_arvore_1": "r21_copa_arvore_1",
   "sprites/r21_copa_arvore_2": "r21_copa_arvore_2",

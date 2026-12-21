@@ -4,7 +4,17 @@ extends RefCounted
 static var _cache: Dictionary = {}
 static var faltando: Array = []
 
+const FEIRA = ["carpa","nabo","semente_tomate","racao","tomate","ovo","flor","bagre","omelete","ensopado","salada","truta_ervas","bolinho_bagre","sopa_tomate","adubo","caldo_peixe","molho_peixe","truta","milho","abobora","laranja","semente_abobora","semente_milho","mandioca","semente_mandioca","batata_doce","semente_batata_doce","galinha","madeira","pedra","farinha","fuba","achard","leite","aloe","queijo_fresco","semente_nabo"]
+
+static func _resolver(id: String) -> String:
+	if id.begins_with("sprites/icone32_"):
+		var item := id.trim_prefix("sprites/icone32_")
+		if item in FEIRA:
+			return "sprites/r21_feira_" + item
+	return id
+
 static func tex(id: String) -> Texture2D:
+	id = _resolver(id)
 	if _cache.has(id):
 		return _cache[id]
 	var p: String = "res://art/%s.png" % id
@@ -17,4 +27,5 @@ static func tex(id: String) -> Texture2D:
 	return t
 
 static func existe(id: String) -> bool:
-	return ResourceLoader.exists("res://art/%s.png" % id)
+	return ResourceLoader.exists("res://art/%s.png" % _resolver(id))
+

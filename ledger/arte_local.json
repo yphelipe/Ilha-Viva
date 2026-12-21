@@ -75,7 +75,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::escora",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_estaleiro": {
       "w": 96,
@@ -86,7 +86,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::estaleiro",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_casa_despacho": {
       "w": 108,
@@ -97,7 +97,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::casa_despacho",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_telha_mare": {
       "w": 108,
@@ -108,7 +108,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::telha_mare",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ferros_bento": {
       "w": 116,
@@ -119,7 +119,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ferros_bento",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_sala_feno": {
       "w": 240,
@@ -130,7 +130,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::sala_feno",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_viveiro_vidro": {
       "w": 224,
@@ -141,7 +141,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::viveiro_vidro",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_acessos": {
       "w": 96,
@@ -152,7 +152,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::acessos",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_portinhola": {
       "w": 11,
@@ -163,7 +163,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::portinhola",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_aloes": {
       "w": 36,
@@ -174,7 +174,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::aloes",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_arco_poco": {
       "w": 54,
@@ -185,7 +185,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::arco_poco",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_espigas": {
       "w": 38,
@@ -196,7 +196,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::espigas",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_orquideas": {
       "w": 35,
@@ -207,7 +207,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::orquideas",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_liquens": {
       "w": 43,
@@ -218,7 +218,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::liquens",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_capim": {
       "w": 46,
@@ -229,7 +229,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::capim",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_raizes": {
       "w": 47,
@@ -240,7 +240,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::raizes",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_conchas": {
       "w": 42,
@@ -251,7 +251,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::conchas",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_chama_mare": {
       "w": 64,
@@ -262,7 +262,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::chama_mare",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_oficio_teo": {
       "w": 16,
@@ -273,7 +273,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::oficio_teo",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_oficio_bento": {
       "w": 16,
@@ -284,7 +284,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::oficio_bento",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_oficio_lucia": {
       "w": 16,
@@ -295,7 +295,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::oficio_lucia",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_broa": {
       "w": 24,
@@ -306,7 +306,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::broa",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_poco_barro": {
       "w": 32,
@@ -317,7 +317,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::poco_barro",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_banco_ipe": {
       "w": 37,
@@ -328,7 +328,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::banco_ipe",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_toras": {
       "w": 28,
@@ -339,7 +339,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::toras",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_varal_brisa": {
       "w": 48,
@@ -350,7 +350,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::varal_brisa",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_caixa_feira": {
       "w": 26,
@@ -361,7 +361,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::caixa_feira",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_tonel": {
       "w": 25,
@@ -372,7 +372,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::tonel",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_divisa_caida": {
       "w": 42,
@@ -383,7 +383,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::divisa_caida",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_balde_praca": {
       "w": 12,
@@ -394,7 +394,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::balde_praca",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_capim_alto_0": {
       "w": 29,
@@ -405,7 +405,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_capim_alto_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_capim_alto_1": {
       "w": 29,
@@ -416,7 +416,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_capim_alto_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_flor_0": {
       "w": 10,
@@ -427,7 +427,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_flor_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_flor_1": {
       "w": 10,
@@ -438,7 +438,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_flor_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_flor2_0": {
       "w": 10,
@@ -449,7 +449,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_flor2_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_flor2_1": {
       "w": 10,
@@ -460,7 +460,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_flor2_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_samambaia_0": {
       "w": 30,
@@ -471,7 +471,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_samambaia_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_samambaia_1": {
       "w": 30,
@@ -482,7 +482,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_samambaia_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_pervinca_0": {
       "w": 25,
@@ -493,7 +493,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_pervinca_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_pervinca_1": {
       "w": 25,
@@ -504,7 +504,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_pervinca_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_junco_0": {
       "w": 26,
@@ -515,7 +515,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_junco_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_junco_1": {
       "w": 26,
@@ -526,7 +526,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_junco_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_taboa_0": {
       "w": 26,
@@ -537,7 +537,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_taboa_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_taboa_1": {
       "w": 26,
@@ -548,7 +548,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_taboa_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_aloe_0": {
       "w": 22,
@@ -559,7 +559,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_aloe_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_aloe_1": {
       "w": 22,
@@ -570,7 +570,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_aloe_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_hibisco_0": {
       "w": 27,
@@ -581,7 +581,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_hibisco_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_hibisco_1": {
       "w": 27,
@@ -592,7 +592,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_hibisco_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_cafeeiro_0": {
       "w": 24,
@@ -603,7 +603,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_cafeeiro_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_cafeeiro_1": {
       "w": 24,
@@ -614,7 +614,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_cafeeiro_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_girassol_0": {
       "w": 22,
@@ -625,7 +625,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_girassol_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_girassol_1": {
       "w": 22,
@@ -636,7 +636,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_girassol_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_salina_0": {
       "w": 32,
@@ -647,7 +647,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_salina_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_salina_1": {
       "w": 32,
@@ -658,7 +658,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_salina_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_duna_0": {
       "w": 30,
@@ -669,7 +669,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_duna_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_duna_1": {
       "w": 30,
@@ -680,7 +680,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_duna_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_arbusto_0": {
       "w": 22,
@@ -691,7 +691,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_arbusto_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_arbusto_1": {
       "w": 22,
@@ -702,7 +702,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_arbusto_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_pedra_0": {
       "w": 26,
@@ -713,7 +713,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_pedra_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_ilha_pedra_1": {
       "w": 26,
@@ -724,7 +724,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::ilha_pedra_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_arvore_0": {
       "w": 48,
@@ -735,7 +735,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_arvore_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_arvore_1": {
       "w": 48,
@@ -746,7 +746,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_arvore_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_arvore_2": {
       "w": 48,
@@ -757,7 +757,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_arvore_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pinheiro_0": {
       "w": 35,
@@ -768,7 +768,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pinheiro_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pinheiro_1": {
       "w": 35,
@@ -779,7 +779,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pinheiro_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pinheiro_2": {
       "w": 35,
@@ -790,7 +790,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pinheiro_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_baoba_0": {
       "w": 44,
@@ -801,7 +801,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_baoba_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_baoba_1": {
       "w": 44,
@@ -812,7 +812,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_baoba_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_baoba_2": {
       "w": 44,
@@ -823,7 +823,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_baoba_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_mangueira_0": {
       "w": 42,
@@ -834,7 +834,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_mangueira_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_mangueira_1": {
       "w": 42,
@@ -845,7 +845,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_mangueira_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_mangueira_2": {
       "w": 42,
@@ -856,7 +856,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_mangueira_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_tamarindo_0": {
       "w": 43,
@@ -867,7 +867,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_tamarindo_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_tamarindo_1": {
       "w": 43,
@@ -878,7 +878,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_tamarindo_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_tamarindo_2": {
       "w": 43,
@@ -889,7 +889,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_tamarindo_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_acacia_0": {
       "w": 43,
@@ -900,7 +900,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_acacia_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_acacia_1": {
       "w": 43,
@@ -911,7 +911,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_acacia_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_acacia_2": {
       "w": 43,
@@ -922,7 +922,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_acacia_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_ravenala_0": {
       "w": 44,
@@ -933,7 +933,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_ravenala_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_ravenala_1": {
       "w": 44,
@@ -944,7 +944,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_ravenala_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_ravenala_2": {
       "w": 44,
@@ -955,7 +955,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_ravenala_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_coqueiro_0": {
       "w": 36,
@@ -966,7 +966,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_coqueiro_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_coqueiro_1": {
       "w": 36,
@@ -977,7 +977,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_coqueiro_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_coqueiro_2": {
       "w": 36,
@@ -988,7 +988,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_coqueiro_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_jacaranda_0": {
       "w": 41,
@@ -999,7 +999,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_jacaranda_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_jacaranda_1": {
       "w": 41,
@@ -1010,7 +1010,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_jacaranda_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_jacaranda_2": {
       "w": 41,
@@ -1021,7 +1021,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_jacaranda_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_palmeira_rafia_0": {
       "w": 38,
@@ -1032,7 +1032,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_palmeira_rafia_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_palmeira_rafia_1": {
       "w": 38,
@@ -1043,7 +1043,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_palmeira_rafia_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_palmeira_rafia_2": {
       "w": 38,
@@ -1054,7 +1054,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_palmeira_rafia_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bananeira_0": {
       "w": 36,
@@ -1065,7 +1065,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bananeira_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bananeira_1": {
       "w": 36,
@@ -1076,7 +1076,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bananeira_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bananeira_2": {
       "w": 36,
@@ -1087,7 +1087,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bananeira_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_flamboyant_0": {
       "w": 49,
@@ -1098,7 +1098,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_flamboyant_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_flamboyant_1": {
       "w": 49,
@@ -1109,7 +1109,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_flamboyant_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_flamboyant_2": {
       "w": 49,
@@ -1120,7 +1120,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_flamboyant_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bambu_0": {
       "w": 32,
@@ -1131,7 +1131,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bambu_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bambu_1": {
       "w": 32,
@@ -1142,7 +1142,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bambu_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_bambu_2": {
       "w": 32,
@@ -1153,7 +1153,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_bambu_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pandano_0": {
       "w": 30,
@@ -1164,7 +1164,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pandano_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pandano_1": {
       "w": 30,
@@ -1175,7 +1175,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pandano_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_pandano_2": {
       "w": 30,
@@ -1186,7 +1186,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_pandano_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_frangipani_0": {
       "w": 40,
@@ -1197,7 +1197,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_frangipani_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_frangipani_1": {
       "w": 40,
@@ -1208,7 +1208,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_frangipani_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_copa_frangipani_2": {
       "w": 40,
@@ -1219,7 +1219,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::copa_frangipani_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_talude_0": {
       "w": 96,
@@ -1230,7 +1230,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::talude_0",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_talude_1": {
       "w": 96,
@@ -1241,7 +1241,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::talude_1",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_talude_2": {
       "w": 96,
@@ -1252,7 +1252,7 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::talude_2",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     },
     "sprites/r21_travessia": {
       "w": 64,
@@ -1263,7 +1263,414 @@
         "tools/desenho_2112.py"
       ],
       "geracao": "tools/desenho_2112.py::travessia",
-      "fonte_sha256": "65b4f0b40d28fceb83e48a665370c33a90157ca6329b9cdebb306bd62645481e"
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_carpa": {
+      "w": 28,
+      "h": 16,
+      "sha256": "815e9401c7f7059007c1d0ec7a16080404bdcaef6c3e0b5be9f1b182f4804637",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_carpa",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_nabo": {
+      "w": 22,
+      "h": 22,
+      "sha256": "0ada437fe41a71a67e4d18cdedf4fbfca8b4d682557e979f806a575fa0bcfd49",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_nabo",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_tomate": {
+      "w": 26,
+      "h": 26,
+      "sha256": "a9866f023d5a56123941c1b770056f0c4c229cdd687f290257a962d785ccc045",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_tomate",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_racao": {
+      "w": 18,
+      "h": 22,
+      "sha256": "4c683e481154c77c2fc1fa5cc1e5958709e7c5d5f0f3409707d2b96d7f6aa306",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_racao",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_tomate": {
+      "w": 28,
+      "h": 28,
+      "sha256": "d60ae0bd79a6fd31e4b8ef0e3f2384eba6a6c07af0f6c218e8e6f95d94ebb69c",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_tomate",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_ovo": {
+      "w": 16,
+      "h": 20,
+      "sha256": "94813c76d3a20708c1881e8620491637e9b853f239a719c4ad7e77f2da91edf6",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_ovo",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_flor": {
+      "w": 17,
+      "h": 22,
+      "sha256": "a914f638a7d1ba46d723b56d847594192b02a9920963cff2f8acfedf353c564c",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_flor",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_bagre": {
+      "w": 27,
+      "h": 19,
+      "sha256": "347209bb72ff290cc58d4f5fc09029266e59adcf2de1b3bfcc2751d10eb18ad3",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_bagre",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_omelete": {
+      "w": 26,
+      "h": 17,
+      "sha256": "8bc504cc41f6b5deb4e6aaa510bf441b3685f86b9e76bed06fa9265175f00528",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_omelete",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_ensopado": {
+      "w": 24,
+      "h": 22,
+      "sha256": "f3ca424ee276df3b3ae860369e1075c1d67e738f83d2dcb650d3a545e844ad93",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_ensopado",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_salada": {
+      "w": 24,
+      "h": 20,
+      "sha256": "63a0653d9c8eddcf14c52d6516063b08bd50ef11f916980fd6dfabb4aaef6fbb",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_salada",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_truta_ervas": {
+      "w": 28,
+      "h": 20,
+      "sha256": "8633b85098b36376e67f02dd252dac789821ed2cce7debbda06cdcef8c593021",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_truta_ervas",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_bolinho_bagre": {
+      "w": 28,
+      "h": 22,
+      "sha256": "25861372024d9dba8e3e370a9e15f1a210ee225ad7f56aee2fe43516682067a6",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_bolinho_bagre",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_sopa_tomate": {
+      "w": 24,
+      "h": 20,
+      "sha256": "dc6db2089331975c7f9991651fe29f45e75205711101d90941cc1a7eba098e3b",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_sopa_tomate",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_adubo": {
+      "w": 26,
+      "h": 22,
+      "sha256": "89e14cc0a5feb80945571e6510e45ea04a484c2baf660024d847e85c0a14c9ed",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_adubo",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_caldo_peixe": {
+      "w": 24,
+      "h": 22,
+      "sha256": "9faf88afb6a0907c75d455e6131d96ca7f75fa58e5bf32a87f001d71e56a1f71",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_caldo_peixe",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_molho_peixe": {
+      "w": 20,
+      "h": 28,
+      "sha256": "897415569131d8b48301379681b8438b901a91a32df2ec35d674a493b9e28324",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_molho_peixe",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_truta": {
+      "w": 28,
+      "h": 14,
+      "sha256": "ca70a36c7fe0e1c9ba63613479ee4a3bc04100a5d917313675827a3de69d9e38",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_truta",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_milho": {
+      "w": 22,
+      "h": 27,
+      "sha256": "5e2b8216d80759fbd244cd50cfe1fdfa77212efc82efe9a31c6ad7157d49a02b",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_milho",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_abobora": {
+      "w": 26,
+      "h": 26,
+      "sha256": "82708b4be53ecc85a828267b7b78a801aaf8fe86efcaebdabb417b15ba2df2a9",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_abobora",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_laranja": {
+      "w": 23,
+      "h": 24,
+      "sha256": "3bfbfa3bdffb4de133681865c197283ad98a2fde7e1154763d6b98d0d8078475",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_laranja",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_abobora": {
+      "w": 25,
+      "h": 25,
+      "sha256": "c93fadc347905df05f91221440e6b9f097674fa39f83495e332f6812669ea486",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_abobora",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_milho": {
+      "w": 23,
+      "h": 25,
+      "sha256": "bd1f5c42f80728f66e71ee90f798512411af283cc830c0eed1d80cca3b3a9179",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_milho",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_mandioca": {
+      "w": 28,
+      "h": 28,
+      "sha256": "8aea55e2d41302b92f881875eb1393ddeeb548398750e1d400e84aebc95d3a00",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_mandioca",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_mandioca": {
+      "w": 25,
+      "h": 25,
+      "sha256": "3fbd1984dd7fee952b1f8751b87bd7f7fb84bd22cda708af1462f9fd03db8d19",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_mandioca",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_batata_doce": {
+      "w": 23,
+      "h": 25,
+      "sha256": "63485b41752e28d75381b7b9ceb2e2b67b6e74f54f9f5bc3deb16bfcc061c600",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_batata_doce",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_batata_doce": {
+      "w": 20,
+      "h": 22,
+      "sha256": "706898ca3a6d84f3d9f21146ad43da057ccd97dc69f54a71061adfb7700f9d07",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_batata_doce",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_galinha": {
+      "w": 24,
+      "h": 28,
+      "sha256": "55fd278b7121cdcb063699bd73faa5af5404ec9616f2d72e8225c5476ecbdd8a",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_galinha",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_madeira": {
+      "w": 19,
+      "h": 16,
+      "sha256": "8aa5b0bb691d75efa1157dffd4917a697627ea68e9b4fc0196e3e8ca6e5e2c94",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_madeira",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_pedra": {
+      "w": 25,
+      "h": 22,
+      "sha256": "bcf40b612ec7e57812f4a35bc790c0cb94c0f86c5438bdb6015ae439e90d5c30",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_pedra",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_farinha": {
+      "w": 22,
+      "h": 24,
+      "sha256": "e5fb9e9f381db4575b259f69c5ce3a400570b5a0d28530dbef307692ca30d2d1",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_farinha",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_fuba": {
+      "w": 19,
+      "h": 23,
+      "sha256": "25c0c251418af37b1347ed16bec591f2d713dbd340c541ea6fb346d22460596a",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_fuba",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_achard": {
+      "w": 17,
+      "h": 26,
+      "sha256": "ac07afb0f87d8c4b297770d94a10ae282322f1e422c27cf32a53ef625227faca",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_achard",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_leite": {
+      "w": 14,
+      "h": 25,
+      "sha256": "03a0b158d36269154380a270ca585b5a6c84391d1b690fb24b3bdef37f8cff3f",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_leite",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_aloe": {
+      "w": 15,
+      "h": 23,
+      "sha256": "1ab7e436a84880a91487c39f28faa3eae6ec570280a9ef1db8956d3b77390f07",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_aloe",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_queijo_fresco": {
+      "w": 22,
+      "h": 20,
+      "sha256": "32f9ff30273fd9c3e29b93036f6b008ddb056370d725bdce9a76b8cedf4024d3",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_queijo_fresco",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
+    },
+    "sprites/r21_feira_semente_nabo": {
+      "w": 24,
+      "h": 24,
+      "sha256": "0576671808d4556c193dea2b5a84276e8b989f41166b8a011abc84fd1d60f68f",
+      "base": "99a52ea338b76806053305fa061336f7b41cdf2f",
+      "originais": [
+        "tools/desenho_2112.py"
+      ],
+      "geracao": "tools/desenho_2112.py::feira_semente_nabo",
+      "fonte_sha256": "a438841d6c9f7f4c201ddbb0dc99c5b7a0a8db0c813a60d075b0c3ace529a196"
     }
   }
 }

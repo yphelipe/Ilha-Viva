@@ -1,4 +1,6 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+## Inventário • 37 desenhos de feira
+Maps/springobjects.pt-BR consultado diretamente para alimentos, sementes, peixes, recursos e produtos da fazenda. Silhueta pequena, luz no alto à esquerda, sombra colorida, contorno escuro, nervuras e escamas em grupos curtos. Galinha em miniatura por analogia. Arte autoral e dimensões dos ícones mantidas. Chaves icone32 resolvidas no carregador, sem madeira_b rejeitada. 152 PNGs no registro local, sem certificar uso integral. Testes isolados qa_feira_icones, qa_copas_ilha e qa_mapa_praca passaram. Pendente menus em cena, legibilidade na escala do telefone e Android.
 ## 21/12 • Acervo integral
 Usar os três pacotes de referência de Yan. Arte e mapas para desenho autoral, configuração e componentes Android para requisitos pertinentes ao Godot. Não incorporar binários externos. Nove substituições no lote de 49, sem acréscimo à contagem. TerrainFeatures/tree_palm e tree_palm2 orientam frondes radiais, contraste de nervuras e sombra. Bananeira com folhas largas e cacho próprio por analogia. tree3_spring orienta os degraus de luz nos ramos do pinheiro. Godot isolado manteve 45 texturas em 295 posições. Em cena pendente.
 ## 21/12/2026 • Copas e garganta do lago
