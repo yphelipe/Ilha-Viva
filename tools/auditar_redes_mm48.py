@@ -28,7 +28,7 @@ def conferir(apk=None):
         assert abs(e["balance_before"] - e["balance_after"] - e["actual"]) < 1e-6
         recibo = RAIZ / "godot/art/_respostas" / (ident + ".json")
         bruto = base64.b64decode(json.loads(recibo.read_text())["image"]["base64"], validate=True)
-        ativos = [a for a in manifesto.values() if a["ledger_id"] == ident]
+        ativos = [a for a in manifesto.values() if a.get("ledger_id") == ident]
         assert sum(a["cost"] for a in ativos) == e["actual"]
         for a in ativos:
             arquivo = Path(a["file"])
