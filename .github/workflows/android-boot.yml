@@ -443,6 +443,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: M10-carreiras, path: "${{ runner.temp }}/slots/", if-no-files-found: error }
   animais_m10:
+    # Repetir só o teste de entrada no AVD com o pacote assinado e os saves
+    # da própria execução. Uma falha de boot ou carreiras nunca habilita o reuso.
+    if: >-
+      (!cancelled()) && github.ref_name == 'codex/producao-ilha-viva' &&
+      ((needs.boot.result == 'success' && needs.carreiras_m10.result == 'success') ||
+       (needs.boot.result == 'skipped' && needs.carreiras_m10.result == 'skipped' &&
+        contains(github.event.head_commit.message, '[animais-79441598]')))
     needs: [boot, carreiras_m10]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
@@ -456,9 +463,23 @@ jobs:
       - uses: android-actions/setup-android@v3
         with: { packages: 'platform-tools' }
       - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
         with: { name: M10-carreiras, path: slots }
       - uses: actions/download-artifact@v4
+        if: needs.boot.result == 'success'
         with: { name: Fazenda-APK-Android-boot-validado, path: apk }
+      - name: "M10 | Repetir no binário 89 após alerta do launcher"
+        if: needs.boot.result == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          origem=794415983d366adae28d1182a6c19207618ddbb9
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/50824498789" --jq '.head_sha')" = "$origem"
+          test "$(git rev-parse HEAD:godot)" = "$(gh api "repos/$GITHUB_REPOSITORY/contents?ref=$origem" --jq '.[] | select(.name=="godot") | .sha')"
+          gh run download 50824498789 -n Fazenda-APK-Android-boot-validado -D apk
+          gh run download 50824498789 -n M10-carreiras -D slots
+          echo '92ec4a21fbe2e5d027875d961eed26861d3dceeb6bdb8f8326aa20171ceae974  apk/Fazenda.apk' | sha256sum -c -
       - name: Preparar o emulador de compra e entrega
         run: |
           mkdir -p saida

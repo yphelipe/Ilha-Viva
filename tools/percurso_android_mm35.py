@@ -32,7 +32,13 @@ def adb(*args):
     return subprocess.check_output(["adb", *map(str, args)], timeout=30)
 
 
-def preparar(pasta):
+def launcher_sem_resposta(janela):
+    return any(re.fullmatch(
+        r"mCurrentFocus=Window\{[^{}]* Application Not Responding: com\.google\.android\.apps\.nexuslauncher\}",
+        linha.strip()) for linha in janela.splitlines())
+
+
+def preparar(pasta, *, apenas_launcher=False):
     for i in range(4):
         janela = adb("shell", "dumpsys", "window", "windows").decode(errors="replace")
         foco = [l for l in janela.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l]
@@ -46,14 +52,21 @@ def preparar(pasta):
             time.sleep(2)
             continue
         aviso = next((n for n in raiz.iter("node") if
-                      (n.get("text") == "Got it" and n.get("package") in ("android","com.android.systemui"))
-                      or (n.get("resource-id") == "android:id/aerr_wait" and "Application Not Responding: com.google.android.apps.nexuslauncher" in janela)), None)
+                      (not apenas_launcher and n.get("text") == "Got it" and n.get("package") in ("android","com.android.systemui"))
+                      or (n.get("resource-id") == "android:id/aerr_wait" and launcher_sem_resposta(janela))), None)
         if aviso is None:
             break
+        if aviso.get("resource-id") == "android:id/aerr_wait":
+            # O despejo do XML pode levar segundos. Não tocar a janela que o substituir.
+            atual = adb("shell", "dumpsys", "window", "windows").decode(errors="replace")
+            if not launcher_sem_resposta(atual):
+                break
         x,y,r,b = map(int, re.findall(r"\d+", aviso.get("bounds")))
         print("AVISO_DO_EMULADOR", aviso.get("text"), flush=True)
         adb("shell", "input", "tap", (x+r)//2, (y+b)//2)
         time.sleep(2)
+        if apenas_launcher:
+            return
 
 
 def caminhar_ate_roca(k, com_pe=False, *, pid=None):

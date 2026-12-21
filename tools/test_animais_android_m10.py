@@ -30,6 +30,38 @@ def chegada():
 
 
 class AnimaisAndroid(unittest.TestCase):
+    @patch("animais_android_m10.time.sleep")
+    @patch("animais_android_m10.preparar")
+    @patch("animais_android_m10.adb")
+    def test_foco_so_recupera_launcher_ativo_uma_vez(self, adb, preparar, esperar):
+        alerta = b"mCurrentFocus=Window{52f7b1a u0 Application Not Responding: com.google.android.apps.nexuslauncher}"
+        jogo = ("mCurrentFocus=Window{fe u0 " + m.PKG + "/.Game}").encode()
+        adb.side_effect = [alerta, alerta, jogo]
+        with TemporaryDirectory() as d:
+            m.foco(Path(d), "catalogo")
+            preparar.assert_called_once_with(Path(d) / "launcher_catalogo", apenas_launcher=True)
+            preparar.reset_mock()
+            for outro in (alerta.replace(b"com.google.android.apps.nexuslauncher", m.PKG.encode()),
+                          alerta.replace(b"mCurrentFocus", b"mFocusedApp"), alerta[:-1]+b".outro}"):
+                adb.side_effect = [outro] * 15
+                with self.assertRaisesRegex(RuntimeError, "sem foco"):
+                    m.foco(Path(d), "compras")
+            preparar.assert_not_called()
+
+    @patch("percurso_android_mm35.time.sleep")
+    @patch("percurso_android_mm35.adb")
+    def test_aguardar_somente_se_launcher_continua_no_foco(self, adb, esperar):
+        alerta = b"mCurrentFocus=Window{aa u0 Application Not Responding: com.google.android.apps.nexuslauncher}"
+        xml = b'<node resource-id="android:id/aerr_wait" bounds="[14,30][22,40]"/>'
+        with TemporaryDirectory() as d:
+            adb.side_effect = [alerta, b"", xml, b"mCurrentFocus=Window{SystemUI}"]
+            m.preparar(Path(d), apenas_launcher=True)
+            self.assertFalse(any("tap" in c.args for c in adb.call_args_list))
+            adb.side_effect = [alerta, b"", xml, alerta, b""]
+            m.preparar(Path(d), apenas_launcher=True)
+            self.assertEqual([c for c in adb.call_args_list if "tap" in c.args],
+                             [call("shell", "input", "tap", 18, 35)])
+
     def test_carreira(self):
         m.verificar_origem(inicio(), "feminino")
         with self.assertRaises(RuntimeError):

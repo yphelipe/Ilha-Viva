@@ -17,7 +17,7 @@ from pathlib import Path
 
 from aberturas_android_mm38 import condicao, diferenca, foto
 from perf_android_m09 import FRAME, TITULO, aguardar, foco_do_jogo
-from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb, preparar
+from percurso_android_mm35 import PACOTE_ATIVO as PKG, adb, launcher_sem_resposta, preparar
 from texturas_m10 import CELEIRO, ZEBU
 
 
@@ -107,10 +107,16 @@ def tocar(xy, duplo=False):
 
 
 def foco(pasta, etapa):
+    tratou_launcher = False
     for _ in range(15):
         janela = adb("shell", "dumpsys", "window").decode(errors="replace")
         if foco_do_jogo(janela):
             break
+        if not tratou_launcher and launcher_sem_resposta(janela):
+            tratou_launcher = True
+            diagnostico = pasta / ("launcher_" + etapa)
+            diagnostico.mkdir(exist_ok=True)
+            preparar(diagnostico, apenas_launcher=True)
         time.sleep(.5)
     (pasta / f"foco_{etapa}.txt").write_text("\n".join(
         l for l in janela.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l))
