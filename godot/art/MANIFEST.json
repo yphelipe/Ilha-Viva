@@ -6,7 +6,7 @@
    "w": 76,
    "h": 48,
    "sha256": "739565e74c4ba825da62f8e14a4057e9d8d1647c07bf33f2659a0c1c3fb69c24",
-   "source": "ImageGen + acabamento em grade nativa, referência casa_d, autorização de Yan em 21/12/2026",
+   "source": "ImageGen + composição nativa Ilha Viva",
    "cost": 0,
    "status": "pendente_em_cena",
    "note": "Frontão duplo para casa nível 3. Sem uso de PixelLab ou inclusão de pixels do ZIP."
@@ -28967,14 +28967,11 @@
    "file": "godot/art/sprites/galinheiro_casa_poedeiras.png",
    "w": 92,
    "h": 67,
-   "sha256": "8d2a635bd1ad4f327b15bb15448b6acc1355f999725c9c0e590aca94bbeda14d",
-   "pixellab_job": "d7aa5779-b30d-4e35-80cd-2aac39bfe46e",
-   "ledger_id": "H3_galinheiro_pf_c5",
-   "cost": 5.0,
-   "source": "PixelLab /create-image-pro-flash (metodo H3 pro-flash, casa_d como referencia de traco)",
-   "status": "candidato",
-   "note": "create-image-pro-flash 96x68 com style_image = recorte da casa_d (derivado, origem PixelLab comprovada); recorte da caixa util sem reamostrar.",
-   "uso": "Casa das Poedeiras (galinheiro da fazenda), recorte 92x67 de H3_galinheiro_pf_c5 (96x68, empena frontal). Substitui o candidato provisorio feito com gabarito de codigo (preservado em art_rejeitados/sprites__galinheiro_casa_poedeiras_gabarito_codigo). Aceite artistico pendente de Yan."
+   "sha256": "32a75d5af9cbe71306b711749cedd900ae43ec2a0afc07ae8a8c3e02a2222839",
+   "source": "ImageGen + composição nativa Ilha Viva",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Revisão do galinheiro. Arte anterior e pedidos PixelLab preservados no commit de origem."
   },
   "candidatos/casa_producao/casa_producao_a": {
    "file": "art_candidatos/casa_producao/casa_producao_a.png",
@@ -29081,27 +29078,21 @@
    "file": "godot/art/sprites/galinheiro_casa_amp_abrigo.png",
    "w": 96,
    "h": 68,
-   "sha256": "da6dd6a116158fce6a314b82ccb9353ee5ed1f323445015a97eb1160aa8e83d5",
-   "pixellab_job": "cdc57611-89ff-4ff3-8d3e-d6a2ab2e8d58",
-   "ledger_id": "H3_galinheiro_pf_amp_g_abrigo",
-   "cost": 5.0,
-   "source": "PixelLab /edit-image-pro-flash (metodo H3 pro-flash, casa_d como referencia de traco)",
-   "status": "candidato",
-   "note": "edit-image-pro-flash (texto) a partir de H3_galinheiro_pf_c5; referencia restrita em tools/ativos_referencia.json",
-   "uso": "Estado de ampliacao/obra da Casa das Poedeiras (abrigo); 96x68, mesmo canvas de H3_galinheiro_pf_c5. Substitui as pecas antigas do G8. Aceite artistico pendente de Yan."
+   "sha256": "0dc2fb1e3f4f875f8fce97c6877851cd2e9940415c5b9ead7f4725df62e7951f",
+   "source": "ImageGen + composição nativa Ilha Viva",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Revisão do galinheiro. Arte anterior e pedidos PixelLab preservados no commit de origem."
   },
   "sprites/galinheiro_casa_amp_completo": {
    "file": "godot/art/sprites/galinheiro_casa_amp_completo.png",
    "w": 96,
    "h": 68,
-   "sha256": "1870cfc22a4d8a6badd9b53fad9b06b6a5d4c80b76943893e390832040d65371",
-   "pixellab_job": "a0d58439-824e-4b54-bd5a-adff0c898e15",
-   "ledger_id": "H3_galinheiro_pf_amp_g_completo",
-   "cost": 5.0,
-   "source": "PixelLab /edit-image-pro-flash (metodo H3 pro-flash, casa_d como referencia de traco)",
-   "status": "candidato",
-   "note": "edit-image-pro-flash (texto) a partir de H3_galinheiro_pf_amp_g_abrigo; referencia restrita em tools/ativos_referencia.json",
-   "uso": "Estado de ampliacao/obra da Casa das Poedeiras (completo); 96x68, mesmo canvas de H3_galinheiro_pf_c5. Substitui as pecas antigas do G8. Aceite artistico pendente de Yan."
+   "sha256": "69884233563bf89152787a8eee6cde057969c5e93a5df3787f45797ba86f8214",
+   "source": "ImageGen + composição nativa Ilha Viva",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Revisão do galinheiro. Arte anterior e pedidos PixelLab preservados no commit de origem."
   },
   "sprites/galinheiro_casa_amp_obra1": {
    "file": "godot/art/sprites/galinheiro_casa_amp_obra1.png",

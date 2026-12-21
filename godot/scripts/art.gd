@@ -1,5 +1,5 @@
 extends RefCounted
-## Acesso único à arte. Toda textura vem de res://art/ (PixelLab, com linha no MANIFEST). Arte ausente NUNCA é substituída por placeholder silencioso:
+## Acesso único à arte. Toda textura vem de res://art/ (origem registrada no MANIFEST). Arte ausente NUNCA é substituída por placeholder silencioso:
 ## devolve null e registra em `faltando` (os testes e o CI reprovam se faltar algo que a cena pede).
 static var _cache: Dictionary = {}
 static var faltando: Array = []

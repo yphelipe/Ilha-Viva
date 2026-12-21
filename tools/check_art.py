@@ -1,11 +1,14 @@
-"""Auditoria de procedencia da arte (CI): todo PNG em godot/art/ precisa ter linha no MANIFEST com sha256 igual, job PixelLab e custo; nenhuma linha orfa; nenhum arquivo fora do manifesto.
+"""Auditoria de procedencia da arte (CI): todo PNG em godot/art/ precisa ter linha no MANIFEST com sha256 igual, origem registrada e custo; nenhuma linha orfa; nenhum arquivo fora do manifesto.
 Tambem confere que o ledger fecha com o manifesto (ids de ledger existentes) e que a reserva vigente nao foi violada. Sai com codigo 1 em qualquer defeito. python tools/check_art.py"""
 import hashlib, json, sys, pl
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 man = json.loads((ROOT / "godot/art/MANIFEST.json").read_text())["assets"]
 led = json.loads((ROOT / "ledger/pixellab_ledger.json").read_text())
+locais = json.loads((ROOT / "ledger/arte_local.json").read_text())["assets"]
 erros = []
+for chave in locais.keys() - man.keys():
+    erros.append(f"{chave}: registro local sem manifesto")
 ids = {e["id"] for e in led["entries"]}
 liquidados = {}
 for e in led["entries"]:
@@ -34,7 +37,21 @@ for k, a in man.items():
         continue
     if hashlib.sha256(p.read_bytes()).hexdigest() != a["sha256"]:
         erros.append(f"{k}: hash difere (arte alterada fora do pipeline)")
-    if not a.get("pixellab_job") or not a.get("ledger_id"):
+    if k in locais:
+        registro = locais[k]
+        if (a.get("source") != "ImageGen + composição nativa Ilha Viva" or
+                a.get("cost") != 0 or a.get("pixellab_job") or a.get("ledger_id") or
+                not registro.get("geracao") or not registro.get("originais") or not registro.get("base") or
+                a["file"] != f"godot/art/{k}.png" or
+                any(registro.get(c) != a.get(c) for c in ("sha256", "w", "h"))):
+            erros.append(f"{k}: origem local inconsistente")
+        with p.open("rb") as img:
+            header = img.read(24)
+        if (header[:8] != b"\x89PNG\r\n\x1a\n" or
+                int.from_bytes(header[16:20], "big") != a["w"] or
+                int.from_bytes(header[20:24], "big") != a["h"]):
+            erros.append(f"{k}: PNG ou dimensoes invalidas")
+    elif not a.get("pixellab_job") or not a.get("ledger_id"):
         erros.append(f"{k}: sem job/ledger")
     elif a["ledger_id"] not in ids:
         erros.append(f"{k}: ledger_id inexistente {a['ledger_id']}")

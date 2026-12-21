@@ -1,0 +1,50 @@
+{
+  "autorizacao": "Yan, 21/12/2026. Redesenho original sem chamadas PixelLab. ZIP usado para estudo de proporções e estágios.",
+  "assets": {
+    "sprites/lar_sotao_duplo": {
+      "sha256": "739565e74c4ba825da62f8e14a4057e9d8d1647c07bf33f2659a0c1c3fb69c24",
+      "w": 76,
+      "h": 48,
+      "originais": [
+        "sprites/casa_d"
+      ],
+      "base": "8c34d32710048a43eaa5cd2648f83b49acbe767f",
+      "geracao": "exec-70cfd2cb-a8f7-4c08-8b58-2917f222f2eb"
+    },
+    "sprites/galinheiro_casa_poedeiras": {
+      "sha256": "32a75d5af9cbe71306b711749cedd900ae43ec2a0afc07ae8a8c3e02a2222839",
+      "w": 92,
+      "h": 67,
+      "originais": [
+        "sprites/galinheiro_casa_poedeiras",
+        "sprites/casa_d"
+      ],
+      "base": "8c34d32710048a43eaa5cd2648f83b49acbe767f",
+      "geracao": "exec-190deee9-3588-4666-ae0e-b3c2f544e739"
+    },
+    "sprites/galinheiro_casa_amp_abrigo": {
+      "sha256": "0dc2fb1e3f4f875f8fce97c6877851cd2e9940415c5b9ead7f4725df62e7951f",
+      "w": 96,
+      "h": 68,
+      "originais": [
+        "sprites/galinheiro_casa_poedeiras",
+        "sprites/casa_d",
+        "sprites/galinheiro_casa_amp_abrigo"
+      ],
+      "base": "8c34d32710048a43eaa5cd2648f83b49acbe767f",
+      "geracao": "exec-190deee9-3588-4666-ae0e-b3c2f544e739"
+    },
+    "sprites/galinheiro_casa_amp_completo": {
+      "sha256": "69884233563bf89152787a8eee6cde057969c5e93a5df3787f45797ba86f8214",
+      "w": 96,
+      "h": 68,
+      "originais": [
+        "sprites/galinheiro_casa_poedeiras",
+        "sprites/casa_d",
+        "sprites/galinheiro_casa_amp_completo"
+      ],
+      "base": "8c34d32710048a43eaa5cd2648f83b49acbe767f",
+      "geracao": "exec-190deee9-3588-4666-ae0e-b3c2f544e739"
+    }
+  }
+}
