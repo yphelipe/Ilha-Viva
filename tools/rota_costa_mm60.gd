@@ -89,7 +89,7 @@ func eixo(dir:Vector2,alvo:int):
 
 func oficina():
 	await trecho(Vector2i(69,19))
-	assert(m.world.quintais.abertas.bento==80)
+	assert(largura_livre("bento")==80)
 	esperar(440)
 	m.touch.vetor=Vector2.UP
 	for i in 30:
@@ -198,7 +198,7 @@ func rodar():
 	await sair()
 	await oficina()
 	await trecho(Vector2i(60,12))
-	assert(m.world.quintais.abertas.teo==48)
+	assert(largura_livre("teo")==48)
 	m.touch.vetor=Vector2.UP
 	for i in 30:
 		await quadros(1)

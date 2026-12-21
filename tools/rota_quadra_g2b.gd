@@ -20,7 +20,7 @@ func caminhar(c:Vector2i, toque:=false):
 		var q=m.world.quintais
 		for id in q.VAOS:
 			if q.VAOS[id].has_point(s.celula()):
-				assert(q.abertas[id]==16*q.VAOS[id].size.x)
+				assert(largura_livre(id)==16*q.VAOS[id].size.x)
 		if filme:
 			await gravar("g2b_%04d"%indice)
 			indice+=1

@@ -110,6 +110,23 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
           grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
           if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
+      - name: "Redesenho | Estufa, acervo, divisas fixas e travessia de Teo"
+        run: |
+          set -euo pipefail
+          ensaio() {
+            local script="$1" marco="$2"
+            local log="$RUNNER_TEMP/$script-$ROTA_AVATAR.log"
+            XDG_DATA_HOME="$(mktemp -d)" timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/$script.gd" 2>&1 | tee "$log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$log"; then exit 1; fi
+            grep -Eq "^$marco( |$)" "$log"
+          }
+          export ROTA_AVATAR=feminino
+          ensaio qa_estufa_visual ESTUFA_OK
+          ensaio qa_lote_ilha LOTE_OK
+          ensaio qa_vaos_quintais QUINTAIS_OK
+          ensaio passagens_mm60 PORTOES_OK
+          export ROTA_AVATAR=masculino
+          ensaio passagens_mm60 PORTOES_OK
       - name: "Redesenho | Visibilidade na vazante e item de padaria"
         run: |
           set -euo pipefail

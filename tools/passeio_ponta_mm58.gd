@@ -110,3 +110,22 @@ func rodar():
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(arquivo))
 	quit()
+
+## Desde d69a532a os vãos não dependem da proximidade de quem passa.
+## Medir o piso realmente livre e conferir a continuidade das divisas fixas.
+func largura_livre(id:String) -> int:
+	var vao:Rect2i=m.world.quintais.VAOS[id]
+	assert(not m.world.objetos_nodes.has("portao_"+id))
+	var largura:=0
+	for x in range(vao.position.x,vao.end.x):
+		var celula:=Vector2i(x,vao.position.y)
+		assert(not s.lay.bloqueada(celula),str(id,celula))
+		largura+=16
+	return largura
+
+func conferir_divisas():
+	for x in [60,62]:
+		var no:Node2D=m.world.objetos_nodes["divisa"+str(Vector3i(x,15,1))]
+		assert(no.is_visible_in_tree() and no.position==Vector2(x,16)*16)
+		assert(s.lay.bloqueada(Vector2i(x,15)))
+	assert(not s.lay.bloqueada(Vector2i(61,15)))

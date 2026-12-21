@@ -2,7 +2,7 @@
 
 [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42) · [Mapa de trabalho](00_MISSOES.md) · [Acervo local e hashes](../ledger/arte_local.json) · [Direção visual](DIRECAO_VISUAL_ILHA.md)
 
-**Lote parcial em revisão visual.** Base sincronizada em 99a52ea3. Mantidos f3ce6a29, e1d451e2 e f6d2b588 da frente paralela. Código até 2749a114, versão de teste 87. A M18 fica em espera até concluir o redesenho do acervo. Permanecem a M11 parcial, as 12 pendências anteriores e as demais ressalvas do painel.
+**Lote parcial em revisão visual.** Base sincronizada em 99a52ea3. Mantidos f3ce6a29, e1d451e2 e f6d2b588 da frente paralela. Primeiro lote jogável em e0a41f8b, versão de teste 87. [Revisão seguinte com a estufa e as divisas fixas](#estufa-e-divisas-fixas). A M18 fica em espera até concluir o redesenho do acervo. Permanecem a M11 parcial, as 12 pendências anteriores e as demais ressalvas do painel.
 
 ## O que mudou no jogo
 
@@ -89,8 +89,39 @@ Controles sem par duplicado. [Aviário de dia](redesenho2112/sala_aviario610.png
 
 No resgate da planta 88f246aa, os identificadores das duas salas novas precisavam voltar aos nomes antigos somente na cópia histórica. Mantido o hash original da planta. Teste de seis interiores com 1.696 movimentos, 172 posições migradas e zero falha.
 
-Na prova geral local em renderização por software, o limite de quatro pixels por comando atrasava a visita à praça. O intervalo curto agora só vale no canteiro medido. Na estrada o teste voltou ao analógico normal. Às 12h20 o jogador encontrou Teo na praça, presenteou com uma carpa e ganhou 45 pontos, sem voltar o relógio na interação. A correção é do condutor da prova, excluído do APK por scripts/tests/*. O pacote de e0a41f8b contém a última mudança do jogo.
+Na prova geral local em renderização por software, o limite de quatro pixels por comando atrasava a visita à praça. O intervalo curto agora só vale no canteiro medido. Na estrada o teste voltou ao analógico normal. Às 12h20 o jogador encontrou Teo na praça, presenteou com uma carpa e ganhou 45 pontos, sem voltar o relógio na interação. A correção é do condutor da prova, excluído do APK por scripts/tests/*. O pacote de e0a41f8b corresponde à versão 87.
 
 O QA geral final em Godot 4.6.3 terminou com 293 verificações positivas, 74 fotos, zero falhas e nenhuma textura ausente nas cenas exercitadas. As 62 verificações de soleira incluem uma contraprova. Deslocar em um pixel a camada de Teo ou a de Bento tem que acusar cobertura, de dia e à noite. Na montagem alinhada só são admitidos os pixels dos batentes e da soleira de Teo ou das ferragens de Bento dentro do vão, sem liberar outras peças. As sombras e oclusão da vila passaram em 3.585 verificações de apoio, 388 verificações das peças e visitas de ambos os lados.
 
 **Falta revisar** o restante das fachadas e interiores, os conjuntos completos de terreno por estação, retratos e marcha dos moradores, espécies de criação, demais itens e menus. As marcas de Amigos não substituem o trabalho de corpo e expressão. Os agrupamentos de chão são intervenções localizadas. Falta também o aceite visual da direção.
+
+
+## Estufa e divisas fixas
+
+O trabalho paralelo em c33b3cd7 e 8d62d8ee refinou a estufa e os sinais das regiões, ofícios, fauna e comida. A revisão d69a532a retirou as folhas móveis nas passagens da vila. O lote a seguir compara o conteúdo da versão 87 à esquerda com 0343322f à direita, base jogável da versão 88. O mesmo arquivo refeito conta uma vez no [registro de autoria](../ledger/arte_local.json). Os novos pares documentam as diferenças dessas revisões, sem atribuir os desenhos das duas frentes a uma só pessoa.
+
+Godot 4.6.3 em janela com HUD, 585 × 270 por metade. Os registros de posição, clima, câmera e horário dos exteriores, maré e lar coincidiram byte a byte com os CSV do lote anterior. Na interface, a mesma cena controlada foi reaberta para conferir a agenda e o estoque. No mangue a sequência de animação pode variar entre tomadas. [Maré alta às 14h10](redesenho2112/revisao/mangue850.png) e [pinça na vazante em movimento](redesenho2112/revisao/mare.mp4). O vídeo tem 123 quadros de desktop em 6,15 s, com uma coluna preta à direita para codificação sem mudar a escala.
+
+| Comparação | 10h10 | 20h50 |
+|---|---|---|
+| Estufa • barril, prateleira e luz nos vidros | [dia](redesenho2112/revisao/sala_estufa610.png) | [noite](redesenho2112/revisao/sala_estufa1250.png) |
+| Fazenda • folhas de aloé | [dia](redesenho2112/revisao/varanda610.png) | [noite](redesenho2112/revisao/varanda1250.png) |
+| Praça • poço e acesso | [dia](redesenho2112/revisao/vila610.png) | [noite](redesenho2112/revisao/vila1250.png) |
+| Teo • vão da varanda | [dia](redesenho2112/revisao/teo610.png) | [noite](redesenho2112/revisao/teo1250.png) |
+| Bento • divisa do quintal | [dia](redesenho2112/revisao/bento610.png) | [noite](redesenho2112/revisao/bento1250.png) |
+| Entreposto • transição da rua | [dia](redesenho2112/revisao/entreposto610.png) | [noite](redesenho2112/revisao/entreposto1250.png) |
+| Nascente • espigas | [dia](redesenho2112/revisao/moinho610.png) | [noite](redesenho2112/revisao/moinho1250.png) |
+| Mata • flores | [dia](redesenho2112/revisao/mata610.png) | [noite](redesenho2112/revisao/mata1250.png) |
+| Serra • líquen | [dia](redesenho2112/revisao/serra610.png) | [noite](redesenho2112/revisao/serra1250.png) |
+| Vale • pastagem | [dia](redesenho2112/revisao/vale610.png) | [noite](redesenho2112/revisao/vale1250.png) |
+| Mangue • pinça e raízes | [dia](redesenho2112/revisao/mangue610.png) | [noite](redesenho2112/revisao/mangue1250.png) |
+| Litoral • conchas | [dia](redesenho2112/revisao/litoral610.png) | [noite](redesenho2112/revisao/litoral1250.png) |
+| Amigos • três ofícios | [dia](redesenho2112/revisao/amigos610.png) | [noite](redesenho2112/revisao/amigos1250.png) |
+| Mochila • broa | [dia](redesenho2112/revisao/broa610.png) | [noite](redesenho2112/revisao/broa1250.png) |
+
+### Provas e limites
+
+- O ensaio da estufa mede 224 × 160 px, duas saídas, corredores de ida e volta aos seis vasos e os quatro cantos da base sólida do barril. A auditoria das 14 texturas conferiu o hash e as dimensões visíveis. Na vazante, quatro poses diferentes, com no mínimo 107 pixels visíveis entre oito amostras. Na cheia e à noite a criatura se recolhe.
+- Três roteiros ainda liam a largura de portões móveis removidos. Agora conferem se há chão caminhável em cada coluna do vão e se não há portão sobre a passagem. A prova de Teo observa as duas cercas de café durante a caminhada, exige que o vão entre elas permaneça livre e acompanha a agenda do morador. Na CI entram também os 17 espaços das cinco passagens, as 14 texturas e a estufa.
+- Na quadra, cada protagonista completou 1.008 passos de simulação e 13 toques, comprou sementes, visitou Lúcia, Teo e Bento e reabriu a partida com 160 moedas e 17 sementes. Na rota separada da Vigia, cada protagonista completou 4.790 passos em quatro dias, com pesca e volta à casa. As tomadas com HUD não são teste em aparelho físico.
+- [CI do primeiro lote](https://github.com/yphelipe/Ilha-Viva/actions/runs/50809947257) e [Android v87](https://github.com/yphelipe/Ilha-Viva/actions/runs/50802945381) passaram. No emulador a etapa de compra passou na repetição isolada com o mesmo APK. O binário de 41.990.127 bytes antecede os desenhos desta seção. [Atualizações do APK e da CI no PR](https://github.com/yphelipe/Ilha-Viva/pull/42#issuecomment-7912620413). A M18 continua em espera. Nenhum aceite visual presumido.

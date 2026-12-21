@@ -9,7 +9,8 @@ var vistos:={}
 func observar():
 	passo()
 	var q=m.world.quintais
-	assert(not q.portas.is_empty())
+	assert(q.VAOS.size()==5)
+	conferir_divisas()
 	if s.vizinhos.presente("teo"):
 		var p:Vector2=s.vizinhos.estado.teo.pos
 		if anterior!=Vector2.ZERO:
@@ -19,13 +20,13 @@ func observar():
 		var c:Vector2i=s.vizinhos.celula("teo")
 		if c.y<=14 and not vistos.has(c):
 			vistos[c]=true
-			print("TEO ",c," ",q.abertas.teo," ",s.hora_texto())
+			print("TEO ",c," ",largura_livre("teo")," ",s.hora_texto())
 		if q.VAOS.teo.has_point(c):
-			assert(q.abertas.teo==48)
+			assert(largura_livre("teo")==48)
 			cruzou=true
 	for id in q.VAOS:
 		if q.VAOS[id].has_point(s.celula()):
-			assert(q.abertas[id]==q.VAOS[id].size.x*16)
+			assert(largura_livre(id)==q.VAOS[id].size.x*16)
 	if filmar:
 		await gravar("passo%04d"%quadros_gravados)
 		quadros_gravados+=1
