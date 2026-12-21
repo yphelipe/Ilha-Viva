@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## 21/12/2026 • v92 • Ateliês e vida nas margens
+
+[Comparações 1× e movimentos](ATELIES_92.md) · [Cobertura do inventário](COBERTURA_92.md). Quatro fachadas, três interiores reformulados, Beneficiamento por balcão, oito pontos sazonais, quatro voos, ferramentas, perfis e manejo. Acompanhar o junco pela veneziana da Secagem, ver a faixa no Trançado e entregar a Kanto. A prévia da cabana usa a mesma fachada da reforma entregue. Sem alteração de preço, prazo, colisão ou esquema de save.
+
+78 PNGs locais adicionais, 254 no ledger. Sem gasto ou chamada externa de arte. M18 em espera pelo redesenho. M11 parcial, 12 ajustes e aceite visual continuam pendentes. Acompanhar CI e validação do pacote no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42).
+
 ## 21/12/2026 • Casa, terreiro e caminho dos ofícios
 
 [Comparações 1×, origem e provas](REDESENHO_2112.md) · jogo até 2749a114 no PR 42. **M18 continua próxima.** M11 parcial, 12 ajustes e demais pendências mantidos. Zero crédito e nenhuma consulta ao PixelLab. Aceite visual pendente.

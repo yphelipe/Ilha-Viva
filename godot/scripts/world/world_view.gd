@@ -174,10 +174,10 @@ const SPRITES := {
 	"caixa_mel":{"arte":"sprites/oficio_serra_caixa","ancora":"canto","ox":1},
 	"cume":{"arte":"sprites/oficio_serra_mirante","ancora":"canto","ox":-4},
 	"moinho": {"arte":"sprites/moinho_1812", "ancora":"canto", "ox":10, "oy":3},
-	"trancado":{"arte":"sprites/trancaria_enseada_fibras","ancora":"canto","ox":0},
-	"secagem":{"arte":"sprites/galpao_enseada_fibras","ancora":"canto","ox":0},
-	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
-	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
+	"trancado":{"arte":"sprites/r92_varanda_bako","ancora":"canto","ox":0},
+	"secagem":{"arte":"sprites/r92_brisa","ancora":"canto","ox":0},
+	"tinturaria": {"arte":"sprites/r92_indigo","ancora":"canto","ox":3},
+	"cabana": {"arte": "sprites/r92_beneficio", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
@@ -1875,6 +1875,7 @@ func _no_sala(loc: String) -> Node2D:
 	elif loc in rota.SALAS: tx=ImageTexture.create_from_image(rota.sala(sdm,loc))
 	elif loc=="cura": tx=ImageTexture.create_from_image(encosta_view.sala())
 	elif loc=="apiario": tx=ImageTexture.create_from_image(serra_view.sala())
+	elif loc=="tinturaria": tx=Art.tex("sprites/r92_tinturaria_sala")
 	elif loc=="farol": tx=ImageTexture.create_from_image(TorrePonta.sala(sdm))
 	elif exclusiva: tx=ImageTexture.create_from_image(fornada.sala(loc,sdm))
 	elif arte!="": tx=Art.tex(arte)

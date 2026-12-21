@@ -5467,6 +5467,864 @@
     18
    ],
    "nota": "Broa de milho na mochila, despensa e venda"
+  },
+  "r92_varanda_bako": {
+   "w": [
+    119,
+    119
+   ],
+   "h": [
+    85,
+    85
+   ],
+   "nota": "Trançado • varanda em latânia, balcão de cestos e porta x40"
+  },
+  "r92_brisa": {
+   "w": [
+    120,
+    120
+   ],
+   "h": [
+    74,
+    74
+   ],
+   "nota": "Secagem • lanternim, venezianas e porta x56"
+  },
+  "r92_indigo": {
+   "w": [
+    122,
+    122
+   ],
+   "h": [
+    87,
+    87
+   ],
+   "nota": "Cabo • empena cerâmica, ardósia e amostras de tingimento x37"
+  },
+  "r92_beneficio": {
+   "w": [
+    115,
+    115
+   ],
+   "h": [
+    89,
+    89
+   ],
+   "nota": "Beneficiamento • reforma entregue, balcão de compotas entre vãos"
+  },
+  "r92_trancado_piso": {
+   "w": [
+    112,
+    112
+   ],
+   "h": [
+    64,
+    64
+   ],
+   "nota": "Aula • assoalho de tamarindo com cavilhas"
+  },
+  "r92_trancado_parede": {
+   "w": [
+    112,
+    112
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Aula • parede de fibra e lambril com losangos"
+  },
+  "r92_trancado_esteio": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    62,
+    62
+   ],
+   "nota": "Varanda • ombreira com nós de ráfia"
+  },
+  "r92_trancado_janela": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    34,
+    34
+   ],
+   "nota": "Aula • caixilho e folhas de veneziana abertas"
+  },
+  "r92_trancado_tear": {
+   "w": [
+    76,
+    76
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Trançado • pente de madeira e primeira faixa"
+  },
+  "r92_trancado_cestos": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Aula • três alturas de cofo"
+  },
+  "r92_trancado_acabamento": {
+   "w": [
+    48,
+    48
+   ],
+   "h": [
+    29,
+    29
+   ],
+   "nota": "Nicho do artesão • agulhas, tigela e aparas"
+  },
+  "r92_secagem_piso": {
+   "w": [
+    112,
+    112
+   ],
+   "h": [
+    64,
+    64
+   ],
+   "nota": "Corredor • ripas de drenagem no sentido do vento"
+  },
+  "r92_secagem_parede": {
+   "w": [
+    112,
+    112
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Duas baias • aberturas de ventilação e janela azul"
+  },
+  "r92_secagem_esteio": {
+   "w": [
+    7,
+    7
+   ],
+   "h": [
+    61,
+    61
+   ],
+   "nota": "Secagem • pilar com cinta de metal"
+  },
+  "r92_secagem_portico": {
+   "w": [
+    80,
+    80
+   ],
+   "h": [
+    55,
+    55
+   ],
+   "nota": "Secagem • mãos francesas, encaixes e ganchos livres"
+  },
+  "r92_secagem_reserva": {
+   "w": [
+    43,
+    43
+   ],
+   "h": [
+    30,
+    30
+   ],
+   "nota": "Reserva de junco cortado e caixa ripada"
+  },
+  "r92_secagem_umida": {
+   "w": [
+    49,
+    49
+   ],
+   "h": [
+    27,
+    27
+   ],
+   "nota": "Tendal • fibra umida por dentro e na baia externa"
+  },
+  "r92_secagem_seca": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Tendal • fibra seca por dentro e na baia externa"
+  },
+  "r92_trancado_faixa": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Bako • faixa pronta para Kanto"
+  },
+  "r92_tinturaria_sala": {
+   "w": [
+    304,
+    304
+   ],
+   "h": [
+    160,
+    160
+   ],
+   "nota": "Tinturaria • galeria de meadas e divisória recuada"
+  },
+  "r92_tinturaria_piso": {
+   "w": [
+    96,
+    96
+   ],
+   "h": [
+    80,
+    80
+   ],
+   "nota": "Tinturaria • terracota lavável nos dois ambientes"
+  },
+  "r92_tinturaria_tear": {
+   "w": [
+    46,
+    46
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Kanto • tear de índigo, rolos e trama em curso"
+  },
+  "r92_tinturaria_cuba": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "Cabo • tina de pigmento com duas cintas"
+  },
+  "r92_tinturaria_canteiro": {
+   "w": [
+    60,
+    60
+   ],
+   "h": [
+    38,
+    38
+   ],
+   "nota": "Canteiro de hibisco • berço de terra e cavaletes"
+  },
+  "r92_tinturaria_potes": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "Anexo leste • pigmentos em potes de barro vidrado"
+  },
+  "r92_pomar_spring": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "bordadura de alho • primavera"
+  },
+  "r92_pomar_summer": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "bordadura de alho • verão"
+  },
+  "r92_pomar_fall": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    22,
+    22
+   ],
+   "nota": "bordadura de alho • outono"
+  },
+  "r92_pomar_winter": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    13,
+    13
+   ],
+   "nota": "bordadura de alho • inverno"
+  },
+  "r92_vila_spring": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "pervinca da praça • primavera"
+  },
+  "r92_vila_summer": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "pervinca da praça • verão"
+  },
+  "r92_vila_fall": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "pervinca da praça • outono"
+  },
+  "r92_vila_winter": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "pervinca da praça • inverno"
+  },
+  "r92_moinho_spring": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "junco da nascente • primavera"
+  },
+  "r92_moinho_summer": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "junco da nascente • verão"
+  },
+  "r92_moinho_fall": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "junco da nascente • outono"
+  },
+  "r92_moinho_winter": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    13,
+    13
+   ],
+   "nota": "junco da nascente • inverno"
+  },
+  "r92_mata_spring": {
+   "w": [
+    45,
+    45
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "samambaia de sombra • primavera"
+  },
+  "r92_mata_summer": {
+   "w": [
+    45,
+    45
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "samambaia de sombra • verão"
+  },
+  "r92_mata_fall": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "samambaia de sombra • outono"
+  },
+  "r92_mata_winter": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "samambaia de sombra • inverno"
+  },
+  "r92_serra_spring": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "urze da pedra • primavera"
+  },
+  "r92_serra_summer": {
+   "w": [
+    43,
+    43
+   ],
+   "h": [
+    24,
+    24
+   ],
+   "nota": "urze da pedra • verão"
+  },
+  "r92_serra_fall": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "urze da pedra • outono"
+  },
+  "r92_serra_winter": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "urze da pedra • inverno"
+  },
+  "r92_vale_spring": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "capim de espiga • primavera"
+  },
+  "r92_vale_summer": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "capim de espiga • verão"
+  },
+  "r92_vale_fall": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    25,
+    25
+   ],
+   "nota": "capim de espiga • outono"
+  },
+  "r92_vale_winter": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "capim de espiga • inverno"
+  },
+  "r92_mangue_spring": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "propágulos do mangue • primavera"
+  },
+  "r92_mangue_summer": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    26,
+    26
+   ],
+   "nota": "propágulos do mangue • verão"
+  },
+  "r92_mangue_fall": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "propágulos do mangue • outono"
+  },
+  "r92_mangue_winter": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "propágulos do mangue • inverno"
+  },
+  "r92_litoral_spring": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "ipomeia da praia • primavera"
+  },
+  "r92_litoral_summer": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "ipomeia da praia • verão"
+  },
+  "r92_litoral_fall": {
+   "w": [
+    43,
+    43
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "ipomeia da praia • outono"
+  },
+  "r92_litoral_winter": {
+   "w": [
+    44,
+    44
+   ],
+   "h": [
+    11,
+    11
+   ],
+   "nota": "ipomeia da praia • inverno"
+  },
+  "r92_libelula": {
+   "w": [
+    85,
+    85
+   ],
+   "h": [
+    13,
+    13
+   ],
+   "nota": "Fauna em voo • libelula"
+  },
+  "r92_mariposa": {
+   "w": [
+    83,
+    83
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "Fauna em voo • mariposa"
+  },
+  "r92_nectarinia": {
+   "w": [
+    86,
+    86
+   ],
+   "h": [
+    16,
+    16
+   ],
+   "nota": "Fauna em voo • nectarinia"
+  },
+  "r92_andorinha": {
+   "w": [
+    87,
+    87
+   ],
+   "h": [
+    14,
+    14
+   ],
+   "nota": "Fauna em voo • andorinha"
+  },
+  "r92_uso_enxada": {
+   "w": [
+    17,
+    17
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "HUD e mochila • enxada"
+  },
+  "r92_uso_picareta": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "HUD e mochila • picareta"
+  },
+  "r92_uso_machado": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "HUD e mochila • machado"
+  },
+  "r92_uso_foice": {
+   "w": [
+    18,
+    18
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "HUD e mochila • foice"
+  },
+  "r92_uso_mao": {
+   "w": [
+    16,
+    16
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "HUD e mochila • mao"
+  },
+  "r92_uso_sementes": {
+   "w": [
+    14,
+    14
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "HUD e mochila • sementes"
+  },
+  "r92_uso_regador": {
+   "w": [
+    20,
+    20
+   ],
+   "h": [
+    17,
+    17
+   ],
+   "nota": "HUD e mochila • regador"
+  },
+  "r92_perfil_teo_dia": {
+   "w": [
+    28,
+    28
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • teo antes de conversar"
+  },
+  "r92_perfil_teo_sorriso": {
+   "w": [
+    28,
+    28
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • teo após a conversa"
+  },
+  "r92_perfil_lucia_dia": {
+   "w": [
+    28,
+    28
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • lucia antes de conversar"
+  },
+  "r92_perfil_lucia_sorriso": {
+   "w": [
+    28,
+    28
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • lucia após a conversa"
+  },
+  "r92_perfil_bento_dia": {
+   "w": [
+    30,
+    30
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • bento antes de conversar"
+  },
+  "r92_perfil_bento_sorriso": {
+   "w": [
+    30,
+    30
+   ],
+   "h": [
+    31,
+    31
+   ],
+   "nota": "Amigos • bento após a conversa"
+  },
+  "r92_manejo_galinha_ok": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Ficha de galinha • já comeu"
+  },
+  "r92_manejo_galinha_saco": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    19,
+    19
+   ],
+   "nota": "Ficha de galinha • aguarda ração"
+  },
+  "r92_manejo_zebu_ok": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    21,
+    21
+   ],
+   "nota": "Ficha de zebu • já comeu"
+  },
+  "r92_manejo_zebu_saco": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    20,
+    20
+   ],
+   "nota": "Ficha de zebu • aguarda ração"
   }
  },
  "ativos": {
@@ -6200,7 +7058,85 @@
   "sprites/r21_oficio_teo": "r21_oficio_teo",
   "sprites/r21_oficio_bento": "r21_oficio_bento",
   "sprites/r21_oficio_lucia": "r21_oficio_lucia",
-  "sprites/r21_broa": "r21_broa"
+  "sprites/r21_broa": "r21_broa",
+  "sprites/r92_varanda_bako": "r92_varanda_bako",
+  "sprites/r92_brisa": "r92_brisa",
+  "sprites/r92_indigo": "r92_indigo",
+  "sprites/r92_beneficio": "r92_beneficio",
+  "sprites/r92_trancado_piso": "r92_trancado_piso",
+  "sprites/r92_trancado_parede": "r92_trancado_parede",
+  "sprites/r92_trancado_esteio": "r92_trancado_esteio",
+  "sprites/r92_trancado_janela": "r92_trancado_janela",
+  "sprites/r92_trancado_tear": "r92_trancado_tear",
+  "sprites/r92_trancado_cestos": "r92_trancado_cestos",
+  "sprites/r92_trancado_acabamento": "r92_trancado_acabamento",
+  "sprites/r92_secagem_piso": "r92_secagem_piso",
+  "sprites/r92_secagem_parede": "r92_secagem_parede",
+  "sprites/r92_secagem_esteio": "r92_secagem_esteio",
+  "sprites/r92_secagem_portico": "r92_secagem_portico",
+  "sprites/r92_secagem_reserva": "r92_secagem_reserva",
+  "sprites/r92_secagem_umida": "r92_secagem_umida",
+  "sprites/r92_secagem_seca": "r92_secagem_seca",
+  "sprites/r92_trancado_faixa": "r92_trancado_faixa",
+  "sprites/r92_tinturaria_sala": "r92_tinturaria_sala",
+  "sprites/r92_tinturaria_piso": "r92_tinturaria_piso",
+  "sprites/r92_tinturaria_tear": "r92_tinturaria_tear",
+  "sprites/r92_tinturaria_cuba": "r92_tinturaria_cuba",
+  "sprites/r92_tinturaria_canteiro": "r92_tinturaria_canteiro",
+  "sprites/r92_tinturaria_potes": "r92_tinturaria_potes",
+  "sprites/r92_pomar_spring": "r92_pomar_spring",
+  "sprites/r92_pomar_summer": "r92_pomar_summer",
+  "sprites/r92_pomar_fall": "r92_pomar_fall",
+  "sprites/r92_pomar_winter": "r92_pomar_winter",
+  "sprites/r92_vila_spring": "r92_vila_spring",
+  "sprites/r92_vila_summer": "r92_vila_summer",
+  "sprites/r92_vila_fall": "r92_vila_fall",
+  "sprites/r92_vila_winter": "r92_vila_winter",
+  "sprites/r92_moinho_spring": "r92_moinho_spring",
+  "sprites/r92_moinho_summer": "r92_moinho_summer",
+  "sprites/r92_moinho_fall": "r92_moinho_fall",
+  "sprites/r92_moinho_winter": "r92_moinho_winter",
+  "sprites/r92_mata_spring": "r92_mata_spring",
+  "sprites/r92_mata_summer": "r92_mata_summer",
+  "sprites/r92_mata_fall": "r92_mata_fall",
+  "sprites/r92_mata_winter": "r92_mata_winter",
+  "sprites/r92_serra_spring": "r92_serra_spring",
+  "sprites/r92_serra_summer": "r92_serra_summer",
+  "sprites/r92_serra_fall": "r92_serra_fall",
+  "sprites/r92_serra_winter": "r92_serra_winter",
+  "sprites/r92_vale_spring": "r92_vale_spring",
+  "sprites/r92_vale_summer": "r92_vale_summer",
+  "sprites/r92_vale_fall": "r92_vale_fall",
+  "sprites/r92_vale_winter": "r92_vale_winter",
+  "sprites/r92_mangue_spring": "r92_mangue_spring",
+  "sprites/r92_mangue_summer": "r92_mangue_summer",
+  "sprites/r92_mangue_fall": "r92_mangue_fall",
+  "sprites/r92_mangue_winter": "r92_mangue_winter",
+  "sprites/r92_litoral_spring": "r92_litoral_spring",
+  "sprites/r92_litoral_summer": "r92_litoral_summer",
+  "sprites/r92_litoral_fall": "r92_litoral_fall",
+  "sprites/r92_litoral_winter": "r92_litoral_winter",
+  "sprites/r92_libelula": "r92_libelula",
+  "sprites/r92_mariposa": "r92_mariposa",
+  "sprites/r92_nectarinia": "r92_nectarinia",
+  "sprites/r92_andorinha": "r92_andorinha",
+  "sprites/r92_uso_enxada": "r92_uso_enxada",
+  "sprites/r92_uso_picareta": "r92_uso_picareta",
+  "sprites/r92_uso_machado": "r92_uso_machado",
+  "sprites/r92_uso_foice": "r92_uso_foice",
+  "sprites/r92_uso_mao": "r92_uso_mao",
+  "sprites/r92_uso_sementes": "r92_uso_sementes",
+  "sprites/r92_uso_regador": "r92_uso_regador",
+  "sprites/r92_perfil_teo_dia": "r92_perfil_teo_dia",
+  "sprites/r92_perfil_teo_sorriso": "r92_perfil_teo_sorriso",
+  "sprites/r92_perfil_lucia_dia": "r92_perfil_lucia_dia",
+  "sprites/r92_perfil_lucia_sorriso": "r92_perfil_lucia_sorriso",
+  "sprites/r92_perfil_bento_dia": "r92_perfil_bento_dia",
+  "sprites/r92_perfil_bento_sorriso": "r92_perfil_bento_sorriso",
+  "sprites/r92_manejo_galinha_ok": "r92_manejo_galinha_ok",
+  "sprites/r92_manejo_galinha_saco": "r92_manejo_galinha_saco",
+  "sprites/r92_manejo_zebu_ok": "r92_manejo_zebu_ok",
+  "sprites/r92_manejo_zebu_saco": "r92_manejo_zebu_saco"
  },
  "regras": {
   "crescimento_monotonico": [

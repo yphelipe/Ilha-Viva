@@ -228,7 +228,7 @@ func _desenha_barra() -> void:
 		var sel: bool = i == sim.tool_idx
 		if sel:
 			r.position.y -= 3.0                                   # selecionado "sobe"
-		var d: Dictionary = {"sel": sel, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
+		var d: Dictionary = {"sel": sel, "icone": Art.tex("sprites/r92_uso_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
 		if Defs.MELHORIAS.has(Defs.TOOLS[i]):
 			d["nivel"] = sim.prog.nivel_efetivo(Defs.TOOLS[i])
 		if Defs.TOOLS[i] == "sementes":

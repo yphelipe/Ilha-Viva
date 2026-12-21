@@ -280,7 +280,7 @@ func _mostrar_pilha(slot: Button, dados: Dictionary) -> void:
 	slot.mostrar(dados)
 
 func _dados_ferramenta(i: int) -> Dictionary:
-	var d: Dictionary = {"sel": i == sim.tool_idx, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
+	var d: Dictionary = {"sel": i == sim.tool_idx, "icone": Art.tex("sprites/r92_uso_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
 	if Defs.MELHORIAS.has(Defs.TOOLS[i]):
 		d["nivel"] = sim.prog.nivel_efetivo(Defs.TOOLS[i])
 	if Defs.TOOLS[i] == "sementes":
@@ -937,6 +937,13 @@ func _safra() -> void:
 ## Ficha do bando, sem substituir o manejo coletivo.
 ## Os botões do corpo reconstroem a página. Aguardar o fim do toque antes
 ## de retirar o controle da árvore, inclusive ao confirmar uma mamada.
+func _estado_racao(especie:String, alimentada:bool, y:float) -> void:
+	var estado:=TextureRect.new()
+	estado.texture=Art.tex("sprites/r92_manejo_"+especie+("_ok" if alimentada else "_saco"))
+	estado.position=Vector2(0,y)
+	estado.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	corpo.add_child(estado)
+
 func _aves() -> void:
 	Estilo.botao(corpo,fonte,Vector2(0,159),Vector2(94,16),"Pastagem",_ir.bind("pastagem"),false, true).name="abrir_pastagem"
 	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false, true).name = "abrir_gado"
@@ -967,8 +974,9 @@ func _aves() -> void:
 		var a: Dictionary = lista[i]
 		var id: int = int(a.id)
 		var y: float = 31.0 + (i - inicio) * 34.0
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %s | %d d. adulta | %s" % [a.nome, a.perfil, a.dias, a.rotina], Color(1, 0.86, 0.45))
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 13), "%s | Bem-estar %d/100 | Vínculo %d/100" % ["Alimentada" if a.alimentada else "Aguarda ração", a.bem_estar, a.vinculo])
+		_estado_racao("galinha",a.alimentada,y)
+		Estilo.rotulo(corpo, fonte, Vector2(26, y), "%s | %s | %d d. adulta | %s" % [a.nome, a.perfil, a.dias, a.rotina], Color(1, 0.86, 0.45))
+		Estilo.rotulo(corpo, fonte, Vector2(26, y + 13), "%s | Bem-estar %d/100 | Vínculo %d/100" % ["Alimentada" if a.alimentada else "Aguarda ração", a.bem_estar, a.vinculo])
 		var bt: Button = Estilo.botao(corpo, fonte, Vector2(316, y + 3), Vector2(94, 20), "Cuidar", func() -> void: _cuidar_ave(id), false, true)
 		bt.name = "cuidar_ave_%d" % id
 		bt.disabled = not bool(a.pode_cuidar)
@@ -1053,15 +1061,16 @@ func _gado() -> void:
 		var a: Dictionary = r.animais[i]
 		var id: int = int(a.id)
 		var y: float = 76.0 + float(i) * 44.0
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | Afeto %d/10 | Leite %d" % [a.nome, a.afeto, a.leite], ouro)
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação", a.rotina])
+		_estado_racao("zebu",a.alimentada,y)
+		Estilo.rotulo(corpo, fonte, Vector2(26, y), "%s | Afeto %d/10 | Leite %d" % [a.nome, a.afeto, a.leite], ouro)
+		Estilo.rotulo(corpo, fonte, Vector2(26, y + 12), "%s | %s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação", a.rotina])
 		var c: Vector2i = a.celula
 		var local := "Local não identificado"
 		if c.x >= 0:
 			local = "%s (%d, %d)" % [sim.rebanho.local_do_animal(c), c.x + 1, c.y + 1]
 		if int(a.bem_estar) >= 0:
 			local = "%s | Bem-estar %d/100" % [local, a.bem_estar]
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 24), local)
+		Estilo.rotulo(corpo, fonte, Vector2(26, y + 24), local)
 		if int(a.bem_estar) >= 0:
 			# Previsão considera o estado de cuidado atual e espaço de armazenamento.
 			Estilo.rotulo(corpo, fonte, Vector2(220, y), "Amanhã +%d" % int(a.novo_leite), verde)
@@ -1279,7 +1288,8 @@ func _amigos() -> void:
 		var pts: int = int(sim.vizinhos.amizades[id].pontos)
 		# Identidade e ofício no espaço entre as linhas, fora dos botões.
 		if id in ["teo","bento","lucia"]:
-			var ator:=preload("res://scripts/world/catalogo_animacoes.gd").por_tempo(id,"","baixo",0.0)
+			var expressao: String="_sorriso" if sim.vizinhos.amizades[id].falou_hoje else "_dia"
+			var ator:=Art.tex("sprites/r92_perfil_"+id+expressao)
 			for par in [[ator,Vector2(0,y+2)],[Art.tex("sprites/r21_oficio_"+id),Vector2(9,y+35)]]:
 				var figura:=TextureRect.new()
 				figura.texture=par[0]

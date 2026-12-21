@@ -205,7 +205,7 @@ func comparar(nome:String):
 		for node in m.find_children("*",classe,true,false):
 			if not node.is_visible_in_tree() or node.texture==null: continue
 			var caminho:String=node.texture.resource_path
-			if not (caminho.ends_with("_enseada_fibras.png") or caminho.begins_with("res://art/sprites/oficio_secagem_") or caminho.begins_with("res://art/sprites/oficio_trancado_")): continue
+			if not (caminho.ends_with("_enseada_fibras.png") or caminho.begins_with("res://art/sprites/r92_secagem_") or caminho.begins_with("res://art/sprites/r92_trancado_") or caminho.get_file() in ["r92_varanda_bako.png","r92_brisa.png"]): continue
 			var local:Rect2=node.get_rect() if classe=="Sprite2D" else Rect2(Vector2.ZERO,node.size)
 			var tela:Rect2=node.get_global_transform_with_canvas()*local
 			if root.get_visible_rect().intersects(tela) and caminho not in presentes:

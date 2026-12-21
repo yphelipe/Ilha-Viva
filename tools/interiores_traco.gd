@@ -13,7 +13,7 @@ func provar_tinturaria(casca:Sprite2D):
 	for sp in casca.get_parent().get_children():
 		if not sp is Sprite2D or sp==casca: continue
 		assert(sp.scale==Vector2.ONE and sp.material==casca.material)
-		if not sp.texture.resource_path.ends_with("assoalho_tinturaria_cabo.png"): continue
+		if not sp.texture.resource_path.ends_with("r92_tinturaria_piso.png"): continue
 		assert(sp.region_enabled and not sp.centered)
 		assert(Rect2(Vector2.ZERO,sp.texture.get_size()).encloses(sp.region_rect))
 		var trecho := Rect2(sp.position,sp.region_rect.size)

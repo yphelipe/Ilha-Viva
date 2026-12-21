@@ -22,9 +22,13 @@ const POSTO={"moinho":Vector2(173,80),"teo":Vector2(80,86),"remendos":Vector2(11
 var fontes_novas:Dictionary={}
 var ambiente:="padaria"
 
+static func chave_sala(loc:String,peca:String)->String:
+	var familia:="r92_" if loc in ["trancado","secagem"] else "oficio_"
+	return "sprites/"+familia+loc+"_"+peca
+
 func carregar(peca:String)->Image:
 	if not fontes_novas.has(peca):
-		var im:=Art.tex("sprites/oficio_"+ambiente+"_"+peca).get_image()
+		var im:=Art.tex(chave_sala(ambiente,peca)).get_image()
 		if im.is_compressed(): im.decompress()
 		im.convert(Image.FORMAT_RGBA8)
 		fontes_novas[peca]=im

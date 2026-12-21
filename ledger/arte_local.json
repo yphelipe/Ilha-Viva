@@ -1935,6 +1935,1020 @@
       ],
       "geracao": "tools/desenho_2112.py::horta_abobora_3",
       "fonte_sha256": "ef1f3414bdc7ab3e159a8c8162aff39291b2d9cbd50cb64810a794b85b9ae492"
+    },
+    "sprites/r92_varanda_bako": {
+      "w": 120,
+      "h": 86,
+      "sha256": "336b9c1f6ed4c187ea738dc01a620253961536e88af74b192351f8881495b307",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::varanda_bako",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Buildings/Beach Cabin.xnb"
+    },
+    "sprites/r92_brisa": {
+      "w": 120,
+      "h": 74,
+      "sha256": "79878d4c3bfdd4a6fb66147c5ed7ddf11b0eb642b3bf17c5a9d926cff0a6f745",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::brisa",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Buildings/Shed.xnb"
+    },
+    "sprites/r92_indigo": {
+      "w": 122,
+      "h": 87,
+      "sha256": "0ab5f63a0ea41c4e391c7111c1c4369bbbbca236885c2f7661f15e71fa0ebd1d",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::indigo",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Buildings/Plank Cabin.xnb"
+    },
+    "sprites/r92_beneficio": {
+      "w": 118,
+      "h": 89,
+      "sha256": "a08afea8ddc7a6af75135dd9b533fef8a0a5f085176445bad8bd066d35cad199",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::beneficio",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Buildings/Stone Cabin.xnb"
+    },
+    "sprites/r92_trancado_piso": {
+      "w": 112,
+      "h": 64,
+      "sha256": "dfcb61539f8425c3265523893ba9cdf49b0f0dd8d0f87efdc0a0e1a1c976099b",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_piso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/walls_and_floors.xnb"
+    },
+    "sprites/r92_trancado_parede": {
+      "w": 112,
+      "h": 48,
+      "sha256": "c0aa13bafba5f2c7ccc7708ad79dacda3270e2c5179236ac21771b0b73e8b318",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_parede",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/walls_and_floors.xnb"
+    },
+    "sprites/r92_trancado_esteio": {
+      "w": 16,
+      "h": 62,
+      "sha256": "c9d8ff73be73678b5cc0442030301e710ee45516669d9978814c62ed5030afb4",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_esteio",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/farmhouse_tiles.xnb"
+    },
+    "sprites/r92_trancado_janela": {
+      "w": 40,
+      "h": 36,
+      "sha256": "e54ad4c90cdc6b8680901aad690f0fba6dba3c95c4ccbee5ee946ab52c3c2a6d",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_janela",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/farmhouse_tiles.xnb"
+    },
+    "sprites/r92_trancado_tear": {
+      "w": 76,
+      "h": 48,
+      "sha256": "cf2cba328359584ce80ccedc920000eded24dfaee6622061081c18c1c13b0f1c",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_tear",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_trancado_cestos": {
+      "w": 42,
+      "h": 23,
+      "sha256": "765fd521e87ce998e981dd7a708d9a45913f6cead87e85666473121e7d7daf6b",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_cestos",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_trancado_acabamento": {
+      "w": 48,
+      "h": 29,
+      "sha256": "6357d7d58db0c5f3f4cf3dcff2077a54990694be6bf513ceafb1ab7eead57bbf",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_acabamento",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_secagem_piso": {
+      "w": 112,
+      "h": 64,
+      "sha256": "a156a7bd53f726dfc45e144ed74025f3bf8ad737434732224cc41b042d8adca5",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_piso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/walls_and_floors.xnb"
+    },
+    "sprites/r92_secagem_parede": {
+      "w": 112,
+      "h": 48,
+      "sha256": "dc53c35164fa848e9f49c4e84ce3eb79fa09278ef23e63bca34f4dd9f6f1c4a9",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_parede",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/walls_and_floors.xnb"
+    },
+    "sprites/r92_secagem_esteio": {
+      "w": 14,
+      "h": 61,
+      "sha256": "3c9e02b4f1a39c2834353f0de6aa99ca64ddb2c09f3f2187da2cd0f05b35d9e7",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_esteio",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/farmhouse_tiles.xnb"
+    },
+    "sprites/r92_secagem_portico": {
+      "w": 80,
+      "h": 55,
+      "sha256": "46e59ffff0ae221baa0df0b61d0297e9ccb125dfad3afafcd7fcb77d96f3b136",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_portico",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_secagem_reserva": {
+      "w": 43,
+      "h": 30,
+      "sha256": "f940d60fd0c3e8e55d1bc81ba1a42d740427e8f32707123efce9211b9956b515",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_reserva",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_secagem_umida": {
+      "w": 53,
+      "h": 29,
+      "sha256": "a724182c8ce5e9432fa9f5b7a695846654aec71e5ee93cbafa22a45e5a70dbd5",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_umida",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_secagem_seca": {
+      "w": 42,
+      "h": 26,
+      "sha256": "5bd879a3042fec2a89d38c70b4c25bd564d234cbaa492e6a28a1024cb686d5cd",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::secagem_seca",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_trancado_faixa": {
+      "w": 34,
+      "h": 14,
+      "sha256": "e8bd96145aabeb5ab5691f173de4ee1b2da7b621229af4e0fbda6fcd224ff866",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::trancado_faixa",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_tinturaria_sala": {
+      "w": 304,
+      "h": 160,
+      "sha256": "adefa691cd1ea412efdca0e4980e778293510becc26b5c2c7cd6acadee2d88c7",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_sala",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/farmhouse_tiles.xnb"
+    },
+    "sprites/r92_tinturaria_piso": {
+      "w": 96,
+      "h": 80,
+      "sha256": "ce40d73bfeb9147adf2edb27afd5283db362eef42870c4b31fdeaeec49d531dc",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_piso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/walls_and_floors.xnb"
+    },
+    "sprites/r92_tinturaria_tear": {
+      "w": 46,
+      "h": 48,
+      "sha256": "e125c01be0e59007916f66719e97dfdc8a22276204ea395dedd040a1a31a4731",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_tear",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_tinturaria_cuba": {
+      "w": 26,
+      "h": 25,
+      "sha256": "cf49a24a17fd2016d66b593275fd7670ff4db12ea4e4dd7c30220521ae8ba1c8",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_cuba",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_tinturaria_canteiro": {
+      "w": 60,
+      "h": 39,
+      "sha256": "b31d9d25cc79e1c9ff73b9ab52226adc97a268dfa69752f5eb8df1d02b7e6473",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_canteiro",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_tinturaria_potes": {
+      "w": 42,
+      "h": 24,
+      "sha256": "5a02590356393c9819f6e04693ef27b807d4db70f4a476e5a6c046dd6ccd04ff",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::tinturaria_potes",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/furniture.xnb"
+    },
+    "sprites/r92_pomar_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "fb8111d8f5708b09c46f842b73c9f24db98126385212ce45ef488f19b7316546",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::pomar_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_pomar_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "2ec4278b2e2001b463a781339d425a823d04385d0c267114920aa27cc95a94db",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::pomar_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_pomar_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "a582636bff6b81dd1365b471e6294efed84e3bd6724d8311382546df93dee773",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::pomar_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_pomar_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "fdb2d9f29d8b63349c050b693f7a82fc8be19fc9e602bed5753e47b1a1a03b97",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::pomar_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vila_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "3799783342fba9d970bf6eaa04de4dff4a2fb14347a04b1e40e3e875cc6e3f56",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vila_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vila_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "b34b6080f03b1c1239a48d3e90dcd63897cf6f0a5793db0b55391d740194b94d",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vila_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vila_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "afa11cbecce5a9073662b331fd5c0e6bbca805604147db30554787c1752f3f34",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vila_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vila_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "efacc1eb512bab8878f5c83090d56981894604adc95fb98332ce15aa35a95541",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vila_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_moinho_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "5029e58bfc578202f7c5a5389170601ed9691bac6c4cf389e7df9f3504ee9c21",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::moinho_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_moinho_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "042f9a0a494b74199cf9cb723fa4b04036782fb727c12e940a9bf2470ca92461",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::moinho_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_moinho_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "2ce9c2282d3ce6d1f892379a68a7001010d3d06c7657afde8077f12ed017a88d",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::moinho_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_moinho_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "b0155332ac1bf1928cce133b5b2b9e9f192da76d4e5002080495461d30ffb397",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::moinho_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mata_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "e8ff3d333ce2ae9ad63439b5716784ef02eede210c7d5eb9114918de1e96e5bb",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mata_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mata_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "4d7846685cef2c170b5ce8bb82eda9c605a111d5b91456752346df4fab322b8c",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mata_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mata_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "de979c5e1468c0575195f2b1b283a3753caa2629f3c178e8b12c3d96c339a216",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mata_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mata_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "4f3a53b927ddf9dc6777fc68d9008f262c102ef794d6894eaa43a14ac6d0ac2d",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mata_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_serra_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "e4eb551df9906e0bd1b7d5040e9b90317b550c21e2643099f4c83b77a555561c",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::serra_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_serra_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "c28020abfc3beb25548d58b25c2fd12da530e0574673a2ebd9efc8da2b95355c",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::serra_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_serra_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "cdd93b2861511b384e3806405ad1db7b1923b333b0bbf4038edae214403b3e24",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::serra_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_serra_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "05311e33dcec5099ba8b3e393aef0f4d4c11058aadebf16bd75e6be5fec4dec5",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::serra_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vale_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "e1ca2c03f3e8ecd39e8c79fc62a8243b8a57302941fa976d508ab82b7fe610ac",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vale_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vale_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "0b28e95602f772c5f5969dbf25c2a2a8cef349503e952ea582cddf989dcc0de0",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vale_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vale_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "b8d438eab33d57e0d7440ee86e9ec135620545d6d92b25fcf888da40ef018e05",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vale_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_vale_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "3e72266489b7d9d83a9ed1746ddeee6945492cdc8007d10685356de99abf265a",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::vale_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mangue_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "0b224194e01702e40b3735dd39d9b10619d54e57d98166a0a5ded8e3efcc024c",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mangue_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mangue_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "4b72b2323b0cc28682ff847c9abc4297a1e6aaac07a4a329c27bebfd4ba428af",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mangue_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mangue_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "7d158032f45c8f996552d2b274bab4b16f921d59f339672eb7e3402d60e6a476",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mangue_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_mangue_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "c966258c76db6afa1486933213fa92eafefb567747693491a77fd58a96acfe6e",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mangue_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_litoral_spring": {
+      "w": 46,
+      "h": 26,
+      "sha256": "87acd90a86f951f9c60c9b5faa595e85c0df01a9e8045e27bb157dd7c816b010",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::litoral_spring",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/spring_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_litoral_summer": {
+      "w": 46,
+      "h": 26,
+      "sha256": "2331ca54b580e31152144ef533b241904965b9e5ce3e10731b5b9857a279c9ee",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::litoral_summer",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/summer_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_litoral_fall": {
+      "w": 46,
+      "h": 26,
+      "sha256": "81d498bd97d05af54220e39dc92e5fd595e49c98cb3e0a704866881e3698c785",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::litoral_fall",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/fall_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_litoral_winter": {
+      "w": 46,
+      "h": 26,
+      "sha256": "2a1e8eda222edbf12c6229782eaf792e367f4297b3ad3f68c8a14cac2e9705ae",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::litoral_winter",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Maps/winter_outdoorsTileSheet.xnb"
+    },
+    "sprites/r92_libelula": {
+      "w": 88,
+      "h": 20,
+      "sha256": "dd2185b3575ef598b6147694372cf73a096bb08670e3859bf1cf6c0cbaa1ff60",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::libelula",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 4,
+      "meta_csv": "TileSheets/critters.xnb"
+    },
+    "sprites/r92_mariposa": {
+      "w": 88,
+      "h": 20,
+      "sha256": "43e9425bb50c861f3f99fa3666d2f2e17a6a320499771d3f8a9506fd211a4f18",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::mariposa",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 4,
+      "meta_csv": "TileSheets/critters.xnb"
+    },
+    "sprites/r92_nectarinia": {
+      "w": 88,
+      "h": 20,
+      "sha256": "74ee0b50a1b3770c290ca8880a7c47b0c50bea414ebbbf97425a2c300b293327",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::nectarinia",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 4,
+      "meta_csv": "TileSheets/critters.xnb"
+    },
+    "sprites/r92_andorinha": {
+      "w": 88,
+      "h": 20,
+      "sha256": "ac6e3ad3ed4644786d2fdcb8a4bdc72f82abc2b6d7c337f216052a55e0c9bebe",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::andorinha",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 4,
+      "meta_csv": "TileSheets/critters.xnb"
+    },
+    "sprites/r92_uso_enxada": {
+      "w": 20,
+      "h": 20,
+      "sha256": "183510798310c227c8c8fa63093b1c665b3ae947cc184994990946a4ca7833de",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_enxada",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_picareta": {
+      "w": 20,
+      "h": 20,
+      "sha256": "6b49cb99cb3762ec79aa8b17d58829dfc074f26d17a2155b33e2d7376b4fdf99",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_picareta",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_machado": {
+      "w": 20,
+      "h": 20,
+      "sha256": "888da5c1a54fdacb5ba2adf4a57545145ed8efb2f324edae285eaa3abd00bd21",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_machado",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_foice": {
+      "w": 20,
+      "h": 20,
+      "sha256": "2027907626419e5c8c73da3293297ff637367265f5c18917358fe305999c17df",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_foice",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_mao": {
+      "w": 20,
+      "h": 20,
+      "sha256": "a4a36b18a0e41062aa722456fbe326bfc64bd963a4e8d8773efc23d5d112d35f",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_mao",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_sementes": {
+      "w": 20,
+      "h": 20,
+      "sha256": "57fa634ddd9f054a48ffe0d2065b0e66ce84aafbce033b3d74fbe5184d2c688e",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_sementes",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_uso_regador": {
+      "w": 20,
+      "h": 20,
+      "sha256": "adae6d90fdff5bbc3978d2992d1369b595fca5db686fd59ecc660b141337ce0a",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::uso_regador",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "TileSheets/tools.xnb"
+    },
+    "sprites/r92_perfil_teo_dia": {
+      "w": 30,
+      "h": 31,
+      "sha256": "0a5c3c7369abef4f4e401493f5eea90511fd583ee54ffd17984d584f12f18f52",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_teo_dia",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Willy.xnb"
+    },
+    "sprites/r92_perfil_teo_sorriso": {
+      "w": 30,
+      "h": 31,
+      "sha256": "620bbe0bc35e5b7f165777cfa94fe89a8d33864dc67bee34d35a17bef54e6f9b",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_teo_sorriso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Willy.xnb"
+    },
+    "sprites/r92_perfil_lucia_dia": {
+      "w": 30,
+      "h": 31,
+      "sha256": "fbab78b80652063d9e4255dd6c3e55c67cc100c6c571484315196b0d545ce99e",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_lucia_dia",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Pierre.xnb"
+    },
+    "sprites/r92_perfil_lucia_sorriso": {
+      "w": 30,
+      "h": 31,
+      "sha256": "c8fab418feffdd2c0e91b836db369a73e16e70b7e2e7ebc5401cf317f1e52c7b",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_lucia_sorriso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Pierre.xnb"
+    },
+    "sprites/r92_perfil_bento_dia": {
+      "w": 30,
+      "h": 31,
+      "sha256": "032591d24a8a18671e331b7c868120415af885941a566f75863e5e77b7cb4148",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_bento_dia",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Clint.xnb"
+    },
+    "sprites/r92_perfil_bento_sorriso": {
+      "w": 30,
+      "h": 31,
+      "sha256": "5f1ce1901c39c863bf38a606798900708e0dc6ac9d33802990d10a8fbd9d0177",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::perfil_bento_sorriso",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Portraits/Clint.xnb"
+    },
+    "sprites/r92_manejo_galinha_ok": {
+      "w": 22,
+      "h": 22,
+      "sha256": "d70db1b5da1054bf0ec31b4d47102435bee620c82d1ebb4d42680fa26959b307",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::manejo_galinha_ok",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Animals/White Chicken.xnb"
+    },
+    "sprites/r92_manejo_galinha_saco": {
+      "w": 22,
+      "h": 22,
+      "sha256": "81cfd347f42fe91d6d5ce741259b0e0b4ecc0934bed64e37374a3eb4973b53d7",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::manejo_galinha_saco",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Animals/White Chicken.xnb"
+    },
+    "sprites/r92_manejo_zebu_ok": {
+      "w": 22,
+      "h": 22,
+      "sha256": "693adf8e1d54c2a1c5ae880617249cdc0abaf10ee21d55507caadc151cca3e06",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::manejo_zebu_ok",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Animals/Brown Cow.xnb"
+    },
+    "sprites/r92_manejo_zebu_saco": {
+      "w": 22,
+      "h": 22,
+      "sha256": "7a45e1c429919eb31e2633be40127ef16c9156b2571f7a2048fb80ff7dc8d9a2",
+      "base": "9c1dd173f237c418bc7f7b2fd51594affacf960c",
+      "originais": [
+        "tools/desenho_atelies.py"
+      ],
+      "geracao": "tools/desenho_atelies.py::manejo_zebu_saco",
+      "fonte_sha256": "31c28b8e29b3d08faf6be7e6e2513910f8c1dd1d8a3a0ef5633339afc848ec0f",
+      "quadros": 1,
+      "meta_csv": "Animals/Brown Cow.xnb"
     }
   }
 }

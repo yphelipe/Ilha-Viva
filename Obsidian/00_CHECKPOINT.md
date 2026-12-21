@@ -1,4 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
+
+## 21/12/2026 • v92 • Ateliês e vida nas margens
+
+[Comparações 1× e movimentos](ATELIES_92.md) · [Cobertura do inventário](COBERTURA_92.md). Quatro fachadas, três interiores reformulados, Beneficiamento por balcão, oito pontos sazonais, quatro voos, ferramentas, perfis e manejo. Acompanhar o junco pela veneziana da Secagem, ver a faixa no Trançado e entregar a Kanto. A prévia da cabana usa a mesma fachada da reforma entregue. Sem alteração de preço, prazo, colisão ou esquema de save.
+
+78 PNGs locais adicionais, 254 no ledger. Sem gasto ou chamada externa de arte. M18 em espera pelo redesenho. M11 parcial, 12 ajustes e aceite visual continuam pendentes. Acompanhar CI e validação do pacote no [PR 42](https://github.com/yphelipe/Ilha-Viva/pull/42).
+
+Consulta privada na conversa Configurar Ilha-Viva de 21/12. Localizar em anexos as mensagens com engenharia reversa stardew.zip (58 arquivos), config stardew.zip (83) e assets.part00.zip a assets.part09.zip. Em /workspace/attachments os subdiretórios são temporários. Se ausentes, recuperar pelos anexos da conversa. Ler apenas o fragmento assets.partNN de cada ZIP e juntar em ordem 00 a 09 fora do Git. assets stardew.zip deve ter 279.693.278 bytes, SHA-256 `a45c75fe8caa7be0d1fc6b8eb48a38e6195044c23372ab03e4d69165a37ef4cc` e 3.561 arquivos. Para casar com ledger/Ilha_Viva_Tres_Pastas.csv de 9c1dd173 remover apenas o prefixo `assets stardew/assets/Content/` dos nomes que o contêm. CRC, contagem e comparação dos 3.702 nomes passaram. Sem executar ou distribuir os pacotes. O ZIP de 83 imagens de ambiente das 17h12 é separado.
+
 ## Horta • 24 desenhos
 TileSheets/crops consultado para silhueta em fases, luz superior, contorno frio, folhas em grupos e contraste quente na colheita. Mandioca e batata-doce por analogia com raízes. Sem recorte legado na mandioca. Mesmos prazos, estações e preços. Fases distintas chamadas por Defs.arte_estagio na fazenda, vila e estufa. Godot isolado qa_horta_ilha passou em 47 combinações, junto com qa_feira_icones, qa_copas_ilha e qa_mapa_praca. 176 PNGs no registro local. Pendentes cena junto à casa, recarga e Android.
 ## Inventário • 37 desenhos de feira

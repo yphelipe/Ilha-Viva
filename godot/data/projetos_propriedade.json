@@ -18,7 +18,7 @@
 			"funcao": "beneficio",
 			"pronto": "A cabana foi reformada. A Casa de Beneficiamento esta aberta.",
 			"previa": {
-				"arte": "sprites/casa_vila_b_f4",
+				"arte": "sprites/r92_beneficio",
 				"ox": 10,
 				"x": 43,
 				"y": 8

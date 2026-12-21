@@ -6,7 +6,6 @@ var faixa:Sprite2D
 var faixa_rua:Sprite2D
 var varal_rua:Sprite2D
 var varal_pronto:Sprite2D
-var veneziana:Sprite2D
 var sombra:Node2D
 const F=preload("res://scripts/sim/fibras.gd")
 
@@ -42,7 +41,6 @@ func atualizar(s:Object,exterior:bool):
 	if is_instance_valid(varal_rua):
 		varal_rua.visible=f==F.MOLHADA
 		varal_pronto.visible=f==F.RETIRAR
-		veneziana.visible=not (varal_rua.visible or varal_pronto.visible)
 	if is_instance_valid(faixa_rua):
 		faixa_rua.visible=f==F.TROCAR
 	if is_instance_valid(seco):
@@ -76,7 +74,7 @@ func peca(no:Node2D,id:String,x:int,y:int,area:=Rect2())->Sprite2D:
 
 func exposicao(no:Node2D,id:String,centro:int,alto:int,recorte:=Rect2())->Sprite2D:
 	var sp:=Sprite2D.new()
-	sp.texture=Art.tex("sprites/oficio_"+id)
+	sp.texture=Art.tex("sprites/r92_"+id)
 	sp.centered=false
 	var largura:=sp.texture.get_width()
 	if recorte.has_area():
@@ -131,19 +129,9 @@ func animar_bako(s:Object):
 	pose.position=Vector2(-11,-30) if lado=="south" else Vector2(-16,-31)
 
 func fachada(sp:Sprite2D,id:String):
+	# A porta fica livre mesmo com o lote pendurado.
 	if id=="secagem":
-		# A fachada incluía fibra amarela fixa inclusive antes de colher.
-		# O próprio fundo da baia central limpa o varal. Os dois feixes
-		# da esquerda acompanham o lote e a veneziana protege o lado leste.
-		peca(sp,"galpao",12,37,Rect2(46,37,27,31))
-		peca(sp,"veneziana",1,35,Rect2(0,0,10,32))
-		veneziana=peca(sp,"veneziana",7,35)
-		peca(sp,"veneziana",79,35)
-		varal_rua=exposicao(sp,"secagem_umida",26,34,Rect2(0,0,33,29))
-		varal_pronto=exposicao(sp,"secagem_seca",26,34,Rect2(0,0,29,26))
-		peca(sp,"cobertura",1,-11)
+		varal_rua=exposicao(sp,"secagem_umida",23,39,Rect2(0,0,33,29))
+		varal_pronto=exposicao(sp,"secagem_seca",23,39,Rect2(0,0,29,26))
 	else:
-		peca(sp,"alpendre",1,44)
-		peca(sp,"palhoca",0,-4)
-		peca(sp,"cessia",65,52)
-		faixa_rua=exposicao(sp,"trancado_faixa",42,43)
+		faixa_rua=exposicao(sp,"trancado_faixa",85,48)

@@ -39,11 +39,12 @@ for k, a in man.items():
         erros.append(f"{k}: hash difere (arte alterada fora do pipeline)")
     if k in locais:
         registro = locais[k]
-        procedural = k.startswith("sprites/r21_")
-        esperado = "Ilha Viva • desenho em pixels por coordenadas (Pillow)" if procedural else "ImageGen + composição nativa Ilha Viva"
-        if procedural and (registro.get("originais") != ["tools/desenho_2112.py"] or
-                           registro.get("geracao") != "tools/desenho_2112.py::" + k.removeprefix("sprites/r21_") or
-                           registro.get("fonte_sha256") != hashlib.sha256((ROOT/"tools/desenho_2112.py").read_bytes()).hexdigest()):
+        receitas = {"sprites/r21_":"tools/desenho_2112.py", "sprites/r92_":"tools/desenho_atelies.py"}
+        prefixo = next((p for p in receitas if k.startswith(p)), None)
+        esperado = "Ilha Viva • desenho em pixels por coordenadas (Pillow)" if prefixo else "ImageGen + composição nativa Ilha Viva"
+        if prefixo and (registro.get("originais") != [receitas[prefixo]] or
+                        registro.get("geracao") != receitas[prefixo] + "::" + k.removeprefix(prefixo) or
+                        registro.get("fonte_sha256") != hashlib.sha256((ROOT/receitas[prefixo]).read_bytes()).hexdigest()):
             erros.append(f"{k}: receita local ou hash da ferramenta inconsistente")
         if (a.get("source") != esperado or
                 a.get("cost") != 0 or a.get("pixellab_job") or a.get("ledger_id") or

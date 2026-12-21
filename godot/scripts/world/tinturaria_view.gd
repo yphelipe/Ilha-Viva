@@ -4,7 +4,7 @@ const Art=preload("res://scripts/art.gd")
 const T=preload("res://scripts/sim/tinturaria.gd")
 const Sombra=preload("res://scripts/world/sombra.gd")
 const MOVEIS:="bancadas_tinturaria_cabo"
-const PISO:="assoalho_tinturaria_cabo"
+const PISO:="r92_tinturaria_piso"
 var estados:Dictionary={}
 var vista_android:=false
 var atriz:Node2D
@@ -26,17 +26,7 @@ func detalhe(pai:Node2D,id:String,x:int,y:int,fases:Array=[],area:=Rect2()) -> S
 
 func fachada(sp:Sprite2D):
 	estados.clear()
-	# Só o reboco e a base da empena. Recorte nativo, sem sobrepor os dois telhados.
-	var parede:=AtlasTexture.new()
-	parede.atlas=sp.texture
-	parede.region=Rect2(0,47,122,40)
-	sp.texture=parede
-	sp.position.y=-40
-	detalhe(sp,"beiral_tinturaria_cabo",1,-39,[],Rect2(0,0,117,11))
-	detalhe(sp,"beiral_tinturaria_cabo",1,-29,[],Rect2(0,14,117,30))
-	detalhe(sp,"portico_tinturaria_cabo",22,2)
-	detalhe(sp,"mostruario_tinturaria_cabo",69,1)
-	detalhe(sp,"tecido_tinturaria_cabo",72,2,[5,6])
+	detalhe(sp,"tecido_tinturaria_cabo",67,52,[5,6])
 
 func montar(no:Node2D,mundo:Node2D,luz:Material=null):
 	var primeira:=no.get_child_count()
@@ -54,17 +44,17 @@ func montar(no:Node2D,mundo:Node2D,luz:Material=null):
 		apoio.position=Vector2(base.x,base.y)
 		apoio.show_behind_parent=false
 		no.add_child(apoio)
-	detalhe(no,"sementeira_tinturaria_cabo",18,87)
+	detalhe(no,"r92_tinturaria_canteiro",18,87)
 	for x in [23,48]:
 		detalhe(no,"flor_b",x,87,[1])
 	detalhe(no,"hibisco_tinturaria_cabo",27,73,[2])
-	detalhe(no,"cuba_tinturaria_cabo",83,70)
+	detalhe(no,"r92_tinturaria_cuba",83,70)
 	detalhe(no,"flor_c",87,61,[3])
-	detalhe(no,"urdidura_tinturaria_cabo",145,80)
+	detalhe(no,"r92_tinturaria_tear",145,80)
 	detalhe(no,"tecido_tinturaria_cabo",150,94,[4])
 	detalhe(no,MOVEIS,193,86,[],Rect2(173,9,14,42))
 	detalhe(no,"tecido_tinturaria_cabo",192,93,[5],Rect2(10,0,15,29))
-	detalhe(no,MOVEIS,240,54,[],Rect2(197,27,32,24))
+	detalhe(no,"r92_tinturaria_potes",237,53)
 	detalhe(no,"tecido_tinturaria_cabo",236,18,[5,6])
 	for i in range(primeira,no.get_child_count()):
 		var peca:=no.get_child(i)

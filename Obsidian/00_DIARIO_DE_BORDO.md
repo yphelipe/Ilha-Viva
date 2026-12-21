@@ -36,6 +36,14 @@ Ilha fictícia, história e arte originais, sem combate. Godot para Android offl
 
 ## Notas de trabalho, mais recentes primeiro
 
+### 2026-12-21T16:51-03:00 · PR 42 · v92 · lote em cena
+
+Quatro fachadas e três interiores com 78 PNGs de custo zero. Prévia do Beneficiamento corrigida. Foram conferidos 3.702 nomes dos ZIPs e os tamanhos de 1.019 texturas e 24 PNGs. Oitenta travessias, 148 trocas de sala e os dois percursos de quatro dias passaram em Godot. [Evidências e limites](ATELIES_92.md). M18 em espera.
+
+### 2026-12-21T16:46-03:00 · PR 42 · v92 · referência 9c1dd173
+
+Ateliês, fauna e painéis. Comparar casa_d e interior_casa_d, as capturas da versão anterior e as folhas estudadas em privado. Preservar a escala da porta e os caminhos, separar as fases de secagem, reduzir barras e sombras rígidas e revisar o voo perto da cabeça. Provar em 1× e pelos controles do jogo.
+
 ### 2026-12-21T10:42-03:00 · 8d62d8ee
 
 Direção de Yan. Redesenhar e integrar todo o acervo visual existente em lotes antes de iniciar novas missões. M18 em espera. Registrar comparações em arquivos e pendências por cena. O lote de 14 artes é parcial.

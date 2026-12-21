@@ -29,7 +29,7 @@ static func registrar(m:Object,s:Object,visivel:Rect2,presentes:Array[String],su
 	var piso:String="conves" if s.loc=="remendos" else "piso"
 	assert(arte.fontes_novas.has(piso))
 	for chave in arte.fontes_novas:
-		var fonte:String="res://art/sprites/oficio_"+s.loc+"_"+chave+".png"
+		var fonte:String="res://art/"+arte.chave_sala(s.loc,chave)+".png"
 		assert(ResourceLoader.exists(fonte))
 		presentes.append(fonte)
 	print("PISO_EM_CENA ",s.loc," ",piso," ",alvo.get_size())

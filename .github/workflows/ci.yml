@@ -48,6 +48,8 @@ jobs:
         run: python tools/check_materiais_terreno.py
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
+      - name: "Desenhos locais | inventário, quadros e duplicação de pixels"
+        run: python -B tools/cobertura_atelies.py --check
       - name: MM48 | Recibos e peças aceitas da Casa das Redes
         run: python -B tools/auditar_redes_mm48.py
       - name: MM49 | Procedência e separação das candidatas
@@ -110,6 +112,9 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
           grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
           if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
+          timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_atelies.gd" 2>&1 | tee atelies.log
+          grep -qx 'ATELIES_92 portas=4 plantas=32 visitantes=4 falhas=0' atelies.log
+          if grep -E 'SCRIPT ERROR|ERROR:' atelies.log; then exit 1; fi
       - name: "Redesenho | Estufa, acervo, divisas fixas e travessia de Teo"
         run: |
           set -euo pipefail

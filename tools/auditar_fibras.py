@@ -32,6 +32,10 @@ def conferir(pasta, avatar):
     assert len(pedidos) == len({e["job_id"] for e in pedidos}) == 21
     atuais = "PISO_EM_CENA trancado piso " in log
     substituidos = {"bancada","faixa","molho","saleta","tendal","ventilado"}
+    locais = {p for grupo in vistas.values() for p in grupo if "/r92_" in p}
+    if locais:
+        assert atuais
+        substituidos.update({"galpao","alpendre","veneziana","trancaria","cobertura","cessia","palhoca"})
     fontes = {}
     originais = set()
     saldo = 747.6
@@ -56,12 +60,23 @@ def conferir(pasta, avatar):
             assert cenas, res
             fontes[res] = dict(job=e["job_id"],sha256=a["sha256"],cenas=cenas)
     assert len(originais) == 26
-    if atuais:
+    if locais:
+        desenhos = json.loads(Path("ledger/arte_local.json").read_text())["assets"]
+        esperados = {f"res://art/{k}.png" for k in desenhos if k.startswith(
+            ("sprites/r92_trancado_", "sprites/r92_secagem_")) or k in {"sprites/r92_varanda_bako","sprites/r92_brisa"}}
+        assert locais == esperados and len(locais)==17 and len(fontes)==13
+        for res in sorted(locais):
+            k=res.removeprefix("res://art/").removesuffix(".png")
+            reg=desenhos[k]
+            assert sha(Path(man[k]["file"]))==man[k]["sha256"]==reg["sha256"]
+            fontes[res]=dict(geracao=reg["geracao"],sha256=reg["sha256"],
+                             cenas=[k for k,v in vistas.items() if res in v])
+    elif atuais:
         from auditar_oficios import em_cena
         assert len(fontes) == 20
         fontes.update(em_cena(man, vistas, {"trancado":8, "secagem":7}))
     assert set(fontes)=={p for grupo in vistas.values() for p in grupo}
-    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==(35 if atuais else 26)
+    assert len(fontes)==len({f["sha256"] for f in fontes.values()})==(30 if locais else 35 if atuais else 26)
     return dict(avatar=avatar, saldo=saldo, debito=round(747.6-saldo,3), pedidos=len(pedidos),fontes=fontes)
 
 
