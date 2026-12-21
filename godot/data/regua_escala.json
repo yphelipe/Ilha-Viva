@@ -6,8 +6,8 @@
  "classes": {
   "r21_poco_barro": {
    "w": [
-    29,
-    29
+    30,
+    30
    ],
    "h": [
     39,
@@ -98,26 +98,26 @@
     23
    ],
    "h": [
-    23,
-    23
+    24,
+    24
    ],
    "nota": "Ilha, capim_alto em escala nativa, variante 0"
   },
   "r21_ilha_capim_alto_1": {
    "w": [
-    23,
-    23
+    25,
+    25
    ],
    "h": [
-    24,
-    24
+    23,
+    23
    ],
    "nota": "Ilha, capim_alto em escala nativa, variante 1"
   },
   "r21_ilha_flor_0": {
    "w": [
-    7,
-    7
+    8,
+    8
    ],
    "h": [
     14,
@@ -138,8 +138,8 @@
   },
   "r21_ilha_flor2_0": {
    "w": [
-    7,
-    7
+    8,
+    8
    ],
    "h": [
     12,
@@ -197,30 +197,30 @@
     25
    ],
    "h": [
-    25,
-    25
+    26,
+    26
    ],
    "nota": "Ilha, pervinca em escala nativa, variante 1"
   },
   "r21_ilha_junco_0": {
    "w": [
-    17,
-    17
+    20,
+    20
    ],
    "h": [
-    23,
-    23
+    20,
+    20
    ],
    "nota": "Ilha, junco em escala nativa, variante 0"
   },
   "r21_ilha_junco_1": {
    "w": [
-    17,
-    17
+    20,
+    20
    ],
    "h": [
-    19,
-    19
+    18,
+    18
    ],
    "nota": "Ilha, junco em escala nativa, variante 1"
   },
@@ -241,15 +241,15 @@
     21
    ],
    "h": [
-    25,
-    25
+    24,
+    24
    ],
    "nota": "Ilha, taboa em escala nativa, variante 1"
   },
   "r21_ilha_aloe_0": {
    "w": [
-    16,
-    16
+    17,
+    17
    ],
    "h": [
     27,
@@ -259,19 +259,19 @@
   },
   "r21_ilha_aloe_1": {
    "w": [
-    18,
-    18
+    19,
+    19
    ],
    "h": [
-    24,
-    24
+    27,
+    27
    ],
    "nota": "Ilha, aloe em escala nativa, variante 1"
   },
   "r21_ilha_hibisco_0": {
    "w": [
-    24,
-    24
+    26,
+    26
    ],
    "h": [
     25,
@@ -281,34 +281,34 @@
   },
   "r21_ilha_hibisco_1": {
    "w": [
-    27,
-    27
-   ],
-   "h": [
-    25,
-    25
-   ],
-   "nota": "Ilha, hibisco em escala nativa, variante 1"
-  },
-  "r21_ilha_cafeeiro_0": {
-   "w": [
-    23,
-    23
+    26,
+    26
    ],
    "h": [
     26,
     26
    ],
-   "nota": "Ilha, cafeeiro em escala nativa, variante 0"
+   "nota": "Ilha, hibisco em escala nativa, variante 1"
   },
-  "r21_ilha_cafeeiro_1": {
+  "r21_ilha_cafeeiro_0": {
    "w": [
     22,
     22
    ],
    "h": [
-    25,
-    25
+    28,
+    28
+   ],
+   "nota": "Ilha, cafeeiro em escala nativa, variante 0"
+  },
+  "r21_ilha_cafeeiro_1": {
+   "w": [
+    21,
+    21
+   ],
+   "h": [
+    28,
+    28
    ],
    "nota": "Ilha, cafeeiro em escala nativa, variante 1"
   },
@@ -340,8 +340,8 @@
     31
    ],
    "h": [
-    24,
-    24
+    27,
+    27
    ],
    "nota": "Ilha, salina em escala nativa, variante 0"
   },
@@ -351,19 +351,19 @@
     29
    ],
    "h": [
-    26,
-    26
+    27,
+    27
    ],
    "nota": "Ilha, salina em escala nativa, variante 1"
   },
   "r21_ilha_duna_0": {
    "w": [
-    24,
-    24
+    26,
+    26
    ],
    "h": [
-    24,
-    24
+    23,
+    23
    ],
    "nota": "Ilha, duna em escala nativa, variante 0"
   },
@@ -373,8 +373,8 @@
     24
    ],
    "h": [
-    23,
-    23
+    24,
+    24
    ],
    "nota": "Ilha, duna em escala nativa, variante 1"
   },
@@ -384,19 +384,19 @@
     20
    ],
    "h": [
-    17,
-    17
+    19,
+    19
    ],
    "nota": "Ilha, arbusto em escala nativa, variante 0"
   },
   "r21_ilha_arbusto_1": {
    "w": [
-    21,
-    21
+    22,
+    22
    ],
    "h": [
-    18,
-    18
+    19,
+    19
    ],
    "nota": "Ilha, arbusto em escala nativa, variante 1"
   },

@@ -645,21 +645,48 @@ def bread():
 def quintais_da_praca():
     rng.seed(2188)
     start(32,40)
+    # Sombras coloridas e juntas irregulares no corpo cilíndrico.
+    ink,deep,umber,cedar,oak,pine,straw,sun = ("#381c2c","#502438","#69332a","#924225","#b95a29","#e8853f","#ffbd61","#ffe39d")
+    def madeira(x,y,u,v,vertical=False):
+        box(x,y,u,v,ink)
+        box(x+1,y+1,u-1,v-1,cedar)
+        if vertical:
+            line(x+1,y+1,x+1,v-2,pine)
+            line(u-1,y+2,u-1,v-1,umber)
+            for a in range(y+2,v-2,5):
+                line(x+2,a,x+2,a+2,oak)
+            dot(x+1,y+1,straw)
+        else:
+            line(x+1,y+1,u-1,y+1,pine)
+            line(x+2,v-1,u-1,v-1,umber)
+            for a in range(x+2,u-3,6):
+                line(a,y+2,a+2,y+2,oak)
+                dot(a,y+1,straw)
     # Cinta de pedra com juntas alternadas. A manivela fica à direita do balde.
-    for y in (34,29,24):
-        oval(3,y-4,28,y+5,"#655956")
-        box(4,y-1,27,y+2,"#928477")
-        for x in range(5+(y%2)*3,28,7):
-            b=y+round(3-abs(x-15)/4)
-            line(x,b-2,x,b+1,"#55474b")
-            line(x+1,b-2,min(26,x+4),b-2,pearl)
-    oval(2,21,29,30,"#c0a47d")
-    oval(5,22,26,28,sea[1],deep)
-    line(10,26,22,26,sea[2])
-    line(12,26,15,26,sea[4])
+    oval(2,19,29,39,"#674338",deep)
+    box(2,22,29,33,deep)
+    for row in range(3):
+        for a in range(3-row%2*3,29,6):
+            left,right=max(3,a),min(a+4,28)
+            if left>right: continue
+            b=24+row*4+round(4-abs(a+2-16)**2/50)
+            tone=("#98644c","#b47d58","#c99871","#aa7658")[(a+row)%4]
+            box(left,b,right,b+2,tone)
+            line(left,b,right-1,b,"#e6b989")
+            dot(right,b+2,"#7f5342")
+            dot(left,b+1,"#d4a377")
+    oval(1,16,30,29,"#b28365",ink)
+    oval(4,18,27,26,"#523439","#784937")
+    oval(7,21,24,26,sea[1],deep)
+    for a in (4,8,13,18,23,27):
+        b=27-round((a-15)**2/35)
+        line(a,b,min(29,a+1),b+1,"#745041")
+        line(a+1,b,min(29,a+3),b-1,"#f4c593")
+    line(10,24,22,24,sea[2])
+    line(12,24,15,24,sea[4])
     for x in [5,23]:
-        wood(x,7,x+3,24,True)
-    wood(4,14,28,17)
+        madeira(x,7,x+3,24,True)
+    madeira(4,14,28,17)
     for x in [13,15,17]:
         line(x,14,x,17,straw)
     line(16,17,16,25,umber)
@@ -674,23 +701,25 @@ def quintais_da_praca():
             box(x,y+1,min(x+2,30-a),y+3,clay[2])
             line(x,y+1,x,y+3,clay[3])
             dot(x,y+1,clay[4])
+            dot(x+1,y+2,pine)
+            line(x,y+4,x+2,y+4,umber)
     line(6,1,25,1,pine)
     save("poco_barro","Praça, poço com telha de barro, corda e manivela")
 
     start(37,27)
     for x in (4,28):
-        wood(x,2,x+4,25,True)
+        madeira(x,2,x+4,25,True)
         box(x,22,x+4,24,iron)
         dot(x+2,23,zinc)
     for y in (3,9):
-        wood(2,y,34,y+5)
+        madeira(2,y,34,y+5)
         for x in (6,30):
             dot(x,y+2,iron)
     for y in (15,18):
-        wood(1,y,35,y+3)
+        madeira(1,y,35,y+3)
         line(4,y+1,15,y+1,straw)
     for x in (2,31):
-        wood(x,12,x+3,17,True)
+        madeira(x,12,x+3,17,True)
     save("banco_ipe","Banco de tábuas com sapatas de ferro")
 
     start(28,23)
@@ -704,11 +733,13 @@ def quintais_da_praca():
             oval(x-2,y-2,x+2,y+2,pine,oak)
             dot(x,y,umber)
             line(x-2,y-2,x,y-3,sun)
+            line(x+2,y-4,x+4,y-6,pine)
+            dot(x+2,y,cedar)
     save("toras","Lenha empilhada com anéis de crescimento")
 
     start(48,37)
     for x in (2,42):
-        wood(x,2,x+4,36,True)
+        madeira(x,2,x+4,36,True)
         box(x,7,x+4,8,straw)
         dot(x+2,3,sun)
     line(6,7,24,11,deep)
@@ -718,6 +749,9 @@ def quintais_da_praca():
         box(x+1,y+1,x+w-1,y+h-1,c1)
         box(x+2,y+1,x+w-3,y+h-2,c2)
         line(x+1,y+h-3,x+w-1,y+h-3,c1)
+        line(x+3,y+2,x+3,y+h-4,c1)
+        line(x+w-2,y+1,x+w-2,y+h-3,c1)
+        dot(x+2,y+1,sun)
         for u in [x+1,x+w-1]:
             line(u,y-1,u,y+1,oak)
             dot(u,y-1,straw)
@@ -731,9 +765,9 @@ def quintais_da_praca():
         dot(x-1,y-1,c[4])
         line(x,y-3,x+1,y-6,leaf[1])
     for y in [12,17]:
-        wood(1,y,24,y+5)
+        madeira(1,y,24,y+5)
     for x in [1,21]:
-        wood(x,10,x+3,22,True)
+        madeira(x,10,x+3,22,True)
     save("caixa_feira","Caixote de hortaliças da venda")
 
     start(25,28)
@@ -757,7 +791,7 @@ def quintais_da_praca():
 
     start(42,27)
     for x,h in [(4,4),(33,1)]:
-        wood(x,h,x+5,25,True)
+        madeira(x,h,x+5,25,True)
         box(x+1,h+1,x+4,h+2,straw)
     for a,b,u,v in [(9,9,20,13),(24,9,33,7),(9,17,18,19),(22,23,33,16)]:
         beam(a,b,u,v)
@@ -782,6 +816,8 @@ def quintais_da_praca():
     dot(4,6,sea[4])
     line(2,11,9,11,slate)
     line(3,11,5,11,pearl)
+    line(3,9,4,9,straw)
+    dot(8,9,oak)
     save("balde_praca","Balde com aro e alça para o poço, varal e tonel")
 
 # Cada par usa a mesma base e escala. Varia a silhueta e o ritmo das folhas.
@@ -808,11 +844,15 @@ def relva(nome, w, h, variante):
     start(w,h)
     r=Random(nome+str(variante))
     x,y=w//2,h-2
-    pal=leaf
+    pal=["#102d30","#105637","#25852d","#65bf2c","#b5f351"]
     if nome in ("salina","junco","taboa"):
         pal=["#19333a","#256051","#408858","#90bd65","#cadd84"]
     if nome=="duna":
         pal=["#40372d","#776031","#aa933d","#d5bc65","#ffdb85"]
+    if nome=="cafeeiro":
+        pal=["#162a31","#115942","#15863e","#35bc45","#a5e857"]
+    if nome=="salina":
+        pal=["#1c3541","#195950","#399374","#7ac78a","#b6ec96"]
     def folha(a,b,sign):
         for j in range(4):
             u=a+j*sign
@@ -835,6 +875,9 @@ def relva(nome, w, h, variante):
             line(t+2,b-6,t+1,b-3,iron)
             for j in range(5):
                 dot(a+3+r.randrange(4),b-3+r.randrange(2),leaf[r.randrange(1,4)])
+            line(a+4,b-3,t,b-5,"#ae9689")
+            dot(t+1,b-alt+2,"#f8cf92")
+            dot(t+3,b-4,"#826c74")
     elif nome in ("flor","flor2","girassol"):
         a=x+variante-1
         b=9 if nome=="girassol" else 3
@@ -850,7 +893,10 @@ def relva(nome, w, h, variante):
             for j in range(7): dot(a+r.randrange(-2,3),b+r.randrange(-2,3),oak)
         else:
             flor(a,b,["#863854","#fc8377","#ffddb0"] if nome=="flor" else ["#775796","#cbb0ed","#ffefee"])
+        folha(x,y-1,1)
     elif nome=="samambaia":
+        for k in range(-7,8,2):
+            blade(x,y,x+k,y-10+abs(k)//2,pal)
         for k in (-1,1):
             for i in range(3):
                 for j in range(11):
@@ -862,16 +908,22 @@ def relva(nome, w, h, variante):
                         dot(a+2*k,b+1,pal[3])
                     dot(a,b,pal[3] if j>6 else pal[1])
     elif nome in ("arbusto","pervinca","salina","hibisco","cafeeiro"):
-        oval(3,y-6,w-4,y,pal[1],pal[0])
-        for i in range(4):
-            n=5-i
-            for j in range(n):
-                a=round(4+(w-9)*(j+i/2)/4)+r.randrange(-1,2)
-                b=y-4-round(i*(h-11)/3)+r.randrange(-1,2)
-                oval(a-3,b-3,a+3,b+3,pal[1],pal[0])
-                oval(a-2,b-3,a+2,b,pal[2],pal[1])
-                line(a-1,b-2,a+1,b-2,pal[3])
-                dot(a-1,b-2,pal[4])
+        # Uneven leaf clusters, dark underneath, small sunlit tips above.
+        oval(2,5,w-3,y,pal[1],pal[0])
+        for i in range(5):
+            edge=[5,3,2,3,6][i]
+            for a in range(edge,w-edge,4):
+                b=y-3-round(i*(h-9)/4)+r.randrange(-1,2)
+                a+=r.randrange(-1,2)
+                sign=-1 if a<x else 1
+                tip=a+sign*2
+                d.polygon([(a-2*sign,b),(a,b-2),(a+2*sign,b-2),(tip,b+2),(a,b+3)],pal[1],pal[0])
+                line(a-sign,b,a+sign,b+1,pal[2])
+                line(a,b-1,a+sign,b,pal[3] if i>0 else pal[2])
+                if i>1 and r.randrange(3):
+                    dot(a,b-1,pal[4])
+                    dot(a+sign,b-1,pal[3])
+                    dot(a,b,pal[3])
         if nome in ("pervinca","hibisco"):
             for a,b in [(6,12+variante*3),(x+variante,6),(w-7,14-variante*3)]:
                 flor(a,b,["#86233a","#f24e3e","#ff9e69"] if nome=="hibisco" else ["#654581","#c898e8","#ffe5ed"])
@@ -880,13 +932,17 @@ def relva(nome, w, h, variante):
                 oval(a-1,b-1,a+2,b+2,"#bb3021","#52192c")
                 dot(a,b,"#ff8865")
     else:
-        for i in range(10):
+        for i in range(16):
             a=r.randrange(2,w-2)
             blade(x+r.randrange(-4,5),y,a,r.randrange(5 if nome=="capim_alto" else 9,y-2),pal)
+        for i in range(7):
+            a=x+r.randrange(-6,7)
+            blade(a,y,a+r.randrange(-4,5),y-r.randrange(4,10),pal)
         for j in range(3):
             a=x+(j-1)*(w//4)+variante
             b=r.randrange(2,9)
             line(a,b+3,a-2,y-3,pal[1])
+            line(a+1,b+4,a-1,y-4,pal[3])
             if nome in ("taboa","aloe"):
                 oval(a-1,b,a+2,b+7,clay[3] if nome=="aloe" else cedar,deep)
                 line(a,b+1,a,b+4,straw if nome=="aloe" else pine)
