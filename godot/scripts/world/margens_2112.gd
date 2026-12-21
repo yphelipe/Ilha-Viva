@@ -4,7 +4,7 @@ const Art = preload("res://scripts/art.gd")
 const GRUPOS := {
 	"aloes": Vector2(272,184), "arco_poco":Vector2(885,312),
 	"espigas":Vector2(1047,119), "orquideas":Vector2(1627,143),
-	"liquens":Vector2(1689,50), "capim":Vector2(432,600),
+	"liquens":Vector2(1671,45), "capim":Vector2(427,604),
 	"raizes":Vector2(76,911), "conchas":Vector2(1837,977)
 }
 var grupos: Array[Sprite2D]=[]
@@ -42,11 +42,11 @@ func atualizar(s:Object,t:float) -> void:
 	var baixa:bool=not s.Mares.alta(s)
 	raizes.visible=baixa
 	chama.visible=baixa and s.minute<1110
-	if not chama.visible or s.pos.distance_squared_to(Vector2(233,902))>210000:return
+	if not chama.visible or s.pos.distance_squared_to(Vector2(247,913))>210000:return
 	# Maré baixa, sobre a língua de areia ao norte da prancha.
 	# Passos laterais na ida e na volta. Acenar somente parado.
 	var fase:=fmod(t,6.0)
 	var dx:=clampf(1.5-absf(fase-3.0),-1.0,1.0)
-	chama.position=Vector2(233+roundf(dx*12.0),902)
+	chama.position=Vector2(247+roundf(dx*10.0),913)
 	chama.flip_h=fase>3
 	chama.frame=(1 if fase<3 else 3) if absf(dx)==1.0 else 2*posmod(int(t*8),2)

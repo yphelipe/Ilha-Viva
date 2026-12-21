@@ -46,7 +46,7 @@ def importar(z, recurso, projeto, manifesto):
                 != fonte.convert("RGBA").convert("RGBa").tobytes()):
             raise ValueError("Dimensão ou pixel visível divergente " + recurso)
     return dict(recurso=recurso, arquivo=arquivo, png_sha256=ficha["sha256"],
-                pixellab_job=ficha["pixellab_job"], remap=remap,
+                pixellab_job=ficha.get("pixellab_job") if recurso.startswith("res://art/sprites/r21_") else ficha["pixellab_job"], remap=remap,
                 ctex_sha256=sha256(ctex).hexdigest(), bytes_zip=z.getinfo(arquivo).compress_size)
 
 
@@ -69,6 +69,15 @@ def auditar(apk, saida):
     manifesto = json.loads((PROJETO / "art/MANIFEST.json").read_text())["assets"]
     with ZipFile(apk) as z:
         linhas = conferir(z, PROJETO, manifesto)
+        locais = [importar(z, "res://art/" + k + ".png", PROJETO, manifesto)
+                  for k in manifesto if k.startswith("sprites/r21_")]
+        if len(locais) < 23 or len({r["ctex_sha256"] for r in locais}) != len(locais):
+            raise ValueError("Lote de 21/12 incompleto ou repetido")
+        for item in ("galinheiro_casa_amp_obra1", "galinheiro_casa_amp_obra2", "estufa_f3", "interior_estufa_f1"):
+            if "assets/art/sprites/" + item + ".png.import" in z.NameToInfo:
+                raise ValueError("Arte inativa no APK " + item)
+        print(f"::notice title=Redesenho 2112::{len(locais)} CTEX locais verificadas, "
+              f"{sum(r['bytes_zip'] for r in locais)} bytes comprimidos")
     tamanhos = {}
     for t in linhas:
         chave = t["ctex_sha256"]
@@ -78,7 +87,7 @@ def auditar(apk, saida):
     total = apk.stat().st_size
     delta = total - BASE["bytes"]
     dados = dict(base=BASE, bytes=total, sha256=sha256(apk.read_bytes()).hexdigest(),
-                 delta_fisico=delta, bytes_ctex_distintos=sum(tamanhos.values()), recursos=linhas)
+                 delta_fisico=delta, bytes_ctex_distintos=sum(tamanhos.values()), recursos=linhas, locais_2112=locais)
     saida.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
     print(f"::notice title=M10 vs 2dd63507::APK assinado {BASE['bytes']} → {total} bytes "
           f"({delta/1e6:+.6f} MB, {100*delta/BASE['bytes']:+.4f}%)")

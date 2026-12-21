@@ -1280,7 +1280,7 @@ func _amigos() -> void:
 		# Identidade e ofício no espaço entre as linhas, fora dos botões.
 		if id in ["teo","bento","lucia"]:
 			var ator:=preload("res://scripts/world/catalogo_animacoes.gd").por_tempo(id,"","baixo",0.0)
-			for par in [[ator,Vector2(34,y+2)],[Art.tex("sprites/r21_oficio_"+id),Vector2(9,y+35)]]:
+			for par in [[ator,Vector2(0,y+2)],[Art.tex("sprites/r21_oficio_"+id),Vector2(9,y+35)]]:
 				var figura:=TextureRect.new()
 				figura.texture=par[0]
 				figura.position=par[1]

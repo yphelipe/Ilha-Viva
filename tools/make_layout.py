@@ -410,11 +410,11 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
 # MM17-H1: INTERIORES CAMINHAVEIS das obras de lote (salas separadas, portal derivado do edificio erguido: fora_dinamico).
-# ESTUFA 14x10 (arte interior_estufa_f1 224x160, candidata): parede envidracada (linhas 0-3), bancada de vasos (1-4,4), barril de agua (5-6,4-5),
+# ESTUFA 14x10 (arte r21_viveiro_vidro 224x160, candidata): parede envidracada (linhas 0-3), bancada de vasos (1-4,4), barril de agua (5-6,4-5),
 # canteiros elevados de terra a esquerda (1-4,5-7) e a direita (9-12,5-7), corredor de tijolo (6-7) ate a porta (6-7,9). Seis pontos de plantio (linha 6).
 _re = ["#" * 14] * 4 + ["#" + "f" * 12 + "#"] * 5 + ["#" * 6 + "ff" + "#" * 6]
 _ca_e = _bl(1, 5, 4, 7) + _bl(9, 5, 12, 7)
-salas["estufa"] = {"nome": "Estufa de mudas", "w": 14, "h": 10, "rows": _re, "arte": "sprites/interior_estufa_f1", "condicional": True, "fora_dinamico": True,
+salas["estufa"] = {"nome": "Estufa de mudas", "w": 14, "h": 10, "rows": _re, "arte": "sprites/r21_viveiro_vidro", "condicional": True, "fora_dinamico": True,
     "objetos": [{"id": "bancada_vasos", "tipo": "estante", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 4, 4)},
                 {"id": "barril_agua", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(5, 4, 6, 5)},
                 {"id": "canteiro_esq", "tipo": "canteiro", "x": 0, "y": 0, "bloqueia": _bl(1, 5, 4, 7)},
@@ -422,10 +422,10 @@ salas["estufa"] = {"nome": "Estufa de mudas", "w": 14, "h": 10, "rows": _re, "ar
     "gatilhos": [{"cells": _ca_e, "tipo": "estufa"}],
     "vasos": [[2, 6], [3, 6], [4, 6], [9, 6], [10, 6], [11, 6]],
     "saida": [[6, 9], [7, 9]], "spawn": [6, 8]}
-# CELEIRO 15x10 (arte interior_celeiro_f1 240x160, candidata): corredor central livre (5-8); caixa de racao a esquerda (1-2,4-5), pilar de sacos (3,4-5), balde (4,4-5);
+# CELEIRO 15x10 (arte r21_sala_feno 240x160, candidata): corredor central livre (5-8); caixa de racao a esquerda (1-2,4-5), pilar de sacos (3,4-5), balde (4,4-5);
 # cocho de racao (1-3,6) = ponto do SILO; barril (9,4-5), fardos (10-13,4-5), barril de canto (13,7-8); portao duplo (7-8,9).
 _rc = ["#" * 15] * 4 + ["#" + "f" * 13 + "#"] * 5 + ["#" * 7 + "ff" + "#" * 6]
-salas["celeiro"] = {"nome": "Celeiro", "w": 15, "h": 10, "rows": _rc, "arte": "sprites/interior_celeiro_f1", "condicional": True, "fora_dinamico": True,
+salas["celeiro"] = {"nome": "Celeiro", "w": 15, "h": 10, "rows": _rc, "arte": "sprites/r21_sala_feno", "condicional": True, "fora_dinamico": True,
     "objetos": [{"id": "caixa_racao", "tipo": "caixa_racao", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 2, 5)},
                 {"id": "pilar_sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(3, 4, 3, 5)},
                 {"id": "balde", "tipo": "balde", "x": 0, "y": 0, "bloqueia": _bl(4, 4, 4, 5)},
