@@ -56,6 +56,10 @@ def conferir(d):
     vila21.montar(copia)
     oito_ilha.montar(copia)
     assert json.loads(json.dumps(copia))==novo
+    # A remontagem acima usa a arte de produção. Daqui para trás, usar
+    # os nomes das salas contemporâneos dos hashes, só na cópia histórica.
+    from compat_salas_2112 import converter_telas
+    converter_telas(d, para_legado=True)
     import arquitetura_vila
     arquitetura_vila.desfazer(d["salas"])
     desfazer_broa(d)
@@ -147,6 +151,7 @@ def conferir(d):
     movidas = [o for o in copia["objects"] if o.get("id") == "vruped"]
     assert len(movidas) == 1 and (movidas[0]["x"], movidas[0]["y"]) == (47, 10)
     movidas[0]["x"], movidas[0]["y"] = 42, 10
+    converter_telas(copia, para_legado=False)
     assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])

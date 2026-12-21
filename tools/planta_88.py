@@ -10,11 +10,8 @@ import vila21
 import rotas_natureza
 
 d=json.loads(Path('godot/data/farm_layout.json').read_text())
-# Reconstituir apenas os nomes das duas telas anteriores a 21/12. Geometria,
-# saídas e objetos continuam participando do mesmo hash histórico abaixo.
-for sala, arte in [("celeiro","r21_sala_feno"),("estufa","r21_viveiro_vidro")]:
-    assert d["salas"][sala]["arte"] == "sprites/" + arte
-    d["salas"][sala]["arte"] = f"sprites/interior_{sala}_f1"
+from compat_salas_2112 import converter_telas
+converter_telas(d, para_legado=True)
 # F-L20-1 (lote 20): desfazer o unico deslocamento posterior (pedra vruped 42,10 -> 47,10) antes da cadeia historica.
 _v=[o for o in d["objects"] if o.get("id")=="vruped"]
 assert len(_v)==1 and (_v[0]["x"],_v[0]["y"])==(42,10)
