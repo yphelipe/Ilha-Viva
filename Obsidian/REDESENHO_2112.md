@@ -150,3 +150,24 @@ Godot 4.6.3, HUD ativo, tempo de primavera com sol, sem redimensionamento. À es
 No poço o balde deixa visíveis a manivela e a alvenaria. Os três encaixes usam uma peça de 12 × 14 px. Na praça, o banco tem apoios distintos do piso e a banca não cobre pixels opacos do banco. Os canteiros da mercearia ainda precisam de revisão sazonal. A distribuição estável abrange 540 registros em 537 coordenadas incluindo estados condicionais. Não significa que todos estejam simultaneamente em tela.
 
 Em ambas as revisões da praça e com os dois protagonistas, a rota por toque e analógico voltou ao quadro com 160 moedas e 17 sementes após a compra e a verificação do save. A falha reproduzida no MM34-H exigia artes antigas em uso. Agora há prova da retirada do aloé e do retorno da mesma variante adulta, duas variantes por espécie na cena, perfil histórico do poço em isolamento e perfil do poço instalado com hash, vão, pilares, cobertura e base próprios. Em 3059219b com a correção da prova, 3.589 verificações de apoio, 404 de peças, 62 de soleiras, 3.925 de composição e visitas sem falhas. Os originais históricos permanecem auditados. Comparações e verificações técnicas não encerram o aceite visual nem a revisão do restante do acervo.
+
+
+## Copas e travessia da Serra
+
+O lote paralelo 4c1e79cd acrescentou 45 copas, três taludes e uma travessia. As nove revisões de 8a84d71b não aumentam a contagem. O inventário tem 115 PNGs locais distintos com SHA-256, sem contabilizar uma posição do mapa como desenho nem separar quadros de animação. Os estudos da outra frente sobre plantas e relevo estão no [checkpoint](00_CHECKPOINT.md). As 45 copas se distribuem por 295 posições. O teste em cena exige as três variantes de cada família em uso, segundo o habitat, e preserva a auditoria dos arquivos históricos.
+
+Comparações em Godot 4.6.3, 585 × 270 por lado, escala de um pixel por pixel e HUD ativo. À esquerda o conteúdo da versão 89, à direita 8a84d71b. Mesmas câmeras, iluminação e relógio das tabelas anteriores.
+
+| Grupo | 10h10 | 20h50 |
+|---|---|---|
+| Frontão e terreiro | [dia](redesenho2112/copas/base610.png) | [noite](redesenho2112/copas/base1250.png) |
+| Ampliação | [dia](redesenho2112/copas/alpendre610.png) | [noite](redesenho2112/copas/alpendre1250.png) |
+| Praça | [dia](redesenho2112/copas/vila610.png) | [noite](redesenho2112/copas/vila1250.png) |
+| Nascente | [dia](redesenho2112/copas/moinho610.png) | [noite](redesenho2112/copas/moinho1250.png) |
+| Mata dos Baobás | [dia](redesenho2112/copas/mata610.png) | [noite](redesenho2112/copas/mata1250.png) |
+| Sopé e travessia | [dia](redesenho2112/copas/serra610.png) | [noite](redesenho2112/copas/serra1250.png) |
+| Vale | [dia](redesenho2112/copas/vale610.png) | [noite](redesenho2112/copas/vale1250.png) |
+| Mangue | [dia](redesenho2112/copas/mangue610.png) | [noite](redesenho2112/copas/mangue1250.png) |
+| Litoral | [dia](redesenho2112/copas/litoral610.png) | [noite](redesenho2112/copas/litoral1250.png) |
+
+O mapa com a travessia passou em 120 travessias de controle, 5.760 passos, 24 verificações laterais e oito retomadas. Na revisão das nove copas, a subida foi repetida com toque e analógico até a gruta e quatro recargas por protagonista. A prova anterior falhava ao exigir as quatro árvores antigas. A nova prova registrou 683 verificações de uso e contato e 3.589 de apoio sem falha. No sopé, o encontro com a cachoeira permanece denso. A separação de planos à noite, os encontros de copas e a revisão por estação precisam de inspeção visual. O redesenho integral continua em aberto.

@@ -123,6 +123,9 @@ jobs:
           export ROTA_AVATAR=feminino
           ensaio qa_estufa_visual ESTUFA_OK
           ensaio qa_lote_ilha LOTE_OK
+          timeout 100 "$GODOT" --headless --path godot -s res://qa_copas_ilha.gd 2>&1 | tee copas.log
+          grep -qx 'DISTRIBUICAO_OK objetos=295 coordenadas=295 texturas=45' copas.log
+          if grep -E 'SCRIPT ERROR|ERROR:' copas.log; then exit 1; fi
           ensaio qa_vaos_quintais QUINTAIS_OK
           ensaio passagens_mm60 PORTOES_OK
           export ROTA_AVATAR=masculino
