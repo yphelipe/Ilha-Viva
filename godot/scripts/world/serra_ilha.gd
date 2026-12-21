@@ -34,7 +34,12 @@ var pulso := 0.0
 static func _por(pai: Node2D, id: String, x: int, pe: int, raio: float) -> Sprite2D:
 	var sp := Sprite2D.new()
 	sp.name = id
-	sp.texture = Art.tex("sprites/"+id)
+	var arte := id
+	if id == "escarpa_1712":
+		arte = "r21_talude_%d" % ((x + pe) % 3)
+	elif id == "oficio_mangue_passarela":
+		arte = "r21_travessia"
+	sp.texture = Art.tex("sprites/"+arte)
 	sp.centered = false
 	sp.offset = Vector2(-sp.texture.get_width()/2,-sp.texture.get_height()).round()
 	sp.position = Vector2(x,pe)

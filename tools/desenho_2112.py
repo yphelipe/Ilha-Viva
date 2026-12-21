@@ -958,6 +958,180 @@ def paisagens_ilha():
             relva(nome,w,h,v)
 
 
+# Referências de técnica, sem importar imagens: TerrainFeatures/tree1_spring,
+# tree2_spring, tree3_spring, tree8_spring, tree_palm, tree_palm2,
+# tree1_fall e tree2_summer. Mapas: Maps/spring_outdoorsTileSheet.
+COPAS = dict(arvore=(48,64),pinheiro=(35,65),baoba=(44,56),mangueira=(42,54),
+    tamarindo=(43,58),acacia=(43,50),ravenala=(44,52),coqueiro=(36,56),
+    jacaranda=(41,58),palmeira_rafia=(38,51),bananeira=(36,49),
+    flamboyant=(49,55),bambu=(32,52),pandano=(30,49),frangipani=(40,51))
+
+
+def copas():
+    import math
+    def cores(s):
+        return ["#"+i for i in s.split()]
+    verde=cores("17212a 143732 1c5840 388136 78ae32 b4d941 e3ea74")
+    azul=cores("151d2b 163236 175043 217357 439553 86c454 c5de73")
+    oliva=cores("271e26 2a3725 445220 637b24 97ad2c cad643 f7e178")
+    lenho=cores("261725 502435 793829 a95930 d78945 f3bc67")
+    for k,(w,h) in COPAS.items():
+        for v in range(3):
+            r=Random('ilha.v1.'+k+str(v))
+            start(w,h)
+            x=w//2
+            pal=azul if k in ('ravenala','pinheiro','tamarindo','pandano') else oliva if k in ('acacia','baoba','coqueiro') else verde
+            def galho(path,n):
+                for off,t,c in [(0,n+2,0),(0,n,1),(-1,max(1,n-2),2),(-n//3,1,4)]:
+                    d.line([(a+off,b) for a,b in path],lenho[c],t)
+            def folha(a,b,t,p=pal):
+                z=r.choice([-1,1])
+                d.line((a-z,b-1,a+z,b+2),p[max(t-1,1)],2)
+                line(a-z,b-2,a+z,b+1,p[t])
+                line(a-z-1,b-1,a,b,p[t-1])
+                dot(a-z,b-2,p[min(t+1,6)])
+            def ramo(a,b,rx,ry,luz=0,p=pal):
+                oval(a-rx,b-ry,a+rx,b+ry,p[1],p[0])
+                for j in range(ry-1,-ry,-2):
+                    m=int(rx*math.sqrt(1-(j/ry)**2))
+                    for i in range(-m+r.randrange(3),m+1,3):
+                        t=round(3.75-j*1.4/ry-i*.6/rx)+luz+r.choice([0,0,-1,0])
+                        folha(a+i,b+j,max(2,min(5,t)),p)
+            c=x+(-2,2,0)[v]
+            alto=round(h*(.40,.46,.42)[v])
+            grosso=11 if k=='baoba' else 4 if k in ('coqueiro','ravenala','bananeira','palmeira_rafia','pandano') else 6
+            if k!='bambu':
+                for dx in (-1,1):
+                    galho([(x,h-10),(x+dx*(grosso//2),h-4),(x+dx*(grosso+2),h-2)],3)
+                galho([(x,h-2),(x+(v-1)*2,h-13),(c,alto)],grosso)
+                for j in range(alto+3,h-5,4):
+                    a=round(c+(x-c)*(j-alto)/(h-alto))
+                    line(a-1,j,a+1,j-1,lenho[1])
+                    dot(a,j+1,lenho[3])
+            if k=='pinheiro':
+                for j in reversed(range(8)):
+                    y=4+j*5
+                    for s in [-1,1]:
+                        for i in range(j+2):
+                            a=x+i*s*1.6+(v-1)*(7-j)*.35
+                            folha(round(a),y+i+(v if s==1 else 0),max(2,5-i//3-(s==1)))
+            elif k=='bambu':
+                for i in range(-2,3):
+                    a=x+i*3
+                    b=a+r.randint(-4,4)
+                    y=r.randint(4,18)
+                    for dx,t in [(-2,0),(1,0),(0,2),(-1,4)]:
+                        line(a+dx,h-2,b+dx,y,pal[t])
+                    for j in range(y+3,h-3,8):
+                        u=round(b+(a-b)*(j-y)/(h-y))
+                        line(u-2,j,u+1,j,pal[1])
+                        line(u-1,j+1,u,j+1,pal[5])
+                        s=r.choice([-1,1])
+                        for f in range(3):
+                            line(u,j,u+s*(4+f*2),j-6+f*3,pal[1])
+                            folha(u+s*(4+f),j-6+f*3,r.randint(2,5))
+            elif k in ('ravenala','coqueiro','bananeira','palmeira_rafia','pandano'):
+                fan=k=='ravenala'
+                if k=='pandano':
+                    for off in [-8,-5,5,8]:galho([(x,h-15),(x+off,h-2)],1)
+                for i in range(13):
+                    s=(-1)**i
+                    a=i//2
+                    top=alto-3
+                    end=(x-3)*s*math.sin(.29+a*.37)
+                    down=(a*5-17 if fan else a*5-12)+r.randint(-2,2)
+                    arcos=[]
+                    for j in range(17):
+                        q=j/16
+                        u=round(c+end*(q if fan else math.sin(q*1.52)))
+                        y=round(top+down*q-(3 if fan else 8)*math.sin(q*math.pi))
+                        size=round((4 if k in ('bananeira','ravenala') else 2)*math.sin(q*math.pi))
+                        t=4+(i%3==0)+(s<0)
+                        arcos.append((u,y,size,t))
+                    for u,y,size,t in arcos:
+                        d.line((u,y,u-s*size,y+size+2),pal[1],3)
+                    for u,y,size,t in arcos:
+                        line(u,y,u-s*size,y+size+1,pal[t-2])
+                        if (u+y)%4!=1:line(u,y,u-s*size,y+size,pal[t-1])
+                        line(u,y,u-s,y+1,pal[t-1])
+                        dot(u,y,pal[t])
+                if k in ('coqueiro','bananeira'):
+                    for a,b in [(0,0),(3,1),(1,4)]:
+                        oval(c+a-3,alto+b,c+a,alto+b+3,oak if k=='coqueiro' else straw,deep)
+                        dot(c+a-2,alto+b+1,sun)
+            else:
+                flat=k in ('acacia','baoba','flamboyant')
+                flores={'jacaranda':'231c39 412751 604089 8054b6 b080de d69af3 f5d7ff',
+                   'flamboyant':'33182a 712130 a93321 dc491d f97c24 ffac40 ffe573'}
+                size=w//5
+                grupos=[]
+                for j in range(3):
+                    for i in range(-1,2):
+                        a=x+i*(x-size-3-j)+r.randrange(-1,2)+(v-1)*j
+                        b=alto+3-j*(5 if flat else 8)+r.randint(-2,2)+abs(i)*3
+                        if j==2 and i==0:b=(12 if flat else 11)+v
+                        galho([(x,h-17),(c,alto+8),(a,b)],3)
+                        grupos.append((a,b))
+                for i,(a,b) in enumerate(grupos):
+                    p=cores(flores[k]) if k in flores and i>2 else pal
+                    ramo(a,b,size,5 if flat else size,0,p)
+                    if k in ('mangueira','frangipani'):
+                        for j in range(2):
+                            u=a+r.randint(-5,5)
+                            y=b+r.randint(0,5)
+                            oval(u-1,y,u+2,y+4,clay[3] if k=='mangueira' else pearl,deep)
+                            dot(u,y+1,sun)
+                            dot(u+1,y+2,pine)
+            save('copa_'+k+'_'+str(v),'Copa '+k+' • raiz e escala preservadas • variação '+str(v+1))
+
+def garganta():
+    import math
+    pedra=['#'+i for i in '241e28 3b2a30 513535 714537 946044 b77c4d e1a461'.split()]
+    for v in range(3):
+        r=Random(862+v)
+        start(96,56)
+        for j in (3,2,1,0):
+            x=r.randrange(-7,0)
+            while x<92:
+                l=r.randint(10,20)
+                y=9+j*11+round(3*math.cos(x/14+v*2))+r.randint(-2,2)
+                m=min(95,x+l)
+                b=min(55,y+r.randint(14,20))
+                shape=[(x+4,y),(m-3,y+1),(m,y+6),(m-1,b-3),(m-4,b),(x+1,b-1),(x-2,y+5)]
+                d.polygon(shape,pedra[1],pedra[0])
+                d.polygon([(x+4,y+1),(m-4,y+2),(m-2,y+6),(m-5,b-4),(x+3,b-2),(x,y+6)],pedra[3+j%2])
+                d.line([(x+2,y+7),(x+5,y+3),(m-5,y+3)],pedra[5],2)
+                line(x+3,y+8,x+5,y+5,pedra[6])
+                for i in range(4):
+                    a=r.randint(x+3,x+l-4)
+                    f=y+r.randint(5,11)
+                    line(a,f,a+1,f-1,r.choice(pedra[2:6]))
+                if j==0:
+                    for a in range(x,m+1,2):
+                        n=y+r.randint(0,3)
+                        line(a,n-4,a,n+3,leaf[0])
+                        oval(a-2,n-5,a+2,n+1,leaf[2],leaf[1])
+                        line(a-1,n-4,a+1,n-5,leaf[3])
+                        if r.randrange(4)==0:line(a,n-5,a-2,n-8,leaf[3])
+                x+=l-1
+        save('talude_'+str(v),'Serra • camadas de rocha e crista de capim')
+    start(64,23)
+    for y in [4,16]:
+        wood(0,y,63,y+5)
+    for i in range(9):
+        x=1+i*7
+        y=2+i%2
+        wood(x,y,x+6,y+16,True)
+        line(x+3,y+4,x+3,y+7+i%4,cedar)
+        for b in [y+2,y+14]:dot(x+3,b,iron)
+    for x in (1,57):
+        for y in (0,14):
+            wood(x,y,x+5,y+8,True)
+            oval(x,y,x+5,y+3,straw,deep)
+            line(x+1,y+4,x+4,y+4,umber)
+    save('travessia','Serra • tábuas apoiadas em ambas as margens')
+
+
 def publish():
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
@@ -976,4 +1150,6 @@ if __name__=="__main__":
     bread()
     quintais_da_praca()
     paisagens_ilha()
+    copas()
+    garganta()
     publish()

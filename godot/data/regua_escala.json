@@ -4,6 +4,545 @@
  "prot_altura_px": 28,
  "tile_px": 16,
  "classes": {
+  "r21_copa_arvore_0": {
+   "w": [
+    47,
+    47
+   ],
+   "h": [
+    63,
+    63
+   ],
+   "nota": "Copa arvore • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_arvore_1": {
+   "w": [
+    47,
+    47
+   ],
+   "h": [
+    62,
+    62
+   ],
+   "nota": "Copa arvore • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_arvore_2": {
+   "w": [
+    45,
+    45
+   ],
+   "h": [
+    61,
+    61
+   ],
+   "nota": "Copa arvore • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_pinheiro_0": {
+   "w": [
+    31,
+    31
+   ],
+   "h": [
+    63,
+    63
+   ],
+   "nota": "Copa pinheiro • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_pinheiro_1": {
+   "w": [
+    31,
+    31
+   ],
+   "h": [
+    63,
+    63
+   ],
+   "nota": "Copa pinheiro • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_pinheiro_2": {
+   "w": [
+    30,
+    30
+   ],
+   "h": [
+    63,
+    63
+   ],
+   "nota": "Copa pinheiro • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_baoba_0": {
+   "w": [
+    43,
+    43
+   ],
+   "h": [
+    50,
+    50
+   ],
+   "nota": "Copa baoba • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_baoba_1": {
+   "w": [
+    38,
+    38
+   ],
+   "h": [
+    49,
+    49
+   ],
+   "nota": "Copa baoba • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_baoba_2": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Copa baoba • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_mangueira_0": {
+   "w": [
+    39,
+    39
+   ],
+   "h": [
+    52,
+    52
+   ],
+   "nota": "Copa mangueira • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_mangueira_1": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Copa mangueira • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_mangueira_2": {
+   "w": [
+    38,
+    38
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Copa mangueira • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_tamarindo_0": {
+   "w": [
+    38,
+    38
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Copa tamarindo • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_tamarindo_1": {
+   "w": [
+    39,
+    39
+   ],
+   "h": [
+    55,
+    55
+   ],
+   "nota": "Copa tamarindo • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_tamarindo_2": {
+   "w": [
+    36,
+    36
+   ],
+   "h": [
+    54,
+    54
+   ],
+   "nota": "Copa tamarindo • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_acacia_0": {
+   "w": [
+    41,
+    41
+   ],
+   "h": [
+    44,
+    44
+   ],
+   "nota": "Copa acacia • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_acacia_1": {
+   "w": [
+    42,
+    42
+   ],
+   "h": [
+    43,
+    43
+   ],
+   "nota": "Copa acacia • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_acacia_2": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    42,
+    42
+   ],
+   "nota": "Copa acacia • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_ravenala_0": {
+   "w": [
+    41,
+    41
+   ],
+   "h": [
+    52,
+    52
+   ],
+   "nota": "Copa ravenala • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_ravenala_1": {
+   "w": [
+    40,
+    40
+   ],
+   "h": [
+    49,
+    49
+   ],
+   "nota": "Copa ravenala • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_ravenala_2": {
+   "w": [
+    41,
+    41
+   ],
+   "h": [
+    52,
+    52
+   ],
+   "nota": "Copa ravenala • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_coqueiro_0": {
+   "w": [
+    33,
+    33
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Copa coqueiro • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_coqueiro_1": {
+   "w": [
+    32,
+    32
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Copa coqueiro • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_coqueiro_2": {
+   "w": [
+    33,
+    33
+   ],
+   "h": [
+    50,
+    50
+   ],
+   "nota": "Copa coqueiro • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_jacaranda_0": {
+   "w": [
+    38,
+    38
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Copa jacaranda • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_jacaranda_1": {
+   "w": [
+    37,
+    37
+   ],
+   "h": [
+    55,
+    55
+   ],
+   "nota": "Copa jacaranda • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_jacaranda_2": {
+   "w": [
+    36,
+    36
+   ],
+   "h": [
+    55,
+    55
+   ],
+   "nota": "Copa jacaranda • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_palmeira_rafia_0": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    50,
+    50
+   ],
+   "nota": "Copa palmeira_rafia • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_palmeira_rafia_1": {
+   "w": [
+    34,
+    34
+   ],
+   "h": [
+    45,
+    45
+   ],
+   "nota": "Copa palmeira_rafia • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_palmeira_rafia_2": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Copa palmeira_rafia • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_bananeira_0": {
+   "w": [
+    33,
+    33
+   ],
+   "h": [
+    49,
+    49
+   ],
+   "nota": "Copa bananeira • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_bananeira_1": {
+   "w": [
+    32,
+    32
+   ],
+   "h": [
+    46,
+    46
+   ],
+   "nota": "Copa bananeira • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_bananeira_2": {
+   "w": [
+    33,
+    33
+   ],
+   "h": [
+    46,
+    46
+   ],
+   "nota": "Copa bananeira • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_flamboyant_0": {
+   "w": [
+    46,
+    46
+   ],
+   "h": [
+    49,
+    49
+   ],
+   "nota": "Copa flamboyant • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_flamboyant_1": {
+   "w": [
+    46,
+    46
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Copa flamboyant • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_flamboyant_2": {
+   "w": [
+    46,
+    46
+   ],
+   "h": [
+    47,
+    47
+   ],
+   "nota": "Copa flamboyant • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_bambu_0": {
+   "w": [
+    31,
+    31
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Copa bambu • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_bambu_1": {
+   "w": [
+    30,
+    30
+   ],
+   "h": [
+    51,
+    51
+   ],
+   "nota": "Copa bambu • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_bambu_2": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    52,
+    52
+   ],
+   "nota": "Copa bambu • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_pandano_0": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    47,
+    47
+   ],
+   "nota": "Copa pandano • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_pandano_1": {
+   "w": [
+    26,
+    26
+   ],
+   "h": [
+    45,
+    45
+   ],
+   "nota": "Copa pandano • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_pandano_2": {
+   "w": [
+    27,
+    27
+   ],
+   "h": [
+    47,
+    47
+   ],
+   "nota": "Copa pandano • raiz e escala preservadas • variação 3"
+  },
+  "r21_copa_frangipani_0": {
+   "w": [
+    35,
+    35
+   ],
+   "h": [
+    50,
+    50
+   ],
+   "nota": "Copa frangipani • raiz e escala preservadas • variação 1"
+  },
+  "r21_copa_frangipani_1": {
+   "w": [
+    38,
+    38
+   ],
+   "h": [
+    48,
+    48
+   ],
+   "nota": "Copa frangipani • raiz e escala preservadas • variação 2"
+  },
+  "r21_copa_frangipani_2": {
+   "w": [
+    36,
+    36
+   ],
+   "h": [
+    49,
+    49
+   ],
+   "nota": "Copa frangipani • raiz e escala preservadas • variação 3"
+  },
+  "r21_talude_0": {
+   "w": [
+    96,
+    96
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Serra • camadas de rocha e crista de capim"
+  },
+  "r21_talude_1": {
+   "w": [
+    96,
+    96
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Serra • camadas de rocha e crista de capim"
+  },
+  "r21_talude_2": {
+   "w": [
+    96,
+    96
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Serra • camadas de rocha e crista de capim"
+  },
+  "r21_travessia": {
+   "w": [
+    64,
+    64
+   ],
+   "h": [
+    23,
+    23
+   ],
+   "nota": "Serra • tábuas apoiadas em ambas as margens"
+  },
   "r21_poco_barro": {
    "w": [
     30,
@@ -4260,6 +4799,55 @@
   }
  },
  "ativos": {
+  "sprites/r21_copa_arvore_0": "r21_copa_arvore_0",
+  "sprites/r21_copa_arvore_1": "r21_copa_arvore_1",
+  "sprites/r21_copa_arvore_2": "r21_copa_arvore_2",
+  "sprites/r21_copa_pinheiro_0": "r21_copa_pinheiro_0",
+  "sprites/r21_copa_pinheiro_1": "r21_copa_pinheiro_1",
+  "sprites/r21_copa_pinheiro_2": "r21_copa_pinheiro_2",
+  "sprites/r21_copa_baoba_0": "r21_copa_baoba_0",
+  "sprites/r21_copa_baoba_1": "r21_copa_baoba_1",
+  "sprites/r21_copa_baoba_2": "r21_copa_baoba_2",
+  "sprites/r21_copa_mangueira_0": "r21_copa_mangueira_0",
+  "sprites/r21_copa_mangueira_1": "r21_copa_mangueira_1",
+  "sprites/r21_copa_mangueira_2": "r21_copa_mangueira_2",
+  "sprites/r21_copa_tamarindo_0": "r21_copa_tamarindo_0",
+  "sprites/r21_copa_tamarindo_1": "r21_copa_tamarindo_1",
+  "sprites/r21_copa_tamarindo_2": "r21_copa_tamarindo_2",
+  "sprites/r21_copa_acacia_0": "r21_copa_acacia_0",
+  "sprites/r21_copa_acacia_1": "r21_copa_acacia_1",
+  "sprites/r21_copa_acacia_2": "r21_copa_acacia_2",
+  "sprites/r21_copa_ravenala_0": "r21_copa_ravenala_0",
+  "sprites/r21_copa_ravenala_1": "r21_copa_ravenala_1",
+  "sprites/r21_copa_ravenala_2": "r21_copa_ravenala_2",
+  "sprites/r21_copa_coqueiro_0": "r21_copa_coqueiro_0",
+  "sprites/r21_copa_coqueiro_1": "r21_copa_coqueiro_1",
+  "sprites/r21_copa_coqueiro_2": "r21_copa_coqueiro_2",
+  "sprites/r21_copa_jacaranda_0": "r21_copa_jacaranda_0",
+  "sprites/r21_copa_jacaranda_1": "r21_copa_jacaranda_1",
+  "sprites/r21_copa_jacaranda_2": "r21_copa_jacaranda_2",
+  "sprites/r21_copa_palmeira_rafia_0": "r21_copa_palmeira_rafia_0",
+  "sprites/r21_copa_palmeira_rafia_1": "r21_copa_palmeira_rafia_1",
+  "sprites/r21_copa_palmeira_rafia_2": "r21_copa_palmeira_rafia_2",
+  "sprites/r21_copa_bananeira_0": "r21_copa_bananeira_0",
+  "sprites/r21_copa_bananeira_1": "r21_copa_bananeira_1",
+  "sprites/r21_copa_bananeira_2": "r21_copa_bananeira_2",
+  "sprites/r21_copa_flamboyant_0": "r21_copa_flamboyant_0",
+  "sprites/r21_copa_flamboyant_1": "r21_copa_flamboyant_1",
+  "sprites/r21_copa_flamboyant_2": "r21_copa_flamboyant_2",
+  "sprites/r21_copa_bambu_0": "r21_copa_bambu_0",
+  "sprites/r21_copa_bambu_1": "r21_copa_bambu_1",
+  "sprites/r21_copa_bambu_2": "r21_copa_bambu_2",
+  "sprites/r21_copa_pandano_0": "r21_copa_pandano_0",
+  "sprites/r21_copa_pandano_1": "r21_copa_pandano_1",
+  "sprites/r21_copa_pandano_2": "r21_copa_pandano_2",
+  "sprites/r21_copa_frangipani_0": "r21_copa_frangipani_0",
+  "sprites/r21_copa_frangipani_1": "r21_copa_frangipani_1",
+  "sprites/r21_copa_frangipani_2": "r21_copa_frangipani_2",
+  "sprites/r21_talude_0": "r21_talude_0",
+  "sprites/r21_talude_1": "r21_talude_1",
+  "sprites/r21_talude_2": "r21_talude_2",
+  "sprites/r21_travessia": "r21_travessia",
   "sprites/r21_poco_barro": "r21_poco_barro",
   "sprites/r21_banco_ipe": "r21_banco_ipe",
   "sprites/r21_toras": "r21_toras",

@@ -35,6 +35,7 @@ var aviario:=preload("res://scripts/world/aviario_view.gd").new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
 var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const LotePraca = preload("res://scripts/world/lote_praca.gd")
+const CopasIlha = preload("res://scripts/world/copas_ilha.gd")
 const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
@@ -398,7 +399,7 @@ func iniciar(s: Object) -> void:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
 			continue
-		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(LotePraca.chave(o,String(spec.arte)))
+		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(CopasIlha.chave(o,LotePraca.chave(o,String(spec.arte))))
 		if o.id in ["bambu_v2","bambu_a1"]:
 			# Mesmo pé de colisão. A touceira baixa revela as pás e o pé na pesca.
 			tx=Art.tex("sprites/oficio_mangue_bambuzal")
