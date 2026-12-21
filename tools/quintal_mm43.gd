@@ -216,7 +216,9 @@ func fachada():
 	for item in frente.get_children():
 		if item==srv.abertura or item.position.y>=0:
 			continue
-		item.visible=item.position.y<=-64
+		# A lâmina de 21/12 traz o próprio rodapé entre as portas. Ela
+		# pertence à fachada atual e encobriria a cuba do piloto histórico.
+		item.visible=item.position.y<=-64 and item.texture!=W.Art.tex("sprites/r21_acessos")
 	srv.abertura.position=Vector2(64,-15)
 	# As travessas de madeira acompanham o alargamento da rampa até o terreiro.
 	var madeira:=W.Art.tex("sprites/interior_celeiro_f1")

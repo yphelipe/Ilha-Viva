@@ -482,6 +482,25 @@ def trades():
         save("oficio_"+name,"Amigos, símbolo do ofício de "+name)
 
 
+def bread():
+    # Broa redonda de milho, corte em cruz, migalhas e sombra curta.
+    start(24,20)
+    oval(2,10,21,17,deep)
+    oval(1,3,22,16,oak)
+    oval(2,3,21,14,pine,cedar)
+    oval(3,1,20,12,straw,deep)
+    oval(4,2,19,11,"#ffcd66",pine)
+    d.polygon([(6,4),(10,6),(16,3),(13,7),(17,10),(11,8),(7,10),(9,7)],oak)
+    line(6,4,10,6,sun)
+    line(13,6,16,4,sun)
+    line(9,9,11,8,sun)
+    line(4,9,8,11,straw)
+    for x,y in [(6,6),(5,7),(8,3),(13,3),(18,6),(12,11),(5,13),(8,13),(15,12),(1,16),(19,17)]:
+        dot(x,y,sun)
+        dot(x+1,y+1,oak)
+    save("broa","Broa de milho na mochila, despensa e venda")
+
+
 def publish():
     for p,db,indent in [(R,ruler,1),(M,man,1),(L,ledger,2)]:
         p.write_text(json.dumps(db,ensure_ascii=False,indent=indent)+"\n")
@@ -497,4 +516,5 @@ if __name__=="__main__":
     coop()
     habitat()
     trades()
+    bread()
     publish()

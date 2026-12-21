@@ -110,6 +110,19 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/qa_propriedade19.gd" 2>&1 | tee propriedade.log
           grep -qx 'PROPRIEDADE_19 alvos=20 trocas=24 falhas=0' propriedade.log
           if grep -E 'SCRIPT ERROR|ERROR:' propriedade.log; then exit 1; fi
+      - name: "Redesenho | Visibilidade na vazante e item de padaria"
+        run: |
+          set -euo pipefail
+          for caso in visibilidade_mangue_2112 broa_2112 cocho_2112; do
+            export XDG_DATA_HOME="$(mktemp -d)" ROTA_AVATAR=feminino
+            export OITO_OUT="$RUNNER_TEMP/$caso" M10_OUT="$RUNNER_TEMP/$caso"
+            mkdir -p "$OITO_OUT"
+            timeout 120 xvfb-run -a "$GODOT" --path godot --resolution 585x270 --audio-driver Dummy --rendering-driver opengl3 --disable-vsync --fixed-fps 20 -s "$PWD/tools/$caso.gd" 2>&1 | tee "$OITO_OUT/qa.log"
+            if grep -E 'SCRIPT ERROR|ERROR:' "$OITO_OUT/qa.log"; then exit 1; fi
+          done
+          grep -q '^MANGUE_2112_OK feminino poses=4 ' "$RUNNER_TEMP/visibilidade_mangue_2112/qa.log"
+          grep -qx 'BROA_2112_OK feminino' "$RUNNER_TEMP/broa_2112/qa.log"
+          grep -qx 'COCHO_2112_OK feminino casos=10' "$RUNNER_TEMP/cocho_2112/qa.log"
       - name: "Ofícios | Seis fachadas, entradas e saídas nas duas carreiras"
         run: |
           set -euo pipefail
@@ -223,6 +236,7 @@ jobs:
           done
       - name: "MM44 | Ampliação, idade e contraste no terreiro"
         run: |
+          trap 'echo "::error title=Quintal MM44::Etapa $LINENO, saída $?"; tail -n 12 "${MM44_OUT:-.}/ensaio.log" | sed "s/^/::notice title=Quintal MM44::/"' ERR
           grep -qx MANEJO_MM44_OK qa_out/mm42/rotina.log
           export MM43_RAIZ="$GITHUB_WORKSPACE" MM44_OUT="$GITHUB_WORKSPACE/qa_out/mm44"
           mkdir -p "$MM44_OUT"
@@ -1213,6 +1227,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          trap 'echo "::error title=Migração MM45::Etapa $LINENO, saída $?"' ERR
           base=7641f9230b746165305c48408cf37fc20859b3b5
           git fetch --no-tags --depth=1 origin "$base"
           mkdir -p "$RUNNER_TEMP/legado"

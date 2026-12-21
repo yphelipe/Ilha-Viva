@@ -8,6 +8,7 @@ const GRUPOS := {
 	"raizes":Vector2(76,911), "conchas":Vector2(1837,977)
 }
 var grupos: Array[Sprite2D]=[]
+const BANCO_AREIA := Vector2(225,907)
 var chama: Sprite2D
 var raizes: Sprite2D
 
@@ -42,11 +43,11 @@ func atualizar(s:Object,t:float) -> void:
 	var baixa:bool=not s.Mares.alta(s)
 	raizes.visible=baixa
 	chama.visible=baixa and s.minute<1110
-	if not chama.visible or s.pos.distance_squared_to(Vector2(247,913))>210000:return
-	# Maré baixa, sobre a língua de areia ao norte da prancha.
+	if not chama.visible or s.pos.distance_squared_to(BANCO_AREIA)>210000:return
+	# Faixa descoberta a leste da prancha. Mais ao sul, a copa oculta as pinças.
 	# Passos laterais na ida e na volta. Acenar somente parado.
 	var fase:=fmod(t,6.0)
 	var dx:=clampf(1.5-absf(fase-3.0),-1.0,1.0)
-	chama.position=Vector2(247+roundf(dx*10.0),913)
+	chama.position=BANCO_AREIA+Vector2(roundf(dx*6.0),0)
 	chama.flip_h=fase>3
 	chama.frame=(1 if fase<3 else 3) if absf(dx)==1.0 else 2*posmod(int(t*8),2)

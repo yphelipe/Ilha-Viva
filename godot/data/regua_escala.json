@@ -3828,6 +3828,17 @@
     12
    ],
    "nota": "Amigos, símbolo do ofício de lucia"
+  },
+  "r21_broa": {
+   "w": [
+    22,
+    22
+   ],
+   "h": [
+    18,
+    18
+   ],
+   "nota": "Broa de milho na mochila, despensa e venda"
   }
  },
  "ativos": {
@@ -4412,7 +4423,8 @@
   "sprites/r21_chama_mare": "r21_chama_mare",
   "sprites/r21_oficio_teo": "r21_oficio_teo",
   "sprites/r21_oficio_bento": "r21_oficio_bento",
-  "sprites/r21_oficio_lucia": "r21_oficio_lucia"
+  "sprites/r21_oficio_lucia": "r21_oficio_lucia",
+  "sprites/r21_broa": "r21_broa"
  },
  "regras": {
   "crescimento_monotonico": [

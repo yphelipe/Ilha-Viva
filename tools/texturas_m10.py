@@ -78,7 +78,7 @@ def auditar(apk, saida):
         registro = json.loads((PROJETO.parent / "ledger/arte_local.json").read_text())["assets"]
         locais = [importar(z, "res://art/" + k + ".png", PROJETO, manifesto)
                   for k in registro if k != "sprites/celeiro_m10"]
-        if len(locais) < 26 or len({r["ctex_sha256"] for r in locais}) != len(locais):
+        if len(locais) < 27 or len({r["ctex_sha256"] for r in locais}) != len(locais):
             raise ValueError("Lote de 21/12 incompleto ou repetido")
         for item in ("galinheiro_casa_amp_obra1", "galinheiro_casa_amp_obra2", "interior_estufa_f1"):
             if "assets/art/sprites/" + item + ".png.import" in z.NameToInfo:

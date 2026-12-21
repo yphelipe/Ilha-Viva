@@ -32311,6 +32311,16 @@
    "cost": 0,
    "status": "pendente_em_cena",
    "note": "Amigos, símbolo do ofício de lucia"
+  },
+  "sprites/r21_broa": {
+   "file": "godot/art/sprites/r21_broa.png",
+   "w": 24,
+   "h": 20,
+   "sha256": "d5368f967be8b4aaef2b3d0f4fa062f0459a70c80940082ae2b9995d2cb31534",
+   "source": "Ilha Viva • desenho em pixels por coordenadas (Pillow)",
+   "cost": 0,
+   "status": "pendente_em_cena",
+   "note": "Broa de milho na mochila, despensa e venda"
   }
  },
  "verificacao_mm27": {

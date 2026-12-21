@@ -61,11 +61,7 @@ static func icone(id: String) -> Texture2D:
 	if id=="broa_flor": return Art.tex("sprites/oficio_encosta_broa")
 	if id=="mel_serra": return Art.tex("sprites/oficio_serra_pote")
 	if id=="salicornia": return Art.tex("sprites/oficio_mangue_ramo")
-	if id=="broa":
-		var fatia:=AtlasTexture.new()
-		fatia.atlas=Art.tex("sprites/icone32_bolinho_bagre")
-		fatia.region=Rect2(11,0,16,11)
-		return fatia
+	if id=="broa": return Art.tex("sprites/r21_broa")
 	for c in ["sprites/icone32_" + id, "ui/icone_" + id]:
 		if Art.existe(c):
 			return Art.tex(c)

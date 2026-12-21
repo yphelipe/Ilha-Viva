@@ -202,7 +202,10 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 					break
 				var antes: Vector2 = s.pos
 				var dt: float = maxf(get_process_delta_time(), 0.001)
-				main.touch.vetor = d.normalized() * minf(1.0, d.length() / (70.0 * dt))
+				# O ensaio verifica o pé entre colisores a cada quadro. Em renderização
+				# lenta, comandar no máximo 1/4 de célula por amostra do analógico.
+				var passo := minf(d.length(), 4.0)
+				main.touch.vetor = d.normalized() * minf(1.0, passo / (70.0 * dt))
 				await get_tree().process_frame
 				distancia_andada += antes.distance_to(s.pos)
 				passos_reais += 1
