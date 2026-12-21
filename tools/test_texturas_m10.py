@@ -51,6 +51,15 @@ class Texturas(unittest.TestCase):
                 self.assertEqual(r["original"]["status"], "rejeitado")
                 continue
             destino = raiz / r["jogo"]["file"]
+            if destino.name == "celeiro_m10.png":
+                # Em e1d451e2 o arquivo de jogo ainda era idêntico ao bruto.
+                self.assertEqual(r["jogo"]["sha256"], r["original"]["sha256"])
+                atual = json.loads((raiz/"ledger/arte_local.json").read_text())["assets"]["sprites/celeiro_m10"]
+                self.assertEqual(sha256(destino.read_bytes()).hexdigest(), atual["sha256"])
+                self.assertNotEqual(atual["sha256"], r["original"]["sha256"])
+                with Image.open(destino) as img:
+                    self.assertEqual(img.size, (144, 88))
+                continue
             self.assertEqual(sha256(destino.read_bytes()).hexdigest(), r["jogo"]["sha256"])
             # Só se admite translação sobre transparência, sem cortar ou reamostrar.
             def pixels(p):

@@ -121,48 +121,6 @@ def sides():
         save("estaleiro" if right else "escora","Obra do alpendre" if right else "Obra do ninho")
 
 
-def loft():
-    start(144,88)
-    tiles(22,28,55,5,-3,-3,clay)
-    wood(8,48,44,52)
-    # Embricamento do frontão, respiro de tábuas e roldana
-    for n in range(6):
-        l=7*n
-        wood(81-l,10+n*6,84+l,16+n*6)
-    wood(44,43,119,48)
-    boards(63,18,99,44,6)
-    box(69,21,93,41,ink)
-    for y in range(22,37,4):
-        for x in (70,82):wood(x,y,x+10,y+3)
-    for x in range(70,93):
-        line(x,40,x,36+rng.randrange(-2,4),rng.choice([straw,oak,pine]))
-    for dy in [3,0]:
-        beam(34,46+dy,81,1+dy)
-        beam(81,1+dy,131,46+dy)
-    for x in [46,112]:
-        wood(x,49,x+6,85,True)
-        for y in (51,77):
-            box(x,y,x+6,y+3,iron)
-            line(x+1,y+1,x+5,y+1,zinc)
-            dot(x+2,y+1,pearl)
-    for x in (55,81):
-        boards(x,50,x+25,85,5)
-        beam(x+1,79 if x==55 else 53,x+24,53 if x==55 else 79)
-        wood(x,49,x+25,53)
-        wood(x,81,x+25,85)
-        for y in [55,76]:
-            k=x if x==55 else x+16
-            box(k,y,k+9,y+2,ink)
-            line(k+1,y+1,k+8,y+1,slate)
-            dot(k+4,y+1,pearl)
-    for x in [76,83]:
-        oval(x,64,x+3,69,iron)
-        dot(x+1,65,sun)
-    oval(77,41,85,49,umber)
-    oval(79,43,83,47,straw)
-    save("sotao_feno","Celeiro, portas de correr, roldana, venezianas e meia-água. Fazenda e Lúcia")
-
-
 def pot(x,y):
     oval(x-5,y-4,x+6,y+1,deep,deep)
     box(x-4,y-6,x+4,y-1,ink)
@@ -194,46 +152,6 @@ def panes(x,y,u,v):
         for j in range(2,u-x-1):
             if (i+j)%27 in (3,4,8): dot(x+j,y+i,sea[3])
     line(x+2,v-2,u-2,v-2,sea[3])
-
-
-def greenhouse():
-    start(90,68)
-    # Três águas de vidro, base de tijolo, pórtico independente.
-    box(6,30,83,66,ink)
-    for y in (56,61):
-        for x in range(7,78,11):
-            box(x,y,x+9,y+3,clay[1])
-            line(x+1,y,x+7,y,pine)
-    for x in range(7,82,13):panes(x,30,x+12,55)
-    for x in [6,19,70,80]:wood(x,30,x+4,65,True)
-    for x in [14,33,52]:
-        for y in range(18):
-            j=x-y//2
-            box(j,11+y,j+19,11+y,ink)
-            if y in (0,17):continue
-            line(j+2,11+y,j+18,11+y,sea[3] if y<8 else sea[2])
-            line(j+4,11+y,j+6,11+y,sea[4] if y<8 else sea[3])
-        line(x+1,12,x-7,27,pine)
-    d.polygon([(70,11),(83,28),(62,28)],sea[1],ink)
-    beam(70,10,84,28)
-    wood(3,27,86,31)
-    wood(13,9,71,12)
-    d.polygon([(23,28),(44,2),(66,28)],sea[1],ink)
-    for x in [26,59]:wood(x,27,x+5,65,True)
-    beam(21,26,44,1)
-    beam(44,1,68,26)
-    for i in range(3):
-        wood(38-i*4,14+i*4,51+i*4,18+i*4)
-    wood(24,27,65,31)
-    for x in [32,45]:
-        boards(x,32,x+13,63,6)
-        for y in [33,43]:panes(x+1,y,x+11,y+9)
-    dot(42,55,sun)
-    wood(29,62,60,66)
-    for x in [13,24,68,78]:
-        pot(x,66)
-        sprig(x,58,x in (13,68))
-    save("vidraria","Estufa, coberturas de vidro e base de tijolos, porta dupla central")
 
 
 def village():
@@ -571,8 +489,8 @@ def publish():
 
 if __name__=="__main__":
     sides()
-    loft()
-    greenhouse()
+    # Cada família tem semente estável, independente das fachadas paralelas.
+    rng.seed(2112)
     village()
     room(False)
     room(True)

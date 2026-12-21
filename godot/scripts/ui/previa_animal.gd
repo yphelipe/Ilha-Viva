@@ -66,7 +66,6 @@ func _draw() -> void:
 		draw_texture(Art.tex("sprites/r21_acessos"),Vector2(32,20))
 	else:
 		draw_texture(_casa, Vector2(16,0))
-		draw_texture(Art.tex("sprites/r21_sotao_feno"),Vector2(16,0))
 		draw_texture(Art.tex("sprites/feno_baia_m10"), Vector2(2,67))
 	if not _ave and OS.has_feature("android") and OS.is_debug_build():
 		print("ILHA_VIVA_CELEIRO ", _casa.resource_path)

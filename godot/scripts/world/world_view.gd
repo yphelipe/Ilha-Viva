@@ -3,7 +3,6 @@ extends Node2D
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
 const REVESTIMENTOS := {
-	"celeiro":"sprites/r21_sotao_feno",
 	"casa_teo":"sprites/r21_telha_mare",
 	"entreposto":"sprites/r21_casa_despacho",
 	"oficina":"sprites/r21_ferros_bento",
@@ -163,7 +162,7 @@ const SPRITES := {
 	"tinturaria": {"arte":"sprites/fachada_casad_tinturaria_cabo_empena","ancora":"canto","ox":3},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 10},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_m10", "ancora": "canto", "ox": 15},
-	"estufa": {"arte": "sprites/r21_vidraria", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
+	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 3},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto", "ox": 2},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
 	"poco": {"arte": "sprites/poco_praca_1712", "ancora": "canto"},
@@ -1493,11 +1492,6 @@ func _atualiza_previa() -> void:
 		spv.name = "sp"
 		spv.centered = false
 		_previa.add_child(spv)
-		var sotao := Sprite2D.new()
-		sotao.name="Sotao"
-		sotao.centered=false
-		sotao.texture=Art.tex(REVESTIMENTOS.celeiro)
-		spv.add_child(sotao)
 		mundo.add_child(_previa)
 	var spr: Sprite2D = _previa.get_node("sp")
 	var tx: Texture2D = Art.tex(String(pv.arte))
@@ -1505,7 +1499,6 @@ func _atualiza_previa() -> void:
 		_previa.visible = false
 		return
 	spr.texture = tx
-	spr.get_node("Sotao").visible = pv.arte == SPRITES.celeiro.arte
 	spr.position = Vector2(float(int(pv.x) * T) + float(pv.get("ox", 0)), float((int(pv.y) + 1) * T) - tx.get_height())
 	spr.modulate = Color(0.75, 0.95, 1.0, 0.62)
 	_previa.visible = true

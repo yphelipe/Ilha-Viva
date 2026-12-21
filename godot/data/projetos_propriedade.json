@@ -72,7 +72,7 @@
 			"funcao": "estufa",
 			"pronto": "A estufa esta pronta. Os vasos aceitam qualquer semente.",
 			"previa": {
-				"arte": "sprites/r21_vidraria",
+				"arte": "sprites/estufa_f3",
 				"ox": 19
 			},
 			"curto": "Estufa"
